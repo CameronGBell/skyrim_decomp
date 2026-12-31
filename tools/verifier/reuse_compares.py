@@ -23,6 +23,17 @@ import toolsets
 import verify_function
 from check_source_digest import source_digest_cache
 
+# The bot exports and checks the evidence from its own checkout. The worker runs in the PR slot,
+# which can be on a different revision. Name the subprocesses and dynamically selected engines.
+BOT_ROOTS = ('reuse_compares', 'export_pack', 'bounded_run')
+COMPARE_ROOTS = BOT_ROOTS + ('verifier/attempt', 'compare_batch', 'host_agent', 'unit_build', 'verifier/align.py',
+                             'verify_function', 'compare', 'compare_runtime', 'compare_signed',
+                             'compare_lambda', 'compare_internal')
+COMPARE_CUTS = frozenset({
+    # Only planning asks open_claim_rvas about other contributors. Export and binding never do.
+    ('export_pack', 'contrib'),
+})
+
 MARK = '.compare.json'
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError,
           pipeline.PipelineError, runners.RunnerError)
@@ -187,7 +198,7 @@ def adopt(root, directory, expected, hosts, image, source, mark):
     return True
 
 
-def prepare(root, tasks, donors, image):
+def prepare(root, tasks, donors, image, invocation):
     """Return the original inputs to mark on completion, and the tasks already satisfied."""
     pending, reused = {}, set()
     if not image or not tasks:
@@ -201,11 +212,13 @@ def prepare(root, tasks, donors, image):
         rows = {row['rva']: row for row in target_hashes.load_manifest(root)['functions']}
         local = pipeline.load_config(tasks[0], root)
         helpers = [bind.find_undname(local.get('objdump')), disasm.find_objdump(local.get('objdump'))]
-        common = digest([tool_closure.digest(root, roots=None).hex(), config, local, os.environ.get('SR_ATTEMPT_HOST'),
+        slot = tool_closure.digest(root, COMPARE_ROOTS, cuts=COMPARE_CUTS)
+        bot = tool_closure.digest(Path(__file__).resolve().parents[2], BOT_ROOTS, cuts=COMPARE_CUTS)
+        common = digest([slot.hex(), bot.hex(), config, local, invocation, dict(os.environ),
                          [pipeline.sha256_file(path) if path else None for path in helpers],
                          pipeline.sha256_file(root / bind.CRT_DEFAULTS),
                          pipeline.sha256_file(os.environ['SR_FUNCTION_TABLE'])])
-    except ERRORS:
+    except (*ERRORS, SyntaxError):
         return pending, reused
     newest, uncertain = {}, {}
     for source in donors:

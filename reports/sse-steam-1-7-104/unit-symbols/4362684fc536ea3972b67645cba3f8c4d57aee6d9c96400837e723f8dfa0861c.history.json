@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4362684fc536ea3972b67645cba3f8c4d57aee6d9c96400837e723f8dfa0861c.json",
+  "versions": [
+    {
+      "sha256": "4362684fc536ea3972b67645cba3f8c4d57aee6d9c96400837e723f8dfa0861c",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?FindValues142a150@@YAHAEBUObject14277a0@@PEBDPEAV?$FixedVector@UElement14277a0@@$07@@@Z",
+        "__security_cookie",
+        "?ReadNodes_13f14f0@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@PEBUConfigNode@@$07@@@Z",
+        "?DeleteObject_14260b0@@YAXPEAUObject14277a0@@@Z",
+        "?NewObject1426d60@@YAPEAUObject14277a0@@AEBUConfigNode@@@Z",
+        "?PushValue_142bd20@@YAXPEAV?$FixedVector@UElement14277a0@@$07@@$$QEAUElement14277a0@@@Z",
+        "?MoveValues_1428690@@YAPEAV?$FixedVector@UElement14277a0@@$07@@PEAV1@0@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "__security_check_cookie",
+        "??1?$FixedVector@PEBUConfigNode@@$07@@QEAA@XZ",
+        "??1?$FixedVector@UElement14277a0@@$07@@QEAA@XZ",
+        "??1Element14277a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?InitializeModel@BSTerrainEffect@@QEAA_NPEBD@Z": {
+      "rva": 4947680,
+      "size": 566
+    },
+    "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z": {
+      "rva": 4948256,
+      "size": 542
+    },
+    "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z": {
+      "rva": 4948800,
+      "size": 426
+    },
+    "?RequestModel2@@YAHPEBDAEAVModelHandle@@AEBUArgsType@BSModelDB@@@Z": {
+      "rva": 16551904,
+      "size": null
+    },
+    "?unk@Global219dee8@@2PEAXEA": {
+      "rva": 35249896,
+      "size": null
+    },
+    "?Acquire@?$EntryDBBase@UTraits20b450@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraits20b450@@@2@_N@Z": {
+      "rva": 2145568,
+      "size": null
+    },
+    "?Function20b970@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraits20b450@@@1@PEAXPEAV?$Entry@UTraits20b450@@@1@11@Z": {
+      "rva": 2144624,
+      "size": null
+    },
+    "?kSentinel@?$PointerMapTable@PEAVNiObject@@PEAV1@@@2EB": {
+      "rva": 34051352,
+      "size": null
+    },
+    "?kSentinel@?$PointerMapTable@PEAVNiObject@@_N@@2EB": {
+      "rva": 34051348,
+      "size": null
+    },
+    "?kDefaultCopyType@@3IB": {
+      "rva": 53593600,
+      "size": null
+    },
+    "?kDefaultAppendChar@@3EB": {
+      "rva": 34401780,
+      "size": null
+    },
+    "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z": {
+      "rva": 15583520,
+      "size": null
+    },
+    "??1?$PointerMapTable@PEAVNiObject@@_N@@QEAA@XZ": {
+      "rva": 2141856,
+      "size": null
+    },
+    "??1?$PointerMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ": {
+      "rva": 2141664,
+      "size": null
+    },
+    "?Callee20c650@@YAXPEAX@Z": {
+      "rva": 2147920,
+      "size": null
+    },
+    "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ": {
+      "rva": 1340400,
+      "size": null
+    },
+    "??1ModelHandle@@QEAA@XZ": {
+      "rva": 1682880,
+      "size": null
+    },
+    "??1NiCloningProcess@@QEAA@XZ": {
+      "rva": 2223488,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?Functionce0c10@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@III@Z": {
+      "rva": 13503504,
+      "size": null
+    },
+    "??_7IAllocatorFunctor@BSTArrayBase@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?kInitialBoneRotation@@3VNiMatrix3@@B": {
+      "rva": 34401688,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    },
+    "?NiRTTI_NiParticleSystem@@3VNiRTTI@@B": {
+      "rva": 53604712,
+      "size": null
+    },
+    "?kHavokUpdateModifierName@@3VBSFixedString@@B": {
+      "rva": 53604704,
+      "size": null
+    },
+    "?NiRTTI_BSPSysHavokUpdateModifier@@3VNiRTTI@@B": {
+      "rva": 53604688,
+      "size": null
+    },
+    "??2@YAPEAX_K@Z": {
+      "rva": 1096176,
+      "size": null
+    },
+    "??_7PhysicsWorldHandler@@6B@": {
+      "rva": 26053136,
+      "size": null
+    },
+    "?SetCollisionObjectHandler@BSPSysHavokUpdateModifier@@QEAAXPEAVICollisionObjectHandler@1@@Z": {
+      "rva": 16374928,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitializeModel@BSTerrainEffect@@QEAA_NPEBD@Z",
+        "rva": "0x4b7ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z",
+        "rva": "0x4b8120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z",
+        "rva": "0x4b8340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RequestModel2@@YAHPEBDAEAVModelHandle@@AEBUArgsType@BSModelDB@@@Z",
+        "rva": "0xfc8fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global219dee8@@2PEAXEA",
+        "rva": "0x219dee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Acquire@?$EntryDBBase@UTraits20b450@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraits20b450@@@2@_N@Z",
+        "rva": "0x20bd20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function20b970@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraits20b450@@@1@PEAXPEAV?$Entry@UTraits20b450@@@1@11@Z",
+        "rva": "0x20b970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSentinel@?$PointerMapTable@PEAVNiObject@@PEAV1@@@2EB",
+        "rva": "0x2079518",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSentinel@?$PointerMapTable@PEAVNiObject@@_N@@2EB",
+        "rva": "0x2079514",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDefaultCopyType@@3IB",
+        "rva": "0x331c600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDefaultAppendChar@@3EB",
+        "rva": "0x20cedf4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z",
+        "rva": "0xedc920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$PointerMapTable@PEAVNiObject@@_N@@QEAA@XZ",
+        "rva": "0x20aea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$PointerMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ",
+        "rva": "0x20ade0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee20c650@@YAXPEAX@Z",
+        "rva": "0x20c650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "rva": "0x1473f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ModelHandle@@QEAA@XZ",
+        "rva": "0x19adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiCloningProcess@@QEAA@XZ",
+        "rva": "0x21ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0c10@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@III@Z",
+        "rva": "0xce0c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kInitialBoneRotation@@3VNiMatrix3@@B",
+        "rva": "0x20ced98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_NiParticleSystem@@3VNiRTTI@@B",
+        "rva": "0x331f168",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kHavokUpdateModifierName@@3VBSFixedString@@B",
+        "rva": "0x331f160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_BSPSysHavokUpdateModifier@@3VNiRTTI@@B",
+        "rva": "0x331f150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??2@YAPEAX_K@Z",
+        "rva": "0x10b9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PhysicsWorldHandler@@6B@",
+        "rva": "0x18d8a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCollisionObjectHandler@BSPSysHavokUpdateModifier@@QEAAXPEAVICollisionObjectHandler@1@@Z",
+        "rva": "0xf9dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

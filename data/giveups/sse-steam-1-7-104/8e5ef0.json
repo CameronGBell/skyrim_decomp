@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e5ef0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared debug arrays, nullable count helper and path stream. Tried an ID helper and table serialization template."
+      ],
+      "still_differs": "Best 592/679. The stream calls matched after inlining but the outer record and array pointers used different registers.",
+      "suspected_cause": "Save helper inlining affects local reuse across three tables.",
+      "best_similarity": 87.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

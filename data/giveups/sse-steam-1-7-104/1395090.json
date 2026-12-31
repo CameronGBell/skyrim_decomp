@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1395090",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing only; nothing was drafted"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "probably what is left of a check that the release build dropped",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

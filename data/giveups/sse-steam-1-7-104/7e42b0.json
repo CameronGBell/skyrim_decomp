@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e42b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explosion spawn, 757 of 762 bytes: declared-only and visible lookup; pointers by constructor and by call",
+        "cause as conditional, if/else, direct argument, two calls and four inline helpers",
+        "actor as local, if-declaration, helper and plain pointer",
+        "creation inside a helper; kind as unsigned int, unsigned char, bool and bit helper",
+        "factory result by conditional; owner as local and as test; early returns; nested ifs",
+        "visible bodies for handle creation, the cause constructor and the manager add"
+      ],
+      "still_differs": "same instruction count, the saved registers of the shared zero or cause, the release constant and the actor are permuted",
+      "suspected_cause": "the release of the counted pointer is written in another way in its destructor than in its assignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

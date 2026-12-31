@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClipPolygonByPlanes@BSTempEffectSimpleDecal@@QEAAHT__m128@@PEAIPEAUNiPoint3@@2@Z": {
+      "rva": 4925792,
+      "size": 550
+    },
+    "?g_decalAngleCos20b2f14@@3MA": {
+      "rva": 34287380,
+      "size": null
+    },
+    "?ClipPolygonAgainstPlane@BSTempEffectSimpleDecal@@CAHAEBUNiPlane@@HPEBIPEBUNiPoint3@@2PEAIPEAU3@4@Z": {
+      "rva": 4929568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClipPolygonByPlanes@BSTempEffectSimpleDecal@@QEAAHT__m128@@PEAIPEAUNiPoint3@@2@Z",
+        "rva": "0x4b2960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_decalAngleCos20b2f14@@3MA",
+        "rva": "0x20b2f14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClipPolygonAgainstPlane@BSTempEffectSimpleDecal@@CAHAEBUNiPlane@@HPEBIPEBUNiPoint3@@2PEAIPEAU3@4@Z",
+        "rva": "0x4b3820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

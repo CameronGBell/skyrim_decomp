@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23e550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared quest query, separate object reads after the playability test, entry constructors and shorter filter scope."
+      ],
+      "still_differs": "At 702/704 the zero count case skipped one check. The cleanup state count also differed even when both entry scopes aligned.",
+      "suspected_cause": "The original cleanup includes a filter destructor and additional states absent from the simple node traversal.",
+      "best_similarity": 99.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

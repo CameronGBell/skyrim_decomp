@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ed21988557acd01ee4ba06df79d6b75cd48de7a14b2693981a3bf5264f372808",
+        "object_sha256": "709aa76cf3e5e441acfb9a49d5ec2bb0f12250b3336b556439ce5c3c45a83779",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -48,18 +48,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52897243518,
+    "run_id": 52954867428,
     "rva": "0x2bfd50",
     "schema": 2,
-    "source_sha256": "93ea126c7114069e25c99a12d3ab87947ce61f73b61607537a6942906f151e55",
+    "source_sha256": "e3a7dd739e6cb5604562782587274fcd59699915ad60f7260f0d2dc85e9a7547",
     "status": "pass",
     "symbols": [
       "?ForEachReference@HandleOwner2bfd50@@QEAAXAEAVReferenceVisitor2bfd50@@@Z"
@@ -104,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d6d6d7d325f509c55d662efd968af50a5aee6dab60b4fd3c327c86db958f6a92",
           "code_sections": 3,
-          "object_sha256": "ed21988557acd01ee4ba06df79d6b75cd48de7a14b2693981a3bf5264f372808"
+          "object_sha256": "709aa76cf3e5e441acfb9a49d5ec2bb0f12250b3336b556439ce5c3c45a83779"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/HandleGroup2bfd50_2bfd50.cpp",
-          "source_revision": "93ea126c7114069e25c99a12d3ab87947ce61f73b61607537a6942906f151e55"
+          "source_revision": "e3a7dd739e6cb5604562782587274fcd59699915ad60f7260f0d2dc85e9a7547"
         },
         "symbol_map_sha256": "94b085e36ca94c9e4f2b275f22e0828243f1690e66f18868fdf85e09c7559648",
         "target": {
@@ -215,7 +215,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/HandleGroup2bfd50_2bfd50.cpp",
-    "digest": "93ea126c7114069e25c99a12d3ab87947ce61f73b61607537a6942906f151e55",
+    "digest": "e3a7dd739e6cb5604562782587274fcd59699915ad60f7260f0d2dc85e9a7547",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

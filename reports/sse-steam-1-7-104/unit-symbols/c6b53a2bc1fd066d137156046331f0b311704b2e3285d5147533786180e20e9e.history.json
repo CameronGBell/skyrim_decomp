@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6b53a2bc1fd066d137156046331f0b311704b2e3285d5147533786180e20e9e.json",
+  "versions": [
+    {
+      "sha256": "c6b53a2bc1fd066d137156046331f0b311704b2e3285d5147533786180e20e9e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PostCreate@RaceSexMenu@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_moviePath197ee70@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "?g_cameraPlace3258560@@3UCameraPlace@@A",
+        "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
+        "?ResetCameraPoses@RaceSexMenu@@QEAAXXZ",
+        "?Function96cfe0@RaceSexMenu@@QEAAXXZ",
+        "??_7FxResponseArgsList@@6B@",
+        "?PushBack@?$GArray@VGFxValue@@@@QEAAXAEBVGFxValue@@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?GetActorBase@Actor@@QEAAPEAVTESNPC@@XZ",
+        "?g_setNameMethod197ee80@@3QBDB",
+        "?Invoke@FxDelegate@@SAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "?Function96d520@RaceSexMenu@@QEAAXXZ",
+        "?g_cameraTurn3258478@@3UCameraTurn@@A",
+        "?Function96b930@RaceSexMenu@@QEAAXXZ",
+        "?Function96ab10@@YAXXZ",
+        "?g_menuControls31dfd78@@3PEAVMenuControls@@EA",
+        "?RegisterHandler@MenuControls@@QEAAXPEAVMenuEventHandler@@@Z",
+        "?Function153d830@ImageSpaceEffectHDR@@SAXXZ",
+        "??$DestructItems@VGFxValue@@@@YAXPEAVGFxValue@@_K@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1FxResponseArgsList@@UEAA@XZ",
+        "??1GFxValue@@QEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ",
+        "??1?$GArray@VGFxValue@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

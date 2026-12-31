@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the location is built as in the merged ObjectListItem_450e00.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPackageDataObjectList: EXE_RTTI
-// BGSPackageDataObjectList::unk10, BGSPackageDataObjectList::items, BGSPackageDataObjectList::radius: GUESS(low)
+// BGSPackageDataObjectList::unk10, BGSPackageDataObjectList::items, BGSPackageDataObjectList::radius, BGSPackageDataObjectList::Unk_05: GUESS(low)
 // AllocateLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged ObjectListItem_450e00.h
 // a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as there
 // ObjectListItem, AIWorldLocationContext, IAIWorldLocation, IAIWorldLocationHandle, IPackageData: declared in the included headers, labelled there
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSTArray.h"
+#include "../../bscore/BSTArray_3ac6e0.h"
 #include "ObjectListItem_450e00.h"
 
 // A package's list of objects. As a location it stands for its first object.
@@ -23,6 +23,7 @@ class BGSPackageDataObjectList : public IAIWorldLocationHandle, public IPackageD
 {
 public:
     const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const override;  // 01, compared: 0x451ba0
+    bool Unk_05(void* a_context) const override;  // 05, compared: 0x451b00
 
     std::uint8_t             unk10[0x10];  // 10
     BSTArray<ObjectListItem> items;        // 20

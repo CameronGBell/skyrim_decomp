@@ -6,7 +6,10 @@
 // NiParticles, NiTPointerList, NiTPointerList::AntiBloatAllocator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); every member is declared, of the virtual functions only the ones used here
 // BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/BSGeometry.h
 // particleData, unk160, modifierList, unk180, unk184, unk188, lastUpdate, resetSystem, dynamicBounds, isWorldspace, head, tail, allocator, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// next, prev, element: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); list links as in NiParticleSystem_f999c0.h
+// PointerListItem: STANDIN GUESS(low); the list's node type
 // NiParticleSystem::CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiParticles::~NiParticles: from NiParticles_f05520.cpp, where it frees the renderer data
 // NiParticleSystem::CopyMembers, unk193, unk194, a_dest, a_cloning, a_size: GUESS(low); named after NiObjectNET::CopyMembers in the included gamebryo/nimain/NiAVObject.h
 // NiObject, NiPointer, NiCloningProcess: from gamebryo/nimain/NiAVObject.h and NiObject.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
@@ -21,9 +24,6 @@
 class NiParticlesData;
 class NiPSysModifier;
 
-template <class T>
-class NiTListItem;
-
 // A list of pointers with a count.
 template <class T>
 class NiTPointerList
@@ -34,8 +34,15 @@ public:
         std::uint32_t size;  // 00
     };
 
-    NiTListItem<T>*    head;       // 00
-    NiTListItem<T>*    tail;       // 08
+    struct PointerListItem
+    {
+        PointerListItem* next;
+        PointerListItem* prev;
+        T element;
+    };
+
+    PointerListItem* head;        // 00
+    PointerListItem* tail;        // 08
     AntiBloatAllocator allocator;  // 10
 };
 
@@ -48,6 +55,7 @@ static_assert(sizeof(BSGeometry) == 0x158, "BSGeometry size");
 class NiParticles : public BSGeometry
 {
 public:
+    ~NiParticles() override;
     NiPointer<NiParticlesData> particleData;  // 158
     std::uint64_t              unk160;        // 160
 };

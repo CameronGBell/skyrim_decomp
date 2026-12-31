@@ -1,0 +1,227 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "8fa93348343f20aa0b60a22005885cbc2dd5c54810625f4c8e5c5c83dc3b4e03",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.cpp",
+          "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "30b1c10cbfe91fa66c61e6ddeb4687d56aa2fbbf24f8919aa6f1cf142a0609ef",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d5034a2105715eddf8b34fda41a7726b19cd14ad27f8ffd64387aa000de78145",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52974725336,
+    "rva": "0xfb03f0",
+    "schema": 2,
+    "source_sha256": "2f0474654a6ec172128419332d72c0e7cdd4b78343118f70496b632b1b979933",
+    "status": "pass",
+    "symbols": [
+      "?CreateClone@NiPSysGravityFieldModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "30b1c10cbfe91fa66c61e6ddeb4687d56aa2fbbf24f8919aa6f1cf142a0609ef",
+      "normalized_sha256": "d5034a2105715eddf8b34fda41a7726b19cd14ad27f8ffd64387aa000de78145",
+      "rva": 16450544,
+      "size": 200
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0xfb03f0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ba3444bb12d7f25987932b4b600375fcd48d6e85fa3618a8ab922a1c590b3847",
+          "code_sections": 3,
+          "object_sha256": "8fa93348343f20aa0b60a22005885cbc2dd5c54810625f4c8e5c5c83dc3b4e03"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 156,
+          "code_bytes_total": 200,
+          "eh": {
+            "bytes": 124,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 33,
+          "funclet_bytes_total": 41,
+          "funclet_end_evidence": {
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              24043264,
+              12
+            ],
+            [
+              24043276,
+              29
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 11,
+            "REL32_1": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16450544,
+          "size": 200,
+          "symbol": "?CreateClone@NiPSysGravityFieldModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.cpp",
+          "source_revision": "2f0474654a6ec172128419332d72c0e7cdd4b78343118f70496b632b1b979933"
+        },
+        "symbol_map_sha256": "c3e7ff96f99432cc62f42e05a53b7904ca2b3982db079e652c417a71a07e6c16",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xfb03f0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.cpp",
+    "digest": "2f0474654a6ec172128419332d72c0e7cdd4b78343118f70496b632b1b979933",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.cpp",
+      "reconstruction/gamebryo/niparticle/NiPSysGravityFieldModifier_fb03f0.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c3e7ff96f99432cc62f42e05a53b7904ca2b3982db079e652c417a71a07e6c16.json",
+    "sha256": "c3e7ff96f99432cc62f42e05a53b7904ca2b3982db079e652c417a71a07e6c16"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

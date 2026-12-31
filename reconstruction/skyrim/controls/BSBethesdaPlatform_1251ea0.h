@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSBethesdaPlatform: EXE_RTTI; the table the constructor at 0x1251f60 stores is that of BSPlatform::BSBethesdaPlatform
 // BSBethesdaPlatform::Create, BSBethesdaPlatform::instance, BSBethesdaPlatform::unk08, a_unk0B, g_platformStorage3351210, Function12b42f0, BSBethesdaPlatform::Function1256c10, a_key: GUESS(low)
+// BSBethesdaPlatform::Function1257a00, a_text: GUESS(low); the merged unmapped/leaves/ForwardLeaf1257a00 compiles the function on a stand-in without a result, and the caller here tests one
 // TextPairKey: from bscore/BSUserContent_584ba0.h, labelled there; only named here
 #pragma once
 
@@ -23,6 +24,7 @@ namespace BSPlatform
         static void Create(bool a_unk0B);
 
         bool Function1256c10(TextPairKey a_key);  // callee at 0x1256c10
+        bool Function1257a00(const char* a_text);  // callee at 0x1257a00
 
         static BSBethesdaPlatform* instance;  // global: 0x31e0138
 

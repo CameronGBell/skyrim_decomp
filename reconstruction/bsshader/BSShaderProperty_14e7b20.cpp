@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header and below.
+// Code origin: the debug passes are reconstructed from the pinned image listing. The headers credit the pointer and reference count bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14e7b20 BSShaderProperty::UpdateDebugRenderPasses
 // CI hash: 0x14e7b20 ?UpdateDebugRenderPasses@BSShaderProperty@@QEAAPEAURenderPassArray@1@PEAVBSGeometry@@W4DebugRenderMode@@@Z
 // kUtilityPassBase, kPassDebugColor, kPassDebugUnk9, kReducedLevel, technique, pass, state, value, range, texture, level, lights, clamped, upper, GetLoadLevel, Clamp, a_texture, a_value, a_min, a_max: GUESS(low)
-// Adapted bodies: none in this file; the reference count bodies in the header follow gamebryo/nimain/NiPointer.h
+// Adapted bodies: none in this file; the pointer helpers follow gamebryo/nimain/NiPointer.h; the reference counting is in the included gamebryo/nimain/NiRefObject.h, which credits it
 #include "BSShaderProperty_14e7b20.h"
 
 namespace

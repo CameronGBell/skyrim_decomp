@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f29c1436cc32bf27e7f3cc01c502479db0ae6e29e0038ca2f0bddef66edd2318.json",
+  "versions": [
+    {
+      "sha256": "f29c1436cc32bf27e7f3cc01c502479db0ae6e29e0038ca2f0bddef66edd2318",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "??$ForEachReference@VConsoleCommandRunner@@@@YA?AW4ForEachResult@BSContainer@@AEAVTESObjectCELL_1abd40@@AEAVConsoleCommandRunner@@@Z",
+        "??0BSSpinLockGuard3db3d0@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?Function343e70@Script@@QEAA_NW4COMPILER_NAME@@PEAVTESObjectREFR@@PEAVScriptLocals@@@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_commandLineFormat1970dc8@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?g_consoleCompiler3255e38@@3PEAVScriptCompiler@@EA",
+        "?CompileAndRun_Impl@Script@@QEAAXPEAVScriptCompiler@@W4COMPILER_NAME@@PEAVTESObjectREFR@@@Z",
+        "??1BSSpinLockGuard3db3d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

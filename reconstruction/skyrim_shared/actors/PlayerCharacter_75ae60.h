@@ -26,7 +26,7 @@ static_assert(offsetof(BSHandleSource, flags28) == 0x28, "BSHandleSource flags28
 extern std::uint32_t kInvalidRefHandle;
 
 // Writes a fresh reference handle for a_subject into a_out.
-void CreateRefHandleId(std::uint32_t* a_out, BSHandleSource* a_subject) noexcept;
+void CreateRefHandleId(std::uint32_t* a_out, BSHandleSource* a_subject);
 
 // Returns the handle of a_subject: the invalid handle when none of the low ten flag bits is
 // set, otherwise a fresh one. The same test appears in BSPointerHandleManagerInterface_687400.cpp,

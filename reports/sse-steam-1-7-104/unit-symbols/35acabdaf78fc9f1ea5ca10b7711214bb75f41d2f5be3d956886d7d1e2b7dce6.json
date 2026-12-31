@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functionc69610@Objc69610@@QEAAXAEAUMemberc69610@@AEBUMemberInfo@@@Z": {
+      "rva": 13014544,
+      "size": 676
+    },
+    "??0Objectc69610@@QEAA@PEBVhkDataObjectImpl@@@Z": {
+      "rva": 12953840,
+      "size": null
+    },
+    "??0Arrayc69610@@QEAA@PEAX@Z": {
+      "rva": 12955904,
+      "size": null
+    },
+    "?ReadArray@Objc69610@@QEAAXAEAUArrayc69610@@H@Z": {
+      "rva": 13012464,
+      "size": null
+    },
+    "??1DataArrayc66110@@QEAA@XZ": {
+      "rva": 12955936,
+      "size": null
+    },
+    "??1Objectc69610@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?ReadInt@Objc69610@@QEAAHXZ": {
+      "rva": 13010032,
+      "size": null
+    },
+    "?GetType@hkDataObjectMember@@QEBAHXZ": {
+      "rva": 12954800,
+      "size": null
+    },
+    "?Resize@Arrayc69610@@QEAAXH@Z": {
+      "rva": 12956032,
+      "size": null
+    },
+    "?Read@Streamc69610@@QEAAXPEAXHH@Z": {
+      "rva": 13370816,
+      "size": null
+    },
+    "?SetInt@hkDataObjectMember@@QEAAXH@Z": {
+      "rva": 12954240,
+      "size": null
+    },
+    "?ReadLong@Objc69610@@QEAA_JXZ": {
+      "rva": 13010560,
+      "size": null
+    },
+    "?SetLong@Memberc69610@@QEAAX_J@Z": {
+      "rva": 12954272,
+      "size": null
+    },
+    "?SetReal@hkDataObjectMember@@QEAAXM@Z": {
+      "rva": 12954304,
+      "size": null
+    },
+    "?SetVector@hkDataObjectMember@@QEAAXPEBMH@Z": {
+      "rva": 12954928,
+      "size": null
+    },
+    "?ReadObject@Objc69610@@QEAA?AUNode_cbd1f0@@HPEBX@Z": {
+      "rva": 13016096,
+      "size": null
+    },
+    "?SetObject@hkDataObjectMember@@QEAAXAEBUNode_cbd1f0@@@Z": {
+      "rva": 12954480,
+      "size": null
+    },
+    "??1Node_cbd1f0@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?ReadMember@Objc69610@@QEAAXVhkDataObjectMember@@@Z": {
+      "rva": 13011072,
+      "size": null
+    },
+    "?ReadString@Objc69610@@QEAAPEBDXZ": {
+      "rva": 13018368,
+      "size": null
+    },
+    "?SetString@hkDataObjectMember@@QEAAXPEBD@Z": {
+      "rva": 12954416,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1Objectc69610@@QEAA@XZ",
+      "??1Node_cbd1f0@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc69610@Objc69610@@QEAAXAEAUMemberc69610@@AEBUMemberInfo@@@Z",
+        "rva": "0xc69610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Objectc69610@@QEAA@PEBVhkDataObjectImpl@@@Z",
+        "rva": "0xc5a8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Arrayc69610@@QEAA@PEAX@Z",
+        "rva": "0xc5b100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadArray@Objc69610@@QEAAXAEAUArrayc69610@@H@Z",
+        "rva": "0xc68df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DataArrayc66110@@QEAA@XZ",
+        "rva": "0xc5b120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Objectc69610@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadInt@Objc69610@@QEAAHXZ",
+        "rva": "0xc68470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetType@hkDataObjectMember@@QEBAHXZ",
+        "rva": "0xc5acb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@Arrayc69610@@QEAAXH@Z",
+        "rva": "0xc5b180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@Streamc69610@@QEAAXPEAXHH@Z",
+        "rva": "0xcc05c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetInt@hkDataObjectMember@@QEAAXH@Z",
+        "rva": "0xc5aa80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadLong@Objc69610@@QEAA_JXZ",
+        "rva": "0xc68680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLong@Memberc69610@@QEAAX_J@Z",
+        "rva": "0xc5aaa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetReal@hkDataObjectMember@@QEAAXM@Z",
+        "rva": "0xc5aac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVector@hkDataObjectMember@@QEAAXPEBMH@Z",
+        "rva": "0xc5ad30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadObject@Objc69610@@QEAA?AUNode_cbd1f0@@HPEBX@Z",
+        "rva": "0xc69c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetObject@hkDataObjectMember@@QEAAXAEBUNode_cbd1f0@@@Z",
+        "rva": "0xc5ab70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Node_cbd1f0@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadMember@Objc69610@@QEAAXVhkDataObjectMember@@@Z",
+        "rva": "0xc68880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadString@Objc69610@@QEAAPEBDXZ",
+        "rva": "0xc6a500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetString@hkDataObjectMember@@QEAAXPEBD@Z",
+        "rva": "0xc5ab30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

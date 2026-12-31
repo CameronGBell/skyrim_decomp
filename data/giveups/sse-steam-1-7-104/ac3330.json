@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac3330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Typed tracker layout switch on both toolchains, reordered default, explicit failure exit and byte flag."
+      ],
+      "still_differs": "The compiler merges return paths and retains another live value. Switch alignment reports only the prefix.",
+      "suspected_cause": "Code size heuristics for the repeated exits.",
+      "best_similarity": 3.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

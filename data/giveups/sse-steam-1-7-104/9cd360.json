@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9cd360",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a typed callback queue with intrusive ownership, a named script copy, pointer accessors and a release method."
+      ],
+      "still_differs": "Best 421/669. The compiler hoists the queue pointer before the temporary script copy. Exception slots also differ.",
+      "suspected_cause": "The callback and script copy lifetimes may differ.",
+      "best_similarity": 62.93,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

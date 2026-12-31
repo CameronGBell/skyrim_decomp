@@ -1,8 +1,11 @@
-// Source exposure: mixed (pinned image listing, community declarations and shared headers with sibling declarations).
+// Source exposure: mixed (pinned image listing, community declarations, CrashLogger PDB names and shared headers with sibling declarations).
 // Code origin: original reconstruction using the shared NiStream and MemoryManager headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSBoneLODController, BoneGroup, GroupArray: STANDIN GUESS(low)
 // NiTimeController, LoadBinary, a_stream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBSBoneLODController::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTimeController::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetLOD, a_cloning, a_level: GUESS(low)
 // ReadBoneLink, groups, current, levels, count, bones, index, group, size, capacity, data, value, next, i, j: GUESS(low)
 // SetSize, SetAtGrow, Add, growth, end, used, Grow, initial, unk10: GUESS(low)
 // NiStream, MemoryManager, NiObject, NiMalloc, NiFree: labelled in the shared headers.
@@ -105,6 +108,7 @@ class NiTimeController : public NiObject
 {
 public:
     void LoadBinary(NiStream& a_stream) override;
+    void ProcessClone(NiCloningProcess& a_cloning) override;
     std::uint8_t unk10[0x38];
 };
 
@@ -112,6 +116,10 @@ class NiBSBoneLODController : public NiTimeController
 {
 public:
     void LoadBinary(NiStream& a_stream) override;
+    void ProcessClone(NiCloningProcess& a_cloning) override;
+    // Makes a level the current one: sets a flag on the bones of its group and of the groups after it and clears it on those before; -1
+    // clears it on all. False when there are no levels, no such level, or it is the current one already.
+    bool SetLOD(std::int32_t a_level);  // callee at 0xfebae0
     std::uint32_t current;
     std::uint32_t levels;
     GroupArray groups;

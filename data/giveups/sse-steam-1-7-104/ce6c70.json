@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 15 forms: declaration order, reset order, compare form and place"
+      ],
+      "still_differs": "the place of one load",
+      "suspected_cause": "the statement order of the merge",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

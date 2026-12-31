@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1330360",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the form of 0x12c18c0 with locals for the id, the reply and the result: equal bytes, but it makes an object that nobody uses"
+      ],
+      "still_differs": "the image makes a piece of content from each record that is only destroyed again, and appends a second one",
+      "suspected_cause": "a check or log of the content that was compiled out",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

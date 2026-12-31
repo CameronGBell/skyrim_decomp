@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ad91c5e2c25e36babbc4b695ed50a8e21b8c4e7ee7f9a1eb13454c278b62e803",
+        "object_sha256": "3490b2ffa025127dfdbe81ce6a5592a653fe67515196ee035c28b9f8a74de79e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -57,7 +57,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
+    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -68,7 +68,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
+    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -81,10 +81,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52926502525,
+    "run_id": 52957656635,
     "rva": "0xa24e70",
     "schema": 2,
-    "source_sha256": "eeeb647c3fe3dbcff43d3a197b87922dcbde611c5c55977bfd42d1eb6cbeedb6",
+    "source_sha256": "f3becf56a4a0da1a157ce5957e6c36eddf616f42e7ea8b1f4d3dffee02edb634",
     "status": "pass",
     "symbols": [
       "?GetPlayersLastRiddenHorse@Game@papyrus@@SAPEAVActor@@PEAVVM@@IPEAUStaticFunctionTag@@@Z"
@@ -120,7 +120,7 @@
         "candidate": {
           "code_section_sha256": "159f291bc8f0a7ff135e7debf40a009acff54076b8b2bdd9e6fed75bc6b1d0bb",
           "code_sections": 2,
-          "object_sha256": "ad91c5e2c25e36babbc4b695ed50a8e21b8c4e7ee7f9a1eb13454c278b62e803"
+          "object_sha256": "3490b2ffa025127dfdbe81ce6a5592a653fe67515196ee035c28b9f8a74de79e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -206,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/Game_a24df0.cpp",
-          "source_revision": "eeeb647c3fe3dbcff43d3a197b87922dcbde611c5c55977bfd42d1eb6cbeedb6"
+          "source_revision": "f3becf56a4a0da1a157ce5957e6c36eddf616f42e7ea8b1f4d3dffee02edb634"
         },
         "symbol_map_sha256": "6bbe4a3a38218fa5f7517eb4eb88ff6b2077e1dcc91e7063b266f3547b1bf2f0",
         "target": {
@@ -219,7 +219,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/Game_a24df0.cpp",
-    "digest": "eeeb647c3fe3dbcff43d3a197b87922dcbde611c5c55977bfd42d1eb6cbeedb6",
+    "digest": "f3becf56a4a0da1a157ce5957e6c36eddf616f42e7ea8b1f4d3dffee02edb634",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

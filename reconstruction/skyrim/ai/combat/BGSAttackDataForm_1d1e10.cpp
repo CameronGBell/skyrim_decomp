@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; sibling sources).
 // Code origin: reconstructed from the pinned image listing; names and prototypes as labelled below; see Adapted bodies
 // Adapted bodies: NiPointer::~NiPointer, treated as adapted: the origin check reports similarity to the sibling bodies cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36

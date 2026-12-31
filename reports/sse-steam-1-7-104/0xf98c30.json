@@ -28,15 +28,23 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326",
+        "object_sha256": "e1b2611a4d12f65c03db3f99fbe804b530262c9ba61dadf08cb377c6f51987bd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSCriticalSection_cea7e0.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
           "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h"
         ]
@@ -44,7 +52,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +63,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +76,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 53010932373,
     "rva": "0xf98c30",
     "schema": 2,
-    "source_sha256": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
+    "source_sha256": "dc1b705b64167ebab1cafbcf49c7ef6734bd0ebc13b46a7111e9c9cf9fea5d66",
     "status": "pass",
     "symbols": [
       "?CreateClone@NiParticleSystem@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -107,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "b0b6282baa4735c700a90f1294be0294d756bf45089feb7e0fbafdad3f0d8db6",
           "code_sections": 3,
-          "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326"
+          "object_sha256": "e1b2611a4d12f65c03db3f99fbe804b530262c9ba61dadf08cb377c6f51987bd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-          "source_revision": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295"
+          "source_revision": "dc1b705b64167ebab1cafbcf49c7ef6734bd0ebc13b46a7111e9c9cf9fea5d66"
         },
         "symbol_map_sha256": "d0159ffd95add7c1aa2d25f2afb23fe252cbf6c7ff5dfa143d13d600fa235664",
         "target": {
@@ -205,15 +213,23 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-    "digest": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
+    "digest": "dc1b705b64167ebab1cafbcf49c7ef6734bd0ebc13b46a7111e9c9cf9fea5d66",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSCriticalSection_cea7e0.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
       "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h"
     ]

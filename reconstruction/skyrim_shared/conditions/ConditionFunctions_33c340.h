@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetFlyingState: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// FLY_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on ActorState there (RE/A/ActorState.h); actorState1 at 0xC8 as in the merged unit skyrim_shared/conditions/ConditionFunctions_33dc70.h
+// FLY_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // g_format1838c00, g_format1838c18, g_format1838c48, a_thisObj, a_result, actor: GUESS(low)
-// ActorState::actorState1, Actor::GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// ActorState::actorState1, Actor::GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h. RE/A/ActorState.h declares GetFlyState on ActorState.
 // FormType::ActorCharacter, TESForm::formType, TESForm, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h

@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
+// the compared functions from the pinned image; the sources of the shared skin and scene headers).
 // Code origin: community declarations; bodies written from the pinned listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSGeometry::~BSGeometry: from BSGeometry_efce40.cpp, where it releases the shared block before the member pointers
 // BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::LoadBinary, BSGeometry::UpdateWorldBound, BSGeometry::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // alphaFlags, alpha, lastRenderPassState, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,8 +17,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "NiAVObject.h"
-
-class NiSkinInstance : public NiObject {};
+#include "NiSkinInstance.h"
 class NiProperty : public NiObjectNET {};
 class NiAlphaProperty : public NiProperty
 {
@@ -48,6 +48,7 @@ public:
 class BSGeometry : public NiAVObject
 {
 public:
+    ~BSGeometry() override;
     virtual void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // compared: 0xefc6e0
     virtual void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // compared: 0xefc720
     virtual void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);  // compared: 0xefc680

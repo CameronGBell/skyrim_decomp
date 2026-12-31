@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; through TESForm.h, community headers and pinned-image analysis).
+// Source exposure: mixed (CrashLogger PDB names; through skyrim_shared/forms/TESForm.h, community headers and pinned-image analysis).
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -23,7 +23,7 @@ struct NiTransform { float rotate[3][3]; NiPoint3 translate; float scale; };
 extern const NiPoint3 g_zeroPoint331c458;
 class ProjectileNode7ec670 { public: void Function404e40(const NiPoint3& a_velocity, bool a_arg2); };
 struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle,location; };
-// ExtraDataList: declared and labelled in the included ExtraDataList_1e1fd0.h
+// ExtraDataList: declared and labelled in the included skyrim_shared/forms/ExtraDataList_1e1fd0.h
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder {
 public:
  virtual ~TESObjectREFR();
@@ -109,8 +109,12 @@ public:
 static_assert(sizeof(Projectile)==0x1E0,"AE projectile size");
 class FlameProjectile : public Projectile {
 public:
- FlameProjectile(); virtual ~FlameProjectile(); virtual std::uint8_t Slot164() const;
- void LoadGame(BGSLoadFormBuffer*); void SaveGame(BGSSaveFormBuffer*);
+ FlameProjectile();
+ ~FlameProjectile() override;
+ // Slot164: GUESS(low); the number is part of the published symbol. This partial layout places the method immediately after Get3D2.
+ virtual std::uint8_t Slot164() const;  // slot 0x71
+ void LoadGame(BGSLoadFormBuffer*) override;
+ void SaveGame(BGSSaveFormBuffer*) override;
  void sub_14073F8F0();
  void sub_140752D40();  // callee at 0x801510
  union { void* runtimeTimers; struct { std::uint32_t expirationTimer,coneAngle; } timers; };

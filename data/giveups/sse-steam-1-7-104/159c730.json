@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159c730",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the form that passes, with the text setter declared noexcept and a character accessor that tests its text, withdrawn by us",
+        "the same without noexcept and without the test: 806 of 806 bytes, the unwind data differs",
+        "the merged body of the setter visible and kept out of line: registers and exception data agree in a local compile, noexcept is not needed",
+        "the accessor without its test: the code differs"
+      ],
+      "still_differs": "the target has no exception entry for the calls of the text setter although the file object is alive there; a visible setter gives that; what is left is the character accessor, which tests its text and then reads through it in both cases, not offered as source",
+      "suspected_cause": "the character accessor of the original string class has that test itself",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

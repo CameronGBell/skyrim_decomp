@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7206f36677627ff1ef4b4ca2c15b7b2fc9553ff7ebf727a052694d21870dcd1b.json",
+  "versions": [
+    {
+      "sha256": "7206f36677627ff1ef4b4ca2c15b7b2fc9553ff7ebf727a052694d21870dcd1b",
+      "base": null,
+      "added": [
+        "??_EBSTerrainEffect@@WDA@EAAPEAXI@Z",
+        "??_EBSTerrainEffect@@UEAAPEAXI@Z",
+        "__std_terminate"
+      ]
+    }
+  ]
+}

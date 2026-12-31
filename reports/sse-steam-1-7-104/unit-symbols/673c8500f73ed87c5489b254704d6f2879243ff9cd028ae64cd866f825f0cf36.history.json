@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/673c8500f73ed87c5489b254704d6f2879243ff9cd028ae64cd866f825f0cf36.json",
+  "versions": [
+    {
+      "sha256": "673c8500f73ed87c5489b254704d6f2879243ff9cd028ae64cd866f825f0cf36",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatTargetSelectorFixed@@QEAA@PEAVCombatController@@PEAVActor@@I@Z",
+        "??_7NiRefObject@@6B@",
+        "?ms_totalObjects@NiRefObject@@2JC",
+        "??_7CombatTargetSelector@@6B@",
+        "?AddTargetSelector@CombatController@@QEAAXPEAVCombatTargetSelector@@@Z",
+        "??_7CombatTargetSelectorFixed@@6B@",
+        "?CreateRefHandle@Actor@@QEAA?AUActorHandle@@XZ",
+        "??1CombatTargetSelector@@UEAA@XZ",
+        "??1NiRefObject@@UEAA@XZ"
+      ]
+    }
+  ]
+}

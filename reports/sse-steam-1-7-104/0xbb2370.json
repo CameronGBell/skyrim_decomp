@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "99df00a3c89b29073534059f9606766e5b5fcf97eff57b84e273d88c91544ae0",
+        "object_sha256": "68daa3ddab5a8c97d3d779881f194a150fe913e09304f70c926e4d19691de787",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "444e1043415af878c2741b0a568d2ec3c71e73d9",
+    "base_sha": "39eb492ef4a13c88bcc1447a96b4c94d88dbd759",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "dac031dc3a9e0f738eba9f243803a17c81314642",
+    "head_sha": "a5a92e327dac6195fd7b8a8fc1898c4a521ddc9e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52942599674,
+    "run_id": 52978301733,
     "rva": "0xbb2370",
     "schema": 2,
-    "source_sha256": "8faf62ce1e68c7b2a02bdf0b96103c544eb4bdff6a3ea83ddfd5d67e042afbc9",
+    "source_sha256": "3b9ad3eae205a64c0dc307a5dea8d67a0b2f1fa609a9cd3eef2423e65ef109bc",
     "status": "pass",
     "symbols": [
       "?Update@BSRagdollContactListenerModifier@@QEAAXAEBVhkbContext@@M@Z"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "a3dea65b8002337f683453295d170387db635f5f5ea4f59260c1f28324034cc8",
           "code_sections": 1,
-          "object_sha256": "99df00a3c89b29073534059f9606766e5b5fcf97eff57b84e273d88c91544ae0"
+          "object_sha256": "68daa3ddab5a8c97d3d779881f194a150fe913e09304f70c926e4d19691de787"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSRagdollContactListenerModifier_bb2370.cpp",
-          "source_revision": "8faf62ce1e68c7b2a02bdf0b96103c544eb4bdff6a3ea83ddfd5d67e042afbc9"
+          "source_revision": "3b9ad3eae205a64c0dc307a5dea8d67a0b2f1fa609a9cd3eef2423e65ef109bc"
         },
         "symbol_map_sha256": "80fb512c9e3daa6d76142c2ee4132050ca082b70189b707c597c1983bcb92ed4",
         "target": {
@@ -185,7 +185,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSRagdollContactListenerModifier_bb2370.cpp",
-    "digest": "8faf62ce1e68c7b2a02bdf0b96103c544eb4bdff6a3ea83ddfd5d67e042afbc9",
+    "digest": "3b9ad3eae205a64c0dc307a5dea8d67a0b2f1fa609a9cd3eef2423e65ef109bc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.h",

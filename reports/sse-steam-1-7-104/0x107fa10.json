@@ -1,0 +1,225 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "cafa56cfd8145ecc83c477317202a9fdd1ffb3e97e7c33a84e9d775b9eedd721",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/WeaponObject_107fa10.cpp",
+          "reconstruction/gamebryo/nimain/WeaponObject_107fa10.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "197fa465317a488c6ad63347c9f80cd711f59f9396d1c6ad72da9b078ad81edc",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "55246f7de7aa9026f71ca15f62e3e1965ced5c01e34d0e332294381a8ebdd874",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52974725336,
+    "rva": "0x107fa10",
+    "schema": 2,
+    "source_sha256": "02576eaf863c6bd432d3949a1a2344899d4afeaa4780343d064e9bdc2212fbc6",
+    "status": "pass",
+    "symbols": [
+      "?CreateClone@WeaponObject@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "197fa465317a488c6ad63347c9f80cd711f59f9396d1c6ad72da9b078ad81edc",
+      "normalized_sha256": "55246f7de7aa9026f71ca15f62e3e1965ced5c01e34d0e332294381a8ebdd874",
+      "rva": 17299984,
+      "size": 198
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nimain/WeaponObject_107fa10.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x107fa10",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "cccce51c01929f062f87afd07c7a11fadc53fadb86999b3f29b3efd881370387",
+          "code_sections": 3,
+          "object_sha256": "cafa56cfd8145ecc83c477317202a9fdd1ffb3e97e7c33a84e9d775b9eedd721"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 154,
+          "code_bytes_total": 198,
+          "eh": {
+            "bytes": 124,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 33,
+          "funclet_bytes_total": 41,
+          "funclet_end_evidence": {
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              24072320,
+              12
+            ],
+            [
+              24072332,
+              29
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 11,
+            "REL32_1": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17299984,
+          "size": 198,
+          "symbol": "?CreateClone@WeaponObject@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nimain/WeaponObject_107fa10.cpp",
+          "source_revision": "02576eaf863c6bd432d3949a1a2344899d4afeaa4780343d064e9bdc2212fbc6"
+        },
+        "symbol_map_sha256": "0e8cd942458eff34b8e9b5bd9f08d29a56d7e4d18a36e29cba9f04d94218735f",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x107fa10"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nimain/WeaponObject_107fa10.cpp",
+    "digest": "02576eaf863c6bd432d3949a1a2344899d4afeaa4780343d064e9bdc2212fbc6",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/WeaponObject_107fa10.cpp",
+      "reconstruction/gamebryo/nimain/WeaponObject_107fa10.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0e8cd942458eff34b8e9b5bd9f08d29a56d7e4d18a36e29cba9f04d94218735f.json",
+    "sha256": "0e8cd942458eff34b8e9b5bd9f08d29a56d7e4d18a36e29cba9f04d94218735f"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

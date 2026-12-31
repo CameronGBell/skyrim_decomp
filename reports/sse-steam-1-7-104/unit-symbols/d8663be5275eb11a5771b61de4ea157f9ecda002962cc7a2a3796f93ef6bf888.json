@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1?$ConcreteExplosionFactory@VExplosion@@$0A@@@UEAA@XZ": {
+      "rva": 8297120,
+      "size": 42
+    },
+    "?s_initialized@@3_NA": {
+      "rva": 52767040,
+      "size": null
+    },
+    "?s_factories@@3PAPEAVIExplosionFactory@@A": {
+      "rva": 52767048,
+      "size": null
+    },
+    "??_7IExplosionFactory@@6B@": {
+      "rva": 26271352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1?$ConcreteExplosionFactory@VExplosion@@$0A@@@UEAA@XZ",
+        "rva": "0x7e9aa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_initialized@@3_NA",
+        "rva": "0x3252940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_factories@@3PAPEAVIExplosionFactory@@A",
+        "rva": "0x3252948",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IExplosionFactory@@6B@",
+        "rva": "0x190de78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

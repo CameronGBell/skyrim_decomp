@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x47f370",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried caching the old child and factory result, a copied handle, direct lookup and a smart pointer with scoped return."
+      ],
+      "still_differs": "At equal length the exception state boundaries or cleanup actions differ. Alignment stops at the jump table.",
+      "suspected_cause": "The smart pointer adds two cleanup actions. The switch layout changes where the compiler starts their protected ranges.",
+      "best_similarity": 32.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

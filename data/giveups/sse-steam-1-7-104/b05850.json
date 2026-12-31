@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb05850",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried the shared modifier and events, typed handle accessors, payload-only handle assignment and a helper for the filter fields."
+      ],
+      "still_differs": "At equal length the filter groups were masked directly instead of being repacked. The setup and motion mode had different save sites.",
+      "suspected_cause": "Inlining the filter arithmetic and copying two handles changes which values stay live across world updates.",
+      "best_similarity": 63.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

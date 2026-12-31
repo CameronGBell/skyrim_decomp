@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23b240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried breaking the inner loop and restarting the outer traversal directly after modification."
+      ],
+      "still_differs": "392/748 best. Saved registers and the restart path for the two nested lists differ.",
+      "suspected_cause": "An iterator helper may track changes to the current node separately.",
+      "best_similarity": 52.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

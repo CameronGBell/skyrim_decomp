@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11791a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the allocation and of the loop, member setters",
+        "a helper that keeps the line: 993 bytes"
+      ],
+      "still_differs": "10 of 1017 bytes too short; the locals of the walk over the lines are not the original ones yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 65.29,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

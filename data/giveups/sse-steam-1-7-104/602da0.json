@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x602da0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft with the inverse of the transform inlined"
+      ],
+      "still_differs": "15 bytes too long; the steps and calls agree, the form of the inlined inverse is not found yet",
+      "suspected_cause": "the math helpers of the original",
+      "best_similarity": 35.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

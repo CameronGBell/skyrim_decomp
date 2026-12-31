@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadFavorites9a3b70@@YAXPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 10107760,
+      "size": 608
+    },
+    "?LoadVariable637e10@@YAIPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 6520336,
+      "size": null
+    },
+    "?g_favoriteWeaponHandler_20bc698@@3U?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@A": {
+      "rva": 34326168,
+      "size": null
+    },
+    "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z": {
+      "rva": 13503696,
+      "size": null
+    },
+    "?Grow@BSTArrayHeapAllocator@@QEAA_NIIIII@Z": {
+      "rva": 13503824,
+      "size": null
+    },
+    "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z": {
+      "rva": 6519472,
+      "size": null
+    },
+    "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z": {
+      "rva": 1988704,
+      "size": null
+    },
+    "??_R0?AVTESObjectWEAP@@@8": {
+      "rva": 34469448,
+      "size": null
+    },
+    "??_R0?AVTESForm@@@8": {
+      "rva": 34454008,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?g_favoriteSpellHandler_20bc6b8@@3U?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@A": {
+      "rva": 34326200,
+      "size": null
+    },
+    "??_R0?AVMagicItem@@@8": {
+      "rva": 34454112,
+      "size": null
+    },
+    "?g_favoriteShoutHandler_20bc6d8@@3U?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@A": {
+      "rva": 34326232,
+      "size": null
+    },
+    "??_R0?AVTESShout@@@8": {
+      "rva": 34473368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadFavorites9a3b70@@YAXPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x9a3b70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadVariable637e10@@YAIPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x637e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_favoriteWeaponHandler_20bc698@@3U?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@A",
+        "rva": "0x20bc698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+        "rva": "0xce0cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Grow@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+        "rva": "0xce0d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "rva": "0x637ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESObjectWEAP@@@8",
+        "rva": "0x20df648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESForm@@@8",
+        "rva": "0x20db9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_favoriteSpellHandler_20bc6b8@@3U?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@A",
+        "rva": "0x20bc6b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVMagicItem@@@8",
+        "rva": "0x20dba60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_favoriteShoutHandler_20bc6d8@@3U?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@A",
+        "rva": "0x20bc6d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESShout@@@8",
+        "rva": "0x20e0598",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x623a00",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "removal of a save entry, 878 of 889 bytes: key by member stores, brace, constructor and named value",
+        "find as member, own function and functor, with and without start",
+        "own removal helper for one and for both lists; found flag with break",
+        "count cached and uncached; signed index; do-while behind an empty test"
+      ],
+      "still_differs": "the search loops in the shared array and map headers differ; with a find that reads the size on every step and a remove by value six lines are left",
+      "suspected_cause": "array search and hash map erase of the original differ from the merged headers BSTArray_ce0980.h and BSTHashMap_1200650.h",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

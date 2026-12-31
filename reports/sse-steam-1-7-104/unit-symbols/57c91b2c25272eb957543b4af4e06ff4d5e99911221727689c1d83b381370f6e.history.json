@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57c91b2c25272eb957543b4af4e06ff4d5e99911221727689c1d83b381370f6e.json",
+  "versions": [
+    {
+      "sha256": "57c91b2c25272eb957543b4af4e06ff4d5e99911221727689c1d83b381370f6e",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@41000000",
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?GetPathingLocation@AIProcess@@QEAA_NPEBVTESObjectREFR@@AEAVBSPathingLocation@@@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?HasNavMeshData@BSPathingLocation@@QEBA_NXZ",
+        "??0BSPathingLocation@@QEAA@AEBVNiPoint3@@AEBV0@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?MakePathingLocation@Pathing@@QEAA?AVBSPathingLocation@@PEBVTESObjectREFR@@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?GetWaterHeight@TESObjectREFR@@QEBAMXZ",
+        "??0FindTriangleForLocationWaterFilter@@QEAA@M@Z",
+        "?ResolveNavmeshAndTriangle@BSPathingLocation@@QEAA_NAEAVFindTriangleForLocationFilter@@@Z",
+        "?ResolveNavmeshAndTriangle@BSPathingLocation@@QEAA_NXZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1FindTriangleForLocationWaterFilter@@UEAA@XZ"
+      ]
+    }
+  ]
+}

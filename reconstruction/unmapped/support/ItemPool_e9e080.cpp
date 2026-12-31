@@ -7,7 +7,7 @@
 // CI hash: 0xe9e080 ??1ItemPool@@QEAA@XZ
 #include "ItemPool_e9e080.h"
 
-// Release cached items in reverse ownership order, restoring each bucket's target.
+// Releases the cached items, then the storage in reverse order of its members.
 ItemPool::~ItemPool()
 {
     Clear();

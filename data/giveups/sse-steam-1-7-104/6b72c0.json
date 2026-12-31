@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b72c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "loading ahead of the armor of an actor: the form that passes, with null tests of the armor list address, withdrawn by us",
+        "helper that takes the armor itself, for all calls and for the skin only",
+        "getter for the list; loops called without the helper"
+      ],
+      "still_differs": "matches only with null tests on the address of a member of an object that was read before, not offered as source",
+      "suspected_cause": "an inlined helper of the original that takes a pointer to the list",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

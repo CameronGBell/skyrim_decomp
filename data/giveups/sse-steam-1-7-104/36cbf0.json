@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x36cbf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the manager and shared visitor, memory and lock guards, a point constructor and bulk visitor initialization."
+      ],
+      "still_differs": "Equal size in one trial but manager and visitor base registers swapped and setup differs. The switch alignment shows only the prefix.",
+      "suspected_cause": "Visitor setup and guard lifetimes change allocation across the loop.",
+      "best_similarity": 30.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

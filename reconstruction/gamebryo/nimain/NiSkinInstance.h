@@ -1,12 +1,11 @@
 // Code origin: Local analysis and CommonLibSSE-NG type declarations. The stream write helpers are adapted from CharmedBaryon/CommonLibSSE-NG at b93280e, include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp (MIT).
-// Source exposure: mixed (community declarations and the contributor-owned pack; bases, sizes and slots are community hypotheses).
+// Source exposure: mixed (community declarations, the contributor-owned pack and the sources named in NiAVObject.h; bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinInstance, NiSkinInstance::~NiSkinInstance, NiSkinInstance::LoadBinary, NiSkinInstance::RegisterStreamables, NiSkinInstance::SaveBinary, NiSkinInstance::IsEqual, NiSkinInstance::Unk_25, NiSkinInstance::GetRTTI, NiSkinInstance::CreateClone, NiSkinInstance::LinkObject, NiSkinInstance::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinData, NiBinaryStream, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::write, NiBinaryStream::binary_write, NiStream::SaveLinkID, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, skinToWorldWorldToSkinMatrix, lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkinInstanceLock: STANDIN GUESS(low); stands for the community lock type REX::W32::CRITICAL_SECTION, initialized by the platform API
-// DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount: STANDIN GUESS(low); the documented Windows critical-section member names and sizes
+// BSCriticalSection: GUESS(low); the 0x28 Windows lock from bscore/BSCriticalSection_cea7e0.h
 // NiPoint3, NiMatrix3, NiTransform, BSStreamHeader, skinPartition, rootParentToSkin, boneData, bones, pad5C, header, nifMaxVersion, nifMaxUserDefinedVersion, inputFilePath, unk20C, unk20E, unk210, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there, pointer types are guesses
 // unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290: GUESS(low); NiStream storage the community types as containers, kept as plain words
 // Value, unk10, unk0C, outputCursor, writeCallback, elementByteCount, elementsToWrite, payloadBytes, widths, emittedBytes, length, widthCount, total, streamRef, comparedObject, cloneContext, linkTarget: GUESS(low)
@@ -16,30 +15,8 @@
 #pragma once
 
 #include <cstdint>
-#include "NiObject.h"
-
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][3];  // 00
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 rotate;     // 00
-    NiPoint3  translate;  // 24
-    float     scale;      // 30
-};
-static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
+#include "../../bscore/BSCriticalSection_cea7e0.h"
+#include "NiAVObject.h"
 
 class NiSkinPartition;
 class NiSkinData : public NiObject
@@ -143,36 +120,6 @@ public:
     NiBinaryStream* oStr;
 };
 
-struct SkinInstanceLock
-{
-    SkinInstanceLock() noexcept;
-    void* DebugInfo;            // 00
-    std::int32_t LockCount;     // 08
-    std::int32_t RecursionCount;  // 0C
-    void* OwningThread;         // 10
-    void* LockSemaphore;        // 18
-    std::uint64_t SpinCount;    // 20
-};
-static_assert(sizeof(SkinInstanceLock) == 0x28, "SkinInstanceLock size");
-
-// NiPointer, get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pointee: GUESS(low)
-template <class Value>
-class NiPointer
-{
-public:
-    NiPointer() noexcept : pointee(nullptr) {}
-    ~NiPointer() noexcept;
-
-    Value* get() const noexcept
-    {
-        return pointee;
-    }
-
-private:
-    Value* pointee;
-};
-
 class NiSkinInstance : public NiObject
 {
 public:
@@ -192,7 +139,7 @@ public:
     NiPointer<NiSkinData> skinData;
     NiPointer<NiObject> skinPartition;
     NiObject* rootParent;
-    NiObject** bones;
+    NiAVObject** bones;
     const void** boneWorldTransforms;
     std::uint32_t frameID{ UINT32_MAX };
     std::uint32_t numMatrices;
@@ -201,6 +148,21 @@ public:
     void* boneMatrices;
     void* prevBoneMatrices;
     void* skinToWorldWorldToSkinMatrix;
-    SkinInstanceLock lock;
+    BSCriticalSection lock;
 };
 static_assert(sizeof(NiSkinInstance) == 0x88, "NiSkinInstance size");
+
+// The placement constructor at 0xf0a690 inlines this initialization. The deleting destructor at 0xef6f50 calls the external complete destructor.
+// Start without bones, transforms or matrix buffers.
+inline NiSkinInstance::NiSkinInstance() :
+    rootParent(nullptr),
+    bones(nullptr),
+    boneWorldTransforms(nullptr),
+    numMatrices(0),
+    numRegisters(0),
+    allocatedSize(0),
+    boneMatrices(nullptr),
+    prevBoneMatrices(nullptr),
+    skinToWorldWorldToSkinMatrix(nullptr)
+{
+}

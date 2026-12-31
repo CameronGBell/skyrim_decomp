@@ -4,7 +4,8 @@
 // 0xf61da0 Func00a3cd40_cls::Func00a3cd40
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:159
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:165
-// Adapted helpers: Write, GetWriter
+// Write, GetWriter: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); for the draft of this unit
+// Func00a3cd40_cls::Func00a3cd40: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); body only, the name is a placeholder
 // 0xf61ff0 NiColorData::SetKeys
 // CI hash: 0xf61ff0 ?SetKeys@NiColorData@@QEAAXPEAUNiColorKey@@IH@Z
 #include "NiColorData_f61da0.h"

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ec012c9220951480ba76057af6bddeb65dd82424de98c337b1641d8c3d7a909.json",
+  "versions": [
+    {
+      "sha256": "9ec012c9220951480ba76057af6bddeb65dd82424de98c337b1641d8c3d7a909",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__ImageBase",
+        "?Functionc612a0@Objc612a0@@QEAAPEAVhkDataArrayImpl@@HPEAUTypec612a0@@HH@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??_7ArrayOfTuplesImplementation@@6B@",
+        "??_7?$Scalarc612a0@E@@6B@",
+        "??_7Integersc612a0@@6B@",
+        "??_7?$Scalarc612a0@M@@6B@",
+        "??_7Vectorsc612a0@@6B@",
+        "??0Pointersc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@@Z",
+        "??0Recordsc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@H@Z",
+        "??_7?$Scalarc612a0@PEBD@@6B@"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, from BSStringT::Set in the merged bscore/BSStringT_10d710.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_6_f5.cpp:33 resembles BSString::~BSString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00600000_o2.cpp:34356 resembles BSString::~BSString (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00bc0000_o2.cpp:14621 resembles BSString::c_str (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor, PlayerCharacter, TESForm, TESObjectREFR, BSScript::IVirtualMachine: EXE_RTTI STANDIN; partial views, only what the code uses is declared
 // Actor::EquipItem: CRASHLOGGER_PDB(59818@2026.10.24); the name of the Papyrus native
@@ -15,6 +17,8 @@
 // InventoryEntryData::~InventoryEntryData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB calls the destructor InventoryEntryData::Free
 // InventoryEntryData::GetCountDelta: GUESS(low); as in the merged unit skyrim/ai/combat/CombatInventory824850.h
 // ExtraDataList::Function1604f0, a_set: GUESS(low); as in the merged unit skyrim_shared/extradata/ExtraDataList_1604f0.h; presumably marks the item as one that cannot be taken off
+// ExtraDataList::HasExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_type: GUESS(low); the name follows the merged skyrim_shared/extradata/ExtraDataList_2410c0.h
 // InventoryChanges::Function23cb30: GUESS(low); returns a new inventory entry for the item, which the caller deletes, or null
 // InventoryChanges::Function22c310: GUESS(low); changes the carried count of an item
 // PlayerCharacter::Function7481c0, a_extraList, a_form, a_text, a_sound, a_cancelIfAlreadyQueued, a_format, a_other, a_eitherHand, a_leftHand: GUESS(low)
@@ -179,6 +183,7 @@ public:
     void              Function1604f0(bool a_set);  // callee at 0x1604f0
     bool              IsWorn(bool a_eitherHand, bool a_leftHand) const;  // callee at 0x164630
     InventoryChanges* GetInventoryChanges();  // callee at 0x164c20
+    bool              HasExtraData(std::uint32_t a_type) const;  // callee at 0x2410c0
 };
 
 class TESForm

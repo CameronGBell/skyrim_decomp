@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@37800080": {
+      "rva": 25383080,
+      "size": null
+    },
+    "?Function65ca50@Main@@QEAAXXZ": {
+      "rva": 6670928,
+      "size": 895
+    },
+    "?g_prefSettingDefault18a6e14@@3MB": {
+      "rva": 25849364,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?fMouseHeadingSensitivityMax_20bc920@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326816,
+      "size": null
+    },
+    "?fMouseHeadingSensitivityMin_20bc908@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326792,
+      "size": null
+    },
+    "?fGamepadHeadingSensitivityMax_20bc950@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326864,
+      "size": null
+    },
+    "?fGamepadHeadingSensitivityMin_20bc938@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326840,
+      "size": null
+    },
+    "?g_prefSetting20b83c8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34309064,
+      "size": null
+    },
+    "?g_defaultValue_18a6e1c@@3MB": {
+      "rva": 25849372,
+      "size": null
+    },
+    "?g_defaultValue_18a6e18@@3MB": {
+      "rva": 25849368,
+      "size": null
+    },
+    "?fMouseHeadingSensitivity_20b8470@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34309232,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e20@@3MB": {
+      "rva": 25849376,
+      "size": null
+    },
+    "?fGamepadHeadingSensitivity_20b8410@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34309136,
+      "size": null
+    },
+    "?g_prefSetting20b83b0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34309040,
+      "size": null
+    },
+    "?Functioncee6e0@@YAX_N@Z": {
+      "rva": 13559520,
+      "size": null
+    },
+    "?g_defaultValue_18a6e30@@3MB": {
+      "rva": 25849392,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?iDifficulty_20b7270@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34304624,
+      "size": null
+    },
+    "?Function754640@PlayerCharacter@@QEAAXH@Z": {
+      "rva": 7685696,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e34@@3MB": {
+      "rva": 25849396,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e38@@3MB": {
+      "rva": 25849400,
+      "size": null
+    },
+    "?g_prefSetting20bc770@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326384,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e3c@@3MB": {
+      "rva": 25849404,
+      "size": null
+    },
+    "?g_prefSetting20bc788@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326408,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e40@@3MB": {
+      "rva": 25849408,
+      "size": null
+    },
+    "?g_prefSetting20bc7a0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326432,
+      "size": null
+    },
+    "?g_prefSettingDefault18a6e44@@3MB": {
+      "rva": 25849412,
+      "size": null
+    },
+    "__real@40c00000": {
+      "rva": 28687988,
+      "size": null
+    },
+    "?g_prefSetting20bc7b8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326456,
+      "size": null
+    },
+    "?g_defaultValue_18a6e48@@3MB": {
+      "rva": 25849416,
+      "size": null
+    },
+    "?g_defaultValue_18a6e54@@3MB": {
+      "rva": 25849428,
+      "size": null
+    },
+    "?g_prefSetting20bc7d0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326480,
+      "size": null
+    },
+    "?fAutosaveEveryXMins_20b5450@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34296912,
+      "size": null
+    },
+    "?fHUDOpacity_20bc818@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326552,
+      "size": null
+    },
+    "?QueueHUDSetDisplayInfo@@YAXXZ": {
+      "rva": 9658704,
+      "size": null
+    },
+    "?fActorLODMax_20bc8a8@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326696,
+      "size": null
+    },
+    "?fActorLODMin_20bc890@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326672,
+      "size": null
+    },
+    "?fItemLODMax_20bc878@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326648,
+      "size": null
+    },
+    "?fItemLODMin_20bc860@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326624,
+      "size": null
+    },
+    "?fObjectLODMax_20bc848@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326600,
+      "size": null
+    },
+    "?fObjectLODMin_20bc830@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326576,
+      "size": null
+    },
+    "?g_defaultValue_18a6e58@@3MB": {
+      "rva": 25849432,
+      "size": null
+    },
+    "?g_defaultValue_18a6e5c@@3MB": {
+      "rva": 25849436,
+      "size": null
+    },
+    "?g_defaultValue_18a6e60@@3MB": {
+      "rva": 25849440,
+      "size": null
+    },
+    "?fLODFadeOutMultActors_2077bf8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34044920,
+      "size": null
+    },
+    "?fGrassMaxStartFadeDistance_20793c8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34051016,
+      "size": null
+    },
+    "?fGrassMinStartFadeDistance_20793b0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34050992,
+      "size": null
+    },
+    "?fLODFadeOutMultItems_2077c10@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34044944,
+      "size": null
+    },
+    "?fLODFadeOutMultObjects_2077c28@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34044968,
+      "size": null
+    },
+    "?g_defaultValue_18a6e64@@3MB": {
+      "rva": 25849444,
+      "size": null
+    },
+    "?fGrassStartFadeDistance_20793e0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34051040,
+      "size": null
+    },
+    "update_bounding_box_globals_1aa300": {
+      "rva": 1745664,
+      "size": null
+    },
+    "?fGammaMax_20bc800@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326528,
+      "size": null
+    },
+    "?fGammaMin_20bc7e8@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326504,
+      "size": null
+    },
+    "?g_defaultValue_18a6e68@@3MB": {
+      "rva": 25849448,
+      "size": null
+    },
+    "?g_defaultValue_18a6e50@@3MB": {
+      "rva": 25849424,
+      "size": null
+    },
+    "?fGamma_20d0340@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34407232,
+      "size": null
+    },
+    "?bCrosshairEnabled_20bc8c0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34326720,
+      "size": null
+    },
+    "?QueueHUDSetCrosshairEnabled@@YAXXZ": {
+      "rva": 9657376,
+      "size": null
+    },
+    "?g_defaultValue_18a6e6c@@3MB": {
+      "rva": 25849452,
+      "size": null
+    },
+    "?g_subtitleManager21a05b0@@3PEAVSubtitleManager@@EA": {
+      "rva": 35259824,
+      "size": null
+    },
+    "?SetShowDialogueSubtitles9844e0@SubtitleManager@@QEAAX_N@Z": {
+      "rva": 9979104,
+      "size": null
+    },
+    "?g_defaultValue_18a6e70@@3MB": {
+      "rva": 25849456,
+      "size": null
+    },
+    "?SetShowGeneralSubtitles9844d0@SubtitleManager@@QEAAX_N@Z": {
+      "rva": 9979088,
+      "size": null
+    },
+    "?g_setting20bc8f0@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326768,
+      "size": null
+    },
+    "?g_setting20bc8d8@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34326744,
+      "size": null
+    },
+    "?g_defaultValue_18a6e78@@3MB": {
+      "rva": 25849464,
+      "size": null
+    },
+    "?g_defaultValue_18a6e74@@3MB": {
+      "rva": 25849460,
+      "size": null
+    },
+    "?g_prefSetting20d8fa8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34443176,
+      "size": null
+    },
+    "?g_dynamicDOFBlurMultiplier_34364e4@@3MA": {
+      "rva": 54748388,
+      "size": null
+    },
+    "?GetSingleton@BSAudioManager@@SAPEAV1@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?NotifyVolumeChanged@BSAudioManager@@QEAAXXZ": {
+      "rva": 13438384,
+      "size": null
+    },
+    "?GetMasterVolumeSetting@@YAPEAV?$SettingT@VINIPrefSettingCollection@@@@XZ": {
+      "rva": 6201184,
+      "size": null
+    },
+    "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "??0SoundCategoryHandle@@QEAA@PEAVBSISoundCategory@@@Z": {
+      "rva": 13453536,
+      "size": null
+    },
+    "?SetVolumecd4ac0@SoundCategoryHandle@@QEAAXM@Z": {
+      "rva": 13454016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@37800080",
+        "rva": "0x18350a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function65ca50@Main@@QEAAXXZ",
+        "rva": "0x65ca50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e14@@3MB",
+        "rva": "0x18a6e14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fMouseHeadingSensitivityMax_20bc920@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fMouseHeadingSensitivityMin_20bc908@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGamepadHeadingSensitivityMax_20bc950@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGamepadHeadingSensitivityMin_20bc938@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc938",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20b83c8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b83c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e1c@@3MB",
+        "rva": "0x18a6e1c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e18@@3MB",
+        "rva": "0x18a6e18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fMouseHeadingSensitivity_20b8470@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b8470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e20@@3MB",
+        "rva": "0x18a6e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGamepadHeadingSensitivity_20b8410@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b8410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20b83b0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b83b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncee6e0@@YAX_N@Z",
+        "rva": "0xcee6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e30@@3MB",
+        "rva": "0x18a6e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?iDifficulty_20b7270@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b7270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function754640@PlayerCharacter@@QEAAXH@Z",
+        "rva": "0x754640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e34@@3MB",
+        "rva": "0x18a6e34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e38@@3MB",
+        "rva": "0x18a6e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20bc770@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e3c@@3MB",
+        "rva": "0x18a6e3c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20bc788@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e40@@3MB",
+        "rva": "0x18a6e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20bc7a0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSettingDefault18a6e44@@3MB",
+        "rva": "0x18a6e44",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c00000",
+        "rva": "0x1b5be74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20bc7b8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc7b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e48@@3MB",
+        "rva": "0x18a6e48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e54@@3MB",
+        "rva": "0x18a6e54",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20bc7d0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fAutosaveEveryXMins_20b5450@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20b5450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fHUDOpacity_20bc818@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueHUDSetDisplayInfo@@YAXXZ",
+        "rva": "0x936150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fActorLODMax_20bc8a8@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc8a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fActorLODMin_20bc890@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fItemLODMax_20bc878@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fItemLODMin_20bc860@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fObjectLODMax_20bc848@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc848",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fObjectLODMin_20bc830@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e58@@3MB",
+        "rva": "0x18a6e58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e5c@@3MB",
+        "rva": "0x18a6e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e60@@3MB",
+        "rva": "0x18a6e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fLODFadeOutMultActors_2077bf8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x2077bf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGrassMaxStartFadeDistance_20793c8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20793c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGrassMinStartFadeDistance_20793b0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20793b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fLODFadeOutMultItems_2077c10@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x2077c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fLODFadeOutMultObjects_2077c28@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x2077c28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e64@@3MB",
+        "rva": "0x18a6e64",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGrassStartFadeDistance_20793e0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20793e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "update_bounding_box_globals_1aa300",
+        "rva": "0x1aa300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGammaMax_20bc800@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGammaMin_20bc7e8@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc7e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e68@@3MB",
+        "rva": "0x18a6e68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e50@@3MB",
+        "rva": "0x18a6e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGamma_20d0340@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20d0340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?bCrosshairEnabled_20bc8c0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20bc8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueHUDSetCrosshairEnabled@@YAXXZ",
+        "rva": "0x935c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e6c@@3MB",
+        "rva": "0x18a6e6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_subtitleManager21a05b0@@3PEAVSubtitleManager@@EA",
+        "rva": "0x21a05b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetShowDialogueSubtitles9844e0@SubtitleManager@@QEAAX_N@Z",
+        "rva": "0x9844e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e70@@3MB",
+        "rva": "0x18a6e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetShowGeneralSubtitles9844d0@SubtitleManager@@QEAAX_N@Z",
+        "rva": "0x9844d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc8f0@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc8d8@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bc8d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e78@@3MB",
+        "rva": "0x18a6e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultValue_18a6e74@@3MB",
+        "rva": "0x18a6e74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefSetting20d8fa8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20d8fa8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicDOFBlurMultiplier_34364e4@@3MA",
+        "rva": "0x34364e4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyVolumeChanged@BSAudioManager@@QEAAXXZ",
+        "rva": "0xcd0db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMasterVolumeSetting@@YAPEAV?$SettingT@VINIPrefSettingCollection@@@@XZ",
+        "rva": "0x5e9f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SoundCategoryHandle@@QEAA@PEAVBSISoundCategory@@@Z",
+        "rva": "0xcd48e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVolumecd4ac0@SoundCategoryHandle@@QEAAXM@Z",
+        "rva": "0xcd4ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

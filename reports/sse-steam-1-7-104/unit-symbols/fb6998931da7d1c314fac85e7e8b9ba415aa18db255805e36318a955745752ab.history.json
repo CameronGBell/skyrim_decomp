@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb6998931da7d1c314fac85e7e8b9ba415aa18db255805e36318a955745752ab.json",
+  "versions": [
+    {
+      "sha256": "fb6998931da7d1c314fac85e7e8b9ba415aa18db255805e36318a955745752ab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function26b820@TESEffectShader@@QEAAPEAVBSParticleShaderProperty@@PEAX0_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSParticleShaderProperty@@QEAA@XZ",
+        "??0BSDynamicTriShape@@QEAA@XZ",
+        "??_7BSParticleShaderGeometry@@6B@",
+        "?g_particleShaderNode31a5468@@3V?$NiPointer@VNiNode@@@@A",
+        "??0NiNode@@QEAA@G@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "??0NiObjectNET@@QEAA@XZ",
+        "??_7NiAlphaProperty@@6B@",
+        "?Function26bb70@TESEffectShader@@QEAAXPEAVBSParticleShaderProperty@@PEAVNiAlphaProperty@@PEAX2@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

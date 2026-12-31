@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a9d08af63ccf3db3777a1cf9a5cb069563eba4c8a9e5e0b3e7a6e9906a88a02.json",
+  "versions": [
+    {
+      "sha256": "3a9d08af63ccf3db3777a1cf9a5cb069563eba4c8a9e5e0b3e7a6e9906a88a02",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__real@3f800000",
+        "__real@3f000000",
+        "__real@437f0000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3bfe40@TESNPC@@QEAAXAEAVNiColor@@PEBVTintMask@@_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function73f650@TintMaskLists@@QEAAPEAV?$BSTArray@PEAVTintMask@@@@XZ",
+        "?Function3c9d00@@YA_NAEBV?$BSTArray@PEAVTintMask@@@@AEAV1@@Z",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@PEAVTintMask@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

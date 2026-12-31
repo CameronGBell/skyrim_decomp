@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "6 forms of the rectangle copy; lower than the earlier record"
+      ],
+      "still_differs": "how the rectangle is copied",
+      "suspected_cause": "the rectangle class of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

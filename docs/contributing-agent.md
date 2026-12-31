@@ -86,7 +86,8 @@ you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks th
 `tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
 until the bot merges, and is not a contributor check. Do not move an existing
 member or change a matched function's code: either fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it.
+ships in the same PR as the units that use it; the bot refuses a PR whose changed files hold no unit
+(`.cpp`) of their own, even when accepted units include the header.
 
 The recorded symbol of a matched function may change in three ways only, and the PR description has to
 name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type

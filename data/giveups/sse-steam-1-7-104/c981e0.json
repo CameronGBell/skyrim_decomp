@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc981e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "10 forms: 6 statement orders and 4 forms of the end"
+      ],
+      "still_differs": "the order of the whole calculation",
+      "suspected_cause": "the vector class of the original",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc7750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared vertex collector and triangle append with list and strip handling, then varied reporting and loop exits."
+      ],
+      "still_differs": "326/626. Material stays in a register across the append and the inner index handling differs.",
+      "suspected_cause": "The two index formats probably share a templated reader.",
+      "best_similarity": 52.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

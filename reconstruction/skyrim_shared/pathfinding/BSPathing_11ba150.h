@@ -27,6 +27,7 @@
 // NavmeshSearchTriangleFlagFilter, FlagFilters, NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter, BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, BSNavmeshFlagFilters, FlagCostsA, uiMustHaveFlags, uiCantHaveFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetPotentialNavMeshInfoForLocation, GetAllLoadedNavmeshes1, GetAllLoadedNavmeshes2, a_retNavMeshes, a_navMeshOut, a_cell, BSTScrapHashMap: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in Pathing.h
+// BSPathingLocation::IsReachable: GUESS(low); as in skyrim/ai/combat/CombatPath.h
 // PlainHeapArray, clear, PlainSmallArray, OwningSmallArray, Free, AvoidNodesPointer, Acquire, Release, NavmeshReadLock, Empty, RemoveRange: GUESS(low); helpers named here
 // RemoveElements_ce0980: CRASHLOGGER_PDB(59818@2026.10.24); the name there is BSTArray::RemoveElements
 // ComputeApproximatePathingDistance, GetEdgeVertices, BSNavmeshMath, LineSegmentToLine2DIntersection, BuildNodePath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling hands the results out through pointers
@@ -76,6 +77,7 @@ public:
 
     // guess: tells whether the location is one a path can start or end at.
     bool Function11b7580() const;  // callee at 0x11b7580
+    bool IsReachable() const;      // callee at 0x11b70b0
 
     // Hands out the loaded navmesh and the triangle; false when there is none.
     bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navMeshOut, std::uint16_t& a_triangleOut) const;  // callee at 0x11b6f20
@@ -175,13 +177,8 @@ private:
         }
     }
 
-    // The last holder deletes the array.
-    void Release(BSPathingAvoidNodeArray* a_nodes)  // also at 0x4ee980
-    {
-        if (a_nodes && a_nodes->DecRef() == 0) {
-            delete a_nodes;
-        }
-    }
+    // The last holder deletes the array. The body stands in BSPathing_11ba150.cpp, whose function expands it; the image calls it at 0x4ee980 elsewhere.
+    void Release(BSPathingAvoidNodeArray* a_nodes);  // callee at 0x4ee980
 
     BSPathingAvoidNodeArray* nodes;  // 00
 };
@@ -493,7 +490,14 @@ struct BSNavmeshMath
 {
     // Gives the point where a line through two points crosses a segment; false when they do not meet.
     static bool LineSegmentToLine2DIntersection(const NiPoint3& a_segmentStart, const NiPoint3& a_segmentEnd, const NiPoint3& a_from, const NiPoint3& a_to,
-        NiPoint3& a_hitOut);  // callee at 0x11fb1a0
+        NiPoint3* a_hitOut);  // compared: 0x11fb1a0
+
+    // Path distance queries always ask for the crossing point.
+    static bool LineSegmentToLine2DIntersection(const NiPoint3& a_segmentStart, const NiPoint3& a_segmentEnd, const NiPoint3& a_from, const NiPoint3& a_to,
+        NiPoint3& a_hitOut)
+    {
+        return LineSegmentToLine2DIntersection(a_segmentStart, a_segmentEnd, a_from, a_to, &a_hitOut);
+    }
 };
 
 // Moves the elements behind a removed range down over it.

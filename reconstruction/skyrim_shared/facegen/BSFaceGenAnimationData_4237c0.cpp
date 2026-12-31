@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4237c0 BSFaceGenAnimationData::BSFaceGenAnimationData
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:1224
 // Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0)
+// BSFaceGenAnimationData::BSFaceGenAnimationData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #include "BSFaceGenAnimationData_4237c0.h"
 
 // A number from the shared generator, up to the limit.

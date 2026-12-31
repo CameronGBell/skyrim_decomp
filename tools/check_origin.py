@@ -47,12 +47,14 @@ HEAD and this tool's parser version, so later runs take about a second.
 """
 import argparse
 import difflib
+import functools
 import hashlib
 import json
 from line_numbers import line_numbers
 from local_paths import local_dir, local_path
 from pathlib import Path
 import re
+from scoped_memo import memoized
 import subprocess
 import sys
 from fo4_private import GAME_DIRS
@@ -351,6 +353,15 @@ def head_of(path):
     return out.stdout.strip() if out.returncode == 0 else None
 
 
+@functools.lru_cache(maxsize=512)
+def _source_functions(repo, text):
+    """Concurrent scans can share a parse only for the same source text and parser."""
+    if repo == 'fo4-private':
+        from sibling_cpp import functions as qualified_functions
+        return qualified_functions(clean(text))
+    return functions(clean(text))
+
+
 class Clone:
     """Function bodies of one pinned clone, indexed by (class, name)."""
 
@@ -382,18 +393,12 @@ class Clone:
             rel = path.relative_to(self.path).as_posix()
             if self.repo == 'fo4-private' and path.resolve() != self.path.resolve() / rel:
                 continue
-            for n, f in enumerate(self.functions(clean(path.read_text(errors='replace')))):
+            for n, f in enumerate(_source_functions(self.repo, path.read_text(errors='replace'))):
                 index.setdefault((f['class'] or '', f['name']), []).append([rel, n, f['line']])
         if cache is not None and self.head:
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps({' '.join(k): v for k, v in index.items()}))
         return index
-
-    def functions(self, text):
-        if self.repo == 'fo4-private':
-            from sibling_cpp import functions as qualified_functions
-            return qualified_functions(text)
-        return functions(text)
 
     def bodies(self, cls, name):
         for rel, n, line in self.index.get((cls or '', name), []):
@@ -402,7 +407,7 @@ class Clone:
                 if not allowed_path(rel) or (self.path / rel).resolve() != self.path.resolve() / rel:
                     continue
             if rel not in self._texts:
-                self._texts[rel] = self.functions(clean((self.path / rel).read_text(errors='replace')))
+                self._texts[rel] = _source_functions(self.repo, (self.path / rel).read_text(errors='replace'))
             fns = self._texts[rel]
             if n < len(fns) and fns[n]['name'] == name:
                 yield rel, line, normalise(fns[n]['body'], fns[n]['params'])
@@ -538,11 +543,20 @@ def check_unit(files, clones, threshold=DEFAULT_THRESHOLD, root=ROOT):
     """[{function, line, file, repo, path, upstream_line, similarity, trivial, short_helper, declared,
     not_opened}], best match per (unit function, repo) at or above the threshold."""
     root = Path(root)
-    texts = [Path(f).read_text() for f in files]
+    texts = tuple(Path(f).read_text() for f in files)
+    names = tuple(Path(f).relative_to(root).as_posix() if Path(f).is_relative_to(root) else str(f) for f in files)
+    if not isinstance(clones, (list, tuple)):
+        return _unit_hits(names, texts, clones, threshold)
+    # Base and head often contain the same unit. Its declarations depend on both files, including comments.
+    key = (check_unit, names, texts, tuple(clones), threshold)
+    hits = memoized(key, lambda: _unit_hits(names, texts, clones, threshold))
+    return [hit.copy() for hit in hits]
+
+
+def _unit_hits(names, texts, clones, threshold):
     header = '\n'.join(leading_comment(text) for text in texts)
     hits = []
-    for f, text in zip(files, texts):
-        rel = Path(f).relative_to(root).as_posix() if Path(f).is_relative_to(root) else str(f)
+    for rel, text in zip(names, texts):
         for fn in functions(clean(text)):
             ours = normalise(fn['body'], fn['params'])
             label = f'{fn["class"]}::{fn["name"]}' if fn['class'] else fn['name']

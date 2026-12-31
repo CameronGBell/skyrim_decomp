@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4062b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared handle lookup and vector math for both the adjusted frame and the parent fallback."
+      ],
+      "still_differs": "88/758 best. The save area and the vector conversion and dot product sequences differ.",
+      "suspected_cause": "The compiler keeps vector lanes live across loads instead of materializing a converted point.",
+      "best_similarity": 11.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c336bc5ca5eb08aa8b66e836b8c7b935f3cce8ec163457e4fad5a2c092bc560.json",
+  "versions": [
+    {
+      "sha256": "8c336bc5ca5eb08aa8b66e836b8c7b935f3cce8ec163457e4fad5a2c092bc560",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function594ef0@Obj594ef0@@QEAAXURequest594ef0@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_store21a36f8@@3PEAUStore594ef0@@EA",
+        "?Load@Store594ef0@@QEAAXAEAV?$ContentArray5b5ff0@UEntry594ef0@@@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?Valid@@YA_NUId594ef0@@@Z",
+        "?Legacy@@YA_NAEBUId594ef0@@@Z",
+        "?g_client32049c0@@3PEAUClient594ef0@@EA",
+        "?Send@Client594ef0@@QEAA_JIPEBD_N@Z",
+        "??0NumberedText@BSPlatform@@QEAA@AEBU01@@Z",
+        "?SetNumber@Client594ef0@@QEAAX_JI@Z",
+        "?SetText@Client594ef0@@QEAAX_JPEBD@Z",
+        "??1Tag594ef0@@QEAA@XZ",
+        "??1Id594ef0@@QEAA@XZ",
+        "?Complete@@YAXIAEAV?$ContentArray5b5ff0@VBSUserContent@BSPlatform@@@@I_N@Z",
+        "?FreeBlock@@YAXPEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "??1Request594ef0@@QEAA@XZ",
+        "??1?$ContentArray5b5ff0@UEntry594ef0@@@@QEAA@XZ",
+        "??1?$ContentArray5b5ff0@VBSUserContent@BSPlatform@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/626a573f4fbc5a04a6c84314df505f70669dd93e17bbeb3339deb9bea4086e59.json",
+  "versions": [
+    {
+      "sha256": "626a573f4fbc5a04a6c84314df505f70669dd93e17bbeb3339deb9bea4086e59",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateNearbyMapMarkers@PlayerCharacter@@QEAAXXZ",
+        "?g_mapMarkerLock3244cf0@@3VBSSpinLock@@A",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?g_mapMarkerBudget20b7218@@3MA",
+        "?g_markerTimer3245308@@3UBudgetTimer@@A",
+        "?QueryPerformanceCounterTicks@@YA_JXZ",
+        "?g_tickScale20ccad4@@3MA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetMapMarkerData301120@@YAPEAVMapMarkerData@@PEAVTESObjectREFR@@@Z",
+        "?GetRadius@TESObjectREFR@@QEBAMXZ",
+        "?GetVisible@MapMarkerData@@QEBA_NXZ",
+        "?GetCanTravelTo@MapMarkerData@@QEBA_NXZ",
+        "?GetLocationName@MapMarkerData@@QEBAPEBDXZ",
+        "?ShowLocationName@SendHUDMessage@@SAXPEBD@Z",
+        "?SetVisible@MapMarkerData@@QEAAX_N@Z",
+        "?SetCanTravelTo@MapMarkerData@@QEAAX_N@Z",
+        "?GetType@MapMarkerData@@QEBAIXZ",
+        "?ShowLocationDiscovery936680@@YAXPEBDI@Z",
+        "?GetEventSource@LocationDiscovery@@SAPEAV?$BSTEventSource@UEvent@LocationDiscovery@@@@XZ",
+        "?Notify@?$BSTEventSource@UEvent@LocationDiscovery@@@@QEAAXPEBUEvent@LocationDiscovery@@@Z",
+        "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

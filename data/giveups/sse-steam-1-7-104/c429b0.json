@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc429b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried direct indexing, an indexing operator, typed transfers and the newer compiler."
+      ],
+      "still_differs": "478/569. Two nested loop counters trade registers, changing alignment.",
+      "suspected_cause": "Register allocation may depend on the stream transfer wrapper.",
+      "best_similarity": 84.01,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

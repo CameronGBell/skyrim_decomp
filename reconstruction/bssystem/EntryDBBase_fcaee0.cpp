@@ -5,25 +5,17 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfcaee0 BSResource::Functionfcaee0
 // 0xbc7900 BSResource::Functionbc7900
-// Adapted bodies: both functions from Functionfcb6b0 of the merged unmapped/support/FreeFunction_fcb6b0.cpp
+// Adapted bodies: both functions from Functionfcb6b0 of the merged unmapped/support/FreeFunction_fcb6b0.cpp, through RequestEntry in the header.
 #include "EntryDBBase_fcaee0.h"
 
 // Gets the entry of a file and hands it on; tells when there is no such file.
 BSResource::ErrorCode BSResource::Functionfcaee0(EntryDBBase<Traits20b450>* a_database, void* a_target, const ID& a_name, void* a_data, bool a_create, void* a_extra)
 {
-    Entry<Traits20b450>* entry = nullptr;
-    if (a_database->Acquire(a_name, entry, a_create)) {
-        return Function20b970(a_database, a_target, entry, a_data, a_extra);
-    }
-    return ErrorCode::kNotExist;
+    return RequestEntry(a_database, a_target, a_name, a_data, a_create, a_extra, Function20b970);
 }
 
 // Gets the entry of a file and hands it on; tells when there is no such file.
 BSResource::ErrorCode BSResource::Functionbc7900(EntryDBBase<Traitsbc70d0>* a_database, void* a_target, const ID& a_name, void* a_data, bool a_create, void* a_extra)
 {
-    Entry<Traitsbc70d0>* entry = nullptr;
-    if (a_database->Acquire(a_name, entry, a_create)) {
-        return Functionbc7980(a_database, a_target, entry, a_data, a_extra);
-    }
-    return ErrorCode::kNotExist;
+    return RequestEntry(a_database, a_target, a_name, a_data, a_create, a_extra, Functionbc7980);
 }

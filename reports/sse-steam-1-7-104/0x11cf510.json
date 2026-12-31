@@ -1,0 +1,244 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "bdf377e67324abdec23c3461d6424de61afa32b1d83b9b2a93f9bf3393e4491d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSIntrusiveRefCounted.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTArray_3ac6e0.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.cpp",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0ee0.h",
+          "reconstruction/unmapped/represented/BSTArrayReserve.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3c2c8612e511b9dcbf7db00c54492b1756825f8f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "659e6f6b626175f813c028849258aabe8550ccce",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "f4b86f79cfa287f17f60f2bd20902a3633aacbd7254d56b61f82d01b60ece344",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "fd4f0847be9bcaf2efaf494b1dd4ef17ac3d26cc99f56a1b3c992e581c146341",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52997327779,
+    "rva": "0x11cf510",
+    "schema": 2,
+    "source_sha256": "2c7d40644d8fed792f0ecbb55affd9a56b0d51b8526f5faee83958d731d9b66e",
+    "status": "pass",
+    "symbols": [
+      "?StopMoving@MovementAgentPathFollowerStandard@@UEAA?AW4STOP_MOVING_RESULT@IMovementSetPathFollowing@@W4STOP_MOVING_PREFERENCE@3@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "f4b86f79cfa287f17f60f2bd20902a3633aacbd7254d56b61f82d01b60ece344",
+      "normalized_sha256": "fd4f0847be9bcaf2efaf494b1dd4ef17ac3d26cc99f56a1b3c992e581c146341",
+      "rva": 18674960,
+      "size": 797
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x11cf510",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "88373b76bd883389b6b4968bfd0ea0d0383314c0e18a9dd22541e390eb9ef9eb",
+          "code_sections": 4,
+          "object_sha256": "bdf377e67324abdec23c3461d6424de61afa32b1d83b9b2a93f9bf3393e4491d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 64,
+          "code_bytes_exact": 733,
+          "code_bytes_total": 797,
+          "eh": {
+            "bytes": 168,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 17,
+            "ref_fields": 17,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 7,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 12,
+          "funclet_bytes_exact": 24,
+          "funclet_bytes_total": 36,
+          "funclet_end_evidence": {
+            "compared-code": 2,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              24101171,
+              12
+            ],
+            [
+              24101183,
+              12
+            ],
+            [
+              24101195,
+              12
+            ]
+          ],
+          "funclet_sections": 3,
+          "relocations_by_type": {
+            "REL32": 19
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18674960,
+          "size": 797,
+          "symbol": "?StopMoving@MovementAgentPathFollowerStandard@@UEAA?AW4STOP_MOVING_RESULT@IMovementSetPathFollowing@@W4STOP_MOVING_PREFERENCE@3@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.cpp",
+          "source_revision": "2c7d40644d8fed792f0ecbb55affd9a56b0d51b8526f5faee83958d731d9b66e"
+        },
+        "symbol_map_sha256": "dbe5ffa13e3545b19639f01f0f42927e2814cef61181358aa0a3101aa0b3390a",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x11cf510"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.cpp",
+    "digest": "2c7d40644d8fed792f0ecbb55affd9a56b0d51b8526f5faee83958d731d9b66e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSIntrusiveRefCounted.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTArray_3ac6e0.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.cpp",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cf510.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0ee0.h",
+      "reconstruction/unmapped/represented/BSTArrayReserve.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/dbe5ffa13e3545b19639f01f0f42927e2814cef61181358aa0a3101aa0b3390a.json",
+    "sha256": "dbe5ffa13e3545b19639f01f0f42927e2814cef61181358aa0a3101aa0b3390a"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

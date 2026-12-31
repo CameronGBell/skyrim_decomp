@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "33355b73dea5013f69465ef9f00cd5d82ba44e0d11b4561bffa54688ee43b22b",
+        "object_sha256": "a9d13b1a938172c6465588a6c06eb72a8a3c055b98b3d2260b6c20b1b2fc7ffc",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bshavok/NiAVObject_1054aa0.h",
@@ -47,7 +48,11 @@
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
           "reconstruction/gamebryo/nimain/NiQuatTransform.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+          "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/NiPointer.h"
         ]
@@ -55,7 +60,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +71,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +84,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52925747793,
+    "run_id": 53010932373,
     "rva": "0x4b87d0",
     "schema": 2,
-    "source_sha256": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d",
+    "source_sha256": "bf21929f17423008280efc050d77b9bd91086fdb2c4578a2999c100c0333d484",
     "status": "pass",
     "symbols": [
       "?AddObjectWithVelocity@PhysicsWorldHandler@@UEAAXPEAVNiAVObject@@AEBVNiPoint3@@1@Z"
@@ -118,7 +123,7 @@
         "candidate": {
           "code_section_sha256": "087bbe4502e3390ac13d76837f3e37e77fa35c55bd42d91fb6538cf67756b73e",
           "code_sections": 1,
-          "object_sha256": "33355b73dea5013f69465ef9f00cd5d82ba44e0d11b4561bffa54688ee43b22b"
+          "object_sha256": "a9d13b1a938172c6465588a6c06eb72a8a3c055b98b3d2260b6c20b1b2fc7ffc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/PhysicsWorldHandler_4b87d0.cpp",
-          "source_revision": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d"
+          "source_revision": "bf21929f17423008280efc050d77b9bd91086fdb2c4578a2999c100c0333d484"
         },
         "symbol_map_sha256": "1df7810894532a992d94a422fd2096473a87ef9bda1abd9113b8b85d7a2b2ef4",
         "target": {
@@ -195,9 +200,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/PhysicsWorldHandler_4b87d0.cpp",
-    "digest": "04d137384b801dae69381ad54208bd7c7b0fa64eee334555d15ecf1c5f35132d",
+    "digest": "bf21929f17423008280efc050d77b9bd91086fdb2c4578a2999c100c0333d484",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bshavok/NiAVObject_1054aa0.h",
@@ -215,7 +221,11 @@
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
       "reconstruction/gamebryo/nimain/NiQuatTransform.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+      "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/NiPointer.h"
     ]

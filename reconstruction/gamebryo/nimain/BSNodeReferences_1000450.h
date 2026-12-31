@@ -1,15 +1,17 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (pinned image and cited public declarations; sibling sources).
 // Code origin: reconstruction using cited declarations and stand-in layouts; see Adapted bodies.
 // Adapted bodies: NiBinaryStream::WriteValue, treated as adapted: it has the shape of the stream WriteValue helper, for which the origin check reports similar sibling bodies (cited below, CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNodeReferences: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiObject, NiAVObject, NiNode, NiTArray, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, NiNode, NiTArray, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveBinary, SaveLinkID, Unk_07, oStr, parent, _data, _capacity, _freeIdx, _size, _growthSize, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // nodes, WriteValue, unk08, unk0C, unk10, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_08, Unk_09, Unk_0A, Unk_0B: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstdint>
+#include "NiObject.h"
 
 class NiNode;
 class NiStream;
@@ -33,23 +35,6 @@ public:
     void*         _readFn;              // 10
     WriteFn*      _writeFn;             // 18
 };
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint8_t unk08[0x8];  // 08
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override;
-    virtual void SaveBinary(NiStream& stream);
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiAVObject : public NiObject
 {

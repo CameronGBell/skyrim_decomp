@@ -10,7 +10,9 @@
 // ActorProcess::SetCommandingActor, ActorProcess::AddCommandedActor, ActorProcess::RemoveCommandedActor, BGSSaveLoadGame::IsLoading: GUESS(low); from what the functions do
 // a_commander, a_commanded, a_effect, a_data, ActorPointer18ff80: GUESS(low)
 // g_commandedActorsLock32442a0, gBGSSaveLoadGame, g_invalidHandle219e55c: GUESS(low); as in the merged units that use these globals
-// unk0A0, unk100, unk200, unk30: GUESS(low); not used here
+// MiddleHighProcessData::commandedActors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: from bscore/BSTArray_ce0980.h, labelled there
+// unk0A0, unk100, unk118, unk200, unk30: GUESS(low); not used here
 // BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h and its includes; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018b9d0.cpp:274 resembles BGSSaveLoadGame::IsLoading (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // unk000: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,6 +24,7 @@
 #include <cstdint>
 
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
+#include "bscore/BSTArray_ce0980.h"
 #include "skyrim_shared/refs/HandleManager18ff80.h"
 #include "../../skyrim_shared/forms/TESForm.h"
 
@@ -70,9 +73,12 @@ static_assert(sizeof(CommandedActorData) == 0x10, "CommandedActorData size");
 // Partial view up to the commanding actor.
 struct MiddleHighProcessData
 {
-    std::uint64_t unk000[67];       // 000
-    ActorHandle   commandingActor;  // 218
+    std::uint64_t                unk000[32];       // 000
+    BSTArray<CommandedActorData> commandedActors;  // 100
+    std::uint8_t                 unk118[0x100];    // 118
+    ActorHandle                  commandingActor;  // 218
 };
+static_assert(offsetof(MiddleHighProcessData, commandedActors) == 0x100, "MiddleHighProcessData::commandedActors offset");
 static_assert(offsetof(MiddleHighProcessData, commandingActor) == 0x218, "MiddleHighProcessData::commandingActor offset");
 
 // Partial view up to the flag word.
@@ -97,7 +103,7 @@ public:
     void SetCommandingActor(const ActorHandle& a_commander, Actor* a_commanded, ActiveEffect* a_effect);  // compared: 0x726ce0
 
     void AddCommandedActor(const CommandedActorData& a_data, Actor* a_commander);  // callee at 0x72a370
-    void RemoveCommandedActor(const CommandedActorData& a_data);                   // callee at 0x72a5b0
+    void RemoveCommandedActor(const CommandedActorData& a_data);                   // compared: 0x72a5b0
 
     void*                  middleLow;   // 00
     MiddleHighProcessData* middleHigh;  // 08

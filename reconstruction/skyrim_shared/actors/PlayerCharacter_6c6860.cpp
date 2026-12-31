@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_6c6860.h"
 
-static bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a few forms of the start values; lower than the earlier record"
+      ],
+      "still_differs": "the frame size and the order of the first stores",
+      "suspected_cause": "a local object that the draft does not know",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0b700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the switch, its order and the copies"
+      ],
+      "still_differs": "the saved registers and the stores of zero",
+      "suspected_cause": "the assignment helper of the script value",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

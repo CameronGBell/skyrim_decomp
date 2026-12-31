@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x408200",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 6 forms of the event and its scope"
+      ],
+      "still_differs": "the copies of the event and the frame size",
+      "suspected_cause": "how the event is passed to the source",
+      "best_similarity": 51.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

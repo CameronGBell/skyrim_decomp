@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG and meh321/AddressLibraryDatabase, additional names from CrashLogger PDB; retains existing GetDefault and GetType reconstructions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known (short header helper resemblance declared in BSWaterShaderMaterial.h; that upstream file was not opened while drafting).

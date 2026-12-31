@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77c07eda26e7f7397913d7d030c1d403019d35f68e66df09fa8e732bfce55bd7.json",
+  "versions": [
+    {
+      "sha256": "77c07eda26e7f7397913d7d030c1d403019d35f68e66df09fa8e732bfce55bd7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function236bb0@InventoryChanges@@QEAAPEAVInventoryEntryData@@H_N00@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?HasLeveledItem@ExtraDataList@@QEAA_NXZ",
+        "?SetWorn@InventoryEntryData@@QEAAX_N00@Z",
+        "?IsWorn@ExtraDataList@@QEAA_N_N0@Z",
+        "?GetBipedObjectForm@TESBoundObject@@QEAAPEAVBGSBipedObjectForm@@XZ",
+        "?FillsBipedSlot@BGSBipedObjectForm@@QEBA_NH@Z",
+        "?gWeaponSlotMasks@@3QBHB",
+        "?g_heapGuard369ac98@@3IA",
+        "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "?InitMemoryManager@@YAXPEAVMemoryManager@@PEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAXIH_N@Z",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

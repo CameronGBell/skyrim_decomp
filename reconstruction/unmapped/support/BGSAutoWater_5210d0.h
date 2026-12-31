@@ -5,38 +5,25 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after the unit was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after the unit was written; CC0-1.0)
 // BGSAutoWater, BGSAutoWater::GeneratePlaceableWater: SYMBOLS(tesv-2013-map)
-// NiObject, NiAVObject, NiNode, BSGeometry, BSShaderProperty, BSWaterShaderProperty, TESObjectCELL, TES, TESWaterSystem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// AsNode, AsGeometry, Clone, children, cellFlags, GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetCoordinates writes the two coordinates here, as in the merged skyrim_shared/world/TESObjectCELL.h
+// NiAVObject, NiNode, BSGeometry, BSShaderProperty, BSWaterShaderProperty, TESObjectCELL, TES, TESWaterSystem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Clone, children, cellFlags, GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetCoordinates writes the two coordinates here, as in the merged skyrim_shared/world/TESObjectCELL.h
 // shaderProperty, cellX, cellY, flowX, flowY, currentGridX, currentGridY: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // CountedArray5228d0: from the merged CountedArray5228d0.h; AutoMemContext: from the merged bscore/AutoMemContext.h, labelled there
-// Function5210d0, Function5212f0, Function521a50, Function2bf710, IsHoldingWater, TestBit, waterEntries, waterModel, childrenEnd, kHasWaterBit, kWaterMemoryContext, gridOffsetX, gridOffsetY, Slot00 to Slot06, unk*, a_*, g_gridsToLoad2079eb0, g_tes_32303b8, g_waterSystem21a05e8: GUESS(low)
+// Function5210d0, Function5212f0, Function521a50, Function2bf710, IsHoldingWater, TestBit, waterEntries, waterModel, childrenEnd, kHasWaterBit, kWaterMemoryContext, gridOffsetX, gridOffsetY, unk*, a_*, g_gridsToLoad2079eb0, g_tes_32303b8, g_waterSystem21a05e8: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiObject::AsNode, NiObject::AsGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "CountedArray5228d0.h"
+#include "../../gamebryo/nimain/NiObject.h"
 
 class BSGeometry;
 class NiNode;
 
 // RULE-EXCEPTION: R1, partial views of the scene classes: the NiNode of the merged NiAVObject.h names nothing at 0x124, which this code reads.
-class NiObject
-{
-public:
-    virtual void        Slot00();      // 00
-    virtual void        Slot01();      // 01
-    virtual void        Slot02();      // 02
-    virtual NiNode*     AsNode();      // 03
-    virtual void        Slot04();      // 04
-    virtual void        Slot05();      // 05
-    virtual void        Slot06();      // 06
-    virtual BSGeometry* AsGeometry();  // 07
-
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-};
-
 class NiAVObject : public NiObject
 {
 public:

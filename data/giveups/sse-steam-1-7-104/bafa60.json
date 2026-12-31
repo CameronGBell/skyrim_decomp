@@ -93,6 +93,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a default return and negated lower test with an implicit default, subtraction assignment and a nested clamp. Both reached the target length."
+      ],
+      "still_differs": "The first switch copied the default weight too late. The second copied it too early, reversed the lower branch and scored worse. Neither reused the comparison zero for the return.",
+      "suspected_cause": "Check the lifetime of the initial full weight across the two mode tests. The lower bound must send unordered input to zero. A test for negative values alone would let that input through.",
+      "best_similarity": 86.21,
+      "similarity_basis": "50/58 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/bafa60-sequence-return-value.md"
+      }
     }
   ]
 }

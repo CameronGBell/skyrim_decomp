@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116530",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "about 4 forms, among them the library's own insert"
+      ],
+      "still_differs": "the error path and the registers",
+      "suspected_cause": "a member function whose object the compiler knew",
+      "best_similarity": 22.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

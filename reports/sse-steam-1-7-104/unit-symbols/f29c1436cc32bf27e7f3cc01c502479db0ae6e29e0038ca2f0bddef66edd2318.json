@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$ForEachReference@VConsoleCommandRunner@@@@YA?AW4ForEachResult@BSContainer@@AEAVTESObjectCELL_1abd40@@AEAVConsoleCommandRunner@@@Z": {
+      "rva": 9487264,
+      "size": 484
+    },
+    "??0BSSpinLockGuard3db3d0@@QEAA@AEAVBSSpinLock@@@Z": {
+      "rva": 1679264,
+      "size": null
+    },
+    "?g_actor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?Function343e70@Script@@QEAA_NW4COMPILER_NAME@@PEAVTESObjectREFR@@PEAVScriptLocals@@@Z": {
+      "rva": 3423856,
+      "size": null
+    },
+    "?g_31dfb70@@3PEAVConsoleLog@@EA": {
+      "rva": 52296560,
+      "size": null
+    },
+    "?g_commandLineFormat1970dc8@@3QBDB": {
+      "rva": 26676680,
+      "size": null
+    },
+    "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ": {
+      "rva": 9499056,
+      "size": null
+    },
+    "?g_consoleCompiler3255e38@@3PEAVScriptCompiler@@EA": {
+      "rva": 52780600,
+      "size": null
+    },
+    "?CompileAndRun_Impl@Script@@QEAAXPEAVScriptCompiler@@W4COMPILER_NAME@@PEAVTESObjectREFR@@@Z": {
+      "rva": 3423488,
+      "size": null
+    },
+    "??1BSSpinLockGuard3db3d0@@QEAA@XZ": {
+      "rva": 1553872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ForEachReference@VConsoleCommandRunner@@@@YA?AW4ForEachResult@BSContainer@@AEAVTESObjectCELL_1abd40@@AEAVConsoleCommandRunner@@@Z",
+        "rva": "0x90c3a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSSpinLockGuard3db3d0@@QEAA@AEAVBSSpinLock@@@Z",
+        "rva": "0x199fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function343e70@Script@@QEAA_NW4COMPILER_NAME@@PEAVTESObjectREFR@@PEAVScriptLocals@@@Z",
+        "rva": "0x343e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "rva": "0x31dfb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_commandLineFormat1970dc8@@3QBDB",
+        "rva": "0x1970dc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "rva": "0x90f1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_consoleCompiler3255e38@@3PEAVScriptCompiler@@EA",
+        "rva": "0x3255e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompileAndRun_Impl@Script@@QEAAXPEAVScriptCompiler@@W4COMPILER_NAME@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x343d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSSpinLockGuard3db3d0@@QEAA@XZ",
+        "rva": "0x17b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

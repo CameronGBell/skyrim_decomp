@@ -113,6 +113,7 @@ import pr_bot_deploy  # noqa: E402
 import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
 import check_source_digest  # noqa: E402
+from scoped_memo import memoized  # noqa: E402
 import static_helper_task  # noqa: E402
 from static_helper_name import STATIC_HELPER  # noqa: E402
 import pecoff  # noqa: E402
@@ -513,6 +514,13 @@ COMPILE_FAILED_EXIT = 3
 REFUSED_INCLUDE_EXIT = 4
 # The exits that mean the unit was compared (or refused for its own content); any other exit is the host's.
 COMPARE_EXITS = (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT)
+
+
+def prefetch_command(config):
+    if not config.get('compare_prefetch', True):
+        return []
+    return [sys.executable, 'tools/verifier/compare_batch.py', '--deadline',
+            str(config.get('compare_prefetch_wait', 1800))]
 
 
 def last_attempt(task):
@@ -2260,7 +2268,8 @@ def function_text(blobs, name, own=False):
     pattern = re.compile(r'(?<![A-Za-z0-9_:~])' + r'\s*::\s*'.join(map(re.escape, name.split('::'))) + r'\s*\(')
     for fname, blob in blobs:
         try:
-            text = strip_comments(blob, fname, False)
+            # Both revisions and many functions can share the same header.
+            text = memoized((strip_comments, blob, fname, False), lambda: strip_comments(blob, fname, False))
         except ValueError:
             return None
         for m in pattern.finditer(text):
@@ -3574,10 +3583,13 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish', 'land-wait',
-                             'land-merge', 'land-build', 'land-again', 'land-records', 'land-push', 'comment'})
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'toolchains', 'ci-check', 'reports', 'clear-tasks',
+                             'ci-wait', 'checks', 'finish', 'land-wait', 'land-merge', 'land-build', 'land-again',
+                             'land-records', 'land-push', 'comment'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
               'accepted': 'looking for accepted functions this PR affects',
+              'toolchains': 'checking the compilers the units need', 'ci-check': 'checking the CI run before the compare',
+              'reports': 'collecting earlier compare reports', 'clear-tasks': 'clearing earlier compare tasks',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
@@ -6413,12 +6425,22 @@ class Bot:
         A cached `pass` needs a passing one. A compare that stopped before it isolated the static helpers leaves only
         failed reports, and with those a full review was paid for before every record was refused (#4500).
         """
+        reports = self.task_reports(tag)
+
         def usable(rva, verdict):
-            for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
-                if verdict != 'pass' or comparator_passed(report):
-                    return True
-            return False
+            return any(verdict != 'pass' or comparator_passed(report) for report in reports.get(f'0x{int(rva):x}', ()))
         return all(usable(rva, verdict) for rva, verdict in verdicts.items())
+
+    def task_reports(self, tag):
+        """{'0x<rva>': [comparator report]} of the tag's tasks in this tree, from one walk of the task folders.
+
+        The folders of earlier PRs stay in `.local/tasks`, so a glob per function read thousands of entries each
+        time: minutes of work for a PR of a thousand functions (#8068).
+        """
+        found = {}
+        for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x*/report.json'):
+            found.setdefault(report.parent.name, []).append(report)
+        return found
 
     def adopt_reports(self, tag, verdicts):
         """Copy the PR head's comparator tasks from the slot tree that ran them; True when this tree then has them.
@@ -6448,9 +6470,9 @@ class Bot:
         """What each host said about each function, with the Mac comparator report's path in the tree."""
         ci = state.get('ci') or {}
         carried_map = {**(state.get('carried') or {}), **(state.get('carried-c') or {})}
-        out = {}
+        out, found = {}, self.task_reports(tag)
         for rva in functions:
-            reports = sorted(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{rva:x}/report.json'))
+            reports = sorted(found.get(f'0x{rva:x}', ()))
             if host2.get(rva) == 'pass':  # a failed retry that sorts later is not what this verdict rests on
                 reports = [r for r in reports if comparator_passed(r)] or reports
             carried = carried_map.get(str(rva)) or False
@@ -6880,6 +6902,8 @@ class Bot:
         inventory = self.progress_inventory(tree)
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']
                  if fn['build_id'] == target and fn['status'] == 'matched' and fn.get('report') and fn.get('name')}
+        # A shared header may occur in every unit. Read its base version just once, including an absent one.
+        old = self.blobs(base, sorted(changed))
         out = set()
         for unit, rvas in sorted(units.items()):
             wanted = [r for r in rvas if r in names and r not in (credit_beyond or ())]
@@ -6887,15 +6911,8 @@ class Bot:
                 continue
             closure = sorted(include_closure(tree, unit))
             now = [(n, (tree / n).read_bytes()) for n in closure if (tree / n).is_file()]
-            then = []
-            for n in closure:
-                if n not in changed:
-                    if (tree / n).is_file():
-                        then.append((n, (tree / n).read_bytes()))
-                    continue
-                old = self.run(['git', 'show', f'{base}:{n}'], check=False)
-                if old.returncode == 0:
-                    then.append((n, old.stdout))
+            current = dict(now)
+            then = [(n, blob) for n in closure if (blob := old.get(n, current.get(n))) is not None]
             before_pr = None
             for rva in wanted:
                 if credit_beyond is not None:
@@ -7062,7 +7079,8 @@ class Bot:
         sources and otherwise compiles on the ordinary host, so a down or failing runner costs nothing
         but the probe. The runner is never waited for.
         """
-        if not self.config.get('compare_prefetch', True) or not tasks:
+        command = prefetch_command(self.config)
+        if not command or not tasks:
             return
         heartbeat = contextlib.nullcontext()
         if progress:
@@ -7082,8 +7100,7 @@ class Bot:
             heartbeat = progress.heartbeat(tick=update)
         try:
             with heartbeat:
-                done = self.run([sys.executable, 'tools/verifier/compare_batch.py', '--deadline',
-                                 str(self.config.get('compare_prefetch_wait', 1800)), *map(str, tasks)],
+                done = self.run([*command, *map(str, tasks)],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if progress:
                 update()
@@ -7180,11 +7197,21 @@ class Bot:
         listing = self.work / f'export-{tag}.txt'
         listing.write_text('\n'.join(lines) + '\n')
         kept = self.tree / '.local/tasks' / f'.previous-{tag}'
+        progress = self.progress_of(tag)
+        if progress:
+            progress.begin('clear-tasks', 1)
+        # One listing for all tasks: a glob per task reads every folder that earlier PRs left, each time.
+        retries, folder = {}, self.tree / '.local/tasks'
+        for name in os.listdir(folder) if folder.is_dir() else ():
+            for mark in ('-vftable-', '-static-'):
+                parent, found, _ = name.partition(mark)
+                if found:
+                    retries.setdefault(parent, []).append(folder / name)
         for task in tasks:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             # Re-export preserves existing bindings for drafters. Bot tasks must start clean even after a kill.
-            for previous in (task, *task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
+            for previous in (task, *retries.get(task.name, ())):
                 for wait in (*CLEAR_WAITS, None):
                     try:
                         # Keep failures too. Only a marked run can replace the donor left by a kill
@@ -7205,7 +7232,6 @@ class Bot:
                         time.sleep(wait)
                         continue
                     break
-        progress = self.progress_of(tag)
         if progress:
             progress.begin('pack-export', len(tasks))
         try:
@@ -7276,20 +7302,23 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
                 if any(STATIC_HELPER.fullmatch(name) for name in hints):
                     static_tasks.add(task)
-        pending, reused = reuse_compares.prepare(self.tree, tasks, self.earlier_tasks(tag, comparisons=True), image)
+        command = [sys.executable, 'tools/verifier/attempt']
+        flags = ['--agent', 'tools/pr_bot.py', '--no-advisory']
+        # A replay can pin a tree whose verifier predates the optional recompare path.
+        script = self.tree / command[1]
+        if script.is_file() and b'--reuse-local-object' in script.read_bytes():
+            flags.append('--reuse-local-object')
+        invocation = [command, flags, prefetch_command(self.config), self.config['compare_timeout']]
+        pending, reused = reuse_compares.prepare(self.tree, tasks, self.earlier_tasks(tag, comparisons=True),
+                                                image, invocation)
         print(f'{stamp()} compare: {len(reused)} of {len(tasks)} unit(s) reused', flush=True)
         # Each worker loads its own image. Release the export's copy and parsed tables before they overlap.
         del image, facts
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
-        # A replay can pin a tree whose verifier predates the optional recompare path.
-        script = self.tree / 'tools/verifier/attempt'
-        reuse = ['--reuse-local-object'] if script.is_file() and b'--reuse-local-object' in script.read_bytes() else []
-
         def attempt_once(task):
             try:
-                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py',
-                                 '--no-advisory', *reuse],
+                return self.run([*command, task, *flags],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
@@ -7710,6 +7739,7 @@ class Bot:
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
+    @check_source_digest.source_digest_cache()
     def merge_main_if_ci_is_older(self, pr, state, ci, units, accepted=()):
         """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
 
@@ -7748,6 +7778,7 @@ class Bot:
                 and any(verdicts.get(str(r)) == 'preexisting-fail' for r in accepted)
                 and self.rules_moved(pr['number'], pr['headRefOid']))
 
+    @check_source_digest.source_digest_cache()
     def units_ci_never_saw(self, head, state, units):
         """The units with a function that the finished CI run has no row for, because main moved after the branch did.
 
@@ -7762,15 +7793,31 @@ class Bot:
                    and (self.tree / cpp).is_file()]
         if not missing or self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode:
             return []
-        return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+        closures = {cpp: check_source_digest.fresh_closure(self.tree, cpp) for cpp in missing}
+        # Compare each shared file once. The longer, local paths set the command line limit.
+        paths = {str(self.tree / n): n for names in closures.values() for n in names}
+        different = set()
+        for batch in bounded_run.batches(paths):
+            changed = self.source_differences(head, [paths[path] for path in batch])
+            if changed is None:  # A short answer cannot be assigned to individual files.
+                return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+            different.update(changed)
+        return [cpp for cpp, names in closures.items() if different.intersection(names)]
 
     def same_sources(self, head, cpp):
         """True when every file the unit compiles from in the bot's tree has the same bytes at `head`."""
         names = sorted(check_source_digest.fresh_closure(self.tree, cpp))
+        return self.source_differences(head, names) == set()
+
+    def source_differences(self, head, names):
+        """Names whose bytes differ at the head, or None if the local hashes do not line up."""
         listed = self.run(['git', 'ls-tree', '-r', '-z', head, '--', *names]).stdout.decode().split('\0')
         at_head = {name: meta.split()[2] for meta, name in (row.split('\t', 1) for row in listed if row)}
         here = self.run(['git', 'hash-object', '--no-filters', '--', *(str(self.tree / n) for n in names)]).stdout
-        return [at_head.get(n) for n in names] == here.decode().split()
+        hashes = here.decode().split()
+        if len(hashes) != len(names):
+            return None
+        return {n for n, digest in zip(names, hashes) if at_head.get(n) != digest}
 
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
@@ -8427,8 +8474,9 @@ class Bot:
         """Raise NoToolchain before the compare when a unit's recipe names a compiler no runner host has."""
         from verifier import toolsets
         found = set()
-        for cpp in units:
-            recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
+        # One git process for all of them: a `git show` per unit takes about a minute for a thousand.
+        for text in self.blob_texts(head, units).values():
+            recipe = toolsets.declared_recipe(text or '', None)
             if recipe:
                 found.add(toolsets.toolset_of_recipe(self.tree, recipe))
         found.discard(toolsets.DEFAULT)  # every local or ssh host has it
@@ -8869,6 +8917,7 @@ class Bot:
 
         tag = f'{number}-{head[:8]}'
         if not self.dry_run and state.get('host2' + sfx) is None:
+            progress.begin('toolchains', 1)
             self.check_toolchains(head, check_units)
 
         mac_done = threading.Event()
@@ -8885,8 +8934,10 @@ class Bot:
             # A retry can land on another slot whose scratch tree never held this head's comparator
             # reports; the cached verdict would then reach the Reviewer with no report to bind.
             cached = state.get('host2' + sfx)
-            if cached is not None and not self.reports_present(tag, cached) and not self.adopt_reports(tag, cached):
-                state.drop('host2' + sfx)
+            if cached is not None:
+                progress.begin('reports', 1)
+                if not self.reports_present(tag, cached) and not self.adopt_reports(tag, cached):
+                    state.drop('host2' + sfx)
             got = state.once('host2' + sfx, lambda: {str(k): v for k, v in
                                                      self.mac_compare(check_units, tag).items()})
             if tag in self.host2_why:
@@ -8906,6 +8957,7 @@ class Bot:
             f_ci = pool.submit(ci)
             if not self.dry_run and state.get('host2' + sfx) is None:
                 # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
+                progress.begin('ci-check', 1)
                 self.merge_main_if_ci_is_older(pr, state, f_ci, check_units, {*extra, *stale})
             f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
@@ -9270,7 +9322,7 @@ class Bot:
             return set()
         import check_origin
         try:
-            clones, _missing = check_origin.open_clones(self.root)
+            clones, _missing = self.origin_clones()
         except (OSError, ValueError):
             return set()
         scratch = self.work / 'origin-base' / tag
@@ -9303,6 +9355,11 @@ class Bot:
         text = out.stdout.decode(errors='replace') if out.returncode == 0 else ''
         return bool(text.strip()) and not added_string_literals(text)
 
+    def origin_clones(self):
+        """Both sides of a precheck use the same pinned sources and their parsed bodies."""
+        import check_origin
+        return memoized((check_origin.open_clones, self.root), lambda: check_origin.open_clones(self.root))
+
     def origin_hits(self, units):
         """(hits, {unit file: leading comment of its header and source}, unverified) from tools/check_origin.py.
 
@@ -9311,7 +9368,7 @@ class Bot:
         """
         import check_origin
         try:
-            clones, missing = check_origin.open_clones(self.root)
+            clones, missing = self.origin_clones()
         except (OSError, ValueError):
             return [], {}, True
         hits, headers, unverified = [], {}, False
@@ -10445,6 +10502,12 @@ class Bot:
 
     def units(self, files):
         units = self.unit_claims(files)
+        if not units:
+            # Accepted units may include a changed header, but those are only compared beside a unit of the PR.
+            raise Rejected('functions', 'No changed file has a unit of its own (a `.cpp` of the same name), so there '
+                           'is nothing to compare. The bot does not merge a change to a shared header by itself, even '
+                           'when accepted units include it. Put it in the same PR as the units with functions that '
+                           'need it (docs/contributing-agent.md, "Extending a shared header") and push.')
         targets = self.target_rvas()
         dropped = []
         if targets:
@@ -10452,7 +10515,7 @@ class Bot:
             # verifier cannot build a task row for them. They are said in the sticky comment, never silently dropped.
             dropped = sorted({r for rs in units.values() for r in rs} - targets)
             units = {u: {r for r in rs if r in targets} for u, rs in units.items()}
-        if not units or any(not rs for rs in units.values()):
+        if any(not rs for rs in units.values()):
             raise Rejected('rva-headers', 'A changed unit has a function whose `// 0x<rva> <Name>` header names no '
                            'function in the pinned target (a data address, a typo, or no header at all). '
                            'Fix or remove that header and push; the bot checks again on the next push.'

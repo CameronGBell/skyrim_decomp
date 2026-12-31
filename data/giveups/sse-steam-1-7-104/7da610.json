@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7da610",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried aggregate pairs, constructed pairs, a contained array, and early widening of the two values."
+      ],
+      "still_differs": "544/756 best. The first pair form gets the right length but places local objects differently and changes unwind data.",
+      "suspected_cause": "Temporary lifetimes and storage alignment may change the frame size.",
+      "best_similarity": 71.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

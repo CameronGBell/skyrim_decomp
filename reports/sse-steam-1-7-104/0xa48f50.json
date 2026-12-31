@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f9e06e18c81d4addfdc0b665af49f5ad0e428f06e59b22a9238c20c40da06632",
+        "object_sha256": "21dc47115b7178e7f06607dc705fffab63a5029a03bf3c1500b7841e803d1575",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/gamebryo/nimain/NiRefObjectStorageLayout.h",
           "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.cpp",
           "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.h",
@@ -43,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "e72b480230c446f5b7770916edec7d1dd1d0f46b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "479160893f8ddc8cb6309caa09137838f1f5c634",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53005108572,
     "rva": "0xa48f50",
     "schema": 2,
-    "source_sha256": "6dddd6a31400c2283fb280ce331199ec320482b471b2ded2b3e7cb1018a8147d",
+    "source_sha256": "9e08127b35eabdf7f1312450a2bc74945c0fa624a71155071f5f8064a66c99b9",
     "status": "pass",
     "symbols": [
       "?SetLockLevel@PapyrusObjectReference@@SAXPEAVIVirtualMachine@BSScript@@IPEAVTESObjectREFR@@H@Z"
@@ -106,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "3366c2ade101e10efd784ba8ff2f3be1863cf68b2ef67cc6944f3c0eb2ac880e",
           "code_sections": 1,
-          "object_sha256": "f9e06e18c81d4addfdc0b665af49f5ad0e428f06e59b22a9238c20c40da06632"
+          "object_sha256": "21dc47115b7178e7f06607dc705fffab63a5029a03bf3c1500b7841e803d1575"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.cpp",
-          "source_revision": "6dddd6a31400c2283fb280ce331199ec320482b471b2ded2b3e7cb1018a8147d"
+          "source_revision": "9e08127b35eabdf7f1312450a2bc74945c0fa624a71155071f5f8064a66c99b9"
         },
         "symbol_map_sha256": "f0c3fbcbc72f587dd666b44db9cdddc5744ad2b621324619cd19ec028984e04d",
         "target": {
@@ -182,10 +181,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.cpp",
-    "digest": "6dddd6a31400c2283fb280ce331199ec320482b471b2ded2b3e7cb1018a8147d",
+    "digest": "9e08127b35eabdf7f1312450a2bc74945c0fa624a71155071f5f8064a66c99b9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/gamebryo/nimain/NiRefObjectStorageLayout.h",
       "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.cpp",
       "reconstruction/skyrim/papyrus/PapyrusObjectReference_a446e0.h",

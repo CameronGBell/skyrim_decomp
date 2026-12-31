@@ -23,6 +23,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/9666f0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed the scalar angle directly, filled the rotation matrix by element and used a by-value getter for the current rotation."
+      ],
+      "still_differs": "This version was longer than the target. It lost the zeroed upper lanes of the angle input. The constant tail of the turn matrix was stored in pieces and the frame was smaller.",
+      "suspected_cause": "The earlier aggregate draft remains closer. Check the angle convention in PickPosition and keep the constant tail of the turn matrix together before investigating the schedule of the current rotation copy.",
+      "best_similarity": 65.69,
+      "similarity_basis": "268/408 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/9666f0-model-rotation-order.md"
+      }
     }
   ]
 }

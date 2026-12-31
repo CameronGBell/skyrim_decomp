@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19820a8857bd5bc4a0de0be3f9bebcacdcbe19100a5c877f05f381d9b07b46fc.json",
+  "versions": [
+    {
+      "sha256": "19820a8857bd5bc4a0de0be3f9bebcacdcbe19100a5c877f05f381d9b07b46fc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?TypeCheckObjects@LinkerProcessor@BSScript@@QEAAXXZ",
+        "?GetCRC32@@YAXAEAI_K@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??RCheckProperty@BSScript@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSFixedString@@AEBUPropertyTypeInfo@1@@Z",
+        "??$ForEachProperty@VCheckProperty@BSScript@@@BSScript@@YA?AW4ForEachResult@BSContainer@@PEBVObjectTypeInfo@0@AEAVCheckProperty@0@W4ParentTraversalOrder@0@@Z",
+        "??RCheckOverriddenFunction@BSScript@@QEAA?AW4ForEachResult@BSContainer@@PEBVIFunction@1@@Z",
+        "?emptyStateName33d3b50@@3VBSFixedString@@B",
+        "?ForEachMemberFunction@BSScript@@YA?AW4ForEachResult@BSContainer@@PEBVObjectTypeInfo@1@AEBVBSFixedString@@AEAVCheckOverriddenFunction@1@W4ParentTraversalOrder@1@@Z",
+        "?ForEachNamedState@BSScript@@YA?AW4ForEachResult@BSContainer@@PEBVObjectTypeInfo@1@AEAUCheckNamedState@1@W4ParentTraversalOrder@1@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "??1CheckProperty@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

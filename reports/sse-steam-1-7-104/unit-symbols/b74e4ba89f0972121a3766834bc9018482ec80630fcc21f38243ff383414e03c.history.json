@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b74e4ba89f0972121a3766834bc9018482ec80630fcc21f38243ff383414e03c.json",
+  "versions": [
+    {
+      "sha256": "b74e4ba89f0972121a3766834bc9018482ec80630fcc21f38243ff383414e03c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DestroyMouseSprings@PlayerCharacter@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?activate@hkpRigidBody@@QEAAXXZ",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "?Clear@GrabSpringArray@@QEAAX_N@Z",
+        "?RemoveTracked@PlayerCharacter@@QEAAXHPEAVTESObjectREFR@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESGrabReleaseEvent@@@@QEAAXAEBUTESGrabReleaseEvent@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?UpdateCachedValueData_1405ED420@Character@@QEAAXXZ",
+        "?UpdateMovementSpeed@Character@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1WorldLock@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1TESGrabReleaseEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

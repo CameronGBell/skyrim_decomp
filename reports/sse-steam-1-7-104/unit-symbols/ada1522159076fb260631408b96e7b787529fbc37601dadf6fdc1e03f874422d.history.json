@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ada1522159076fb260631408b96e7b787529fbc37601dadf6fdc1e03f874422d.json",
+  "versions": [
+    {
+      "sha256": "ada1522159076fb260631408b96e7b787529fbc37601dadf6fdc1e03f874422d",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?GetData@LoadedLandData@@SAPEAU1@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_lock31def18@@3VBSSpinLock@@A",
+        "?g_usedCount31dee84@@3IA",
+        "?g_freeHead31dee88@@3PEAULoadedLandData@@EA",
+        "?g_freeCount31dee80@@3IA",
+        "?g_freeTail207b800@@3PEAPEAULoadedLandData@@EA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1?$NiPointer@VBSTriShape@@@@QEAA@XZ",
+        "??0?$NiPointer@VBSTriShape@@@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??_7hkpMoppCode@@6B@",
+        "?g_defaultLandTexture31def00@@3PEAVTESLandTexture@@EA",
+        "?addReference@hkReferencedObject@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$NiPointer@VBorderShape2b4cf0@@@@QEAA@XZ",
+        "??1hkpMoppCode@@UEAA@XZ",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

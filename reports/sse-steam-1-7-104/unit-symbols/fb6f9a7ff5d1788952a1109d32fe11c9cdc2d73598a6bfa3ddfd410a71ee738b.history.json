@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb6f9a7ff5d1788952a1109d32fe11c9cdc2d73598a6bfa3ddfd410a71ee738b.json",
+  "versions": [
+    {
+      "sha256": "fb6f9a7ff5d1788952a1109d32fe11c9cdc2d73598a6bfa3ddfd410a71ee738b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function11d4c30@Chooser_11d4880@@QEAAXHAEA_N@Z",
+        "?g_unk3350948@Obj17b5d60@@2VBSFixedString@@A",
+        "?ClearPath@Chooser_11d4880@@QEAAX_N@Z",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "?GetMovementHeading@IMovementState@@QEBAMXZ",
+        "?Get4d45c0@BSPathManager@@SAAEAV1@XZ",
+        "?BuildPath11f30e0@BSPathManager@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBV?$BSTSmartPointer@VBSActorPathingMessageQueue@@@@_N@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A"
+      ]
+    }
+  ]
+}

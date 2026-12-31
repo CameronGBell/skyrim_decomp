@@ -6,13 +6,16 @@
 // TESCamera::SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); signature from the pinned image
 // TESCamera::Function9969f0, TESCamera::unk4C, TESCamera::pad38: GUESS(low); the body is written from the listing
-// NiPointer, NiPointer::operator=, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiNode, BSTPoint2, BSTPoint3, BSTSmartPointer, TESCameraState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the code needs, NiNode only as a reference-counted target
-// NiRefObject::pad0C: GUESS(low)
+// NiPointer, NiPointer::operator=, NiNode, BSTPoint2, BSTPoint3, BSTSmartPointer, TESCameraState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the code needs, NiNode only as a reference-counted target
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
+// NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiRefObject.h"
 
 class TESCameraState;
 template <class T> class BSTSmartPointer;
@@ -32,17 +35,6 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(TESCameraState) == 0x10, "TESCameraState size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t pad0C;      // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiNode : public NiRefObject
 {

@@ -55,10 +55,16 @@ public:
     virtual const hkDataClassImpl* GetClass() const;
 };
 struct Node_cbd1f0;
+// Arrayc6cf30, AsArray, GetObject: GUESS(low); DataObject_c6d670 from TagfileWriter_c6d670.h
+struct Arrayc6cf30;
+class DataObject_c6d670;
 
 class hkDataObjectMember
 {
 public:
+    Arrayc6cf30 AsArray() const;        // callee at 0xc5ac30
+    // Same conversion as AsObject, returning the tagfile writer's handle type.
+    DataObject_c6d670 GetObject() const; // callee at 0xc5ac60
     std::int32_t GetType() const;
     std::int32_t AsInt() const;                         // callee at 0xc5abd0
     float        AsReal() const;                        // callee at 0xc5abf0

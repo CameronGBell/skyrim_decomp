@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?CanCrossEdge@BSNavmeshSearchFilters@@UEAA_NAEBUNavmeshSearchTraversalData@@AEAM@Z": {
+      "rva": 18870528,
+      "size": 1058
+    },
+    "?Function11deea0@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ": {
+      "rva": 18738848,
+      "size": null
+    },
+    "?CanActorOpenClosedDoorsOnNavmeshTriangle@@YA_NAEAVBSNavmesh@@GAEBV?$BSTSmartPointer@VBSPathingLockData@@@@AEAM@Z": {
+      "rva": 18583088,
+      "size": null
+    },
+    "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBUNiPoint3@@@Z": {
+      "rva": 18868384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanCrossEdge@BSNavmeshSearchFilters@@UEAA_NAEBUNavmeshSearchTraversalData@@AEAM@Z",
+        "rva": "0x11ff100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11deea0@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+        "rva": "0x11deea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanActorOpenClosedDoorsOnNavmeshTriangle@@YA_NAEAVBSNavmesh@@GAEBV?$BSTSmartPointer@VBSPathingLockData@@@@AEAM@Z",
+        "rva": "0x11b8e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBUNiPoint3@@@Z",
+        "rva": "0x11fe8a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

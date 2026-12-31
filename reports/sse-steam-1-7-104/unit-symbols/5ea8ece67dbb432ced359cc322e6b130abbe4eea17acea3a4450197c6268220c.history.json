@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ea8ece67dbb432ced359cc322e6b130abbe4eea17acea3a4450197c6268220c.json",
+  "versions": [
+    {
+      "sha256": "5ea8ece67dbb432ced359cc322e6b130abbe4eea17acea3a4450197c6268220c",
+      "base": null,
+      "added": [
+        "?SetBounds@UI_Button3@@UEAAXAEBUUIRect@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x41e9b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Extended the player and weapon views with damage and skill accessors. Tried both math modes and a shared range test."
+      ],
+      "still_differs": "The closest size matches but the unwind check failed. The running damage uses another register.",
+      "suspected_cause": "The skill helper and switch layout may affect which registers are saved.",
+      "best_similarity": 25.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

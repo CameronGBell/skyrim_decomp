@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7be8d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried both FP modes, a deadline guard, a state helper, explicit result variables and a nested time check."
+      ],
+      "still_differs": "The nearest flow used the final result register for both exits before releasing the first reference. The equal-size version moved a branch.",
+      "suspected_cause": "Inlining the character predicate shifts the join for early returns across the second pointer's lifetime.",
+      "best_similarity": 92.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

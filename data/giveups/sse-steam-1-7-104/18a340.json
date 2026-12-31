@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "save of an extra data array: array save helper as template, plain function and static member",
+        "helper with reference, pointer to const, int result and result local",
+        "pointer or reference local for the array; count read twice"
+      ],
+      "still_differs": "the count is read through the pointer to the array instead of through the object; only a null test on the member address closes it, which is not acceptable source",
+      "suspected_cause": "an inlined save helper of the original that takes a pointer",
+      "best_similarity": 98.6,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

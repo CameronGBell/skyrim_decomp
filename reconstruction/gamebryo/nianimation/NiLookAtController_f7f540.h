@@ -6,7 +6,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiTimeController::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTimeController::unk12, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// a_size: GUESS(low)
 // NiLookAtController::unk48, ::unk50, kFlag40: GUESS(low); offset and value placeholders for a 16-bit word and a pointer that start empty, and one controller flag the constructor clears
 #pragma once
 
@@ -14,19 +14,10 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "NiTimeController_ef7cf0.h"
 
 // The controller flag the constructor clears.
 constexpr std::uint16_t kFlag40 = 0x40;
-
-class NiTimeController : public NiObject
-{
-public:
-    NiTimeController();
-
-    std::uint16_t flags;        // 10
-    std::uint8_t unk12[0x36];  // 12
-};
 
 class NiLookAtController : public NiTimeController
 {

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e73a3f8b05b808de6692d9b107dda2ab7bac25edc14c84ac2df91cdf919dd600.json",
+  "versions": [
+    {
+      "sha256": "e73a3f8b05b808de6692d9b107dda2ab7bac25edc14c84ac2df91cdf919dd600",
+      "base": null,
+      "added": [
+        "??0hkaSplineCompressedAnimation_c4ea80@@QEAA@AEBVhkaInterleavedUncompressedAnimation_c4ea80@@AEBVTrackCompressionParams@hkaSplineCompressedAnimation@@AEBUAnimationCompressionParams@0@@Z",
+        "??0hkaAnimation_c4ea80@@QEAA@AEBV0@@Z",
+        "??_7hkaSplineCompressedAnimation_c4ea80@@6B@",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?Initialize@hkaSplineCompressedAnimation_c4ea80@@QEAAXAEBVhkaInterleavedUncompressedAnimation_c4ea80@@AEBUTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z"
+      ]
+    }
+  ]
+}

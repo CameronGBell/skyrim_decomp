@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4c83b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared pathing result, explicit scratch storage constructor, a separate collection helper and index or pointer searches."
+      ],
+      "still_differs": "The collection helper fixes frame setup. Two locals exchange places and the duplicate search still uses indexed loads.",
+      "suspected_cause": "The reusable allocator adapter and second array have different lifetimes across append and lookup.",
+      "best_similarity": 75.91,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Os",
+          "/showIncludes"
+        ],
+        "object_sha256": "cfb5109248e41c94c8e899031453d2065bbb4cc8936f1ce98d5cdd4887e2908d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiAVObject.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+          "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.cpp",
+          "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "f4051314609d7ae4b73a7c9de626221a19bdd6e432554078edc7677dd867aeec",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7373fe3079adbb8c99e5e65e225996b424a5da076090c30cdd095bb00b8377fc",
+    "os": "windows",
+    "recipe_sha256": "c5a91a75efea396d076f547ce668370712db25ba7183678127101dfe90a2be7d",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53010932373,
+    "rva": "0x1ffc40",
+    "schema": 2,
+    "source_sha256": "b0d367ccfaba6458a8ae90d741ac98cb294dc57c440b05958134b121d773b73a",
+    "status": "pass",
+    "symbols": [
+      "?Function1ffc40@BGSDecalManager@@QEAAXPEAVBSGeometry@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "f4051314609d7ae4b73a7c9de626221a19bdd6e432554078edc7677dd867aeec",
+      "normalized_sha256": "7373fe3079adbb8c99e5e65e225996b424a5da076090c30cdd095bb00b8377fc",
+      "rva": 2096192,
+      "size": 85
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-5",
+  "function_id": "sse-steam-1-7-104-0x1ffc40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-os.json",
+    "sha256": "c5a91a75efea396d076f547ce668370712db25ba7183678127101dfe90a2be7d"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "aae4764318b503fca7743f0d5ae499eb818057689bda2b60626398ae3b3cb74c",
+          "code_sections": 1,
+          "object_sha256": "cfb5109248e41c94c8e899031453d2065bbb4cc8936f1ce98d5cdd4887e2908d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 8,
+          "code_bytes_exact": 77,
+          "code_bytes_total": 85,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2096192,
+          "size": 85,
+          "symbol": "?Function1ffc40@BGSDecalManager@@QEAAXPEAVBSGeometry@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Os"
+          ],
+          "recipe_sha256": "c5a91a75efea396d076f547ce668370712db25ba7183678127101dfe90a2be7d"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.cpp",
+          "source_revision": "b0d367ccfaba6458a8ae90d741ac98cb294dc57c440b05958134b121d773b73a"
+        },
+        "symbol_map_sha256": "14944f0ccf653ebb4797a6db021ee03fe45ff06e3db8d1f6e9c0a0b2eb112f70",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1ffc40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.cpp",
+    "digest": "b0d367ccfaba6458a8ae90d741ac98cb294dc57c440b05958134b121d773b73a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiAVObject.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+      "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.cpp",
+      "reconstruction/skyrim_shared/forms/BGSDecalManager_1ffc40.h"
+    ]
+  },
+  "submitter": "alphatech-development",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/14944f0ccf653ebb4797a6db021ee03fe45ff06e3db8d1f6e9c0a0b2eb112f70.json",
+    "sha256": "14944f0ccf653ebb4797a6db021ee03fe45ff06e3db8d1f6e9c0a0b2eb112f70"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

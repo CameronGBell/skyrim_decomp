@@ -6,6 +6,9 @@
 // refCount, Get, ChannelPtr, ManagerPtr, GetManager, taggedManager, Allocator, RemoveDependentManagerHelper, UnregisterChannels, dependentManagers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_unk, DecRef, held, ptr, DependentManager, kSharesChannels, SharesChannels, a_manager, a_channels, FindDependentManager, a_managers, a_removed, unk08, unk70, RemoveItems_bc40b0, a_items, a_first, a_count: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// NotifyAnimationGraph, a_eventName: from bsscript/Actor_a01990.h, labelled there
+// graphs, BShkbAnimationGraph: from gamebryo/nianimation/BSAnimationGraphManager_bc0480.h, labelled there
+// BSTSmallArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -54,6 +57,9 @@ private:
     T* ptr;  // 00
 };
 
+class BShkbAnimationGraph;
+class BSFixedString;
+
 class BSAnimationGraphManager
 {
 public:
@@ -66,8 +72,8 @@ public:
     class DependentManager
     {
     public:
-        const BSAnimationGraphManager* GetManager() const { return reinterpret_cast<const BSAnimationGraphManager*>(taggedManager & ~std::uintptr_t(kSharesChannels)); }
-        bool                           SharesChannels() const { return (taggedManager & kSharesChannels) != 0; }
+        BSAnimationGraphManager* GetManager() const { return reinterpret_cast<BSAnimationGraphManager*>(taggedManager & ~std::uintptr_t(kSharesChannels)); }
+        bool                     SharesChannels() const { return (taggedManager & kSharesChannels) != 0; }
 
     private:
         static constexpr std::uintptr_t kSharesChannels = 1;
@@ -82,6 +88,7 @@ public:
     template <class Allocator>
     bool RemoveDependentManagerHelper(const ManagerPtr& a_manager, const BSTArray<ChannelPtr, Allocator>& a_channels);  // compared: 0xbc2bb0, 0xbc2df0
 
+    bool NotifyAnimationGraph(const BSFixedString& a_eventName);  // compared: 0xbc1600
     long DecRef();
 
 private:
@@ -90,12 +97,14 @@ private:
     void UnregisterChannels(const BSTArray<ChannelPtr, BSScrapArrayAllocator>& a_channels, BSTArray<ChannelPtr, BSScrapArrayAllocator>& a_removed);  // callee at 0xbc3190
     void UnregisterChannels(const BSTArray<ChannelPtr, BSTArrayHeapAllocator>& a_channels, BSTArray<ChannelPtr, BSScrapArrayAllocator>& a_removed);  // callee at 0xbc3410
 
-    std::uint8_t                                      unk08[0x50];            // 08
+    std::uint8_t                                      unk08[0x38];            // 08
+    BSTArray<BSTSmartPointer<BShkbAnimationGraph>, BSTSmallArrayHeapAllocator<sizeof(BSTSmartPointer<BShkbAnimationGraph>)>> graphs;  // 40
     BSTArray<DependentManager, BSTArrayHeapAllocator> dependentManagers;      // 58
     std::uint8_t                                      unk70[0x30];            // 70
     BSSpinLock                                        updateLock;            // A0
     BSSpinLock                                        dependentManagerLock;   // A8
 };
+static_assert(sizeof(BSAnimationGraphManager) == 0xB0, "BSAnimationGraphManager through dependentManagerLock");
 
 // Removes elements and closes the gap.
 void RemoveItems_bc40b0(BSTArray<BSAnimationGraphManager::DependentManager, BSTArrayHeapAllocator>& a_items, std::uint32_t a_first, std::uint32_t a_count);  // callee at 0xbc40b0

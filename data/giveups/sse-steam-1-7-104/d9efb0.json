@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd9efb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft with equal bytes",
+        "the same without the second test: 1247 of 1253 bytes"
+      ],
+      "still_differs": "the match needs a second test of the object that CheckThisPtr has tested already, a test that can never hold (#5164)",
+      "suspected_cause": "an idiom of the original source",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

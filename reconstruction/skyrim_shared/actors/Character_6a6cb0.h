@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nismartpointer.h:128 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nismartpointer.h:145 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Character, NiRefObject, NiPointer, _refCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character, NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock, event_source_send: from leaves/BSTEventSource.h, labelled there
 // BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// Character::Function6a6cb0, Holder6a6cb0, Holder6a6cb0::Unk_00, Holder6a6cb0::Unk_01, Holder6a6cb0::Unk_02, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk0C, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
+// Character::Function6a6cb0, Holder6a6cb0, Holder6a6cb0::Unk_00, Holder6a6cb0::Unk_01, Holder6a6cb0::Unk_02, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
 // data, record: GUESS(low)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/nimain/NiRefObject.h
 // DataA549320, DataA549350: from unmapped/support/Obj549320.h and unmapped/support/Obj549350.h, labelled there
 #pragma once
 
@@ -20,15 +22,7 @@
 #include "../../leaves/BSTEventSource.h"
 #include "../../unmapped/support/Obj549320.h"
 #include "../../unmapped/support/Obj549350.h"
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint32_t _refCount;           // 08
-    std::uint32_t unk0C;               // 0C
-};
+#include "../../gamebryo/nimain/NiRefObject.h"
 
 template <class T>
 class NiPointer

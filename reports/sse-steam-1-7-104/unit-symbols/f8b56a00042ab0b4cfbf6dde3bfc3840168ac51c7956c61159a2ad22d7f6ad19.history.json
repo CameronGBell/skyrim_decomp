@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8b56a00042ab0b4cfbf6dde3bfc3840168ac51c7956c61159a2ad22d7f6ad19.json",
+  "versions": [
+    {
+      "sha256": "f8b56a00042ab0b4cfbf6dde3bfc3840168ac51c7956c61159a2ad22d7f6ad19",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MapMenu@@UEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7MapMenu@@6BIMenu@@@",
+        "??_7MapMenu@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
+        "??_7MapMenu@@6BIMapCameraCallbacks@@@",
+        "?g_menuControlsSingleton@@3PEAVMenuControls@@EA",
+        "?UnregisterHandler@MenuControls@@QEAAXPEAVMenuEventHandler@@@Z",
+        "?g_interfaceStrings21a05c8@@3PEBVInterfaceStrings@@EB",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "?Function6656e0@SceneGraph@@QEAAXXZ",
+        "?Function665710@SceneGraph@@QEAAXXZ",
+        "?g_fov20d6b88@@3MA",
+        "?SetFOV@SceneGraph@@QEAAXM_NPEAX0@Z",
+        "?Function9a0360@@YAX_N@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?FreeFunction_99a280@@YAXXZ",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?RemoveEventSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "??0BSSoundCategoryHandle@@QEAA@PEAVBSISoundCategory@@@Z",
+        "?g_fadeMilliseconds20aeb88@@3GA",
+        "?Functioncd4940@BSSoundCategoryHandle@@QEAAXG@Z",
+        "?g_fadeSeconds20bc518@@3MA",
+        "?ClampFadeTimeSeconds@@YAGM@Z",
+        "?FadeOutAndRelease@BSSoundHandle@@QEAA_NG@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1MapCamera@@UEAA@XZ",
+        "??1BSTArray_93b930@@QEAA@XZ",
+        "??1MarkerArray_99b220@@QEAA@XZ",
+        "??1LocalMapMenu@@QEAA@XZ",
+        "??_7IMapCameraCallbacks@@6B@",
+        "??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@",
+        "??1IMenu@@UEAA@XZ"
+      ]
+    }
+  ]
+}

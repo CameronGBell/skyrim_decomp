@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe908b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared chain owner, side-tagged endpoints, alternate row selection, a copied sweep and several loop and index forms."
+      ],
+      "still_differs": "The row cursor uses a different register and load order. The first pair and the repeated endpoint append follow the same branches.",
+      "suspected_cause": "The alternate row, original style and remaining count must survive the calls. Copying sweep fields changes the spill choices.",
+      "best_similarity": 47.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

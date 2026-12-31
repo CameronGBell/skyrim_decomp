@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the compared destructor, from ScatterTable_14dc490::~ScatterTable_14dc490 (unmapped/support/ScatterTable_14dc490.cpp, CC0-1.0)
 // ScatterTable_1209ec0, Entry_1209ec0: GUESS(low) STANDIN; what the table holds is not known beyond the release of its values
-// ScatterTable_1209ec0::~ScatterTable_1209ec0, DiscardEntry120a5b0, unk00, key, value, next, capacity, freeCount, lastFree, sentinel, heap, entries, a_key, a_value: GUESS(low)
+// ScatterTable_1209ec0::~ScatterTable_1209ec0, DiscardEntry120a5b0, EntryCallback1209ec0, function, Clear, a_discard, entry, left, unk00, key, value, next, capacity, freeCount, lastFree, sentinel, heap, entries, a_key, a_value: GUESS(low)
 // BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
 // ScrapHeap: from bscore/ScrapHeap_ce01d0.h, labelled there
 #pragma once
@@ -23,14 +23,49 @@ struct Entry_1209ec0
 };
 static_assert(sizeof(Entry_1209ec0) == 0x18, "the step from one slot to the next");
 
-// Called for an entry before it goes away. The callee's body is empty; the merged leaf unit of the same address declares no parameters.
-// noexcept: the merged body (unmapped/leaves/Leaf120a5b0) is empty; the first entry of the compared destructor's exception data comes after this call, at the release of the slots.
-void DiscardEntry120a5b0(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) noexcept;  // callee at 0x120a5b0, declared only
+// Called for an entry before it goes away. It has nothing to do; the merged unmapped/leaves/Leaf120a5b0.cpp of the same address declares no parameters.
+inline void DiscardEntry120a5b0(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) {}  // callee at 0x120a5b0
+
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
+struct EntryCallback1209ec0
+{
+    void operator()(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) const { function(a_key, a_value); }
+
+    void (*function)(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value);  // 00
+};
 
 // A hash table of counted objects whose slots come from a scrap heap. The path search at 0x1205d20 has one as a local.
 struct ScatterTable_1209ec0
 {
     ~ScatterTable_1209ec0();  // compared: 0x1209ec0
+
+    // Hands every used entry to the callback, destroys it, gives the slots back to their heap and leaves the table empty.
+    void Clear(EntryCallback1209ec0 a_discard)
+    {
+        Entry_1209ec0* entry = entries;
+        if (entry) {
+            std::uint32_t left = capacity;
+            while (left != 0) {
+                --left;
+                if (entry->next) {
+                    a_discard(&entry->key, &entry->value);
+                    entry->next = nullptr;
+                    entry->~Entry_1209ec0();
+                }
+                ++entry;
+            }
+            heap->Deallocate(entries);
+            capacity = 0;
+            freeCount = 0;
+            entries = nullptr;
+            lastFree = 0;
+        } else {
+            capacity = 0;
+            freeCount = 0;
+            lastFree = 0;
+        }
+    }
 
     std::uint32_t  unk00;      // 00
     std::uint32_t  capacity;   // 04

@@ -10,8 +10,8 @@
 void BSPSysLODModifier::SaveBinary(NiStream& a_stream)
 {
     NiPSysModifier::SaveBinary(a_stream);
-    a_stream.oStr->Write(&lodBeginDistance);
-    a_stream.oStr->Write(&lodEndDistance);
-    a_stream.oStr->Write(&endEmitScale);
-    a_stream.oStr->Write(&endSize);
+    a_stream.oStr->WriteValue(lodBeginDistance);
+    a_stream.oStr->WriteValue(lodEndDistance);
+    a_stream.oStr->WriteValue(endEmitScale);
+    a_stream.oStr->WriteValue(endSize);
 }

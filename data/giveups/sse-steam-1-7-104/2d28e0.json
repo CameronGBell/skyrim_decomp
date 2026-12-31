@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d28e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separate coordinate fields, keeping base and output pointers, direct handle lookup, returned pointer and adopting the result."
+      ],
+      "still_differs": "Closest version saved an extra pointer during cleanup and reversed comparisons of the three base objects.",
+      "suspected_cause": "Acquiring the linked reference changes whether the compiler keeps a separate owner for cleanup.",
+      "best_similarity": 93.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xca37b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Two array headers, a separate stream reference, and obtaining the input channel before and after append."
+      ],
+      "still_differs": "667/798 best. The vector stream address stays live across both loops. Register saves move into the first loop.",
+      "suspected_cause": "MSVC chooses different lifetimes for the stream pointer, loop count and input offset.",
+      "best_similarity": 83.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

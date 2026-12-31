@@ -1,0 +1,240 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "62db9be442d2ef220394ac679b3a3d4c681bcc7d72ef2761f127a36b0c91682a",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
+          "reconstruction/skyrim_shared/pathfinding/Pathing.h",
+          "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.cpp",
+          "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b4ab5452faca8350d292cf45c2f94854a2de8c25a1a896a6aa7eaf916486215f",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "2436326b1f5cba4065c3d8892cc2ddd57da046612d254dd0a1058e74ddf77d2a",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52954867428,
+    "rva": "0x11b9630",
+    "schema": 2,
+    "source_sha256": "7d8ab3f8df3a18e0ed8a2ce00f9605328f862ee4c030d14e9498aa9b34691bdd",
+    "status": "pass",
+    "symbols": [
+      "?Function11b9630@Pathing@@QEAA_NAEAVBSPathingLocation@@IAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@MPEAX@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b4ab5452faca8350d292cf45c2f94854a2de8c25a1a896a6aa7eaf916486215f",
+      "normalized_sha256": "2436326b1f5cba4065c3d8892cc2ddd57da046612d254dd0a1058e74ddf77d2a",
+      "rva": 18585136,
+      "size": 1198
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x11b9630",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "e9eb671b393f95c73a9e4749803548655af0b520fad4687c94b8c98a92c986b2",
+          "code_sections": 5,
+          "object_sha256": "62db9be442d2ef220394ac679b3a3d4c681bcc7d72ef2761f127a36b0c91682a"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 80,
+          "code_bytes_exact": 1118,
+          "code_bytes_total": 1198,
+          "eh": {
+            "bytes": 196,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 17,
+            "ref_fields": 17,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 5
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 32,
+          "funclet_bytes_total": 48,
+          "funclet_end_evidence": {
+            "compared-code": 3,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              24096548,
+              12
+            ],
+            [
+              24096560,
+              12
+            ],
+            [
+              24096572,
+              12
+            ],
+            [
+              24096584,
+              12
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 24
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 60,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18585136,
+          "size": 1198,
+          "symbol": "?Function11b9630@Pathing@@QEAA_NAEAVBSPathingLocation@@IAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@MPEAX@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.cpp",
+          "source_revision": "7d8ab3f8df3a18e0ed8a2ce00f9605328f862ee4c030d14e9498aa9b34691bdd"
+        },
+        "symbol_map_sha256": "696eae4d8e457ea325bd5185da127f1415cb900bfce72162a6fa1d1307e9313b",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x11b9630"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.cpp",
+    "digest": "7d8ab3f8df3a18e0ed8a2ce00f9605328f862ee4c030d14e9498aa9b34691bdd",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
+      "reconstruction/skyrim_shared/pathfinding/Pathing.h",
+      "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.cpp",
+      "reconstruction/skyrim_shared/pathfinding/Pathing_11b9630.h"
+    ]
+  },
+  "submitter": "tooandrew",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/696eae4d8e457ea325bd5185da127f1415cb900bfce72162a6fa1d1307e9313b.json",
+    "sha256": "696eae4d8e457ea325bd5185da127f1415cb900bfce72162a6fa1d1307e9313b"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

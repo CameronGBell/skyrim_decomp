@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1484ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "callback made by the reply itself",
+        "wrapper built by a separate step",
+        "wrapper pointer built in place and moved"
+      ],
+      "still_differs": "one flag is set after the callable pointer is stored where the target sets it right after the table of the wrapper; the size agrees",
+      "suspected_cause": "the original constructor of the function object writes its two members in another order",
+      "best_similarity": 96.3,
+      "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1484ec0.cpp"
+      }
+    }
+  ]
+}

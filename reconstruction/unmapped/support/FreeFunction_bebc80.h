@@ -1,12 +1,15 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original; written from the listing
 // SPDX-License-Identifier: CC0-1.0
-// Allocatorbebc80, ArrayBasebebc80, Arraybebc80, SubObjbebc80, Recordbebc80, Functionbebc80, Deallocate, data, capacity, unk0C, size, base, unk00, refCount, unk04, array, subObj, record: GUESS(low)
+// Allocatorbebc80, ArrayBasebebc80, Arraybebc80, SubObjbebc80, Recordbebc80, Functionbebc80, Deallocate, data, capacity, unk0C, size, base, unk00, unk04, array, subObj, record: GUESS(low)
+// AnimationLoad_be9b10, refCount, Functionbe9b10: from unmapped/support/AnimationLoad_be9b10.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "AnimationLoad_be9b10.h"
 
 struct Allocatorbebc80
 {
@@ -29,6 +32,7 @@ static_assert(sizeof(ArrayBasebebc80) == 0x4, "ArrayBasebebc80 size");
 
 struct Arraybebc80 : Allocatorbebc80
 {
+    // Release the storage and clear the element count.
     ~Arraybebc80()
     {
         if (data != nullptr) {
@@ -49,9 +53,8 @@ struct SubObjbebc80
 };
 static_assert(sizeof(SubObjbebc80) == 0x48, "SubObjbebc80 size");
 
-struct Recordbebc80
+struct Recordbebc80 : AnimationLoad_be9b10
 {
-    long refCount;        // 0x00
     std::uint32_t unk04;  // 0x04
     Arraybebc80 array;    // 0x08
     SubObjbebc80 subObj;  // 0x20

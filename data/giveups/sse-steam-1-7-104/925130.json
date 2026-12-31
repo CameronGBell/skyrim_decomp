@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x925130",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared array, fast removal by iterator or index, appending by pointer, switched case order and signed categories."
+      ],
+      "still_differs": "Index removal restored the frame. The two effect kinds are folded into one mask and the default path moves ahead of the other cases.",
+      "suspected_cause": "Sharing the default item handler with two categories lets the optimizer drop those explicit case tests.",
+      "best_similarity": 41.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

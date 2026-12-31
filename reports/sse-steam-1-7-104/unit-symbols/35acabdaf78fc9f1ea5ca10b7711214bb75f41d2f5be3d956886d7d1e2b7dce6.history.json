@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/35acabdaf78fc9f1ea5ca10b7711214bb75f41d2f5be3d956886d7d1e2b7dce6.json",
+  "versions": [
+    {
+      "sha256": "35acabdaf78fc9f1ea5ca10b7711214bb75f41d2f5be3d956886d7d1e2b7dce6",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Functionc69610@Objc69610@@QEAAXAEAUMemberc69610@@AEBUMemberInfo@@@Z",
+        "??0Objectc69610@@QEAA@PEBVhkDataObjectImpl@@@Z",
+        "??0Arrayc69610@@QEAA@PEAX@Z",
+        "?ReadArray@Objc69610@@QEAAXAEAUArrayc69610@@H@Z",
+        "??1DataArrayc66110@@QEAA@XZ",
+        "??1Objectc69610@@QEAA@XZ",
+        "?ReadInt@Objc69610@@QEAAHXZ",
+        "?GetType@hkDataObjectMember@@QEBAHXZ",
+        "?Resize@Arrayc69610@@QEAAXH@Z",
+        "?Read@Streamc69610@@QEAAXPEAXHH@Z",
+        "?SetInt@hkDataObjectMember@@QEAAXH@Z",
+        "?ReadLong@Objc69610@@QEAA_JXZ",
+        "?SetLong@Memberc69610@@QEAAX_J@Z",
+        "?SetReal@hkDataObjectMember@@QEAAXM@Z",
+        "?SetVector@hkDataObjectMember@@QEAAXPEBMH@Z",
+        "?ReadObject@Objc69610@@QEAA?AUNode_cbd1f0@@HPEBX@Z",
+        "?SetObject@hkDataObjectMember@@QEAAXAEBUNode_cbd1f0@@@Z",
+        "??1Node_cbd1f0@@QEAA@XZ",
+        "?ReadMember@Objc69610@@QEAAXVhkDataObjectMember@@@Z",
+        "?ReadString@Objc69610@@QEAAPEBDXZ",
+        "?SetString@hkDataObjectMember@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

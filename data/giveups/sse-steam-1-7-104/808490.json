@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x808490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Point result or output reference, actor pointer conversion, handle and fallback availability guards."
+      ],
+      "still_differs": "260/711 best. Source retention, fallback path and vector registers differ.",
+      "suspected_cause": "The lifetime of the selected target changes zero-point loads and actor conversion.",
+      "best_similarity": 36.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

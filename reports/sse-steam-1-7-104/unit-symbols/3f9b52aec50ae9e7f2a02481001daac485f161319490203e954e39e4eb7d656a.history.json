@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f9b52aec50ae9e7f2a02481001daac485f161319490203e954e39e4eb7d656a.json",
+  "versions": [
+    {
+      "sha256": "3f9b52aec50ae9e7f2a02481001daac485f161319490203e954e39e4eb7d656a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CollectTopicsWithoutInfos@TESQuest@@QEAAXPEAV?$BSTArray@PEAVTESTopic@@VBSScrapArrayAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??$ForEach@V<lambda_abaca7ae3d6d8041fb3f45d0de72d711>@@@?$HashMapTable@PEAVBGSDialogueBranch@@PEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_abaca7ae3d6d8041fb3f45d0de72d711>@@@Z"
+      ]
+    }
+  ]
+}

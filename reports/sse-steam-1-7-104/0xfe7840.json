@@ -27,18 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c6aedce8ae994e22bbc85426890177f205953528f21fbff402b96d2416e20b75",
+        "object_sha256": "8f50101370c970a2ab92fcd25cddd679e596bf8fb6017bf6a180f2ad5e4530b6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.cpp",
           "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 52974725336,
     "rva": "0xfe7840",
     "schema": 2,
-    "source_sha256": "e68bb3f3ac5c711ac767b63c76ffd9fccdeac6fa48d58ec305c8529dbd5a6167",
+    "source_sha256": "2899ce1ca56cedb3b330d7907d022f757ffcb3fcbedf460eec2c2d9549ab9f91",
     "status": "pass",
     "symbols": [
       "?PruneFrustumPlanes@BSOcclusionBox@@QEAA_NAEBUNiPoint3@@@Z"
@@ -99,9 +100,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "e83bf150758f7c2069050d11fc0bac6b4c205f88fe3ead29e282e0a0aaf30cb3",
+          "code_section_sha256": "ebb5e44e8db697b6a288d3a2bfed626ac0f7e7bee25ac71be49f57470d3b7b0c",
           "code_sections": 1,
-          "object_sha256": "c6aedce8ae994e22bbc85426890177f205953528f21fbff402b96d2416e20b75"
+          "object_sha256": "8f50101370c970a2ab92fcd25cddd679e596bf8fb6017bf6a180f2ad5e4530b6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,9 +166,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.cpp",
-          "source_revision": "e68bb3f3ac5c711ac767b63c76ffd9fccdeac6fa48d58ec305c8529dbd5a6167"
+          "source_revision": "2899ce1ca56cedb3b330d7907d022f757ffcb3fcbedf460eec2c2d9549ab9f91"
         },
-        "symbol_map_sha256": "ccb6068b261dd2643578cf8b1d7e2bb25553ba58300c56bd9ec0b809865a7e64",
+        "symbol_map_sha256": "7e1713d935a295bbc0ef47a7ad76ab2dcda59067d957c509ae54ecf39729ac3b",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -178,18 +179,19 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.cpp",
-    "digest": "e68bb3f3ac5c711ac767b63c76ffd9fccdeac6fa48d58ec305c8529dbd5a6167",
+    "digest": "2899ce1ca56cedb3b330d7907d022f757ffcb3fcbedf460eec2c2d9549ab9f91",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.cpp",
       "reconstruction/gamebryo/nimain/BSOcclusionBox_fe7840.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]
   },
   "submitter": "tooandrew",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/ccb6068b261dd2643578cf8b1d7e2bb25553ba58300c56bd9ec0b809865a7e64.json",
-    "sha256": "ccb6068b261dd2643578cf8b1d7e2bb25553ba58300c56bd9ec0b809865a7e64"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7e1713d935a295bbc0ef47a7ad76ab2dcda59067d957c509ae54ecf39729ac3b.json",
+    "sha256": "7e1713d935a295bbc0ef47a7ad76ab2dcda59067d957c509ae54ecf39729ac3b"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

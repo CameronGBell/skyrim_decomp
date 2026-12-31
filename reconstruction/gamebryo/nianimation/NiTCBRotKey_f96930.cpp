@@ -1,10 +1,14 @@
-// Source exposure: mixed (the public Fallout 4 decompilation; Fallout 4 symbol-file names, as in the merged NiAnimationKey.h; community headers; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; Fallout 4 symbol-file names, as in the merged NiAnimationKey.h; community headers; the pinned image listing).
 // Code origin: adapted from the Fallout 4 decompilation, see the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xf96930 NiTCBRotKey::CalculateDVals
 // CI hash: 0xf96930 ?CalculateDVals@NiTCBRotKey@@QEAAXPEBV1@0@Z
-// Adapted bodies: NiTCBRotKey::CalculateDVals, from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// 0xf964c0 NiTCBRotKey::FillDerivedVals
+// CI hash: 0xf964c0 ?FillDerivedVals@NiTCBRotKey@@SAXPEAVNiAnimationKey@@IE@Z
+// Adapted bodies: NiTCBRotKey::CalculateDVals, from momusdigital/f4_decomp@ac7151ed (CC0-1.0); operator*(float, const NiQuaternion&), run through gamebryo/nimain/NiQuaternion_f96930.h, from the same (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_4_o2.cpp:395
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_4_o2.cpp:432
 #include "NiTCBRotKey_f96930.h"
 
 // Works out the two control rotations of this key. Each tangent is a weighted sum of the logarithms of the turns from
@@ -34,4 +38,19 @@ void NiTCBRotKey::CalculateDVals(const NiTCBRotKey* a_prev, const NiTCBRotKey* a
     const float inNextWeight = shareAfter * tension * continuityMore * biasLess;
     const NiQuaternion tangentIn = inNextWeight * logNext + inPrevWeight * logPrev;
     m_B = m_quat * NiQuaternion::Exp(0.5f * (logPrev - tangentIn));
+}
+
+// Fills in the control rotations of all keys. The first and the last key stand in for the neighbour they lack.
+void NiTCBRotKey::FillDerivedVals(NiAnimationKey* a_keys, unsigned int a_count, unsigned char a_keySize)
+{
+    if (a_count < 2) {
+        return;
+    }
+    NiTCBRotKey* const keys = static_cast<NiTCBRotKey*>(a_keys);
+    Functionf6f670(keys, a_count, a_keySize);
+    keys[0].CalculateDVals(&keys[0], &keys[1]);
+    for (unsigned int i = 1; i < a_count - 1; ++i) {
+        keys[i].CalculateDVals(&keys[i - 1], &keys[i + 1]);
+    }
+    keys[a_count - 1].CalculateDVals(&keys[a_count - 2], &keys[a_count - 1]);
 }

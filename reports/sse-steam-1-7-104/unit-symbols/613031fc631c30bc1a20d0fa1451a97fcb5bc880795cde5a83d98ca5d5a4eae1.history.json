@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/613031fc631c30bc1a20d0fa1451a97fcb5bc880795cde5a83d98ca5d5a4eae1.json",
+  "versions": [
+    {
+      "sha256": "613031fc631c30bc1a20d0fa1451a97fcb5bc880795cde5a83d98ca5d5a4eae1",
+      "base": null,
+      "added": [
+        "local-p5colpwk-36bivie5-dhvrxmof-cbajz2bk-c4rbadwx-4vh2soeu-4d2a",
+        "??_7hkpEntityListener@@6B@",
+        "?g_ragdollInstance@@3PEAVRagdollFurnitureListener@@EA",
+        "local-oqr2fqf5-pa6tx4h2-cw6ejgzv-rumemcab-sywec5ll-i3mojsmn-dufa",
+        "??_7hkpContactListener@@6B@"
+      ]
+    }
+  ]
+}

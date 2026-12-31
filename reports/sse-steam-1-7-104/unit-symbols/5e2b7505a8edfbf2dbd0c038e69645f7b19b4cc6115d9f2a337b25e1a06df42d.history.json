@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5e2b7505a8edfbf2dbd0c038e69645f7b19b4cc6115d9f2a337b25e1a06df42d.json",
+  "versions": [
+    {
+      "sha256": "5e2b7505a8edfbf2dbd0c038e69645f7b19b4cc6115d9f2a337b25e1a06df42d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessHigh@BGSProcedureAcquire@@QEBAXAEAVBGSProcessContext@@@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?SubProcessSneakAndActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z",
+        "?EnterCombat@AIProcess@@QEAA_NPEAVActor@@0PEAVCombatGroup@@@Z",
+        "?SubProcessActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z",
+        "?SubProcedureComplete@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@_N@Z",
+        "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

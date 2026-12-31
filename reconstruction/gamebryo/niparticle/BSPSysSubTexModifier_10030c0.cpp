@@ -10,11 +10,11 @@
 void BSPSysSubTexModifier::SaveBinary(NiStream& a_stream)
 {
     NiPSysModifier::SaveBinary(a_stream);
-    a_stream.oStr->Write(&startFrame);
-    a_stream.oStr->Write(&startFrameFudge);
-    a_stream.oStr->Write(&endFrame);
-    a_stream.oStr->Write(&loopStartFrame);
-    a_stream.oStr->Write(&loopStartFrameFudge);
-    a_stream.oStr->Write(&frameCount);
-    a_stream.oStr->Write(&frameCountFudge);
+    a_stream.oStr->WriteValue(startFrame);
+    a_stream.oStr->WriteValue(startFrameFudge);
+    a_stream.oStr->WriteValue(endFrame);
+    a_stream.oStr->WriteValue(loopStartFrame);
+    a_stream.oStr->WriteValue(loopStartFrameFudge);
+    a_stream.oStr->WriteValue(frameCount);
+    a_stream.oStr->WriteValue(frameCountFudge);
 }

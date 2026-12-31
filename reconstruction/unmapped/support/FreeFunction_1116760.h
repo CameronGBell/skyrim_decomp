@@ -28,7 +28,7 @@ struct Projection1116760
     }
 };
 
-extern const hkVector4 g_signBits1864da0;
+extern const __m128 g_signBits1864da0;  // data at 0x1864da0, only the sign bit of each lane
 
 // A missing child contributes zero in both directions.
 inline void ProjectChild1116760(const Mediator1116760& a_owner, const hkVector4& a_direction,
@@ -40,7 +40,7 @@ inline void ProjectChild1116760(const Mediator1116760& a_owner, const hkVector4&
     if (shape) {
         high = shape->GetMaximumProjection(a_direction);
         hkVector4 negative;
-        negative.quad = _mm_xor_ps(a_direction.quad, g_signBits1864da0.quad);  // Reverse all four components.
+        negative.quad = _mm_xor_ps(a_direction.quad, g_signBits1864da0);  // Reverse all four components.
         low = -shape->GetMaximumProjection(negative);
     } else {
         low = 0.0f;

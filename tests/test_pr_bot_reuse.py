@@ -109,7 +109,9 @@ class CompareTests(unittest.TestCase):
         self.image = hashlib.sha256(b'image').hexdigest()
         self.rows = {r: dict(rva=r, size=8, normalized_sha256='a' * 64, layout_sha256='b' * 64,
                              extraction='linked-reference-inference') for r in (16, 32, 48)}
-        for name in (*pipeline.TOOL_FILES, RECIPE, 'tools/verifier/attempt', 'data/crt-bind-defaults.json'):
+        for name in (*pipeline.TOOL_FILES, RECIPE, 'data/crt-bind-defaults.json', 'tools/verifier/attempt',
+                     'tools/verifier/align.py', 'tools/verifier/bind.py', 'tools/verifier/auto_hints.py',
+                     'tools/verifier/runners.py', 'tools/verifier/host_agent.py', 'tools/ghidra/export_pack.py'):
             dest = self.tree / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
@@ -359,9 +361,30 @@ class CompareTests(unittest.TestCase):
         self.compare('b')
         self.assertEqual(self.ran, [A, last, A])
 
+    def test_unrelated_edits_keep_the_whole_comparison(self):
+        for name in ('pr_bot.py', 'contrib.py'):
+            shutil.copyfile(ROOT / 'tools' / name, self.tree / 'tools' / name)
+        self.compare('a')
+        for head, name in (('b', 'pr_bot.py'), ('c', 'contrib.py')):
+            with (self.tree / 'tools' / name).open('a') as f:
+                f.write('\nnotice = "changed refusal text"\n')
+            self.compare(head)
+            self.assertEqual(self.ran, [A])
+            self.assertFalse(self.prefetched)
+
+    def test_changed_runner_selection_or_command_requires_a_run(self):
+        self.compare('a')
+        with mock.patch.dict(os.environ, SR_COMPARE_HOST='other'):
+            self.compare('b')
+        self.bot.config['compare_prefetch_wait'] = 1
+        self.compare('c')
+        self.assertEqual(self.ran, [A] * 3)
+
     def test_every_changed_input_requires_a_run(self):
         self.compare('a')
         for name in ('reconstruction/x/shared.h', RECIPE, 'tools/verifier/attempt', 'tools/compare.py',
+                     'tools/verifier/bind.py', 'tools/verifier/auto_hints.py', 'tools/verifier/runners.py',
+                     'tools/verifier/host_agent.py', 'tools/verifier/align.py', 'tools/ghidra/export_pack.py',
                      'tools/verifier/pinned.sha256', 'data/crt-bind-defaults.json', 'map', 'hint', 'pack', 'functions', 'target'):
             with self.subTest(name):
                 if name == 'map':

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cd654e241a22d7cd10a8789c6f91dfd57a65690fb6021bcf3680dc7b949005bf.json",
+  "versions": [
+    {
+      "sha256": "cd654e241a22d7cd10a8789c6f91dfd57a65690fb6021bcf3680dc7b949005bf",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__real@40400000",
+        "__real@3f000000",
+        "__xmm@3effffff00000000000000003effffff",
+        "__xmm@3f3504f300000000000000003f3504f3",
+        "?PlaceGridObjects@CellMopp@@QEAA_NPEAVbhkWorld@@AEBVNiPoint3@@AEBVNiQuaternion@@AEBUNiPoint2@@@Z",
+        "__xmm@80000000800000008000000080000000",
+        "?RgbFromChars@hkColor@@SAIEEEE@Z",
+        "?SetBodyColor@@YAXPEAVhkReferencedObject@@I@Z"
+      ]
+    }
+  ]
+}

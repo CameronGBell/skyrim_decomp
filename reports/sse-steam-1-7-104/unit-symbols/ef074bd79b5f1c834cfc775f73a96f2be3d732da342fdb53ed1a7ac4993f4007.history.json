@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef074bd79b5f1c834cfc775f73a96f2be3d732da342fdb53ed1a7ac4993f4007.json",
+  "versions": [
+    {
+      "sha256": "ef074bd79b5f1c834cfc775f73a96f2be3d732da342fdb53ed1a7ac4993f4007",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Function2a8460@Obj2a8460@@SAPEAVNiFloatInterpolator@@PEAVTESFile@@AEAI_NM@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?Read2a8460@@YA_NPEAVTESFile@@PEAXI@Z",
+        "?g_usedKeys31a5808@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1NiLinFloatKey@@QEAA@XZ",
+        "??0NiLinFloatKey@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_floatKeys_31cf0e0@@3PAVNiLinFloatKey@@A",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?g_usedData31a5800@@3IA",
+        "??0NiObject@@QEAA@XZ",
+        "??_7NiFloatData@@6B@",
+        "?g_data31a5b20@@3PAVNiFloatData@@A",
+        "?Replace2a8460@@YAXPEAVNiFloatData@@PEAVNiFloatKey@@IH@Z",
+        "??0NiFloatInterpolator@@QEAA@PEAVNiFloatData@@@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "??_V@YAXPEAX_K@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

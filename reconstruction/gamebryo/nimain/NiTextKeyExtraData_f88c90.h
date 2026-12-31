@@ -1,16 +1,17 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiTextKeyExtraData, NiExtraData, NiObject, NiRefObject: EXE_RTTI
+// NiTextKeyExtraData, NiExtraData: EXE_RTTI
 // NiTextKeyExtraData::SaveBinary, NiExtraData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // streamPos, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTextKey, NiTextKey::SaveBinary, NiStream, NiBinaryStream, WriteWord, unk0C, readFn, writeFn, unk00, inputStream, outputStream, keyCount, keys, time, text, elementSizes: GUESS(low)
 // TransferFn: GUESS(low)
-// refCount: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 class NiBinaryStream
 {
@@ -56,22 +57,6 @@ public:
     const char* text;
 };
 static_assert(0x10 == sizeof(NiTextKey), "key stride");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    // 08
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void SaveBinary(NiStream& stream);
-};
 
 class NiExtraData : public NiObject
 {

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbfbf80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "3 forms with vector instructions and helpers"
+      ],
+      "still_differs": "the order of the calculation and one branch",
+      "suspected_cause": "the quaternion class of the original",
+      "best_similarity": 25.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

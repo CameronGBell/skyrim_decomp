@@ -24,6 +24,7 @@ class hkDataClassImpl;
 class hkDataObjectImpl;
 struct MemberInfo;
 class hkDataObjectMember;
+struct Arrayc6cf30;
 template <class T>
 class hkTempArray;
 
@@ -77,7 +78,15 @@ public:
     void WriteObjectNow(const DataObject_c6d670& a_object);                         // compared: 0xc6d530
     void WriteObjectData(const DataObject_c6d670& a_object, ObjectEntry& a_entry);  // compared: 0xc6b6c0
 
-    void WriteValue(const hkDataObjectMember& a_value, const MemberInfo& a_member);  // callee at 0xc6cf30
+    void WriteValue(const hkDataObjectMember& a_value, const MemberInfo& a_member);  // compared: 0xc6cf30
+
+    // WriteArray, WriteByteValue, WriteString, WriteReal, WriteReals, Arrayc6cf30, array, count, value, text, values: GUESS(low)
+    void WriteArray(const Arrayc6cf30& array, int count); // callee at 0xc6afb0
+    // Caller-side promotion of one byte. StreamWriterAb7940::WriteByte consumes only the low byte.
+    void WriteByteValue(int value); // callee at 0xab7940
+    void WriteString(const char* text); // callee at 0xc6d840
+    void WriteReal(float value); // callee at 0xab7a90
+    void WriteReals(const float* values, int count); // callee at 0xab7bf0
 
     // The object that is written in the place of the given one, or the given one itself.
     inline DataObject_c6d670 Resolve(const DataObject_c6d670& a_object) const

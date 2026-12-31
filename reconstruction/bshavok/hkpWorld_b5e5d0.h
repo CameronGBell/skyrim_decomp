@@ -26,6 +26,9 @@
 // phantoms, simulation, boundingVolumeData, DeallocateInternalArrays, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, UpdateShapeCollectionFilter, a_aabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntityBatch, RemovePhantomBatch, Functionb5e890, Functionb6f8e0, a_entities, a_numEntities, a_phantoms, a_numPhantoms, a_entity, unk018, unk88, unk1A8: GUESS(low)
 // pendingOperationsCount, pendingBodyOperationsCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateAabbsUInt32, Defragment, CheckDeterminism, GetAllAabbs, GetAabb, GetExtents, QuerySingleAabb, ReQuerySingleObject, a_allAabbs, a_worldMinOut, a_worldMaxOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateFilterOnPhantom: OBSERVED; the end of the timer name that the function itself writes
+// Functionb5e070, FilterUpdateMode, kIgnoreShapeCollections, kProcessShapeCollections, a_mode: GUESS(low)
 // ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
 // UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
 // Adapted bodies: UnlockCriticalOperations follows the merged bshavok/hkpWorld_b65f20.h; the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
@@ -187,7 +190,7 @@ public:
 };
 static_assert(sizeof(hkpBroadPhaseHandlePair) == 0x10, "hkpBroadPhaseHandlePair size");
 
-// Finds the pairs of objects whose boxes overlap; the slots behind UpdateAabbs are left out.
+// Finds the pairs of objects whose boxes overlap; the slots behind ReQuerySingleObject are left out.
 class hkpBroadPhase : public hkReferencedObject
 {
 public:
@@ -208,6 +211,16 @@ public:
     virtual std::int32_t GetNumObjects() const = 0;                                                                                                                        // 0A
     virtual void UpdateAabbs(hkpBroadPhaseHandle** a_objects, const hkAabb* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs,
         hkArray<hkpBroadPhaseHandlePair>& a_removedPairs) = 0;                                                                                                             // 0B
+    // The same for boxes in the numbers of the broad phase.
+    virtual void UpdateAabbsUInt32(hkpBroadPhaseHandle** a_objects, const hkAabbUint32* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs,
+        hkArray<hkpBroadPhaseHandlePair>& a_removedPairs) = 0;                                                                                                             // 0C
+    virtual void Defragment() = 0;                                                                                                                                          // 0D
+    virtual void CheckDeterminism();                                                                                                                                        // 0E
+    virtual void GetAllAabbs(hkArray<hkAabb>& a_allAabbs) const = 0;                                                                                                        // 0F
+    virtual void GetAabb(const hkpBroadPhaseHandle* a_object, hkAabb& a_aabb) const = 0;                                                                                    // 10
+    virtual void GetExtents(hkVector4& a_worldMinOut, hkVector4& a_worldMaxOut) const = 0;                                                                                  // 11
+    virtual void QuerySingleAabb(const hkAabb& a_aabb, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) const = 0;                                                             // 12
+    virtual void ReQuerySingleObject(const hkpBroadPhaseHandle* a_object, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) const = 0;                                          // 13
 
     // Takes the lock of the broad phase, if it has one.
     void Lock()
@@ -397,6 +410,15 @@ public:
     void Functionb5e890(hkpEntity* a_entity);                                      // callee at 0xb5e890
 
     void Functionb5e5d0(hkpShapePhantom* a_phantom);  // compared: 0xb5e5d0
+    void Functionb5e070(hkpEntity* a_entity);         // compared: 0xb5e070
+
+    // How much of a changed filter is looked at again.
+    enum class FilterUpdateMode : std::int32_t
+    {
+        kIgnoreShapeCollections = 0,
+        kProcessShapeCollections = 1
+    };
+    void UpdateFilterOnPhantom(hkpPhantom* a_phantom, FilterUpdateMode a_mode);  // compared: 0xb57710
 
     hkpSimulation*                simulation;            // 010
     std::uint8_t                  unk018[0x70];          // 018

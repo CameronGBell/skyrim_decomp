@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93f8f1b803ac3a77c61fc73f1d4de381b8048052a8161cf8b622e97b6bc318ca.json",
+  "versions": [
+    {
+      "sha256": "93f8f1b803ac3a77c61fc73f1d4de381b8048052a8161cf8b622e97b6bc318ca",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f400000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@BGSCameraShot@@QEAAXM@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?g_shotCameraOffset31df570@@3VNiPoint3@@A",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA",
+        "?TryForceFirstPerson@PlayerCamera@@QEAAXXZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetRotationMatrix@TESObjectREFR@@QEBAAEAVNiMatrix3@@AEAV2@@Z",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?TransformPoints@@YAXAEBVNiMatrix3@@AEBVNiPoint3@@IPEBV2@PEAV2@@Z",
+        "?g_shotStartPoint31df580@@3VNiPoint3@@A",
+        "?Function8f89b0@PlayerCamera@@QEAAXAEAVNiPoint3@@@Z",
+        "?Function8f92f0@PlayerCamera@@QEAAXAEBVNiPoint3@@@Z",
+        "?g_shotActive31df560@@3_NA",
+        "?g_shotEndPoint31df590@@3VNiPoint3@@A",
+        "?g_shotMoveDistance207beb8@@3VSetting@@A",
+        "?g_shotSoundPlaying31df561@@3_NA",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "?kShotEnterSound182d5c0@@3QBDB",
+        "?GetSoundHandleByName@BSAudioManager@@QEAAXPEAVBSSoundHandle@@PEBDI@Z",
+        "?Play@BSSoundHandle@@QEAA_NXZ",
+        "?g_shotUnk31df564@@3MA",
+        "?g_shotDuration31df56c@@3MA",
+        "?g_shotUnk31df568@@3MA",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "?g_screenWidth@@3IA",
+        "?g_screenHeight@@3IA",
+        "?SetViewFrustum@NiCamera@@QEAAXAEBUNiFrustum@@@Z",
+        "?GetTargetPercentagePos@VATS@@QEAA?AVNiPoint3@@M@Z",
+        "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
+        "?Function8f9310@PlayerCamera@@QEAAXMMM@Z",
+        "?g_nearDistance207bed0@@3VSetting@@A",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

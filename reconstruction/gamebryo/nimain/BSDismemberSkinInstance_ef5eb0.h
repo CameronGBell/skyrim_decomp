@@ -1,21 +1,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations via gamebryo/nimain/BSGeometry.h and bscore/MemoryManager.h; a Fallout 4 symbol-file name via bscore/MemoryManager.h; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations through the geometry clone and memory manager headers; a Fallout 4 symbol-file name via bscore/MemoryManager.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// NiSkinInstance, NiCloningProcess: declared and labelled in the included gamebryo/nimain/BSGeometry.h and gamebryo/nimain/NiObject.h
+// NiSkinInstance: from BSGeometry_efc9f0.h, the partial base used by BSGeometry::ProcessClone
+// NiCloningProcess: declared in NiAVObject_f09600.h, which both BSGeometry_efc9f0.h and NiSkinInstance_f09600.h include
 // MemoryManager, Instance, Allocate: declared and labelled in the included bscore/MemoryManager.h
-// numPartitions, partitions, unk98: CRASHLOGGER_PDB(59818@2026.10.24); offsets 0x88, 0x90 and 0x98 as in the record, which types numPartitions as int while the code compares and widens it unsigned
+// numPartitions, partitions, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); the record gives offsets 0x88, 0x90 and 0x98. FreeFunction_38a660.h uses the same names. The record gives int for the count, but the copy treats it as unsigned.
 // Data, editorVisible, startNetBoneSet, slot, UpdateDismemberPartion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of NG's BSDismemberSkinInstance (include/RE/B/BSDismemberSkinInstance.h), its nested Data and a member, used here on the placeholder; guess: the callee at 0x21fe10 (on main as Function21fe10 in unmapped/support/FreeFunction_21fe10.h) is bound to UpdateDismemberPartion by its arguments only
-// BSDismemberSkinInstance_ef5eb0: GUESS(low) STANDIN; a partial view of the dismember skin instance, which derives from NiSkinInstance
+// BSDismemberSkinInstance_ef5eb0: GUESS(low) STANDIN; the dismember skin fields that CopyMembers copies after the base skin
 // unk10: GUESS(low); the base skin instance's own members, which the shared stand-in base leaves undeclared and this code does not read
 // CopyMembers, a_dest, a_process, a_slot, a_enable, i: GUESS(low)
-// NiSkinInstance_CopyMembers_f09600, a_src: GUESS(low); the base class's member copy, which gamebryo/nimain/NiSkinInstance_f09600.h declares as NiSkinInstance::CopyMembers; that header's NiSkinInstance conflicts with the empty one of the included BSGeometry.h, so it is written here as a free function
+// NiSkinInstance_CopyMembers_f09600, a_src: GUESS(low); the call to NiSkinInstance::CopyMembers at 0xf09600 copies the skin up to the partition count
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/BSGeometry.h"
+#include "gamebryo/nimain/BSGeometry_efc9f0.h"
 
 // Copies the base skin instance's members into the clone.
 void NiSkinInstance_CopyMembers_f09600(NiSkinInstance* a_src, NiSkinInstance* a_dest, NiCloningProcess& a_process);

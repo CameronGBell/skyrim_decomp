@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34f165468007302579b4ba9407d73e84d31141e0a13a56b95e6a5cc48ef0b839.json",
+  "versions": [
+    {
+      "sha256": "34f165468007302579b4ba9407d73e84d31141e0a13a56b95e6a5cc48ef0b839",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1ScatterTable_5410e0@@QEAA@XZ",
+        "?Function5415e0@ScatterTable_5410e0@@SAXPEAUEntry_5410e0@@PEAV?$BoxPointer@VShared5414f0@@@@@Z",
+        "??1BSTArray_1c6510@@QEAA@XZ",
+        "??1Part540f60@@QEAA@XZ",
+        "??1ScatterTable_3eb420@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

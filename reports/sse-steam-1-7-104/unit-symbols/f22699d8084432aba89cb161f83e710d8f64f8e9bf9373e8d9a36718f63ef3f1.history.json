@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f22699d8084432aba89cb161f83e710d8f64f8e9bf9373e8d9a36718f63ef3f1.json",
+  "versions": [
+    {
+      "sha256": "f22699d8084432aba89cb161f83e710d8f64f8e9bf9373e8d9a36718f63ef3f1",
+      "base": null,
+      "added": [
+        "?KnockParalyze@AIProcess@@QEAAXPEAVActor@@@Z",
+        "?StopInteractingQuick@Actor@@QEAAX_N@Z",
+        "?InterruptCast@Actor@@QEAAX_N@Z",
+        "?ClearMuzzleFlashes@AIProcess@@QEAAXXZ",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?ForEachAnimationGraph@IAnimationGraphManagerHolder@@QEBAXAEAUSetPhysicsWorldFunctor@@@Z",
+        "?Get3D2@TESObjectREFR@@QEBAPEAVNiAVObject@@XZ",
+        "?UpdateRigidConstraints@NiAVObject@@QEAAX_N00@Z",
+        "?GetCollisionFilterInfo@Actor@@QEAA?AUCollisionFilterInfo@@XZ",
+        "?SetCollisionLayerAndGroup@NiAVObject@@QEAAXW4COL_LAYER@@I@Z",
+        "?ForEachAnimationGraph@IAnimationGraphManagerHolder@@QEBAXAEAUGraphFunctor_734b90@@@Z",
+        "?ForEachAnimationGraph@IAnimationGraphManagerHolder@@QEBAXAEAUInitRagdollFunctor@@@Z",
+        "?ForEachAnimationGraph@IAnimationGraphManagerHolder@@QEBAXAEAUGraphFunctor_6b7d50@@@Z",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?SetGraphVariableInt@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@H@Z",
+        "?Function7360d0@@YAXPEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

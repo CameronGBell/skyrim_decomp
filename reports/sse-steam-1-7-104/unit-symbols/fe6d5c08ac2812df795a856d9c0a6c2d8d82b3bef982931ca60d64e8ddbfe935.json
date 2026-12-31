@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSTempEffectGeometryDecal@@QEAA@PEAVTESObjectCELL@@MAEBUDECAL_CREATION_DATA@@PEAVBSGeometry@@AEBUNiPoint3@@3MMI@Z": {
+      "rva": 4894416,
+      "size": 853
+    },
+    "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z": {
+      "rva": 4888672,
+      "size": null
+    },
+    "??_7BSTempEffectGeometryDecal@@6B@": {
+      "rva": 26046608,
+      "size": null
+    },
+    "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658656,
+      "size": null
+    },
+    "?XMMatrixInverse@DirectX@@YQ?AUXMMATRIX@1@PEAT__m128@@U21@@Z": {
+      "rva": 4907312,
+      "size": null
+    },
+    "?XMMatrixMultiply@DirectX@@YQ?AUXMMATRIX@1@U21@AEBU21@@Z": {
+      "rva": 4908064,
+      "size": null
+    },
+    "??1BSTempEffect@@UEAA@XZ": {
+      "rva": 4888800,
+      "size": null
+    },
+    "??1?$NiPointer@VBSGeometry@@@@QEAA@XZ": {
+      "rva": 4248112,
+      "size": null
+    },
+    "??1?$NiPointer@VNiNode@@@@QEAA@XZ": {
+      "rva": 1340400,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VQueuedTempEffect@@@@QEAA@XZ": {
+      "rva": 4905920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTempEffectGeometryDecal@@QEAA@PEAVTESObjectCELL@@MAEBUDECAL_CREATION_DATA@@PEAVBSGeometry@@AEBUNiPoint3@@3MMI@Z",
+        "rva": "0x4aaed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z",
+        "rva": "0x4a9860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSTempEffectGeometryDecal@@6B@",
+        "rva": "0x18d7090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMMatrixInverse@DirectX@@YQ?AUXMMATRIX@1@PEAT__m128@@U21@@Z",
+        "rva": "0x4ae130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMMatrixMultiply@DirectX@@YQ?AUXMMATRIX@1@U21@AEBU21@@Z",
+        "rva": "0x4ae420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTempEffect@@UEAA@XZ",
+        "rva": "0x4a98e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VBSGeometry@@@@QEAA@XZ",
+        "rva": "0x40d230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiNode@@@@QEAA@XZ",
+        "rva": "0x1473f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VQueuedTempEffect@@@@QEAA@XZ",
+        "rva": "0x4adbc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1b4140",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Locked lookup inside the loop or inline helper, explicit conditional floor correction."
+      ],
+      "still_differs": "465/704 best. The grid bounds and step occupy different registers while a cell is looked up.",
+      "suspected_cause": "Short coordinate promotion and loop-invariant storage change the register allocation.",
+      "best_similarity": 66.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

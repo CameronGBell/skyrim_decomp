@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x684100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "actor function, 840 of 840 bytes: nested tests against early returns; flag declared later or from an or expression",
+        "storage constructor with body assignments; brace-initialised array",
+        "visitor by reference and with an explicit destructor",
+        "count release through a helper, with a named count, signed and unsigned",
+        "loop by index, by pointer, with inequality, as while"
+      ],
+      "still_differs": "length, control flow and exception tables agree; the registers of the second argument and of the constant minus one are swapped",
+      "suspected_cause": "the spelling of the condition chain together with the form of the count release",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

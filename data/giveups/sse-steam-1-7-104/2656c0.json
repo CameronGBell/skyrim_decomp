@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 forms of the statement order and helpers"
+      ],
+      "still_differs": "the place of one store",
+      "suspected_cause": "the order of the members in an inlined setter",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

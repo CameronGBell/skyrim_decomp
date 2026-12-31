@@ -8,7 +8,7 @@
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares; Script derives from TESForm there (RE/S/Script.h)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::CanBeMoved: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as declared in skyrim_shared/refs/TESObjectREFR.h
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at 0x1c3680, declared as in the merged header skyrim_shared/refs/TESObjectREFR.h; declared in the included skyrim_shared/forms/TESDataHandler_1e6010.h
+// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at 0x1c3680, declared in the included skyrim_shared/forms/TESDataHandler_1e6010.h
 // g_dataHandler219ded8: GUESS(low); named and typed as in the merged unit bsscript/ConsoleFunctions_371b90.h
 // TaskQueueInterface: STANDIN GUESS(low); presumably CommonLibSSE-NG's task queue, which the global appears to be; only the member the compared code uses is declared
 // TaskQueueInterface::Function6675a0, a_kind, a_ref: GUESS(low); declared as in the merged unit bsscript/GameFunctions_364530.h, which reads the arguments after the reference as a variable list

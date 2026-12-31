@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsEquipped@Actor@@SA_NPEAVIVirtualMachine@BSScript@@IPEAV1@PEAVTESForm@@@Z": {
+      "rva": 10489680,
+      "size": 288
+    },
+    "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?FindEntry234260@InventoryChanges@@QEAAPEAVExtraDataList@@PEAVTESForm@@PEAX_N@Z": {
+      "rva": 2310752,
+      "size": null
+    },
+    "?g_noItemText19955c8@@3QBDB": {
+      "rva": 26826184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsEquipped@Actor@@SA_NPEAVIVirtualMachine@BSScript@@IPEAV1@PEAVTESForm@@@Z",
+        "rva": "0xa00f50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEntry234260@InventoryChanges@@QEAAPEAVExtraDataList@@PEAVTESForm@@PEAX_N@Z",
+        "rva": "0x234260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noItemText19955c8@@3QBDB",
+        "rva": "0x19955c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

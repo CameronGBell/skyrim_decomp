@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc07230",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Shared swept transform, reverse column loop, moving end pointers and placement construction. Varied quaternion component order."
+      ],
+      "still_differs": "One loop form matched the stack size but based its induction on the wrong column and saved a different register set.",
+      "suspected_cause": "Overlapping lifetimes of the child, motion and transform pointers across the nested loops.",
+      "best_similarity": 42.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "50b4833d0930572b135bf73d64c0e9a0ea5292ed035baaf4a08753369b81b326",
+        "object_sha256": "e759cb34a7fa4a01837abf73623125e11f4289400e77368d385838d3ccc6088d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -62,7 +62,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
+    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -73,7 +73,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
+    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -86,10 +86,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52926502525,
+    "run_id": 52957656635,
     "rva": "0x738120",
     "schema": 2,
-    "source_sha256": "e1ff84fe543672407e171c2b9235b63287d464878fc3989e2dfab1a8fafd2545",
+    "source_sha256": "52cf8277729499e8989e891ec723da4971e72f0964b316ec79378616a5aff9e6",
     "status": "pass",
     "symbols": [
       "?Update@BSPlayerDistanceCheckController@@UEAAXM@Z"
@@ -132,7 +132,7 @@
         "candidate": {
           "code_section_sha256": "42b392f713f1db0d1675139455cec14734bc40aa632dbc56b86573fa5cde8819",
           "code_sections": 1,
-          "object_sha256": "50b4833d0930572b135bf73d64c0e9a0ea5292ed035baaf4a08753369b81b326"
+          "object_sha256": "e759cb34a7fa4a01837abf73623125e11f4289400e77368d385838d3ccc6088d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/BSPlayerDistanceCheckController_738120.cpp",
-          "source_revision": "e1ff84fe543672407e171c2b9235b63287d464878fc3989e2dfab1a8fafd2545"
+          "source_revision": "52cf8277729499e8989e891ec723da4971e72f0964b316ec79378616a5aff9e6"
         },
         "symbol_map_sha256": "a26f52f03aa445b848e87c39beff2fa8b5a237cb9803b5dd4618a0f1343b0255",
         "target": {
@@ -211,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/BSPlayerDistanceCheckController_738120.cpp",
-    "digest": "e1ff84fe543672407e171c2b9235b63287d464878fc3989e2dfab1a8fafd2545",
+    "digest": "52cf8277729499e8989e891ec723da4971e72f0964b316ec79378616a5aff9e6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

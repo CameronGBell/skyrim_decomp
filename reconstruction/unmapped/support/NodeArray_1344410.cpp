@@ -11,18 +11,20 @@
 
 namespace
 {
-// Destroys one node, if there is one.
-inline void DestroyNode(Node1344410* a_node)
+// Destroys one element in place, if there is one, as the destroy function of a container's allocator does.
+template <class T>
+inline void DestroyElement(T* a_element)
 {
-    if (a_node) {
-        a_node->~Node1344410();
+    if (a_element) {
+        a_element->~T();
     }
 }
 
+// Destroys the first a_count nodes in order; their block stays.
 inline void DestroyNodes(Node1344410* a_nodes, std::size_t a_count)
 {
     for (std::size_t i = 0; i < a_count; ++i) {
-        DestroyNode(a_nodes + i);
+        DestroyElement(a_nodes + i);
     }
 }
 }

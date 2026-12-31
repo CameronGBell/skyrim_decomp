@@ -28,22 +28,25 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "285e46b53954c0223682fe30101bd3ed95ec518121e62dc47c013db704317804",
+        "object_sha256": "7e0b4f557b68b7e15ce3f05ad175484d782add5865342562a32a92a7b1b8c366",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.cpp",
           "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.h",
-          "reconstruction/gamebryo/nimain/BSGeometry.h",
-          "reconstruction/gamebryo/nimain/NiAVObject.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/BSGeometry_efc9f0.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+          "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 53010932373,
     "rva": "0xef5eb0",
     "schema": 2,
-    "source_sha256": "4d93637f5d966a64183c75e8a989083e58cc94ae6411f1e87c0ce30c6d2bc1fe",
+    "source_sha256": "70f953aa169a42bbdf328fe663b6641efd5aa30fc99013850582bf203e07d482",
     "status": "pass",
     "symbols": [
       "?CopyMembers@BSDismemberSkinInstance_ef5eb0@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z"
@@ -106,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "fc24b88c5e55b5831d3d733711ed36f2ee81abb38901c5d5ead21d8c68613432",
           "code_sections": 1,
-          "object_sha256": "285e46b53954c0223682fe30101bd3ed95ec518121e62dc47c013db704317804"
+          "object_sha256": "7e0b4f557b68b7e15ce3f05ad175484d782add5865342562a32a92a7b1b8c366"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.cpp",
-          "source_revision": "4d93637f5d966a64183c75e8a989083e58cc94ae6411f1e87c0ce30c6d2bc1fe"
+          "source_revision": "70f953aa169a42bbdf328fe663b6641efd5aa30fc99013850582bf203e07d482"
         },
         "symbol_map_sha256": "a76f19a45a1c3fce7b2d17509fd9d5ff8878e76007189bc06e0a31291fe0174e",
         "target": {
@@ -185,16 +188,19 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.cpp",
-    "digest": "4d93637f5d966a64183c75e8a989083e58cc94ae6411f1e87c0ce30c6d2bc1fe",
+    "digest": "70f953aa169a42bbdf328fe663b6641efd5aa30fc99013850582bf203e07d482",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.cpp",
       "reconstruction/gamebryo/nimain/BSDismemberSkinInstance_ef5eb0.h",
-      "reconstruction/gamebryo/nimain/BSGeometry.h",
-      "reconstruction/gamebryo/nimain/NiAVObject.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/BSGeometry_efc9f0.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+      "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
     ]
   },
   "submitter": "bencorbin91",

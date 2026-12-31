@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/471ad832db961f070d3b9238b5bedee4706316fbfa35e02fd4cee2df65901258.json",
+  "versions": [
+    {
+      "sha256": "471ad832db961f070d3b9238b5bedee4706316fbfa35e02fd4cee2df65901258",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UnequipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?FindEntry234260@InventoryChanges@@QEAAPEAVExtraDataList@@PEAVTESForm@@PEAX_N@Z",
+        "?Function1604f0@ExtraDataList@@QEAAX_N@Z",
+        "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?g_actorEquipManager31a42f8@@3PEAVActorEquipManager@@EA",
+        "?UnequipObject@ActorEquipManager@@QEAA_NPEAVActor@@PEAVTESForm@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N4443@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_wasUnequipped20abed0@@3PEBDEB",
+        "?GetFullName@TESForm@@QEBAPEBDXZ",
+        "?kFormat183e600@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "?Function7481c0@PlayerCharacter@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Function23cb30@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVTESForm@@I@Z",
+        "??2ExtraDataList@@SAPEAX_K@Z",
+        "??0ExtraDataList@@QEAA@XZ",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?AddExtraList@InventoryEntryData@@QEAAXPEAVExtraDataList@@_N@Z",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

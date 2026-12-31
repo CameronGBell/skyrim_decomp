@@ -4,9 +4,11 @@
 // Adapted bodies: UIShapeRef::operator= through UI_Text.h, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110 (MIT).
 // UI_tag: EXE_RTTI; partial view. The type has a label and a second child, as in UI_tag_1620b70.h.
 // UI_Text, UI_element, UIRect, UIColor: from skyrim/interface/UI_Text.h and its included headers, labelled there
-// TextSize1620ba0, TextManager1620ba0, GetTextExtent, g_textManager369ade0, MeasureWidth, MeasureHeight, SizeToText, Layout, SetValue, label, child, width, height, a_size, a_width, a_text, a_style, a_parent, a_bounds, a_value, size: GUESS(low)
+// GetTextExtent, g_textManager369ade0: from bsscaleform/FreeFunction_1178880.h, labelled there
+// TextSize1620ba0, MeasureWidth, MeasureHeight, SizeToText, Layout, SetValue, label, child, width, height, a_size, a_width, a_text, a_style, a_parent, a_bounds, a_value, size: GUESS(low)
 #pragma once
 
+#include "../../bsscaleform/FreeFunction_1178880.h"
 #include "../../skyrim/interface/UI_Text.h"
 #include "../../skyrim/interface/ItemList_904df0.h"
 
@@ -15,14 +17,6 @@ struct TextSize1620ba0
     float width;
     float height;
 };
-
-class TextManager1620ba0
-{
-public:
-    // The style starts at the colour, as in UI_Text3_15e8680.h.
-    TextSize1620ba0 GetTextExtent(const char* a_text, float a_width, const UIColor* a_style);  // callee at 0x1182970
-};
-extern TextManager1620ba0* g_textManager369ade0;  // rva: 0x369ade0
 
 class UI_tag : public UI_element
 {

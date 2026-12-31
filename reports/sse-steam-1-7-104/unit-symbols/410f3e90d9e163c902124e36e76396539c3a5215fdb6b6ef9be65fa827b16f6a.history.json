@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/410f3e90d9e163c902124e36e76396539c3a5215fdb6b6ef9be65fa827b16f6a.json",
+  "versions": [
+    {
+      "sha256": "410f3e90d9e163c902124e36e76396539c3a5215fdb6b6ef9be65fa827b16f6a",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3c6a161e",
+        "__real@3f000000",
+        "?CheckLOS@ConeProjectile@@QEAA_NPEAVTESObjectREFR@@PEAVbhkWorld@@AEBVNiPoint3@@@Z",
+        "?g_collisionFilter21a3e00@@3PEAVbhkCollisionFilter@@EA",
+        "?SetLayerBitfield@bhkCollisionFilter@@QEAAXH_K@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "?Function7e2c80@ConeProjectile@@QEAA_NPEAVTESObjectREFR@@PEAVbhkWorld@@AEAUbhkPickData@@@Z"
+      ]
+    }
+  ]
+}

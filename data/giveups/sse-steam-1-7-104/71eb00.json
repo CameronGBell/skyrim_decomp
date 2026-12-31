@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x71eb00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried acquiring through a local handle and assigning an acquired handle directly."
+      ],
+      "still_differs": "207/742 best. The temporary ownership path is shorter and has fewer cleanup calls.",
+      "suspected_cause": "The exact copy and move semantics of the shared entry handle are unresolved.",
+      "best_similarity": 27.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

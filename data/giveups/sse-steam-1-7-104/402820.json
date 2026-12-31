@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x402820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bounds of a loaded cell, 906 of 906 bytes, fast floats: lock with conditional, if/else, early return, initialiser list and static helper",
+        "owner function as member and static, const and not, returning either class",
+        "list read by index, operator, begin, address and size_t index",
+        "nested flow and early returns"
+      ],
+      "still_differs": "4 of 223 instructions: the owner of the per-body lock is copied before the null test, and the operands of one list read are swapped",
+      "suspected_cause": "the original lock constructor or its argument is written differently",
+      "best_similarity": 98.2,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

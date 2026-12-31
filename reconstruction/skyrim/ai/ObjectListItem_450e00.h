@@ -8,6 +8,7 @@
 // Refr450e00, CountedRef450e00, HandleRef450e00, HandleManager450e00, m_pObject, g_minLocationRadius, a_object, a_handle, a_smartPointerOut, kActorCharacter: GUESS(low) STANDIN; the reference class is the game's TESObjectREFR
 // BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSPointerHandleManagerInterface::GetSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateRefLocation448940, a_ref, a_radius: GUESS(low); the name of the merged unit BGSPackageDataRefOLD_44dba0.h
+// IPackageData::Slot01, Slot02, Slot03, Slot04, Unk_05: GUESS(low)
 // AutoMemContext, TESForm, BSHandleRefObject, BSPointerHandle, Setting450e00: declared in the included headers
 #pragma once
 
@@ -96,7 +97,12 @@ public:
 class IPackageData
 {
 public:
-    virtual ~IPackageData();  // 00
+    virtual ~IPackageData();                     // 00
+    virtual void Slot01();                       // 01
+    virtual void Slot02();                       // 02
+    virtual void Slot03();                       // 03
+    virtual void Slot04();                       // 04
+    virtual bool Unk_05(void* a_context) const;  // 05
 };
 
 class TESBoundObject;

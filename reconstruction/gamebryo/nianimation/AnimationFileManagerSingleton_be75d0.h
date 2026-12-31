@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the classes follow the merged AnimationFileManagerSingleton_be7410.h, with the constructor of the load inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton, IAnimationClipLoaderSingleton, lockA, lockB, unk80, unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a partial view like the merged one
-// AnimationLoad_be75d0, LoadNames_be75d0, LoadResults_be75d0, LoadPointer_be75d0, QueuedLoad_be75d0, LoadQueue_be75d0, LoadSource_be75d0, Functionbe75d0, Functionbe9b10, Functionbebc80, Push, GetCount, get, object, priority, load, loads, held, capacity, refCount, names, results, file, owner, callback, context, large, count, g_largeLoadSetting20c5d08, g_defaultLoadOwner20c5d20 and the parameters: GUESS(low)
+// AnimationLoad_be75d0, LoadNames_be75d0, LoadResults_be75d0, LoadPointer_be75d0, QueuedLoad_be75d0, LoadQueue_be75d0, LoadSource_be75d0, Functionbe75d0, Functionbebc80, Push, GetCount, get, object, priority, load, loads, held, capacity, names, results, file, owner, callback, context, large, count, g_largeLoadSetting20c5d08, g_defaultLoadOwner20c5d20 and the parameters: GUESS(low)
+// AnimationLoad_be9b10, refCount, Functionbe9b10: from unmapped/support/AnimationLoad_be9b10.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 #include "bscore/MemoryManager.h"
 #include "bsmain/SettingT.h"
+#include "unmapped/support/AnimationLoad_be9b10.h"
 
 // The interface through which the behaviour graphs ask for animation clips; its other slots are not declared.
 class IAnimationClipLoaderSingleton
@@ -67,14 +69,14 @@ static_assert(sizeof(LoadResults_be75d0) == 0x18, "LoadResults_be75d0 size");
 extern std::uint8_t g_defaultLoadOwner20c5d20[];  // data at 0x20c5d20
 
 // guess: one load of animation files; the merged Recordbebc80 has the same size and count.
-class AnimationLoad_be75d0
+class AnimationLoad_be75d0 : public AnimationLoad_be9b10
 {
 public:
     // Comes from the engine's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
+    // Starts a load with room for each file and a callback for the results.
     AnimationLoad_be75d0(std::uint32_t a_file, const LoadSource_be75d0* a_source, void* a_callback, void* a_unk50, void* a_context, bool a_large) :
-        refCount(0),
         names(a_source),
         results(a_source->GetCount()),
         file(a_file),
@@ -86,7 +88,6 @@ public:
         large(a_large)
     {}
 
-    long               refCount;  // 00
     LoadNames_be75d0   names;     // 08
     LoadResults_be75d0 results;   // 20
     std::uint32_t      file;      // 38
@@ -200,6 +201,3 @@ public:
 static_assert(offsetof(AnimationFileManagerSingleton, lockA) == 0xC, "lockA offset");
 static_assert(offsetof(AnimationFileManagerSingleton, loads) == 0x68, "loads offset");
 static_assert(sizeof(AnimationFileManagerSingleton) == 0xA0, "AnimationFileManagerSingleton size");
-
-// guess: tells the load it has been made. Callee at 0xbe9b10.
-void Functionbe9b10(AnimationLoad_be75d0* a_load);

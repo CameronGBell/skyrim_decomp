@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x851c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct Add and by-value append into inline storage."
+      ],
+      "still_differs": "317/720 best. Fewer reference operations occur during array insertion.",
+      "suspected_cause": "The shared smart pointer copies directly without another conversion during construction.",
+      "best_similarity": 44.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

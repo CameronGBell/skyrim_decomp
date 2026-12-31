@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc106d98501f023182822079eeb46ed44381a698963d81b835342093351c3599.json",
+  "versions": [
+    {
+      "sha256": "bc106d98501f023182822079eeb46ed44381a698963d81b835342093351c3599",
+      "base": null,
+      "added": [
+        "?Insert@mpSizer@Sizing@@UEAAXIPEAVUI_element@@HIH@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "memmove",
+        "??$_Emplace_reallocate@PEAVSizerItem@Sizing@@@?$vector@PEAVSizerItem@Sizing@@V?$allocator@PEAVSizerItem@Sizing@@@std@@@std@@QEAAPEAPEAVSizerItem@Sizing@@QEAPEAV23@$$QEAPEAV23@@Z"
+      ]
+    }
+  ]
+}

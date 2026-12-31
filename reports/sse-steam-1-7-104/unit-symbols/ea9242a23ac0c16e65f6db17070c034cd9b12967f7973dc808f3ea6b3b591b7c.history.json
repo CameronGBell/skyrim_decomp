@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea9242a23ac0c16e65f6db17070c034cd9b12967f7973dc808f3ea6b3b591b7c.json",
+  "versions": [
+    {
+      "sha256": "ea9242a23ac0c16e65f6db17070c034cd9b12967f7973dc808f3ea6b3b591b7c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??RTarget12842c0@@QEBAXVPayload12c24e0@@@Z",
+        "?LogResponse_12b1ec0@@YAX_K0PEBVHttpResponseInfo@bnet@@@Z",
+        "?FindRequest_12b2b60@@YAPEAVBSAsyncRequestBase@BSPlatform@@_K@Z",
+        "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@BSPlatform@@@8",
+        "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "?LookupCode_12b4840@@YA?AW4BNetResult@BSPlatform@@_K@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Function12b4760@@YA_NPEBUItemList12b4760@@@Z",
+        "??0BSUserContent@BSPlatform@@QEAA@AEBUContentRecord125cf90@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0BSUserContent@BSPlatform@@QEAA@AEBV01@@Z",
+        "??1BSUserContent@BSPlatform@@UEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?RemoveRequest_12b2ef0@@YAX_K@Z",
+        "??1Payload12c24e0@@QEAA@XZ",
+        "??1ContentArray12c18c0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

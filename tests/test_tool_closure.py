@@ -83,7 +83,74 @@ class SyntheticTools(unittest.TestCase):
         self.assertNotEqual(tool_closure.digest(self.root, None), before)
 
 
+def check_attempt_imports():
+    """Run the binding and reporting path in a fresh interpreter so other tests cannot mask a missing import."""
+    import json
+    import shutil
+    from unittest.mock import patch
+    import synthetic_pecoff as fx
+    from test_pipeline import TaskFiles, load_script
+
+    attempt = load_script('attempt')
+    import host_agent
+    import unit_build
+    import reuse_compares
+    fixture = TaskFiles()
+    fixture.setUp()
+    try:
+        directory = fixture.task_dir
+        inputs = fx.inputs()
+        fn = {k: inputs['task'][k] for k in ('rva', 'size', 'symbol')}
+        fixture.write(functions=[fn])
+        (directory / 'symbols.json').write_text(json.dumps(inputs['symbol_map']))
+        image = directory / 'image'
+        image.write_bytes(inputs['image_bytes'])
+        runner = dict(host_id='fake', machine='fake', backend='ssh', loader='native')
+
+        def fetch(dest):
+            shutil.rmtree(dest, ignore_errors=True)
+            folder = dest / hex(fn['rva'])
+            folder.mkdir(parents=True, exist_ok=True)
+            (dest / 'candidate.obj').write_bytes(inputs['object_bytes'])
+            engine = reuse_compares.compare_lambda.select(fn, inputs['object_bytes'])
+            report = engine.compare(**inputs)
+            fixture.assertEqual(report['result'], 'pass')
+            (folder / 'report.json').write_text(json.dumps(report))
+
+        with patch.object(attempt.pipeline, 'load_config', return_value=dict(image=str(image))), \
+                patch.object(attempt.runners, 'for_attempt', return_value=runner), \
+                patch.object(attempt.runners, 'load', return_value=None), \
+                patch.object(attempt.runners, 'AgentHost') as host, \
+                patch.object(attempt.disasm, 'find_objdump', return_value=None), \
+                patch.object(attempt.bind, 'find_undname', return_value=None), \
+                patch.object(attempt.bind, 'bind', wraps=attempt.bind.bind) as bind:
+            host.return_value.run.return_value = (0, '')
+            host.return_value.fetch.side_effect = fetch
+            host.return_value.waited = 0
+            code = attempt.attempt(directory, agent='tools/pr_bot.py', advisory=False, reuse_local_object=True)
+            fixture.assertEqual(code, 0)
+            bind.assert_called()
+        # Exercise the lazy imports for switch tables and static helper hints too.
+        fixture.assertIsNone(attempt.bind.switch_table_offset(fx.CODE, fn['rva'], 0))
+        name = '??__F?gSynthetic@@3HA@@YAXXZ'
+        obj = attempt.bind.CoffObject(fx.coff_object(function=name, storage=3))
+        fixture.assertTrue(attempt.bind.admitted_static_helper(obj, name))
+    finally:
+        fixture.tearDown()
+
+    inside = tool_closure.closure(TOOLS, reuse_compares.COMPARE_ROOTS, reuse_compares.COMPARE_CUTS)
+    loaded = {Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, '__file__', None)}
+    loaded.update(Path(m.__file__).resolve() for m in (attempt, host_agent, unit_build))
+    fixture.assertLessEqual({p.relative_to(TOOLS).as_posix() for p in loaded if TOOLS in p.parents}, inside)
+    fixture.assertTrue({'verifier/attempt', 'verifier/host_agent.py', 'ghidra/export_pack.py'} <= inside)
+    fixture.assertTrue({'pr_bot.py', 'contrib.py'}.isdisjoint(inside))
+
+
 class RepositoryClosure(unittest.TestCase):
+    def test_attempt_imports_are_comparison_inputs(self):
+        subprocess.run([sys.executable, '-c', 'import test_tool_closure as t; t.check_attempt_imports()'],
+                       cwd=TOOLS.parent / 'tests', stdout=subprocess.DEVNULL, check=True)
+
     def test_contributor_tooling_is_outside_every_check(self):
         inside = tool_closure.closure(TOOLS, tool_closure.SITE_ROOTS)
         for name in ('contrib.py', 'pr_bot.py', 'claims.py', 'self_review.py', 'worktree_pool.py', 'test_suite.py'):

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 17 forms: scalar, helper, pointer walk, loop types, double, statement places"
+      ],
+      "still_differs": "the register of one constant",
+      "suspected_cause": "how the original shares the factor between the four widths and the loop",
+      "best_similarity": 96,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

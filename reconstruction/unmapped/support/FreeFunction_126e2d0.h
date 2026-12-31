@@ -1,25 +1,31 @@
-// Source exposure: binary-analysis.
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function126e2d0, Function126fe60, Vec126e2d0, Elem126e2d0, begin00, end08: GUESS(low)
+// Range126e2d0, Range126e2d0::first, Range126e2d0::last, Function126e2d0, DestroyElement126e2d0, a_element, a_range: GUESS(low) STANDIN; the two ends of a run of finished elements
+// Record_126fe60, Function126fe60: from the included FreeFunction_126fe60.h, labelled there; this header called the element Elem126e2d0 before, a name that Item13f2c20.h and Item13f9120.h still mention
+// Adapted bodies: none
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
-struct Elem126e2d0
+#include "FreeFunction_126fe60.h"
+
+// Destroys one element in place, if there is one, as the destroy function of a container's allocator does. The merged
+// function is the destructor call with a flag that says whether the memory goes too.
+inline void DestroyElement126e2d0(Record_126fe60* a_element)
 {
-    std::uint8_t unk00[0x800];
-};
-static_assert(sizeof(Elem126e2d0) == 0x800, "Elem126e2d0 size");
+    if (a_element) {
+        Function126fe60(a_element, 0);
+    }
+}
 
-struct Vec126e2d0
+// The elements that a container has finished so far.
+struct Range126e2d0
 {
-    Elem126e2d0* begin00;
-    Elem126e2d0* end08;
+    Record_126fe60* first;  // 00
+    Record_126fe60* last;   // 08
 };
-static_assert(offsetof(Vec126e2d0, begin00) == 0x00, "Vec126e2d0::begin00 offset");
-static_assert(offsetof(Vec126e2d0, end08) == 0x08, "Vec126e2d0::end08 offset");
+static_assert(offsetof(Range126e2d0, last) == 0x08, "Range126e2d0::last offset");
 
-void Function126fe60(Elem126e2d0* a_elem, std::uint32_t a_flags);
-void Function126e2d0(Vec126e2d0* a_vec);
+// Destroys the elements of the range in place. Their memory stays.
+void Function126e2d0(Range126e2d0* a_range);  // compared: 0x126e2d0

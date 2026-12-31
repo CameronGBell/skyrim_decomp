@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/060e5ff95664056497157e1a5beffcff690bdd734a4dadac081c33b479a29cd9.json",
+  "versions": [
+    {
+      "sha256": "060e5ff95664056497157e1a5beffcff690bdd734a4dadac081c33b479a29cd9",
+      "base": null,
+      "added": [
+        "?Functiond135f0@GASObject@@QEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@PEAV4@@Z",
+        "?Watch@GASObjectInterface@@UEAA_NPEAVGASStringContext@@AEBVASConstString@@AEBVFunctionReference@@AEBVGASValue@@@Z",
+        "?FindValue@WatchTable@@SAPEAUValue@1@PEAV1@AEBVASConstString@@_N@Z",
+        "?EnterPage@?$PagedStack@VGASValue@@@@QEAAXXZ",
+        "??0GASValue@@QEAA@AEBV0@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "??_7ScriptCall@@6B@",
+        "??1ScriptCall@@UEAA@XZ",
+        "?LeavePage@?$PagedStack@VGASValue@@@@QEAAXXZ",
+        "??4GASValue@@QEAAAEAV0@AEBV0@@Z",
+        "?Release@GFxASCharacter@@QEAAXXZ",
+        "??4FunctionReference@@QEAAAEAV0@AEBV0@@Z",
+        "?FindIndex@WatchTable@@QEBA_JAEBVASConstString@@@Z",
+        "?ResolveLowercase@GASStringNode@@QEAAXXZ",
+        "?FindIndex@WatchTable@@QEBA_JAEBUNoCaseKey@1@@Z",
+        "?Add@WatchTable@@QEAAXPEAXAEBUNodeRef@1@_K@Z",
+        "?ReleaseInternal@GRefCountBaseGC@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc9a3a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared vector positions, three-axis distance and area helpers, a zero initializer, memset and two loops for visited contacts."
+      ],
+      "still_differs": "The visited set is initialized by scalar stores. One extra saved register shifts the loop setup and cleanup.",
+      "suspected_cause": "The default candidate remains live across the three distance and area scans, influencing allocation and spill choices.",
+      "best_similarity": 57.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

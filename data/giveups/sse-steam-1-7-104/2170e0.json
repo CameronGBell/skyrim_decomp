@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2170e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Moved the result earlier, named form arguments, separated type filtering, scoped the map and used explicit traversal helpers."
+      ],
+      "still_differs": "366/681 best. The iterator and the inner form cursor traded registers, changing the stack layout.",
+      "suspected_cause": "Preserving the map pointer across the inner loop conflicts with the format arguments.",
+      "best_similarity": 53.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

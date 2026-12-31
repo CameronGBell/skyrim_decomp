@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xca1330",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried hkTempArray, several four-word copy loops, a record assignment operator, and MSVC 2015 and 2017."
+      ],
+      "still_differs": "The inner two-block copy was unrolled with the no-exception builds. Other builds changed the unwind frame.",
+      "suspected_cause": "Value propagation through the fixed-size copy helper lets the optimizer expand the two iterations.",
+      "best_similarity": 32.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

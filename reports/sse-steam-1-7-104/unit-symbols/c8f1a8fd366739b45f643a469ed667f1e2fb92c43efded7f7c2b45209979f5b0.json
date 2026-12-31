@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@38d1b717": {
+      "rva": 25089688,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?ClearContainerItemExtras@InventoryChanges@@QEAAXXZ": {
+      "rva": 2346592,
+      "size": 534
+    },
+    "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ": {
+      "rva": 3049056,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?GetTemper_1648c0@@YAMPEAVExtraDataList_234120@@@Z": {
+      "rva": 1460416,
+      "size": null
+    },
+    "?ClearTemper_16e860@@YAXPEAVExtraDataList_234120@@@Z": {
+      "rva": 1501280,
+      "size": null
+    },
+    "?GetCharge_164950@@YAMPEAVExtraDataList_234120@@@Z": {
+      "rva": 1460560,
+      "size": null
+    },
+    "?ClearCharge_16e890@@YAXPEAVExtraDataList_234120@@@Z": {
+      "rva": 1501328,
+      "size": null
+    },
+    "?GetValue_164920@@YAMPEAVExtraDataList_234120@@@Z": {
+      "rva": 1460512,
+      "size": null
+    },
+    "?ClearValue_16e880@@YAXPEAVExtraDataList_234120@@@Z": {
+      "rva": 1501312,
+      "size": null
+    },
+    "?IsWorn_164630@@YA_NPEAVExtraDataList_234120@@_N1@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?ClearWorn_16e830@@YAXPEAVExtraDataList_234120@@_N@Z": {
+      "rva": 1501232,
+      "size": null
+    },
+    "??_G?$BSSimpleList@PEAVExtraDataList_234120@@@@QEAAPEAXI@Z": {
+      "rva": 1863472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@38d1b717",
+        "rva": "0x17ed698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearContainerItemExtras@InventoryChanges@@QEAAXXZ",
+        "rva": "0x23ce60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "rva": "0x2e8660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTemper_1648c0@@YAMPEAVExtraDataList_234120@@@Z",
+        "rva": "0x1648c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearTemper_16e860@@YAXPEAVExtraDataList_234120@@@Z",
+        "rva": "0x16e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharge_164950@@YAMPEAVExtraDataList_234120@@@Z",
+        "rva": "0x164950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearCharge_16e890@@YAXPEAVExtraDataList_234120@@@Z",
+        "rva": "0x16e890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetValue_164920@@YAMPEAVExtraDataList_234120@@@Z",
+        "rva": "0x164920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearValue_16e880@@YAXPEAVExtraDataList_234120@@@Z",
+        "rva": "0x16e880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn_164630@@YA_NPEAVExtraDataList_234120@@_N1@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearWorn_16e830@@YAXPEAVExtraDataList_234120@@_N@Z",
+        "rva": "0x16e830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_G?$BSSimpleList@PEAVExtraDataList_234120@@@@QEAAPEAXI@Z",
+        "rva": "0x1c6f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

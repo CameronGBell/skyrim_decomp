@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton, IAnimationClipLoaderSingleton, lockA, lockB, currentAnimation, queuedAnimations, loadedAnimations, unk80, unk88, a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimationFileManagerSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a view with the interface base only, like the merged AnimationFileManagerSingleton_be93f0.h; the four bytes at 08 belong to the singleton base the merged AnimationFileManagerSingleton_be7170.h declares
-// Functionbe7410, Functionbe9b10, AnimationLoad_be7410, LoadPointer_be7410, QueuedLoad_be7410, LoadQueue_be7410, LoadSource_be7410, LockGuard_be7410, Push, GetCount, get, object, priority, load, loads, held, unk00, unk08, unk10, count, unk1C, unk08, unk20, unk38, unk50, g_largeLoadSetting20c5d08, kAnimationMemory: GUESS(low)
+// Functionbe7410, AnimationLoad_be7410, LoadPointer_be7410, QueuedLoad_be7410, LoadQueue_be7410, LoadSource_be7410, LockGuard_be7410, Push, GetCount, get, object, priority, load, loads, held, unk00, unk08, unk10, count, unk1C, unk08, unk20, unk38, unk50, g_largeLoadSetting20c5d08, kAnimationMemory: GUESS(low)
 // Functionbe7dc0, next, Find, QBuffer, a_index, kNotFound, found, i, a_stream: GUESS(low)
 // IAnimationStreamWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // a_file, a_source, a_priority, a_owner, a_allowLarge, a_large, a_object, a_other, a_lock, a_load: GUESS(low)
-// Setting, SettingT, INISettingCollection, data, u, Recordbebc80, Functionbebc80, refCount, MemoryManager, Instance, Allocate, AutoMemContext, BSSpinLock, Lock, Unlock: from the included headers, labelled there
+// Setting, SettingT, INISettingCollection, data, u, MemoryManager, Instance, Allocate, AutoMemContext, BSSpinLock, Lock, Unlock: from the included headers, labelled there
+// Recordbebc80, Functionbebc80: from unmapped/support/FreeFunction_bebc80.h; Functionbe9b10, refCount: from unmapped/support/AnimationLoad_be9b10.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -205,6 +206,3 @@ public:
 static_assert(offsetof(AnimationFileManagerSingleton, lockA) == 0xC, "lockA offset");
 static_assert(offsetof(AnimationFileManagerSingleton, loads) == 0x68, "loads offset");
 static_assert(sizeof(AnimationFileManagerSingleton) == 0xA0, "AnimationFileManagerSingleton size");
-
-// guess: tells the load it has been made. Callee at 0xbe9b10.
-void Functionbe9b10(Recordbebc80* a_load);

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb6d1c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 8 forms of the copy and the lock"
+      ],
+      "still_differs": "the loads of the copy and one unknown read",
+      "suspected_cause": "the copy constructor of the collision input",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

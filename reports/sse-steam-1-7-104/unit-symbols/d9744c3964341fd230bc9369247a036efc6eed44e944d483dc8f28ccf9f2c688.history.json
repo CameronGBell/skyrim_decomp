@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9744c3964341fd230bc9369247a036efc6eed44e944d483dc8f28ccf9f2c688.json",
+  "versions": [
+    {
+      "sha256": "d9744c3964341fd230bc9369247a036efc6eed44e944d483dc8f28ccf9f2c688",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?LineSegmentToLine2DIntersection@BSNavmeshMath@@SA_NAEBUNiPoint3@@000PEAU2@@Z"
+      ]
+    }
+  ]
+}

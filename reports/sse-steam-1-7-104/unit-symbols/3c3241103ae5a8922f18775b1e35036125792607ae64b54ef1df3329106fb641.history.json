@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c3241103ae5a8922f18775b1e35036125792607ae64b54ef1df3329106fb641.json",
+  "versions": [
+    {
+      "sha256": "3c3241103ae5a8922f18775b1e35036125792607ae64b54ef1df3329106fb641",
+      "base": null,
+      "added": [
+        "?Functiond1a140@@YAXAEBVGASFnCall@@@Z",
+        "?GetStyles_dd4a80@IMEManager_d1a140@@QEAA_NAEAUIMEStyles_d1a140@@@Z",
+        "??0GASObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "?g_textColorName_1a28fd0@@3QBDB",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??1GASValue@@QEAA@XZ",
+        "?g_backgroundColorName_1a28fe0@@3QBDB",
+        "?g_name1a28ff0@@3QBDB",
+        "?g_name1a29008@@3QBDB",
+        "?g_name1a29020@@3QBDB",
+        "?g_name1a29040@@3QBDB",
+        "?g_name1a29060@@3QBDB",
+        "?g_name1a29070@@3QBDB",
+        "?g_name1a29088@@3QBDB",
+        "?g_name1a290a8@@3QBDB",
+        "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASObject@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?Release_cf3250@GFxState@@QEAAXXZ"
+      ]
+    }
+  ]
+}

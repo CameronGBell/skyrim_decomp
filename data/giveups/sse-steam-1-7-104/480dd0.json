@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x480dd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a switch on sandbox state, separate sit and sleep queries, bitfields, direct tests and a common busy predicate."
+      ],
+      "still_differs": "The best version reused the first masked value for both state tests. The reset path and elapsed time test aligned.",
+      "suspected_cause": "The compiler sees both queries on the same actor word and combines their masks before register allocation.",
+      "best_similarity": 86.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,29 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; layout and names follow the unit for 0xf649d0 (reconstruction/gamebryo/nianimation/NiPathInterpolator_f649d0.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// NiPathInterpolator, NiKeyBasedInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI
-// NiRefObject, NiObject, NiPointer, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPathInterpolator, NiKeyBasedInterpolator, NiInterpolator: EXE_RTTI
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // partialLength, totalLength, pathData, percentData, flags, lastPathIdx, lastPctIdx, maxBankAngle, smoothing, followAxis, maxCurvature: SYMBOLS(fo4-pdb)
-// NiPosData, NiFloatData, keyCount, GetTotalLength, Functionf66bf0, Functioneaca30, Functioneac790, unk10, unk14, unk1A, unk24, unk4E, unk54, unk0C, unk18, unk20: GUESS(low)
+// NiPosData, NiFloatData, keyCount, GetTotalLength, Functionf66bf0, Functioneaca30, Functioneac790, unk10, unk14, unk1A, unk24, unk4E, unk54, unk18, unk20: GUESS(low)
 // keys, type, stride: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-class NiObject : public NiRefObject
-{
-};
+#include "../nimain/NiObject.h"
 
 // Smart pointer member; only its stored pointer is read here.
 template <class T>

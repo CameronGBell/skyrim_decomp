@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f1324eb54cd05d413cefab8ba3695f3dd66803ab47307228a1ea08db5b9c2945",
+        "object_sha256": "547a500db389435e723b183e2a13382a4368cf9a40d6b8982ddda9b1551eebc7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -44,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 52954867428,
     "rva": "0x852300",
     "schema": 2,
-    "source_sha256": "6ff35f1018bed6942442f7a2191192db0bbc6e2531c0dfb7b81491f7d369574e",
+    "source_sha256": "55a2f643eb48d32c12f08cd8bf1b3aff8d75b3173f70c2b17bca9a0d36ea3df6",
     "status": "pass",
     "symbols": [
       "?CollectMembers@CombatManager_852300@@QEAAIPEAVActor@@AEAV?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@@Z"
@@ -100,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "991eac5d75a9019c68293b8023a3605ae63a34fbb13be0d27f33b0d4e5d65a9c",
           "code_sections": 2,
-          "object_sha256": "f1324eb54cd05d413cefab8ba3695f3dd66803ab47307228a1ea08db5b9c2945"
+          "object_sha256": "547a500db389435e723b183e2a13382a4368cf9a40d6b8982ddda9b1551eebc7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/CombatManager_852300.cpp",
-          "source_revision": "6ff35f1018bed6942442f7a2191192db0bbc6e2531c0dfb7b81491f7d369574e"
+          "source_revision": "55a2f643eb48d32c12f08cd8bf1b3aff8d75b3173f70c2b17bca9a0d36ea3df6"
         },
         "symbol_map_sha256": "207c506ca2859425afdcf4844b3f1c64b05be5d0b6ca4eb292befd1ebe1c5e90",
         "target": {
@@ -197,7 +197,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/CombatManager_852300.cpp",
-    "digest": "6ff35f1018bed6942442f7a2191192db0bbc6e2531c0dfb7b81491f7d369574e",
+    "digest": "55a2f643eb48d32c12f08cd8bf1b3aff8d75b3173f70c2b17bca9a0d36ea3df6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

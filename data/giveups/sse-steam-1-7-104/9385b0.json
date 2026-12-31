@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9385b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared display values, explicit double conversions, marker snapshots, separate handle construction and an availability helper."
+      ],
+      "still_differs": "Size matched at 777 bytes. Only the player pointer and refreshed handle still differ in register allocation across five operations.",
+      "suspected_cause": "The availability call splits the player lifetime. Loading the entries before the handle helps but does not preserve both registers.",
+      "best_similarity": 96.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

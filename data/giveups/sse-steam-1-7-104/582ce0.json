@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x582ce0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared owning array and item list, the assignment wrapper, extern string assignment, move insertion and explicit temporaries."
+      ],
+      "still_differs": "Only the string move keeps extra initialization and clearing of both strings. The rest of the loops and cleanup align.",
+      "suspected_cause": "MSVC sees both the vector element and the moved source escape through the string assignment or growth calls.",
+      "best_similarity": 88.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

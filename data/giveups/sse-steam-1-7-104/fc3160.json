@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfc3160",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a retained queue item, a state loop with a completion flag, explicit terminal state, interlocked transitions and shared events."
+      ],
+      "still_differs": "The cursor flag test moves to the loop tail. Dispatch becomes a comparison tree when the terminal state shares the default path.",
+      "suspected_cause": "Separate handling of the last state produces a jump table but would retry unknown states instead of finishing them.",
+      "best_similarity": 18.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

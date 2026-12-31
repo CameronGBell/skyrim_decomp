@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functionaba660@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z": {
+      "rva": 11249248,
+      "size": 640
+    },
+    "?Named@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@HAEBVhkSubString@@_N@Z": {
+      "rva": 11264480,
+      "size": null
+    },
+    "?NewNode@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z": {
+      "rva": 11264368,
+      "size": null
+    },
+    "?GetInt@@YAHAEBVhkSubString@@@Z": {
+      "rva": 11252656,
+      "size": null
+    },
+    "?Parse@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z": {
+      "rva": 11249024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaba660@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z",
+        "rva": "0xaba660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Named@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@HAEBVhkSubString@@_N@Z",
+        "rva": "0xabe1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewNode@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z",
+        "rva": "0xabe170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInt@@YAHAEBVhkSubString@@@Z",
+        "rva": "0xabb3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Parse@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z",
+        "rva": "0xaba580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

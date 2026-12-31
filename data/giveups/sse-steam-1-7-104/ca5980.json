@@ -20,6 +20,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/ca5980.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the previous four-wide transform draft with separate square and offset operations in the rotation helper."
+      ],
+      "still_differs": "The candidate was 1068 bytes against 1075. Differences start at the packed negative quarter, then affect vector saves, the input transpose and the timing of the constant reload. The size failure left unwind unchecked.",
+      "suspected_cause": "Intermediate vector lifetimes may account for the changed allocation. Start with the earlier exact-size draft and isolate the grouping of the three rotation products as in 0xca6640, keeping the transpose fixed.",
+      "best_similarity": 45.86,
+      "similarity_basis": "493/1075 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/ca5980-batched-transform-lifetimes.md"
+      }
     }
   ]
 }

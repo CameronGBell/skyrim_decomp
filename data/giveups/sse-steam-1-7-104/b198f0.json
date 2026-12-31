@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb198f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared copy routine, four direct loops, a retain helper, separate source types, cached sizes and two copy signatures."
+      ],
+      "still_differs": "The loops and frame had the expected size but the source shared a different register with the third and fourth arrays.",
+      "suspected_cause": "Several references and counts compete for preserved registers across array growth and object retention.",
+      "best_similarity": 68.56,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

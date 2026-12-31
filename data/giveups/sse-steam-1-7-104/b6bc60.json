@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb6bc60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared world unlock, explicit shift endpoints, an island accessor and callbacks with a reference or pointer."
+      ],
+      "still_differs": "At equal length all but one entity lookup aligned. The array and index traded places in its addressing expression.",
+      "suspected_cause": "The callback reloads the array after the timer, leaving two equivalent ways to address the current entity.",
+      "best_similarity": 99.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms: helpers, index types, casts, reference locals"
+      ],
+      "still_differs": "the operand order of one address",
+      "suspected_cause": "the array accessor of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

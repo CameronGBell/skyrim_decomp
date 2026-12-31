@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d380d1110be4f46b574ad16ee1f1a03e5430be8bdcabd55a0fc083cf92337b0b.json",
+  "versions": [
+    {
+      "sha256": "d380d1110be4f46b574ad16ee1f1a03e5430be8bdcabd55a0fc083cf92337b0b",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Functionc6a190@Objc6a190@@QEAA?AUObjectc6a190@@XZ",
+        "?ReadArrayGeneric_cc05c0@hkIArchive@@QEAAXPEAXHH@Z",
+        "?ReadInt@TagfileReader_c68520@@QEAAHXZ",
+        "?g_emptyc6a190@@3QBDB",
+        "?ReadValue@Objc6a190@@QEAAHXZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?g_namesc6a190@@3PAPEBDA",
+        "?Appendc6a190@@YAXAEAV?$hkArray@PEBD@@AEAVhkMemoryAllocator@@PEBQEBDH@Z",
+        "?ReadClass@Objc6a190@@QEAAHXZ",
+        "?ReadObject@Objc6a190@@QEAA?AUObjectc6a190@@HH@Z",
+        "??1Objectc6a190@@QEAA@XZ",
+        "??0Streamc6a190@@QEAA@PEADH@Z",
+        "?g_badVersionc6a190@@3QBDB",
+        "??6Streamc6a190@@QEAAAEAU0@PEBD@Z",
+        "??6Streamc6a190@@QEAAAEAU0@H@Z",
+        "?g_reportc6a190@@3PEAUReportc6a190@@EA",
+        "?g_sourcec6a190@@3QBDB",
+        "??1Streamc6a190@@UEAA@XZ",
+        "??0Objectc6a190@@QEAA@PEAUObjectImplc6a190@@@Z",
+        "??0Objectc6a190@@QEAA@AEBU0@@Z",
+        "?g_badHeaderc6a190@@3QBDB"
+      ]
+    }
+  ]
+}

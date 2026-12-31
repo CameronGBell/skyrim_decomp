@@ -4,6 +4,7 @@
 // NullCheckedLogForwarders: CRASHLOGGER_PDB(59818@2026.10.24); function boundaries only, reached through the included header
 // FixedText: GUESS(low) STANDIN; declared in the included header
 // Handler12f00b0, Result_1281140, Notifier12f00b0, Notify, OnResult_12f0200, Function12f00b0, response, error, handler and every unk name: GUESS(low) STANDIN; the original classes are not identified
+// Handler12f00b0::received, chunkSize, callback: GUESS(low) STANDIN; what the compared body of 0x12f0200 reads
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,8 @@
 #include <memory>
 
 #include "ServiceRequest.h"
+#include "../buffers/InlineVector127af60.h"
+#include "Callback.h"
 
 // What a finished request hands to its handler. Only the response is given back when it goes away.
 class Result_1281140
@@ -33,12 +36,18 @@ static_assert(offsetof(Result_1281140, response) == 0x08, "Result_1281140::respo
 static_assert(offsetof(Result_1281140, unk448) == 0x448, "Result_1281140::unk448 offset");
 static_assert(sizeof(Result_1281140) == 0x450, "Result_1281140 size");
 
-// The object that waits for the result. Its layout is not needed here.
+// The object that waits for the result. Partial view: what its handler of the result uses.
 class Handler12f00b0
 {
 public:
     void OnResult_12f0200(const Result_1281140& a_result);  // callee at 0x12f0200
+
+    InlineVector127af60<std::uint8_t, 0x10> received;   // 00; guess: what has arrived so far
+    std::size_t                             chunkSize;  // 30; guess: the most that one piece holds
+    bnet::UniquePtr<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>> callback;  // 38; told how the work ended
 };
+static_assert(offsetof(Handler12f00b0, chunkSize) == 0x30, "Handler12f00b0::chunkSize offset");
+static_assert(offsetof(Handler12f00b0, callback) == 0x38, "Handler12f00b0::callback offset");
 
 // Passes a result on to the handler it was made for.
 class Notifier12f00b0

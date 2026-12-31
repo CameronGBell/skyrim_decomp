@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7f08e368b9365bc0c818f26eec31a59e51c98264b7ab9f10e7998fd0a64449e.json",
+  "versions": [
+    {
+      "sha256": "b7f08e368b9365bc0c818f26eec31a59e51c98264b7ab9f10e7998fd0a64449e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveEmptyEntries@NiControllerSequence@@QEAAXXZ",
+        "?g_noIndex1a52960@@3EB",
+        "??8SequenceString_f56160@@QEBA_NPEBD@Z",
+        "?Functioneac790@Unlockeac790@@SAPEAX_K@Z",
+        "?Functioneaca30@Unlockeaca30@@SAXPEAX@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1InterpArrayItem@NiControllerSequence@@QEAA@XZ",
+        "??0InterpArrayItem@NiControllerSequence@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??1IDTag@NiControllerSequence@@QEAA@XZ",
+        "??0IDTag@NiControllerSequence@@QEAA@XZ",
+        "??4SequenceString_f56160@@QEAAAEAV0@AEBV0@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??1?$NiTPrimitiveSet@I@@QEAA@XZ"
+      ]
+    }
+  ]
+}

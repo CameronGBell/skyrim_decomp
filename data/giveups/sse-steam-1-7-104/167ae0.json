@@ -55,6 +55,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared array access, a range loop, a per-link helper, then typed inline storage with the handle passed directly."
+      ],
+      "still_differs": "The typed one-element array and direct GetHandle argument recover the target length. Binding the handle to a local const reference first makes the function longer. In the best version the saved register and handle temporary still trade stack slots.",
+      "suspected_cause": "The same reversal survives removal of the keyword argument in the companion at 0x167b80. Check the caller and handle return convention before varying the array traversal again.",
+      "best_similarity": 90.0,
+      "similarity_basis": "135/150 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/167ae0-handle-local-slots.md"
+      }
     }
   ]
 }

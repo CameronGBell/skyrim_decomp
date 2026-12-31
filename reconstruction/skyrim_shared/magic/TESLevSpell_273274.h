@@ -3,9 +3,16 @@
 // TESLevSpell, dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESLeveledList: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESLevSpellPrimary, unk08..unk28: GUESS(low) STANDIN
+// Function272cb0, a_actor: from TESLevSpell_272cb0.h, labelled there
+// Actor, SpellItem: from skyrim_shared/actors/Actor_6d4650.h, labelled there. BSSimpleList: from bscore/BSSimpleList_183cb0.h, labelled there
 #pragma once
 
 #include <cstdint>
+
+class Actor;
+class SpellItem;
+template <class T>
+class BSSimpleList;
 
 class TESLevSpellPrimary
 {
@@ -30,4 +37,5 @@ class TESLevSpell : public TESLevSpellPrimary, public TESLeveledList
 public:
     TESLevSpell();
     virtual ~TESLevSpell();
+    BSSimpleList<SpellItem*>* Function272cb0(Actor* a_actor);  // callee at 0x272cb0
 };

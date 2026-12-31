@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetFaceGenAnimationData@Actor@@UEAAPEAVBSFaceGenAnimationData@@XZ": {
+      "rva": 6929312,
+      "size": 231
+    },
+    "?GetFaceAnimationData@AIProcess@@QEAAPEAVBSFaceGenAnimationData@@XZ": {
+      "rva": 7472704,
+      "size": null
+    },
+    "?GetSingleton@FixedStrings@@SAPEAV1@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ": {
+      "rva": 3063008,
+      "size": null
+    },
+    "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z": {
+      "rva": 16636608,
+      "size": null
+    },
+    "?NiRTTI_BSFaceGenNiNode@@3VNiRTTI@@B": {
+      "rva": 52328152,
+      "size": null
+    },
+    "?SetFaceAnimationData@AIProcess@@QEAAXPEAVBSFaceGenAnimationData@@@Z": {
+      "rva": 7503280,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetFaceGenAnimationData@Actor@@UEAAPEAVBSFaceGenAnimationData@@XZ",
+        "rva": "0x69bba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFaceAnimationData@AIProcess@@QEAAPEAVBSFaceGenAnimationData@@XZ",
+        "rva": "0x720640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "rva": "0x2ebce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "rva": "0xfddac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_BSFaceGenNiNode@@3VNiRTTI@@B",
+        "rva": "0x31e76d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFaceAnimationData@AIProcess@@QEAAXPEAVBSFaceGenAnimationData@@@Z",
+        "rva": "0x727db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

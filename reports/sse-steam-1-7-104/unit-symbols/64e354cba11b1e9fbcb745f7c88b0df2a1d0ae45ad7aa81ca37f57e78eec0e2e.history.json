@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64e354cba11b1e9fbcb745f7c88b0df2a1d0ae45ad7aa81ca37f57e78eec0e2e.json",
+  "versions": [
+    {
+      "sha256": "64e354cba11b1e9fbcb745f7c88b0df2a1d0ae45ad7aa81ca37f57e78eec0e2e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?FormatMatrix@@YAXAEBVGASFnCall@@@Z",
+        "__security_cookie",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d4d4@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?ReadMatrixValues@@YAPEAVGASValue@@AEAVGASObject@@PEAVGASStringContext@@PEAV1@@Z",
+        "?ToPrimitive_d0e690@GASValue@@QEBA?AV1@PEAVGASEnvironment@@H@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "??1GASValue@@QEAA@XZ",
+        "??0FormatString_da75e0@@QEAA@XZ",
+        "?Text_1a31210@@3QBDB",
+        "?AppendText@FormatString_da75e0@@QEAAXPEBD_K@Z",
+        "?Text_1a31214@@3QBDB",
+        "?Text_1a3121c@@3QBDB",
+        "?Text_1a31224@@3QBDB",
+        "?Text_1a3122c@@3QBDB",
+        "?Text_1a31234@@3QBDB",
+        "?g_textCloseParen1b5a664@@3QBDB",
+        "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?g_stringHeap_cfdd30@@3PEAVStringHeap_cfdd30@@EA",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

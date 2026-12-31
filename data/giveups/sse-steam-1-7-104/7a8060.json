@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 110 forms; 0x7ae280 takes three parameters here"
+      ],
+      "still_differs": "the clamp registers and the place of one block",
+      "suspected_cause": "the clamp helper of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

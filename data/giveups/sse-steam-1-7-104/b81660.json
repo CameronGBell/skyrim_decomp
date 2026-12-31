@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb81660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared array removal, cached input and search bounds, explicit word copies and wide match indices."
+      ],
+      "still_differs": "The last element moved in three separate stores. The stack frame was shorter and saved fewer registers before the search.",
+      "suspected_cause": "The short word loop expanded, freeing registers that held the incoming and result cursors.",
+      "best_similarity": 14.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

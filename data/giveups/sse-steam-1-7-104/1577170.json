@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the locals and the signature; lower than the earlier record"
+      ],
+      "still_differs": "the frame and the saved registers",
+      "suspected_cause": "parameters that the draft does not know",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

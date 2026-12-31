@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 28 forms of the grow step and the print count"
+      ],
+      "still_differs": "one conditional move and the source of the print count",
+      "suspected_cause": "the grow helper of the original string",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

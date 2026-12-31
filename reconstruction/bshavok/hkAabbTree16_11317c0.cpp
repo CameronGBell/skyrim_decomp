@@ -40,10 +40,10 @@ std::uint16_t hkAabbTree16_11317c0::AddLeaf(const Aabb_113bc40& a_box, std::uint
 void hkAabbTree16_11317c0::UpdateLeaf(std::uint16_t a_leaf, const Aabb_113bc40& a_box)
 {
     if (m_rootIdx == a_leaf) {
-        Compress(a_box, TreeNodePool_11317c0::From(m_nodeManager).GetNode(a_leaf)->m_volume);
+        Compress(a_box, TreeNodePool_11317c0::From(m_nodeManager).GetNode1135e30(a_leaf)->m_volume);
     } else {
         const std::uint16_t freedNode = DetachLeaf(a_leaf);
-        Node* const         leaf = TreeNodePool_11317c0::From(m_nodeManager).GetNode(a_leaf);
+        Node* const         leaf = TreeNodePool_11317c0::From(m_nodeManager).GetNode1135e30(a_leaf);
         hkAabbTreeData::hkAabbTreeAabb16 volume;
         Compress(a_box, volume);
         leaf->m_volume = volume;

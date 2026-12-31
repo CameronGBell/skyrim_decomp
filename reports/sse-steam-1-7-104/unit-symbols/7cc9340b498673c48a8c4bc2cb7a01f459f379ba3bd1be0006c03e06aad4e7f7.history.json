@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7cc9340b498673c48a8c4bc2cb7a01f459f379ba3bd1be0006c03e06aad4e7f7.json",
+  "versions": [
+    {
+      "sha256": "7cc9340b498673c48a8c4bc2cb7a01f459f379ba3bd1be0006c03e06aad4e7f7",
+      "base": null,
+      "added": [
+        "?CopyMembers@BSRotAccumTransfInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?CopyMembers@NiTransformInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,22 @@
         "kind": "none"
       },
       "similarity_basis": "aligned matching bytes of the best compare"
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms of the reverse iterator, its copy and the remove member"
+      ],
+      "still_differs": "the place of one load",
+      "suspected_cause": "the iterator class of the original",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

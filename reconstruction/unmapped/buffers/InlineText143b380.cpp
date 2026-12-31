@@ -26,37 +26,3 @@ InlineText143b380& InlineText143b380::Append(const char* a_text, unsigned __int6
     }
     return *this;
 }
-
-// Appends a_count characters of a_text; an empty run changes nothing.
-// inline: the pinned image has no separate copy of this body; Append at 0x143b380 contains it.
-inline void InlineText143b380::AppendText(const char* a_text, unsigned __int64 a_count)
-{
-    if (a_count == 0) {
-        return;
-    }
-    const unsigned __int64 heapSize = heapCapacityEnd - heapBegin;
-    const unsigned __int64 oldLength = length;
-    const unsigned __int64 newLength = oldLength + a_count;
-    if (heapSize == 0 && newLength <= kInlineCapacity) {
-        GuardedLogEmitters3::Wrap13d0030(this, newLength <= kInlineCapacity, InlineTextShared::text1acd350);
-        const unsigned __int64 used = heapCapacityEnd - heapBegin;
-        const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
-        unsigned __int64 room = capacity - length;
-        if (a_count < room) {
-            room = a_count;
-        }
-        CheckedCopy143b740::Copy(inlineText + length, room, a_text, room);
-        length += room;
-        inlineText[length] = 0;
-        return;
-    }
-
-    InlineTextShared::Reserve1268070(this, newLength + 1, this);
-    if (heapSize == 0) {
-        CheckedCopy143b740::Copy(heapBegin, heapCapacityEnd - heapBegin, inlineText, oldLength);
-        inlineText[0] = 0;
-    }
-    CheckedCopy143b740::Copy(heapBegin + oldLength, heapCapacityEnd - heapBegin - oldLength, a_text, a_count);
-    heapBegin[newLength] = 0;
-    length = newLength;
-}

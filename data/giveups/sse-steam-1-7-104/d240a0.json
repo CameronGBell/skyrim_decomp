@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd240a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged value classes with about 80 forms of helpers, temporaries and context locals"
+      ],
+      "still_differs": "16 of 805 bytes too short; the place where the environment is read for one call is not found yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 43.85,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

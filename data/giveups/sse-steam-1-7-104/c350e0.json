@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc350e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried shared motion states, transposed matrix products, a named comparator, several capacity clamps and both floating-point modes."
+      ],
+      "still_differs": "The vector save set and local-space conversion use different registers. Equal code length still fails unwind validation.",
+      "suspected_cause": "Three live vector products and conditional box expansion overlap with filter evaluation and the fallback call.",
+      "best_similarity": 40.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing, sibling source, Fallout 4 sibling symbol file, RTTI).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Code origin: declarations from the pinned image listing and the sources below. The body in PlayerCharacter_747b30.cpp is adapted from the cited sibling.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the virtual slots this unit needs
 // Sibling source: fo4-private@1b765c70 src/Game/AI/PlayerCharacter.cpp:589

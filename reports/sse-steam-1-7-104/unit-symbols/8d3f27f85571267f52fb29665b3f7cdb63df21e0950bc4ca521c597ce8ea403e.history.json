@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d3f27f85571267f52fb29665b3f7cdb63df21e0950bc4ca521c597ce8ea403e.json",
+  "versions": [
+    {
+      "sha256": "8d3f27f85571267f52fb29665b3f7cdb63df21e0950bc4ca521c597ce8ea403e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ClearLandData@TESObjectLAND@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?UpdateAlwaysRenderObject@ShadowSceneNode@@QEAAXPEAVNiAVObject@@_N1@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -31,12 +31,12 @@ public:
     std::int8_t         treeUpdateType;                                             // 52
     hkBool              autoUpdateKdTree;                                           // 53
     float               collisionTolerance;                                         // 54
-    hkReferencedObject* collisionFilter;                                            // 58
-    hkReferencedObject* convexListFilter;                                           // 60
+    hkRefPtr<hkReferencedObject> collisionFilter;                                   // 58
+    hkRefPtr<hkReferencedObject> convexListFilter;                                  // 60
     float               expectedMaxLinearVelocity;                                  // 68
     std::int32_t        sizeOfToiEventQueue;                                        // 6C
     float               expectedMinPsiDeltaTime;                                    // 70
-    hkReferencedObject* memoryWatchDog;                                             // 78
+    hkRefPtr<hkReferencedObject> memoryWatchDog;                                    // 78
     std::int32_t        broadPhaseNumMarkers;                                       // 80
     std::int8_t         contactPointGeneration;                                     // 84
     hkBool              allowToSkipConfirmedCallbacks;                              // 85

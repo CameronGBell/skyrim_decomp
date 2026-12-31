@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7538e7530050c881fee62374c78c27088d5b71b774375c2e3034223ee0e8918c.json",
+  "versions": [
+    {
+      "sha256": "7538e7530050c881fee62374c78c27088d5b71b774375c2e3034223ee0e8918c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function11d0ee0@MovementAgentPathFollowerStandard@@QEAA_NXZ",
+        "?g_selectIdleName3350a30@@3VBSFixedString@@B",
+        "?g_stateName3350a10@@3VBSFixedString@@B",
+        "?g_avoidanceName3350b38@@3VBSFixedString@@B",
+        "??0IdleResultMovementData@@QEAA@XZ",
+        "??0MovementCorrection@@QEAA@XZ",
+        "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z",
+        "?FindMinimumTurnRadius@BSPathingSolution@@QEBAMMM@Z",
+        "?g_tightTurnFactor20d3f20@@3MA",
+        "?DenormalizeSpeed@IMovementState@@QEBAMM@Z",
+        "?DenormalizeAcceleration@IMovementState@@QEBAMM@Z",
+        "?PickPathStartIdle@MovementSelectIdleUtils@@YA_NAEBUIMovementState@@AEAVIMovementSelectIdle@@AEBVIMovementQueryPathFollowing@@MMMMAEAUIdleResultMovementData@@AEAUMovementCorrection@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0PathIdleData@@QEAA@XZ",
+        "??4?$BSTSmartPointer@UPathIdleData@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEAV0@PEAUPathIdleData@@@Z",
+        "??4IdleResultMovementData@@QEAAAEAU0@AEBU0@@Z",
+        "??4MovementCorrection@@QEAAAEAU0@AEBU0@@Z",
+        "??1MovementCorrection@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1IdleResultMovementData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/508f2b77e745e70d75519862fc18e1effea8de18373a93d34a35f14714143a20.json",
+  "versions": [
+    {
+      "sha256": "508f2b77e745e70d75519862fc18e1effea8de18373a93d34a35f14714143a20",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function741820@PlayerCharacter@@QEAAXXZ",
+        "?GetShieldObjectSlot@Actor@@QEAAHXZ",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BipedPointer_741820@@QEAA@XZ"
+      ]
+    }
+  ]
+}

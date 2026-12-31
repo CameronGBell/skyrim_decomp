@@ -24,25 +24,13 @@
 // 0x8fc1c0 PlayerCamera::Function8fc1c0
 #include "PlayerCamera_8f8c70.h"
 
-// defaultFirstPersonFOV, defaultWorldFOV, playerHandle: GUESS(low)
-extern float defaultFirstPersonFOV;
-extern float defaultWorldFOV;
-extern unsigned playerHandle;
-
 // IsThirdPersonOrLater: GUESS(low)
-static bool IsThirdPersonOrLater(const TESCameraState* a_state)
+inline bool IsThirdPersonOrLater(const TESCameraState* a_state)
 {
     return a_state ? a_state->id >= CameraStates::kThirdPerson : false;
 }
 
-// cameraOriginX, cameraOriginY, cameraOriginZ, vanityModeRestricted, cameraInput, cameraActor: GUESS(low)
-extern float cameraOriginX;
-extern float cameraOriginY;
-extern float cameraOriginZ;
-extern bool vanityModeRestricted;
-extern PlayerCameraInput* cameraInput;
-extern Actor* cameraActor;
-
+// Read the local Z translation, falling back to zero if the third-person camera is missing.
 float PlayerCamera::Function8f8c70() const
 {
     const auto* thirdPerson = static_cast<const ThirdPersonState*>(cameraStates[CameraStates::kThirdPerson]);
@@ -52,6 +40,7 @@ float PlayerCamera::Function8f8c70() const
     return 0.0f;
 }
 
+// Share the first-person camera object with iron sights after updating it for the actor.
 void PlayerCamera::Function8f8e30(Actor* actor)
 {
     auto* firstPerson = static_cast<FirstPersonState*>(cameraStates[CameraStates::kFirstPerson]);
@@ -59,6 +48,7 @@ void PlayerCamera::Function8f8e30(Actor* actor)
     static_cast<IronSightsState*>(cameraStates[CameraStates::kIronSights])->cameraObject = firstPerson->firstPersonCameraObj;
 }
 
+// Query free rotation only for states in the third-person range.
 bool PlayerCamera::Function8f8ff0() const
 {
     if (IsThirdPersonOrLater(currentState)) {
@@ -69,6 +59,7 @@ bool PlayerCamera::Function8f8ff0() const
     return false;
 }
 
+// Use the camera origin when the third-person state cannot supply a position.
 void PlayerCamera::Function8f9030(Point3& result, bool configured)
 {
     if (auto* thirdPerson = static_cast<ThirdPersonState*>(cameraStates[CameraStates::kThirdPerson])) {
@@ -79,18 +70,21 @@ void PlayerCamera::Function8f9030(Point3& result, bool configured)
     result.z = cameraOriginZ;
 }
 
+// Toggle the third-person animation camera flag.
 void PlayerCamera::Function8f90e0()
 {
     auto* thirdPerson = static_cast<ThirdPersonState*>(cameraStates[CameraStates::kThirdPerson]);
     thirdPerson->toggleAnimCam = !thirdPerson->toggleAnimCam;
 }
 
+// Use the dragon camera for a flying mount and the mount camera otherwise.
 Point2* PlayerCamera::Function8f9100()
 {
     auto state = cameraActor->IsOnFlyingMount() ? CameraStates::kDragon : CameraStates::kMount;
     return &static_cast<ThirdPersonState*>(cameraStates[state])->freeRotation;
 }
 
+// Allow automatic vanity mode only when the global restriction is clear.
 void PlayerCamera::Function8f9140(bool allow)
 {
     if (allow && !vanityModeRestricted) {
@@ -100,6 +94,7 @@ void PlayerCamera::Function8f9140(bool allow)
     }
 }
 
+// Check the player target and the camera guard before entering VATS.
 void PlayerCamera::Function8f9250()
 {
     if (cameraTarget.value == playerHandle && !Function8fc810()) {
@@ -107,48 +102,57 @@ void PlayerCamera::Function8f9250()
     }
 }
 
+// Pass the position to the VATS camera as a vector.
 void PlayerCamera::Function8f92f0(const Point3& position)
 {
     return static_cast<VATSCameraState*>(cameraStates[CameraStates::kVATS])->Function9002a0(position);
 }
 
+// Pass the three coordinates separately to the VATS camera.
 void PlayerCamera::Function8f9310(float x, float y, float z)
 {
     return static_cast<VATSCameraState*>(cameraStates[CameraStates::kVATS])->Function900280(x, y, z);
 }
 
+// Set the first-person flag at offset 0x8B.
 void PlayerCamera::Function8f98f0(bool enabled)
 {
     static_cast<FirstPersonState*>(cameraStates[CameraStates::kFirstPerson])->flag8B = enabled;
 }
 
+// Pass the requested mode to the tween camera.
 void PlayerCamera::Function8f99c0(std::uint32_t mode)
 {
     return static_cast<TweenCameraState*>(cameraStates[CameraStates::kTween])->Function8ff750(mode);
 }
 
+// Forward to the tween camera without selecting a mode.
 void PlayerCamera::Function8f99e0()
 {
     return static_cast<TweenCameraState*>(cameraStates[CameraStates::kTween])->Function8ff880();
 }
 
+// Restore the default fields of view for first person and the world.
 void PlayerCamera::Function8fb210()
 {
     firstPersonFOV = defaultFirstPersonFOV;
     worldFOV = defaultWorldFOV;
 }
 
+// Resolve the camera target handle into an actor pointer.
 bool PlayerCamera::Function8fb240(ActorPointer& target) const
 {
     return cameraTarget.GetTarget(target);
 }
 
+// Check for any first-person, third-person, mount or dragon camera state.
 bool PlayerCamera::Function8fb2a0() const
 {
     return cameraStates[CameraStates::kFirstPerson] || cameraStates[CameraStates::kThirdPerson] ||
            cameraStates[CameraStates::kMount] || cameraStates[CameraStates::kDragon];
 }
 
+// Set the flag at offset 0x88 if the first-person state exists.
 void PlayerCamera::Function8fb680(bool enabled)
 {
     if (auto* firstPerson = static_cast<FirstPersonState*>(cameraStates[CameraStates::kFirstPerson])) {
@@ -156,6 +160,7 @@ void PlayerCamera::Function8fb680(bool enabled)
     }
 }
 
+// Set the flag at offset 0x89 if the first-person state exists.
 void PlayerCamera::Function8fb6a0(bool enabled)
 {
     if (auto* firstPerson = static_cast<FirstPersonState*>(cameraStates[CameraStates::kFirstPerson])) {
@@ -163,6 +168,7 @@ void PlayerCamera::Function8fb6a0(bool enabled)
     }
 }
 
+// Update the override flags only when the first-person state exists.
 void PlayerCamera::Function8fc100(std::uint32_t value)
 {
     if (auto* firstPerson = static_cast<FirstPersonState*>(cameraStates[CameraStates::kFirstPerson])) {
@@ -170,6 +176,7 @@ void PlayerCamera::Function8fc100(std::uint32_t value)
     }
 }
 
+// Request automatic vanity mode only when it is inactive and the input check passes.
 void PlayerCamera::Function8fc170()
 {
     if (currentState != cameraStates[CameraStates::kAutoVanity] && cameraInput->Function7ae030()) {
@@ -177,6 +184,7 @@ void PlayerCamera::Function8fc170()
     }
 }
 
+// When leaving automatic vanity mode, switch states and reset the idle timer.
 void PlayerCamera::Function8fc1c0()
 {
     if (currentState == cameraStates[CameraStates::kAutoVanity]) {

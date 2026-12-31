@@ -123,6 +123,32 @@ void Thing::Different() { Compute(); }
     def hits(self):
         return co.check_unit([self.unit], self.clones, root=self.root)
 
+    def test_reopening_a_clone_after_a_source_edit_uses_the_new_body(self):
+        upstream = self.root / 'ng'
+        old = list(self.clones[0].bodies('Thing', 'Same'))
+        self.assertTrue(old)
+        (upstream / 'src/Thing.cpp').write_text('bool Thing::Same() { return false; }')
+        reopened = co.Clone('Owner/NG', upstream, 'MIT', ('src',), None)
+        self.assertEqual(list(reopened.bodies('Thing', 'Same')), [('src/Thing.cpp', 1, co.normalise('return false;'))])
+
+    def test_same_body_with_a_changed_header_is_checked_again(self):
+        from scoped_memo import memo_scope
+        self.write('')
+        header = self.unit.with_suffix('.h')
+        files = [header, self.unit]
+        with memo_scope():
+            header.write_text('// Adapted code: Same from Owner/NG src/Thing.cpp (MIT).\n')
+            hits = co.check_unit(files, self.clones, root=self.root)
+            self.assertTrue(any(h['declared'] for h in hits))
+            hits.clear()
+            self.assertTrue(co.check_unit(files, self.clones, root=self.root))
+            self.assertEqual(co.check_unit(files, self.clones, threshold=1.01, root=self.root), [])
+            self.assertEqual(co.check_unit(files, [], root=self.root), [])
+            header.write_text('// No declaration.\n')
+            fresh = co.check_unit(files, self.clones, root=self.root)
+            self.assertTrue(fresh)
+            self.assertFalse(any(h['declared'] for h in fresh))
+
     def test_similar_trivial_fork_and_undeclared(self):
         self.write('// Thing members.\n')
         hits = self.hits()

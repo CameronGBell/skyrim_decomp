@@ -1,0 +1,198 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "b2edc0c75c6c04e4ebc222d7e736f75c5a64616c78ffcf8d6dbccd50e2e73e65",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.cpp",
+          "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.h",
+          "reconstruction/gamebryo/nimain/NiQuaternion_f96930.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7ad23950c1d2f6c7e4051648baf1c905b47fdf7b36c154c1216d6c432f140de9",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "11bf37077da42ee843fb4221b1a4233f072f16cb29b14cd6d591ba6eaf3307cd",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52957433012,
+    "rva": "0xf964c0",
+    "schema": 2,
+    "source_sha256": "816066cda4093e86dbb2a87253e4b3fc81a16716aeea190d200741884941b6ec",
+    "status": "pass",
+    "symbols": [
+      "?FillDerivedVals@NiTCBRotKey@@SAXPEAVNiAnimationKey@@IE@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7ad23950c1d2f6c7e4051648baf1c905b47fdf7b36c154c1216d6c432f140de9",
+      "normalized_sha256": "11bf37077da42ee843fb4221b1a4233f072f16cb29b14cd6d591ba6eaf3307cd",
+      "rva": 16344256,
+      "size": 1117
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xf964c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1aa63fc85e5ab985170def967712c0c762f45b77a6e02179943c45157f5527a8",
+          "code_sections": 1,
+          "object_sha256": "b2edc0c75c6c04e4ebc222d7e736f75c5a64616c78ffcf8d6dbccd50e2e73e65"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 100,
+          "code_bytes_exact": 1017,
+          "code_bytes_total": 1117,
+          "eh": {
+            "bytes": 136,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 25
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 88,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16344256,
+          "size": 1117,
+          "symbol": "?FillDerivedVals@NiTCBRotKey@@SAXPEAVNiAnimationKey@@IE@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.cpp",
+          "source_revision": "816066cda4093e86dbb2a87253e4b3fc81a16716aeea190d200741884941b6ec"
+        },
+        "symbol_map_sha256": "575f38e94f116d6220abda080dde88b84f2581d0073504f8b285cfb0810d1dd2",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xf964c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.cpp",
+    "digest": "816066cda4093e86dbb2a87253e4b3fc81a16716aeea190d200741884941b6ec",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.cpp",
+      "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96930.h",
+      "reconstruction/gamebryo/nimain/NiQuaternion_f96930.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/575f38e94f116d6220abda080dde88b84f2581d0073504f8b285cfb0810d1dd2.json",
+    "sha256": "575f38e94f116d6220abda080dde88b84f2581d0073504f8b285cfb0810d1dd2"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

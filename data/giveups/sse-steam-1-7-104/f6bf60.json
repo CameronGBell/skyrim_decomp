@@ -37,6 +37,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms: sized delete, copy forms, loop forms, pointer walks"
+      ],
+      "still_differs": "the operand order of one address",
+      "suspected_cause": "the copy helper of the original array",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

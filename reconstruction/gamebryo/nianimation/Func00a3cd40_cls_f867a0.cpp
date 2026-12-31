@@ -4,7 +4,8 @@
 // 0xf867a0 Func00a3cd40_cls::Func00a3cd40
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:159
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:165
-// Adapted helpers: Write, GetWriter
+// Write, GetWriter: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); for the draft of this unit
+// Func00a3cd40_cls::Func00a3cd40: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); body only, the name is a placeholder
 #include "Func00a3cd40_cls_f867a0.h"
 
 bool Func00a3cd40_cls::Func00a3cd40(NiFloatData* other)

@@ -22,6 +22,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms of the table access and the conversions"
+      ],
+      "still_differs": "address computation in the loop; load order",
+      "suspected_cause": "the table class of the weather",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

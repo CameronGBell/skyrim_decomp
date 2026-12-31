@@ -3,15 +3,23 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: StaticHashMap_17bba0::Clear and Entry::Destroy, from StaticHashMap::Clear and Entry::Destroy (reconstruction/bscore/StaticHashMap_3253b0.h, CC0-1.0)
 // StaticHashMap_17bba0, StaticHashMap_17bba0::~StaticHashMap_17bba0, StaticHashMap_17bba0::Entry: STANDIN GUESS(low); the layout is the scatter table of the engine with its entries inside
-// ReleaseFunction, ReleaseValue17eec0, a_release, a_key, a_value, Destroy, GetKey, Clear, kSize, unk00, capacity, freeCount, freeCursor, sentinel, storage, entries, key, flag, chain, usedKey, entry, left: GUESS(low)
+// EntryCallback17bba0, function, ReleaseValue17eec0, a_release, a_key, a_value, Destroy, GetKey, Clear, kSize, unk00, capacity, freeCount, freeCursor, sentinel, storage, entries, key, flag, chain, usedKey, entry, left: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// Called for an entry before it goes away. The callee's body is empty; the merged leaf unit of the same address declares no parameters.
-// noexcept: the merged body (unmapped/leaves/Leaf17eec0) is empty, so nothing in it can throw.
-void ReleaseValue17eec0(const std::uint32_t* a_key, bool* a_value) noexcept;  // callee at 0x17eec0, declared only
+// Called for an entry before it goes away. It has nothing to do; the merged unmapped/leaves/Leaf17eec0 of the same address declares no parameters.
+inline void ReleaseValue17eec0(const std::uint32_t* a_key, bool* a_value) {}  // callee at 0x17eec0
+
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
+struct EntryCallback17bba0
+{
+    void operator()(const std::uint32_t* a_key, bool* a_value) const { function(a_key, a_value); }
+
+    void (*function)(const std::uint32_t* a_key, bool* a_value);  // 00
+};
 
 // A hash map from a number to a flag, with room for 256 entries, which it holds itself. The merged
 // StaticHashMap template (bscore/StaticHashMap_3253b0.h) hands out the address of the key in the entry, this map the address of a copy. The
@@ -20,23 +28,17 @@ void ReleaseValue17eec0(const std::uint32_t* a_key, bool* a_value) noexcept;  //
 class StaticHashMap_17bba0
 {
 public:
-    using ReleaseFunction = void (*)(const std::uint32_t* a_key, bool* a_value);
-
     struct Entry
     {
         // The key, by value.
         std::uint32_t GetKey() const { return key; }
 
         // Ends an entry in use, which is one whose chain pointer is set; the last one of a chain points at the sentinel.
-        void Destroy(ReleaseFunction a_release)
+        void Destroy(const EntryCallback17bba0& a_release)
         {
             if (chain) {
                 const std::uint32_t usedKey = GetKey();
-                if (a_release) {
-                    a_release(&usedKey, &flag);
-                } else {
-                    ReleaseValue17eec0(&usedKey, &flag);
-                }
+                a_release(&usedKey, &flag);
                 chain = nullptr;
             }
         }
@@ -50,8 +52,8 @@ public:
     // Ends the entries in use and leaves the map empty.
     ~StaticHashMap_17bba0();  // compared: 0x17bba0
 
-    // Ends the entries, through the callback when there is one, and leaves the map empty.
-    void Clear(ReleaseFunction a_release = nullptr)
+    // Hands the entries in use to the callback, ends them and leaves the map empty.
+    void Clear(const EntryCallback17bba0& a_release)
     {
         if (entries) {
             Entry*        entry = entries;

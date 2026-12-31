@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe991d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the two shared page pools, single and repeated edge records, aggregate triangle and explicit vertex and link writes."
+      ],
+      "still_differs": "At equal length the page and vertex registers differ. The second edge index stays in a register over the allocation call.",
+      "suspected_cause": "Both page pools can grow. Saving the three vertices and the next index across allocation changes register pressure.",
+      "best_similarity": 53.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

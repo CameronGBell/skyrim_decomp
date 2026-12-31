@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "444e0e1ae0175484e8a4dbb51bdf81329ae11864d622585964712bbda9d5c387",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/FreeFunction_aa7040.h",
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkQsTransform.h",
+          "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkStringPtr_aa7850.h",
+          "reconstruction/bshavok/hkVector4.h",
+          "reconstruction/bshavok/hkaSkeleton_bf2d40.h",
+          "reconstruction/unmapped/support/Objbf2f80.cpp",
+          "reconstruction/unmapped/support/Objbf2f80.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "d4f87a08c192826491b448086ec6b9eab02ab305",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "ae756a10e68fc7f0a5f0833d745fb9ea5dd45d51",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "865c1a0306dc2c5d73c1385991f55fcdc8f0fc3abc7ff78495d23da6fe90ec75",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1f3cb47a055144dc513bf949e3a0875c7834d8b5cebd459babfb0367d9a1c93c",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52995559457,
+    "rva": "0xbf2f80",
+    "schema": 2,
+    "source_sha256": "20f4bfc3ff0597ccebbbb1e97a3d89516cce779ba0576a883b78ab5c199ef47e",
+    "status": "pass",
+    "symbols": [
+      "?Functionbf2f80@Objbf2f80@@SAHAEBVhkaSkeleton_bf2d40@@AEBUTracksbf2f80@@P6AHPEBD2@ZAEAUOutputbf2f80@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "865c1a0306dc2c5d73c1385991f55fcdc8f0fc3abc7ff78495d23da6fe90ec75",
+      "normalized_sha256": "1f3cb47a055144dc513bf949e3a0875c7834d8b5cebd459babfb0367d9a1c93c",
+      "rva": 12529536,
+      "size": 904
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/Objbf2f80.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gpt-6",
+  "function_id": "sse-steam-1-7-104-0xbf2f80",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "68ba697c156ca009f73ea3a835993de01d36cc714c9382fdb36e5136eba7e7a3",
+          "code_sections": 1,
+          "object_sha256": "444e0e1ae0175484e8a4dbb51bdf81329ae11864d622585964712bbda9d5c387"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 104,
+          "code_bytes_exact": 800,
+          "code_bytes_total": 904,
+          "eh": {
+            "bytes": 128,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 26
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 80,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12529536,
+          "size": 904,
+          "symbol": "?Functionbf2f80@Objbf2f80@@SAHAEBVhkaSkeleton_bf2d40@@AEBUTracksbf2f80@@P6AHPEBD2@ZAEAUOutputbf2f80@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/Objbf2f80.cpp",
+          "source_revision": "20f4bfc3ff0597ccebbbb1e97a3d89516cce779ba0576a883b78ab5c199ef47e"
+        },
+        "symbol_map_sha256": "2f776111b182054beaba26080b8afcee872f0b85a902218c8915c15ea4fc6959",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xbf2f80"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/Objbf2f80.cpp",
+    "digest": "20f4bfc3ff0597ccebbbb1e97a3d89516cce779ba0576a883b78ab5c199ef47e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/FreeFunction_aa7040.h",
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkQsTransform.h",
+      "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkStringPtr_aa7850.h",
+      "reconstruction/bshavok/hkVector4.h",
+      "reconstruction/bshavok/hkaSkeleton_bf2d40.h",
+      "reconstruction/unmapped/support/Objbf2f80.cpp",
+      "reconstruction/unmapped/support/Objbf2f80.h"
+    ]
+  },
+  "submitter": "yn1046",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2f776111b182054beaba26080b8afcee872f0b85a902218c8915c15ea4fc6959.json",
+    "sha256": "2f776111b182054beaba26080b8afcee872f0b85a902218c8915c15ea4fc6959"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

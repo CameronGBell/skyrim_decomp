@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9b3e00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared pair holder, table lookup by value, factory construction and moving the lookup before reference acquisition."
+      ],
+      "still_differs": "The references remain live through insertion and the saved locals differ.",
+      "suspected_cause": "The original table lookup may assign the new holder within the search helper.",
+      "best_similarity": 35.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

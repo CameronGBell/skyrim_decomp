@@ -2,10 +2,7 @@
 // Code origin: adapted from the New Vegas sibling constructor named below; members, values and the blink wait come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:1224
-// Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0); NiPoint3::operator=, from the merged gamebryo/nimain/BSBound_ff1900.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0). The point assignment is in the included gamebryo/nimain/NiPoint3_2dfa60.h, which credits it.
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSFaceGenAnimationData: EXE_RTTI
 // BSFaceGenKeyframeMultiple: EXE_RTTI
@@ -15,6 +12,8 @@
 // Single_1ea850::Functionce44e0: GUESS(low)
 // g_zeroPoint331c458, g_blinkDelayMin_20b0378, g_blinkDelayMax_20b0390: GUESS(low); the names merged units give these globals
 // g_faceGenAnimationDataName18bddf0, GetFaceGenName, RandomBetween, RandomNumber, Object228, Object228::Function246fe0, Holder228, unk<offset>, a_type, a_count, a_values, a_limit, a_minimum, a_maximum: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BSFaceGenAnimationData::BSFaceGenAnimationData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +22,7 @@
 #include "../../bscore/BSFixedString.h"
 #include "../../gamebryo/nimain/NiObject.h"
 #include "../../bscore/BSSpinLock.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // data at 0x18bddf0
 extern const char g_faceGenAnimationDataName18bddf0[];
@@ -52,24 +52,6 @@ public:
 };
 static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20, "BSFaceGenKeyframeMultiple size");
 
-// A point or vector of three floats.
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    // Copies one coordinate at a time.
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
 // The shared random number generator.

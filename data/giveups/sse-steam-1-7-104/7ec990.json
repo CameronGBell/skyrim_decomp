@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ec990",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "first hit of a grenade: the merged function at 0x7ece60 declared only",
+        "the same function defined beside its caller"
+      ],
+      "still_differs": "matches only when the body of 0x7ece60 is visible in the unit; that function is merged in unmapped/support/Globals_7ece60 on a point type of its own and declared in no header, so it would be defined twice",
+      "suspected_cause": "caller and callee stood in one source file of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

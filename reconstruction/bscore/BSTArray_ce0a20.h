@@ -366,7 +366,8 @@ public:
             Clear();
         } else {
             DestructItems(index, 1);
-            this->MoveItems(QItems(), index, index + 1, this->QSize() - index - 1, sizeof(T));
+            const std::uint32_t followers = this->QSize() - index - 1;
+            this->MoveItems(QItems(), index, index + 1, followers, sizeof(T));
             --this->iSize;
         }
         if (this->QSize() == 0) {

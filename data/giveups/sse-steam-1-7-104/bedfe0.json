@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbedfe0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared Havok arrays and bone paths, a separate indexing helper, local and referenced track indices, early exits and nested success."
+      ],
+      "still_differs": "Two versions reached 959 bytes. The best matched 657, with the binding pointer and zero swapped across both fills.",
+      "suspected_cause": "A separate map builder stays out of line. Inlining the two index loops extends the zero value across array growth and path calls.",
+      "best_similarity": 68.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

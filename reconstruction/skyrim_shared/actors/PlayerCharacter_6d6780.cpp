@@ -14,7 +14,7 @@ bool PlayerCharacter::IsCasting(const MagicItem* a_spell) const
     while (i < 4 && cont) {
         const ActorMagicCaster* caster = magicCasters[i];
         if (caster) {
-            std::uint32_t source = caster->GetCastingSource();
+            const std::int32_t source = caster->GetCastingSource();
             if (caster->currentSpell && (!a_spell || caster->currentSpell == a_spell)) {
                 mask |= static_cast<std::uint8_t>(1u << source);
             }

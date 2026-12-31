@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc2b00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried caching both shapes before building the transform, scalar and SIMD comparisons, both FP modes and several contact layouts."
+      ],
+      "still_differs": "The two fetch calls align closely. Extra saved vectors for distance and the adjusted point shift the query frame.",
+      "suspected_cause": "The distance lives through conditional welding and the collector callback. Its slot may belong to another local object.",
+      "best_similarity": 44.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

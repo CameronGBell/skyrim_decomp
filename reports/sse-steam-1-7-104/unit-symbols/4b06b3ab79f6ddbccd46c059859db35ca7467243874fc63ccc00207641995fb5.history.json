@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b06b3ab79f6ddbccd46c059859db35ca7467243874fc63ccc00207641995fb5.json",
+  "versions": [
+    {
+      "sha256": "4b06b3ab79f6ddbccd46c059859db35ca7467243874fc63ccc00207641995fb5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function647ba0@@YAXPEBDAEAV?$BSTArray@UFixedString_647ba0@@VBSScrapArrayAllocator@@@@@Z",
+        "_Init_thread_epoch",
+        "??0SystemFileStorage_647ba0@@QEAA@PEBDI_N@Z",
+        "?IsGoodForRead@SystemFileStorage_647ba0@@QEBA_NXZ",
+        "?Seek@SystemFileStorage_647ba0@@UEBA?AW4ErrorCode@BSStorageDefs@@HW4SeekMode@@@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "??0FixedString_647ba0@@QEAA@PEBD@Z",
+        "??4FixedString_647ba0@@QEAAAEAU0@$$QEAU0@@Z",
+        "??1FixedString_647ba0@@QEAA@XZ",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?$TSS0@?1??GetEmpty@FixedString_647ba0@@SAAEBU2@XZ@4HA",
+        "?kEmpty@?1??GetEmpty@FixedString_647ba0@@SAAEBU2@XZ@4U2@B",
+        "??4FixedString_647ba0@@QEAAAEAU0@AEBU0@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??0FixedString_647ba0@@QEAA@AEBU0@@Z",
+        "??1SystemFileStorage_647ba0@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_00CNPNBAHC@@",
+        "??__FkEmpty@?1??GetEmpty@FixedString_647ba0@@SAAEBU1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

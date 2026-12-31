@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbe5ffa13e3545b19639f01f0f42927e2814cef61181358aa0a3101aa0b3390a.json",
+  "versions": [
+    {
+      "sha256": "dbe5ffa13e3545b19639f01f0f42927e2814cef61181358aa0a3101aa0b3390a",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?StopMoving@MovementAgentPathFollowerStandard@@UEAA?AW4STOP_MOVING_RESULT@IMovementSetPathFollowing@@W4STOP_MOVING_PREFERENCE@3@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?Function11d16a0@MovementAgentPathFollowerStandard@@QEAA_NXZ",
+        "?Function11cfff0@MovementAgentPathFollowerStandard@@QEAAXXZ",
+        "?Function11d2350@MovementAgentPathFollowerStandard@@QEAAXXZ",
+        "??0PathFollowerStateUpdateData@@QEAA@AEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEBUIMovementState@@PEAVIMovementControllerRegisterInterface@@AEBUNiPoint3@@MM@Z",
+        "?Function11d1bb0@MovementAgentPathFollowerStandard@@QEAAMXZ",
+        "?Function1246b70@PathFollowerStateKeepLastDirection@@QEAAXAEBUPathFollowerStateUpdateData@@AEBUNiPoint3@@MPEAX@Z",
+        "??1PathFollowerStateUpdateData@@QEAA@XZ",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

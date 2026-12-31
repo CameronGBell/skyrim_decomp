@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d6a31dfd47b016663c9b72aeefc21d634e8a1f958984bd27febf079dcf7f6c8.json",
+  "versions": [
+    {
+      "sha256": "4d6a31dfd47b016663c9b72aeefc21d634e8a1f958984bd27febf079dcf7f6c8",
+      "base": null,
+      "added": [
+        "__real@3f666666",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@SummonCreatureEffect@@UEAAXM@Z",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?Dispel@ActiveEffect@@QEAAX_N@Z",
+        "?GetCell3D@TESObjectCELL@@QEBAPEAVNiNode@@XZ",
+        "?Update@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueNodeAttach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@PEAVNiNode@@_N2@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_longestSummonDelay20ab850@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?DoSummon@SummonCreatureEffect@@QEAAXXZ",
+        "?UpdateCommandedActor@Actor@@QEAAXPEAV1@PEAVActiveEffect@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?HasTypeUnsafe@ExtraDataList@@QEBA_NW4ExtraDataType@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?IsExpired@ActiveEffect@@QEBA_NXZ",
+        "?GetCommandingActor@Actor@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?GetHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?SetCommandingActor@ActorProcess@@QEAAXV?$BSPointerHandle@VActor@@@@PEAVActor@@PEAVActiveEffect@@@Z",
+        "?StartBeingSummoned@Actor@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

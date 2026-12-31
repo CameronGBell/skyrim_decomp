@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x424410",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "counted handle with destructor and assignment, release function declared noexcept: matches, withdrawn, the noexcept has no evidence in the target",
+        "one reset method that empties its own argument before the last release: matches, withdrawn"
+      ],
+      "still_differs": "the target releases the old handle and then an empty one, and has no exception data",
+      "suspected_cause": "the original compiler saw that the release function 0x246fe0 cannot throw",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

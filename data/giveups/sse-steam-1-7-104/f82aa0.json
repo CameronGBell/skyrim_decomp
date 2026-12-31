@@ -21,6 +21,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "3 forms of the flag helper and the matrix copy; lower than the earlier record"
+      ],
+      "still_differs": "frame, registers and code order",
+      "suspected_cause": "the inlined matrix helpers",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb59b00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Built the job header first and compared explicit and uniform group-count formulas."
+      ],
+      "still_differs": "The full match relied on a redundant test for zero. Removing it left 494/631 matching bytes.",
+      "suspected_cause": "Signed division already gives a single group at zero, making the separate case redundant. Set aside per the dead-test rule.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

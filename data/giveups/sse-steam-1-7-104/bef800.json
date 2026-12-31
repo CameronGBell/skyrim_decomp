@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbef800",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared transform and monitor, direct SIMD factors, a signed factor type, a cached track bound and two compilers."
+      ],
+      "still_differs": "The shorter helper inlined but saved one more vector register. The signed factor version became a separate call on Update 2.",
+      "suspected_cause": "Inlining two nearly identical accumulations depends on the weight and quaternion abstractions.",
+      "best_similarity": 32.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

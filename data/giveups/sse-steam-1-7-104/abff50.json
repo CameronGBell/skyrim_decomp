@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xabff50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared owned stack array and map, then varied push order and visitor guards."
+      ],
+      "still_differs": "309/637. The push path and the cached pointer spill differ in the depth-first walk.",
+      "suspected_cause": "The stack wrapper likely uses its own append helper.",
+      "best_similarity": 48.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

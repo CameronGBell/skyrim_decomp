@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond3b4c0@@YAXPEAUDisplayList_d3b4c0@@PEBUCharPosInfo_d3b4c0@@PEAUCharacter_d3b4c0@@@Z": {
+      "rva": 13874368,
+      "size": 502
+    },
+    "?Release@GRefCountNTSImpl@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?GetFilters_d3b4c0@@YAPEAUFilterList_d3b4c0@@PEAU1@PEBUCharPosInfo_d3b4c0@@@Z": {
+      "rva": 13828544,
+      "size": null
+    },
+    "?AddDisplayObject_d3b4c0@@YAXPEAUDisplayList_d3b4c0@@PEBUCharPosInfo_d3b4c0@@PEAUCharacter_d3b4c0@@I@Z": {
+      "rva": 13870496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond3b4c0@@YAXPEAUDisplayList_d3b4c0@@PEBUCharPosInfo_d3b4c0@@PEAUCharacter_d3b4c0@@@Z",
+        "rva": "0xd3b4c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFilters_d3b4c0@@YAPEAUFilterList_d3b4c0@@PEAU1@PEBUCharPosInfo_d3b4c0@@@Z",
+        "rva": "0xd301c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddDisplayObject_d3b4c0@@YAXPEAUDisplayList_d3b4c0@@PEBUCharPosInfo_d3b4c0@@PEAUCharacter_d3b4c0@@I@Z",
+        "rva": "0xd3a5a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

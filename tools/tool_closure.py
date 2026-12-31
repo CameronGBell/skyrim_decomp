@@ -75,12 +75,15 @@ def resolve(tools, path, name, by_stem):
 
 
 def closure(tools, roots, cuts=CUT_EDGES):
-    """Paths of the Python files reachable from the named root modules, relative to `tools`."""
+    """Paths reachable from module names or explicit script paths, relative to `tools`."""
     tools = Path(tools)
     by_stem = {}
     for path in python_files(tools):
         by_stem.setdefault(path.stem, []).append(path)
-    seen, pending = set(), [p for root in roots for p in by_stem.get(root, [])]
+    seen, pending = set(), []
+    for root in roots:
+        # A script without a .py suffix still imports modules relative to its own directory.
+        pending.extend([tools / root] if '/' in root else by_stem.get(root, []))
     while pending:
         path = pending.pop()
         if path in seen:
@@ -98,7 +101,7 @@ def data_files(tools):
                   if p.is_file() and p.suffix != '.py' and '__pycache__' not in p.parts)
 
 
-def digest(root, roots=CHECK_ROOTS):
+def digest(root, roots=CHECK_ROOTS, *, cuts=CUT_EDGES):
     """Content digest of every file that can influence a result of the given entry points.
 
     `roots=None` digests every tools file, for a result produced by tools outside CHECK_ROOTS.
@@ -106,8 +109,8 @@ def digest(root, roots=CHECK_ROOTS):
     tools = Path(root) / 'tools'
     h = hashlib.sha256()
     names = sorted(p.relative_to(tools).as_posix() for p in python_files(tools)) if roots is None \
-        else sorted(closure(tools, roots))
-    for path in [tools / n for n in names] + data_files(tools):
+        else sorted(closure(tools, roots, cuts))
+    for path in dict.fromkeys([tools / n for n in names] + data_files(tools)):
         h.update(path.relative_to(root).as_posix().encode() + b'\0')
         h.update(hashlib.sha256(path.read_bytes()).digest())
     return h.digest()

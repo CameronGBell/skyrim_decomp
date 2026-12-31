@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaeb760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried signed and unsigned data indices, short header indices, flag helpers and widened tail arithmetic."
+      ],
+      "still_differs": "183/589. Track strides and pointers are kept in different registers.",
+      "suspected_cause": "Data and header indexing may use distinct accessor types.",
+      "best_similarity": 31.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

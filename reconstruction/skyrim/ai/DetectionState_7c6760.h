@@ -1,62 +1,30 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names and sizes; run-time type information of the image; sibling sources named by the origin check, not opened; the pinned image listing).
 // Code origin: original; written from the listing, CommonLibSSE-NG declarations and the CrashLogger PDB layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// DetectionState, NiRefObject: EXE_RTTI
+// DetectionState: EXE_RTTI
 // DetectionState::hasLOS: CRASHLOGGER_PDB(59818@2026.10.24)
 // DetectionState::level, unk15, unk16, unk18, unk1C, unk28, unk2C, unk38, unk3C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DetectionState::Copy, NiRefObject::unk0C, a_level, a_hasLOS, a_unk15, a_unk16, a_detected, a_visible: GUESS(low)
+// DetectionState::Copy, a_level, a_hasLOS, a_unk15, a_unk16, a_detected, a_visible: GUESS(low)
 // DetectionState::Set: CRASHLOGGER_PDB(59818@2026.10.24)
 // DetectionState size: CRASHLOGGER_PDB(59818@2026.10.24); 0x48 bytes, as in the generated layout
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none in this file. The point assignment is in the included gamebryo/nimain/NiPoint3_f23b90.h, which credits it as adapted.
 // NiPoint3, AITimeStamp, AITimeStamp::timeStamp: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, y, z, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3::x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiRefObject.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    NiPoint3() :
-        x(0.0f), y(0.0f), z(0.0f)
-    {}
-
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "three floats");
 
 // An AI clock reading, declared as the merged AITimeStamp units declare it.
 struct AITimeStamp
 {
     float timeStamp;
-};
-
-// The reference-counted base, declared as the merged DetectionState units declare it.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    // 08
-    std::uint32_t _refCount;
-    // 0C
-    std::uint32_t unk0C;
 };
 
 class DetectionState : public NiRefObject

@@ -42,6 +42,7 @@
 // BSPathingStart, BSPathingGoal, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, BSPathingActorAttributes, radius, height, lockData, BSPathingLockData, data, BSPathingRestrictions, avoidNodeArray, MovementActorAvoidanceParameters, actors, MovementActorAvoidanceParameters::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingSearchParameters, preferredCostFactor, tangentSmoothingFactor, retryCount, BSPathingSearchParameters::flags: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // areaCenter, areaRadius: GUESS(low); the center and radius of the area restrictions, one struct of their own in the community header
+// HasFlag8: GUESS(low)
 // BSPathingRequest, BSPathingRequest::BSPathingRequest, start, goal, restrictions, searchParameters, actorAttributes, movementActorAvoidanceParameters, defaultParameters: CRASHLOGGER_PDB(59818@2026.10.24)
 // CheckValid: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -387,6 +388,9 @@ class BSPathingRequest : public BSIntrusiveRefCounted
 public:
     // Allocates from the game heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    // Whether the chooser skips the selected proposal for this request.
+    bool HasFlag8() const { return ((actorAttributes.data >> 8) & 1) != 0; }
 
     BSPathingRequest();                                    // callee at 0x11cb830
     virtual ~BSPathingRequest();                           // 00

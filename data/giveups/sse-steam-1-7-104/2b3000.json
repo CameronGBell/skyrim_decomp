@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b3000",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "terrain layers of a cell: the form that passes, with the table filled as in the listing, withdrawn by us; 20 local variants"
+      ],
+      "still_differs": "the image fills a local table that nothing reads; matches only with that table, not offered as source",
+      "suspected_cause": "the original fills the table itself; the reason is not visible in the image",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

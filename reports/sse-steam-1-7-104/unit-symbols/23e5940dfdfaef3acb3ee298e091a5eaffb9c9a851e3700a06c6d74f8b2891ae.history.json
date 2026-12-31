@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23e5940dfdfaef3acb3ee298e091a5eaffb9c9a851e3700a06c6d74f8b2891ae.json",
+  "versions": [
+    {
+      "sha256": "23e5940dfdfaef3acb3ee298e091a5eaffb9c9a851e3700a06c6d74f8b2891ae",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Functionaba660@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z",
+        "?Named@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@HAEBVhkSubString@@_N@Z",
+        "?NewNode@Cacheaba660@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z",
+        "?GetInt@@YAHAEBVhkSubString@@@Z",
+        "?Parse@Objaba660@@QEAAPEAVhkTrackerTypeTreeNode@@AEAUCacheaba660@@@Z"
+      ]
+    }
+  ]
+}

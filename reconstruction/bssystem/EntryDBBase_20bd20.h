@@ -16,7 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:47 resembles StreamBase::IncRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c90580.cpp:105 resembles Entry::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
+// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff, operator==, a_left, a_right: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
 // kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked: GUESS(low) STANDIN; the meaning of each state is inferred from its use
 // CASCtrl: SYMBOLS(tesv-2013-map); the map has it in BSResource::EntryDBBase, that it is a member of Entry here is a guess
@@ -41,82 +41,12 @@
 
 #include "../bscore/BSFixedString.h"
 #include "../bscore/MemoryManager.h"
+#include "ID_bea4f0.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(std::uint32_t dwMilliseconds);
 
-// Holds one reference to a shared object.
 template <class T>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() :
-        ptr(nullptr)
-    {
-    }
-
-    // Takes a share of a_object.
-    explicit BSTSmartPointer(T* a_object) :
-        ptr(a_object)
-    {
-        if (ptr) {
-            ptr->IncRef();
-        }
-    }
-
-    BSTSmartPointer(const BSTSmartPointer& a_other) :
-        ptr(nullptr)
-    {
-        *this = a_other;
-    }
-
-    ~BSTSmartPointer()
-    {
-        // The last holder deletes the object.
-        T* held = ptr;
-        if (held && held->DecRef() == 0) {
-            delete held;
-        }
-    }
-
-    // Takes a share of a_object and gives up the old one.
-    BSTSmartPointer& operator=(T* a_object)
-    {
-        T* old = ptr;
-        if (a_object != old) {
-            if (a_object) {
-                a_object->IncRef();
-            }
-            ptr = a_object;
-            if (old && old->DecRef() == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-
-    // Takes a share of the other pointer's object and gives up the old one.
-    BSTSmartPointer& operator=(const BSTSmartPointer& a_other)
-    {
-        if (a_other.ptr != ptr) {
-            T* old = ptr;
-            T* object = a_other.ptr;
-            if (object) {
-                object->IncRef();
-            }
-            ptr = object;
-            if (old && old->DecRef() == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-
-    explicit operator bool() const { return ptr != nullptr; }
-
-    T* operator->() const { return ptr; }
-
-    T* ptr;  // 00
-};
+class BSTSmartPointer;
 
 namespace BSResource
 {
@@ -191,6 +121,86 @@ namespace BSResource
         virtual bool DoGetName(BSFixedString& a_dst) const;                                                            // 0A
     };
 
+}
+
+// Stream copies acquire through assignment, and TryExchange operates on the pointer itself.
+template <>
+class BSTSmartPointer<BSResource::Stream>
+{
+    using T = BSResource::Stream;
+
+public:
+    BSTSmartPointer() :
+        ptr(nullptr)
+    {
+    }
+
+    // Takes a share of a_object.
+    explicit BSTSmartPointer(T* a_object) :
+        ptr(a_object)
+    {
+        if (ptr) {
+            ptr->IncRef();
+        }
+    }
+
+    BSTSmartPointer(const BSTSmartPointer& a_other) :
+        ptr(nullptr)
+    {
+        *this = a_other;
+    }
+
+    ~BSTSmartPointer()
+    {
+        // The last holder deletes the object.
+        T* held = ptr;
+        if (held && held->DecRef() == 0) {
+            delete held;
+        }
+    }
+
+    // Takes a share of a_object and gives up the old one.
+    BSTSmartPointer& operator=(T* a_object)
+    {
+        T* old = ptr;
+        if (a_object != old) {
+            if (a_object) {
+                a_object->IncRef();
+            }
+            ptr = a_object;
+            if (old && old->DecRef() == 0) {
+                delete old;
+            }
+        }
+        return *this;
+    }
+
+    // Takes a share of the other pointer's object and gives up the old one.
+    BSTSmartPointer& operator=(const BSTSmartPointer& a_other)
+    {
+        if (a_other.ptr != ptr) {
+            T* old = ptr;
+            T* object = a_other.ptr;
+            if (object) {
+                object->IncRef();
+            }
+            ptr = object;
+            if (old && old->DecRef() == 0) {
+                delete old;
+            }
+        }
+        return *this;
+    }
+
+    explicit operator bool() const { return ptr != nullptr; }
+
+    T* operator->() const { return ptr; }
+
+    T* ptr;  // 00
+};
+
+namespace BSResource
+{
     using StreamPtr = BSTSmartPointer<Stream>;
 
     // Puts a_value in a_target and the object it held in a_previous; false when another thread changed a_target meanwhile.
@@ -215,31 +225,11 @@ namespace BSResource
         return false;
     }
 
-    // The name of a resource file, as three hashes.
-    struct ID
+    // Compare the directory and both parts of the file name.
+    inline bool operator==(const ID& a_left, const ID& a_right)
     {
-        ID(const ID& a_other) :
-            file(a_other.file),
-            ext(a_other.ext),
-            dir(a_other.dir)
-        {
-        }
-
-        // The two hashes of the file itself in one number.
-        std::uint64_t FileKey() const
-        {
-            return (static_cast<std::uint64_t>(ext) << 32) | file;
-        }
-
-        bool operator==(const ID& a_other) const
-        {
-            return dir == a_other.dir && FileKey() == a_other.FileKey();
-        }
-
-        std::uint32_t file;  // 00
-        std::uint32_t ext;   // 04
-        std::uint32_t dir;   // 08
-    };
+        return a_left.dir == a_right.dir && a_left.FileKey() == a_right.FileKey();
+    }
 
     // Waits between two tries to change a word other threads are changing.
     class SpinBackoff

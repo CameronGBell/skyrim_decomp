@@ -4,8 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_c_f4.cpp:10
 // GMemoryHeap, g_globalHeap: declared in GMemoryHeap.h
 // GString, DataDesc, refCount, GPtr, GRect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Release, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRefCountNTSImpl, BSScaleformManager, GFxDrawTextManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountNTSImpl, Release: from thirdparty/scaleform/GRefCountNTSImpl.h, labelled there
+// BSScaleformManager, GFxDrawTextManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// GetTextExtent, a_width, a_style, g_textManager369ade0: GUESS(low)
+// TextSize1620ba0: from unmapped/support/UI_tag_1620ba0.h, labelled there
+// UIColor: from skyrim/interface/UI_Text.h, labelled there
 // CreateDrawText, ResizeDrawText, DrawText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // textColor, horizontalAlignment, verticalAlignment, fontStyle, fontSize, fontName, underline, multiline, wordWrap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CopyTextManager, TextParams, GetDefaultTextParams, CreateText, taggedData, x1, y1, x2, y2, object, kHeapTypeBits, leading, indent, leftMargin, rightMargin, g_scaleformManager369b060: GUESS(low)
@@ -15,6 +19,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../thirdparty/scaleform/GRefCountNTSImpl.h"
 #include "GMemoryHeap.h"
 
 // A text shared by all its copies.
@@ -43,12 +48,6 @@ public:
     }
 
     std::uintptr_t taggedData;  // 00
-};
-
-class GRefCountNTSImpl
-{
-public:
-    void Release();  // callee at 0xcf3270
 };
 
 // Keeps an object alive.
@@ -83,6 +82,9 @@ struct GRect
 // A text that the game draws without a movie.
 class DrawText;
 
+struct TextSize1620ba0;
+struct UIColor;
+
 class GFxDrawTextManager : public GRefCountNTSImpl
 {
 public:
@@ -107,7 +109,11 @@ public:
 
     const TextParams& GetDefaultTextParams() const;                                                   // callee at 0x1181d10
     DrawText* CreateText(const char* a_text, const GRect& a_bounds, const TextParams* a_params);  // callee at 0x11815b0
+    // The style starts at the colour, as in UI_Text3_15e8680.h.
+    TextSize1620ba0 GetTextExtent(const char* a_text, float a_width, const UIColor* a_style);  // callee at 0x1182970
 };
+
+extern GFxDrawTextManager* g_textManager369ade0;  // data at 0x369ade0
 
 class BSScaleformManager
 {

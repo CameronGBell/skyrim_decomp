@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its type descriptors; CrashLogger PDB names and layout; the public Fallout 4 sibling decompilation; through CombatBlackboardKey_84c6c0.h, names from the 2013 linker map and community headers).
-// Code origin: adapted from the sibling decompilation (CombatBlackboard::GetValue) to the layout of the pinned image; names as labelled below, the rest in CombatBlackboard_84a4f0.h
+// Code origin: adapted from the sibling decompilation (CombatBlackboard::GetValue) to the layout of the pinned image; names as labelled below, the rest in CombatBlackboard.h and CombatBlackboard_84a4f0.h
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_a_o2.cpp:396
 // AITimeStamp: EXE_RTTI
@@ -10,6 +10,7 @@
 #include <cfloat>
 
 #include "CombatBlackboard_84a4f0.h"
+#include "CombatBlackboard.h"
 
 // A moment on the combat clock; never, until one is set.
 class AITimeStamp

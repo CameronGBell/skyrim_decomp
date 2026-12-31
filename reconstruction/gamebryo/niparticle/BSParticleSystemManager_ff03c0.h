@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include "../nimain/NiPointer_194880.h"
+#include "../nimain/NiTArray_150ed00.h"
 
 class BSReadWriteLock
 {
@@ -44,24 +45,6 @@ private:
     BSReadWriteLock& guarded;
 };
 
-template <class T>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    // 08
-    T* _data;
-    // 10
-    std::uint16_t _capacity;
-    // 12: one past the highest slot in use
-    std::uint16_t _freeIdx;
-    // 14
-    std::uint16_t _size;
-    // 16
-    std::uint16_t _growthSize;
-};
-
 class NiAVObject
 {
 public:
@@ -75,6 +58,7 @@ class NiNode : public NiAVObject
 {
 public:
     // 110
+    // The child count uses _freeIdx, one past the highest slot in use.
     NiTArray<NiPointer<NiAVObject>> children;
 };
 static_assert(0x128 == sizeof(NiNode), "the child array ends the node");

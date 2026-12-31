@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c6a161e": {
+      "rva": 25157212,
+      "size": null
+    },
+    "__real@40400000": {
+      "rva": 28687968,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__xmm@3effffff00000000000000003effffff": {
+      "rva": 25584272,
+      "size": null
+    },
+    "__xmm@3f3504f300000000000000003f3504f3": {
+      "rva": 25584288,
+      "size": null
+    },
+    "?PlaceGridObjects@CellMopp@@QEAA_NPEAVbhkWorld@@AEBVNiPoint3@@AEBVNiQuaternion@@AEBUNiPoint2@@@Z": {
+      "rva": 4173680,
+      "size": 695
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?RgbFromChars@hkColor@@SAIEEEE@Z": {
+      "rva": 11162608,
+      "size": null
+    },
+    "?SetBodyColor@@YAXPEAVhkReferencedObject@@I@Z": {
+      "rva": 17310880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c6a161e",
+        "rva": "0x17fde5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40400000",
+        "rva": "0x1b5be60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3effffff00000000000000003effffff",
+        "rva": "0x1866290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f3504f300000000000000003f3504f3",
+        "rva": "0x18662a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaceGridObjects@CellMopp@@QEAA_NPEAVbhkWorld@@AEBVNiPoint3@@AEBVNiQuaternion@@AEBUNiPoint2@@@Z",
+        "rva": "0x3faf70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RgbFromChars@hkColor@@SAIEEEE@Z",
+        "rva": "0xaa53f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBodyColor@@YAXPEAVhkReferencedObject@@I@Z",
+        "rva": "0x10824a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

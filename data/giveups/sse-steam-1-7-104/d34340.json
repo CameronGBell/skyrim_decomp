@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd34340",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft with equal bytes",
+        "the same without the viewport: 689 of 776 bytes"
+      ],
+      "still_differs": "the match needs a request for the viewport whose answer nobody uses (#5827)",
+      "suspected_cause": "a leftover of the original source",
+      "best_similarity": 41.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

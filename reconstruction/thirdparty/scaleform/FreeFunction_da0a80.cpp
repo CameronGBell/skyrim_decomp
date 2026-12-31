@@ -1,10 +1,11 @@
 // Source exposure: mixed (pinned image listing, merged FormatString_da75e0.h, FreeFunction_da2da0.h and GASMatrixProto_da0ea0.h with community, symbol and CrashLogger declarations and public Fallout 4 sibling declarations)
-// Code origin: original reconstruction from the pinned image, following unmapped/support/FreeFunction_da75e0.cpp
+// Code origin: original reconstruction from the pinned image except the bodies named under Adapted bodies, following unmapped/support/FreeFunction_da75e0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xda0a80 FormatMatrix
 // CI hash: 0xda0a80 ?FormatMatrix@@YAXAEBVGASFnCall@@@Z
-// Adapted bodies: none
+// Adapted bodies: String_cfdd30::DataDesc::GetSize and DataDesc::Release, through String_cfdd30.h (momusdigital/f4_decomp@ac7151ed, CC0-1.0; the files are named in String_cfdd30.cpp)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:918 (through String_cfdd30.cpp; the file itself was not opened)
 #include "FreeFunction_da0a80.h"
 
 // The script text of one plain value, with numbers written with six digits.
@@ -22,7 +23,7 @@ void FormatMatrix(const GASFnCall& a_call)
     }
     auto* object = static_cast<GASMatrixObject*>(a_call.thisPtr);
     if (object) {
-        GASNumberValue_da0a80 values[6];
+        GASValue values[6];
         ReadMatrixValues(*object, &a_call.env->stringContext, values);
         ASConstString parts[6] = {
             SixDigitText(values[0].ToPrimitive_d0e690(a_call.env, 0), a_call.env),

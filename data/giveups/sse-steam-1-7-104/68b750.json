@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x68b750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared point, pointer, node and handle types, lookup in a constructor or getter, a raw observer and different counter wraps."
+      ],
+      "still_differs": "The pointer cleanup slots and live registers differ. The counter wraps at the same value with a different operand width.",
+      "suspected_cause": "The handle lookup lets its smart pointer escape. The two cleanup objects affect frame layout and register lifetimes.",
+      "best_similarity": 50.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

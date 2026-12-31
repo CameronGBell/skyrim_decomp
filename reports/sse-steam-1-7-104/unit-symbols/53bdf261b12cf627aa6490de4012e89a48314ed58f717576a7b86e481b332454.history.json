@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/53bdf261b12cf627aa6490de4012e89a48314ed58f717576a7b86e481b332454.json",
+  "versions": [
+    {
+      "sha256": "53bdf261b12cf627aa6490de4012e89a48314ed58f717576a7b86e481b332454",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?BuildPathToGoal@PathBuilder@PathingRequestClosestGoal@@QEBA_NAEAVPathingRequest@@AEAVBSPathingSolution@@@Z",
+        "?IsReachable@BSPathingLocation@@QEBA_NXZ",
+        "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@@@AEAG@Z",
+        "??0ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "??0BSNavmeshSearch@@QEAA@XZ",
+        "??0BSNavmeshSearchFilters@@QEAA@AEBVBSPathingRequest@@AEBV?$BSScrapArray@PEAVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "?BuildNodePath@BSNavmeshSearch@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@@Z",
+        "?g_instance31ec8d8@@3PEAVPathing@@EA",
+        "?Function11becf0@Pathing@@QEAA_NAEBVPathingRequest@@AEAVBSPathingSolution@@AEBUNiPoint3@@2AEBV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "?AddVirtualPathingNode@BSPathingSolution@@QEAAIAEBVBSPathingLocation@@@Z",
+        "?SetLoadedVirtualNodeIndices@BSPathingSolution@@QEAAXHH@Z",
+        "?Release@AvoidNodesPointer@@AEAAXPEAVBSPathingAvoidNodeArray@@@Z",
+        "?Free@?$PlainSmallArray@UBSNavmeshFlagCosts@@$03@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?Free@?$OwningSmallArray@V?$BSTSmartPointer@VBSNavmesh@@@@$0CA@@@QEAAXXZ",
+        "??1INavmeshSearchFilterSet@@UEAA@XZ",
+        "??1BSNavmeshSearch@@UEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "??1?$BSScrapArray@PEAVBSNavmeshInfo@@@@QEAA@XZ",
+        "??1?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@QEAA@XZ",
+        "??1?$BSScrapArray@UBSFastNavmeshTriLocation@@@@QEAA@XZ",
+        "??1BSNavmeshSearchFilters@@UEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

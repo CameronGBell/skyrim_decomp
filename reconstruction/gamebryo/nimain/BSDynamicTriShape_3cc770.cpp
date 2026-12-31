@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations via gamebryo/nimain/BSGeometry.h; CrashLogger PDB names and a Fallout 4 symbol-file name via the included BSDismemberSkinInstance_ef5eb0.h; the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger PDB names and the sources of the shared partition walk).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x3cc770 BSDynamicTriShape_3cc770::UpdatePartitionsForSlot
@@ -18,12 +18,12 @@ void BSDynamicTriShape_3cc770::UpdatePartitionsForSlot(NiAVObject* a_object, con
     if (!skin) {
         return;
     }
-    BSDismemberSkinInstance_ef5eb0* dismember = IsKindOf_3cc770(skin, &NiRTTI_BSDismemberSkinInstance)
-        ? static_cast<BSDismemberSkinInstance_ef5eb0*>(skin)
+    BSDismemberSkinInstance* dismember = IsKindOf(&NiRTTI_BSDismemberSkinInstance, skin)
+        ? static_cast<BSDismemberSkinInstance*>(skin)
         : nullptr;
     if (dismember) {
         const std::uint32_t total = dismember->numPartitions;
-        const BSDismemberSkinInstance_ef5eb0::Data* list = dismember->partitions;
+        const BSDismemberSkinInstanceData* list = dismember->partitions;
         for (std::uint32_t i = 0; i < total; ++i) {
             std::uint16_t bodySlot = list[i].slot;
             if (bodySlot >= 130 && bodySlot <= 161) {

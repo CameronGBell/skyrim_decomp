@@ -18,6 +18,7 @@
 // a_distance, a_request, a_queue, a_unk, a_path, a_location, a_out, a_failed: GUESS(low)
 // MovementPlannerAgentWarp::OnPathFailed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of OnPathFailed, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_d_f4.cpp:288 (CC0-1.0)
+// GetMovementHeading: GUESS(low); as in MovementPathManagerArbiter_11d3c00.h
 #pragma once
 
 #include <cstddef>
@@ -74,6 +75,8 @@ public:
     virtual ~IMovementState();                                        // 00
     virtual void Unk01();                                             // 01
     virtual void GetPathingLocation(BSPathingLocation& a_location) const;  // 02
+
+    float GetMovementHeading() const;  // callee at 0x11d6320
 };
 
 class Actor

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbaa910",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Named reserve count, block references, rechecked block size and pointer destination."
+      ],
+      "still_differs": "667/747 best. The context and current block occupy opposite saved registers, changing unwind metadata.",
+      "suspected_cause": "MSVC splits the context lifetime across the child insertion path.",
+      "best_similarity": 89.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

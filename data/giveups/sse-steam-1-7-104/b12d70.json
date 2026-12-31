@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb12d70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried both FP modes, ordered inputs and split the inverse rotation into cross and projection terms."
+      ],
+      "still_differs": "The local position and rotation used different registers and translation was interleaved with the scale.",
+      "suspected_cause": "The live ranges across the inverse and the quaternion product overlap differently.",
+      "best_similarity": 33.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

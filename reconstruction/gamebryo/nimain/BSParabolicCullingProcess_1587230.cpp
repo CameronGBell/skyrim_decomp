@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis and published declarations).
+// Source exposure: mixed (local binary analysis and published declarations; sibling sources).
 // Code origin: original reconstruction from the pinned image and labelled layout information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiPointer::~NiPointer (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, CC0-1.0)

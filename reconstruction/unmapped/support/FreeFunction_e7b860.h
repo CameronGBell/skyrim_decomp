@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PadResult, kPadOk, kPadBadHandle, kPadNotStarted, kPadFailed, g_isStarted32768f6, Lockea4a00, Unlockea4a30, CheckHandleea3c80, GetMotionFilterea4b80: from unmapped/support/PadMotionFilter_e7bba0.h, labelled there
-// Functione7b860, kPadBadParam_e7b860, PadVec4_e7b860, PadVec3_e7b860, PadTouchOut_e7b860, PadState_e7b860, PadTouchIn_e7b860, PadReport_e7b860, PadDevice_e7b860, InitPadState_e7b090, ReadDevice_ea4380, CheckButtonMask_ea5f30, ResetOrientation_ea4bd0, ResetAngularVelocity_ea4bb0, ResetAcceleration_ea4bc0, a_handle, a_data, a_outDevice, a_flag, a_vec, x, y, z, w, id, unk05, buttons, leftStickX, leftStickY, rightStickX, rightStickY, analogL2, analogR2, orientation, angularVelocity, acceleration, touchNum, unk35, touch, connected, timestamp, unk58, connectedCount, unk00, unk08, unk16, unk26, unk6C, unk02, motionReady, unk4D, report, device, filter, touchReport, i: GUESS(low) STANDIN
+// Functione7b860, kPadBadParam_e7b860, PadVec4_e7b860, PadVec3_e7b860, PadTouchOut_e7b860, PadState_e7b860, PadTouchIn_e7b860, PadReport_e7b860, PadDevice_e7b860, InitPadState_e7b090, unk69, ReadDevice_ea4380, CheckButtonMask_ea5f30, ResetOrientation_ea4bd0, ResetAngularVelocity_ea4bb0, ResetAcceleration_ea4bc0, a_handle, a_data, a_outDevice, a_flag, a_vec, x, y, z, w, id, unk05, buttons, leftStickX, leftStickY, rightStickX, rightStickY, analogL2, analogR2, orientation, angularVelocity, acceleration, touchNum, unk35, touch, connected, timestamp, unk58, connectedCount, unk00, unk08, unk16, unk26, unk6C, unk02, motionReady, unk4D, report, device, filter, touchReport, i: GUESS(low) STANDIN
 #pragma once
 
 #include "PadMotionFilter_e7bba0.h"
@@ -57,7 +57,9 @@ struct PadState_e7b860
     std::uint64_t      timestamp;        // 50
     std::uint8_t       unk58[16];        // 58
     std::uint8_t       connectedCount;   // 68
+    std::uint8_t       unk69[15];        // 69
 };
+static_assert(sizeof(PadState_e7b860) == 0x78, "PadState_e7b860 size");
 static_assert(offsetof(PadState_e7b860, orientation) == 0x0C, "orientation offset");
 static_assert(offsetof(PadState_e7b860, angularVelocity) == 0x1C, "angularVelocity offset");
 static_assert(offsetof(PadState_e7b860, acceleration) == 0x28, "acceleration offset");

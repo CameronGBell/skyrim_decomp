@@ -4,7 +4,7 @@
 // NiObject, NiAVObject, NiNode: EXE_RTTI
 // NiPointer, NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsNode, _ptr, children, _data, _capacity, _freeIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WalkResult1061340, kContinue, kStop, NiAVObject::Visit1061340, SceneVisitor1061340, SceneVisitor1061340::operator(), kSkipChildren, arrayVtable, Slot01, Slot02, unk00, unk0C, unk14, unk28, unk38, unk104, flags108, refCount08, unkF4: GUESS(low)
+// WalkResult1061340, kContinue, kStop, NiAVObject::Visit1061340, SceneVisitor1061340, SceneVisitor1061340::operator(), kSkipChildren, Slot01, Slot02, unk00, unk0C, unk28, unk38, unk104, flags108, refCount08, unkF4: GUESS(low)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z, NiTransform::rotate, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiAVObject::parent, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::userData, NiAVObject::fadeAmount, NiTransform, NiTransform::translate, NiTransform::scale, NiBound, NiBound::center, NiBound::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -12,6 +12,7 @@
 #include <cstdint>
 #include "NiPoint3_fe54f0.h"
 #include "NiObject_201d80.h"
+#include "NiTArray_150ed00.h"
 
 struct NiBound
 {
@@ -28,18 +29,6 @@ public:
     T* get() const { return _ptr; }
 
     T* _ptr;
-};
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;
-    T*            _data;
-    std::uint16_t _capacity;
-    std::uint16_t _freeIdx;
-    std::uint8_t  unk14[0x4];
 };
 
 enum class WalkResult1061340 : std::uint32_t

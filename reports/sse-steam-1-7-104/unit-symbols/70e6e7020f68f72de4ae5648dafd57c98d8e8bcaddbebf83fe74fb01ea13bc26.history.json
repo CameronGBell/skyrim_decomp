@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70e6e7020f68f72de4ae5648dafd57c98d8e8bcaddbebf83fe74fb01ea13bc26.json",
+  "versions": [
+    {
+      "sha256": "70e6e7020f68f72de4ae5648dafd57c98d8e8bcaddbebf83fe74fb01ea13bc26",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?RemoveFavorite@InventoryChanges@@QEAAXPEAVInventoryEntryData@@PEAVExtraDataList@@@Z",
+        "?HasHotkey@ExtraDataList@@QEAA_NXZ",
+        "?RemoveHotkey@ExtraDataList@@QEAAXXZ",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?CountNodes@ExtraDataList@@QEAAIXZ",
+        "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z",
+        "?SendInventoryUpdateMessage@@YAXPEAVTESObjectREFR@@PEBVTESBoundObject@@@Z"
+      ]
+    }
+  ]
+}

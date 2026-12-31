@@ -11,24 +11,21 @@
 #include <cfloat>
 #include <cmath>
 
-namespace
-{
-    // Two triangles for each box face.
-    const std::uint32_t kFaceTriangles[BSOcclusionBox::kFaceCount][6] = {
-        { 0, 1, 2, 0, 2, 3 },
-        { 5, 1, 0, 5, 0, 4 },
-        { 3, 2, 6, 3, 6, 7 },
-        { 6, 5, 4, 4, 6, 7 },
-        { 0, 3, 7, 0, 7, 4 },
-        { 2, 1, 5, 2, 5, 6 },
-    };
+// Two triangles for each box face.
+const std::uint32_t kFaceTriangles[BSOcclusionBox::kFaceCount][6] = {
+    { 0, 1, 2, 0, 2, 3 },
+    { 5, 1, 0, 5, 0, 4 },
+    { 3, 2, 6, 3, 6, 7 },
+    { 6, 5, 4, 4, 6, 7 },
+    { 0, 3, 7, 0, 7, 4 },
+    { 2, 1, 5, 2, 5, 6 },
+};
 
-    // The outline is found on a grid with this many steps for one unit of the viewport.
-    constexpr float kScreenSteps = 1024.0f;
-    constexpr float kZeroTolerance = 1e-5f;
-    // Moves the box a little farther than its nearest corner needs.
-    constexpr float kPushBack = 1.1f;
-}
+// The outline is found on a grid with this many steps for one unit of the viewport.
+constexpr float kScreenSteps = 1024.0f;
+constexpr float kZeroTolerance = 1e-5f;
+// Moves the box a little farther than its nearest corner needs.
+constexpr float kPushBack = 1.1f;
 
 // Builds the planes that bound the space hidden behind the box: one for each edge of its outline and one for each face that has the camera behind it or in its plane.
 bool BSOcclusionBox::BuildFrustumPlanes(const NiCamera& a_camera)

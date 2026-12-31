@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/52696868c0a2d858a80037d5400c7759829b2c500b1fd4f2f4ac787796aa2c36.json",
+  "versions": [
+    {
+      "sha256": "52696868c0a2d858a80037d5400c7759829b2c500b1fd4f2f4ac787796aa2c36",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionafd810@Objafd810@@QEAAXAEAULinkWorld@@AEAUAttachment@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkpRagdollConstraintData@@QEAA@XZ",
+        "?GetTransform@Frame@@QEBAXAEAUhkTransform@@@Z",
+        "?g_twist@@3UhkVector4@@B",
+        "?g_plane@@3UhkVector4@@B",
+        "?Rotate@@YAXAEAUhkVector4@@AEBUhkRotation@@AEBU1@@Z",
+        "?SetInBodySpace@hkpRagdollConstraintData@@QEAAXAEBUhkVector4@@00000@Z",
+        "??0ConstraintLink@@QEAA@PEAVhkReferencedObject@@0PEAVhkpConstraintData@@H@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "??0hkpBallAndSocketConstraintData@@QEAA@XZ",
+        "?GetPosition@Frame@@QEBAXAEAUhkVector4@@@Z",
+        "?SetPivots@@YAXPEAVhkpBallAndSocketConstraintData@@AEBUhkVector4@@1@Z",
+        "?Begin@LinkWorld@@QEAAXXZ",
+        "?Add@LinkWorld@@QEAAXPEAUConstraintLink@@@Z",
+        "?End@LinkWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}

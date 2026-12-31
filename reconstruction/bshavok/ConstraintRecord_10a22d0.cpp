@@ -12,16 +12,16 @@
 // Compares the bodies first and then the places where the constraints hold them.
 bool IsOrderedBefore(const ConstraintRecord_10a22d0& a_left, const ConstraintRecord_10a22d0& a_right)
 {
-    if (a_left.bodyA->GetOrder() < a_right.bodyA->GetOrder()) {
+    if (a_left.bodies[0]->GetOrder() < a_right.bodies[0]->GetOrder()) {
         return true;
     }
-    if (a_left.bodyA->GetOrder() > a_right.bodyA->GetOrder()) {
+    if (a_left.bodies[0]->GetOrder() > a_right.bodies[0]->GetOrder()) {
         return false;
     }
-    if (a_left.bodyB->GetOrder() < a_right.bodyB->GetOrder()) {
+    if (a_left.bodies[1]->GetOrder() < a_right.bodies[1]->GetOrder()) {
         return true;
     }
-    if (a_left.bodyB->GetOrder() > a_right.bodyB->GetOrder()) {
+    if (a_left.bodies[1]->GetOrder() > a_right.bodies[1]->GetOrder()) {
         return false;
     }
 

@@ -1,19 +1,22 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing; sibling sources).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
 // BGSAttackDataForm, BGSAttackDataMap, attackDataMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiPointer, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
 // Resembles momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (found by the author's similarity scan after drafting; the bodies were not opened while drafting; nothing was adapted from them)
-// Function1d1cb0, GridHeap, Allocate, g_gridHeap369a810, g_gridHeapState369ac98, GridHeapEnsure_cde810, GetGridHeap, _ptr, gap0C, body: GUESS(low)
+// Function1d1cb0, GridHeap, Allocate, g_gridHeap369a810, g_gridHeapState369ac98, GridHeapEnsure_cde810, GetGridHeap, _ptr, body: GUESS(low)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject::IncRefCount, NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
 #include "declarations/BaseFormComponent.h"
+#include "gamebryo/nimain/NiRefObject.h"
 
 // The shared grid-cell heap the game sets up on first use; declared here as this unit reads it.
 class GridHeap
@@ -33,35 +36,6 @@ inline GridHeap* GetGridHeap()
     }
     return &g_gridHeap369a810;
 }
-
-// Counted object with a virtual table: the reference count sits at 0x08 and the
-// deleting path goes through the second virtual slot.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    // slot 1
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        // the reference count is an interlocked counter
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
-    }
-
-    void DecRefCount()
-    {
-        // the reference count is an interlocked counter; the exchange-add spelling
-        // is the one that compares the old value against one
-        if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&_refCount), -1) == 1) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: changed only by the interlocked increment and decrement above
-    volatile std::uint32_t _refCount;
-    std::uint32_t gap0C;
-};
 
 class BGSAttackDataMap : public NiRefObject
 {

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f6330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the locks, the wait loop and the locals"
+      ],
+      "still_differs": "three stack places and two registers",
+      "suspected_cause": "the declaration order or the result object of the callee",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared spin and write guards, a separate acquire loop, a saved acquisition result and the shared wait helper."
+      ],
+      "still_differs": "Saving the acquisition result restores the inner tests. One extra saved register moves the guards and output slot.",
+      "suspected_cause": "The compiler keeps the outer object in a different register and saves another even when its use disappears after optimization.",
+      "best_similarity": 41.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

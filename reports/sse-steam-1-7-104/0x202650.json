@@ -26,14 +26,23 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7042932f21c1068f4856d1fb1ea4b2c862b87c22310afd965d20c4cfe557e603",
+        "object_sha256": "a3a70a86259680ab97bf63b05d50dec6d69d100dc64b1e3bafed56a9ef7d98c0",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSCriticalSection_cea7e0.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTArray_3aa130.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.cpp",
           "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.h"
         ]
@@ -41,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +61,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 53010932373,
     "rva": "0x202650",
     "schema": 2,
-    "source_sha256": "dc0ed261685452ab7d335b3b89b5609026e489a94fbebb544f0d23a2ac2ead8e",
+    "source_sha256": "266054c13e513ebb0fbe7a9c24de342e2a38f6cd3b8775fe741a1a0257baff2c",
     "status": "pass",
     "symbols": [
       "??RSceneVisitor201d80@@QEAA?AW4WalkResult1061340@@PEAVNiAVObject@@@Z"
@@ -104,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "a069e89dbfd1a1d372a5e34bdc64069dfa2f0eec42182a4f03077420aabab44c",
           "code_sections": 2,
-          "object_sha256": "7042932f21c1068f4856d1fb1ea4b2c862b87c22310afd965d20c4cfe557e603"
+          "object_sha256": "a3a70a86259680ab97bf63b05d50dec6d69d100dc64b1e3bafed56a9ef7d98c0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.cpp",
-          "source_revision": "dc0ed261685452ab7d335b3b89b5609026e489a94fbebb544f0d23a2ac2ead8e"
+          "source_revision": "266054c13e513ebb0fbe7a9c24de342e2a38f6cd3b8775fe741a1a0257baff2c"
         },
         "symbol_map_sha256": "3347991603a032a5d11f50ac53f8b55f821152a1c3257b6d9a746c6c55106849",
         "target": {
@@ -193,14 +202,23 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.cpp",
-    "digest": "dc0ed261685452ab7d335b3b89b5609026e489a94fbebb544f0d23a2ac2ead8e",
+    "digest": "266054c13e513ebb0fbe7a9c24de342e2a38f6cd3b8775fe741a1a0257baff2c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSCriticalSection_cea7e0.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTArray_3aa130.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.cpp",
       "reconstruction/skyrim_shared/tempeffects/SceneVisitor201d80_202650.h"
     ]

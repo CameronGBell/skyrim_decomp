@@ -11,6 +11,7 @@
 #include <cstdint>
 
 #include "BSScrapArrayAllocator.h"
+#include "ScrapHeap_ce01d0.h"
 
 // The merged ScrapHeap does not declare the function that hands out memory.
 class ScrapHeap_ce1540 : public ScrapHeap

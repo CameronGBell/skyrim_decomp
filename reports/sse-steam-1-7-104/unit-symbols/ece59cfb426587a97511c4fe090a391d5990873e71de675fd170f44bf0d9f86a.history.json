@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ece59cfb426587a97511c4fe090a391d5990873e71de675fd170f44bf0d9f86a.json",
+  "versions": [
+    {
+      "sha256": "ece59cfb426587a97511c4fe090a391d5990873e71de675fd170f44bf0d9f86a",
+      "base": null,
+      "added": [
+        "?Functiond19af0@@YAXAEBVGASFnCall@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "?g_textColorName_1a28fd0@@3QBDB",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?g_backgroundColorName_1a28fe0@@3QBDB",
+        "?g_name1a28ff0@@3QBDB",
+        "?g_name1a29008@@3QBDB",
+        "?g_name1a29020@@3QBDB",
+        "?g_name1a29040@@3QBDB",
+        "?g_name1a29060@@3QBDB",
+        "?g_name1a29070@@3QBDB",
+        "?g_name1a29088@@3QBDB",
+        "?g_name1a290a8@@3QBDB",
+        "?SetStyles_dd5df0@IMEManager_d1a140@@QEAA_NAEBUIMEStyles_d1a140@@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?Release_cf3250@GFxState@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5b9a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an own hash iterator in several forms",
+        "forms of the node reference and of the loop"
+      ],
+      "still_differs": "same length; the form of the walk through the set is not found yet",
+      "suspected_cause": "the iterator class of the original hash table",
+      "best_similarity": 81.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

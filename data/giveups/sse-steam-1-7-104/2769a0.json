@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2769a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared scene bounds and type walking, a nullable cast helper, chained coordinates, early returns and combined component limits."
+      ],
+      "still_differs": "The type walk agrees with the helper. The particle path bypasses several limit checks and constants are loaded later.",
+      "suspected_cause": "Known particle bounds allow the optimizer to skip some comparisons. That changes which registers hold the six components.",
+      "best_similarity": 49.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

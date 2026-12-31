@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8f1a8fd366739b45f643a469ed667f1e2fb92c43efded7f7c2b45209979f5b0.json",
+  "versions": [
+    {
+      "sha256": "c8f1a8fd366739b45f643a469ed667f1e2fb92c43efded7f7c2b45209979f5b0",
+      "base": null,
+      "added": [
+        "__real@38d1b717",
+        "__std_terminate",
+        "?ClearContainerItemExtras@InventoryChanges@@QEAAXXZ",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?GetTemper_1648c0@@YAMPEAVExtraDataList_234120@@@Z",
+        "?ClearTemper_16e860@@YAXPEAVExtraDataList_234120@@@Z",
+        "?GetCharge_164950@@YAMPEAVExtraDataList_234120@@@Z",
+        "?ClearCharge_16e890@@YAXPEAVExtraDataList_234120@@@Z",
+        "?GetValue_164920@@YAMPEAVExtraDataList_234120@@@Z",
+        "?ClearValue_16e880@@YAXPEAVExtraDataList_234120@@@Z",
+        "?IsWorn_164630@@YA_NPEAVExtraDataList_234120@@_N1@Z",
+        "?ClearWorn_16e830@@YAXPEAVExtraDataList_234120@@_N@Z",
+        "??_G?$BSSimpleList@PEAVExtraDataList_234120@@@@QEAAPEAXI@Z"
+      ]
+    }
+  ]
+}

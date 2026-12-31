@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x85c4d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Lookup output argument, insertion helper with flag or entry output, direct and shared append, fast floating point."
+      ],
+      "still_differs": "670/741 best. The stack slots for insert differ and the allocator destructor omits a table reset.",
+      "suspected_cause": "Slot reuse depends on how long the hash and insertion outputs live.",
+      "best_similarity": 90.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

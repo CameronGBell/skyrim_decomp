@@ -1,0 +1,237 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a8fb897612a8e24f847a586e96130ef856cac5784088c2262591b679f7a0c0f4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSStringT_10d660.h",
+          "reconstruction/bscore/BSStringT_10d710.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/Actor_a03560.h",
+          "reconstruction/bsscript/GameFunctions_35c600.cpp",
+          "reconstruction/bsscript/GameFunctions_35c600.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "cfc96515f5cb45831f63951c7c709236d320b021",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "0c4d41b5043346d04e157f9a4f33991f004041ad",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "0fba514fe70dda3a1f9511a564a3cb51bbf74b7280cd17f0fa8513ba0167d804",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "8f3009c9a3aebdd4addbe45abf9891716d9024cd71a7a68eb1cc5b28b29120b7",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53005742110,
+    "rva": "0x35c600",
+    "schema": 2,
+    "source_sha256": "809b338a01fe2c23121507b7a03c34ca87d9387998fa56887f7b65af6f83269f",
+    "status": "pass",
+    "symbols": [
+      "?UnequipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "0fba514fe70dda3a1f9511a564a3cb51bbf74b7280cd17f0fa8513ba0167d804",
+      "normalized_sha256": "8f3009c9a3aebdd4addbe45abf9891716d9024cd71a7a68eb1cc5b28b29120b7",
+      "rva": 3524096,
+      "size": 917
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/GameFunctions_35c600.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x35c600",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "91e7a704097de6d24643d2c5e1fe58e4df37ad3918bbda21b1c28242806fad14",
+          "code_sections": 4,
+          "object_sha256": "a8fb897612a8e24f847a586e96130ef856cac5784088c2262591b679f7a0c0f4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 176,
+          "code_bytes_exact": 741,
+          "code_bytes_total": 917,
+          "eh": {
+            "bytes": 196,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 19,
+            "ref_fields": 19,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 9,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 12,
+          "funclet_bytes_exact": 64,
+          "funclet_bytes_total": 76,
+          "funclet_end_evidence": {
+            "pdata-end": 2,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              23362552,
+              12
+            ],
+            [
+              23362564,
+              32
+            ],
+            [
+              23362596,
+              32
+            ]
+          ],
+          "funclet_sections": 3,
+          "relocations_by_type": {
+            "REL32": 45,
+            "REL32_1": 2
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 44,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3524096,
+          "size": 917,
+          "symbol": "?UnequipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/GameFunctions_35c600.cpp",
+          "source_revision": "809b338a01fe2c23121507b7a03c34ca87d9387998fa56887f7b65af6f83269f"
+        },
+        "symbol_map_sha256": "471ad832db961f070d3b9238b5bedee4706316fbfa35e02fd4cee2df65901258",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x35c600"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/GameFunctions_35c600.cpp",
+    "digest": "809b338a01fe2c23121507b7a03c34ca87d9387998fa56887f7b65af6f83269f",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSStringT_10d660.h",
+      "reconstruction/bscore/BSStringT_10d710.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/Actor_a03560.h",
+      "reconstruction/bsscript/GameFunctions_35c600.cpp",
+      "reconstruction/bsscript/GameFunctions_35c600.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/471ad832db961f070d3b9238b5bedee4706316fbfa35e02fd4cee2df65901258.json",
+    "sha256": "471ad832db961f070d3b9238b5bedee4706316fbfa35e02fd4cee2df65901258"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

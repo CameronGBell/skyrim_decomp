@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb38e70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Scoped the query bounds and per-shape scratch buffer, tried different warning flags, return types and reverse loop forms."
+      ],
+      "still_differs": "At 583/678 the key, warning state and index used different registers, with one byte less overall.",
+      "suspected_cause": "The flag lifetime across a call to the warning stream interferes with the current shape key.",
+      "best_similarity": 85.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

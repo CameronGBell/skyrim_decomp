@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bae50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "script machine, return from a function, 870 of 866 bytes: declared-only and visible bodies for the called machine functions; SuspendStack visible",
+        "top frame through an accessor, a conditional and an if",
+        "type pointer by assignment, reset and conditional",
+        "state by conditional, if/else and a shared setter",
+        "early returns in each branch; one shared failure exit; proceed/fail flags with a chained else",
+        "helper for the whole waiting step",
+        "visible bodies for GetObject, the unlock and TryLockForRunning; single exit with flags (8 unwind states as in the target, the two returns give 10)"
+      ],
+      "still_differs": "same instructions, but the three saved registers that hold the machine, the pop flag and the current frame are rotated; the form with the right registers has one extra null test",
+      "suspected_cause": "a callee of the original with a visible body that we only declare",
+      "best_similarity": 97.9,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

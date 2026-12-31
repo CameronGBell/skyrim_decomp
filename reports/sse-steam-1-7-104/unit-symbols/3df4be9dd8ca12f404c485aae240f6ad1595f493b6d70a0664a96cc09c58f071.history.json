@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3df4be9dd8ca12f404c485aae240f6ad1595f493b6d70a0664a96cc09c58f071.json",
+  "versions": [
+    {
+      "sha256": "3df4be9dd8ca12f404c485aae240f6ad1595f493b6d70a0664a96cc09c58f071",
+      "base": null,
+      "added": [
+        "?InitPadState_e7b090@@YAXPEAUPadState_e7b860@@@Z",
+        "memset",
+        "?ResetOrientation_ea4bd0@@YAXPEAUPadVec4_e7b860@@@Z",
+        "?ResetAngularVelocity_ea4bb0@@YAXPEAUPadVec3_e7b860@@@Z",
+        "?ResetAcceleration_ea4bc0@@YAXPEAUPadVec3_e7b860@@@Z"
+      ]
+    }
+  ]
+}

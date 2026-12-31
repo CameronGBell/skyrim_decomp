@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc88fc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared shape and transform methods, cached count, distance before interpolation, and separate position and normal vectors."
+      ],
+      "still_differs": "208/711 best. Register saves, frame size and the order of the contact calculations differ.",
+      "suspected_cause": "The lifetimes of the vector intermediates and the ray result change stack reuse.",
+      "best_similarity": 29.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

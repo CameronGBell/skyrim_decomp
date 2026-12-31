@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3699091aa7ec80f37d0383b1f7df0b5924caca90aa1ccc63b833892a6ec1152.json",
+  "versions": [
+    {
+      "sha256": "e3699091aa7ec80f37d0383b1f7df0b5924caca90aa1ccc63b833892a6ec1152",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?EquipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?GetInventoryChanges@ExtraDataList@@QEAAPEAVInventoryChanges@@XZ",
+        "?Function23cb30@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVTESForm@@I@Z",
+        "?IsWorn@ExtraDataList@@QEBA_N_N0@Z",
+        "?HasExtraData@ExtraDataList@@QEBA_NI@Z",
+        "?Function1604f0@ExtraDataList@@QEAAX_N@Z",
+        "?GetCountDelta@InventoryEntryData@@QEAAHXZ",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function22c310@InventoryChanges@@QEAAXPEAVTESForm@@PEAVExtraDataList@@HPEAX@Z",
+        "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?g_actorEquipManager31a42f8@@3PEAVActorEquipManager@@EA",
+        "?EquipObject@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESForm@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_wasEquipped20abeb8@@3PEBDEB",
+        "?GetFullName@TESForm@@QEBAPEBDXZ",
+        "?kFormat183e600@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "?Function7481c0@PlayerCharacter@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

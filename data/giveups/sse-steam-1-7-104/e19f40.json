@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe19f40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms of the loop and the declaration order"
+      ],
+      "still_differs": "the repeated load and the registers",
+      "suspected_cause": "the iterator of the font code map",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

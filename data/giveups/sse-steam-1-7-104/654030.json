@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x654030",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "the same reference is tested for null twice around a call, a test that can hardly matter",
+      "suspected_cause": "an inlined smart pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

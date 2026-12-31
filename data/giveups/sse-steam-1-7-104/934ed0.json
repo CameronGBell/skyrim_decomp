@@ -48,6 +48,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of iterators, accessors and assignment results"
+      ],
+      "still_differs": "the order of one store and one load",
+      "suspected_cause": "how the iterator is returned",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

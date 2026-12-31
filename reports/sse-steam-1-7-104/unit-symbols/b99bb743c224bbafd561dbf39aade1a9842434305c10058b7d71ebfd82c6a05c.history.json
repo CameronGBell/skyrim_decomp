@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b99bb743c224bbafd561dbf39aade1a9842434305c10058b7d71ebfd82c6a05c.json",
+  "versions": [
+    {
+      "sha256": "b99bb743c224bbafd561dbf39aade1a9842434305c10058b7d71ebfd82c6a05c",
+      "base": null,
+      "added": [
+        "__real@37800080",
+        "__real@3f800000",
+        "__real@477fff00",
+        "__CxxFrameHandler3",
+        "?OutputModelChangedImpl@BSXAudio2GameSound@@UEAAXXZ",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?g_xAudio2Audio3273b28@@3PEAVBSXAudio2Audio@@EA",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?g_stereoLevels1a20ed0@@3QBMB",
+        "?g_monoLevels1a20eb8@@3QBMB",
+        "?QReverbVoicecd7620@BSXAudio2Audio@@QEBAPEAVIXAudio2SubmixVoice@@XZ",
+        "?SetMonitorMix@BSXAudio2Audio@@QEAAXPEAVIXAudio2SourceVoice@@AEBVRequest@BSAudioMonitor@@@Z",
+        "?Functioncd5ab0@BSXAudio2GameSound@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x645790",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a signed subrecord switch, return or stop flag, shared allocator and byte swaps with intrinsics or individual bytes."
+      ],
+      "still_differs": "The stop flag restored the register choices and signed dispatch. Local form IDs use fewer reloads and the child pointer stays off the stack.",
+      "suspected_cause": "The compiler keeps the swapped value across the branch. Passing the child by reference does not force its address to escape.",
+      "best_similarity": 11.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

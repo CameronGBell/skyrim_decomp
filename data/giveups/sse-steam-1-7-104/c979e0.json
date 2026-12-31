@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc979e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reordered index and distance initialization, combined and separate edge reduction, direct and inverse distance tests."
+      ],
+      "still_differs": "757/840 best. Register saves move within the edge loop setup, and the unwind ranges differ.",
+      "suspected_cause": "Loop counter lifetimes affect where the compiler first saves nonvolatile registers.",
+      "best_similarity": 90.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

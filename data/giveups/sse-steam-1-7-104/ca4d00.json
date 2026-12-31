@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xca4d00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried column helpers, scalar broadcasts, a full matrix temporary and copies of both operands with each FP mode."
+      ],
+      "still_differs": "The matrix multiply saved fewer vector registers and reloaded all output columns on every path entry.",
+      "suspected_cause": "The transform helpers keep each column independent instead of overlapping four sets of component products.",
+      "best_similarity": 14.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

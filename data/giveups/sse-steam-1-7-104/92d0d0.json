@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x92d0d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried caching the player and manager per hand, split returns, inline hand helpers, a shared result and both floating-point modes."
+      ],
+      "still_differs": "The spell path merges the equipment calls after selecting a hand. Inventory handling and cleanup agree at best.",
+      "suspected_cause": "MSVC's branch order and tail merging depend on which call each conditional arm ends with.",
+      "best_similarity": 95.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

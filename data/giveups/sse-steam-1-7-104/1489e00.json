@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1489e00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft of the right size with a few orders of the locals"
+      ],
+      "still_differs": "same length; the locals are not the original ones yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 50.87,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

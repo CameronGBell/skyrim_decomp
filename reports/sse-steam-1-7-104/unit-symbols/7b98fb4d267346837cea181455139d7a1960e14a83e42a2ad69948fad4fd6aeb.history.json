@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b98fb4d267346837cea181455139d7a1960e14a83e42a2ad69948fad4fd6aeb.json",
+  "versions": [
+    {
+      "sha256": "7b98fb4d267346837cea181455139d7a1960e14a83e42a2ad69948fad4fd6aeb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1UI_DialogDownloadCC@@UEAA@XZ",
+        "??_7UI_DialogDownloadCC@@6B@",
+        "?g_downloadDialogInstance@@3PEAVUI_DialogDownloadCC@@EA",
+        "ReleaseDownloadItem",
+        "?FreeStorage@UI_DownloadItemArray@@QEAAXXZ",
+        "??1UI_DownloadItemArray@@QEAA@XZ",
+        "??1UI_Dialog@@UEAA@XZ"
+      ]
+    }
+  ]
+}

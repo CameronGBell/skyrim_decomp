@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9b5b64b3c4915e4289498f2bae461c3ddaf8de093c99d24b6487ef62c3cb5f2.json",
+  "versions": [
+    {
+      "sha256": "f9b5b64b3c4915e4289498f2bae461c3ddaf8de093c99d24b6487ef62c3cb5f2",
+      "base": null,
+      "added": [
+        "?RemoveCommandedActor@ActorProcess@@QEAAXAEBUCommandedActorData@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc54f40",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Indexed block and column copies and both range traversal directions."
+      ],
+      "still_differs": "93/898 best. The copy loops and frame setup differ. One form gives the same size with different unwind data.",
+      "suspected_cause": "The compiler merges the block copies or unrolls them depending on which side uses a pointer.",
+      "best_similarity": 10.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

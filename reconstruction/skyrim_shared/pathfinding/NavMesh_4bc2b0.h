@@ -36,6 +36,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // DeleteExtraEdgeInfo, FixPortalsFromNavMeshDeletion, NavMeshInfo, apNavmeshInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged BSNavmesh_11df120.h calls the first Function11df120
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_f_o2.cpp:266
+// Function11deea0: GUESS(low); as in the merged BSNavmesh.h, with its return type
 #pragma once
 
 #include <cstddef>
@@ -285,6 +286,9 @@ public:
 
     virtual ~BSNavmesh();                    // 00
     virtual std::uint32_t QNavmeshID() = 0;  // 01
+
+    // guess: the entry of this mesh in the map of all meshes.
+    void* Function11deea0() const;  // callee at 0x11deea0
 
     bool FindRandomPointWithinRadius(const NiPoint3& a_center, float a_radius, NiPoint3* a_result);  // compared: 0x11e43d0
 

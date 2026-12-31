@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x69c330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "begin and end of the second list as a sign, a mask, a shift and a bit field",
+        "orders of the statements and shapes of the loops",
+        "the loop in a helper"
+      ],
+      "still_differs": "3 bytes too short; the image tests the bit of the capacity in the begin of the second list, ours compares with zero, and one store is earlier",
+      "suspected_cause": "unknown",
+      "best_similarity": 89.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

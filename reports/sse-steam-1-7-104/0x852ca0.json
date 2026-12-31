@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8b15008505065feddc8833ec9aa91426523381f9b06831b5aea0f7963308b037",
+        "object_sha256": "2ead95787fc5f20f8b902231a639be25a265cf707d9a7237a1fbe40199cad082",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
@@ -44,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53008332875,
     "rva": "0x852ca0",
     "schema": 2,
-    "source_sha256": "32b3ce7a8a4c89e4c5ecd8676edde026096a9b7cbe2568ebea2cbb43cd3e110c",
+    "source_sha256": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb",
     "status": "pass",
     "symbols": [
       "?UpdateCombatMusic@CombatManager@@QEAAXXZ"
@@ -100,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "6a58760084ad5f73ff81fc48c6d628fb854d424ecdc2d5a2f4e133c9ec2ccf1f",
           "code_sections": 1,
-          "object_sha256": "8b15008505065feddc8833ec9aa91426523381f9b06831b5aea0f7963308b037"
+          "object_sha256": "2ead95787fc5f20f8b902231a639be25a265cf707d9a7237a1fbe40199cad082"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
-          "source_revision": "32b3ce7a8a4c89e4c5ecd8676edde026096a9b7cbe2568ebea2cbb43cd3e110c"
+          "source_revision": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb"
         },
         "symbol_map_sha256": "0e600961c7d6b2d2369a3edee822217cb11d050b2b0d00738a5dc83103314633",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatManager_852ca0.cpp",
-    "digest": "32b3ce7a8a4c89e4c5ecd8676edde026096a9b7cbe2568ebea2cbb43cd3e110c",
+    "digest": "261222fa5499f76107078bc7a902f6fea35155af827f8cf6bb9939b99c9ef8eb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",

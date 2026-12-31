@@ -7,13 +7,14 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/FlameProjectile.cpp:99
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 #include <cstdint>
 #include <cstddef>
 #include "../forms/TESForm_2b68d0.h"
+#include "../../gamebryo/nimain/NiRefObject.h"
 // The following bases and members represent the AE object rather than allocation-size storage.
-// NiRefObject, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, NiPoint3, NiTransform, OBJ_REFR, BaseExtraList, ReferenceExtraDataList, TESObjectREFR, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile std::uint32_t refCount; };
+// BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, NiPoint3, NiTransform, OBJ_REFR, BaseExtraList, ReferenceExtraDataList, TESObjectREFR, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class BSHandleRefObject : public NiRefObject { public: ~BSHandleRefObject() override; };
 class BSAnimationGraphEvent;
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); virtual void ProcessEvent(); };

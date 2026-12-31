@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0PlayerControls@@QEAA@XZ": {
+      "rva": 8049744,
+      "size": 642
+    },
+    "??_7?$BSTEventSink@PEAVInputEvent@@@@6B@": {
+      "rva": 26268328,
+      "size": null
+    },
+    "??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@": {
+      "rva": 25553928,
+      "size": null
+    },
+    "??_7?$BSTEventSink@VMenuModeChangeEvent@@@@6B@": {
+      "rva": 26203608,
+      "size": null
+    },
+    "?singleton@?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPlayerControls@@EA": {
+      "rva": 52057752,
+      "size": null
+    },
+    "??_7PlayerControls@@6B?$BSTEventSink@PEAVInputEvent@@@@@": {
+      "rva": 26431600,
+      "size": null
+    },
+    "??_7PlayerControls@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@": {
+      "rva": 26431624,
+      "size": null
+    },
+    "??_7PlayerControls@@6B?$BSTEventSink@VMenuModeChangeEvent@@@@@": {
+      "rva": 26431648,
+      "size": null
+    },
+    "??_7PlayerControls@@6B?$BSTEventSink@UTESFurnitureEvent@@@@@": {
+      "rva": 26431672,
+      "size": null
+    },
+    "?g_neutralInput331c658@@3UNiPoint2@@A": {
+      "rva": 53593688,
+      "size": null
+    },
+    "??0BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA": {
+      "rva": 52448048,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@PEAVInputEvent@@@@QEAAXPEAV?$BSTEventSink@PEAVInputEvent@@@@@Z": {
+      "rva": 6573888,
+      "size": null
+    },
+    "?g_ui219e5c0@@3PEAVUI@@EA": {
+      "rva": 35251648,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z": {
+      "rva": 3984864,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z": {
+      "rva": 6206592,
+      "size": null
+    },
+    "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ": {
+      "rva": 1943792,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESFurnitureEvent@@@@QEAAXPEAV?$BSTEventSink@UTESFurnitureEvent@@@@@Z": {
+      "rva": 8079824,
+      "size": null
+    },
+    "?CreateHandlers@PlayerControls@@QEAAXXZ": {
+      "rva": 8063264,
+      "size": null
+    },
+    "?LoadControlGraph@PlayerControls@@QEAAXH@Z": {
+      "rva": 8060176,
+      "size": null
+    },
+    "?g_runByDefault20b83e8@@3_NA": {
+      "rva": 34309096,
+      "size": null
+    },
+    "??1?$BSTEventSink@PEAVInputEvent@@@@UEAA@XZ": {
+      "rva": 6572688,
+      "size": null
+    },
+    "??1?$BSTEventSink@VMenuOpenCloseEvent@@@@UEAA@XZ": {
+      "rva": 3978128,
+      "size": null
+    },
+    "??1?$BSTEventSink@VMenuModeChangeEvent@@@@UEAA@XZ": {
+      "rva": 6204208,
+      "size": null
+    },
+    "??1?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ": {
+      "rva": 8066688,
+      "size": null
+    },
+    "??1?$BSTEventSink@UTESFurnitureEvent@@@@UEAA@XZ": {
+      "rva": 8066672,
+      "size": null
+    },
+    "??1?$BSTArray@PEAVPlayerInputHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ": {
+      "rva": 8066352,
+      "size": null
+    },
+    "??1?$BSTArray@PEAVHeldStateHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ": {
+      "rva": 8066256,
+      "size": null
+    },
+    "??1?$BSTArray@UPendingHandlerChange@@VBSTArrayHeapAllocator@@@@QEAA@XZ": {
+      "rva": 8066448,
+      "size": null
+    },
+    "??1?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ": {
+      "rva": 2643440,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PlayerControls@@QEAA@XZ",
+        "rva": "0x7ad450",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTEventSink@PEAVInputEvent@@@@6B@",
+        "rva": "0x190d2a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@",
+        "rva": "0x185ec08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTEventSink@VMenuModeChangeEvent@@@@6B@",
+        "rva": "0x18fd5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPlayerControls@@EA",
+        "rva": "0x31a5698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PlayerControls@@6B?$BSTEventSink@PEAVInputEvent@@@@@",
+        "rva": "0x1935070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PlayerControls@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
+        "rva": "0x1935088",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PlayerControls@@6B?$BSTEventSink@VMenuModeChangeEvent@@@@@",
+        "rva": "0x19350a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PlayerControls@@6B?$BSTEventSink@UTESFurnitureEvent@@@@@",
+        "rva": "0x19350b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_neutralInput331c658@@3UNiPoint2@@A",
+        "rva": "0x331c658",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "rva": "0x3204b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@PEAVInputEvent@@@@QEAAXPEAV?$BSTEventSink@PEAVInputEvent@@@@@Z",
+        "rva": "0x644f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ui219e5c0@@3PEAVUI@@EA",
+        "rva": "0x219e5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "rva": "0x3ccde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "rva": "0x5eb480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "rva": "0x1da8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESFurnitureEvent@@@@QEAAXPEAV?$BSTEventSink@UTESFurnitureEvent@@@@@Z",
+        "rva": "0x7b49d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateHandlers@PlayerControls@@QEAAXXZ",
+        "rva": "0x7b0920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadControlGraph@PlayerControls@@QEAAXH@Z",
+        "rva": "0x7afd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_runByDefault20b83e8@@3_NA",
+        "rva": "0x20b83e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@PEAVInputEvent@@@@UEAA@XZ",
+        "rva": "0x644a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@VMenuOpenCloseEvent@@@@UEAA@XZ",
+        "rva": "0x3cb390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@VMenuModeChangeEvent@@@@UEAA@XZ",
+        "rva": "0x5eab30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ",
+        "rva": "0x7b1680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@UTESFurnitureEvent@@@@UEAA@XZ",
+        "rva": "0x7b1670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@PEAVPlayerInputHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "rva": "0x7b1530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@PEAVHeldStateHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "rva": "0x7b14d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@UPendingHandlerChange@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "rva": "0x7b1590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "rva": "0x2855f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

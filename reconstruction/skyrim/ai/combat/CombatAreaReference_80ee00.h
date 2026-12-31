@@ -4,7 +4,7 @@
 // CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// niRefObjectTotalCount: GUESS(low); the global count the unit gamebryo/nimain/NiRefObject.h names
+// niRefObjectTotalCount: GUESS(low); the global count at RVA 0x331c620, NiRefObject::ms_totalObjects in gamebryo/nimain/NiRefObject.h
 // AreaLocation, position, space, location, radius, refCount, unk0C, unk10, areaForm, unk20, unk28, unk2C, unk2D: GUESS(low); as in CombatAreaStandard_80f1f0.h
 // CombatObject, CombatArea, CombatAreaRadius, AITimer: STANDIN GUESS(low); the classes of CombatAreaStandard_80f1f0.h, but the timer has a constructor that clears it
 // CombatAreaReference::reference, CombatAreaReference::unk54, AreaReferenceHandle, AreaReferenceHandle::handle, g_clock324430c, kUpdateInterval, a_owner, a_location, a_radius: GUESS(low); the two members carry the names of the merged unit CombatAreaReference_80ef80.h

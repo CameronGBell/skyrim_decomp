@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // NodeArray_1344410, Resize, allocator, count, nodes, a_count, Allocator1344410, Allocate, Free, a_size, a_block: GUESS(low) STANDIN
-// Node1344410, type, first, second, children, unk40, Range1344410, begin, end, DestroyNode, DestroyNodes, a_node, a_nodes, block, old: GUESS(low) STANDIN; the node has the size and the places of the children of ConfigNode in FixedVector_139e5c0.h, which has no constructor and keeps
+// Node1344410, type, first, second, children, unk40, Range1344410, begin, end, DestroyElement, a_element, DestroyNodes, a_nodes, block, old: GUESS(low) STANDIN; the node has the size and the places of the children of ConfigNode in FixedVector_139e5c0.h, which has no constructor and keeps
 // its children as a plain pointer. guess: the two pairs are the two ends of a text each
 #pragma once
 

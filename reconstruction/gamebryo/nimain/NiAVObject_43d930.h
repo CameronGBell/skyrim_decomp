@@ -13,23 +13,12 @@
 // BSGeometry, BSTriShape, NiPointer, AsNode, AsGeometry, AsTriShape, AsMultiIndexTriShape, properties: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included headers, labelled there
 // Global219e5e0: STANDIN GUESS(low); the object behind the global at 0x219e5e0, with only the function called on it
 // UpdateFaceShapeVisitor, SetEffectAlphaVisitor, RemoveAdditionalTriListsVisitor, RelinkMaterialVisitor: STANDIN GUESS(low)
-// g_global219e5e0, Function432840, kEffectProperty, GetSingleton, shouldUpdate, effectAlpha, a_shape, a_makeOwn, a_object, a_visitor, geometry, node, childCount, visitResult, shape, property, effectMaterial, arrayVtable, unk08, unk14, unk30, unk38, ChildAt, a_index: GUESS(low)
+// g_global219e5e0, Function432840, kEffectProperty, GetSingleton, shouldUpdate, effectAlpha, a_shape, a_makeOwn, a_object, a_visitor, geometry, node, childCount, visitResult, shape, property, effectMaterial, unk08, unk30, unk38, ChildAt, a_index: GUESS(low)
 #pragma once
 
 #include "declarations/NiAVObject.h"
 #include "gamebryo/nimain/BSDynamicTriShape.h"
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;  // 00
-    T*            _data;        // 08
-    std::uint16_t _capacity;    // 10
-    std::uint16_t _freeIdx;     // 12
-    std::uint8_t  unk14[0x4];   // 14
-};
+#include "NiTArray_150ed00.h"
 
 class NiNode : public NiAVObject
 {

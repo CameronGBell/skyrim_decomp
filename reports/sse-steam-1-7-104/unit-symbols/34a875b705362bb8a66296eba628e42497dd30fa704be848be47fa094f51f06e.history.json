@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34a875b705362bb8a66296eba628e42497dd30fa704be848be47fa094f51f06e.json",
+  "versions": [
+    {
+      "sha256": "34a875b705362bb8a66296eba628e42497dd30fa704be848be47fa094f51f06e",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "?Functioncd1850@@YAIPEAUTable_cd1850@@PEAX@Z",
+        "?g_audioManager_cd1850@@3PEAUAudioManager_cd1850@@EA",
+        "?HashUInt32_cd1850@@YAXPEAII@Z"
+      ]
+    }
+  ]
+}

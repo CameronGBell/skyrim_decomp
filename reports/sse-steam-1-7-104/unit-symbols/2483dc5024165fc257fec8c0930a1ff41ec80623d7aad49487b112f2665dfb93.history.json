@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2483dc5024165fc257fec8c0930a1ff41ec80623d7aad49487b112f2665dfb93.json",
+  "versions": [
+    {
+      "sha256": "2483dc5024165fc257fec8c0930a1ff41ec80623d7aad49487b112f2665dfb93",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?WriteValue@TagfileWriter_c6d670@@QEAAXAEBVhkDataObjectMember@@AEBUMemberInfo@@@Z",
+        "?GetType@hkDataObjectMember@@QEBAHXZ",
+        "?AsArray@hkDataObjectMember@@QEBA?AUArrayc6cf30@@XZ",
+        "?GetSize@DataArrayc66110@@QEBAHXZ",
+        "?WriteArray@TagfileWriter_c6d670@@QEAAXAEBUArrayc6cf30@@H@Z",
+        "??1DataArrayc66110@@QEAA@XZ",
+        "?WriteSigned_c6d4a0@@YAXPEAUStreamWriterAb7940@@_J@Z",
+        "?ElementKind@Arrayc6cf30@@QEBAHXZ",
+        "?GetClass@Arrayc6cf30@@QEBA?AVDataClass_c6d670@@XZ",
+        "?GetName@DataClass_c6d670@@QEBAPEBDXZ",
+        "?Functionab5ab0@@YA_KPEAUhkCachedHashMap@@PEBD_K@Z",
+        "??1DataClass_c6d670@@QEAA@XZ",
+        "?AsInt@hkDataObjectMember@@QEBAHXZ",
+        "?WriteByteValue@TagfileWriter_c6d670@@QEAAXH@Z",
+        "?AsReal@hkDataObjectMember@@QEBAMXZ",
+        "?WriteReal@TagfileWriter_c6d670@@QEAAXM@Z",
+        "?AsVec@hkDataObjectMember@@QEBAPEBMH@Z",
+        "?WriteReals@TagfileWriter_c6d670@@QEAAXPEBMH@Z",
+        "?GetObject@hkDataObjectMember@@QEBA?AVDataObject_c6d670@@XZ",
+        "?WriteObjectIndex@TagfileWriter_c6d670@@QEAAXAEBVDataObject_c6d670@@@Z",
+        "??1DataObject_c6d670@@QEAA@XZ",
+        "?GetHandle@DataObject_c6d670@@QEBA?AUKey@PairMapc6bf10@@XZ",
+        "?Functionc6bf10@PairMapc6bf10@@QEBAIUKey@1@I@Z",
+        "?WriteObjectData@TagfileWriter_c6d670@@QEAAXAEBVDataObject_c6d670@@AEAUObjectEntry@1@@Z",
+        "?AsString@hkDataObjectMember@@QEBAPEBDXZ",
+        "?WriteString@TagfileWriter_c6d670@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

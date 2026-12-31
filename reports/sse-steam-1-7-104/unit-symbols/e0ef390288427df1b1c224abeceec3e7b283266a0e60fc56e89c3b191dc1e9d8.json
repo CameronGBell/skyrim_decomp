@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Functionb877f0@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12089328,
+      "size": 804
+    },
+    "?CloneKind0@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12090144,
+      "size": null
+    },
+    "?CloneKind1@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12090240,
+      "size": null
+    },
+    "?CloneKind2@Objb877f0@@QEBAPEAUMotorCopyA@@XZ": {
+      "rva": 12090432,
+      "size": null
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?CloneKind3@Objb877f0@@QEBAPEAUPathCopy@@XZ": {
+      "rva": 12090528,
+      "size": null
+    },
+    "?SetPath@PathCopy@@QEAAXPEAUPathb877f0@@@Z": {
+      "rva": 12007920,
+      "size": null
+    },
+    "?removeReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?CloneKind6@Objb877f0@@QEBAPEAUMotorCopyB@@XZ": {
+      "rva": 12090720,
+      "size": null
+    },
+    "?CloneKind7@Objb877f0@@QEBAPEAURotatingCopy@@XZ": {
+      "rva": 12090912,
+      "size": null
+    },
+    "?MotorX@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ": {
+      "rva": 11950048,
+      "size": null
+    },
+    "?MotorY@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ": {
+      "rva": 11950080,
+      "size": null
+    },
+    "?MotorZ@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ": {
+      "rva": 11950128,
+      "size": null
+    },
+    "?CloneKind8@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12091104,
+      "size": null
+    },
+    "?CloneKind9@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12091200,
+      "size": null
+    },
+    "?CloneKind14@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12090624,
+      "size": null
+    },
+    "?CloneKind15@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12090816,
+      "size": null
+    },
+    "?CloneKind18@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12090336,
+      "size": null
+    },
+    "?CloneKind19@Objb877f0@@QEBAPEAU1@XZ": {
+      "rva": 12091008,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0LinkWrapper@@QEAA@PEAUObjb877f0@@@Z": {
+      "rva": 12017632,
+      "size": null
+    },
+    "?GetChild@ScalarWrapper@@QEBAPEAUObjb877f0@@XZ": {
+      "rva": 12032976,
+      "size": null
+    },
+    "??0ScalarWrapper@@QEAA@PEAUObjb877f0@@@Z": {
+      "rva": 12032624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb877f0@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb877f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind0@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind1@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind2@Objb877f0@@QEBAPEAUMotorCopyA@@XZ",
+        "rva": "0xb87c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind3@Objb877f0@@QEBAPEAUPathCopy@@XZ",
+        "rva": "0xb87ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPath@PathCopy@@QEAAXPEAUPathb877f0@@@Z",
+        "rva": "0xb739f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind6@Objb877f0@@QEBAPEAUMotorCopyB@@XZ",
+        "rva": "0xb87d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind7@Objb877f0@@QEBAPEAURotatingCopy@@XZ",
+        "rva": "0xb87e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MotorX@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "rva": "0xb657e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MotorY@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "rva": "0xb65800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MotorZ@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "rva": "0xb65830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind8@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind9@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind14@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind15@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind18@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneKind19@Objb877f0@@QEBAPEAU1@XZ",
+        "rva": "0xb87e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LinkWrapper@@QEAA@PEAUObjb877f0@@@Z",
+        "rva": "0xb75fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetChild@ScalarWrapper@@QEBAPEAUObjb877f0@@XZ",
+        "rva": "0xb79bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScalarWrapper@@QEAA@PEAUObjb877f0@@@Z",
+        "rva": "0xb79a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

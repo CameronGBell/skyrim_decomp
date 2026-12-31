@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6f410",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a range constructor, separate decoding and interning helpers, and a pointer versus a reference output."
+      ],
+      "still_differs": "At equal size the result register traded places with a later saved register. All the small flag slots moved by eight bytes.",
+      "suspected_cause": "The parameter and temporaries compete for stack slots when the text buffer stays live through the cache lookup.",
+      "best_similarity": 90.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

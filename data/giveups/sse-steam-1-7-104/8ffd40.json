@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8ffd40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "camera rotation from target and origin, fast floats: matrix filled by rows and by columns, from a constructor and from a function",
+        "cross product as member, free function, field by field, one term swapped",
+        "unit vector by Unitize, by a returned scaled copy and as a member function",
+        "direction by subtraction, by fields, by copy and subtract, negated in five ways"
+      ],
+      "still_differs": "one multiplication in the second cross product has its operands the other way round; everything else agrees",
+      "suspected_cause": "the operand order inside the original cross product helper",
+      "best_similarity": 97.2,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z": {
+      "rva": 13903904,
+      "size": 539
+    },
+    "?GetLength@GString_d42820@@QEBA_KXZ": {
+      "rva": 13626176,
+      "size": null
+    },
+    "?ToLower@GString_d42820@@QEBA?AU1@XZ": {
+      "rva": 13628912,
+      "size": null
+    },
+    "?Substring@GString_d42820@@QEBA?AU1@II@Z": {
+      "rva": 13628720,
+      "size": null
+    },
+    "??_C@_06FNFOLPBL@img?3?1?1@": {
+      "rva": 26673060,
+      "size": null
+    },
+    "?g_globalHeap_d42820@@3PEAUHeap_d42820@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_imgpsPrefix_d42820@@3QBDB": {
+      "rva": 27439240,
+      "size": null
+    },
+    "?StrCmp_d42820@@YAHPEBD0@Z": {
+      "rva": 22714636,
+      "size": null
+    },
+    "?RefCount_Release_d42820@@YAXPEAX@Z": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?MovieRoot_Enqueue_d42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z": {
+      "rva": 13902736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z",
+        "rva": "0xd42820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength@GString_d42820@@QEBA_KXZ",
+        "rva": "0xcfeb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToLower@GString_d42820@@QEBA?AU1@XZ",
+        "rva": "0xcff5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Substring@GString_d42820@@QEBA?AU1@II@Z",
+        "rva": "0xcff530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_06FNFOLPBL@img?3?1?1@",
+        "rva": "0x196ffa4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_d42820@@3PEAUHeap_d42820@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_imgpsPrefix_d42820@@3QBDB",
+        "rva": "0x1a2b088",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StrCmp_d42820@@YAHPEBD0@Z",
+        "rva": "0x15a990c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RefCount_Release_d42820@@YAXPEAX@Z",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MovieRoot_Enqueue_d42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z",
+        "rva": "0xd42390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

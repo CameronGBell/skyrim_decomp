@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0ef390288427df1b1c224abeceec3e7b283266a0e60fc56e89c3b191dc1e9d8.json",
+  "versions": [
+    {
+      "sha256": "e0ef390288427df1b1c224abeceec3e7b283266a0e60fc56e89c3b191dc1e9d8",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__imp_TlsGetValue",
+        "?Functionb877f0@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind0@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind1@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind2@Objb877f0@@QEBAPEAUMotorCopyA@@XZ",
+        "?addReference@hkReferencedObject@@QEBAXXZ",
+        "?CloneKind3@Objb877f0@@QEBAPEAUPathCopy@@XZ",
+        "?SetPath@PathCopy@@QEAAXPEAUPathb877f0@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?CloneKind6@Objb877f0@@QEBAPEAUMotorCopyB@@XZ",
+        "?CloneKind7@Objb877f0@@QEBAPEAURotatingCopy@@XZ",
+        "?MotorX@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "?MotorY@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "?MotorZ@RotatingCopy@@QEAAPEAVhkReferencedObject@@XZ",
+        "?CloneKind8@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind9@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind14@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind15@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind18@Objb877f0@@QEBAPEAU1@XZ",
+        "?CloneKind19@Objb877f0@@QEBAPEAU1@XZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0LinkWrapper@@QEAA@PEAUObjb877f0@@@Z",
+        "?GetChild@ScalarWrapper@@QEBAPEAUObjb877f0@@XZ",
+        "??0ScalarWrapper@@QEAA@PEAUObjb877f0@@@Z"
+      ]
+    }
+  ]
+}

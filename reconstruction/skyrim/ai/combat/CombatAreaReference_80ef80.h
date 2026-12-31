@@ -1,18 +1,20 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject, NiRefObject: EXE_RTTI
+// CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
 // AITimer, AITimer::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit CombatArea_80e7f0.h names its load AITimer::LoadGame
-// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 1 to 4, in the order of the merged unit CombatArea_80e7f0.h
-// NiRefObject::refCount, NiRefObject::unk0C, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 2 to 4, in the order of the merged unit CombatArea_80e7f0.h
+// CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
 // CombatArea::SaveGame, CombatAreaRadius::SaveGame, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::SaveGame, CombatAreaReference::reference, CombatAreaReference::unk54, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, AreaLocation::SaveGame, a_buffer: GUESS(low); guess: each class saves its base first and the bases' saves are inlined; 0x80e750 is an out-of-line copy of CombatArea::SaveGame
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "../../../gamebryo/nimain/NiRefObject.h"
 
 struct AITimer
 {
@@ -39,16 +41,6 @@ struct AreaLocation
     TESForm*      space;     // 10
 };
 static_assert(sizeof(AreaLocation) == 0x18, "AreaLocation size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class CombatObject : public NiRefObject
 {

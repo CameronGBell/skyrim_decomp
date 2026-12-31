@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0cc9ad2fe94ef014fe4a8c9c1c8372a4f532dae27e5d2fe1562f786bc9c58aa7.json",
+  "versions": [
+    {
+      "sha256": "0cc9ad2fe94ef014fe4a8c9c1c8372a4f532dae27e5d2fe1562f786bc9c58aa7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitExecState@BGSProcedureUseWeapon@@UEBAXAEAVBGSProcessContext@@@Z",
+        "?Function45c070@BGSProcedureUseWeapon@@QEBAXAEAVBGSProcessContext@@IAEAPEBVIAIWorldLocation@@@Z",
+        "?GetParam@ParameterArray@@QEBAPEBVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?GetSmartPointer@ObjectRefHandles@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_handleTable@@3PAUHandleEntry@@A",
+        "?SetForcedTarget1722f0@ExtraDataList@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?Function727d10@ActorProcess@@QEAAX_N@Z",
+        "?SetNodeFailed@BGSProcessContext@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@VObjectRefHandles@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

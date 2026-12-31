@@ -25,6 +25,21 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/1864f0/2"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "comparison of two room lists: list walk with the two list heads as pointers",
+        "null state of both heads compared"
+      ],
+      "still_differs": "matches only with a comparison of the null state of two member addresses, which can never matter and is not offered as source",
+      "suspected_cause": "an inlined list comparison helper of the original that takes pointers",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -8,7 +8,7 @@
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_enable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0x70 and 0xC3 (RE/T/TESObjectREFR.h, RE/A/Actor.h)
+// a_enable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::ApplyRefraction1519b70: GUESS(low); declared as in the merged unit gamebryo/nimain/NiAVObject_1519b70.h
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
 // g_format183e8a0: GUESS(low); the report message

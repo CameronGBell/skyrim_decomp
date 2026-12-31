@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4afea0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Specialized Y turn, typed array dtor, column loops and a full transposed product with precise and fast FP."
+      ],
+      "still_differs": "Best 380/680. Compiler drops the last unit multiply. The turn also loads columns in a different order.",
+      "suspected_cause": "Likely an inlined matrix product before numeric simplification.",
+      "best_similarity": 55.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

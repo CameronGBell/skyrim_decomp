@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??_GUI_DialogDownloadCC@@UEAAPEAXI@Z": {
+      "rva": 1306544,
+      "size": 215
+    },
+    "??_7UI_DialogDownloadCC@@6B@": {
+      "rva": 28683976,
+      "size": null
+    },
+    "?g_downloadDialogInstance@@3PEAVUI_DialogDownloadCC@@EA": {
+      "rva": 57257184,
+      "size": null
+    },
+    "ReleaseDownloadItem": {
+      "rva": 1097008,
+      "size": null
+    },
+    "?FreeStorage@UI_DownloadItemArray@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1UI_DownloadItemArray@@QEAA@XZ": {
+      "rva": 1097472,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1UI_Dialog@@UEAA@XZ": {
+      "rva": 23101216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_GUI_DialogDownloadCC@@UEAAPEAXI@Z",
+        "rva": "0x13efb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UI_DialogDownloadCC@@6B@",
+        "rva": "0x1b5aec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_downloadDialogInstance@@3PEAVUI_DialogDownloadCC@@EA",
+        "rva": "0x369ace0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "ReleaseDownloadItem",
+        "rva": "0x10bd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeStorage@UI_DownloadItemArray@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1UI_DownloadItemArray@@QEAA@XZ",
+        "rva": "0x10bf00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1UI_Dialog@@UEAA@XZ",
+        "rva": "0x1607f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

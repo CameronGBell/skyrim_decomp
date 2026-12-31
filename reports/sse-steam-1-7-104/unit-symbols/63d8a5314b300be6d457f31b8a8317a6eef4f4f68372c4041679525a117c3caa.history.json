@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63d8a5314b300be6d457f31b8a8317a6eef4f4f68372c4041679525a117c3caa.json",
+  "versions": [
+    {
+      "sha256": "63d8a5314b300be6d457f31b8a8317a6eef4f4f68372c4041679525a117c3caa",
+      "base": null,
+      "added": [
+        "?Function7af580@PlayerControls@@QEAAXPEAVPlayerInputHandler@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

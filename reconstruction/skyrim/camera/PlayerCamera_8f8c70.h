@@ -63,7 +63,7 @@ static_assert(offsetof(TESCameraState, id) == 0x18, "camera state ID offset");
 // CameraSceneObject, IronSightsState, IronSightsState::cameraObject, VATSCameraState, TweenCameraState, PlayerCameraInput: STANDIN GUESS(low)
 // localTranslateZ: GUESS(medium); offset agrees with NiAVObject::local.translate.z.
 struct CameraSceneObject {
-    std::uint8_t padding00[0x74];
+    std::uint8_t unknown00[0x74];
     float localTranslateZ;
 };
 
@@ -71,9 +71,9 @@ class FirstPersonState : public TESCameraState {
 public:
     void Function8f5370(Actor* actor);
 
-    std::uint8_t padding20[0x58 - 0x20];
+    std::uint8_t unknown20[0x58 - 0x20];
     CameraSceneObject* firstPersonCameraObj;
-    std::uint8_t padding60[0x84 - 0x60];
+    std::uint8_t unknown60[0x84 - 0x60];
     std::uint32_t overrideFlags;
     bool flag88;
     bool flag89;
@@ -90,11 +90,11 @@ public:
 
     void Function8fda40(Point3& result, bool configured);
 
-    std::uint8_t padding20[0x10];
+    std::uint8_t unknown20[0x10];
     CameraSceneObject* thirdPersonCameraObj;
-    std::uint8_t padding38[0xD4 - 0x38];
+    std::uint8_t unknown38[0xD4 - 0x38];
     Point2 freeRotation;
-    std::uint8_t paddingDC[4];
+    std::uint8_t unknownDC[4];
     bool toggleAnimCam;
 };
 
@@ -217,3 +217,16 @@ static_assert(offsetof(PlayerCamera, worldFOV) == 0x13C, "world FOV offset");
 static_assert(offsetof(PlayerCamera, idleTimer) == 0x150, "idle timer offset");
 static_assert(offsetof(FirstPersonState, overrideFlags) == 0x84, "first-person state field offset");
 static_assert(offsetof(ThirdPersonState, toggleAnimCam) == 0xE0, "third-person state field offset");
+
+// defaultFirstPersonFOV, defaultWorldFOV, playerHandle: GUESS(low)
+extern float defaultFirstPersonFOV;
+extern float defaultWorldFOV;
+extern unsigned playerHandle;
+
+// cameraOriginX, cameraOriginY, cameraOriginZ, vanityModeRestricted, cameraInput, cameraActor: GUESS(low)
+extern float cameraOriginX;
+extern float cameraOriginY;
+extern float cameraOriginZ;
+extern bool vanityModeRestricted;
+extern PlayerCameraInput* cameraInput;
+extern Actor* cameraActor;

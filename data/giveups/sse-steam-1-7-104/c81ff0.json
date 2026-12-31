@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc81ff0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Fast and precise floating point, common convex base for radius, and direct versus inverted range predicates."
+      ],
+      "still_differs": "215/887 best. The frame and saved vector registers differ, with fewer temporary stores in the normal calculation.",
+      "suspected_cause": "The scalar length stays in a register and the compiler combines operations on the intermediate vectors.",
+      "best_similarity": 24.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

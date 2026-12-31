@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/575f38e94f116d6220abda080dde88b84f2581d0073504f8b285cfb0810d1dd2.json",
+  "versions": [
+    {
+      "sha256": "575f38e94f116d6220abda080dde88b84f2581d0073504f8b285cfb0810d1dd2",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3f800000",
+        "?CalculateDVals@NiTCBRotKey@@QEAAXPEBV1@0@Z",
+        "?UnitInverse@NiQuaternion@@SA?AU1@AEBU1@@Z",
+        "??DNiQuaternion@@QEBA?AU0@AEBU0@@Z",
+        "?Log@NiQuaternion@@SA?AU1@AEBU1@@Z",
+        "??0NiQuaternion@@QEAA@MMMM@Z",
+        "??HNiQuaternion@@QEBA?AU0@AEBU0@@Z",
+        "??GNiQuaternion@@QEBA?AU0@AEBU0@@Z",
+        "?Exp@NiQuaternion@@SA?AU1@AEBU1@@Z",
+        "?FillDerivedVals@NiTCBRotKey@@SAXPEAVNiAnimationKey@@IE@Z",
+        "?Functionf6f670@@YAXPEAVNiRotKey@@IE@Z"
+      ]
+    }
+  ]
+}

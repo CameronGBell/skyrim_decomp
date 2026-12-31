@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5137e0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "the member of the merged database template that has this shape is not written yet",
+      "suspected_cause": "PooledEntryDBBase with the terrain loader expanded",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

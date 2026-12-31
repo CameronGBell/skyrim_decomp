@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c09efc7da902aa13e2a6c2ad381aec843b4dac9feb6cbe949b7cbf6a30a8c16c.json",
+  "versions": [
+    {
+      "sha256": "c09efc7da902aa13e2a6c2ad381aec843b4dac9feb6cbe949b7cbf6a30a8c16c",
+      "base": null,
+      "added": [
+        "__real@437a0000",
+        "?ScrollEnd@MissingContent@@QEAAMXZ",
+        "?g_textManager369ade0@@3PEAVGFxDrawTextManager@@EA",
+        "?GetTextExtent@GFxDrawTextManager@@QEAA?AUTextSize1620ba0@@PEBDMPEBUUIColor@@@Z"
+      ]
+    }
+  ]
+}

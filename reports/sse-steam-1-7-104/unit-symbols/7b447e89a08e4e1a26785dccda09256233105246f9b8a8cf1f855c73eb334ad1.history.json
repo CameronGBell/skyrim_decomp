@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b447e89a08e4e1a26785dccda09256233105246f9b8a8cf1f855c73eb334ad1.json",
+  "versions": [
+    {
+      "sha256": "7b447e89a08e4e1a26785dccda09256233105246f9b8a8cf1f855c73eb334ad1",
+      "base": null,
+      "added": [
+        "?AddLeaf@hkAabbTree16_11317c0@@QEAAGAEBUAabb_113bc40@@_K@Z",
+        "?g_quantMax_113bc40@@3T__m128@@B",
+        "?g_quantZero_113bc40@@3T__m128@@B",
+        "?AddNode@TreeNodePool_1136290@@QEAAGPEAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PEBGAEBU23@@Z",
+        "?GetNode@TreeNodePool_11317c0@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@G@Z",
+        "?TakeNode@TreeNodePool_11317c0@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PEAPEAU23@PEBGPEAG@Z",
+        "?LinkLeaf@hkAabbTree16_11317c0@@AEAAXGGG@Z",
+        "?UpdateLeaf@hkAabbTree16_11317c0@@QEAAXGAEBUAabb_113bc40@@@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAXGPEAG@Z",
+        "?GetNode1135e30@TreeNodePool_11317c0@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@G@Z"
+      ]
+    }
+  ]
+}

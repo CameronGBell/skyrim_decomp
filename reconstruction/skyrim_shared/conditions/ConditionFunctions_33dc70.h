@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsExitingInteractionQuick: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it GameFunc::native::IsExitingInteractionQuick
-// SIT_SLEEP_STATE, SIT_SLEEP_STATE::kNormal, SIT_SLEEP_STATE::kWantToStand, SIT_SLEEP_STATE::kWantToWake: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on ActorState there; actorState1 at 0xC8 as in the merged unit skyrim_shared/actors/Character_6a1120.h
+// SIT_SLEEP_STATE, SIT_SLEEP_STATE::kNormal, SIT_SLEEP_STATE::kWantToStand, SIT_SLEEP_STATE::kWantToWake: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CompareState: GUESS(low); a difference-style state comparison, as in the merged unit skyrim_shared/actors/Character_6a1120.h (docs/matching-cookbook.md, rule 74)
 // a_thisObj, a_param1, a_param2, a_result: GUESS(low)
 // ActorState::actorState1, ActorState::GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h

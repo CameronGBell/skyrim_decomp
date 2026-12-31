@@ -34,6 +34,11 @@
 // BGSVisitProceduresInitActorLocation::location, hasPosition, searchNearby, canPlace, GetPosition, GetCell, BGSAIWorldLocation::GetWorldSpace, BGSAIWorldLocation::GetRadius, HasHeading, the slots of BGSAIWorldLocation: GUESS(low)
 // Slot<index>, unk<offset>, and parameter names not listed above: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/AIProcess_6ee410.h
+// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); as in skyrim/ai/AIProcess_6ee410.h
+// Actor::IsPathingComplete: GUESS(low); as in skyrim/ai/AIProcess_709000.h, where the sibling name comes from comments
+// Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); as in Actor_6a58b0.h
+// ActorProcess::ProcessSandbox6ee150, Actor::Function677370, TES::Function1a2200, targetRef, pathRadius, delta, angleZ, angleX, stop: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -271,6 +276,10 @@ public:
     // guess: lets a visitor see the procedures of a package.
     bool Function6e7dd0(Actor* a_actor, ActorPackage* a_package, IVisitProcedures* a_visitor, float a_seconds, bool a_arg5, bool a_arg6);  // callee at 0x6e7dd0
 
+    void ProcessSandbox6ee150(Actor* a_actor);  // callee at 0x6ee150
+    TESPackage* GetRunOncePackage() const;  // callee at 0x721f50
+    void AddToProcedureIndexRunning(Actor* a_actor, int delta);  // callee at 0x6e9b70
+
     ActorPackage* GetCurrentPackage();  // callee at 0x7220d0
 
     std::uint64_t unk000[3];       // 000
@@ -380,6 +389,9 @@ public:
         return movementState.GetMoverRadius();
     }
 
+    bool IsPathingComplete() const;  // callee at 0x6a6940
+    void Function677370(const NiPoint3& a_position, float angleZ, float angleX, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool stop);  // callee at 0x677370
+    void PathToReference(TESObjectREFR* targetRef, float pathRadius, void* a_arg2);  // callee at 0x6a58b0
     bool IsOnMount() const;                    // callee at 0x285a30
     bool GetMount(NiPointer<Actor>& a_mount);  // callee at 0x6d32c0
     void SetRotationZ(float a_angle);          // callee at 0x6740b0
@@ -620,6 +632,7 @@ static_assert(sizeof(NavMeshSearchFitSphere) == 0x1A0, "NavMeshSearchFitSphere s
 class TES
 {
 public:
+    bool Function1a2200(TESObjectCELL* a_cell, bool a_flag) const;  // callee at 0x1a2200
     bool Function1a2050(const NiPoint3* a_point);  // callee at 0x1a2050; guess: whether the point is in the loaded area
 };
 

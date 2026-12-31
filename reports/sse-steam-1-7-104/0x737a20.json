@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0968e4a6fa829bf58670136dbf8030d737c2852fb1f9b1e20b4055f1e49cc78a",
+        "object_sha256": "cee627dfa80d80474e36f810449e00c85d70c58d7b211940ba81cb199671fe3e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/BSDoorHavokController_737a20.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 52974725336,
     "rva": "0x737a20",
     "schema": 2,
-    "source_sha256": "0aaaddf33c3ca429568144fecfe53cef5cdd4d7698f93816ce102ad26993b5df",
+    "source_sha256": "c4c7da5ee6db1c40f4b96ed4b8a3fdc28886a7da1857b5dcd9fc8182faa2ab5b",
     "status": "pass",
     "symbols": [
       "??0BSDoorHavokController@@QEAA@XZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "77634163ea947e7bb0db69fcb45da0a5dbe33e099d7cfdc378b9fe570e62d21b",
           "code_sections": 1,
-          "object_sha256": "0968e4a6fa829bf58670136dbf8030d737c2852fb1f9b1e20b4055f1e49cc78a"
+          "object_sha256": "cee627dfa80d80474e36f810449e00c85d70c58d7b211940ba81cb199671fe3e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/BSDoorHavokController_737a20.cpp",
-          "source_revision": "0aaaddf33c3ca429568144fecfe53cef5cdd4d7698f93816ce102ad26993b5df"
+          "source_revision": "c4c7da5ee6db1c40f4b96ed4b8a3fdc28886a7da1857b5dcd9fc8182faa2ab5b"
         },
         "symbol_map_sha256": "366ad618aaa9160c0974e153d780479f53f907196ed014973a9783c4fb10a4ec",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/BSDoorHavokController_737a20.cpp",
-    "digest": "0aaaddf33c3ca429568144fecfe53cef5cdd4d7698f93816ce102ad26993b5df",
+    "digest": "c4c7da5ee6db1c40f4b96ed4b8a3fdc28886a7da1857b5dcd9fc8182faa2ab5b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/BSDoorHavokController_737a20.cpp",

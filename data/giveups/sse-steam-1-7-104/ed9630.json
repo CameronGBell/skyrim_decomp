@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xed9630",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "types of the index, a helper for the errors, orders of the branches, the error handling written twice"
+      ],
+      "still_differs": "same length, 1042 of 1208 bytes; an addition into the total, and two log calls that the image joins into one end",
+      "suspected_cause": "unknown",
+      "best_similarity": 86.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?ProcessHigh@BGSProcedureAcquire@@QEBAXAEAVBGSProcessContext@@@Z": {
+      "rva": 4578128,
+      "size": 549
+    },
+    "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ": {
+      "rva": 7248512,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z": {
+      "rva": 4572032,
+      "size": null
+    },
+    "?SubProcessSneakAndActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z": {
+      "rva": 4579120,
+      "size": null
+    },
+    "?EnterCombat@AIProcess@@QEAA_NPEAVActor@@0PEAVCombatGroup@@@Z": {
+      "rva": 7296288,
+      "size": null
+    },
+    "?SubProcessActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z": {
+      "rva": 4578688,
+      "size": null
+    },
+    "?SubProcedureComplete@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@_N@Z": {
+      "rva": 4579328,
+      "size": null
+    },
+    "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z": {
+      "rva": 6788192,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessHigh@BGSProcedureAcquire@@QEBAXAEAVBGSProcessContext@@@Z",
+        "rva": "0x45db50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "rva": "0x6e9a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "rva": "0x45c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubProcessSneakAndActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z",
+        "rva": "0x45df30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnterCombat@AIProcess@@QEAA_NPEAVActor@@0PEAVCombatGroup@@@Z",
+        "rva": "0x6f5520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubProcessActivate@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@@Z",
+        "rva": "0x45dd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubProcedureComplete@BGSProcedureAcquire@@AEBAXAEAVBGSProcessContext@@_N@Z",
+        "rva": "0x45e000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",
+        "rva": "0x679460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

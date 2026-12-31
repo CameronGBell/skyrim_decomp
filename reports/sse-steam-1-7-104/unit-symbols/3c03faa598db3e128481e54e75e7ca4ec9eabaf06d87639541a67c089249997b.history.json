@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c03faa598db3e128481e54e75e7ca4ec9eabaf06d87639541a67c089249997b.json",
+  "versions": [
+    {
+      "sha256": "3c03faa598db3e128481e54e75e7ca4ec9eabaf06d87639541a67c089249997b",
+      "base": null,
+      "added": [
+        "?Unk_05@BGSPackageDataObjectList@@UEBA_NPEAX@Z"
+      ]
+    }
+  ]
+}

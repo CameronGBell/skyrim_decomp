@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d02ba998818ae14ff048a1d26ea530f1bb20d3d392152e27573700a0da85f00a.json",
+  "versions": [
+    {
+      "sha256": "d02ba998818ae14ff048a1d26ea530f1bb20d3d392152e27573700a0da85f00a",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3727c5ac",
+        "?TimeOfSpan@hkbGeneratorSyncInfo@@QEBAHAEBUSyncSpan@@AEAM@Z"
+      ]
+    }
+  ]
+}

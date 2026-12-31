@@ -1,0 +1,63 @@
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included headers, CrashLogger PDB names, community declarations, a sibling symbol map and names from a sibling decompilation).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Code origin: original reconstruction from the pinned image listing; runs adapted bodies of the included headers.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x502ce0 Function502ce0
+// CI hash: 0x502ce0 ?Function502ce0@@YA_NAEBV?$BSTSmartPointer@VPathingRequestHide@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z
+// Adapted bodies: the NiPoint3 default constructor, copy constructor and operator= (after skyrim_shared/pathfinding/BSPathingLocation.h) and the PathStepArray constructor, destructor and back (after bscore/BSScrapArray.h), through Pathing_4d7ec0.h; the BSScrapArray constructor, destructor and clear (after BSTArray::clear in bscore/BSTArray_78be20.h), the BSTSmartPointer constructors, destructor, get and operator-> and BSIntrusiveRefCounted::DecRef (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), BSTArray::data, through bscore/BSScrapArray.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:1190 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:937 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410b4a90.cpp:54 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niboxcapsuleintersector.cpp:108 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23545 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c030d0.cpp:87 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+#include "FreeFunction_502ce0.h"
+
+// Searches from the triangle of the start, and smooths a path from the start to the centre of the last triangle found.
+bool Function502ce0(const BSTSmartPointer<PathingRequestHide>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution)
+{
+    constexpr std::uint32_t kPathRoom = 32;
+    constexpr float         kThird = 0.333333f;  // the value the game holds, a little under one third
+
+    bool built = false;
+    if (a_request->start.location.Function11b70b0()) {
+        BSTSmartPointer<BSNavmesh> startMesh;
+        std::uint16_t              startTriangle = BSFastNavmeshTriLocation::kNoTriangle;
+        if (a_request->start.location.GetNavMeshAndTriangle(startMesh, startTriangle)) {
+            BSFastNavmeshTriLocation from;
+            from.mesh = startMesh.get();
+            from.triangle = startTriangle;
+            NiPoint3 start;
+            start = a_request->start.location.location;
+
+            ExpiredNavmeshesAutoReadLock       lock;
+            BSScrapArray<const BSNavmeshInfo*> navMeshes;
+            g_instance31ec8d8->GetAllLoadedNavmeshes2(navMeshes);
+            BSScrapArray<BSFastNavmeshEdgeHandle> badNodes;
+            NavMeshSearchHide                     search(*a_request.get(), navMeshes, badNodes);
+
+            PathStepArray<BSFastNavmeshTriLocation> triangles(kPathRoom);
+            PathStepArray<BSFastNavmeshEdgeHandle>  edges(kPathRoom);
+            if (search.Function4eded0(from, triangles, edges)) {
+                const BSFastNavmeshTriLocation  last = triangles.back();
+                BSNavmesh* const                lastMesh = last.mesh;
+                const BSNavmeshTriangle&        corners = lastMesh->triangles.data()[last.triangle];
+                NiPoint3                        centre = lastMesh->vertices.data()[corners.vertices[0]].location;
+                Add(centre, lastMesh->vertices.data()[corners.vertices[1]].location);
+                Add(centre, lastMesh->vertices.data()[corners.vertices[2]].location);
+                Scale(centre, kThird);
+
+                Function4fae40(a_solution.get(), start, from.mesh->Function11deea0());
+                Function4fae40(a_solution.get(), centre, lastMesh->Function11deea0());
+                SetLoadedVirtualNodeIndices_11d7bc0(a_solution.get(), 0, 1);
+
+                PathRequestSettings settings;
+                a_request->ReadSettings(settings);
+                PathSmootherRayCastUseTrianglePath rayCast(triangles, settings);
+                built = g_instance31ec8d8->Function11bee50(*a_request.get(), *a_solution.get(), rayCast, start, centre, triangles, edges);
+            }
+        }
+    }
+    return built;
+}

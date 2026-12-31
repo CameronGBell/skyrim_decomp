@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x100a980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried direct depth slots, aggregate texture views, grouping by precision before stencil, then a shared device extension."
+      ],
+      "still_differs": "A byte pass required redundant mip and slice resets. Without them the resource descriptor moves and two fields use narrower stores.",
+      "suspected_cause": "The zero fields are already initialized. A whole array descriptor assignment introduces a temporary instead of reusing the slots.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

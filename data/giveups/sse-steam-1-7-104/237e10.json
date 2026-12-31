@@ -22,6 +22,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "inventory removal, 587 of 587 bytes: separate head removal and callbacks; leaf deleting destructor; class operator delete",
+        "inline helper for each entry; tail helper; discard helper",
+        "break, continue, flag and else forms of the outer loop",
+        "walk by node, by pointer to link and with a conditional next"
+      ],
+      "still_differs": "only the last test block differs: the image reads the list again, ours reuses the earlier read; a real break fixes it but inlines one node deletion",
+      "suspected_cause": "the deleting destructor of the list node",
+      "best_similarity": 96.8,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

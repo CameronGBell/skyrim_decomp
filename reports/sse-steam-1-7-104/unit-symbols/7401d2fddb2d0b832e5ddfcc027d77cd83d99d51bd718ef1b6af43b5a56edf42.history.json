@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7401d2fddb2d0b832e5ddfcc027d77cd83d99d51bd718ef1b6af43b5a56edf42.json",
+  "versions": [
+    {
+      "sha256": "7401d2fddb2d0b832e5ddfcc027d77cd83d99d51bd718ef1b6af43b5a56edf42",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionc61d60@Objc61d60@@QEAAXPEBUTypec61d60@@@Z",
+        "?Find@NameMapaaa600@@QEBAPEAXPEBDPEAX@Z",
+        "?FirstDerivedc60ad0@@YAHPEBUChainMapc60fb0@@PEBX@Z",
+        "?FirstInstancec60af0@@YAHPEBUChainMapc60fb0@@PEBX@Z",
+        "?g_routerSlot325a844@@3KA",
+        "?Slab@Stackc61d60@@QEAAPEAXH@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?Startc61d60@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "?Middlec61d60@@3QBDB",
+        "??6@YAAEAVhkOstream@@AEAV0@H@Z",
+        "?Endc61d60@@3QBDB",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?Filec61d60@@3QBDB",
+        "??1hkErrStream@@UEAA@XZ",
+        "?Detach@Instancec61d60@@QEAAXXZ",
+        "?Removec61d60@@YAXPEAUChainMapc60fb0@@PEBX@Z",
+        "?BlockFreeSlow@hkLifoAllocator_107aab0@@QEAAXPEAXH@Z"
+      ]
+    }
+  ]
+}

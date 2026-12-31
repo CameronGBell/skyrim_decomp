@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x105d0e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared motion queries, direct and separate object checks, scalar lane writes and vector constructors."
+      ],
+      "still_differs": "The type and flag checks agree. Translation scaling and quaternion packing differ.",
+      "suspected_cause": "The vector conversion likely uses individual components through another helper.",
+      "best_similarity": 77.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

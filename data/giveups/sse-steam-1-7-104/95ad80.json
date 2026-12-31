@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x95ad80",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "main menu function, all 698 bytes equal: if/else chain; switch with a break in each case; break out of a do-while; goto; else after break",
+        "inline helper for the question, by result, by text and by message with callback",
+        "early return in the button helper, in the array clear or destructor and in the string destructor",
+        "five smart pointer classes; an extra inner block; a helper marked as not throwing"
+      ],
+      "still_differs": "all bytes equal, but the target has 10 unwind states and ours 7; the three missing ones have no action and no parent and come last",
+      "suspected_cause": "three objects with an empty destructor, or early exits, after the question",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

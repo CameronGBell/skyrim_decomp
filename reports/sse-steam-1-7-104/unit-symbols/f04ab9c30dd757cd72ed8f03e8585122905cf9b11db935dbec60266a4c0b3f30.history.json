@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f04ab9c30dd757cd72ed8f03e8585122905cf9b11db935dbec60266a4c0b3f30.json",
+  "versions": [
+    {
+      "sha256": "f04ab9c30dd757cd72ed8f03e8585122905cf9b11db935dbec60266a4c0b3f30",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CollectChanges12158a0@MovementControllerAI@@QEAA_NAEBUMovementControllerActiveSetDescription@@AEAV?$BSTArray@IVBSScrapArrayAllocator@@@@1AEAV?$BSTArray@USetChange_1214580@@VBSScrapArrayAllocator@@@@21122@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArray@UNamedPart_12158a0@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

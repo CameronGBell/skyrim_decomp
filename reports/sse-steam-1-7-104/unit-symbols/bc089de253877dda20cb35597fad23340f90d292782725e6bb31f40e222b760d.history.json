@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc089de253877dda20cb35597fad23340f90d292782725e6bb31f40e222b760d.json",
+  "versions": [
+    {
+      "sha256": "bc089de253877dda20cb35597fad23340f90d292782725e6bb31f40e222b760d",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function944590@InventoryMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "_Init_thread_epoch",
+        "?Function905370@ItemList@@QEAAPEAVInventoryEntryData@@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Function946260@ItemList@@QEAAX$$QEAUSoulGemCollector944590@@@Z",
+        "?GetSoulValue@InventoryEntryData@@QEBAHXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVActor@@PEAVTESBoundObject@@PEAM@Z",
+        "?Function421830@@YAMM@Z",
+        "?GetItemMaxCharge@InventoryEntryData@@QEBAMXZ",
+        "?Function946fe0@@YAMPEAVInventoryEntryData@@_N@Z",
+        "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "?Function229a20@InventoryEntryData@@QEAAXMPEAVInventoryChanges@@PEAVExtraDataList@@@Z",
+        "?IsWorn@ExtraDataList@@QEBA_N_N0@Z",
+        "?UpdateWeaponAbility@Actor@@QEAAXPEAVTESForm@@PEAVExtraDataList@@_N@Z",
+        "?$TSS0@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4HA",
+        "?defaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4V2@A",
+        "?SetSoul@ExtraDataList@@QEAAXW4SOUL_LEVEL@@@Z",
+        "?GetEventSource946b30@@YAPEAV?$BSTEventSource@UEvent_9468f0@@@@XZ",
+        "?SendEvent@?$BSTEventSource@UEvent_9468f0@@@@QEAAXAEBUEvent_9468f0@@@Z",
+        "?g_updateSoundName1978310@@3QBDB",
+        "?PlaySound@@YAXPEBD@Z",
+        "?Update_Impl@ItemList@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "_Init_thread_header",
+        "??0BGSDefaultObjectManager@@QEAA@XZ",
+        "??__Fdefaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1?$BSScrapArray@PEAVInventoryEntryData@@@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

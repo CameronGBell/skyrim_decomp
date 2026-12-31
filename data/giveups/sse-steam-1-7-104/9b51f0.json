@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9b51f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Nested memory scopes and guard, named and temporary string pairs, initialized insertion result."
+      ],
+      "still_differs": "172/728 best. The frame and lifetime of the key differ. The temporary group has shorter cleanup.",
+      "suspected_cause": "The group construction and assignment inline differently with these counted pointers.",
+      "best_similarity": 23.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

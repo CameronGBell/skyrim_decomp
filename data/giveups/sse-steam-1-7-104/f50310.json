@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 forms: result types, scopes, temporaries; lower than the earlier record"
+      ],
+      "still_differs": "the last call",
+      "suspected_cause": "a temporary that is still alive in the draft",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

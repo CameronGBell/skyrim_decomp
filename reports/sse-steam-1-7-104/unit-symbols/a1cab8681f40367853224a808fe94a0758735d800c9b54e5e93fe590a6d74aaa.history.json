@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a1cab8681f40367853224a808fe94a0758735d800c9b54e5e93fe590a6d74aaa.json",
+  "versions": [
+    {
+      "sha256": "a1cab8681f40367853224a808fe94a0758735d800c9b54e5e93fe590a6d74aaa",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functione66a90@Obje66a90@@QEAAXPEAUCtx_e03fe0@@PEAUFille66a90@@IIIMPEAUMatrix2D_e03fe0@@_N@Z",
+        "__security_cookie",
+        "??0Matrix2D_e03fe0@@QEAA@XZ",
+        "?Build@Fille66a90@@QEAA_NPEAUFillBinding_e66a90@@PEAUCtx_e03fe0@@MPEAUMatrix2D_e03fe0@@@Z",
+        "?Functione03fe0@@YAXPEAUFill_e03fe0@@PEAUCtx_e03fe0@@MPEAX@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

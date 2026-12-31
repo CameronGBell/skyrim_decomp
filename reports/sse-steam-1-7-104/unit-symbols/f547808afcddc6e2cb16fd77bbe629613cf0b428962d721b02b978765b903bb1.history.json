@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f547808afcddc6e2cb16fd77bbe629613cf0b428962d721b02b978765b903bb1.json",
+  "versions": [
+    {
+      "sha256": "f547808afcddc6e2cb16fd77bbe629613cf0b428962d721b02b978765b903bb1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b3840@@YA_NPEBD@Z",
+        "??0BSSystemFileStorage@@QEAA@PEBDI_N@Z",
+        "?IsGood@BSSystemFileStorage@@QEAA_NXZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?ReadLines@BSSystemFileStorage@@QEAAXAEAV?$BSScrapArray@VBSFixedString@@@@@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?FindModByFileName_14016D1B0@TESDataHandler@@QEBAPEAVTESFile@@PEBD@Z",
+        "?Op15999d0@StaticSingleton@@SAPEAVBSWin32GameDataSystemUtility@@XZ",
+        "?g_pathFormat17f6430@@3QBDB",
+        "?Format@FixedString260@@QEAAHPEBDZZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "??0TESFile@@QEAA@PEBD0IIPEAX@Z",
+        "?Function1cc730@TESFile@@QEAAXXZ",
+        "?CheckMastersPresent@TESFile@@QEBA_NXZ",
+        "??0MessageBoxData@@QEAA@XZ",
+        "?g_missingMastersText20ae900@@3PEBDEB",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?g_okText20abc78@@3PEBDEB",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?MessageBoxMenu_QueueMessage@@YA_NPEAVMessageBoxData@@@Z",
+        "?SetChecked@TESFile@@QEAAX_N@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?Function5b4af0@@YAX_N@Z",
+        "??1BSSystemFileStorage@@UEAA@XZ",
+        "??1?$BSScrapArray@VBSFixedString@@@@QEAA@XZ",
+        "??1FixedString260@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xcd1850 Functioncd1850
+// CI hash: 0xcd1850 ?Functioncd1850@@YAIPEAUTable_cd1850@@PEAX@Z
 // Adapted bodies: none
 #include "FreeFunction_cd1850.h"
 

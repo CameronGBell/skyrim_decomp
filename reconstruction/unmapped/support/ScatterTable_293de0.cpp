@@ -10,5 +10,5 @@
 // Destroys the entries, gives their block back and leaves the table empty.
 ScatterTable_293de0::~ScatterTable_293de0()
 {
-    ClearEach(*this, &Function294290, true);
+    ClearEach(*this, EntryCallback293de0{&Function294290}, true);
 }

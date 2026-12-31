@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc38860",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried SIMD clearing of tensors, separate area threshold branches, rounded array growth and explicit reciprocal scaling."
+      ],
+      "still_differs": "The branch storing the minimum weight is closer. The area flag is register-resident and the reduction has a different save set.",
+      "suspected_cause": "The weight temporary and by-area flag have overlapping lifetimes. Saving the latter on the stack could be a result of inlined helpers.",
+      "best_similarity": 41.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

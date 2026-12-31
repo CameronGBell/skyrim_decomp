@@ -37,6 +37,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 18 forms of the package pointer and its owner"
+      ],
+      "still_differs": "the reload in the destructor; one register",
+      "suspected_cause": "another smart pointer type",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -7,16 +7,17 @@
 // Actor::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandle: GUESS(low)
-// NiRefObject: from gamebryo/nimain/NiObject.h, labelled there
+// NiRefObject: from gamebryo/nimain/NiRefObject.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_1_f2.cpp:41
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410a0000_4_f4.cpp:62
 // Resembles the last 2 sibling sources above, for ActorHandle::operator=, CombatTargetSelector::CombatTargetSelector (found by the author's similarity scan after drafting; the bodies were not opened while drafting; nothing was adapted from them)
+// CombatTargetSelectorFixed::CombatTargetSelectorFixed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../gamebryo/nimain/NiObject.h"
+#include "../../../gamebryo/nimain/NiRefObject.h"
 
 class CombatTargetSelector;
 

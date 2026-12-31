@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e0117b5084c682b4f201230e0aa49d5975974bfbbdcdc7a85c96615266c84e39",
+        "object_sha256": "6dffa5b46579f800955fb77f7505482be5a1e5c5043241b27ae3e69a82f9483e",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatActorRef.h",
           "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.cpp",
           "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.h",
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5d3c9afc4cb2b8b31ba58c5ac25324a20453a087",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c5b0af8daf5ab6e23d5ebb815c8e1211e8c3e475",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52865229338,
+    "run_id": 53008332875,
     "rva": "0x8f0f30",
     "schema": 2,
-    "source_sha256": "1309fce36dc2dc0c35ec48ec3327517860c0e5e7f04f2e411fd17e9205d43efc",
+    "source_sha256": "56e6c6e2fc28b6a3cfaaadc9812dfe2b56469b0c7ae038af29a11cf2a8835804",
     "status": "pass",
     "symbols": [
       "?Start@CombatPathRequestMultiGoal@@QEAA_NAEBV?$CombatPathT_85e8c0@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@@@@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "818c828987c1dd83ed04d06468e6966f72a2756b7aea97107cfd64be67ddd0da",
           "code_sections": 4,
-          "object_sha256": "e0117b5084c682b4f201230e0aa49d5975974bfbbdcdc7a85c96615266c84e39"
+          "object_sha256": "6dffa5b46579f800955fb77f7505482be5a1e5c5043241b27ae3e69a82f9483e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.cpp",
-          "source_revision": "1309fce36dc2dc0c35ec48ec3327517860c0e5e7f04f2e411fd17e9205d43efc"
+          "source_revision": "56e6c6e2fc28b6a3cfaaadc9812dfe2b56469b0c7ae038af29a11cf2a8835804"
         },
         "symbol_map_sha256": "3a2fb67652584aa7eab81a257756f40e4f31bbc503ddd4baa5d8e76da5e5a588",
         "target": {
@@ -211,9 +212,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.cpp",
-    "digest": "1309fce36dc2dc0c35ec48ec3327517860c0e5e7f04f2e411fd17e9205d43efc",
+    "digest": "56e6c6e2fc28b6a3cfaaadc9812dfe2b56469b0c7ae038af29a11cf2a8835804",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatActorRef.h",
       "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.cpp",
       "reconstruction/skyrim/ai/combat/CombatPathRequestMultiGoal_8f0f30.h",

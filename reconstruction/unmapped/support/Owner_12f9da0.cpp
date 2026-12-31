@@ -9,7 +9,7 @@
 // noinline: target calls the out-of-line std::_Tree::clear instantiation at 0x12ff980
 extern template void std::_Tree<std::_Tmap_traits<std::uint64_t, std::uint64_t, std::less<std::uint64_t>, ContainerAllocator_126cb90<std::pair<const std::uint64_t, std::uint64_t>>, false>>::clear() noexcept;
 
-// Tears down the map, pointer holder, and state guards in reverse member order.
+// Tears down the map, the pointer holder and the two optional values in reverse member order.
 Owner_12f9da0::~Owner_12f9da0()
 {
 }

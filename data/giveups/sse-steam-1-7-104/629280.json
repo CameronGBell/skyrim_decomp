@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x629280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "insert into the save list, 880 of 880 bytes: the two null stores in both orders; capacity reset before, between, after and left out",
+        "empty object assigned; own memberwise assignment; setter with three values",
+        "nested free helper; two-level free; early returns",
+        "insert helper by const reference, in place, with a find helper"
+      ],
+      "still_differs": "two neighbouring null stores (block pointer, heap pointer) come in the opposite order; written in the target order the compiler joins them into one 16-byte store",
+      "suspected_cause": "the original separates the two stores by something that leaves no code",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

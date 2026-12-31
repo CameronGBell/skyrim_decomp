@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?addRagdollBody@hkbRagdollDriver@@QEAAXPEBVhkpRigidBody@@@Z": {
+      "rva": 11308912,
+      "size": 74
+    },
+    "?getBoneIndexOfRigidBody@hkaRagdollInstance@@QEBAHPEBVhkpRigidBody@@@Z": {
+      "rva": 11316560,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?insert@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_K1@Z": {
+      "rva": 11168352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?addRagdollBody@hkbRagdollDriver@@QEAAXPEBVhkpRigidBody@@@Z",
+        "rva": "0xac8f70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getBoneIndexOfRigidBody@hkaRagdollInstance@@QEBAHPEBVhkpRigidBody@@@Z",
+        "rva": "0xacad50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_K1@Z",
+        "rva": "0xaa6a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

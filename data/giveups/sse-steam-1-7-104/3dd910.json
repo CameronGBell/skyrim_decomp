@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 17 forms of the loop, the remove call and the count; lower than the earlier record"
+      ],
+      "still_differs": "two registers and the place of one address",
+      "suspected_cause": "the shape of the loop and the remove helper",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

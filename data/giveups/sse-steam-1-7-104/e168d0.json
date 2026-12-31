@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe168d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared range sort with typed page access, a single range or two endpoints, direct and cached reads and scoped cleanup."
+      ],
+      "still_differs": "The two append paths merge or allocate registers differently. Holding the current entry in a local also folds a source read.",
+      "suspected_cause": "The compiler keeps the first index and source pointer live across growth and sort instead of spilling the first index.",
+      "best_similarity": 31.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

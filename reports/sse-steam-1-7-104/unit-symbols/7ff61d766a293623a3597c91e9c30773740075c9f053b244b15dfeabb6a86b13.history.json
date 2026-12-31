@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ff61d766a293623a3597c91e9c30773740075c9f053b244b15dfeabb6a86b13.json",
+  "versions": [
+    {
+      "sha256": "7ff61d766a293623a3597c91e9c30773740075c9f053b244b15dfeabb6a86b13",
+      "base": null,
+      "added": [
+        "__imp_atoi",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functiona6fc50@Obja6fc50@@QEAA_NAEAVValue@Json@@@Z",
+        "?isNull@Value@Json@@QEBA_NXZ",
+        "?g_catalogKey_19b3e78@@3QBDB",
+        "??AValue@Json@@QEAAAEAV01@PEBD@Z",
+        "??0Value@Json@@QEAA@AEBV01@@Z",
+        "?empty@Value@Json@@QEBA_NXZ",
+        "?g_versionKey19b3de0@@3QBDB",
+        "?asCString@Value@Json@@QEBAPEBDXZ",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_C@_00CNPNBAHC@@",
+        "?g_separators_17f5da0@@3QBDB",
+        "?SplitText_a70300@@YAXPEBD0AEAVTextList1285a60@@_N@Z",
+        "?g_threshold19b3e74@@3QBDB",
+        "??1Text1285a60@@QEAA@XZ",
+        "?FreeBuffer_ce0ed0@@YAXPEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1Value@Json@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "??1TextList1285a60@@QEAA@XZ"
+      ]
+    }
+  ]
+}

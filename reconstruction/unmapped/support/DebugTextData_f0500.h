@@ -6,17 +6,23 @@
 // DebugTextData::Clear: GUESS(low); the steps that the constructor takes after its members are made
 // DebugTextData, DebugTextData::DebugTextData, DebugTextData::~DebugTextData, pDebugTextList: SYMBOLS(tesv-2013-map)
 // x, y, unk08, unk10, text, unk28, unk2C, unk30, unk34, unk38, unk40: GUESS(low); used beside the DebugText functions
+// MemoryManager, Instance, Allocate: labelled in bscore/MemoryManager.h.
+// a_size: GUESS(low); heap allocation for a debug line.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSString_10d710.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/NiPointer.h"
 
 // One line of debug text on the screen.
 struct DebugTextData
 {
+    // Allocate a line on the engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     DebugTextData();   // callee at 0x1179e80
     ~DebugTextData();  // callee at 0x1179ff0
 

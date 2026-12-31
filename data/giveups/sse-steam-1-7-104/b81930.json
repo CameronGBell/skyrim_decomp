@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb81930",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Changed traversal order and integer vs pointer counts, saved input data and compared index widths."
+      ],
+      "still_differs": "153/667 best. Key lookup and the copy loop keep different values live across comparison calls.",
+      "suspected_cause": "The comparison helper may be a const method in the original array search.",
+      "best_similarity": 22.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

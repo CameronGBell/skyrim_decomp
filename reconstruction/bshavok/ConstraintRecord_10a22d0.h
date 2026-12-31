@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintInstance: CRASHLOGGER_PDB(59818@2026.10.24)
 // ConstraintRecord_10a22d0, RecordBody_10a22d0, BodyInfo_10a22d0: GUESS(low) STANDIN
-// IsOrderedBefore, GetPivotsInWorld, GetOrder, order, info, bodyA, bodyB, constraint, unk00, a_pivotA, a_pivotB, a_left, a_right, kPivotCount: GUESS(low)
-// SortRecords, RecordOrder, unk008, unk020, unk0C0, unk0D0, unk0E0, unk0F0, unk120, unk150, unk160, unk170, unk174, unk178, unk17C, unk17D, unk17E, unk17F, unk180, a_records, a_count, a_isBefore, a_source, pass, i, moved: GUESS(low)
-// SolverIntVector, SolverTriplet, lanes, first, second, third: GUESS(low) STANDIN
+// IsOrderedBefore, GetPivotsInWorld, GetOrder, order, info, bodies, constraint, unk00, a_pivotA, a_pivotB, a_left, a_right, kPivotCount: GUESS(low)
+// SortRecords, RecordOrder, unk008, unk020, unk060, unk0A0, unk0C0, unk0D0, unk0E0, unk0F0, unk120, unk150, unk160, unk170, unk174, unk178, unk17C, unk17D, unk17E, unk17F, unk180, a_records, a_count, a_isBefore, a_source, pass, i, moved: GUESS(low)
+// SolverVector, SolverIntVector, SolverTriplet, lanes, a_value, first, second, third: GUESS(low) STANDIN
 // Adapted bodies: none
 #pragma once
 
@@ -39,6 +39,19 @@ struct RecordBody_10a22d0
 };
 static_assert(offsetof(RecordBody_10a22d0, info) == 0x78, "RecordBody_10a22d0 info offset");
 
+// guess: a vector of the solver, assigned as a whole; the copy constructor and the assignment of a record treat
+// these three differently from the hkVector4 groups behind them.
+struct SolverVector
+{
+    SolverVector& operator=(const SolverVector& a_value)
+    {
+        lanes = a_value.lanes;
+        return *this;
+    }
+
+    __m128 lanes;
+};
+
 // An integer vector in the pair that follows the two groups of three vectors.
 struct SolverIntVector
 {
@@ -56,17 +69,18 @@ struct SolverTriplet
 // One constraint with the data the solver needs for it.
 struct ConstraintRecord_10a22d0
 {
-    ConstraintRecord_10a22d0(const ConstraintRecord_10a22d0& a_source);             // callee at 0x10a23c0
+    ConstraintRecord_10a22d0(const ConstraintRecord_10a22d0& a_source);             // compared: 0x10a23c0
     ConstraintRecord_10a22d0& operator=(const ConstraintRecord_10a22d0& a_source);  // callee at 0x10a2610
 
     const hkpConstraintInstance* constraint;  // 000
     std::uint64_t                unk008;      // 008
-    const RecordBody_10a22d0*    bodyA;       // 010
-    const RecordBody_10a22d0*    bodyB;       // 018
-    __m128                       unk020[10];  // 020
-    hkVector4                    unk0C0;      // 0C0
-    hkVector4                    unk0D0;      // 0D0
-    hkVector4                    unk0E0;      // 0E0
+    const RecordBody_10a22d0*    bodies[2];   // 010
+    __m128                       unk020[4];   // 020
+    __m128                       unk060[4];   // 060
+    __m128                       unk0A0[2];   // 0A0
+    SolverVector                 unk0C0;      // 0C0
+    SolverVector                 unk0D0;      // 0D0
+    SolverVector                 unk0E0;      // 0E0
     SolverTriplet                unk0F0;      // 0F0
     SolverTriplet                unk120;      // 120
     SolverIntVector                unk150;    // 150

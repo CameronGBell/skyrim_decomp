@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSTalkingActivator, BGSTalkingActivator::Activate, TESBoundObject, a_targetRef, a_activatorRef, a_arg3, a_targetCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Activate is slot 37 of RE/T/TESObjectACTI.h, SetDialogueWithPlayer slot 41 of RE/T/TESObjectREFR.h
+// BGSTalkingActivator, BGSTalkingActivator::Activate, TESBoundObject, a_targetRef, a_activatorRef, a_arg3, a_targetCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Activate occupies slot 0x37 in RE/T/TESObjectACTI.h
 // a_object: STANDIN GUESS(low)
 // g_invalidHandle219e55c, g_actor31df300: GUESS(low); the merged units bsscript/GlobalRefs3d8900_3d8900.h and skyrim/magic/VampireLordEffect_5c7ba0.h use the same names
 // ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

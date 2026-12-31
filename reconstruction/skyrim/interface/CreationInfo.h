@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
 // CollectionInfo_5902a0: from MarketplaceContentCollection_5902a0.h, labelled there
-// CreationInfo, HasId, GetUnkD5, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD5, unkD6, liked, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, unk128, unk140, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
+// CreationInfo, HasId, GetUnkD5, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD5, unkD6, liked, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, unk128, unk140, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names, name: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -81,9 +81,10 @@ namespace MarketplaceEvent
         kResult_Success = 0
     };
 
-    // One value that comes with an event. Which member is meant depends on the event; only the six used here are listed.
+    // One value that comes with an event. Which member is meant depends on the event; only the values used here are listed.
     union MarketplaceEventDetail
     {
+        const char*                         name;         // 00
         const CreationsString*              id;           // 00
         const CreationInfo*                 content;      // 00
         std::vector<std::string>*           names;        // 00

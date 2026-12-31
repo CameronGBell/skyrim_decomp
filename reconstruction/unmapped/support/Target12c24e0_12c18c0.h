@@ -8,6 +8,7 @@
 // Target12c24e0, Payload12c24e0: GUESS(low) STANDIN; the names of unmapped/support/Obj12c24e0.h, whose views do not have the members used here
 // ContentRecord125cf90, ContentRecords12c18c0, ContentListReply12c18c0, ContentArray12c18c0: GUESS(low) STANDIN
 // Holder12c18c0, unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C7, unk07C8, unk07D0, unk5748, unk5750, requestId, holder, result, info, unk448, data, release, unk0000, unk00, items, first, last, size, begin, end, unk08, callback, LogResponse_12b1ec0, FindRequest_12b2b60, LookupCode_12b4840, RemoveRequest_12b2ef0, a_id, a_result, a_info, a_params: GUESS(low)
+// StoredList12c18c0, StoredList12c18c0::count, ContentEntry12c18c0, first, last, unk0D58, unk1418, unk1C38, unk20, unk720, unk724: GUESS(low) STANDIN
 // BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: from bscore/BSUserContent_584ba0.h and the headers it includes; bnet::HttpResponseInfo: from unmapped/support/Callback.h; labelled there
 // BSTArray::AddUnchecked: GUESS(low); as bscore/BSTArray_ce0a20.h labels the name; the body it follows is named under Adapted bodies
 #pragma once
@@ -19,7 +20,35 @@
 #include "bscore/BSUserContent_584ba0.h"
 #include "unmapped/support/Callback.h"
 
-// What the online service says about one piece of user content. The members are those of the merged unmapped/support/BSUserContent_125cf90.h,
+// A list of the reply. Its elements stand at first, or, when first and last are the same, in the record itself from unk20 on.
+template <class T>
+struct StoredList12c18c0
+{
+    // The first element and the place after the last one.
+    const T* begin() const { return first != last ? first : unk20; }
+    const T* end() const { return begin() + count; }
+    // The number of elements.
+    std::size_t size() const { return count; }
+
+    const T*      first;     // 00
+    const T*      last;      // 08
+    std::uint64_t unk10;     // 10
+    std::size_t   count;     // 18
+    T             unk20[1];  // 20, how many fit is not known
+};
+
+// One element of the second list of a record.
+struct ContentEntry12c18c0
+{
+    std::uint8_t unk000[0x720];  // 000
+    bool         unk720;         // 720
+    std::uint8_t unk721[3];      // 721
+    std::int32_t unk724;         // 724
+    std::uint8_t unk728[0xD8];   // 728
+};
+static_assert(sizeof(ContentEntry12c18c0) == 0x800, "ContentEntry12c18c0 size");
+
+// What the online service says about one piece of user content. The members, but for the two lists, are those of the merged unmapped/support/BSUserContent_125cf90.h,
 // whose function reads up to 0x5750; the loop here steps by 0x5768.
 struct ContentRecord125cf90
 {
@@ -31,7 +60,11 @@ struct ContentRecord125cf90
     std::uint8_t  unk07C4[3];      // 07C4
     bool          unk07C7;         // 07C7
     bool          unk07C8;         // 07C8
-    std::uint64_t unk07D0[0x9EF];  // 07D0
+    std::uint64_t unk07D0[0xB1];   // 07D0
+    StoredList12c18c0<std::uint64_t>       unk0D58;  // 0D58
+    std::uint64_t unk0D80[0xD3];   // 0D80
+    StoredList12c18c0<ContentEntry12c18c0> unk1418;  // 1418
+    std::uint64_t unk1C38[0x762];  // 1C38
     std::uint64_t unk5748;         // 5748
     std::uint64_t unk5750[3];      // 5750
 };

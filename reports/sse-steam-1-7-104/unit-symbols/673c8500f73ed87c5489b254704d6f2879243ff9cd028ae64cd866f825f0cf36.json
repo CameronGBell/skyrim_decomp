@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0CombatTargetSelectorFixed@@QEAA@PEAVCombatController@@PEAVActor@@I@Z": {
+      "rva": 8792640,
+      "size": 135
+    },
+    "??_7NiRefObject@@6B@": {
+      "rva": 25165752,
+      "size": null
+    },
+    "?ms_totalObjects@NiRefObject@@2JC": {
+      "rva": 53593632,
+      "size": null
+    },
+    "??_7CombatTargetSelector@@6B@": {
+      "rva": 26564880,
+      "size": null
+    },
+    "?AddTargetSelector@CombatController@@QEAAXPEAVCombatTargetSelector@@@Z": {
+      "rva": 5642496,
+      "size": null
+    },
+    "??_7CombatTargetSelectorFixed@@6B@": {
+      "rva": 26565008,
+      "size": null
+    },
+    "?CreateRefHandle@Actor@@QEAA?AUActorHandle@@XZ": {
+      "rva": 6845440,
+      "size": null
+    },
+    "??1CombatTargetSelector@@UEAA@XZ": {
+      "rva": 8789328,
+      "size": null
+    },
+    "??1NiRefObject@@UEAA@XZ": {
+      "rva": 8736560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CombatTargetSelectorFixed@@QEAA@PEAVCombatController@@PEAVActor@@I@Z",
+        "rva": "0x862a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiRefObject@@6B@",
+        "rva": "0x17fffb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_totalObjects@NiRefObject@@2JC",
+        "rva": "0x331c620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CombatTargetSelector@@6B@",
+        "rva": "0x1955910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddTargetSelector@CombatController@@QEAAXPEAVCombatTargetSelector@@@Z",
+        "rva": "0x561900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CombatTargetSelectorFixed@@6B@",
+        "rva": "0x1955990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@Actor@@QEAA?AUActorHandle@@XZ",
+        "rva": "0x687400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatTargetSelector@@UEAA@XZ",
+        "rva": "0x861d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiRefObject@@UEAA@XZ",
+        "rva": "0x854f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee7ef900edb48ecc2aad290ab9d10de499cbb0c24a63736010ff51922facdf9f.json",
+  "versions": [
+    {
+      "sha256": "ee7ef900edb48ecc2aad290ab9d10de499cbb0c24a63736010ff51922facdf9f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?OnResult_12f04f0@Handler12f0020@@QEAAXAEBVResult_12d1760@@@Z",
+        "?Function12f0800@@YAXPEAUState_12f0800@@PEBUPair_12f0800@@@Z",
+        "?GetContext_12fc5f0@@YAPEAUServiceRoot12f04f0@@XZ",
+        "?Enter_12ed490@QueueLock1421720@@QEAAXXZ",
+        "??$_Emplace_reallocate@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@?$vector@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@V?$GrowthAllocator@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@@@std@@QEAAPEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAV23@$$QEAV23@@Z",
+        "?Leave_12ed4a0@QueueLock1421720@@QEAAXXZ",
+        "?Function133e500@@YA_KPEAURequest133e500@@PEAX1@Z",
+        "?Add@CallbackQueues1421720@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

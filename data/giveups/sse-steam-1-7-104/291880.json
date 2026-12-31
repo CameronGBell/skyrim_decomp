@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x291880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused cell and handle types. Varied the coordinate pack, sentinel walk, task decrement and list cursor."
+      ],
+      "still_differs": "The closest size was three bytes short and exchanged the registers for the cell key and owner.",
+      "suspected_cause": "The table lookup result stayed live across acquisition of the task reference.",
+      "best_similarity": 69.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

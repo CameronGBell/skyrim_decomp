@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ac3555fca10afa473f6671c05c8729337d89cdd4c5fe7f9dbde1fec308a6112.json",
+  "versions": [
+    {
+      "sha256": "8ac3555fca10afa473f6671c05c8729337d89cdd4c5fe7f9dbde1fec308a6112",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??R?$FetchConnectedNavmeshinfoFunctor@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSNavmeshInfo_4dd310@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

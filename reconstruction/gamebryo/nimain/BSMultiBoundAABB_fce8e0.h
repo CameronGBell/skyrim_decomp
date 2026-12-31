@@ -1,15 +1,16 @@
-// Source exposure: mixed (pinned image listing; community source).
+// Source exposure: mixed (pinned image listing; community source; sibling sources).
 // Code origin: original, from the pinned image listing; class hierarchy and member names from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiObject, BSMultiBoundShape, BSMultiBoundShape::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundShape, BSMultiBoundShape::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundAABB, BSMultiBoundAABB::SaveBinary, center, size, unk10, pad14, pad18, pad28, pad38, pad3C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::SaveBinary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// unk08: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 class NiStream;
 
@@ -23,20 +24,6 @@ public:
     float z;  // 08
 };
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint64_t unk08;  // 08
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class BSMultiBoundShape : public NiObject
 {

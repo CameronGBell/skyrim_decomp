@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe8fa10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared chain owner with typed pages, initial endpoints before and within the loop, and copying the sweep fields."
+      ],
+      "still_differs": "The compiler saves different state across the initial two append calls. The segment scan uses a smaller frame at best.",
+      "suspected_cause": "The first segment and the following segments have different endpoint sources. Combining the loops changes lifetime of both endpoints.",
+      "best_similarity": 16.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

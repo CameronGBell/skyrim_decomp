@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf7c030 / 0xf7c3d0 (reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.cpp), with the constructor inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiColorInterpolator, NiKeyBasedInterpolator: EXE_RTTI
-// NiObject, MemoryManager, Allocate, NiColorInterpolator::colorValue, ::colorData, ::lastIndex, NiColorA, NiColorA::red, ::green, ::blue, ::alpha, NiColorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, MemoryManager, Allocate, NiColorInterpolator::colorValue, ::colorData, ::lastIndex, NiColorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiKeyBasedInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
 // g_unsetColor: GUESS(low); a read-only colour shared with NiBlendColorInterpolator
@@ -14,6 +15,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "generated/crashlogger_pdb/types/NiColorA.h"
 
 class NiColorData;
 
@@ -23,14 +25,6 @@ public:
     NiKeyBasedInterpolator();
 
     std::uint8_t unk10[0x8];  // 10
-};
-
-struct NiColorA
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-    float alpha;  // 0C
 };
 
 // The value a colour interpolator reports before it has keys.
@@ -46,6 +40,9 @@ public:
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
+
+    // The track loader at 0x2a8740 passes its new NiColorData to this constructor.
+    explicit NiColorInterpolator(NiColorData*);  // callee at 0xf626e0
 
     NiColorInterpolator() :
         colorValue(g_unsetColor),

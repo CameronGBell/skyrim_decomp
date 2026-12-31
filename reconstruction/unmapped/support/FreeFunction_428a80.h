@@ -6,13 +6,14 @@
 // ModelFileID428a80: GUESS(low) STANDIN; the merged ResourceID_ed3e80 has the same constructor, but is not the BSResource::ID that the cache is asked with
 // FindLoadedModel428a80, FindLoadedModelfc93d0, ModelDatabase428a80, unk000, database: GUESS(low) STANDIN; other units take the database at 0x31e1178 for one of face shapes and the one at 0x219dee8 for one of node models, which nothing here shows
 // a_path, a_entry, a_file, buffer, owner, found, previous: GUESS(low)
-// Callee20c650, a_ptr: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_20c650
+// Callee20c650: declared in Owner21eab0_21eab0.h, labelled there
 // FindLoaded, EntryDBBase, Entry, ID, REntryCache, Traits20b450, Traits42b810, PathBuffer, kPathBufferSize, FormatPathecdeb0, g_pathPrefix_17f75e0, Global219dee8, Global31e1178, Function42f150, Entry42f150: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_1d1610.h"
 #include "FreeFunction_42f150.h"
 #include "Loaderbeb520_beb520.h"
+#include "Owner21eab0_21eab0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -31,9 +32,6 @@ struct ModelDatabase428a80
     BSResource::EntryDBBase<Traits> database;      // 0D0
 };
 static_assert(offsetof(ModelDatabase428a80<Traits20b450>, database) == 0xD0, "ModelDatabase428a80::database offset");
-
-// Gives back a reference to an entry of the database at 0x219dee8.
-void Callee20c650(void* a_ptr);  // callee at 0x20c650, declared only
 
 bool FindLoadedModel428a80(const char* a_path, BSResource::Entry<Traits42b810>*& a_entry);  // compared: 0x428a80
 bool FindLoadedModelfc93d0(const char* a_path, BSResource::Entry<Traits20b450>*& a_entry);  // compared: 0xfc93d0

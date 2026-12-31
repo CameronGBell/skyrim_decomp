@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6dd100",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Selected the first extra-data pointer if the list exists, using the merged inventory and equip-type declarations."
+      ],
+      "still_differs": "The single list guard yields 748 of 765 bytes. The last call shares a shorter setup with an earlier branch.",
+      "suspected_cause": "A second test of the element matched locally but could never affect the result. No distinct empty-list operation was evident.",
+      "best_similarity": 89.8,
+      "similarity_basis": "687 of 765 aligned bytes after removing the rejected test",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaabee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Directory predicate helper, path setup and close scopes, allocator references, separate index and named copy result."
+      ],
+      "still_differs": "717/725 best. Both append sites fetch the allocator before updating the entry count.",
+      "suspected_cause": "Scheduling across the entry accessor seems sensitive to aliasing of the allocator and the list.",
+      "best_similarity": 98.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations).
+// Source exposure: mixed (local pinned-image analysis and labelled declarations; sibling sources).
 // Code origin: reconstructed from the local listing and the sources named below.
 // Adapted bodies: TestBit (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (bit-test helper).

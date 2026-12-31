@@ -5,7 +5,7 @@
 // NiObject, MemoryManager, Allocate, NiCloningProcess, CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // NiTimeController::flags, BSSimpleScaleController::scale3D, ::refScale, ::scaleAnimDuration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the shared BSSimpleScaleController.h
-// NiTimeController::unk12, a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
+// a_size, a_dest: GUESS(low)
 // kAppInit, value: GUESS(low); the controller flag bits the constructor clears and sets
 // a_cloning, kActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers: GUESS(low)
@@ -15,28 +15,13 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
-
-class NiTimeController : public NiObject
-{
-public:
-    // Controller flag bits.
-    static constexpr std::uint16_t kAppInit = 0x1;
-    static constexpr std::uint16_t kActive = 0x8;
-
-    NiTimeController();
-
-    // Copy this object's members into a clone; out of line in the image.
-    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);
-
-    std::uint16_t flags;        // 10
-    std::uint8_t unk12[0x36];   // 12
-};
-static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
+#include "NiTimeController_ef7cf0.h"
 
 class BSSimpleScaleController : public NiTimeController
 {
 public:
+    static constexpr std::uint16_t kAppInit = 0x1;
+
     // The engine heap; the factory tests the allocation before constructing.
     static void* operator new(std::size_t a_size)
     {

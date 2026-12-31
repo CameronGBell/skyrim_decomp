@@ -1,9 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
+// Source exposure: mixed (CrashLogger PDB names, community declarations through BSFixedString.h and the pinned image listing).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // MovementPlannerArbiter, MovementPlannerArbiter::dtor_deleting, MovementArbiter, IMovementInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // InterfaceName, InterfaceRegistry, ArbiterAllocator, ArraySizeBase, ArbiterArray, RefCountedObj, RefPtr, PlannerInterface: GUESS(low)
-// g_plannerInterfaceName, RemoveInterface, Free, Slot01, Slot02, Slot03: GUESS(low)
+// RemoveInterface, Free, Slot01, Slot02, Slot03, Slot04, QueryInterface, a_name: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h; Obj17b7320, g_unk3351000: from unmapped/support/Obj17b7320.h; labelled there
 // refCount, ptr, data, capacity, unk0C, size, unk04, unk08, unk20, entries, member48, member50, member58, registry, unk68: GUESS(low)
 #pragma once
 
@@ -11,12 +12,12 @@
 #include <cstdint>
 #include <intrin.h>
 
-struct InterfaceName
-{
-    std::uint8_t unk00[0x08];
-};
+#include "../../bscore/BSFixedString.h"
+#include "Obj17b7320.h"
 
-extern const InterfaceName g_plannerInterfaceName;
+class IMovementInterface;
+using InterfaceName = BSFixedString;
+static_assert(sizeof(InterfaceName) == 0x08, "InterfaceName size");
 
 class InterfaceRegistry
 {
@@ -24,7 +25,7 @@ public:
     virtual ~InterfaceRegistry();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void Slot03();
+    virtual IMovementInterface* QueryInterface(const InterfaceName& a_name) const;  // 03
     virtual void RemoveInterface(const InterfaceName& a_name);
 };
 
@@ -47,7 +48,12 @@ static_assert(sizeof(IMovementInterface) == 0x08, "IMovementInterface size");
 class PlannerInterface : public IMovementInterface
 {
 public:
+    // The planner has no resources of its own to release.
     ~PlannerInterface() override {}
+    virtual void Slot01();  // 01
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
 };
 static_assert(sizeof(PlannerInterface) == 0x08, "PlannerInterface size");
 

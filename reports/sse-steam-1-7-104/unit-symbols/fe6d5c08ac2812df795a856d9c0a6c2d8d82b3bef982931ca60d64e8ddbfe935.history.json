@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe6d5c08ac2812df795a856d9c0a6c2d8d82b3bef982931ca60d64e8ddbfe935.json",
+  "versions": [
+    {
+      "sha256": "fe6d5c08ac2812df795a856d9c0a6c2d8d82b3bef982931ca60d64e8ddbfe935",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSTempEffectGeometryDecal@@QEAA@PEAVTESObjectCELL@@MAEBUDECAL_CREATION_DATA@@PEAVBSGeometry@@AEBUNiPoint3@@3MMI@Z",
+        "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z",
+        "??_7BSTempEffectGeometryDecal@@6B@",
+        "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+        "?XMMatrixInverse@DirectX@@YQ?AUXMMATRIX@1@PEAT__m128@@U21@@Z",
+        "?XMMatrixMultiply@DirectX@@YQ?AUXMMATRIX@1@U21@AEBU21@@Z",
+        "??1BSTempEffect@@UEAA@XZ",
+        "??1?$NiPointer@VBSGeometry@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VQueuedTempEffect@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

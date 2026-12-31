@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6eb560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared package and reference lists, a declared list destructor, nested guards, early returns and a separate search helper."
+      ],
+      "still_differs": "At equal length the fallback and heap state exchanged registers, and the empty-list return joined the function tail.",
+      "suspected_cause": "The lifetime of the reference chosen before the cell search overlaps both the scratch array and list operations.",
+      "best_similarity": 83.15,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

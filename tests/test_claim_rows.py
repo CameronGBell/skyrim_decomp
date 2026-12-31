@@ -280,6 +280,14 @@ class BotRowsTests(unittest.TestCase):
         self.assertIn('0x1100', caught.exception.text)
         self.assertIn('Not compared', caught.exception.text)
 
+    def test_a_shared_header_alone_is_refused_for_having_no_unit_not_for_a_header_line(self):
+        (self.bot.tree / 'reconstruction/a/Shared.h').write_text('#pragma once\n')
+        with self.assertRaises(pr_bot.Rejected) as caught:
+            self.bot.units([{'filename': 'reconstruction/a/Shared.h', 'status': 'modified'}])
+        self.assertEqual(str(caught.exception), 'functions')
+        self.assertIn('No changed file has a unit of its own', caught.exception.text)
+        self.assertNotIn('<rva>', caught.exception.text)
+
     def test_the_sticky_comment_names_dropped_claims_even_when_nothing_else_is_said(self):
         text = pr_bot.dropped_claims_text([0x1100, 0x1200])
         self.assertIn('0x1100, 0x1200', text)

@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "gamebryo/nimain/NiObject.h"
+#include "../nimain/NiObject.h"
 
 class NiObjectNET;
 
@@ -25,7 +25,8 @@ public:
         kComputeScaledTime = 1 << 6
     };
 
-    NiTimeController();
+    NiTimeController();  // callee at 0xef8230
+    ~NiTimeController() override;
 
     // Copies this controller's members into a clone.
     void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);
@@ -53,7 +54,7 @@ public:
     float             weightedLastTime;  // 2C
     float             scaledTime;        // 30
     NiObjectNET*      target;            // 38
-    NiTimeController* next;              // 40; a plain pointer here, since nothing that includes this touches it
+    NiTimeController* next;              // 40
 };
 static_assert(offsetof(NiTimeController, flags) == 0x10, "NiTimeController flags offset");
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");

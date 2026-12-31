@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x62d810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 15 forms of the destructor of the string"
+      ],
+      "still_differs": "one byte too long, 1117 of 1138 bytes; the last destructor keeps the text in a register, the image reads it again after the call",
+      "suspected_cause": "unknown",
+      "best_similarity": 98.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

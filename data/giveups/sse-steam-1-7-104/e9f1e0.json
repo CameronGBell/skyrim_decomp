@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe9f1e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a shared glyph band array, explicit bit counts for both dimensions, clamping the count early and late and a queue setup helper."
+      ],
+      "still_differs": "At equal length the unwind information differs. The allocation tag and image rectangle reuse different stack space.",
+      "suspected_cause": "The two allocation descriptors and the rectangle temporary differ in lifetime, changing the frame and saved registers.",
+      "best_similarity": 45.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

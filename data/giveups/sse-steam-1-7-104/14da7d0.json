@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14da7d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft with equal bytes that names the flags of a script function and of a native function",
+        "one variable with the native bit set in an if: 1042 of 1058 bytes",
+        "about 50 other forms of the flags"
+      ],
+      "still_differs": "the match needs a value that is worked out also when nobody uses it",
+      "suspected_cause": "another form of the flags in the original",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

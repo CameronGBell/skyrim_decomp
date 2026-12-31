@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc66710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the packfile builder, a temporary allocator view, an explicit result copy, scoped root patch and two zeroing forms."
+      ],
+      "still_differs": "433/671 best. The patch and handle took extra stack space. Result construction shifted cleanup.",
+      "suspected_cause": "MSVC's return value optimization and temporary handle lifetimes affect where the compiler places the arrays.",
+      "best_similarity": 64.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

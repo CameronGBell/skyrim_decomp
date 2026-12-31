@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d8663be5275eb11a5771b61de4ea157f9ecda002962cc7a2a3796f93ef6bf888.json",
+  "versions": [
+    {
+      "sha256": "d8663be5275eb11a5771b61de4ea157f9ecda002962cc7a2a3796f93ef6bf888",
+      "base": null,
+      "added": [
+        "??1?$ConcreteExplosionFactory@VExplosion@@$0A@@@UEAA@XZ",
+        "?s_initialized@@3_NA",
+        "?s_factories@@3PAPEAVIExplosionFactory@@A",
+        "??_7IExplosionFactory@@6B@"
+      ]
+    }
+  ]
+}

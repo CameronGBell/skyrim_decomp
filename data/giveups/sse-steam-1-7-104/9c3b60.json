@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c3b60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared profiler table, a counted VM pointer, copying the handle before or after taking the VM and a pointer loop over the name."
+      ],
+      "still_differs": "At equal length the VM and handle traded registers and the first stack accesses used a different base.",
+      "suspected_cause": "VM assignment takes a reference atomically. The compiler reloads the by-value handle because the table takes it by reference.",
+      "best_similarity": 80.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

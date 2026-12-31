@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x212400",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared node and shift helpers. Tried checked block moves, checked key copies and a relative insertion index."
+      ],
+      "still_differs": "Saving the separator and shifting the old keys differ. A key transfer is inlined on only some paths.",
+      "suspected_cause": "The range and single-key copy operations may be different overloads.",
+      "best_similarity": 51.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

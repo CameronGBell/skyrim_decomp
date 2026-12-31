@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10f3250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared box, cached corner references, two compiler versions and explicit vector sums."
+      ],
+      "still_differs": "The vertex scans use different register lifetimes and the length calculation needs different temporaries.",
+      "suspected_cause": "The cached upper corner may be held by a separate box helper.",
+      "best_similarity": 35.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

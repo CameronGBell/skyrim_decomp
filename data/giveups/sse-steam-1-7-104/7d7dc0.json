@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7d7dc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried handle copies, a direct lookup and a smart pointer, a typed form base and two priority widths."
+      ],
+      "still_differs": "The key did not need stack storage during append and the assignment test compared the pointers in reverse order.",
+      "suspected_cause": "The handle lifetime and reference acquisition span the same allocation.",
+      "best_similarity": 72.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

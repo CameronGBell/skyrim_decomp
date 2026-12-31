@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 30 forms of the element and its constructor; lower than the earlier record"
+      ],
+      "still_differs": "one store, the frame and the exception states",
+      "suspected_cause": "the constructor of the element type",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

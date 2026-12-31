@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ef45cee866489bdd5c2742067a2a0993f49668e77a8e84ce3730ce517525661.json",
+  "versions": [
+    {
+      "sha256": "6ef45cee866489bdd5c2742067a2a0993f49668e77a8e84ce3730ce517525661",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1cf680@Obj1cf680@@QEAAPEAVTESFile@@II@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESFile@@QEAA@PEBV0@I@Z",
+        "?g_data219ded8@@3PEAUHandler1cf680@@EA",
+        "?ResolveMasters@@YAXPEAVTESFile@@PEAV?$FileList_1c9b20@VTESFile@@@@_N@Z",
+        "?OpenInternal@TESFile@@QEAA_NPEBD0I_N@Z",
+        "??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@IPEAVTESFile@@@@6B@",
+        "?NiMalloc@@YAPEAX_K@Z",
+        "memset",
+        "??_7Map1cf680@@6B@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

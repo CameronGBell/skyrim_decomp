@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x534150",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "0x5346c0 expanded three times, the merged look-ups of the map"
+      ],
+      "still_differs": "14 bytes too long; the look-up of the map has one result flag in the image, one compare is the other way round",
+      "suspected_cause": "a look-up without early returns",
+      "best_similarity": 67.49,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

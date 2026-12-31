@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e056ab9c909e6fdf21e552d18d51509c5716da74c87357d46bb7e88da989ad6.json",
+  "versions": [
+    {
+      "sha256": "9e056ab9c909e6fdf21e552d18d51509c5716da74c87357d46bb7e88da989ad6",
+      "base": null,
+      "added": [
+        "?CreateSubImage@ImagePart_e6c710@@UEAAPEAVGImageInfoBase@@AEBV?$GRect@H@@PEAVGMemoryHeap@@@Z",
+        "??0ImagePart_e6c710@@QEAA@PEAVGImageInfoBase@@AEBV?$GRect@H@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb630b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried VectorDirection and PackedVector, separate cross products, both component orders and a helper to transform one frame."
+      ],
+      "still_differs": "The normal uses different vector temporaries, and the two inverse rotations schedule their row calculations differently.",
+      "suspected_cause": "Inlining both frames keeps the same perpendicular axis and cross product live across the first pivot conversion.",
+      "best_similarity": 80.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

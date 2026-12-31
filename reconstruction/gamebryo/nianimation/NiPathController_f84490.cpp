@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations, sibling sources and a sibling symbol file (fo4-pdb) through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the factory form follows the matched 0x157d270 (reconstruction/gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.cpp).
+// Code origin: reconstruction from the pinned image listing with the factory adapted from the matched 0x157d270 (reconstruction/gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPathController: EXE_RTTI
 // CreateObject: GUESS(low); the stream loader registration takes its address

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b5b90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Loop and do-while lookup, pointer return and output argument, precise and fast floating point."
+      ],
+      "still_differs": "382/726 best. The area and group reuse different registers as the lookup begins.",
+      "suspected_cause": "The table address survives across construction, reducing space for the group pointer.",
+      "best_similarity": 52.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

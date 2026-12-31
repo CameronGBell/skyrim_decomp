@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASRectangleProto: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_className_1a2d4e8: OBSERVED; the class names in the image
-// GASRectangleProto::contains, GASRectangleProto::containsPoint, GASRectangleProto::equals, GASRectangleProto::inflate, GASRectangleProto::inflatePoint, GASRectangleProto::setEmpty: OBSERVED; the names of native functions in the tables of the image
+// GASRectangleProto::contains, GASRectangleProto::containsPoint, GASRectangleProto::equals, GASRectangleProto::inflate, GASRectangleProto::inflatePoint, GASRectangleProto::isEmpty, GASRectangleProto::setEmpty: OBSERVED; the names of native functions in the tables of the image
 // Text_1a28fc0, Text_1a28fc4, Text_18448e8, Text_1844928, g_defaultRectangle, RectNumbers::Contains, RectNumbers::Inflate, RectNumbers::left, RectNumbers::top, RectNumbers::right, RectNumbers::bottom, GASRectangleObject::GetNumbers_da8cf0, GASRectangleObject::SetNumbers_da9780, GASRectangleObject::GetValues_da8f10, GASRectangleObject::SetValues_da9970, GetPointValues_daf0a0: GUESS(low)
 // RectNumbers, GASRectangleObject: GUESS(low) STANDIN
 // Adapted bodies: none.
@@ -67,5 +67,6 @@ public:
     static void equals(const GASFnCall& a_call);
     static void inflate(const GASFnCall& a_call);
     static void inflatePoint(const GASFnCall& a_call);
+    static void isEmpty(const GASFnCall& a_call);  // compared: 0xda6e50, in GASRectangleProto_da6e50.cpp
     static void setEmpty(const GASFnCall& a_call);
 };

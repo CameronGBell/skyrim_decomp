@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x759e50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "prison entry of the player, 198 of 199 instructions: old value handed to an inline setter; local read inside the setter; setter guarded by the member",
+        "if/else with equal arms; old value compared after the store",
+        "reference to the member; pointer chosen by a conditional"
+      ],
+      "still_differs": "the target reads the prison faction member once and never uses the value",
+      "suspected_cause": "a volatile member in the original; no evidence for it was found",
+      "best_similarity": 99.5,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

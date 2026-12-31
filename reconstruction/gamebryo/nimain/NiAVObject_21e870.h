@@ -6,7 +6,7 @@
 // NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // AsNode, AsGeometry, children, _data, _capacity, _freeIdx, BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveDecalsVisitor, BGSDecalManager::Function1ffc40, g_decalManager21a3df8, arrayVtable, unk00, unk14, unk28, unk38, unk104, flags108, unkF4: GUESS(low)
+// RemoveDecalsVisitor, BGSDecalManager::Function1ffc40, g_decalManager21a3df8, unk00, unk28, unk38, unk104, flags108, unkF4: GUESS(low)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z, NiTransform::rotate, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiAVObject::parent, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::userData, NiAVObject::fadeAmount, NiTransform, NiTransform::translate, NiTransform::scale, NiBound, NiBound::center, NiBound::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -15,6 +15,7 @@
 #include "NiPoint3_fe54f0.h"
 #include "NiObject.h"
 #include "NiPointer_194880.h"
+#include "NiTArray_150ed00.h"
 
 enum class BSVisitControl : std::uint32_t
 {
@@ -39,18 +40,6 @@ struct NiBound
     NiPoint3 center;
     // 0C
     float radius;
-};
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;
-    T*            _data;
-    std::uint16_t _capacity;
-    std::uint16_t _freeIdx;
-    std::uint8_t  unk14[0x4];
 };
 
 class NiAVObject;

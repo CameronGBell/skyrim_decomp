@@ -26,11 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6eafe129cc5d353656770f3d6c4c0536a1996fece2b6d3477114c9d21c7695e4",
+        "object_sha256": "276d09ee3289f80999cd1d7a94db9d6dff7a4240b974459ba001a35922922548",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscaleform/FreeFunction_1178880.h",
+          "reconstruction/bsscaleform/GMemoryHeap.h",
           "reconstruction/skyrim/interface/ItemList_904df0.h",
           "reconstruction/skyrim/interface/MissingContent_16217b0.cpp",
           "reconstruction/skyrim/interface/MissingContent_16217b0.h",
@@ -51,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b2cc60a35a15ff56e7e0955609fd4ea4bd90c5b2",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +64,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "80d1c286f577eb1daa14163d098ca32a357712ce",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +77,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52917123020,
+    "run_id": 52954867428,
     "rva": "0x16217b0",
     "schema": 2,
-    "source_sha256": "9a2e6ea5542e3562a7c13f42f957b07a4e63b567068cc80ce17170b9337e8fe1",
+    "source_sha256": "ddb2b24489f05a69073444c8622b976f720954f755adfe527c62dfc4167d32a1",
     "status": "pass",
     "symbols": [
       "?ScrollEnd@MissingContent@@QEAAMXZ"
@@ -112,9 +114,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "0d0f6048bfc69620775181bdbe9bc03bac9cbf7a871feee4dddca958e060fe08",
+          "code_section_sha256": "52f1956d868c205269d4c8bd35d91b1308f1c72732b7bb14bc3d7a0a626907f8",
           "code_sections": 1,
-          "object_sha256": "6eafe129cc5d353656770f3d6c4c0536a1996fece2b6d3477114c9d21c7695e4"
+          "object_sha256": "276d09ee3289f80999cd1d7a94db9d6dff7a4240b974459ba001a35922922548"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,9 +179,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/MissingContent_16217b0.cpp",
-          "source_revision": "9a2e6ea5542e3562a7c13f42f957b07a4e63b567068cc80ce17170b9337e8fe1"
+          "source_revision": "ddb2b24489f05a69073444c8622b976f720954f755adfe527c62dfc4167d32a1"
         },
-        "symbol_map_sha256": "e31be904a01358948f5683a626c99c4154a56e7d348ade393980cefea9175f92",
+        "symbol_map_sha256": "c09efc7da902aa13e2a6c2ad381aec843b4dac9feb6cbe949b7cbf6a30a8c16c",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -190,11 +192,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/MissingContent_16217b0.cpp",
-    "digest": "9a2e6ea5542e3562a7c13f42f957b07a4e63b567068cc80ce17170b9337e8fe1",
+    "digest": "ddb2b24489f05a69073444c8622b976f720954f755adfe527c62dfc4167d32a1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscaleform/FreeFunction_1178880.h",
+      "reconstruction/bsscaleform/GMemoryHeap.h",
       "reconstruction/skyrim/interface/ItemList_904df0.h",
       "reconstruction/skyrim/interface/MissingContent_16217b0.cpp",
       "reconstruction/skyrim/interface/MissingContent_16217b0.h",
@@ -214,8 +218,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/e31be904a01358948f5683a626c99c4154a56e7d348ade393980cefea9175f92.json",
-    "sha256": "e31be904a01358948f5683a626c99c4154a56e7d348ade393980cefea9175f92"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c09efc7da902aa13e2a6c2ad381aec843b4dac9feb6cbe949b7cbf6a30a8c16c.json",
+    "sha256": "c09efc7da902aa13e2a6c2ad381aec843b4dac9feb6cbe949b7cbf6a30a8c16c"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

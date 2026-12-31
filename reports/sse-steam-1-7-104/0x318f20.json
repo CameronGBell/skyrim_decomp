@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2380deac0705ce0ad7568937b48a6425514d6a30d6e94551497cd8a781eb5a3c",
+        "object_sha256": "43daed1e7d2ddbf049f382a307659262b3ab2303ae6fc56c04996d9e4140c991",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/skyrim/camera/BGSCameraShot_318f20.cpp",
           "reconstruction/skyrim/camera/BGSCameraShot_318f20.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -39,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "e72b480230c446f5b7770916edec7d1dd1d0f46b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "head_sha": "479160893f8ddc8cb6309caa09137838f1f5c634",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894404806,
+    "run_id": 53005108572,
     "rva": "0x318f20",
     "schema": 2,
-    "source_sha256": "ec3c7c06a3678d905cb87c14832dd02f35b3f31a41481cd66b22a65f0fe0499d",
+    "source_sha256": "704aa655f059e82e4c77f85530eda0f0440e22c3d193b5967dbabc45899ed6fb",
     "status": "pass",
     "symbols": [
       "?Play@BGSCameraShot@@QEAAXPEAVTESObjectREFR@@H@Z"
@@ -82,9 +84,16 @@
     "unit": "reconstruction/skyrim/camera/BGSCameraShot_318f20.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "Claude Opus 5.5 (claude-opus-5-5)",
   "function_id": "sse-steam-1-7-104-0x318f20",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "alphatech-development"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -100,9 +109,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "2d59c42f8bc87e63831c4f2765ead4114824f326970c9f4fb3484f29ecfc1604",
+          "code_section_sha256": "0440fbee6a8e8b92073c869563cdc7aa6b79f05142574ac6befa4e1b9a081a31",
           "code_sections": 1,
-          "object_sha256": "2380deac0705ce0ad7568937b48a6425514d6a30d6e94551497cd8a781eb5a3c"
+          "object_sha256": "43daed1e7d2ddbf049f382a307659262b3ab2303ae6fc56c04996d9e4140c991"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,9 +175,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/BGSCameraShot_318f20.cpp",
-          "source_revision": "ec3c7c06a3678d905cb87c14832dd02f35b3f31a41481cd66b22a65f0fe0499d"
+          "source_revision": "704aa655f059e82e4c77f85530eda0f0440e22c3d193b5967dbabc45899ed6fb"
         },
-        "symbol_map_sha256": "529c48507980dce81d6defe47fa7dd61109b30e245278baf22fddcd96d3ae6d4",
+        "symbol_map_sha256": "50f1e229ea781425dbf762962db709ed019c020308b49c6fe6a80322659e561e",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -179,20 +188,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/BGSCameraShot_318f20.cpp",
-    "digest": "ec3c7c06a3678d905cb87c14832dd02f35b3f31a41481cd66b22a65f0fe0499d",
+    "digest": "704aa655f059e82e4c77f85530eda0f0440e22c3d193b5967dbabc45899ed6fb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/skyrim/camera/BGSCameraShot_318f20.cpp",
       "reconstruction/skyrim/camera/BGSCameraShot_318f20.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
-  "submitter": "alphatech-development",
+  "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/529c48507980dce81d6defe47fa7dd61109b30e245278baf22fddcd96d3ae6d4.json",
-    "sha256": "529c48507980dce81d6defe47fa7dd61109b30e245278baf22fddcd96d3ae6d4"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/50f1e229ea781425dbf762962db709ed019c020308b49c6fe6a80322659e561e.json",
+    "sha256": "50f1e229ea781425dbf762962db709ed019c020308b49c6fe6a80322659e561e"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

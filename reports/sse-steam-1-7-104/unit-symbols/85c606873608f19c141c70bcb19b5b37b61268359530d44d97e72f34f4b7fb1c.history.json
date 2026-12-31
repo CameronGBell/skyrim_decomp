@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85c606873608f19c141c70bcb19b5b37b61268359530d44d97e72f34f4b7fb1c.json",
+  "versions": [
+    {
+      "sha256": "85c606873608f19c141c70bcb19b5b37b61268359530d44d97e72f34f4b7fb1c",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5aa890@Obj5aa890@@SAXAEBUItem_5ac640@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Lookup5aa890@@YAPEAUBatch5aa890@@AEBUItem_5ac640@@@Z",
+        "??$CopyTo@VBSScrapArrayAllocator@@@?$BSTArray@UItem_5ac640@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV?$BSTArray@UItem_5ac640@@VBSScrapArrayAllocator@@@@@Z",
+        "?Add@?$BSTArray@UItem_5ac640@@VBSScrapArrayAllocator@@@@QEAAIAEBUItem_5ac640@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?g_service5aa890@@3PEAUService5aa890@@EA",
+        "?Process@Service5aa890@@QEAAIUItem_5ac640@@_N@Z",
+        "?Function5890b0@@YAXPEAX_N1@Z",
+        "?g_listener5aa890@@3PEAUListener5aa890@@EA",
+        "?Refresh@Listener5aa890@@QEAAXXZ",
+        "??1Item_5ac640@@QEAA@XZ",
+        "?FreeStorage@@YAXAEAVBSScrapArrayAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?Prepare@Message5aa890@@QEAAXXZ",
+        "??0Item_5ac640@@QEAA@AEBU0@@Z",
+        "?Describe5aa890@@YAXUItem_5ac640@@AEAVBSString@@@Z",
+        "??$_Emplace_reallocate@AEBQEAUMessage5aa890@@@?$vector@PEAUMessage5aa890@@V?$allocator@PEAUMessage5aa890@@@std@@@std@@QEAAPEAPEAUMessage5aa890@@QEAPEAU2@AEBQEAU2@@Z",
+        "?Function15bb460@@YAXIPEAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSString@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@UItem_5ac640@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1Message5aa890@@QEAA@XZ",
+        "??1?$vector@PEAUMessage5aa890@@V?$allocator@PEAUMessage5aa890@@@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

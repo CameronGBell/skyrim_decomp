@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9cda50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried the shared waiting script map, typed result, cached key, direct or separate release loop and two iterator widths."
+      ],
+      "still_differs": "The lookup and result creation agree in shape. The key stays live across release and the removal loop uses different registers.",
+      "suspected_cause": "The shared lookup result and a saved key extend lifetimes over callback and cleanup calls.",
+      "best_similarity": 57.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11863d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared image read helpers, nested and early cleanup, a separate path copy and two stack protection recipes."
+      ],
+      "still_differs": "The explicit null cleanup improves the frame. The path copy call and final release order differ.",
+      "suspected_cause": "The reader may have used a direct string copy helper and separate image ownership scopes.",
+      "best_similarity": 57.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

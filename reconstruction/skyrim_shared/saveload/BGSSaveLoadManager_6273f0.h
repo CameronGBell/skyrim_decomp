@@ -13,6 +13,7 @@
 // TESFile::SetChecked, TESDataHandler, TESDataHandler::FindModByFileName_14016D1B0, a_fileName: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_dataHandler219ded8: GUESS(low); named as in bsmain/TES_1a2520.h
 // TESFile::TESFile, TESFile::Function1cc730, a_directory, a_unk4, a_unk5, a_size, a_checked, unk26C, g_pathFormat17f6430, kDefaultCacheSize, index, name, loaded, directory, opened: GUESS(low)
+// TESFile::CheckMastersPresent: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "BGSSaveLoadManager.h"
@@ -31,6 +32,7 @@ public:
 
     void Function1cc730();  // callee at 0x1cc730
     void SetChecked(bool a_checked);  // callee at 0x1ce4e0
+    bool CheckMastersPresent() const;  // callee at 0x1cc4e0
 
     std::uint32_t    lastError;             // 000
     TESFile*         threadSafeParent;      // 008

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe4cb30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a draft on the merged glyph views of 0xe4cf30 with a helper for the line",
+        "forms of the advance of a glyph and of the missing position"
+      ],
+      "still_differs": "2 bytes too long; three instructions differ, and the advance helper would need another body than the merged unit has",
+      "suspected_cause": "the advance function of a glyph in the original",
+      "best_similarity": 91.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

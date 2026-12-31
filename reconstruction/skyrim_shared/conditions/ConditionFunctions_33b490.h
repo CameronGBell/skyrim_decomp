@@ -4,7 +4,9 @@
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetEquippedShout: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // TESFullName, TESShout: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h), GetFullName in vtable slot 0x05 (RE/T/TESFullName.h), GetCurrentShout (RE/A/Actor.h)
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/forms/TESFullName.h places the pooled string at 0x08
+// TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFullName occupies slot 0x05 (RE/T/TESFullName.h)
 // g_emptyText17f95a0: GUESS(low); the empty text as the merged unit skyrim_shared/world/TESObjectCELL_2c42d0.h names it
 // g_text1b598f0, g_text1b598f4: GUESS(low); the words printed for a result of 1 and for any other result
 // g_format1838920: GUESS(low); the format the console line is printed with
@@ -20,6 +22,7 @@
 // g_31dfb70: GUESS(low); through skyrim_shared/conditions/Script.h
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include "../actors/Actor_6d32c0.h"
 
 #include <cstddef>
@@ -40,7 +43,7 @@ public:
     virtual void        Slot04();            // 04
     virtual const char* GetFullName() const;  // 05
 
-    std::uint8_t unk08[0x8];  // 08
+    BSFixedString unk08;  // 08, fullName in skyrim_shared/forms/TESFullName.h
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 

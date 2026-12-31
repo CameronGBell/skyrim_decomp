@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d08778d4d19ba7deb2e8be5794ef404999c1d775f6dd49e00dc57e9ac804f171.json",
+  "versions": [
+    {
+      "sha256": "d08778d4d19ba7deb2e8be5794ef404999c1d775f6dd49e00dc57e9ac804f171",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Functione5dea0@@YAXPEAUTable_e5dea0@@PEAUStream_e5c8f0@@I@Z",
+        "?ResizeNoConstruct_e5dea0@@YAXPEAU?$GArrayData@V?$GPtr@URecord_e5dea0@@@@@@PEBX_K@Z",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7Record_e5dea0@@6B@",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?SetSize@Vece5f8c0@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

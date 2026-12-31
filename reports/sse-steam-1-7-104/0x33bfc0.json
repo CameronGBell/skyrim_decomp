@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5e1e52d3d551a2134ddb3895536690836790cdb387f3b688d0e9967c12caba8f",
+        "object_sha256": "a0e22eb407d25e5d2e526bde6e6fb7b2e6a8c1844e02344851c448580892b4a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/skyrim_shared/actors/Actor_33bfc0.h",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.cpp",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.h",
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52974725336,
     "rva": "0x33bfc0",
     "schema": 2,
-    "source_sha256": "30872c655ad44bc3d77a4aebab02ff0e2353bd134b653f725943c7a058f9e85f",
+    "source_sha256": "d38d49e0113444cc0902f9779ca0c7fff374564248f953851a5c79fa28ffb688",
     "status": "pass",
     "symbols": [
       "?IsInDialogueWithPlayer@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1PEAN@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "bafc1191cfb599d0d50324cfceea60028d0c382ad81af83e572978666a261960",
           "code_sections": 1,
-          "object_sha256": "5e1e52d3d551a2134ddb3895536690836790cdb387f3b688d0e9967c12caba8f"
+          "object_sha256": "a0e22eb407d25e5d2e526bde6e6fb7b2e6a8c1844e02344851c448580892b4a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.cpp",
-          "source_revision": "30872c655ad44bc3d77a4aebab02ff0e2353bd134b653f725943c7a058f9e85f"
+          "source_revision": "d38d49e0113444cc0902f9779ca0c7fff374564248f953851a5c79fa28ffb688"
         },
         "symbol_map_sha256": "1c84bc7ab33db970a15d76116c241fa15a335857348b7810087c5e2a3415aeba",
         "target": {
@@ -179,9 +180,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.cpp",
-    "digest": "30872c655ad44bc3d77a4aebab02ff0e2353bd134b653f725943c7a058f9e85f",
+    "digest": "d38d49e0113444cc0902f9779ca0c7fff374564248f953851a5c79fa28ffb688",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/skyrim_shared/actors/Actor_33bfc0.h",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.cpp",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_33bfc0.h",

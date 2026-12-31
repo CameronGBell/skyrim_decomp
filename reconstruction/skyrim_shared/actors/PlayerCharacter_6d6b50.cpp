@@ -20,7 +20,7 @@ bool PlayerCharacter::Function6d6b50()
     while (i < 4 && cont) {
         ActorMagicCaster* caster = magicCasters[i];
         if (caster) {
-            std::uint32_t source = caster->GetCastingSource();
+            const std::int32_t source = caster->GetCastingSource();
             if (caster->currentSpell) {
                 mask |= static_cast<std::uint8_t>(1u << source);
             }

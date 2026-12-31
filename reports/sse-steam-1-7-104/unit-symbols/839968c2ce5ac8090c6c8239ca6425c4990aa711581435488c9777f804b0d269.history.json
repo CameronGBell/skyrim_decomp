@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/839968c2ce5ac8090c6c8239ca6425c4990aa711581435488c9777f804b0d269.json",
+  "versions": [
+    {
+      "sha256": "839968c2ce5ac8090c6c8239ca6425c4990aa711581435488c9777f804b0d269",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GMovementAgentPathFollowerFlight@@UEAAPEAXI@Z",
+        "??_7MovementAgentPathFollowerFlight@@6BMovementAgent@@@",
+        "??_7MovementAgentPathFollowerFlight@@6BIMovementPlannerAgent@@@",
+        "??_7MovementAgentPathFollowerFlight@@6BIMovementPathManagerAgent@@@",
+        "??_7MovementAgentPathFollowerFlight@@6BIMovementQueryPathFollowing@@@",
+        "??_7MovementAgentPathFollowerFlight@@6BIMovementQueryFlight@@@",
+        "??1FlightState_12295d0@@QEAA@XZ",
+        "??1PathFollowerData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_7IMovementQueryFlight@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??1IMovementQueryPathFollowing@@UEAA@XZ",
+        "??1IMovementPathManagerAgent@@UEAA@XZ",
+        "??1IMovementPlannerAgent@@UEAA@XZ",
+        "??1MovementAgent@@UEAA@XZ",
+        "??1MovementAgentPathFollowerFlight@@UEAA@XZ",
+        "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A",
+        "?g_unk3351050@@3VBSFixedString@@B"
+      ]
+    }
+  ]
+}

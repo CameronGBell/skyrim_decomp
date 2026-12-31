@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaa4730",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the solver conversion, both FP modes, operand order and product before half estimate."
+      ],
+      "still_differs": "The reciprocal square root refinement still combines the same inputs in a different order.",
+      "suspected_cause": "Commutative multiply selection in the standalone version.",
+      "best_similarity": 99.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms of the step after the estimate"
+      ],
+      "still_differs": "the operand order of one multiplication",
+      "suspected_cause": "the reciprocal square root helper of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

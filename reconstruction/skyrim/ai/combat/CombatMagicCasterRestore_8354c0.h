@@ -7,6 +7,8 @@
 // CombatMagicCasterRestore: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // g_key3254a10, CombatMagicCasterRestore::Function8354c0: GUESS(low); the offsets, sizes, order and constants are from the listing
 // CombatMagicCasterRestore::totalMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
+// Following CombatMagicCasterTargetEffect_837440.h.
+// CombatMagicCasterRestore::CheckShouldEquip: GUESS(low)
 #pragma once
 
 #include "CombatInventory.h"
@@ -18,6 +20,7 @@ extern const CombatBlackboardKey<AITimer> g_key3254a10;  // data at 0x3254a10
 class CombatMagicCasterRestore : public CombatMagicCaster
 {
 public:
+    static bool CheckShouldEquip(CombatController* a_controller, CombatInventoryItemMagic* a_item);
     void Function8354c0(CombatController* a_controller, float a_amount);
 
     float      concentrationCastTimeStamp;  // 20

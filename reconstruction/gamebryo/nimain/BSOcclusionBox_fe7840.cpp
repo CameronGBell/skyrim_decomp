@@ -9,20 +9,17 @@
 // CI hash: 0xfe7840 ?PruneFrustumPlanes@BSOcclusionBox@@QEAA_NAEBUNiPoint3@@@Z
 #include "BSOcclusionBox_fe7840.h"
 
-namespace
-{
-    constexpr std::uint32_t kPlanesPerSet = NiFrustumPlanes::kPlaneCount;
+constexpr std::uint32_t kPlanesPerSet = NiFrustumPlanes::kPlaneCount;
 
-    // Corner indices of the two triangles that make up each box face.
-    const std::uint32_t kFaceTriangles[6][6] = {
-        { 0, 1, 2, 0, 2, 3 },
-        { 5, 1, 0, 5, 0, 4 },
-        { 3, 2, 6, 3, 6, 7 },
-        { 6, 5, 4, 4, 6, 7 },
-        { 0, 3, 7, 0, 7, 4 },
-        { 2, 1, 5, 2, 5, 6 },
-    };
-}
+// Corner indices of the two triangles that make up each box face.
+const std::uint32_t kFaceTriangles[6][6] = {
+    { 0, 1, 2, 0, 2, 3 },
+    { 5, 1, 0, 5, 0, 4 },
+    { 3, 2, 6, 3, 6, 7 },
+    { 6, 5, 4, 4, 6, 7 },
+    { 0, 3, 7, 0, 7, 4 },
+    { 2, 1, 5, 2, 5, 6 },
+};
 
 // Keeps only the box planes whose silhouette edge or face can be seen in the view frustum.
 // Returns whether any front face is still visible.

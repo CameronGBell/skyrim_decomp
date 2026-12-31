@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc92130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Scoped the manifold around the query, tested separate face branches and removed repeated contact and status assignments."
+      ],
+      "still_differs": "The equal-byte version repeated a distance assignment. A single assignment changed the output stores and vector scheduling.",
+      "suspected_cause": "The original may use a contact setter that accepts a separate distance.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

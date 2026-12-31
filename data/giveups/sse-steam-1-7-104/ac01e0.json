@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac01e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared queue, visited map and type cache, with nested and early-out visitor tests."
+      ],
+      "still_differs": "91/607. The queue traversal keeps different fields live and uses a shorter frame.",
+      "suspected_cause": "The ring buffer may expose a combined front and removal helper.",
+      "best_similarity": 14.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

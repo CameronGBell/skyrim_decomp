@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d5abed0589bcb6b9c4bfaeb3d37d5ceb9a2bf617668ee2feb9b1a0ff4d677d8.json",
+  "versions": [
+    {
+      "sha256": "5d5abed0589bcb6b9c4bfaeb3d37d5ceb9a2bf617668ee2feb9b1a0ff4d677d8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function657930@Main@@QEAAXXZ",
+        "?g_autoWaterEnabled20b3730@@3_NA",
+        "?g_interfaceStrings21a05c8@@3PEAUInterfaceStrings@@EA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z",
+        "?g_unk31def28@@3IA",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?g_mode20d69d8@@3HA",
+        "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA",
+        "?Function52da20@TESWaterSystem@@QEAAXXZ",
+        "?Function52d380@TESWaterSystem@@QEAAXXZ",
+        "?g_cullingProcess3436048@@3PEAVBSCullingProcess@@EA",
+        "?Prethread@BSCompoundFrustum@@QEAAXXZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?Update@TESWaterSystem@@QEAAXPEAVBSCullingProcess@@@Z",
+        "?g_autoWater21a05e0@@3PEAVBGSAutoWater@@EA",
+        "?GetEntryObject_fd66f0@@YAXAEAV?$NiPointer@VNiTexture@@@@AEBUTextureHandle@@@Z",
+        "?g_waterTexture33d3e60@@3V?$NiPointer@VNiSourceTexture@@@@A",
+        "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "?SetTextures1540f30@CopyShaderPass@@QEAAXPEAUTexture@BSGraphics@@0I@Z",
+        "?Function1540f70@CopyShaderPass@@QEAAXIIIIII@Z",
+        "?Dispatch@CopyShaderPass@@QEAAIII@Z",
+        "?Add@?$PtrMultiProdCons@UWaterTextureRequest@@$0BAA@@BSTLocklessQueue@@QEAAXPEAUWaterTextureRequest@@@Z",
+        "??1?$NiPointer@VNiTexture@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

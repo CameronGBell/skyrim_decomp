@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4fa350",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with the classes of 0x504230: 1744 of 1749 bytes"
+      ],
+      "still_differs": "the image tests a node and then the address of a member of it for null, a form the project refuses (#7206); an unused array is made later",
+      "suspected_cause": "a list helper that gives the address of the next link",
+      "best_similarity": 38.02,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

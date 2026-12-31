@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB layout; community declarations; 2013 map names through the merged TESFile headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB layout; community declarations; 2013 map names through the merged TESFile headers; FO4 sibling similarity reported by the origin check, body not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the layout follows generated/crashlogger_pdb/types/TESFile.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFile, FORM_1c9b20, WIN32_FIND_DATAA_1c9b20, FILETIME_1c9b20: CRASHLOGGER_PDB(59818@2026.10.24); the members of TESFile and of these types too; the last three have a suffix here
@@ -8,12 +8,16 @@
 // TESFile::unk020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 64 bits wide there, two 32-bit halves here
 // g_threadSafeFiles: GUESS(low); the name of the merged TESFile_1cd5f0.h
 // Function1d0ea0, unk024, a_file, a_parent, a_fileName: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_f4.cpp:208 resembles TESFile::operator new (short heap helper found by the origin check after drafting, not opened or adapted, CC0-1.0)
+// allocationBytes: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSString_10d710.h"
+// MemoryManager and Allocate: labelled in MemoryManager.h
+#include "bscore/MemoryManager.h"
 
 bool Function1d0ea0(const char* a_fileName);  // callee at 0x1d0ea0
 
@@ -86,6 +90,12 @@ struct FileHeader_1c9b20
 class TESFile
 {
 public:
+    // The per-thread copies are allocated on the engine heap.
+    static void* operator new(std::size_t allocationBytes)
+    {
+        return MemoryManager::Instance().Allocate(allocationBytes, 0, false);
+    }
+
     static constexpr std::uint32_t kDefaultCacheSize = 0x10000;
     static constexpr std::uint32_t kFirstFormID = 0x800;
     static constexpr std::uint8_t  kNoIndex = 0xFF;

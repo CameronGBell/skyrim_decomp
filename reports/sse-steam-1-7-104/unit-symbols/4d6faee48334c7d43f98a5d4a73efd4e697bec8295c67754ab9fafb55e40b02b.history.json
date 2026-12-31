@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d6faee48334c7d43f98a5d4a73efd4e697bec8295c67754ab9fafb55e40b02b.json",
+  "versions": [
+    {
+      "sha256": "4d6faee48334c7d43f98a5d4a73efd4e697bec8295c67754ab9fafb55e40b02b",
+      "base": null,
+      "added": [
+        "__real@45800000",
+        "__real@40800000",
+        "__real@43340000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function47a550@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@_N@Z",
+        "?GetPathingRequest6a5bc0@Actor@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?DidPathingFail@Actor@@QEBA_NXZ",
+        "?StartTravelToRef@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@_N1@Z",
+        "?Function7bc520@PatrolActorPackageData@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetCurrentPackage@ActorProcess@@QEAAPEAVActorPackage@@XZ",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?Function47c4a0@BGSProcedurePatrolExecState@@QEBAMXZ",
+        "?ComputeSpeedIndex@ActorProcess@@QEAAIPEAVActor@@MMM_N1@Z",
+        "?SetMovementSpeed@ActorProcess@@QEAAXPEAVActor@@I_N@Z",
+        "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "?g_execStateKind31ec960@@3QEBXEB",
+        "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBQEBX@Z",
+        "?SetTargType@PackageTarget@@QEAAXW4PACK_TARG_TYPE@@@Z",
+        "?SetTargReference@PackageTarget@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?CanSleep@TESFurniture@@QEBA_NXZ",
+        "?InitSleep@BGSProcedureSitSleepExecState@@QEAAXPEAUPatrolFurniture@@@Z",
+        "?InitSit@BGSProcedureSitSleepExecState@@QEAAXPEAUPatrolFurniture@@@Z",
+        "?IsPathingComplete@Actor@@QEBA_NXZ",
+        "?g_fAIPatrolHysteresisWidth20a0f68@@3VSetting@@A",
+        "??0BGSAIWorldLocationRefRadius@@QEAA@AEBV?$NiPointer@VTESObjectREFR@@@@MM@Z",
+        "?IsRefAtLocation@BGSAIWorldLocationRefRadius@@QEBA_NPEAVTESObjectREFR@@@Z",
+        "??1IAIWorldLocation@@UEAA@XZ",
+        "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?SetNextReferenceForPatrol@PatrolActorPackageData@@QEAA_N_N0@Z",
+        "?SetNodeSucceeded@BGSProcessContext@@QEAAXXZ",
+        "?Function47a480@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@@Z",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1BGSAIWorldLocationRefRadius@@UEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

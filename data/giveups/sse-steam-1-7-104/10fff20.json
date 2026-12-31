@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10fff20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared temporary array with an inline support query and both floating point modes."
+      ],
+      "still_differs": "The query loops agree in outline. Capacity selection and final projection spills differ.",
+      "suspected_cause": "The reserve helper collapses an empty capacity test.",
+      "best_similarity": 44.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

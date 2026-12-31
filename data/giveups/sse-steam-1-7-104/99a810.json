@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99a810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared target lookup, explicit handle copies and two ways to express duplicate removal and result selection."
+      ],
+      "still_differs": "227/700. The table base has a longer lifetime and the new key path moved after the common exit.",
+      "suspected_cause": "Aliasing among the two arrays and the temporary reference handle affects loop register pressure.",
+      "best_similarity": 32.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

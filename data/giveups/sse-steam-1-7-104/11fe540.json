@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11fe540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "difference by subtraction, by components and by reversed operands",
+        "a component constructor"
+      ],
+      "still_differs": "in the segment case the target loads the first two components of the difference in the other order",
+      "suspected_cause": "the original spells the difference vector or the dot product in another way",
+      "best_similarity": 89.2,
+      "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/11fe540.cpp"
+      }
+    }
+  ]
+}

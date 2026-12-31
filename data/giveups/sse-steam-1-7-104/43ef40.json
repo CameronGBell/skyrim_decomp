@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x43ef40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms of the guards and the remove step"
+      ],
+      "still_differs": "one null test, one store and three stack places",
+      "suspected_cause": "the guard class and the scopes",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

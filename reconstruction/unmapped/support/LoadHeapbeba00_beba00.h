@@ -1,40 +1,43 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and the included community and symbol declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadHeapbeba00, Loadbeba00, RecordHolderbeba00, ArraySizebeba00: GUESS(low) STANDIN; the heap of the merged unit LoadQueue_bebaf0.h with the steps that take an entry out; that unit declares only the one that puts an entry in
-// Pop, RemoveTop, DestroyItems, SiftDown, SwapItems, RemoveItems, record, priority, holder, items, capacity, count, unk0C, a_load, a_other, a_index, a_items, a_first, a_second, a_buffer, a_itemSize, a_start, a_oldEnd, a_newEnd, a_count, item, buffer: GUESS(low)
+// Pop, RemoveTop, DestroyItems, SiftDown, SwapItems, RemoveItems, other, held, i, RemoveFinished, a_collector, priority, holder, items, capacity, size, count, unk0C, a_load, a_other, a_index, a_items, a_first, a_second, a_buffer, a_itemSize, a_start, a_oldEnd, a_newEnd, a_count, item, buffer: GUESS(low)
 // Recordbebc80, Functionbebc80: from FreeFunction_bebc80.h, labelled there
+// FinishedCollector_bea760: from LoadHeapbeba00_bea760.h, labelled there
+// BSTSmartPointerIntrusiveRefCount, Acquire: from BSTArray_beb3b0.h, labelled there
+// BSTSmartPointer, ptr: from skyrim_shared/pathfinding/BSNavmesh_11df2c0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
+#include "BSTArray_beb3b0.h"
 #include "FreeFunction_bebc80.h"
 
+struct FinishedCollector_bea760;
+
 // Holds one reference to a record.
-class RecordHolderbeba00
+class RecordHolderbeba00 : public BSTSmartPointer<Recordbebc80>
 {
 public:
-    ~RecordHolderbeba00() { Functionbebc80(record); }
+    // Release the reference held by this heap entry.
+    ~RecordHolderbeba00() { Functionbebc80(ptr); }
 
+    // Take the new reference before releasing the previous one.
     RecordHolderbeba00& operator=(const RecordHolderbeba00& a_other)
     {
-        Recordbebc80* const other = a_other.record;
-        Recordbebc80* const held = record;
+        Recordbebc80* const other = a_other.ptr;
+        Recordbebc80* const held = ptr;
         if (other != held) {
-            if (other) {
-                // Interlocked, as the step that gives a reference back is.
-                _InterlockedIncrement(&other->refCount);
-            }
-            record = other;
+            BSTSmartPointerIntrusiveRefCount<Recordbebc80>::Acquire(other);
+            ptr = other;
             Functionbebc80(held);
         }
         return *this;
     }
-
-    Recordbebc80* record;  // 00
 };
+static_assert(sizeof(RecordHolderbeba00) == 8, "record holder size");
 
 // A record that waits in the heap with a number that orders it.
 struct Loadbeba00
@@ -61,6 +64,9 @@ class LoadHeapbeba00
 public:
     // Takes the first entry out and hands it over. Returns false when there is none.
     bool Pop(Loadbeba00& a_load);  // compared: 0xbeba00
+
+    // Remove the first load accepted by the collector.
+    bool RemoveFinished(const FinishedCollector_bea760& a_collector);  // compared: 0xbea760
 
     Loadbeba00*     items;     // 00
     std::uint32_t   capacity;  // 08

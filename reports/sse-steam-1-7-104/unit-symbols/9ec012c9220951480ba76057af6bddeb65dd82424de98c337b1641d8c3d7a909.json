@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functionc612a0@Objc612a0@@QEAAPEAVhkDataArrayImpl@@HPEAUTypec612a0@@HH@Z": {
+      "rva": 12980896,
+      "size": 856
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??_7ArrayOfTuplesImplementation@@6B@": {
+      "rva": 27360408,
+      "size": null
+    },
+    "??_7?$Scalarc612a0@E@@6B@": {
+      "rva": 27359800,
+      "size": null
+    },
+    "??_7Integersc612a0@@6B@": {
+      "rva": 27359056,
+      "size": null
+    },
+    "??_7?$Scalarc612a0@M@@6B@": {
+      "rva": 27361016,
+      "size": null
+    },
+    "??_7Vectorsc612a0@@6B@": {
+      "rva": 27361320,
+      "size": null
+    },
+    "??0Pointersc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@@Z": {
+      "rva": 12965504,
+      "size": null
+    },
+    "??0Recordsc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@H@Z": {
+      "rva": 12965568,
+      "size": null
+    },
+    "??_7?$Scalarc612a0@PEBD@@6B@": {
+      "rva": 27362536,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc612a0@Objc612a0@@QEAAPEAVhkDataArrayImpl@@HPEAUTypec612a0@@HH@Z",
+        "rva": "0xc612a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ArrayOfTuplesImplementation@@6B@",
+        "rva": "0x1a17c98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$Scalarc612a0@E@@6B@",
+        "rva": "0x1a17a38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Integersc612a0@@6B@",
+        "rva": "0x1a17750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$Scalarc612a0@M@@6B@",
+        "rva": "0x1a17ef8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Vectorsc612a0@@6B@",
+        "rva": "0x1a18028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Pointersc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@@Z",
+        "rva": "0xc5d680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Recordsc612a0@@QEAA@PEAUObjc612a0@@PEAUTypec612a0@@H@Z",
+        "rva": "0xc5d6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$Scalarc612a0@PEBD@@6B@",
+        "rva": "0x1a184e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

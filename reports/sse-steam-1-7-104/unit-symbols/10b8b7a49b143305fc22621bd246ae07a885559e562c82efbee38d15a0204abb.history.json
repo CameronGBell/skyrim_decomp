@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10b8b7a49b143305fc22621bd246ae07a885559e562c82efbee38d15a0204abb.json",
+  "versions": [
+    {
+      "sha256": "10b8b7a49b143305fc22621bd246ae07a885559e562c82efbee38d15a0204abb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Update@MarketplaceContent@@QEAAXPEAVBSUserContent@BSPlatform@@@Z",
+        "??0NumberedText@BSPlatform@@QEAA@AEBU01@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "??1NumberedText@BSPlatform@@QEAA@XZ",
+        "?instance@BSBethesdaPlatform@BSPlatform@@2PEAV12@EA",
+        "?Function1257a00@BSBethesdaPlatform@BSPlatform@@QEAA_NPEBD@Z",
+        "??4?$shared_ptr@X@std@@QEAAAEAV01@$$QEAV01@@Z",
+        "?Function125dfb0@BSUserContent@BSPlatform@@QEBA?AV?$shared_ptr@VContentObject1B0@BSPlatform@@@std@@I@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Function125e360@BSUserContent@BSPlatform@@QEBA?AV?$shared_ptr@VContentObject228@BSPlatform@@@std@@XZ",
+        "?Refresh@MarketplaceContent@@QEAAXXZ",
+        "??1?$shared_ptr@VContentObject1B0@BSPlatform@@@std@@QEAA@XZ",
+        "??1?$shared_ptr@VContentObject228@BSPlatform@@@std@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

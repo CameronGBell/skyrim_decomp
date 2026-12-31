@@ -88,21 +88,21 @@ class MovementControllerNPC :
     public IAnimationSetCallbackFunctor    // 148
 {
 public:
-    void ForceCurrentMovementType(MOVEMENT_TYPE a_type);
+    void ForceCurrentMovementType(MOVEMENT_TYPE a_type);  // compared: 0x798980
 
 private:
-    void DoSetAnimationDriven798500();
-    void DoSetMotionDrivenControls798570();
-    void Function798450();
-    void Function7984d0();
-    void DoSetAnimationDrivenAllowPlannerRotation7986b0();
-    void DoSetAnimationDrivenAllowControlsRotation7986e0();
-    void Function798710();
-    void Function798820();
-    void Function798850();
-    void DoSetStaticPathing798880();
-    void Function798900();
-    void Function7985d0();
+    void DoSetAnimationDriven798500();  // callee at 0x798500
+    void DoSetMotionDrivenControls798570();  // callee at 0x798570
+    void Function798450();  // callee at 0x798450
+    void Function7984d0();  // callee at 0x7984d0
+    void DoSetAnimationDrivenAllowPlannerRotation7986b0();  // callee at 0x7986b0
+    void DoSetAnimationDrivenAllowControlsRotation7986e0();  // callee at 0x7986e0
+    void Function798710();  // callee at 0x798710
+    void Function798820();  // callee at 0x798820
+    void Function798850();  // callee at 0x798850
+    void DoSetStaticPathing798880();  // callee at 0x798880
+    void Function798900();  // callee at 0x798900
+    void Function7985d0();  // callee at 0x7985d0
 
     std::uint8_t  unk150[0x70];   // 150
     std::uint64_t unk1C0;         // 1C0

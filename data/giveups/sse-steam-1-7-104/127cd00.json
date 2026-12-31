@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x127cd00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "without the tests for null before the tests of the kind",
+        "with them: equal bytes, but the test of the kind gives the same answer alone"
+      ],
+      "still_differs": "the image asks two JSON values whether they are null before it asks for their kind; the first answer cannot change the result",
+      "suspected_cause": "the usual two calls written out by the author",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

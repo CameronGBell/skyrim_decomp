@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb6b930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct indexing, body accessor, named callback parameter and cached array reference."
+      ],
+      "still_differs": "797/801 best. A single address calculation reverses the base and index operands.",
+      "suspected_cause": "Both operands have equal scale. The compiler chooses the opposite address order after the timing call.",
+      "best_similarity": 99.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms: helpers, index types, casts, reference locals"
+      ],
+      "still_differs": "the operand order of one address",
+      "suspected_cause": "the array accessor of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // GFxDisplayList: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASMemberVisitor, Visit, RemoveCharacter, VisitMembers, RemoveAt, FindIndex, entries: GUESS(low)
+// GASMemberVisitor, Visit, RemoveCharacter, VisitMembers, RemoveAt, FindIndex, entries, MarkAtDepth, a_depth, a_id: GUESS(low)
 #pragma once
 
 #include "GFxCharacter.h"
@@ -21,6 +21,7 @@ class GFxDisplayList
 public:
     bool RemoveCharacter(GFxCharacter* a_character);       // compared: 0xd3b2e0
     void VisitMembers(GASMemberVisitor* a_visitor) const;  // compared: 0xd3bdc0
+    void MarkAtDepth(std::int32_t a_depth, const std::uint32_t& a_id);  // compared: 0xd3af40
     void RemoveAt(std::uint64_t a_index);                  // callee at 0xd3b270
 
     // The first place whose depth is not below the given one.

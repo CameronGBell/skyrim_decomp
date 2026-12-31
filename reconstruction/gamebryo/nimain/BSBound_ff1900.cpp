@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations and sibling symbol-file names through the included shared headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: factory adapted from the project unit below and the pinned image listing.
 // Adapted bodies: BSBound::CreateObject, from the twin 0xff4410 (reconstruction/gamebryo/nianimation/BSAnimInteractionMarker_ff4410.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBound: EXE_RTTI

@@ -72,6 +72,24 @@ public:
         --_elementsInUse;
     }
 
+    // EnqueueFront: GUESS(low); the high priority insert of 0xbf8910
+    // Put the new element before the current head.
+    void EnqueueFront(const T& a_event)
+    {
+        if (_elementsInUse >= _capacity) {
+            if (_capacity == 0) {
+                SetCapacity(8);
+            } else {
+                SetCapacity(_capacity * 2);
+            }
+        }
+        if (_head == 0) {
+            _head = _capacity;
+        }
+        _data[--_head] = a_event;
+        ++_elementsInUse;
+    }
+
     // Adds a copy of a_event at the end and makes more room first when there is none.
     void Enqueue(const T& a_event)
     {

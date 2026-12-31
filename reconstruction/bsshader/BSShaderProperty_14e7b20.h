@@ -1,8 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; merged headers of this repository, whose reference counting follows sibling code; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the reference count bodies noted below; names as labelled below.
-// Adapted bodies: NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator* and NiPointer::operator-> have the form of the merged gamebryo/nimain/NiPointer.h, whose header lists their sources. The origin check reports NiPointer::operator* (include/RE/N/NiSmartPointer.h:160) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Code origin: reconstruction from the pinned image listing with the shared reference count bodies noted below; names as labelled below.
+// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator* and NiPointer::operator-> have the form of the merged gamebryo/nimain/NiPointer.h, whose header lists their sources. NiPointer::operator* (include/RE/N/NiSmartPointer.h:160) resembles CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them. The reference counting is in the included gamebryo/nimain/NiRefObject.h, which credits it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,18 +8,22 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 resembles NiPointer::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 resembles NiPointer::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:45 resembles NiPointer::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiRefObject, NiPointer, NiRefObject::DecRefCount, NiRefObject::DeleteThis, _refCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); for the draft of this unit; the body compiled here is in gamebryo/nimain/NiRefObject.h, credited there
+// NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSShaderProperty, BSGeometry, BSShader, BSLight, NiObject, NiObjectNET, NiTexture, NiSourceTexture, GetBaseTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderProperty, BSGeometry, BSShader, BSLight, NiObjectNET, NiTexture, NiSourceTexture, GetBaseTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSRenderPass, RenderPassArray, AppendNew, BSShaderPropertyLightData, BSFadeNode and the data members without an unk prefix: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // DebugRenderMode and its values, UpdateDebugRenderPasses, GetUtilityTechnique, GetLightCount, CountShadowLights, GetPassCount, GetCurrentFade, IsReduced, loadLevel, loadFlags, count, pass, previous, lightCapacity, g_utilityShader, g_textureLevelValues, a_mode, a_property, Unk_*, unk*: GUESS(low)
 // a_geometry, a_ptr, controllers, extra, extraDataSize, flags, formatPrefs, maxSize, name, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../gamebryo/nimain/NiObject.h"
 
 class BSGeometry;
 class BSLight;
@@ -40,33 +42,6 @@ enum class DebugRenderMode : std::uint32_t
     kUnk9 = 9
 };
 
-// An engine object that counts its owners. Declared again: the merged gamebryo/nimain/NiPointer.h has an unsigned count, and the
-// atomic step takes a long.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void IncRefCount()
-    {
-        // Reference counts are updated atomically across engine threads.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    // Drops one owner; the last one deletes the object.
-    void DecRefCount()
-    {
-        // Reference counts are updated atomically across engine threads.
-        const long count = _InterlockedDecrement(&_refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 // Holds one reference to an engine object.
@@ -93,47 +68,6 @@ public:
     T* operator->() const { return _ptr; }
 
     T* _ptr;  // 00
-};
-
-// A partial view: the virtual functions after the first two belong to NiObject and are not used here.
-class NiObject : public NiRefObject
-{
-public:
-    virtual void Unk_02();  // 02
-    virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual void Unk_0C();  // 0C
-    virtual void Unk_0D();  // 0D
-    virtual void Unk_0E();  // 0E
-    virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
-    virtual void Unk_11();  // 11
-    virtual void Unk_12();  // 12
-    virtual void Unk_13();  // 13
-    virtual void Unk_14();  // 14
-    virtual void Unk_15();  // 15
-    virtual void Unk_16();  // 16
-    virtual void Unk_17();  // 17
-    virtual void Unk_18();  // 18
-    virtual void Unk_19();  // 19
-    virtual void Unk_1A();  // 1A
-    virtual void Unk_1B();  // 1B
-    virtual void Unk_1C();  // 1C
-    virtual void Unk_1D();  // 1D
-    virtual void Unk_1E();  // 1E
-    virtual void Unk_1F();  // 1F
-    virtual void Unk_20();  // 20
-    virtual void Unk_21();  // 21
-    virtual void Unk_22();  // 22
-    virtual void Unk_23();  // 23
-    virtual void Unk_24();  // 24
 };
 
 class NiObjectNET : public NiObject

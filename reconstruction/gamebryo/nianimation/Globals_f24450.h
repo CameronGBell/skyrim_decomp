@@ -1,13 +1,21 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named in the .cpp; stand-in declarations come from it too.
+// Code origin: declarations and inline bodies adapted from the cited siblings.
 // SPDX-License-Identifier: CC0-1.0
 // LoadEnum: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name, identity with this function unproven
+// StreamBinView_cf, StreamBinView_cf::Load: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the fnv_decomp file cited below has the same bodies
 // Globals: GUESS(low); placeholder name
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:363
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:305
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:189
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:197
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:298
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:357
+// Adapted bodies: LoadEnum and StreamBinView_cf::Load from the cited siblings.
 #pragma once
 
 class AnimationKey
 {
-  public:
+public:
     enum KeyType
     {
         NiAnimationKey__KeyType_NOINTERP = 0,
@@ -20,69 +28,30 @@ class AnimationKey
     };
 };
 
-struct NiStream;
-struct StreamBinView_cf;
-struct TimedAnimationKey;
-struct WriteStream;
-
-struct WriteStream
-{
-    void* data00;
-    unsigned int position04;
-    unsigned int unk08;
-    unsigned int(* write0c)(WriteStream*, const void*, unsigned int, unsigned int*, int);
-    inline void Write(const void* data)
-    {
-        unsigned int size = 4;
-        position04 += write0c(this, data, 4, &size, 1);
-    }
-};
-
-struct NiStream
-{
-    WriteStream* GetWriter()
-    {
-        return *reinterpret_cast<WriteStream**>((char*)this + 0x250);
-    }
-};
-
-
-typedef TimedAnimationKey*(* CreateFn_cf)(NiStream&, unsigned int);
-typedef void(* FillFn_cf)(TimedAnimationKey*, unsigned int, unsigned char);
-extern CreateFn_cf Data011f3db0[];
-extern FillFn_cf Data011f3780[];
-
-struct StreamStand_cf
-{
-    void* vtable;
-    unsigned int refCount;
-    void LoadStream(NiStream& stream);
-};
-
-struct KeyOwnerStand_cf
-{
-    void* vtable;
-    unsigned int refCount;
-    unsigned int m_uiNumKeys;
-    void* m_pKeyArray;
-    int m_eRequestType;
-    unsigned char m_ucKeyDataSize;
-    void SetKeyData(TimedAnimationKey* keys, unsigned int numKeys, int type);
-};
-
 struct StreamBinView_cf
 {
     void* vtable;
     unsigned int absolutePosition;
-    unsigned int(* read)(StreamBinView_cf* stream, void* buffer, unsigned int totalBytes,
-                                unsigned int* componentSizes, unsigned int componentCount);
+    unsigned int (*read)(StreamBinView_cf* stream, void* buffer, unsigned int totalBytes,
+                         unsigned int* componentSizes, unsigned int componentCount);
 
-    template <class T> void Load(T* value)
+    // Reads one value of a plain type and advances the position.
+    template <class T>
+    inline void Load(T* value)
     {
         unsigned int size = sizeof(T);
         absolutePosition += read(this, value, sizeof(T), &size, 1);
     }
 };
+
+// Reads an enum value, which the stream stores as an unsigned int.
+template <class T>
+inline void LoadEnum(StreamBinView_cf* istr, T& v)
+{
+    unsigned int u;
+    istr->Load(&u);
+    v = (T)u;
+}
 
 struct Globals
 {

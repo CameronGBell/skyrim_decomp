@@ -1,11 +1,12 @@
 // Code origin: Reconstruction by v-macrev with Codex assistance from pinned-image analysis, informed by the cited sibling serialization and comparison shapes.
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image).
+// Source exposure: mixed (community headers, the cited sibling, the shared scene and lock headers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:8
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:32
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:58
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:187
+// NiSkinInstance::SaveBinary, NiSkinInstance::RegisterStreamables, NiSkinInstance::IsEqual: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); control flow only
 // Adapted bodies: SaveBinary, RegisterStreamables and IsEqual use the cited sibling control flow, with layout, call sites and argument order checked against the pinned image; LoadBinary was reconstructed from the pinned image.
 // 0xef6f50 NiSkinInstance::~NiSkinInstance
 // 0xf096a0 NiSkinInstance::LoadBinary
@@ -19,36 +20,16 @@
 #include <cstddef>
 #include <new>
 
-// InitializeCriticalSection: OBSERVED; named Windows import for the instance lock
-// lockStorage, UpdatePartition, partition: GUESS(low)
-extern "C" __declspec(dllimport) void InitializeCriticalSection(SkinInstanceLock* lockStorage) noexcept;
+// UpdatePartition, partition: GUESS(low)
 void UpdatePartition(NiObject* partition);
 
-SkinInstanceLock::SkinInstanceLock() noexcept
-{
-    InitializeCriticalSection(this);
-}
-
-// The complete destructor is external. Its declaration lets the compiler emit the deleting
-// destructor beside the constructor's virtual table.
-NiSkinInstance::NiSkinInstance() :
-    rootParent(nullptr),
-    bones(nullptr),
-    boneWorldTransforms(nullptr),
-    numMatrices(0),
-    numRegisters(0),
-    allocatedSize(0),
-    boneMatrices(nullptr),
-    prevBoneMatrices(nullptr),
-    skinToWorldWorldToSkinMatrix(nullptr)
-{
-}
-
+// Construct the instance in the caller's storage.
 NiSkinInstance* NiSkinInstance::Ctor()
 {
     return new (this) NiSkinInstance;
 }
 
+// Read the skin, partition and parent links and skip the bone links.
 void NiSkinInstance::LoadBinary(NiStream& streamRef)
 {
     NiObject::LoadBinary(streamRef);
@@ -59,6 +40,7 @@ void NiSkinInstance::LoadBinary(NiStream& streamRef)
 }
 
 // boneCount, index, other: GUESS(low)
+// Register the skin, optional partition, parent and bones with the stream.
 bool NiSkinInstance::RegisterStreamables(NiStream& streamRef)
 {
     if (!NiObject::RegisterStreamables(streamRef)) {
@@ -77,6 +59,7 @@ bool NiSkinInstance::RegisterStreamables(NiStream& streamRef)
     return true;
 }
 
+// Write the three object links, then the bone count and bone links.
 void NiSkinInstance::SaveBinary(NiStream& streamRef)
 {
     NiObject::SaveBinary(streamRef);
@@ -90,6 +73,7 @@ void NiSkinInstance::SaveBinary(NiStream& streamRef)
     }
 }
 
+// Compare the base object, skin data and optional partition.
 bool NiSkinInstance::IsEqual(NiObject* comparedObject)
 {
     if (!NiObject::IsEqual(comparedObject)) {
@@ -108,6 +92,7 @@ bool NiSkinInstance::IsEqual(NiObject* comparedObject)
     return true;
 }
 
+// Update the skin partition.
 void NiSkinInstance::Unk_25()
 {
     UpdatePartition(skinPartition.get());

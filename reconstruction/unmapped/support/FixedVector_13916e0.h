@@ -27,6 +27,21 @@ void std::vector<Element139c330, GrowthAllocator<Element139c330>>::_Destroy(Elem
 class FixedVector_13916e0
 {
 public:
+    // Starts without elements.
+    FixedVector_13916e0() :
+        count(0)
+    {
+    }
+
+    // Takes the elements over by move assignment.
+    FixedVector_13916e0(FixedVector_13916e0&& a_other) :
+        count(0)
+    {
+        *this = std::move(a_other);
+    }
+
+    ~FixedVector_13916e0();  // callee at 0x1390c40, declared only
+
     // Destroys all currently held elements, either inline or on the heap.
     void destroy()
     {

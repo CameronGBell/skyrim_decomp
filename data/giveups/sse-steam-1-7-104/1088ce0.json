@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1088ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared transform and closest-point helpers, SIMD normalization on each path, named axes, scalar sqrt and fast math."
+      ],
+      "still_differs": "The fallback uses both crosses but their lifetimes differ. The closest point and endpoints occupy other slots with fewer saved lanes.",
+      "suspected_cause": "Normalization constants remain near the estimate instead of being carried across both branches. The optimizer needs fewer live vectors.",
+      "best_similarity": 16.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

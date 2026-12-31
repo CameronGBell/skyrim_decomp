@@ -831,7 +831,12 @@ After exporting the current packs, the bot can reuse a whole unit's first-host c
 same PR (`tools/verifier/reuse_compares.py`). Before a retry in the same slot it moves completed attempts
 aside so the export starts clean even after an interruption. The newest attempt for those inputs must have
 passed every function together within two days. The bot checks the current include closure, raw file hashes,
-v2 digest, recipe, compiler pins, target image and rows, tools, runner configuration and binding inputs.
+v2 digest, recipe, compiler pins, target image and rows, runner configuration and binding inputs.
+The key includes the attempt and prefetch commands, inherited environment, the Python imports of the
+exporter, verifier and reuse checks, the scripts they run, and every non-Python file under `tools/`.
+Both the bot checkout and the slot supply code. Changing a bot message or the contributor CLI alone
+leaves the key intact. The bot compares the exported task, map, pack contents, listing and hints
+after setting aside the slot-specific task ID and brief path and the time taken to export each pack.
 It checks the copied object, bound map, hints and reports against the finished attempt. A split or incomplete
 unit runs again. The original reports and host facts stay with the attempt.
 

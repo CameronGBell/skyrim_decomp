@@ -5,7 +5,7 @@
 // MovementAgentPathFollowerVirtual, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing: EXE_RTTI
 // g_pathManagerInterfaceName, PathFollowerData, PathFollowerData::refCount, unk04, PathFollowerDataPtr, ptr, unk08, unk38, shared, data, registry, SharedRefPtr: GUESS(low)
 // block, obj: GUESS(low) STANDIN; placeholder names
-// IMovementInterface, InterfaceName, InterfaceRegistry, RefCountedObj, RemoveInterface, g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
+// IMovementInterface, InterfaceName, InterfaceRegistry, RefCountedObj, RemoveInterface, Obj17b7320, g_unk3351000: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
 // Unregister: GUESS(low)
 // 0x1229e70, 0x1229e20: OBSERVED; what these two addresses do, as this project's accepted functions there have it
 #pragma once
@@ -110,7 +110,7 @@ public:
     void Unregister()
     {
         if (registry != nullptr) {
-            registry->RemoveInterface(g_plannerInterfaceName);
+            registry->RemoveInterface(Obj17b7320::g_unk3351000);
             registry->RemoveInterface(g_pathManagerInterfaceName);
             registry = nullptr;
         }

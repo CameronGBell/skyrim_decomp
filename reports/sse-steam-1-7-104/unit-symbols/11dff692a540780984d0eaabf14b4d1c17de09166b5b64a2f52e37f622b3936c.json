@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?GetRayValidatorAndNodeGeneratorForSegment@TrianglePathWaterAndLedgeSplitter@@UEAA_NAEBUTrianglePathSegment@@AEAV?$BSScrapArray@VBSPathingNode@@@@AEAPEAUISmoothingRayValidator@@AEAPEAUIPathingNodeGenerator@@@Z": {
+      "rva": 18616048,
+      "size": 869
+    },
+    "?g_unitZ20ced68@@3VNiPoint3@@B": {
+      "rva": 34401640,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z": {
+      "rva": 13490144,
+      "size": null
+    },
+    "?Allocate@ScrapHeap@@QEAAPEAX_KI@Z": {
+      "rva": 13497952,
+      "size": null
+    },
+    "??0WaterPathRayValidator@@QEAA@XZ": {
+      "rva": 19141824,
+      "size": null
+    },
+    "??0WaterPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEBVNiPoint3@@2AEAV?$BSScrapArray@VBSPathingNode@@@@@Z": {
+      "rva": 19143984,
+      "size": null
+    },
+    "??0GroundPathRayValidator@@QEAA@AEBVBSPathingRequest@@@Z": {
+      "rva": 19141632,
+      "size": null
+    },
+    "??0GroundPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEAV?$BSScrapArray@VBSPathingNode@@@@@Z": {
+      "rva": 19143024,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "??3ISmoothingRayValidator@@SAXPEAXPEAVScrapHeap@@@Z": {
+      "rva": 18632048,
+      "size": null
+    },
+    "??3IPathingNodeGenerator@@SAXPEAXPEAVScrapHeap@@@Z": {
+      "rva": 18632048,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??3ISmoothingRayValidator@@SAXPEAXPEAVScrapHeap@@@Z",
+      "??3IPathingNodeGenerator@@SAXPEAXPEAVScrapHeap@@@Z"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRayValidatorAndNodeGeneratorForSegment@TrianglePathWaterAndLedgeSplitter@@UEAA_NAEBUTrianglePathSegment@@AEAV?$BSScrapArray@VBSPathingNode@@@@AEAPEAUISmoothingRayValidator@@AEAPEAUIPathingNodeGenerator@@@Z",
+        "rva": "0x11c0ef0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unitZ20ced68@@3VNiPoint3@@B",
+        "rva": "0x20ced68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z",
+        "rva": "0xcdd7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@ScrapHeap@@QEAAPEAX_KI@Z",
+        "rva": "0xcdf660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0WaterPathRayValidator@@QEAA@XZ",
+        "rva": "0x12414c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0WaterPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEBVNiPoint3@@2AEAV?$BSScrapArray@VBSPathingNode@@@@@Z",
+        "rva": "0x1241d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GroundPathRayValidator@@QEAA@AEBVBSPathingRequest@@@Z",
+        "rva": "0x1241400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GroundPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEAV?$BSScrapArray@VBSPathingNode@@@@@Z",
+        "rva": "0x1241970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3ISmoothingRayValidator@@SAXPEAXPEAVScrapHeap@@@Z",
+        "rva": "0x11c4d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3IPathingNodeGenerator@@SAXPEAXPEAVScrapHeap@@@Z",
+        "rva": "0x11c4d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

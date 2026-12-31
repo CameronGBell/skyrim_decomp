@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5e8b80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared sound functor state, a constructed offset, nullable range endpoints, a lambda and two volume expressions."
+      ],
+      "still_differs": "The last flag and volume used opposite registers. The array size load also followed the category address calculation.",
+      "suspected_cause": "The entry cursor and actor reference both die before the final category change and leave two registers available.",
+      "best_similarity": 92.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

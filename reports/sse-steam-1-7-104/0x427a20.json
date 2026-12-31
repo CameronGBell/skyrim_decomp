@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "db14e36311d8d74d185e837e860c94c5256f7f26d439cca63d67ceef14359307",
+        "object_sha256": "45c42fa535d8d42764a44d9b89dbd62a0d1e1727938a832aa6b1b8e0163cd7fa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -38,6 +38,7 @@
           "reconstruction/bssystem/EntryDBBase_152e60.h",
           "reconstruction/bssystem/EntryDBBase_20bd20.h",
           "reconstruction/bssystem/EntryDBBase_20bed0.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
           "reconstruction/bssystem/Traits42e280_427a20.cpp",
           "reconstruction/bssystem/Traits42e280_427a20.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
@@ -47,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3502b614c0d191326eb47eda5e0d06f8b2caa80a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +59,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0fb0914fe82d350ad61a2dd262340a3d1be92e15",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +72,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52932059852,
+    "run_id": 53010932373,
     "rva": "0x427a20",
     "schema": 2,
-    "source_sha256": "4ba2b9ca84760463682de8b3174753012769b8c383c4052c06ba24465b499ad5",
+    "source_sha256": "72800b8f313de0d3930f60cf842852d1c1c5c308f5beb9c27fedd8c61707b076",
     "status": "pass",
     "symbols": [
       "?Create@Traits42e280@@SAXAEAV?$BSTSmartPointer@VStream@BSResource@@@@PEBDAEBU?$LoadArgs@UTraits42e280@@@BSResource@@AEAPEAX@Z"
@@ -110,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "81d0c81a595e049a9de590e7a16b7733a85775fde221dbc9f910628cc7038797",
           "code_sections": 7,
-          "object_sha256": "db14e36311d8d74d185e837e860c94c5256f7f26d439cca63d67ceef14359307"
+          "object_sha256": "45c42fa535d8d42764a44d9b89dbd62a0d1e1727938a832aa6b1b8e0163cd7fa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -222,7 +223,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/Traits42e280_427a20.cpp",
-          "source_revision": "4ba2b9ca84760463682de8b3174753012769b8c383c4052c06ba24465b499ad5"
+          "source_revision": "72800b8f313de0d3930f60cf842852d1c1c5c308f5beb9c27fedd8c61707b076"
         },
         "symbol_map_sha256": "23ef58e7b7e01b28a442fdec44361f179c49e8420218bb3c369ef46f730c93cf",
         "target": {
@@ -235,7 +236,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/Traits42e280_427a20.cpp",
-    "digest": "4ba2b9ca84760463682de8b3174753012769b8c383c4052c06ba24465b499ad5",
+    "digest": "72800b8f313de0d3930f60cf842852d1c1c5c308f5beb9c27fedd8c61707b076",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -245,6 +246,7 @@
       "reconstruction/bssystem/EntryDBBase_152e60.h",
       "reconstruction/bssystem/EntryDBBase_20bd20.h",
       "reconstruction/bssystem/EntryDBBase_20bed0.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
       "reconstruction/bssystem/Traits42e280_427a20.cpp",
       "reconstruction/bssystem/Traits42e280_427a20.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",

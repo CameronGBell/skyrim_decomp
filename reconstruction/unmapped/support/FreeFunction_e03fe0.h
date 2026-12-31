@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Matrix2D_e03fe0, FillInfo_e03fe0, Renderer_e03fe0, Holder_e03fe0, Ctx_e03fe0, Fill_e03fe0: GUESS(low) STANDIN
-// Functione03fe0, Matrix2D_e03fe0::m, FillInfo_e03fe0::tex, FillInfo_e03fe0::matrix, FillInfo_e03fe0::unk20: GUESS(low)
-// Renderer_e03fe0::Slot00 to Renderer_e03fe0::Slot22, Renderer_e03fe0::SetSolidColor, Renderer_e03fe0::SetFillTexture: GUESS(low)
+// Functione03fe0, FillInfo_e03fe0::tex, FillInfo_e03fe0::matrix, FillInfo_e03fe0::unk20: GUESS(low)
+// Renderer_e03fe0::Slot00 to Renderer_e03fe0::Slot1B, Slot1D, Slot1F to Slot22, Renderer_e03fe0::SetSolidColor, Renderer_e03fe0::SetFillTexture: GUESS(low)
 // Holder_e03fe0::unk00, Holder_e03fe0::renderer18, Ctx_e03fe0::unk00, Ctx_e03fe0::holder68: GUESS(low)
 // Fill_e03fe0::BuildGrad_e05020, Fill_e03fe0::BuildImg_e052a0, Fill_e03fe0::type, Fill_e03fe0::unk01, Fill_e03fe0::color: GUESS(low)
 #pragma once
@@ -12,28 +12,37 @@
 #include <cstddef>
 #include <cstdint>
 
+// xRow, yRow: GUESS(low) STANDIN; identity constructor and the 2D determinant indicate two affine rows.
 struct Matrix2D_e03fe0
 {
     Matrix2D_e03fe0();  // external callee: 0xd03aa0
 
-    float m[2][3];  // 00
+    float xRow[3];  // 00
+    float yRow[3];  // 0c
 };
 static_assert(sizeof(Matrix2D_e03fe0) == 0x18, "Matrix2D_e03fe0 size");
 
-struct FillInfo_e03fe0
+// FillBinding_e66a90: GUESS(low) STANDIN; the multi-fill path builds the matrix and only uses successful outputs.
+struct FillBinding_e66a90
 {
-    FillInfo_e03fe0()
-        : matrix()
-    {
-        tex = nullptr;
-    }
-
     void*           tex;     // 00
     Matrix2D_e03fe0 matrix;  // 08
     std::uint64_t   unk20;   // 20
 };
+
+// The single-fill path also tests tex when no builder ran.
+struct FillInfo_e03fe0 : FillBinding_e66a90
+{
+    FillInfo_e03fe0()
+    {
+        tex = nullptr;
+    }
+};
 static_assert(offsetof(FillInfo_e03fe0, matrix) == 0x08, "FillInfo_e03fe0::matrix offset");
 static_assert(sizeof(FillInfo_e03fe0) == 0x28, "FillInfo_e03fe0 size");
+
+// Cachee66a90, SetIndices, Draw, SetFills: GUESS(low) STANDIN; slots used by the indexed draw at 0xe66a90.
+struct Cachee66a90;
 
 class Renderer_e03fe0
 {
@@ -45,10 +54,14 @@ public:
     virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13();
     virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
     virtual void Slot18(); virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B();
-    virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F();
+    virtual void SetIndices(const void*, unsigned, int, Cachee66a90*);  // 1C
+    virtual void Slot1D();
+    virtual void Draw(unsigned, int, unsigned, unsigned, unsigned);  // 1E
+    virtual void Slot1F();
     virtual void Slot20(); virtual void Slot21(); virtual void Slot22();
     virtual void SetSolidColor(const std::uint32_t* color);     // 118 (slot 0x23)
     virtual void SetFillTexture(const FillInfo_e03fe0* info);   // 120 (slot 0x24)
+    virtual void SetFills(unsigned, FillBinding_e66a90*, FillBinding_e66a90*, FillBinding_e66a90*);  // 25
 };
 
 struct Holder_e03fe0

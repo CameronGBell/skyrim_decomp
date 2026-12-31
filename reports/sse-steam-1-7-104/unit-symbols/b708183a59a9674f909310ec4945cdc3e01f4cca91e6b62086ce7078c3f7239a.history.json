@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b708183a59a9674f909310ec4945cdc3e01f4cca91e6b62086ce7078c3f7239a.json",
+  "versions": [
+    {
+      "sha256": "b708183a59a9674f909310ec4945cdc3e01f4cca91e6b62086ce7078c3f7239a",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__real@40490fdb",
+        "__real@c0490fdb",
+        "__real@3f800000",
+        "__real@bf800000",
+        "__real@40c90fdb",
+        "?Functionb79840@Objb79840@@QEAAXAEAPEBHAEAPEAT__m128@@AEBUMotorListb79840@@AEAUStateb79840@@AEBUInputb79840@@AEAUSchemaOutc22ca0@@@Z",
+        "?g_nextAxis_b797b0@@3QBHB",
+        "?Atan2Approx_aabb90@@YAMMM@Z",
+        "?Start@@YAXAEBT__m128@@AEBUInputb79840@@PEAUSchemac22ca0@@AEAM@Z",
+        "?Compute@@YAXPEAUMotorb79840@@AEBUMotorRequestb79840@@AEAUMotorInfoc22ca0@@@Z",
+        "?Commit@@YAXAEBUMotorInfoc22ca0@@AEBUQueryInc22ca0@@PEAUSchemac22ca0@@AEAUSchemaOutc22ca0@@@Z"
+      ]
+    }
+  ]
+}

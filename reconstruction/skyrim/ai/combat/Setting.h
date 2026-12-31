@@ -7,7 +7,7 @@
 // Setting::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
 // Setting, Setting::~Setting: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // fCombatAnticipateTime, fCombatBlockAttackStrikeAngleMult, fCombatBlockAttackReachMult, fCombatCloseRangeTrackTargetDistance, fCombatRangedDistance, fCombatMaintainOptimalDistanceMaxAngle, fCombatMaintainRangeDistanceMin, fCombatFlankingStalkRange, fCombatTargetLocationRepositionAngleMult, fCombatCoverWaitLookOffsetDistance, fCombatCoverAttackMaxWaitTime, fCombatOrbitDistance, fCombatFlyingAttackTargetDistanceThreshold, fCombatMagicDefaultLongDuration, fCombatMagicDefaultShortDuration, fCombatMagicProjectileFiringArc, fCombatMagicTacticalDuration, fCombatMagicImmediateAimVariance, fCombatMagicConcentrationAimVariance, fCombatMagicWardMagickaEquipLimit, fCombatMagicWardAttackRangeDistance, fCombatRestoreStopCastThreshold, fCombatMagicStaggerDistance, fCombatMagicBoundItemDistance, fCombatMagicArmorDistanceMin, fCombatShoutHeadTrackingAngleMult, fCombatShoutHeadTrackingAngleMovingMult, fCombatShoutMaxHeadTrackingAngle, fCombatShoutReleaseTime, fCombatInventoryRangedScoreMult, fCombatFleeTargetAvoidRadius, fCombatFleeTargetGatherRadius, fCombatSearchCheckDestinationDistanceMin, fCombatSearchCheckDestinationDistanceMid, fCombatSearchCheckDestinationDistanceMax, fCombatSearchCheckDestinationTime, fCombatSearchLocationCheckTime, fCombatSearchLocationInitialCheckTime, fCombatAcquireWeaponReachDistance, fCombatBoundWeaponDPSBonus: OBSERVED; the setting's own name string in the image
-// fCombatBlockMaxTargetRetreatVelocity: OBSERVED; the setting name the image stores with this object
+// fCombatBlockMaxTargetRetreatVelocity, fCombatDiveBombOffsetPercent: OBSERVED; the setting name the image stores with this object
 #pragma once
 
 #include <cstddef>
@@ -45,6 +45,7 @@ extern Setting fCombatFlankingStalkRange;  // data at 0x20a2330
 extern Setting fCombatTargetLocationRepositionAngleMult;  // data at 0x20a2408
 extern Setting fCombatCoverWaitLookOffsetDistance;  // data at 0x20a2690
 extern Setting fCombatCoverAttackMaxWaitTime;  // data at 0x20a26f0
+extern Setting fCombatDiveBombOffsetPercent;  // data at 0x20a2750
 extern Setting fCombatOrbitDistance;  // data at 0x20a2768
 extern Setting fCombatFlyingAttackTargetDistanceThreshold;  // data at 0x20a29f0
 extern Setting fCombatMagicDefaultLongDuration;  // data at 0x20a2a20

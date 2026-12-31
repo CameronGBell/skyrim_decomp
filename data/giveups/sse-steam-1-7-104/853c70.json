@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x853c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a draft with the guards of Actor_699900.h and the array of Function_854a60.h, helpers for the parts of the loop"
+      ],
+      "still_differs": "3 of 1061 bytes too short; the scopes of the form number and of the empty flags are not found yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 65.88,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

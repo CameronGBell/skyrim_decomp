@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c622fa1fba045d80f45316b3b6941a48f826e3968bd4fbc5b08127e57111299.json",
+  "versions": [
+    {
+      "sha256": "4c622fa1fba045d80f45316b3b6941a48f826e3968bd4fbc5b08127e57111299",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3f800000",
+        "?MoveToOffset@hkgpMeshView@@QEBAMMAEBUhkVector4@@AEAU2@H@Z",
+        "?g_zeroVector19ba670@@3UhkVector4@@B",
+        "__xmm@80000000800000008000000080000000",
+        "?GetClosestPoint@hkgpMeshView@@QEBAMAEBUhkVector4@@AEAU2@PEA_N@Z",
+        "?SettleAtOffset@hkgpMeshView@@QEBAMMAEAUhkVector4@@H@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z"
+      ]
+    }
+  ]
+}

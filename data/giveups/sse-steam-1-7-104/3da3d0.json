@@ -47,6 +47,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "1 form; lower than the earlier record"
+      ],
+      "still_differs": "the inlined sort step and the list walk",
+      "suspected_cause": "the sort of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -10,7 +10,7 @@
 MovementPlannerArbiter::~MovementPlannerArbiter()
 {
     if (registry != nullptr) {
-        registry->RemoveInterface(g_plannerInterfaceName);
+        registry->RemoveInterface(Obj17b7320::g_unk3351000);
         registry = nullptr;
     }
 }

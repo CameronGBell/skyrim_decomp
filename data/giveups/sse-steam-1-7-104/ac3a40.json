@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac3a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared Havok allocator with a partial type node, byte flags and a do-while parent walk."
+      ],
+      "still_differs": "The field appends aligned but register assignments for the base offset and zero constant changed around the parent lookup.",
+      "suspected_cause": "The parser and allocation calls split several lifetimes across nested loops.",
+      "best_similarity": 77.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

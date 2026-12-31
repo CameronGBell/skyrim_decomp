@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function944590@InventoryMenu@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 9717136,
+      "size": 877
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?Function905370@ItemList@@QEAAPEAVInventoryEntryData@@XZ": {
+      "rva": 9458544,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?Function946260@ItemList@@QEAAX$$QEAUSoulGemCollector944590@@@Z": {
+      "rva": 9724512,
+      "size": null
+    },
+    "?GetSoulValue@InventoryEntryData@@QEBAHXZ": {
+      "rva": 2264000,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVActor@@PEAVTESBoundObject@@PEAM@Z": {
+      "rva": 3723248,
+      "size": null
+    },
+    "?Function421830@@YAMM@Z": {
+      "rva": 4331568,
+      "size": null
+    },
+    "?GetItemMaxCharge@InventoryEntryData@@QEBAMXZ": {
+      "rva": 2263232,
+      "size": null
+    },
+    "?Function946fe0@@YAMPEAVInventoryEntryData@@_N@Z": {
+      "rva": 9727968,
+      "size": null
+    },
+    "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?Function229a20@InventoryEntryData@@QEAAXMPEAVInventoryChanges@@PEAVExtraDataList@@@Z": {
+      "rva": 2267680,
+      "size": null
+    },
+    "?IsWorn@ExtraDataList@@QEBA_N_N0@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?UpdateWeaponAbility@Actor@@QEAAXPEAVTESForm@@PEAVExtraDataList@@_N@Z": {
+      "rva": 7167648,
+      "size": null
+    },
+    "?$TSS0@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4HA": {
+      "rva": 35249848,
+      "size": null
+    },
+    "?defaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4V2@A": {
+      "rva": 35246464,
+      "size": null
+    },
+    "?SetSoul@ExtraDataList@@QEAAXW4SOUL_LEVEL@@@Z": {
+      "rva": 1444448,
+      "size": null
+    },
+    "?GetEventSource946b30@@YAPEAV?$BSTEventSource@UEvent_9468f0@@@@XZ": {
+      "rva": 9726768,
+      "size": null
+    },
+    "?SendEvent@?$BSTEventSource@UEvent_9468f0@@@@QEAAXAEBUEvent_9468f0@@@Z": {
+      "rva": 9726192,
+      "size": null
+    },
+    "?g_updateSoundName1978310@@3QBDB": {
+      "rva": 26706704,
+      "size": null
+    },
+    "?PlaySound@@YAXPEBD@Z": {
+      "rva": 10035360,
+      "size": null
+    },
+    "?Update_Impl@ItemList@@QEAAXPEAVTESObjectREFR@@@Z": {
+      "rva": 9460016,
+      "size": null
+    },
+    "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ": {
+      "rva": 13505008,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "??0BGSDefaultObjectManager@@QEAA@XZ": {
+      "rva": 3258416,
+      "size": null
+    },
+    "??__Fdefaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@YAXXZ": {
+      "rva": 24363136,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1?$BSScrapArray@PEAVInventoryEntryData@@@@QEAA@XZ": {
+      "rva": 9724768,
+      "size": null
+    },
+    "_Init_thread_abort": {
+      "rva": 22707324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function944590@InventoryMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x944590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function905370@ItemList@@QEAAPEAVInventoryEntryData@@XZ",
+        "rva": "0x905370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function946260@ItemList@@QEAAX$$QEAUSoulGemCollector944590@@@Z",
+        "rva": "0x946260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSoulValue@InventoryEntryData@@QEBAHXZ",
+        "rva": "0x228bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVActor@@PEAVTESBoundObject@@PEAM@Z",
+        "rva": "0x38cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function421830@@YAMM@Z",
+        "rva": "0x421830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItemMaxCharge@InventoryEntryData@@QEBAMXZ",
+        "rva": "0x2288c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function946fe0@@YAMPEAVInventoryEntryData@@_N@Z",
+        "rva": "0x946fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function229a20@InventoryEntryData@@QEAAXMPEAVInventoryChanges@@PEAVExtraDataList@@@Z",
+        "rva": "0x229a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn@ExtraDataList@@QEBA_N_N0@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateWeaponAbility@Actor@@QEAAXPEAVTESForm@@PEAVExtraDataList@@_N@Z",
+        "rva": "0x6d5ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4HA",
+        "rva": "0x219deb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?defaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@4V2@A",
+        "rva": "0x219d180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSoul@ExtraDataList@@QEAAXW4SOUL_LEVEL@@@Z",
+        "rva": "0x160a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEventSource946b30@@YAPEAV?$BSTEventSource@UEvent_9468f0@@@@XZ",
+        "rva": "0x946b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@?$BSTEventSource@UEvent_9468f0@@@@QEAAXAEBUEvent_9468f0@@@Z",
+        "rva": "0x9468f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updateSoundName1978310@@3QBDB",
+        "rva": "0x1978310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaySound@@YAXPEBD@Z",
+        "rva": "0x9920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update_Impl@ItemList@@QEAAXPEAVTESObjectREFR@@@Z",
+        "rva": "0x905930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "rva": "0xce11f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BGSDefaultObjectManager@@QEAA@XZ",
+        "rva": "0x31b830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fdefaults@?1??GetDefaultObjects@@YAAEBVBGSDefaultObjectManager@@XZ@YAXXZ",
+        "rva": "0x173c080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSScrapArray@PEAVInventoryEntryData@@@@QEAA@XZ",
+        "rva": "0x946360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_abort",
+        "rva": "0x15a7c7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

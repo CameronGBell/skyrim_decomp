@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93725882504a71b2f15664e18923ff1c2ee720598244bddbc539e1cd74ec5876.json",
+  "versions": [
+    {
+      "sha256": "93725882504a71b2f15664e18923ff1c2ee720598244bddbc539e1cd74ec5876",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Function2a8740@Obj2a8740@@SAPEAVNiColorInterpolator@@PEAVTESFile@@AEAI_NAEBUNiColorA@@@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?Read2a8740@@YA_NPEAVTESFile@@PEAXI@Z",
+        "?g_usedKeys31a580c@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1NiLinColorKey@@QEAA@XZ",
+        "??0NiLinColorKey@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_colorKeys_31db5d0@@3PAVNiLinColorKey@@A",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?g_usedData31a5804@@3IA",
+        "??0NiObject@@QEAA@XZ",
+        "??_7NiColorData@@6B@",
+        "?g_data31cc630@@3PAVNiColorData@@A",
+        "?Replace2a8740@@YAXPEAVNiColorData@@PEAVNiColorKey@@IH@Z",
+        "??0NiColorInterpolator@@QEAA@PEAVNiColorData@@@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "??_V@YAXPEAX_K@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

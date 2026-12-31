@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESWorldSpace::GetCell follows TESWorldSpace::Function1b4b50 in skyrim_shared/world/TESWorldSpace_1b4b50.h. DebugTextPrinterFunctor and its constructor follow the first sibling file below (CC0-1.0). gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments, destructor, Acquire and Release adapted from the public Fallout 4 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:325
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_2_f4.cpp:189 (the signature of DebugTextPrinterFunctor::operator())
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:322 (the name ObstacleA)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_o2.cpp:514 (the name Navmeshes)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles the former NiPointer::NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles the former NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_c_f4.cpp:40 resembles the former NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -17,8 +20,15 @@
 // IDebugText::PrintX, IDebugText::Func4_140ED1A40, IDebugText::Func5_140ED1AC0: CRASHLOGGER_PDB(59818@2026.10.24); members of DebugText there
 // TESObjectCELL::GetDataXandY: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsmain/AddCellGrassTask_19edb0.h
 // TES::GetCurrentCell: SYMBOLS(fo4-pdb); as in the merged bsmain/TES_1a0180.h
+// BSNavmeshInfo, navMeshID: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSNavmeshInfoSearch_11c7ec0.h
+// BSNavmeshReferenceObstacleArray::ObstacleA, BSNavmeshObstacleData::Navmeshes, auiFormID, arspArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// DebugTextPrinterFunctor::operator(): SYMBOLS(fo4-pdb)
+// BSNavmeshInfo::GetNavMeshID, BSNavmeshReferenceObstacleArray::unk14, BSNavmeshObstacleData::unk18: GUESS(low)
+// BSContainer, ForEachResult: from bscore/ForEachResult.h, labelled there
 // BSTSmartPointer, formFlags, formID, GetFormID, cellFlags, worldSpace, IsInteriorCell, cellMap, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshObstacleUndoData::STATE, kActive, kWantToUndo, kUndone, kDeleted, eState: GUESS(low); after the texts printed for the values
+// TESForm::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::Slot01, TESForm::Slot02, TESForm::Slot03, TESForm::Slot04, TESForm::Slot05, TESForm::Slot06, TESForm::Slot07, TESForm::Slot08, TESForm::Slot09, TESForm::Slot0A, TESForm::Slot0B, TESForm::Slot0C, TESForm::Slot0D, TESForm::Slot0E, TESForm::Slot0F, TESForm::Slot10, TESForm::Slot11, TESForm::Slot12, TESForm::Slot13, TESForm::Slot14, TESForm::Slot15, TESForm::Slot16, TESForm::Slot17, TESForm::Slot18, TESForm::Slot19, TESForm::Slot1A, TESForm::Slot1B, TESForm::Slot1C, TESForm::Slot1D, TESForm::Slot1E, TESForm::Slot1F, TESForm::Slot20, TESForm::Slot21, TESForm::Slot22, TESForm::Slot23, TESForm::Slot24, TESForm::Slot25, TESForm::Slot26, TESForm::Slot27, TESForm::Slot28, TESForm::Slot29, TESForm::Slot2A, TESForm::Slot2B, TESForm::Slot2C, TESForm::Slot2D, TESForm::Slot2E, TESForm::Slot2F, TESForm::Slot30, TESForm::Slot31: GUESS(low) STANDIN
 // PrintDebugText4d6370, Function1178b40, Function1178c60, GetNavMeshes, NavMeshArray::GetAt, NavMeshArray::size, meshes, owner, refCount: GUESS(low)
 // g_tes32303b8, g_suppressCellCreation_tls_0x5d8, TESForm::HasFlag3, kFlag3, kInterior, TESWorldSpace::GetCell: GUESS(low)
 // g_backgroundTasksText, g_nextBatchText, g_currentNavmeshesText, g_navmeshFormat, g_activeFormat, g_undoneFormat, g_wantToUndoFormat, g_deletedFormat, g_currentObstaclesText: GUESS(low)
@@ -35,6 +45,7 @@
 #include "../../bscore/BSReadWriteLock_ef20.h"
 #include "../../bscore/BSTArray_3def40.h"
 #include "../../bscore/BSTHashMap_3d5c70.h"
+#include "../../bscore/ForEachResult.h"
 #include "../../gamebryo/nimain/NiRefObject_435d30.h"
 #include "../../gamebryo/nimain/NiPointer_194880.h"
 
@@ -54,21 +65,39 @@ public:
     virtual void Print(std::int32_t a_column, std::uint32_t a_color, const char* a_format, ...);                                               // 06
 };
 
-// The obstacles that belong to one reference. Partial view up to the form ID of the reference.
+// What the game keeps about one navigation mesh. Partial view.
+class BSNavmeshInfo
+{
+public:
+    // The number of the mesh.
+    std::uint32_t GetNavMeshID() const { return navMeshID; }
+
+    std::uint32_t navMeshID;  // 00
+};
+
+class BSNavmeshObstacleData;
+
+// The obstacles that belong to one reference. Partial view up to the array.
 class BSNavmeshReferenceObstacleArray : public NiRefObject
 {
 public:
-    std::uint32_t formID;  // 10
+    std::uint32_t                              formID;     // 10
+    std::uint32_t                              unk14;      // 14
+    BSTArray<NiPointer<BSNavmeshObstacleData>> ObstacleA;  // 18
 };
 static_assert(offsetof(BSNavmeshReferenceObstacleArray, formID) == 0x10, "BSNavmeshReferenceObstacleArray::formID offset");
+static_assert(offsetof(BSNavmeshReferenceObstacleArray, ObstacleA) == 0x18, "BSNavmeshReferenceObstacleArray::ObstacleA offset");
 
-// An obstacle on the navigation meshes. Partial view up to the array it belongs to.
+// An obstacle on the navigation meshes. Partial view up to the meshes it touches.
 class BSNavmeshObstacleData : public NiRefObject
 {
 public:
-    BSNavmeshReferenceObstacleArray* owner;  // 10
+    BSNavmeshReferenceObstacleArray* owner;      // 10
+    std::uint64_t                    unk18[17];  // 18
+    BSTArray<BSNavmeshInfo*>         Navmeshes;  // A0
 };
 static_assert(offsetof(BSNavmeshObstacleData, owner) == 0x10, "BSNavmeshObstacleData::owner offset");
+static_assert(offsetof(BSNavmeshObstacleData, Navmeshes) == 0xA0, "BSNavmeshObstacleData::Navmeshes offset");
 
 // What it takes to undo one obstacle in one mesh. Partial view.
 class BSNavmeshObstacleUndoData : public NiRefObject
@@ -114,6 +143,20 @@ public:
     };
 
     virtual ~TESForm();  // 00
+    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();  // 01
+    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08();  // 05
+    virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();  // 09
+    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10();  // 0D
+    virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();  // 11
+    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();  // 15
+    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C();  // 19
+    virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20();  // 1D
+    virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();  // 21
+    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();  // 25
+    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C();  // 29
+    virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();  // 2D
+    virtual void Slot31();  // 31
+    virtual const char* GetFormEditorID() const;  // 32
 
     // Whether bit 3 of the form flags is set.
     bool HasFlag3() const { return (formFlags >> kFlag3) & 1; }
@@ -260,6 +303,9 @@ extern TES* g_tes32303b8;  // external: 0x32303b8
 struct DebugTextPrinterFunctor
 {
     explicit DebugTextPrinterFunctor(IDebugText* a_text) : text(a_text) {}
+
+    // Prints one entry: the reference and the meshes that its obstacles touch. Defined in HashMapTable_4d1910.cpp.
+    BSContainer::ForEachResult operator()(std::uint32_t auiFormID, NiPointer<BSNavmeshReferenceObstacleArray> arspArray) const;
 
     IDebugText* text;  // 00
 };

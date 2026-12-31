@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a28ea21e70e7709779cfbc44726cb509da4fa122ec84707d3ef31a3f0bcd493a.json",
+  "versions": [
+    {
+      "sha256": "a28ea21e70e7709779cfbc44726cb509da4fa122ec84707d3ef31a3f0bcd493a",
+      "base": null,
+      "added": [
+        "?Function636260@@YAIPEAUTable_636260@@PEAUContext_636260@@@Z",
+        "?g_formTypeMap_636260@@3PAIA",
+        "?GetVal1_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "?GetVal2_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "?GetVal3_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "?LookupFormByID_636260@@YAPEAUForm_636260@@I@Z",
+        "?SaveForm_636260@@YAXPEAUManager_636260@@PEAUForm_636260@@IPEAUSaveBuffer_636260@@@Z",
+        "?CompressBuffer_636260@@YAIPEAUManager_636260@@PEAUSaveBuffer_636260@@@Z",
+        "?GetHeaderSize_636260@@YAIPEAUSaveBuffer_636260@@@Z",
+        "?RecordForm_636260@@YAXPEAUManager_636260@@IPEAUForm_636260@@IIIIIIE_N@Z"
+      ]
+    }
+  ]
+}

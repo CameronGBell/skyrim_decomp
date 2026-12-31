@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_element: EXE_RTTI
-// UIPoint, a_x, a_y, x, y, a_other, UIRect, left, top, right, bottom, a_left, a_top, a_right, a_bottom, Set, Contains, a_point, Corner, Width, Height, UIHit, element, id, childIndex, unk10, kind, direction, kPlainKind, a_parent, a_id, a_bounds, Reset, Draw, Tick, a_elapsed, HitTest, a_hit, SetVisible, a_visible, SetActive, a_active, MoveCentre, SetBounds, SetParent, Unknown0A, RemoveChild, a_child, AddChild, FromScreen, local, above, parent, corner, bounds, visible, active, hittable, owner, children: GUESS(low)
+// UIPoint, a_x, a_y, x, y, a_other, UIRect, left, top, right, bottom, a_left, a_top, a_right, a_bottom, Set, Contains, a_point, Corner, Width, Height, UIHit, element, id, childIndex, unk10, kind, direction, kPlainKind, a_parent, a_id, a_bounds, Reset, Draw, Tick, a_elapsed, HitTest, a_hit, SetVisible, a_visible, SetActive, a_active, MoveCentre, SetBounds, SetParent, Unknown0A, RemoveChild, a_child, AddChild, GetRect, FromScreen, local, above, parent, corner, bounds, visible, active, hittable, owner, children: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -106,6 +106,9 @@ public:
 
     void AddChild(UI_element* a_child);
 
+    // The rectangle that the element takes up.
+    UIRect GetRect() const { return bounds; }
+
     // The point as seen from the element above this one.
     UIPoint FromScreen(const UIPoint& a_point) const
     {
@@ -132,3 +135,13 @@ static_assert(offsetof(UI_element, bounds) == 0x0C, "UI_element::bounds");
 static_assert(offsetof(UI_element, owner) == 0x20, "UI_element::owner");
 static_assert(offsetof(UI_element, children) == 0x38, "UI_element::children");
 static_assert(sizeof(UI_element) == 0x58, "UI_element size");
+
+// Read the incoming edges together before updating the element's rectangle.
+inline void UI_element::SetBounds(const UIRect& a_bounds)
+{
+    const float left = a_bounds.left;
+    const float top = a_bounds.top;
+    const float right = a_bounds.right;
+    const float bottom = a_bounds.bottom;
+    bounds.Set(left, top, right, bottom);
+}

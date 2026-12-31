@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea06d7d04bcf114bf0a6968a1533b25e89afaccc9279ba0aafd91ac1b8548cbd.json",
+  "versions": [
+    {
+      "sha256": "ea06d7d04bcf114bf0a6968a1533b25e89afaccc9279ba0aafd91ac1b8548cbd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearCheckHandler@CallbackReset128ead0@@SAXXZ",
+        "?g_failureFunction3351420@@3V?$Callable128b700@USignature128e7e0@@@@A",
+        "??4?$CallableOwner128b700@USignature128e7e0@@@@QEAAAEAV0@$$QEAV0@@Z"
+      ]
+    }
+  ]
+}

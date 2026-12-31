@@ -49,6 +49,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Kept the typed single-element storage and switched from a named const reference to passing GetHandle directly to RemoveLinkedRefChild."
+      ],
+      "still_differs": "Passing the temporary directly restored the expected length and improved the aligned score. Only the handle address and a register save and restore differ.",
+      "suspected_cause": "The same two stack slots change roles in 0x167ae0 even though that call also takes a keyword. Inspect how the owner supplies the handle in both functions.",
+      "best_similarity": 89.8,
+      "similarity_basis": "132/147 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/167b80-handle-lifetime.md"
+      }
     }
   ]
 }

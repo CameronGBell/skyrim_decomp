@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x920fd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Unique pointer and custom owner, signed and unsigned search position, explicit move and ownership transfer on copy."
+      ],
+      "still_differs": "703/724 best. Same length. The insertion computes the destination address in another register.",
+      "suspected_cause": "The allocator temporary and the moved row compete for the same register after insertion.",
+      "best_similarity": 97.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

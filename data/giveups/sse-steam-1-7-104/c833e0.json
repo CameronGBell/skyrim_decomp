@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc833e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the sphere and triangle views, changed the feature count width, contact storage and FP mode."
+      ],
+      "still_differs": "The stack frame, normal construction and saved registers across the welding callback differ.",
+      "suspected_cause": "Uncertain feature layout and lifetime of the separate normal and position while welding.",
+      "best_similarity": 34.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

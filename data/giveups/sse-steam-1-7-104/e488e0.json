@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe488e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared saved cursor, a glyph snapshot, packed index fields, a separate cursor reset, early returns and both exception modes."
+      ],
+      "still_differs": "The cursor reset computes the saved address twice. The register holding the result flag and the save locations differ.",
+      "suspected_cause": "The temporary cursor and glyph data overlap in lifetime only for the restore path. Inlining changes how long the saved address stays live.",
+      "best_similarity": 53.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

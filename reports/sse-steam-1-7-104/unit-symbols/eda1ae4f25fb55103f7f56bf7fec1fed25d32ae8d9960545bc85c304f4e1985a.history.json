@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eda1ae4f25fb55103f7f56bf7fec1fed25d32ae8d9960545bc85c304f4e1985a.json",
+  "versions": [
+    {
+      "sha256": "eda1ae4f25fb55103f7f56bf7fec1fed25d32ae8d9960545bc85c304f4e1985a",
+      "base": null,
+      "added": [
+        "__real@3eaaaa9f",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function504230@@YA_NAEBV?$BSTSmartPointer@VPathingRequestSafeStraightLine@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "?Function11b7580@BSPathingLocation@@QEAA_NXZ",
+        "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@@@AEAG@Z",
+        "??0ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_instance31ec8d8@@3PEAVPathing@@EA",
+        "??0NavMeshSearchSLPoint@@QEAA@AEBVPathingRequestSafeStraightLine@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Function4f13f0@NavMeshSearchSLPoint@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$PathStepArray@UBSFastNavmeshTriLocation@@@@AEAV?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "?Function11deea0@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+        "?Function4fae40@@YAIPEAVBSPathingSolution@@AEBUNiPoint3@@PEAVBSNavmeshInfo@@@Z",
+        "?SetLoadedVirtualNodeIndices_11d7bc0@@YAXPEAVBSPathingSolution@@II@Z",
+        "?Function11becf0@Pathing@@QEAA_NAEBVPathingRequest@@AEAVBSPathingSolution@@AEBUNiPoint3@@2AEBV?$PathStepArray@UBSFastNavmeshTriLocation@@@@AEBV?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1NavMeshSearchSLPoint@@UEAA@XZ",
+        "??1ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "??1?$BSScrapArray@PEBVBSNavmeshInfo@@@@QEAA@XZ",
+        "??1?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@QEAA@XZ",
+        "??1?$PathStepArray@UBSFastNavmeshTriLocation@@@@QEAA@XZ",
+        "??1?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

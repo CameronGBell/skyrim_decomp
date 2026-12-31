@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1a42b0 TES::CountTriangles
-// Adapted bodies: none known. The header's IncRefCount and DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount) (MIT); those bodies were not opened.
+// Adapted bodies: none in this file. The reference counting is in the included gamebryo/nimain/NiRefObject.h, which credits it.
 #include "TES_1a42b0.h"
 
 std::int32_t TES::CountTriangles(NiNode* node, bool includeHidden)

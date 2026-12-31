@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27c47c9ef08fa0c2df38be03a1daefb7c301a95ad64e92a0b371c6fb6b3eeadf.json",
+  "versions": [
+    {
+      "sha256": "27c47c9ef08fa0c2df38be03a1daefb7c301a95ad64e92a0b371c6fb6b3eeadf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetActorValue@Actor@@SAXPEAVIVirtualMachine@BSScript@@IPEAV1@AEBVBSFixedString@@M@Z",
+        "?Function443320@@YAHPEBD@Z",
+        "?GetActorValueInfo@ActorValueList@@SAPEAVActorValueInfo@@H@Z",
+        "?g_noSuchValueText19952c0@@3QBDB",
+        "?WriteScriptError_a0e650@@YAXPEBD0PEAVIVirtualMachine@BSScript@@I@Z",
+        "?g_actorValueList219dec8@@3PEAVActorValueList@@EA",
+        "?g_valueOutOfRangeFormat1995878@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_noNameText19958a8@@3QBDB",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

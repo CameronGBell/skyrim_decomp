@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2532fdac1ca7c8b1d79db5c29d0fb43884cf9cb24379f453491fd494b9f4ddf4",
+        "object_sha256": "da7abe02e692ec294fa8c66734b6c0796140b5bfbfe110e6840346bd01deb06b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSSynchronizedClipGenerator_bb1150.cpp",
@@ -50,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "444e1043415af878c2741b0a568d2ec3c71e73d9",
+    "base_sha": "39eb492ef4a13c88bcc1447a96b4c94d88dbd759",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +61,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "dac031dc3a9e0f738eba9f243803a17c81314642",
+    "head_sha": "a5a92e327dac6195fd7b8a8fc1898c4a521ddc9e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52942599674,
+    "run_id": 52978301733,
     "rva": "0xbb1150",
     "schema": 2,
-    "source_sha256": "4a405bd7bec7ea46ea654cb2f0b12f4c1721c5a4178b4dc73fced3b44aa8fb89",
+    "source_sha256": "2c634ad409742f36c9eb52809d972cc86ef961add6859fb83d8fd6d1c5463bf5",
     "status": "pass",
     "symbols": [
       "?GetChildren@BSSynchronizedClipGenerator@@UEAAXIAEAUChildrenInfo@@@Z"
@@ -113,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "900e1e8e1e8c8c56920d1c477e669d8f3839f2de4c2a6501bfeb801eccaf44e8",
           "code_sections": 1,
-          "object_sha256": "2532fdac1ca7c8b1d79db5c29d0fb43884cf9cb24379f453491fd494b9f4ddf4"
+          "object_sha256": "da7abe02e692ec294fa8c66734b6c0796140b5bfbfe110e6840346bd01deb06b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -176,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSSynchronizedClipGenerator_bb1150.cpp",
-          "source_revision": "4a405bd7bec7ea46ea654cb2f0b12f4c1721c5a4178b4dc73fced3b44aa8fb89"
+          "source_revision": "2c634ad409742f36c9eb52809d972cc86ef961add6859fb83d8fd6d1c5463bf5"
         },
         "symbol_map_sha256": "d25411c6f93b0170b7dcbb3555eada5ad168aec45075054e7d03fbc943d12b19",
         "target": {
@@ -189,7 +189,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSSynchronizedClipGenerator_bb1150.cpp",
-    "digest": "4a405bd7bec7ea46ea654cb2f0b12f4c1721c5a4178b4dc73fced3b44aa8fb89",
+    "digest": "2c634ad409742f36c9eb52809d972cc86ef961add6859fb83d8fd6d1c5463bf5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSSynchronizedClipGenerator_bb1150.cpp",

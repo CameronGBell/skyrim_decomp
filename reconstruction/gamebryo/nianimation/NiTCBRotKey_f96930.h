@@ -1,15 +1,19 @@
 // Source exposure: mixed (Fallout 4 sibling source; Fallout 4 symbol-file names, as in the merged NiAnimationKey.h; community headers; the pinned image listing).
 // Code origin: adapted from the Fallout 4 decompilation; layout, callees and constants from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiTCBRotKey::CalculateDVals, from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: NiTCBRotKey::CalculateDVals, from momusdigital/f4_decomp@ac7151ed (CC0-1.0); operator*(float, const NiQuaternion&), run through gamebryo/nimain/NiQuaternion_f96930.h, from the same (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_4_o2.cpp:395
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_4_o2.cpp:432
 // NiAnimationKey, NiRotKey, NiTCBRotKey: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
 // m_fTime, m_quat, m_fTension, m_fContinuity, m_fBias, m_A, m_B: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
 // NiTCBRotKey::CalculateDVals: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_prev, a_next: GUESS(low)
+// FillDerivedVals: SYMBOLS(tesv-2013-map); as in NiTCBRotKey_f95ba0.h, identity with this function unproven
+// Functionf6f670: GUESS(low); as in the merged unmapped/support/FreeFunction_f6f670.h
+// a_prev, a_next, a_keys, a_count, a_keySize: GUESS(low)
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 #include "gamebryo/nimain/NiQuaternion_f96930.h"
 
@@ -31,7 +35,8 @@ public:
 class NiTCBRotKey : public NiRotKey
 {
 public:
-    void CalculateDVals(const NiTCBRotKey* a_prev, const NiTCBRotKey* a_next);  // compared: 0xf96930
+    void        CalculateDVals(const NiTCBRotKey* a_prev, const NiTCBRotKey* a_next);                    // compared: 0xf96930
+    static void FillDerivedVals(NiAnimationKey* a_keys, unsigned int a_count, unsigned char a_keySize);  // compared: 0xf964c0
 
     float        m_fTension;     // 14
     float        m_fContinuity;  // 18
@@ -43,3 +48,6 @@ static_assert(offsetof(NiTCBRotKey, m_quat) == 0x04, "m_quat offset");
 static_assert(offsetof(NiTCBRotKey, m_fTension) == 0x14, "m_fTension offset");
 static_assert(offsetof(NiTCBRotKey, m_A) == 0x20, "m_A offset");
 static_assert(sizeof(NiTCBRotKey) == 0x40, "NiTCBRotKey size");
+
+// Turns each key to the side of the one before it.
+void Functionf6f670(NiRotKey* a_keys, std::uint32_t a_count, std::uint8_t a_stride);  // callee at 0xf6f670

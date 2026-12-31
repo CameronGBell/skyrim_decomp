@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc33280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared timer stream, independent timer endings, explicit scratch allocation and aggregate versus member query copies."
+      ],
+      "still_differs": "The prologue saves extra registers later. Pair and key buffers exchange registers and the transform fields move in another order.",
+      "suspected_cause": "The final timer name stays live through the conditional scratch allocation. The stack allocator and body headers conflict on hkArray.",
+      "best_similarity": 55.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

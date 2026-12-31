@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f2ee6c56e41ef6cfdf9097c51ffd845b15226e8e69db203940a604a605f885b3",
+        "object_sha256": "b095c843ab3fa8460136dd1e28ac81de89b852f355ce426b1e23ee3fb6134192",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "affe6a3c2a25879fc235f18294aad1fdb4693e21",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fdbacf73e953bea8156babef82b44bf6497145a6",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52930894208,
+    "run_id": 52954867428,
     "rva": "0x15f1da0",
     "schema": 2,
-    "source_sha256": "b26191e03346f92f88df84a7dd663d8ba5804500f4e1700c1925d772107d763c",
+    "source_sha256": "7b3519260997b08e8124378d4ad5cbfce842e726c9ab532722adb83e59009bfd",
     "status": "pass",
     "symbols": [
       "?Press@UI_Button3@@QEAAXXZ"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "8eef1f82b09226aae45d1496f73b1d3a2e804ff065613e52bc0c374d4c8eaa96",
           "code_sections": 1,
-          "object_sha256": "f2ee6c56e41ef6cfdf9097c51ffd845b15226e8e69db203940a604a605f885b3"
+          "object_sha256": "b095c843ab3fa8460136dd1e28ac81de89b852f355ce426b1e23ee3fb6134192"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
-          "source_revision": "b26191e03346f92f88df84a7dd663d8ba5804500f4e1700c1925d772107d763c"
+          "source_revision": "7b3519260997b08e8124378d4ad5cbfce842e726c9ab532722adb83e59009bfd"
         },
         "symbol_map_sha256": "3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
-    "digest": "b26191e03346f92f88df84a7dd663d8ba5804500f4e1700c1925d772107d763c",
+    "digest": "7b3519260997b08e8124378d4ad5cbfce842e726c9ab532722adb83e59009bfd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

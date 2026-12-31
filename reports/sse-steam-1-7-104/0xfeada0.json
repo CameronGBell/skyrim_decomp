@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4d405bbb830d3d081e9c6c4e68a4531c6fb5b7333f5310ae1eca047909de5d5c",
+        "object_sha256": "d6ba157070355486983e3121ce4160b463dc4b2f29bbf525b3b15620cdf90103",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -47,6 +47,7 @@
           "reconstruction/gamebryo/nimain/NiAVObject_feada0.cpp",
           "reconstruction/gamebryo/nimain/NiAVObject_feada0.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/NiPointer.h"
         ]
@@ -54,18 +55,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +79,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52925747793,
+    "run_id": 52974725336,
     "rva": "0xfeada0",
     "schema": 2,
-    "source_sha256": "7a1746443c1b7a0c62312aa615a6192e8d80bc4e21ecc32bad058543250b89ee",
+    "source_sha256": "23f5661d2f2eaafba1522151c0f4d6a4fb8c69f1c0982c9a37a2dd2578020ce0",
     "status": "pass",
     "symbols": [
       "?BlendGeometry@@YA_NPEAVNiAVObject@@0MPEAX@Z"
@@ -110,14 +111,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "35923188a7e459ff216158061743451ef1aed6ba2208bd0b55d0cb104de03b51",
           "code_sections": 1,
-          "object_sha256": "4d405bbb830d3d081e9c6c4e68a4531c6fb5b7333f5310ae1eca047909de5d5c"
+          "object_sha256": "d6ba157070355486983e3121ce4160b463dc4b2f29bbf525b3b15620cdf90103"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiAVObject_feada0.cpp",
-          "source_revision": "7a1746443c1b7a0c62312aa615a6192e8d80bc4e21ecc32bad058543250b89ee"
+          "source_revision": "23f5661d2f2eaafba1522151c0f4d6a4fb8c69f1c0982c9a37a2dd2578020ce0"
         },
         "symbol_map_sha256": "d9cad4dc4e4b45f9d0deb9367ffe0d022d1f4bf9a197e780f7a8bdea76f8cf5a",
         "target": {
@@ -195,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiAVObject_feada0.cpp",
-    "digest": "7a1746443c1b7a0c62312aa615a6192e8d80bc4e21ecc32bad058543250b89ee",
+    "digest": "23f5661d2f2eaafba1522151c0f4d6a4fb8c69f1c0982c9a37a2dd2578020ce0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -214,6 +215,7 @@
       "reconstruction/gamebryo/nimain/NiAVObject_feada0.cpp",
       "reconstruction/gamebryo/nimain/NiAVObject_feada0.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/NiPointer.h"
     ]

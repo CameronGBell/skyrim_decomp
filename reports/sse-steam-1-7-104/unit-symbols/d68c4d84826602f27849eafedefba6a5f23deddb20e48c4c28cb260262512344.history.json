@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d68c4d84826602f27849eafedefba6a5f23deddb20e48c4c28cb260262512344.json",
+  "versions": [
+    {
+      "sha256": "d68c4d84826602f27849eafedefba6a5f23deddb20e48c4c28cb260262512344",
+      "base": null,
+      "added": [
+        "?Abort@CombatBehaviorParallel@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??1CombatBehaviorThread@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "?Abort@CombatBehaviorThread@@QEAAXXZ"
+      ]
+    }
+  ]
+}

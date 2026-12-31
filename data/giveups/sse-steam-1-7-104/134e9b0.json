@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x134e9b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a draft on the merged request classes, all calls and branches agree"
+      ],
+      "still_differs": "20 bytes too long; the walk through one list of entries has another form in the image",
+      "suspected_cause": "unknown",
+      "best_similarity": 63.47,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

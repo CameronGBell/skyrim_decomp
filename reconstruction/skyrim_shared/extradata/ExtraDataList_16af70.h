@@ -5,11 +5,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_1_f4.cpp:713 resembles the class operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSLightingTemplate, TESImageSpace, ExtraOcclusionPlaneRefData, ExtraRoomRefData: EXE_RTTI STANDIN; partial views, other headers declare their own
 // OcclusionPlaneLinkedRefData, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
-// OcclusionPlaneLinkedRefData::linkedRefs, ExtraOcclusionPlaneRefData::data, RoomRefData, RoomRefData::RoomRefData, RoomRefData::portalList, RoomRefData::roomList, RoomRefData::master, RoomRefData::lightingTemplate, RoomRefData::imageSpace, ExtraRoomRefData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::RoomRefData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in RE/E/ExtraRoomRefData.h
+// RoomRefData::RoomRefData: GUESS(low); the community declaration lists fields but does not spell out the constructor
+// OcclusionPlaneLinkedRefData::linkedRefs, ExtraOcclusionPlaneRefData::data, RoomRefData::portalList, RoomRefData::roomList, RoomRefData::master, RoomRefData::lightingTemplate, RoomRefData::imageSpace, ExtraRoomRefData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::AddRoomLinkedRoomRef, ExtraDataList::AddRoomLinkedPortalRef, ExtraDataList::SetRoomLightingTemplate, ExtraDataList::SetRoomImageSpace, ExtraDataList::SetOcclusionPlaneLinkedRefData, ExtraDataList::SetRoomLinkedRefData, ExtraDataList::GetOcclusionPlaneLinkedRefData, ExtraDataList::GetRoomLinkedRefData: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
 // ExtraDataList::SetLinkedPlaneRef, ExtraDataList::RemoveRoomLinkedPortalRef, ExtraDataList::RemoveRoomLinkedRoomRef: SYMBOLS(fo4-pdb); candidate names, matched to the functions by the extra-data type they handle
 // ExtraOcclusionPlaneRefData::kType, ExtraRoomRefData::kType: GUESS(low)
 // a_size, a_ref, a_index, a_room, a_portal, a_template, a_imageSpace, a_data, record, context, guard: GUESS(low)
+// SetPortalRoom16b220, SetPortalData16be60, a_portalSide, a_roomHandle: GUESS(low)
+// PortalLinkedRefData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "ExtraDataListRefs.h"
@@ -65,6 +69,8 @@ public:
 class ExtraDataList : public ExtraDataListRefs
 {
 public:
+    void SetPortalRoom16b220(int a_portalSide, ObjectRefHandle& a_roomHandle);
+    void SetPortalData16be60(struct PortalLinkedRefData* a_data);
     void SetLinkedPlaneRef(const ObjectRefHandle& a_ref, std::int32_t a_index);
     void AddRoomLinkedRoomRef(const ObjectRefHandle& a_room);
     void AddRoomLinkedPortalRef(const ObjectRefHandle& a_portal);

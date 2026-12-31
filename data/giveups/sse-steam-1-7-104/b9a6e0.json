@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb9a6e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared rigid body and rotation helpers, both FP modes, scalar broadcasts and explicit square root intrinsics."
+      ],
+      "still_differs": "The compiler saved one fewer vector register with fast floating point. Precise mode with sqrt saved one more.",
+      "suspected_cause": "The lifetimes of the rotation delta and the linear velocity correction overlap differently during clamping.",
+      "best_similarity": 31.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

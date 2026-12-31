@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c7060",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Distinct and common spin guards, templated save helper with early exit or shared result."
+      ],
+      "still_differs": "154/709 best. Both later acquisitions remain calls and the save result may duplicate unlock paths.",
+      "suspected_cause": "The compiler keeps the shared lock guard constructor out of line.",
+      "best_similarity": 21.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

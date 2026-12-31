@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x818570",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared group timers and write guard, scalar bounds and min/max helpers, flag extraction and both floating-point modes."
+      ],
+      "still_differs": "The timer comparisons cache the interval. Different registers hold the stealth bounds and the elapsed times.",
+      "suspected_cause": "Floating-point alias analysis and reuse of the bound values affect when each timestamp or setting is loaded.",
+      "best_similarity": 73.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

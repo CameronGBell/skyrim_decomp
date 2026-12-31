@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16d310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared write guard, typed nodes, separate head removal, and direct or helper insertion with global and class allocators."
+      ],
+      "still_differs": "The insertion path calls an allocator or an out-of-line helper. The delete order agrees but context saves differ.",
+      "suspected_cause": "Inlining both list insertion sites and memory manager setup may exceed the compiler's budget.",
+      "best_similarity": 36.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

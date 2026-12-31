@@ -10,7 +10,7 @@
 // CopyTo: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // ReleaseArc, kPi, kTwoPi, a_actor, a_angle, a_direction, a_arcs, a_index, a_to, a_lhs, a_rhs: GUESS(low)
 // BSTArray, BSScrapArray: from bscore/BSScrapArray.h, labelled there
-// NiRefObject, NiPoint3: from gamebryo/nimain/NiObject.h and generated/crashlogger_pdb/types/NiPoint3.h, labelled there
+// NiRefObject, NiPoint3: from gamebryo/nimain/NiRefObject.h and generated/crashlogger_pdb/types/NiPoint3.h, labelled there
 // BSPointerHandle, _handle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 #pragma once
 
@@ -19,7 +19,7 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "gamebryo/nimain/NiRefObject.h"
 #include "generated/crashlogger_pdb/types/NiPoint3.h"
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 

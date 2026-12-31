@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11dff692a540780984d0eaabf14b4d1c17de09166b5b64a2f52e37f622b3936c.json",
+  "versions": [
+    {
+      "sha256": "11dff692a540780984d0eaabf14b4d1c17de09166b5b64a2f52e37f622b3936c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetRayValidatorAndNodeGeneratorForSegment@TrianglePathWaterAndLedgeSplitter@@UEAA_NAEBUTrianglePathSegment@@AEAV?$BSScrapArray@VBSPathingNode@@@@AEAPEAUISmoothingRayValidator@@AEAPEAUIPathingNodeGenerator@@@Z",
+        "?g_unitZ20ced68@@3VNiPoint3@@B",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@I@Z",
+        "?Allocate@ScrapHeap@@QEAAPEAX_KI@Z",
+        "??0WaterPathRayValidator@@QEAA@XZ",
+        "??0WaterPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEBVNiPoint3@@2AEAV?$BSScrapArray@VBSPathingNode@@@@@Z",
+        "??0GroundPathRayValidator@@QEAA@AEBVBSPathingRequest@@@Z",
+        "??0GroundPathPathingNodeGenerator@@QEAA@AEBVBSPathingRequest@@AEBUGenerateNodeForArcParameters@@AEAV?$BSScrapArray@VBSPathingNode@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??3ISmoothingRayValidator@@SAXPEAXPEAVScrapHeap@@@Z",
+        "??3IPathingNodeGenerator@@SAXPEAXPEAVScrapHeap@@@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

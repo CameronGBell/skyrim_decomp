@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xccf5a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared audio table, two visitor scopes, a pool helper, chain traversal variants, raw pointers and iterators."
+      ],
+      "still_differs": "At equal length the saved allocation context exchanged registers with the loop bounds and the next entry during removal.",
+      "suspected_cause": "The visitor and array iterator lifetimes span nested scopes with lock and heap cleanup.",
+      "best_similarity": 92.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:294
-// CombatBehaviorParallel, CombatBehaviorParallel::Update, CombatFlagsT, CombatFlagsT::flags, CombatFlagsT::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatBehaviorParallel, CombatBehaviorParallel::Update, CombatBehaviorParallel::Abort, CombatFlagsT, CombatFlagsT::flags, CombatFlagsT::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatBehavior, CombatBehaviorThread, BSTArray, BSTArrayHeapAllocator: from CombatBehaviorSpawnParallel_8708a0.h and the headers that it includes, labelled there
 // CombatBehaviorThreadGroup, CombatBehaviorThreadGroup::threads, CombatBehaviorThreadGroup::flags, CombatFlagsT::IsSet, T, a_flags, kWaitForAll, kAborted: GUESS(low)
 // Adapted bodies: CombatFlagsT::Set
@@ -51,5 +51,6 @@ public:
     static constexpr std::uint32_t kAborted = 1u << 31;    // the threads have been told to stop
 
     void Update();  // compared: 0x870380
+    void Abort();   // compared: 0x870530
 };
 static_assert(offsetof(CombatBehaviorParallel, flags) == 0x18, "CombatBehaviorParallel::flags offset");

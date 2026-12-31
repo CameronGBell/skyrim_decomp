@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbc3190",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Factored forward search, added via the manager, tested GS, VS2015 and nonthrowing copy and allocator construction."
+      ],
+      "still_differs": "The code aligned on VS2017 but the exception coverage after the first append still differs.",
+      "suspected_cause": "Scope of the inlined allocator functor or copy.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms of scopes and local copies; lower than the earlier record"
+      ],
+      "still_differs": "the frame and the register use",
+      "suspected_cause": "the scopes of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

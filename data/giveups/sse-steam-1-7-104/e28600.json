@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe28600",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared path cursor, aligned style reads, typed segment and command views, full record copy and separate block advancement."
+      ],
+      "still_differs": "The advance branch is shorter. Output and path state stay in different registers through style decoding.",
+      "suspected_cause": "The compiler folds a path limit check when both the caller and the block advance helper check for remaining edges.",
+      "best_similarity": 47.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

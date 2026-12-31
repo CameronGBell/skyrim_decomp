@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x479f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a draft that builds the request as the merged 0x47ae70 does, forms of the test for the same space"
+      ],
+      "still_differs": "7 of 1370 bytes too short; the order in which the place and the cell of the target are read is not found yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 47.74,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

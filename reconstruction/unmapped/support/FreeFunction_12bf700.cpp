@@ -1,7 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; community headers through the included files; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community headers through the included files; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12bf700 Function12bf700
+// CI hash: 0x12bf700 ?Function12bf700@@YA_JPEAUService_12bf700@@PEBUQuery_12bf700@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z
 // Adapted bodies: none
 #include "FreeFunction_12bf700.h"
 

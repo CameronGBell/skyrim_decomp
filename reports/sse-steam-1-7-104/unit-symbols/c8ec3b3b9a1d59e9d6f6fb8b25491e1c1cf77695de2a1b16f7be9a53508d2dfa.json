@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__errno": {
+      "rva": 24940448,
+      "size": null
+    },
+    "__imp__invalid_parameter_noinfo": {
+      "rva": 24940464,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RemoveFinished@LoadHeapbeba00@@QEAA_NAEBUFinishedCollector_bea760@@@Z": {
+      "rva": 12494688,
+      "size": 545
+    },
+    "?Functionbe9b10@@YA_NPEAUAnimationLoad_be9b10@@@Z": {
+      "rva": 12491536,
+      "size": null
+    },
+    "?Add@?$BSTArray@V?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@@Z": {
+      "rva": 12497840,
+      "size": null
+    },
+    "?Functionbebc80@@YAXPEAURecordbebc80@@@Z": {
+      "rva": 12500096,
+      "size": null
+    },
+    "?SwapItems@@YAXPEAX00I@Z": {
+      "rva": 13504320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__errno",
+        "rva": "0x17c8fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp__invalid_parameter_noinfo",
+        "rva": "0x17c8fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFinished@LoadHeapbeba00@@QEAA_NAEBUFinishedCollector_bea760@@@Z",
+        "rva": "0xbea760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbe9b10@@YA_NPEAUAnimationLoad_be9b10@@@Z",
+        "rva": "0xbe9b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$BSTArray@V?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "rva": "0xbeb3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbebc80@@YAXPEAURecordbebc80@@@Z",
+        "rva": "0xbebc80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapItems@@YAXPEAX00I@Z",
+        "rva": "0xce0f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

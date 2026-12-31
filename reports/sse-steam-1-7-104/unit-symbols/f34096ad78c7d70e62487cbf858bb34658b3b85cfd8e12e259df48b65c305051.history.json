@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f34096ad78c7d70e62487cbf858bb34658b3b85cfd8e12e259df48b65c305051.json",
+  "versions": [
+    {
+      "sha256": "f34096ad78c7d70e62487cbf858bb34658b3b85cfd8e12e259df48b65c305051",
+      "base": null,
+      "added": [
+        "?Functiond42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z",
+        "?GetLength@GString_d42820@@QEBA_KXZ",
+        "?ToLower@GString_d42820@@QEBA?AU1@XZ",
+        "?Substring@GString_d42820@@QEBA?AU1@II@Z",
+        "??_C@_06FNFOLPBL@img?3?1?1@",
+        "?g_globalHeap_d42820@@3PEAUHeap_d42820@@EA",
+        "?g_imgpsPrefix_d42820@@3QBDB",
+        "?StrCmp_d42820@@YAHPEBD0@Z",
+        "?RefCount_Release_d42820@@YAXPEAX@Z",
+        "?MovieRoot_Enqueue_d42820@@YAXPEAUMovieRoot_d42820@@PEAUNode_d42820@@@Z"
+      ]
+    }
+  ]
+}

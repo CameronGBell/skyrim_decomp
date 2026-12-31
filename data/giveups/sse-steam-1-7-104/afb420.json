@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xafb420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared packed vector helpers, separate pose construction, direct inverse math and an inline inverse helper."
+      ],
+      "still_differs": "286/638. Quaternion sign handling is scheduled early and register allocation diverges.",
+      "suspected_cause": "The inverse and compose helpers may return individual vector components by reference.",
+      "best_similarity": 44.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

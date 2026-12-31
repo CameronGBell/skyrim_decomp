@@ -7,9 +7,9 @@
 #include <cstddef>
 class TESFileArray; class TESBoundObject; class TESRace; class TESObjectCELL; class LOADED_REF_DATA; class BSExtraData; class SpellDispelData; class AIProcess;
 #include "../forms/TESForm_33bfc0.h"
+#include "../../gamebryo/nimain/NiRefObject.h"
 struct Point3Short { short x,y,z; };
 class TESBoundObject : public TESForm { public: Point3Short boundMin, boundMax; }; class TESBoundAnimObject : public TESBoundObject {};
-class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount; };
 class BSHandleRefObject : public NiRefObject {};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image, sibling spelling and cited declarations).
+// Source exposure: mixed (pinned image, sibling spelling and cited declarations; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image, shaped after the cited sibling.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xefa110 NiGeometryData::LinkObject

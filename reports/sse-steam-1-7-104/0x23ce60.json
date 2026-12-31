@@ -1,0 +1,204 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "b1bbf2d540e52ae1aaead9b03c57a6a917c57346f5de7d9c10575aced98097d8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/leaves/SimpleListDeletingDtor.h",
+          "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.cpp",
+          "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/FreeFunction_234120.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "9f60f72b948d45acf717f087537233fb6d0a8fdb",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "8ca45d738b34a6eafae64124d7a04924c2d99c7b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "9b385ef4582bd8afae4e1598a1b9961ecb5d56ad106816997a70d289642f3b04",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "ebb4e1c74415b767cc98877a03295c24b16768fa2eae7575c92eb82032948e5f",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52988502124,
+    "rva": "0x23ce60",
+    "schema": 2,
+    "source_sha256": "9ea6ea11623f1b206326e185e7282fe8d36ddf8c8810e09f39b42c797aa83cfe",
+    "status": "pass",
+    "symbols": [
+      "?ClearContainerItemExtras@InventoryChanges@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "9b385ef4582bd8afae4e1598a1b9961ecb5d56ad106816997a70d289642f3b04",
+      "normalized_sha256": "ebb4e1c74415b767cc98877a03295c24b16768fa2eae7575c92eb82032948e5f",
+      "rva": 2346592,
+      "size": 534
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-neon",
+  "function_id": "sse-steam-1-7-104-0x23ce60",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d7825f6eeed76759ecddc00fb52c48d112c3da2718fef2bf8a127d8417775cd0",
+          "code_sections": 1,
+          "object_sha256": "b1bbf2d540e52ae1aaead9b03c57a6a917c57346f5de7d9c10575aced98097d8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 482,
+          "code_bytes_total": 534,
+          "eh": {
+            "bytes": 36,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 13
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2346592,
+          "size": 534,
+          "symbol": "?ClearContainerItemExtras@InventoryChanges@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.cpp",
+          "source_revision": "9ea6ea11623f1b206326e185e7282fe8d36ddf8c8810e09f39b42c797aa83cfe"
+        },
+        "symbol_map_sha256": "c8f1a8fd366739b45f643a469ed667f1e2fb92c43efded7f7c2b45209979f5b0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x23ce60"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.cpp",
+    "digest": "9ea6ea11623f1b206326e185e7282fe8d36ddf8c8810e09f39b42c797aa83cfe",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/leaves/SimpleListDeletingDtor.h",
+      "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.cpp",
+      "reconstruction/skyrim_shared/inventory/InventoryChanges_23ce60.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/FreeFunction_234120.h"
+    ]
+  },
+  "submitter": "kobabyte",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c8f1a8fd366739b45f643a469ed667f1e2fb92c43efded7f7c2b45209979f5b0.json",
+    "sha256": "c8f1a8fd366739b45f643a469ed667f1e2fb92c43efded7f7c2b45209979f5b0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

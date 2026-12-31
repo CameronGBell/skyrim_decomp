@@ -1,35 +1,16 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysHavokUpdateModifier::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPSysHavokUpdateModifier, NiPSysMeshUpdateModifier, NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiRefObject::_refCount, ::DeleteThis, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk48, unk50, unk08: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it)
+// Adapted bodies: none in this file. The reference counting is in the included gamebryo/nimain/NiRefObject.h, which credits it.
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // atomic: the count is shared between threads
-        if (_InterlockedDecrement(&_refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the interlocked intrinsics take a volatile long pointer
-    volatile long _refCount;  // 08
-    std::uint32_t unk0C;
-};
+#include "../nimain/NiRefObject.h"
 
 class NiObject
 {

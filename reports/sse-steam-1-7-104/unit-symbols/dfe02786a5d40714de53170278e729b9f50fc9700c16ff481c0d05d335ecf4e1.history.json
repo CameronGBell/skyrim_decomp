@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfe02786a5d40714de53170278e729b9f50fc9700c16ff481c0d05d335ecf4e1.json",
+  "versions": [
+    {
+      "sha256": "dfe02786a5d40714de53170278e729b9f50fc9700c16ff481c0d05d335ecf4e1",
+      "base": null,
+      "added": [
+        "?loadClip@GASMovieClipLoaderProto@@SAXAEBVGASFnCall@@@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?ToCharacter_d0dda0@GASValue@@QEBAPEAVGFxASCharacter@@PEAVGASEnvironment@@@Z",
+        "?FindTarget_d24cb0@GASEnvironment@@QEAAPEAVGFxASCharacter@@AEBVASConstString@@I@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?GetMovieRoot_d27d70@GASEnvironment@@QEBAPEAVGFxMovieRoot@@XZ",
+        "?LoadFile_d41da0@GFxMovieRoot@@QEAAXPEAVGFxASCharacter@@PEBDHPEAX@Z",
+        "?g_emptyText1b58020@@3QBDB",
+        "?GetVersion_d35710@GFxASCharacter@@QEBAIXZ",
+        "?Functiond4c9c0@@YAHPEBDPEAPEAD_N@Z",
+        "?Functiond42010@GFxMovieRoot@@QEAAXPEBD0PEAVGASEnvironment@@HPEAX@Z",
+        "?Release_cf3270@RefCountBase@@QEAAXXZ"
+      ]
+    }
+  ]
+}

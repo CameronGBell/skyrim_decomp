@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ce570",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 forms: element types, loop forms, helpers, an array template"
+      ],
+      "still_differs": "operand order and loop layout",
+      "suspected_cause": "the array class of the original",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7aae50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct resolution, returned handle and reference constructor, fast and precise trigonometry, angle output helper."
+      ],
+      "still_differs": "321/736 best. A second floating point register is saved and handle slots move.",
+      "suspected_cause": "The tilt check and the angle computations leave an extra value live across calls.",
+      "best_similarity": 43.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

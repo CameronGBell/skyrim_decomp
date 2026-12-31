@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x68a450",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "two early returns; one joined early return; nested tests without a return; first test returning, second nested",
+        "vectors in inner scopes, at function level and in one struct; copy as struct, by members and by lanes",
+        "collision layer as byte, enum of a byte, and 32-bit enum through a filter object (right)"
+      ],
+      "still_differs": "the unwind table of the target has one more state than ours, without an action, inside the two held references",
+      "suspected_cause": "a branch removed after inlining that held an object with a destructor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

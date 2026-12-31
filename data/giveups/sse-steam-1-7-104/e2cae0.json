@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2cae0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared hash set, two allocation and release forms, a cached array view, direct group access and split final calls."
+      ],
+      "still_differs": "The filter and cache reset partly agree. The work array is reloaded around grouping and release uses a separate call.",
+      "suspected_cause": "The collection passes the array by reference. Aliasing can prevent reuse of its buffer and size across group processing.",
+      "best_similarity": 73.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

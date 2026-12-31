@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5c7e80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared spin guard, two named vector differences, a cached target pointer, a search helper and both FP modes."
+      ],
+      "still_differs": "The effect traded registers with the thread ID and the target choice became a conditional move.",
+      "suspected_cause": "Propagation from the result into the target lookup splits the check for two absent references.",
+      "best_similarity": 64.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

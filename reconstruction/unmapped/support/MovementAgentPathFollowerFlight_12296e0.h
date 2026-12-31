@@ -5,7 +5,7 @@
 // g_unk3351050, FlightState_12295d0, Unregister, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
 // IMovementPathManagerAgent, IMovementPlannerAgent, IMovementQueryPathFollowing, MovementAgent, PathFollowerDataPtr, SharedRefPtr: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30).
-// IMovementInterface, InterfaceName, InterfaceRegistry, RemoveInterface, g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
+// IMovementInterface, InterfaceName, InterfaceRegistry, RemoveInterface, Obj17b7320, g_unk3351000: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -45,7 +45,7 @@ public:
     void Unregister()
     {
         if (registry != nullptr) {
-            registry->RemoveInterface(g_plannerInterfaceName);
+            registry->RemoveInterface(Obj17b7320::g_unk3351000);
             registry->RemoveInterface(g_unk3351050);
             registry = nullptr;
         }

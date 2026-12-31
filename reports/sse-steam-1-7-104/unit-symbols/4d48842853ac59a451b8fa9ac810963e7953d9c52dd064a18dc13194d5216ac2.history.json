@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d48842853ac59a451b8fa9ac810963e7953d9c52dd064a18dc13194d5216ac2.json",
+  "versions": [
+    {
+      "sha256": "4d48842853ac59a451b8fa9ac810963e7953d9c52dd064a18dc13194d5216ac2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetPortalRoom16b220@ExtraDataList@@QEAAXHAEAVObjectRefHandle@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "__chkstk",
+        "?g_invalidRefHandle@@3VObjectRefHandle@@B",
+        "?GetByType@ExtraDataListBase@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?SetPortalData16be60@ExtraDataList@@QEAAXPEAUPortalLinkedRefData@@@Z",
+        "?Resolve16b220@@YA_NAEAVObjectRefHandle@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "memset",
+        "?g_unk20770a4@@3PAEA",
+        "?Call17e9b0@@YAPEAIPEAIPEAVExtraDataListBase@@PEAUWrapper_16ba90@@@Z",
+        "??1Buf_16ba90@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1RefPtr16b220@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1Wrapper_16ba90@@QEAA@XZ"
+      ]
+    }
+  ]
+}

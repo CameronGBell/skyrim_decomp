@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x318f20 BGSCameraShot::Play
-// Adapted bodies: none known. The header's NiRefObject::DecRefCount and IncRefCount follow, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. The origin check reports NiPoint3::operator=, NiRefObject::IncRefCount, NiObject::IsKindOf and TestBit as similar to the momusdigital/f3_decomp@f5bac1b5 files cited in the Sibling source lines (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. HandleFor follows the handle helper of this project's merged unit skyrim/ai/AIProcess_6f2560.h.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known in this file. NiRefObject::DecRefCount and IncRefCount resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. NiRefObject::IncRefCount, NiObject::IsKindOf and TestBit resemble the momusdigital/f3_decomp@f5bac1b5 files cited in the Sibling source lines (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. HandleFor follows the handle helper of this project's merged unit skyrim/ai/AIProcess_6f2560.h. The point assignment is in the included gamebryo/nimain/NiPoint3_f23b90.h, the smart pointer in gamebryo/nimain/NiPointer_194880.h; both headers credit their adapted bodies.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 resembles NiObject::IsKindOf (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -72,8 +71,8 @@ void BGSCameraShot::Play(TESObjectREFR* targetRef, std::int32_t mode)
         }
         break;
     }
-    g_shotEndPoint31df590 = g_pointZero331c458;
-    g_shotStartPoint31df580 = g_pointZero331c458;
+    g_shotEndPoint31df590 = g_pointOrigin331c458;
+    g_shotStartPoint31df580 = g_pointOrigin331c458;
     g_shotUnk31df564 = 0.0f;
     g_shotUnk31df568 = 0.0f;
 

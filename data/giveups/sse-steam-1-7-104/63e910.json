@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x63e910",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a shared table lambda, separate table loops with an end helper, then direct bounds."
+      ],
+      "still_differs": "619/760 best. Both loops omit a guard before reading the current list.",
+      "suspected_cause": "The cursor is always within the table when read. Adding a null check looks redundant.",
+      "best_similarity": 81.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

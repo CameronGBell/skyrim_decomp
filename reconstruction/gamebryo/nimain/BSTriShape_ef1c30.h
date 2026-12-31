@@ -8,6 +8,8 @@
 // BSGeometry, NiStream, NiBinaryStream, NiRTTI, NiObject, NiCloningProcess, MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // g_memoryManager, g_memoryManagerState, SetUpOnce, g_renderer, RendererInterface, CreateTriShape, CreateDynamicTriShape, TriShape, RemapEntry, absoluteCurrentPos, readFn, ReadValue, ReadComponents, unknown00, unknown08, unknown0C, unknown140, unknown151, Unk_00, Unk_01, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, vptr, value: GUESS(low)
+// oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WriteFn, writeFn, WriteComponents, WriteArray, WriteValue, SavedBuffers, vertices, indices, GetVertexSize, kDynamicTriShape, unk00, a_values, a_count, a_block: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -60,11 +62,13 @@ class NiBinaryStream
 {
 public:
     using ReadFn = std::uint32_t(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+    using WriteFn = std::uint32_t(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);
 
     void*         vptr;                // 00
     std::uint32_t absoluteCurrentPos;  // 08
     std::uint32_t unknown0C;           // 0C
     ReadFn*       readFn;              // 10
+    WriteFn*      writeFn;             // 18
 
     std::uint32_t ReadComponents(
         void* a_buffer,
@@ -83,6 +87,27 @@ public:
         std::uint32_t elemSize = sizeof(T);
         absoluteCurrentPos += readFn(this, &a_value, sizeof(T), &elemSize, 1);
     }
+
+    std::uint32_t WriteComponents(const void* a_buffer, std::uint32_t a_totalBytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents)
+    {
+        const std::uint32_t written = writeFn(this, a_buffer, a_totalBytes, a_componentSizes, a_numComponents);
+        absoluteCurrentPos += written;
+        return written;
+    }
+
+    // Writes a_count values that lie one after the other.
+    template <class T>
+    void WriteArray(const T* a_values, std::uint32_t a_count)
+    {
+        std::uint32_t elemSize = sizeof(T);
+        WriteComponents(a_values, sizeof(T) * a_count, &elemSize, 1);
+    }
+
+    template <class T>
+    void WriteValue(const T& a_value)
+    {
+        WriteArray(&a_value, 1);
+    }
 };
 
 class NiStream
@@ -90,8 +115,31 @@ class NiStream
 public:
     std::uint8_t    unknown00[0x298];  // 00
     NiBinaryStream* iStr;              // 298
+    NiBinaryStream* oStr;              // 2A0
 };
 static_assert(offsetof(NiStream, iStr) == 0x298, "iStr offset");
+static_assert(offsetof(NiStream, oStr) == 0x2A0, "oStr offset");
+
+// The buffers of a shape. Partial view.
+struct TriShape
+{
+    std::uint8_t         unk00[0x20];  // 00
+    const std::uint8_t*  vertices;     // 20
+    const std::uint16_t* indices;      // 28
+};
+
+// guess: the part of the buffers that a save writes, copied to the heap for the time of the save.
+struct SavedBuffers
+{
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+    static void operator delete(void* a_block, std::size_t a_size) { ::operator delete(a_block, a_size); }
+
+    const std::uint8_t*  vertices;  // 00
+    const std::uint16_t* indices;   // 08
+};
 
 struct RemapEntry
 {
@@ -149,6 +197,15 @@ static_assert(sizeof(BSGeometry) == 0x158, "BSGeometry size");
 class BSTriShape : public BSGeometry
 {
 public:
+    // The value of type for a shape whose vertices change.
+    static const std::uint8_t kDynamicTriShape = 4;
+
+    // The bytes of one vertex: the descriptor holds them in units of four, in bits of their own for a dynamic shape.
+    std::uint32_t GetVertexSize() const
+    {
+        return (type == kDynamicTriShape ? static_cast<std::uint32_t>(vertexDesc >> 2) : static_cast<std::uint32_t>(vertexDesc << 2)) & 0x3C;
+    }
+
     virtual ~BSTriShape();                                // 00
     virtual const NiRTTI* GetRTTI() const;                // 02
     virtual BSTriShape* AsTriShape();                     // 09
@@ -156,7 +213,7 @@ public:
     virtual void LoadBinary(NiStream& a_stream);          // compared: 0xef1c30  // slot 18
     virtual void LinkObject(NiStream& a_stream);          // 19
     virtual bool RegisterStreamables(NiStream& a_stream); // 1A
-    virtual void SaveBinary(NiStream& a_stream);          // 1B
+    virtual void SaveBinary(NiStream& a_stream);          // compared: 0xef1e50  // slot 1B
     virtual bool IsEqual(NiObject* a_object);             // 1C
 
     std::uint16_t triangleCount;  // 158

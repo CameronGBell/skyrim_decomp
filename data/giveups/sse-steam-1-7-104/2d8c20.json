@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d8c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared GetNext and a direct chain and bucket advance after assignment."
+      ],
+      "still_differs": "502/705 best. The map key is loaded before assignment and the owner lifetime is shorter.",
+      "suspected_cause": "The shared map iterator takes the key before copying the value.",
+      "best_similarity": 71.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

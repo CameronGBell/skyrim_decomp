@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x503a30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the classes and helpers of 0x504230 and 0x502ce0",
+        "forms of the end point as a helper, a conditional, a pointer and a structure",
+        "std::fabs, an own helper and a range helper, with and without fast floats"
+      ],
+      "still_differs": "8 bytes too short; the forms of the absolute value and of the choice of the end point are not found yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 50.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

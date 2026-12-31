@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x50c410",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared shape creation and pointer assignment, explicit release, signed and unsigned loops and a separate base index."
+      ],
+      "still_differs": "584/686 best. A signed loop gave similar vertex setup but different index induction and argument space.",
+      "suspected_cause": "The choice of loop index width affects the temporary for each quad and the number of saved registers.",
+      "best_similarity": 85.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc86da0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared sphere and box shapes, a face index with two branch forms, different point copies and both MSVC toolsets."
+      ],
+      "still_differs": "The normal calculation reused one length reduction and assigned all four lanes on the inside path. The frame was smaller.",
+      "suspected_cause": "The normal and closest point helpers probably differ in how they store the unused component before writing the distance.",
+      "best_similarity": 16.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

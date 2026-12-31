@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20ffd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared tree with a post-tested split loop. Tried Boolean and integer flags and an early return after insertion."
+      ],
+      "still_differs": "The propagation loop ends differently and the level and current page use different registers.",
+      "suspected_cause": "The level counter may live in a path helper.",
+      "best_similarity": 57.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

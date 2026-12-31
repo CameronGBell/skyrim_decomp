@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8ec3b3b9a1d59e9d6f6fb8b25491e1c1cf77695de2a1b16f7be9a53508d2dfa.json",
+  "versions": [
+    {
+      "sha256": "c8ec3b3b9a1d59e9d6f6fb8b25491e1c1cf77695de2a1b16f7be9a53508d2dfa",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveFinished@LoadHeapbeba00@@QEAA_NAEBUFinishedCollector_bea760@@@Z",
+        "?Functionbe9b10@@YA_NPEAUAnimationLoad_be9b10@@@Z",
+        "?Add@?$BSTArray@V?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$BSTSmartPointer@URecordbebc80@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?Functionbebc80@@YAXPEAURecordbebc80@@@Z",
+        "?SwapItems@@YAXPEAX00I@Z"
+      ]
+    }
+  ]
+}

@@ -28,15 +28,22 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1db1ce8a7b5924e25c9fa94e164c57da3a6251598c594927098cd5eabed9625a",
+        "object_sha256": "730c58899ad42a14ad9bba22d79da322f9141fc972ad6d458f08bdda10e8bb15",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsshader/FreeFunction_1514e70.h",
           "reconstruction/gamebryo/nimain/BSMultiBoundRoom_fce130.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiColorA_10d40.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/unmapped/support/FreeFunction_1515000.cpp",
           "reconstruction/unmapped/support/FreeFunction_1515000.h"
         ]
@@ -44,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "affe6a3c2a25879fc235f18294aad1fdb4693e21",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +62,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fdbacf73e953bea8156babef82b44bf6497145a6",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +75,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52930894208,
+    "run_id": 53010932373,
     "rva": "0x1515000",
     "schema": 2,
-    "source_sha256": "351631823ada5accb359526ec89bcc5a8d0ed6ecdd5a6a52a7fd6f7239de7471",
+    "source_sha256": "96f30fcab6db91621d552d970800eb7046d8d39cb1b9cf43120fa62b18e291d7",
     "status": "pass",
     "symbols": [
       "?BoundColor_1515000@@YAAEAUNiColorA@@AEAU1@AEAUOccluderCuller1514e70@@PEAVMultiBound1514e70@@@Z"
@@ -107,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "031e4df9fa2f7dffa0700a56ce4186e01df2738bafca612dae451ca39bf5eb46",
           "code_sections": 1,
-          "object_sha256": "1db1ce8a7b5924e25c9fa94e164c57da3a6251598c594927098cd5eabed9625a"
+          "object_sha256": "730c58899ad42a14ad9bba22d79da322f9141fc972ad6d458f08bdda10e8bb15"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_1515000.cpp",
-          "source_revision": "351631823ada5accb359526ec89bcc5a8d0ed6ecdd5a6a52a7fd6f7239de7471"
+          "source_revision": "96f30fcab6db91621d552d970800eb7046d8d39cb1b9cf43120fa62b18e291d7"
         },
         "symbol_map_sha256": "6d6f7f8c8b5b283c6086cd42424967b906bf16995cbdcba1ea53e903aa4d7a51",
         "target": {
@@ -185,15 +192,22 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_1515000.cpp",
-    "digest": "351631823ada5accb359526ec89bcc5a8d0ed6ecdd5a6a52a7fd6f7239de7471",
+    "digest": "96f30fcab6db91621d552d970800eb7046d8d39cb1b9cf43120fa62b18e291d7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsshader/FreeFunction_1514e70.h",
       "reconstruction/gamebryo/nimain/BSMultiBoundRoom_fce130.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiColorA_10d40.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/unmapped/support/FreeFunction_1515000.cpp",
       "reconstruction/unmapped/support/FreeFunction_1515000.h"
     ]

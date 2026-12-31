@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc4d2e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the existing clip readers, recomputed duration intervals, split the two cursors and compared both FP modes."
+      ],
+      "still_differs": "456/665. The block cursor gets its own stack slot instead of sharing the input slot.",
+      "suspected_cause": "Cursor lifetime and parameter types may affect reuse of the incoming argument space.",
+      "best_similarity": 68.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

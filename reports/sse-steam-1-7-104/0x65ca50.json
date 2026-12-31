@@ -1,0 +1,234 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "44aebb32a73d19cae3902e9727c2db4c5b2440fc2c6f71e5383a160806d43467",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray_301750.h",
+          "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+          "reconstruction/bsmain/Main_65ca50.cpp",
+          "reconstruction/bsmain/Main_65ca50.h",
+          "reconstruction/bsmain/SettingT.h",
+          "reconstruction/bsmain/SettingT_a9ce0.h",
+          "reconstruction/bsmain/SettingT_a9fb0.h",
+          "reconstruction/bsmain/SettingT_c32f0.h",
+          "reconstruction/bsmain/SettingT_c3390.h",
+          "reconstruction/bsmain/SettingT_c3430.h",
+          "reconstruction/bsmain/SettingT_c34d0.h",
+          "reconstruction/bsmain/SettingT_c3570.h",
+          "reconstruction/bsscript/ConsoleFunctions_372510.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/declarations/TESForm.h",
+          "reconstruction/skyrim/interface/HUDChargeMeter_938520.h",
+          "reconstruction/unmapped/support/FreeFunction_9354b0.h",
+          "reconstruction/unmapped/support/FreeFunction_935c20.h",
+          "reconstruction/unmapped/support/FreeFunction_936150.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3c2c8612e511b9dcbf7db00c54492b1756825f8f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "659e6f6b626175f813c028849258aabe8550ccce",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6f8130c1b1fe91eac92fabffa4219c20dbab68eba3b9b200c4c5dd9c460c6013",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7f20b2e2ff2b0d07bfdba6ddc21f90aeb22b2f6ac9e6a968df4fba536dc60cab",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52997327779,
+    "rva": "0x65ca50",
+    "schema": 2,
+    "source_sha256": "da8c66277da73cde8b70d46a37bf610b9f2d0552bf89cd5a0973b608ee37b168",
+    "status": "pass",
+    "symbols": [
+      "?Function65ca50@Main@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6f8130c1b1fe91eac92fabffa4219c20dbab68eba3b9b200c4c5dd9c460c6013",
+      "normalized_sha256": "7f20b2e2ff2b0d07bfdba6ddc21f90aeb22b2f6ac9e6a968df4fba536dc60cab",
+      "rva": 6670928,
+      "size": 895
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsmain/Main_65ca50.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x65ca50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ef0ba8a2d03c3992ebc8d86afe0399812608f533763d18208b3e2c2d7666a239",
+          "code_sections": 1,
+          "object_sha256": "44aebb32a73d19cae3902e9727c2db4c5b2440fc2c6f71e5383a160806d43467"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 344,
+          "code_bytes_exact": 551,
+          "code_bytes_total": 895,
+          "eh": {
+            "bytes": 36,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 3,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 86
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 1,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 6670928,
+          "size": 895,
+          "symbol": "?Function65ca50@Main@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsmain/Main_65ca50.cpp",
+          "source_revision": "da8c66277da73cde8b70d46a37bf610b9f2d0552bf89cd5a0973b608ee37b168"
+        },
+        "symbol_map_sha256": "54859315a575d0aa99ba40911d5ad9ae76155e92c8fe4fc7acd5b76662038d6c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x65ca50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsmain/Main_65ca50.cpp",
+    "digest": "da8c66277da73cde8b70d46a37bf610b9f2d0552bf89cd5a0973b608ee37b168",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray_301750.h",
+      "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+      "reconstruction/bsmain/Main_65ca50.cpp",
+      "reconstruction/bsmain/Main_65ca50.h",
+      "reconstruction/bsmain/SettingT.h",
+      "reconstruction/bsmain/SettingT_a9ce0.h",
+      "reconstruction/bsmain/SettingT_a9fb0.h",
+      "reconstruction/bsmain/SettingT_c32f0.h",
+      "reconstruction/bsmain/SettingT_c3390.h",
+      "reconstruction/bsmain/SettingT_c3430.h",
+      "reconstruction/bsmain/SettingT_c34d0.h",
+      "reconstruction/bsmain/SettingT_c3570.h",
+      "reconstruction/bsscript/ConsoleFunctions_372510.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/declarations/TESForm.h",
+      "reconstruction/skyrim/interface/HUDChargeMeter_938520.h",
+      "reconstruction/unmapped/support/FreeFunction_9354b0.h",
+      "reconstruction/unmapped/support/FreeFunction_935c20.h",
+      "reconstruction/unmapped/support/FreeFunction_936150.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/54859315a575d0aa99ba40911d5ad9ae76155e92c8fe4fc7acd5b76662038d6c.json",
+    "sha256": "54859315a575d0aa99ba40911d5ad9ae76155e92c8fe4fc7acd5b76662038d6c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

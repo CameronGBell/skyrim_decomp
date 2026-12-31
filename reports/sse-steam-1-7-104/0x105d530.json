@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "65f419c247e86f6b2ba98445ecd2afd69aae2b344b7c462f362f89a0ea5e72e1",
+        "object_sha256": "f3a29cf070e60ce381638a897f8884b67fcb6a3c9a05fd857aabbdc6f07b1d2c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -44,6 +44,7 @@
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/FreeFunction_105d530.cpp",
           "reconstruction/unmapped/support/FreeFunction_105d530.h",
@@ -53,18 +54,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +78,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52925747793,
+    "run_id": 52974725336,
     "rva": "0x105d530",
     "schema": 2,
-    "source_sha256": "539f283d81d7fd38e5a7e3fc611610d45f65f1d5e94904bebcc823a551a493a1",
+    "source_sha256": "e4fc626f255dbd7fa45216ed715f3a550b374d3b9a00e7b0458899da72e9a5d2",
     "status": "pass",
     "symbols": [
       "?ChangeMotion@@YAXAEAVbhkCollisionObject@@W4BodyMotionType@@PEAVbhkWorldObject@@_N@Z"
@@ -109,14 +110,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "813020841d9c4908dd79d73348264cc251ddff8612ec1b8fcb09a0f828e4dcab",
           "code_sections": 1,
-          "object_sha256": "65f419c247e86f6b2ba98445ecd2afd69aae2b344b7c462f362f89a0ea5e72e1"
+          "object_sha256": "f3a29cf070e60ce381638a897f8884b67fcb6a3c9a05fd857aabbdc6f07b1d2c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_105d530.cpp",
-          "source_revision": "539f283d81d7fd38e5a7e3fc611610d45f65f1d5e94904bebcc823a551a493a1"
+          "source_revision": "e4fc626f255dbd7fa45216ed715f3a550b374d3b9a00e7b0458899da72e9a5d2"
         },
         "symbol_map_sha256": "6f8da963f3ad4a2076ca8045999b4ae651f24378e076e590c99597a0ace707fc",
         "target": {
@@ -193,7 +194,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_105d530.cpp",
-    "digest": "539f283d81d7fd38e5a7e3fc611610d45f65f1d5e94904bebcc823a551a493a1",
+    "digest": "e4fc626f255dbd7fa45216ed715f3a550b374d3b9a00e7b0458899da72e9a5d2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -210,6 +211,7 @@
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/FreeFunction_105d530.cpp",
       "reconstruction/unmapped/support/FreeFunction_105d530.h",

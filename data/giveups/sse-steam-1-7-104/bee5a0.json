@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbee5a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried both FP modes, the shared vector rotation, an indexed pose copy, pointer and index loops and scalar broadcasts."
+      ],
+      "still_differs": "The indexed loop came out shorter. A variant of the right size changed register allocation and failed unwind coverage.",
+      "suspected_cause": "Input aliasing across the translation store affects which rotation and scale lanes can remain live.",
+      "best_similarity": 60.81,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

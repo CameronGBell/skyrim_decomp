@@ -42,7 +42,7 @@
 // yieldTimer, chaseTimer, drawSheatheSafetyTimer, currentLocation, telekinesisDistance, commandTimer, sunGazeTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sunGazeImageModifierSpace, advanceSkill, advanceAction, animationObjectAction, grabType, difficulty, assumedIdentity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // murder, perkCount, byCharGenFlag, resistArrestCrime, preTransformationData, playerFlags, CenterOnCell_Impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSAnimationGraphManager, kEvpBuffered, NiAVObject, TESBoundObject, ITEM_REMOVE_REASON, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kEvpBuffered, NiAVObject, TESBoundObject, ITEM_REMOVE_REASON, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue, MagicItem, InventoryChanges, PlayPickUpSound, SetCrimeGoldValue, ServePrisonTime, InitiateCannibalPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddShout, UnlockWord, UpdateAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerSkills, CombatGroup, DialoguePackage, TESFaction, TESRace, TESClass, TeleportPath: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -67,7 +67,8 @@
 // Function6a1540: GUESS(low)
 // Function6d6820, Function6d6b50, Function7dd840, Function941130, GetValue679b50: GUESS(low)
 // UpdateActor3DPosition, GetAssumedIdentity, IsInFaction: SYMBOLS(tesv-2013-map)
-// ComponentInput, ProcessComponent, BSAnimationGraphManager: STANDIN GUESS(low)
+// ComponentInput, ProcessComponent: STANDIN GUESS(low)
+// BSAnimationGraphManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same name is a low-confidence guess in PlayerCharacter_760e90
 // GetCurrentBiped, Set3D, UpdateAnimation: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetIsAMurderer, IncreaseTeammatesCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetBashExperience, DoAction, IsCasting, CreateInventoryList, ModCrimeGoldValue_1406B1980: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -88,19 +89,21 @@
 // Function697330, Function69f4e0, Function6a01c0, Function6ae9c0: GUESS(low)
 // Function6c5860, Function6c6860, ActorValueChange, Function6c7e50: GUESS(low)
 // InventoryEntry_6d9d50, PlayerCharacterFeedActor, PlayerCharacterFeedRef, PlayerData650: GUESS(low)
-// PoisonItem, Effect, Function749a20: GUESS(low)
+// PoisonItem, Function749a20: GUESS(low)
+// Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in PlayerCharacter_749510
 // PlayerOffsetVec, Function7557c0, Function755860: GUESS(low)
 // TargetItem757470, Function7576d0: GUESS(low)
 // Function75ae60, BSHandleSource, Function76f700: GUESS(low)
 // Function7c2de0, PlayerCharacterAimPoint, LOSScriptVM9d1a40: GUESS(low)
 // Show1stPerson, viewFlags: GUESS(low)
-// tutorialFlags, statusFlags, BowShotRecord, tick, bowShots, LocalData, empty: GUESS(low)
+// tutorialFlags, statusFlags, BowShotRecord, tick, LocalData, empty: GUESS(low)
 // begin, end, index, functor: GUESS(low)
 // Function66fc60: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
 // GetPitch, sub_14069D220, CheckCast_1406A2060: CRASHLOGGER_PDB(59818@2026.10.24)
 // InSameWorldSpace, CreateMovementController_1406B6690: CRASHLOGGER_PDB(59818@2026.10.24)
-// Effect, ModifyAnimationUpdateData, _capacity, _local, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmallArrayHeapAllocator::data, PlayerBowShots::data, heap, local, bowShots, UseSkill, FLY_STATE, MagicSystem::CannotCastReason: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ModifyAnimationUpdateData, _capacity, _local, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmallArrayHeapAllocator::data, PlayerBowShots::data, heap, local, UseSkill, FLY_STATE, MagicSystem::CannotCastReason: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bowShots: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the array type follows the community declaration (PlayerCharacter_751460), the field name is a guess (PlayerCharacter_7514f0)
 // OtherObj754870, Form7557c0, Form755860, Singleton76f700: GUESS(low) STANDIN
 // ForEachPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED
 // AddPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -758,6 +761,9 @@ public:
     PlayerFlags playerFlags;  // BE8
 };
 static_assert(sizeof(PlayerCharacter) == 0xBF0, "player size");
+static_assert(offsetof(PlayerCharacter, data.angle.z) == 0x50, "PlayerCharacter::data.angle.z offset");
+static_assert(offsetof(PlayerCharacter, selectedSpells[0]) == 0x1C8, "PlayerCharacter::selectedSpells[0] offset");
+static_assert(offsetof(PlayerCharacter, selectedSpells[1]) == 0x1D0, "PlayerCharacter::selectedSpells[1] offset");
 static_assert(offsetof(PlayerCharacter, questTargetsLock) == 0x3E8, "PlayerCharacter::questTargetsLock offset");
 static_assert(offsetof(PlayerCharacter, bulletAutoAim) == 0x494, "PlayerCharacter::bulletAutoAim offset");
 static_assert(offsetof(PlayerCharacter, currentMapMarkers) == 0x508, "PlayerCharacter::currentMapMarkers offset");
@@ -789,4 +795,5 @@ static_assert(offsetof(PlayerCharacter, crimeCounts) == 0x958, "PlayerCharacter:
 static_assert(offsetof(PlayerCharacter, loopSoundCounter) == 0x9A0, "PlayerCharacter::loopSoundCounter offset");
 static_assert(offsetof(PlayerCharacter, murder) == 0xB10, "PlayerCharacter::murder offset");
 static_assert(offsetof(PlayerCharacter, playerFlags) == 0xBE8, "PlayerCharacter::playerFlags offset");
+static_assert(offsetof(PlayerCharacter, playerFlags.statusFlags) == 0xBED, "PlayerCharacter::playerFlags.statusFlags offset");
 static_assert(offsetof(PlayerData650, unk42) == 0x42, "PlayerData650::unk42 offset");

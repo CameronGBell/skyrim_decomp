@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d5d8f5ae181cd72f7567fb4d61b466d08748701771430a97de626e30ae8443f.json",
+  "versions": [
+    {
+      "sha256": "2d5d8f5ae181cd72f7567fb4d61b466d08748701771430a97de626e30ae8443f",
+      "base": null,
+      "added": [
+        "?WriteArrays@VirtualMachine_14c0e40@Internal@BSScript@@QEAA_NAEAVBSStorage@@@Z",
+        "?Function14c33e0@Internal@BSScript@@YAXAEBV?$BSTArray@V?$BSTSmartPointer@VArray@BSScript@@@@VBSTArrayHeapAllocator@@@@AEAVWriteArrayTableFunctor@12@@Z",
+        "?g_str_1b2b3c0@@3QBDB"
+      ]
+    }
+  ]
+}

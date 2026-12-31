@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6043d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the localized content table and unchecked append. Tried inline selection by value, both index signs and returning the assignment."
+      ],
+      "still_differs": "The lifetime flags for the two content temporaries differ and the loop counts down.",
+      "suspected_cause": "The selection helper may return a copy through another layer.",
+      "best_similarity": 68.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

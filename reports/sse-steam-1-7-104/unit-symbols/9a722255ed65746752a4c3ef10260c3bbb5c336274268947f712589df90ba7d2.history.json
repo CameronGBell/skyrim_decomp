@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a722255ed65746752a4c3ef10260c3bbb5c336274268947f712589df90ba7d2.json",
+  "versions": [
+    {
+      "sha256": "9a722255ed65746752a4c3ef10260c3bbb5c336274268947f712589df90ba7d2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GMovementAgentPathFollowerVirtual@@UEAAPEAXI@Z",
+        "??_7MovementAgentPathFollowerVirtual@@6BMovementAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementPlannerAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementPathManagerAgent@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementQueryPathFollowing@@@",
+        "??_7MovementAgentPathFollowerVirtual@@6BIMovementSetPathFollowing@@@",
+        "??1PathFollowerData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_7IMovementSetPathFollowing@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??1IMovementQueryPathFollowing@@UEAA@XZ",
+        "??1IMovementPathManagerAgent@@UEAA@XZ",
+        "??1IMovementPlannerAgent@@UEAA@XZ",
+        "??1MovementAgent@@UEAA@XZ",
+        "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A",
+        "?g_pathManagerInterfaceName@@3VBSFixedString@@B"
+      ]
+    }
+  ]
+}

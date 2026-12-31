@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd43520",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft with views of its own",
+        "forms of the test of the level"
+      ],
+      "still_differs": "26 of 678 bytes; the image keeps the level of the sprite in a register up to the constructor, and two flag bits of temporaries are swapped",
+      "suspected_cause": "unknown; the shared entry class needs two more constructors",
+      "best_similarity": 61.65,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

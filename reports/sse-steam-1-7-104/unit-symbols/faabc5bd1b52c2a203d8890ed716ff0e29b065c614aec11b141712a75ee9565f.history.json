@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/faabc5bd1b52c2a203d8890ed716ff0e29b065c614aec11b141712a75ee9565f.json",
+  "versions": [
+    {
+      "sha256": "faabc5bd1b52c2a203d8890ed716ff0e29b065c614aec11b141712a75ee9565f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function4bbe00@@YAXAEBV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSScrapArray@G@@01@Z",
+        "?Function11deea0@BSNavmesh@@QEBAPEAXXZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetNavMeshInfoMap@TES@@QEAAPEAVNavMeshInfoMap@@XZ",
+        "?g_navmeshInfoMap31ecc58@@3PEAVBSNavmeshInfoMap@@EA",
+        "?UpdateFromNavMesh@BSNavmeshInfo@@QEAAXPEBVNavMesh@@@Z",
+        "?FreeStorage@@YAXAEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@PEAVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$NavmeshPtr@VNavMesh@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

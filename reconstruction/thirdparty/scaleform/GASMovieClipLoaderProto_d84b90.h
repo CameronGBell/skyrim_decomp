@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASMovieClipLoaderProto: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASMovieClipLoaderProto::unloadClip: OBSERVED; the names of native functions in the tables of the image
+// GASMovieClipLoaderProto::loadClip: OBSERVED; the names of native functions in the tables of the image
 // Adapted bodies: none.
 #pragma once
 
@@ -13,4 +14,5 @@ class GASMovieClipLoaderProto
 {
 public:
     static void unloadClip(const GASFnCall& a_call);
+    static void loadClip(const GASFnCall& a_call);
 };

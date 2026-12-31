@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?OnResult_12f04f0@Handler12f0020@@QEAAXAEBVResult_12d1760@@@Z": {
+      "rva": 19858672,
+      "size": 742
+    },
+    "?Function12f0800@@YAXPEAUState_12f0800@@PEBUPair_12f0800@@@Z": {
+      "rva": 19859456,
+      "size": null
+    },
+    "?GetContext_12fc5f0@@YAPEAUServiceRoot12f04f0@@XZ": {
+      "rva": 19908080,
+      "size": null
+    },
+    "?Enter_12ed490@QueueLock1421720@@QEAAXXZ": {
+      "rva": 19846288,
+      "size": null
+    },
+    "??$_Emplace_reallocate@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@?$vector@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@V?$GrowthAllocator@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@@@std@@QEAAPEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAV23@$$QEAV23@@Z": {
+      "rva": 19774480,
+      "size": null
+    },
+    "?Leave_12ed4a0@QueueLock1421720@@QEAAXXZ": {
+      "rva": 19846304,
+      "size": null
+    },
+    "?Function133e500@@YA_KPEAURequest133e500@@PEAX1@Z": {
+      "rva": 20178176,
+      "size": null
+    },
+    "?Add@CallbackQueues1421720@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z": {
+      "rva": 19782112,
+      "size": null
+    },
+    "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ": {
+      "rva": 19778112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnResult_12f04f0@Handler12f0020@@QEAAXAEBVResult_12d1760@@@Z",
+        "rva": "0x12f04f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12f0800@@YAXPEAUState_12f0800@@PEBUPair_12f0800@@@Z",
+        "rva": "0x12f0800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContext_12fc5f0@@YAPEAUServiceRoot12f04f0@@XZ",
+        "rva": "0x12fc5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Enter_12ed490@QueueLock1421720@@QEAAXXZ",
+        "rva": "0x12ed490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@?$vector@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@V?$GrowthAllocator@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@@@std@@QEAAPEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAV23@$$QEAV23@@Z",
+        "rva": "0x12dbc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Leave_12ed4a0@QueueLock1421720@@QEAAXXZ",
+        "rva": "0x12ed4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function133e500@@YA_KPEAURequest133e500@@PEAX1@Z",
+        "rva": "0x133e500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@CallbackQueues1421720@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "rva": "0x12dd9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ",
+        "rva": "0x12dca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

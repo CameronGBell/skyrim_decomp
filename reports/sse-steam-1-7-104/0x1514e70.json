@@ -28,21 +28,28 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "aac26852b8dcb379dd77a00b8ce4db2ceb654550f5d8811e2aa80537868656ec",
+        "object_sha256": "3ce3b58c94718644831f0dc69672f6958a12810c4e56bb1c2648afc7a0c569e7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsshader/FreeFunction_1514e70.cpp",
           "reconstruction/bsshader/FreeFunction_1514e70.h",
           "reconstruction/gamebryo/nimain/BSMultiBoundRoom_fce130.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "affe6a3c2a25879fc235f18294aad1fdb4693e21",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fdbacf73e953bea8156babef82b44bf6497145a6",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +73,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52930894208,
+    "run_id": 53010932373,
     "rva": "0x1514e70",
     "schema": 2,
-    "source_sha256": "70fb32af092d544f40d733579a6104ae4c2dbf9508cd190592cac68be692c01f",
+    "source_sha256": "6079cb789c400e0bfcc751cd12234610f7d2a881fc1523816a6c7fc1c331a2b5",
     "status": "pass",
     "symbols": [
       "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVBoundShape1514e70@@@Z"
@@ -113,7 +120,7 @@
         "candidate": {
           "code_section_sha256": "64a1ca269bc3211af16af5e5e69ef46bf694d447e3cef31abe774c42d7a2aec6",
           "code_sections": 1,
-          "object_sha256": "aac26852b8dcb379dd77a00b8ce4db2ceb654550f5d8811e2aa80537868656ec"
+          "object_sha256": "3ce3b58c94718644831f0dc69672f6958a12810c4e56bb1c2648afc7a0c569e7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/FreeFunction_1514e70.cpp",
-          "source_revision": "70fb32af092d544f40d733579a6104ae4c2dbf9508cd190592cac68be692c01f"
+          "source_revision": "6079cb789c400e0bfcc751cd12234610f7d2a881fc1523816a6c7fc1c331a2b5"
         },
         "symbol_map_sha256": "bea173dd0b769e09545fdceba6fe1b05b7cf8a3830d9b022b086e0071d2139e8",
         "target": {
@@ -191,15 +198,22 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/FreeFunction_1514e70.cpp",
-    "digest": "70fb32af092d544f40d733579a6104ae4c2dbf9508cd190592cac68be692c01f",
+    "digest": "6079cb789c400e0bfcc751cd12234610f7d2a881fc1523816a6c7fc1c331a2b5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsshader/FreeFunction_1514e70.cpp",
       "reconstruction/bsshader/FreeFunction_1514e70.h",
       "reconstruction/gamebryo/nimain/BSMultiBoundRoom_fce130.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h"
     ]
   },
   "submitter": "schmuck176",

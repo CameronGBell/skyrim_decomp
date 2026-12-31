@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11fc8b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried direct expressions, paired normal components, two count lifetimes and fast math on both compilers."
+      ],
+      "still_differs": "The normal calculations use different register saves and intermediate products.",
+      "suspected_cause": "The simultaneous tangent components may have been computed by a vector helper.",
+      "best_similarity": 10.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -25,6 +25,23 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/7fd020/1"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Normalized the forward column and filled ray lanes directly. Using fabsf tied the best. Explicit overflow cleanup in the collector scored lower."
+      ],
+      "still_differs": "Run 2 reached 390/2562 at 2407 bytes. It saved one fewer general register and left the collector destructor out of line. Run 4 recovered more of the cleanup but scored 377/2562. Neither reached the unwind check.",
+      "suspected_cause": "The shooter reference and the temporary hit collector have different lifetimes. Isolate their cleanup scopes first. The six conversions to double in the bounds checks persisted with fabsf and deserve a separate test.",
+      "best_similarity": 15.22,
+      "similarity_basis": "390/2562 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/7fd020-projectile-shooter-lifetime.md"
+      }
     }
   ]
 }

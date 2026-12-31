@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x70d050",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared package type predicate, early exits, life state bit fields, three state accessors and a separate prior flag."
+      ],
+      "still_differs": "The state tests share one masked value. Several paths return through the same block.",
+      "suspected_cause": "The original may use different inline state predicates.",
+      "best_similarity": 71.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

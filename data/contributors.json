@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8722,
-      "matched_bytes": 758586
+      "verified_matches": 8739,
+      "matched_bytes": 763509
     },
     "bastard07": {
       "handle": "bastard07",
@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 520,
-      "matched_bytes": 183650
+      "verified_matches": 572,
+      "matched_bytes": 217614
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 487,
-      "matched_bytes": 172711
+      "verified_matches": 502,
+      "matched_bytes": 178447
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 245346
+      "verified_matches": 519,
+      "matched_bytes": 292791
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 76669
+      "verified_matches": 475,
+      "matched_bytes": 79350
     },
     "maddsoap": {
       "handle": "maddsoap",
@@ -279,6 +279,15 @@
       "label": null,
       "verified_matches": 53,
       "matched_bytes": 27417
+    },
+    "moppy771": {
+      "handle": "moppy771",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 8,
+      "matched_bytes": 5017
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -295,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2282,
-      "matched_bytes": 300474
+      "verified_matches": 2311,
+      "matched_bytes": 307363
     },
     "orstedra": {
       "handle": "orstedra",
@@ -313,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 158,
-      "matched_bytes": 16480
+      "verified_matches": 159,
+      "matched_bytes": 16553
     },
     "paultony7": {
       "handle": "paultony7",
@@ -340,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 190,
-      "matched_bytes": 24668
+      "verified_matches": 196,
+      "matched_bytes": 27113
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -349,8 +358,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 883,
-      "matched_bytes": 29884
+      "verified_matches": 887,
+      "matched_bytes": 32502
     },
     "re1010": {
       "handle": "re1010",
@@ -367,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 13,
-      "matched_bytes": 1665
+      "verified_matches": 14,
+      "matched_bytes": 1999
     },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
@@ -412,8 +421,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 328,
-      "matched_bytes": 12177
+      "verified_matches": 329,
+      "matched_bytes": 12749
     },
     "sirenbrink": {
       "handle": "sirenbrink",
@@ -430,8 +439,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 45,
-      "matched_bytes": 14249
+      "verified_matches": 89,
+      "matched_bytes": 31000
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -592,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4,
-      "matched_bytes": 971
+      "verified_matches": 50,
+      "matched_bytes": 9861
     },
     "yn1046": {
       "handle": "yn1046",
@@ -601,8 +610,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 290,
-      "matched_bytes": 25891
+      "verified_matches": 329,
+      "matched_bytes": 52046
     }
   }
 }

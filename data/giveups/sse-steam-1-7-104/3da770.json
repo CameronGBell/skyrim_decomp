@@ -32,6 +32,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 forms of the loop over the handles; lower than the earlier record"
+      ],
+      "still_differs": "the saved registers and how an item is held",
+      "suspected_cause": "the handle array of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

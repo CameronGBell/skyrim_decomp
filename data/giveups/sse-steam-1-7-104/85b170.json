@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x85b170",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft with the right size, 788 of 813 bytes equal"
+      ],
+      "still_differs": "the image writes a local piece back before it copies it into the array, a store that nobody reads",
+      "suspected_cause": "a method that changes its own copy",
+      "best_similarity": 96.92,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

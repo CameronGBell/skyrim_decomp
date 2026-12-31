@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (binary-analysis; sibling sources).
 // Code origin: original reconstruction from pinned-image observations.
 // Adapted bodies: none known. The origin check reports BSMultiBound::RegisterStreamables as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/niconsolepersistentsrctexturerendererdata_od_variant_ob1_variant.cpp:49

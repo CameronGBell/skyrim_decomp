@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "about 14 forms: derived string, composition, signatures, early reads"
+      ],
+      "still_differs": "the stack place of two saved registers",
+      "suspected_cause": "a hidden temporary in the string constructor",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

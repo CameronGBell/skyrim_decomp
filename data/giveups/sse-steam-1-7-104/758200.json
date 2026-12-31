@@ -36,6 +36,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two drafts: count known and blocked words, then cast"
+      ],
+      "still_differs": "most registers and blocks",
+      "suspected_cause": "unknown",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

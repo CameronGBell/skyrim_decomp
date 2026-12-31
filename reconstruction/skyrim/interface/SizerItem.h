@@ -43,6 +43,9 @@ namespace Sizing
             bounds.Set(0.0f, 0.0f, a_width, a_height);
         }
 
+        SizerItem(mpSizer& a_sizer, UI_element& a_element, std::int32_t a_proportion,
+            std::uint32_t a_flags, std::int32_t a_border);
+
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         bool IsSkipped() const { return (flags & kFlag_Skipped) != 0; }
@@ -84,7 +87,7 @@ namespace Sizing
         virtual void InsertSpace(std::uint32_t a_index, float a_width, float a_height, std::int32_t a_proportion,
             std::uint32_t a_flags, std::int32_t a_border);            // 10
         virtual void Insert(std::uint32_t a_index, UI_element* a_element, std::int32_t a_proportion,
-            std::uint32_t a_flags, std::int32_t a_border);            // 11
+            std::uint32_t a_flags, std::int32_t a_border);            // 11, compared: 0x15f99c0
         virtual void Unknown12();                                     // 12
         virtual void Unknown13();                                     // 13
         virtual void Unknown14();                                     // 14

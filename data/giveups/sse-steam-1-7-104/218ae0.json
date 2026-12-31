@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x218ae0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "biped part setter: read against the listing only, nothing drafted"
+      ],
+      "still_differs": "the second loop tests the slot number against 32 although the loop bound already settles it",
+      "suspected_cause": "a general bounds-checked accessor of the original, inlined in the loop",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

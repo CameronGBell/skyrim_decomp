@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48e4ca2ab24da0bac7689917b655c324ffa42887a17f69ab46550b75a7435241.json",
+  "versions": [
+    {
+      "sha256": "48e4ca2ab24da0bac7689917b655c324ffa42887a17f69ab46550b75a7435241",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Functionc6e6b0@Objc6e6b0@@QEAAHHAEAUArrayc6e6b0@@@Z",
+        "?ElementType@Arrayc6e6b0@@QEBAHXZ",
+        "?g_tag1@@3PADA",
+        "?g_tag2@@3PADA",
+        "?ReadInts@Objc6e6b0@@QEAAHPEAXPEAUArrayc6e6b0@@@Z",
+        "?g_tag3@@3PADA",
+        "?ReadRealArray@XmlRealArrayReader_c6f280@@QEAAHPEAXPEAUArrayView_c6f280@@@Z",
+        "?SkipWhiteSpace@XmlRealArrayReader_c6f280@@QEAAXXZ",
+        "?ReadVector@Objc6e6b0@@QEAAHPEAMH@Z",
+        "?GetElem@ArrayView_c6f280@@QEAA?AUElemHandle_c6f280@@H@Z",
+        "?SetVector@ElemHandle_c6f280@@QEAAXPEBMH@Z",
+        "?ReadText@Objc6e6b0@@QEAAHAEAPEBD@Z",
+        "?SetString@ElemHandle_c6f280@@QEAAXPEBD@Z",
+        "?AsObject@ElemHandle_c6f280@@QEBA?AUNode_cbd1f0@@XZ",
+        "?g_heap20bce08@@3VhkMemoryAllocator@@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "??0StoredNodec6e6b0@@QEAA@AEBUNode_cbd1f0@@@Z",
+        "?ReadObject@Objc6e6b0@@QEAAHAEBUNode_cbd1f0@@@Z",
+        "??1Node_cbd1f0@@QEAA@XZ",
+        "?ReadReference@Objc6e6b0@@QEAAXAEAUElemHandle_c6f280@@@Z"
+      ]
+    }
+  ]
+}

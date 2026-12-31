@@ -25,7 +25,7 @@ public:
     virtual bool  HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
     virtual void  SetActive(bool a_active);                       // 06
     virtual void  MoveCentre(float a_x, float a_y);               // 07
-    virtual void  SetBounds(const UIRect& a_bounds);              // 08
+    virtual void  SetBounds(const UIRect& a_bounds);              // 08, compared: 0x15f1800
     virtual float Width();                                        // 0B
     virtual float Height();                                       // 0C
 

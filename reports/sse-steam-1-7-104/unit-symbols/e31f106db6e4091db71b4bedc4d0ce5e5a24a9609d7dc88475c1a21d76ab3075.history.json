@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e31f106db6e4091db71b4bedc4d0ce5e5a24a9609d7dc88475c1a21d76ab3075.json",
+  "versions": [
+    {
+      "sha256": "e31f106db6e4091db71b4bedc4d0ce5e5a24a9609d7dc88475c1a21d76ab3075",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1ExteriorCellScatterTable@@QEAA@XZ",
+        "?Function2a2d60@ExteriorCellScatterTable@@SAXPEAUExteriorCellEntry@@PEAV?$NiPointer@VCellLoaderTask@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

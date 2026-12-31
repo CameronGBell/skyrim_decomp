@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the declarations of the included merged headers).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// JsonReader, JsonErrorState, JsonErrorText, InlineList, InlineList::begin, InlineList::end, InlineList::capacityEnd, InlineList::count, InlineList::items, JsonDocument, JsonDocument::type, JsonDocument::name, JsonDocument::nameLength, JsonDocument::unk18, JsonDocument::unk20, JsonDocument::unk28, JsonDocument::valueCount, JsonDocument::values, JsonDocument::allocator, ReadID, JsonText, JsonText::Get, JsonText::data, JsonText::length, ReadOptional, GetBuffer, LogMessage, ReportInvalid, ReportMissing, OptionalField, OptionalField::value, OptionalField::hasValue, kErrorLevel, kInvalidError, kMissingError: GUESS(low) STANDIN; original names are unknown
+// JsonReader, JsonErrorState, JsonErrorText, InlineList, InlineList::begin, InlineList::end, InlineList::capacityEnd, InlineList::count, InlineList::items, InlineList::Items, InlineList::Size, JsonDocument, JsonDocument::type, JsonDocument::name, JsonDocument::nameLength, JsonDocument::unk18, JsonDocument::unk20, JsonDocument::unk28, JsonDocument::valueCount, JsonDocument::values, JsonDocument::allocator, ReadID, JsonText, JsonText::Get, JsonText::data, JsonText::length, ReadOptional, GetBuffer, LogMessage, ReportInvalid, ReportMissing, OptionalField, OptionalField::value, OptionalField::hasValue, kErrorLevel, kInvalidError, kMissingError: GUESS(low) STANDIN; original names are unknown
 // ReadBool_1447b10, ReadTime_1447fc0, ReadInt32_14481a0, ReadInt64_1448370, ReadUnsigned_1448b90, ReadUnsigned_14488d0, ReadDate_1448540, FindJson_13e6bd0, FindText_13e71d0, DecodeText_13bf730, DecodeText_13f07a0, DecodeText_142d110, HardwarePlatformConverter_13e9450, ReadHardwarePlatforms_13e9450: GUESS(low) STANDIN; after the kind of field that each one reads
 // ConvertHardwarePlatforms_1400330: OBSERVED; the messages that the function writes carry its name
 // Adapted bodies: LogMessage, from JsonFieldExtractors1::Wrap13ed8a0 (reconstruction/unmapped/wrappers/JsonFieldExtractors1.cpp); ReportMissing, from ConvertPurchasePreviewResult_1407490 (reconstruction/unmapped/support/FreeFunction_1407490.cpp); OptionalField, after OptionalValue13ecab0 (reconstruction/unmapped/support/FreeFunction_13ecab0.h).
@@ -44,6 +44,10 @@ public:
 
     // Only declared: no function here ends a list.
     ~InlineList();
+
+    // The first item, in the block when the list has one, else in place, and the number of items.
+    const T* Items() const { return begin != end ? begin : items; }
+    std::size_t Size() const { return count; }
 
     T*          begin;        // 00; the block of a longer list
     T*          end;          // 08

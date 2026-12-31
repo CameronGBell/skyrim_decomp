@@ -11,5 +11,5 @@
 // Destroys the entries, gives their block back and leaves the table empty.
 ExteriorCellScatterTable::~ExteriorCellScatterTable()
 {
-    ClearEach(*this, &Function2a2d60, true);
+    ClearEach(*this, EntryCallback2a2c10{&Function2a2d60}, true);
 }

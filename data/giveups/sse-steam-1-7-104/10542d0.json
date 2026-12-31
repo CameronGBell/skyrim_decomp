@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10542d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft with equal bytes that keeps the answer of CastRay as hkBool and again as bool",
+        "12 forms with one name for the answer: 914 or 915 of 920 bytes"
+      ],
+      "still_differs": "the match needs two names for one answer",
+      "suspected_cause": "another definition of hkBool, or a helper around the cast",
+      "best_similarity": 93.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TaskPointer293de0::~TaskPointer293de0, from TaskPointer::~TaskPointer of the merged bsmain/TES_1a83d0.h (MIT), with the count changed in place; the destructor, through ClearEach, from the merged unmapped/support/FreeFunction_66c880 (CC0-1.0)
 // ScatterTable_293de0, ScatterTableTraits_293de0, Entry_293de0, EntryType, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low) STANDIN; a table of tasks for the large references of a world; where its owner keeps it is not settled here. The merged ScatterTable_293780.h has the insertion for the same table, but its pointer class declares no destructor
-// TaskPointer293de0, task, held, remaining, Function294290, a_entry, a_value: GUESS(low)
+// TaskPointer293de0, task, held, remaining, EntryCallback293de0, function, Function294290, a_entry, a_value: GUESS(low)
 // QueuedPromoteLargeReferencesTask, refCount: from the included bssystem/QueuedPromoteReferencesTask_2939f0.h, labelled there; 0x291560 stores the task that 0x2939f0 constructs in this table
 // BSTScatterTableKernel, ClearEach: from the included ScatterTable_1f7340.h, labelled there
 #pragma once
@@ -51,15 +51,23 @@ struct ScatterTableTraits_293de0
     using EntryType = Entry_293de0;
 };
 
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
+struct EntryCallback293de0
+{
+    void operator()(Entry_293de0* a_entry, TaskPointer293de0* a_value) const { function(a_entry, a_value); }
+
+    void (*function)(Entry_293de0* a_entry, TaskPointer293de0* a_value);  // 00
+};
+
 // A hash table that holds the queued tasks of the cells.
 class ScatterTable_293de0 : public BSTScatterTableKernel<ScatterTableTraits_293de0>
 {
 public:
     ~ScatterTable_293de0();  // compared: 0x293de0
 
-    // Called for an entry before its value goes away; the merged body is empty.
-    // noexcept: the merged body of 0x294290 (unmapped/leaves/Leaf294290.cpp) is empty and cannot throw, and the exception data of 0x293de0 has no state for the call.
-    static void Function294290(Entry_293de0* a_entry, TaskPointer293de0* a_value) noexcept;  // callee at 0x294290
+    // Called for an entry before its value goes away; it has nothing to do, as in the merged unmapped/leaves/Leaf294290.cpp.
+    static void Function294290(Entry_293de0* a_entry, TaskPointer293de0* a_value) {}  // callee at 0x294290
 
     Entry_293de0* pSentinel;  // 10
     std::uint64_t unk18;      // 18

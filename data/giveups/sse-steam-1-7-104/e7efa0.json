@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe7efa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared pool and packed signed points with temporary or reused points, absolute value and two determinant orderings."
+      ],
+      "still_differs": "The previous point stays in registers across the test. Its vertical component is extracted twice, changing saved registers and offsets.",
+      "suspected_cause": "Propagation of the packed pair and signed arithmetic in the area test keep the two halves live for different lengths.",
+      "best_similarity": 28.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

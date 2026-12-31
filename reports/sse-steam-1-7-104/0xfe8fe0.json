@@ -27,20 +27,21 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "256c8cfbd26f126b58e0f63ebd7ac70a4f9f5f66c4c1d33d6912a53aa66184d1",
+        "object_sha256": "1c15d0193b25bd83d33ee08a384b28f9b83d601e859b25bb1c79b26178dc1778",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.cpp",
           "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.h",
           "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 52974725336,
     "rva": "0xfe8fe0",
     "schema": 2,
-    "source_sha256": "0c46fe9d16fbee5f54d66b457c27f9c0e41d05d1ec85f31b7916def2ee3d57ab",
+    "source_sha256": "f67704e74fba11fcab3e51657e02a9f5e3a1a3a7ab6f4926296e6bae909dc362",
     "status": "pass",
     "symbols": [
       "?InsidePlanes@BSOcclusionPlane@@QEAA_NAEBUNiPoint3@@@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "3546fed1299e53ed14f3282883b90ab4ff98e296028c885ba4bfa410d92fa50c",
           "code_sections": 1,
-          "object_sha256": "256c8cfbd26f126b58e0f63ebd7ac70a4f9f5f66c4c1d33d6912a53aa66184d1"
+          "object_sha256": "1c15d0193b25bd83d33ee08a384b28f9b83d601e859b25bb1c79b26178dc1778"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.cpp",
-          "source_revision": "0c46fe9d16fbee5f54d66b457c27f9c0e41d05d1ec85f31b7916def2ee3d57ab"
+          "source_revision": "f67704e74fba11fcab3e51657e02a9f5e3a1a3a7ab6f4926296e6bae909dc362"
         },
         "symbol_map_sha256": "a65e6bddcb58dfedfcf44d5bdc2379d0f91f2accf580566e5ab87acc996f5eac",
         "target": {
@@ -179,14 +180,15 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.cpp",
-    "digest": "0c46fe9d16fbee5f54d66b457c27f9c0e41d05d1ec85f31b7916def2ee3d57ab",
+    "digest": "f67704e74fba11fcab3e51657e02a9f5e3a1a3a7ab6f4926296e6bae909dc362",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.cpp",
       "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8fe0.h",
       "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]
   },
   "submitter": "aivv73",

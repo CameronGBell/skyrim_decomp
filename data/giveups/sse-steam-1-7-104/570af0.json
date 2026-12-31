@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x570af0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "on one path it asks for both members again and nobody uses the answers (#5827)",
+      "suspected_cause": "a leftover of the original source",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

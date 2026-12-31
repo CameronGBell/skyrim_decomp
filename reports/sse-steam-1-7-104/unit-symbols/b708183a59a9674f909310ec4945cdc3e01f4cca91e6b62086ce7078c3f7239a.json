@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__real@40490fdb": {
+      "rva": 28687972,
+      "size": null
+    },
+    "__real@c0490fdb": {
+      "rva": 25089712,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__real@40c90fdb": {
+      "rva": 25089696,
+      "size": null
+    },
+    "?Functionb79840@Objb79840@@QEAAXAEAPEBHAEAPEAT__m128@@AEBUMotorListb79840@@AEAUStateb79840@@AEBUInputb79840@@AEAUSchemaOutc22ca0@@@Z": {
+      "rva": 12032064,
+      "size": 559
+    },
+    "?g_nextAxis_b797b0@@3QBHB": {
+      "rva": 34358872,
+      "size": null
+    },
+    "?Atan2Approx_aabb90@@YAMMM@Z": {
+      "rva": 11189136,
+      "size": null
+    },
+    "?Start@@YAXAEBT__m128@@AEBUInputb79840@@PEAUSchemac22ca0@@AEAM@Z": {
+      "rva": 12725216,
+      "size": null
+    },
+    "?Compute@@YAXPEAUMotorb79840@@AEBUMotorRequestb79840@@AEAUMotorInfoc22ca0@@@Z": {
+      "rva": 12737472,
+      "size": null
+    },
+    "?Commit@@YAXAEBUMotorInfoc22ca0@@AEBUQueryInc22ca0@@PEAUSchemac22ca0@@AEAUSchemaOutc22ca0@@@Z": {
+      "rva": 12725408,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40490fdb",
+        "rva": "0x1b5be64",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@c0490fdb",
+        "rva": "0x17ed6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c90fdb",
+        "rva": "0x17ed6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb79840@Objb79840@@QEAAXAEAPEBHAEAPEAT__m128@@AEBUMotorListb79840@@AEAUStateb79840@@AEBUInputb79840@@AEAUSchemaOutc22ca0@@@Z",
+        "rva": "0xb79840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nextAxis_b797b0@@3QBHB",
+        "rva": "0x20c4658",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Atan2Approx_aabb90@@YAMMM@Z",
+        "rva": "0xaabb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start@@YAXAEBT__m128@@AEBUInputb79840@@PEAUSchemac22ca0@@AEAM@Z",
+        "rva": "0xc22be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compute@@YAXPEAUMotorb79840@@AEBUMotorRequestb79840@@AEAUMotorInfoc22ca0@@@Z",
+        "rva": "0xc25bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Commit@@YAXAEBUMotorInfoc22ca0@@AEBUQueryInc22ca0@@PEAUSchemac22ca0@@AEAUSchemaOutc22ca0@@@Z",
+        "rva": "0xc22ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

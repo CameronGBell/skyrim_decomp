@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/088b65ee120d957ccbeef74051303de698d1a789d3bc407dece69705344b9ec7.json",
+  "versions": [
+    {
+      "sha256": "088b65ee120d957ccbeef74051303de698d1a789d3bc407dece69705344b9ec7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12bee90@@YA_JPEAUService_12bee90@@PEBUQuery_12bee90@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z",
+        "?g_name_12bee90@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??$?0V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@I_KPEBD@?$_Ref_count_obj@UBatch_12bee90@@@std@@QEAA@$$QEAV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@1@$$QEAI$$QEA_K$$QEAPEBD@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_b0ab4d97dd3a275e63bc62a2a58f27d3>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@std@@6B@",
+        "?AddRequest@Batch_12bee90@@QEAAX_J@Z",
+        "??1?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@QEAA@XZ",
+        "??1?$shared_ptr@UBatch_12bee90@@@std@@QEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@std@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6ed90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Early and shared success exits, a shared block name comparison and positive array checks."
+      ],
+      "still_differs": "413/789 best. Length agrees but the block name comparison prepares its text argument later.",
+      "suspected_cause": "The compiler schedules a returned temporary before the external text address. The alignment score drops at the switch.",
+      "best_similarity": 52.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

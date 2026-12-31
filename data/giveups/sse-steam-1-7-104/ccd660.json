@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xccd660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared cleanup type, distinct table types, separate sentinels, and leaving the pool link for insertion to set."
+      ],
+      "still_differs": "Without a default null link the constructor reached 719/736. The full match initialized a link immediately overwritten by insertion.",
+      "suspected_cause": "Set aside until the initial write has a demonstrated use independent of the list insertion.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

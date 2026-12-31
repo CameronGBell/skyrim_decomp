@@ -27,18 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f9701fdcd9a0ced6437b56c20fd8ae58d38c656a72ba6aa0aeb0c0a9a7a9cb10",
+        "object_sha256": "28407802c3bdcaf1cc951fcbefdf98b415761611e49d126a7b82105edfe4cc99",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.cpp",
           "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 52974725336,
     "rva": "0xfe8e60",
     "schema": 2,
-    "source_sha256": "6a580e3d3302ba87d241c28702a28185c4a7a92391ac7a38b5b60a155b4da3af",
+    "source_sha256": "b2d0a018771c566fa0a8371199131bc124cef17529ca0d9a7ca509ee84bb9422",
     "status": "pass",
     "symbols": [
       "?IntersectsPlanes@BSOcclusionPlane@@QEAA_NPEBUNiFrustumPlanes@@_NAEBUNiPoint3@@@Z"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "01d9a857ad5b7192fded368eac8d378eda9a34f679e813f15563b5b907649fdf",
           "code_sections": 1,
-          "object_sha256": "f9701fdcd9a0ced6437b56c20fd8ae58d38c656a72ba6aa0aeb0c0a9a7a9cb10"
+          "object_sha256": "28407802c3bdcaf1cc951fcbefdf98b415761611e49d126a7b82105edfe4cc99"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.cpp",
-          "source_revision": "6a580e3d3302ba87d241c28702a28185c4a7a92391ac7a38b5b60a155b4da3af"
+          "source_revision": "b2d0a018771c566fa0a8371199131bc124cef17529ca0d9a7ca509ee84bb9422"
         },
         "symbol_map_sha256": "db5118a6a99ac209f1905514ca0229361c78dcd8a266ddc3cd54036386d84a94",
         "target": {
@@ -177,12 +178,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.cpp",
-    "digest": "6a580e3d3302ba87d241c28702a28185c4a7a92391ac7a38b5b60a155b4da3af",
+    "digest": "b2d0a018771c566fa0a8371199131bc124cef17529ca0d9a7ca509ee84bb9422",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.cpp",
       "reconstruction/gamebryo/nimain/BSOcclusionPlane_fe8e60.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]
   },
   "submitter": "aivv73",

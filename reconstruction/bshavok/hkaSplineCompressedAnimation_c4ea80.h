@@ -1,12 +1,15 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// hkaSplineCompressedAnimation_c4ea80::hkaSplineCompressedAnimation_c4ea80, hkaSplineCompressedAnimation_c4ea80, hkaAnimation_c4ea80, hkaInterleavedUncompressedAnimation_c4ea80, TrackCompressionParams, AnimationCompressionParams, Initialize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ec0000_7_o2.cpp:765
+// hkaSplineCompressedAnimation, hkaAnimation, hkaInterleavedUncompressedAnimation, hkaSplineCompressedAnimation::TrackCompressionParams, hkaSplineCompressedAnimation::AnimationCompressionParams: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the declarations in namespace f4m_141ec7ca0, with local class suffixes here
+// hkaSplineCompressedAnimation_c4ea80::hkaSplineCompressedAnimation_c4ea80, hkaSplineCompressedAnimation_c4ea80, hkaAnimation_c4ea80, hkaInterleavedUncompressedAnimation_c4ea80, Initialize: GUESS(low); local names for the sibling constructor, its classes and the initialization helper
 // hkArray_c4ea80, kDontFree, data, size, capacityAndFlags, referenceData, type, duration, transformTrackCount, floatTrackCount, extractedMotion, annotationTracks, annotationTrackCount, annotationTrackCapacity, frameCount, blockCount, maxFramesPerBlock, maskAndQuantizationSize, blockDuration, blockInverseDuration, frameDuration, blockOffsets, floatBlockOffsets, transformOffsets, floatOffsets, compressedData, a_other, a_animation, a_trackParams, a_animationParams: GUESS(low); an animation compressed on construction
 // endian: CRASHLOGGER_PDB(59818@2026.10.24); the last field of the class
 #pragma once
 
 #include <cstdint>
+#include "hkaSplineCompressedAnimation_c4c630.h"
 
 class hkaInterleavedUncompressedAnimation_c4ea80;
 
@@ -53,6 +56,11 @@ public:
 
     hkaSplineCompressedAnimation_c4ea80(const hkaInterleavedUncompressedAnimation_c4ea80& a_animation, const TrackCompressionParams& a_trackParams,
                                         const AnimationCompressionParams& a_animationParams);  // compared: 0xc4ea80
+    // a_track: GUESS(low); single-track settings overload reconstructed from the pinned image.
+    // The settings for one track come from hkaSplineCompressedAnimation_c4c630.h.
+    hkaSplineCompressedAnimation_c4ea80(const hkaInterleavedUncompressedAnimation_c4ea80& a_animation,
+                                        const hkaSplineCompressedAnimation::TrackCompressionParams& a_track,
+                                        const AnimationCompressionParams& a_animationParams); // compared: 0xc4e7f0
     ~hkaSplineCompressedAnimation_c4ea80() override;
 
     void Initialize(const hkaInterleavedUncompressedAnimation_c4ea80& a_animation, const TrackCompressionParams& a_trackParams,

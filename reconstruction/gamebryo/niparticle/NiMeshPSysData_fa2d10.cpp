@@ -27,6 +27,7 @@ constexpr std::uint32_t kLastVersionWithoutPools = 0x0A010000;
 
 // Reads the particle data, then the pools: their number and, for each pool that has room for meshes, a new array of
 // that size. A file of an old version stores no pools and gets one. A link ID is read at the end either way.
+// The PDB prototype shows a second parameter; the slot has one in the merged units, and this body reads one.
 void NiMeshPSysData::LoadBinary(NiStream& a_stream)
 {
     NiPSysData::LoadBinary(a_stream);

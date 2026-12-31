@@ -9,10 +9,13 @@
 // Actor::CanMeleeAttack: as labelled in the merged skyrim/ai/combat/CombatController.h, which declares 0x6cbab0 under this name
 // Actor::Function6cba10: GUESS(low); it tests the attack state bits of actorState1
 // CombatController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB types the cached actors as NiPointer<Actor>, read here as plain pointers because the compared code takes no reference
+// TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatController::inventory, CombatInventory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // CombatGroup, CombatController::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatState: EXE_RTTI; as in the merged skyrim/ai/combat/CombatController.h
 // CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/combat/CombatController.h
-// CombatController::unk10, CombatController::GetState, CombatController::unk30, CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState2::unk00: STANDIN GUESS(low)
+// CombatController::unk18, TESObjectREFR::unk60, CombatController::GetState, CombatController::unk30, CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState2::unk00: STANDIN GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -26,6 +29,8 @@
 #include <cstdint>
 
 #include <intrin.h>
+
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSHandleRefObject
 {
@@ -162,7 +167,9 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x70];  // 30
+    std::uint8_t unk30[0x24];  // 30
+    NiPoint3     position;     // 54
+    std::uint8_t unk60[0x40];  // 60
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -244,6 +251,8 @@ struct CombatActorLock
 
 class CombatGroup;
 
+class CombatInventory;
+
 class CombatState;
 
 class CombatController
@@ -289,7 +298,8 @@ public:
 
     CombatGroup*  combatGroup;     // 00
     CombatState*  state;           // 08
-    std::uint8_t  unk10[0x18];     // 10
+    CombatInventory* inventory;    // 10
+    std::uint8_t  unk18[0x10];     // 18
     ActorHandle   attackerHandle;  // 28
     ActorHandle   targetHandle;    // 2C
     std::uint8_t  unk30[0x98];     // 30

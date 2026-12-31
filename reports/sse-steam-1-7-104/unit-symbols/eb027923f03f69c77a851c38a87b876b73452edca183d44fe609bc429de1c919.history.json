@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb027923f03f69c77a851c38a87b876b73452edca183d44fe609bc429de1c919.json",
+  "versions": [
+    {
+      "sha256": "eb027923f03f69c77a851c38a87b876b73452edca183d44fe609bc429de1c919",
+      "base": null,
+      "added": [
+        "?LoadFavorites9a3b70@@YAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadVariable637e10@@YAIPEAVBGSLoadGameBuffer@@@Z",
+        "?g_favoriteWeaponHandler_20bc698@@3U?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@A",
+        "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+        "?Grow@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+        "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVTESObjectWEAP@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_favoriteSpellHandler_20bc6b8@@3U?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@A",
+        "??_R0?AVMagicItem@@@8",
+        "?g_favoriteShoutHandler_20bc6d8@@3U?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@A",
+        "??_R0?AVTESShout@@@8"
+      ]
+    }
+  ]
+}

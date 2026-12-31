@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20fd80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared allocator, a separate level counter and both word and Boolean propagation flags."
+      ],
+      "still_differs": "268/587. Saved registers and loop end tests differ.",
+      "suspected_cause": "An inlined single-level insertion may account for the longer propagation path.",
+      "best_similarity": 45.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

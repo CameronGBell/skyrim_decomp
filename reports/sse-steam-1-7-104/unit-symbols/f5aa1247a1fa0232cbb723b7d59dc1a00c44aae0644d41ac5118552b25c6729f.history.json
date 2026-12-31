@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5aa1247a1fa0232cbb723b7d59dc1a00c44aae0644d41ac5118552b25c6729f.json",
+  "versions": [
+    {
+      "sha256": "f5aa1247a1fa0232cbb723b7d59dc1a00c44aae0644d41ac5118552b25c6729f",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?WriteValue@?$XmlValueWriter_c6ffb0@UObjc70340@@@@QEAAXAEBUObjc70340@@AEAUStreamc70340@@@Z",
+        "?GetType@hkDataObjectMember@@QEBAHXZ",
+        "?AsInt@hkDataObjectMember@@QEBAHXZ",
+        "?g_integerFormatc70340@@3QBDB",
+        "?printf@hkOstream@@QEAAAEAV1@PEBDZZ",
+        "?AsReal@hkDataObjectMember@@QEBAMXZ",
+        "?WriteReal@?$XmlValueWriter_c6ffb0@UObjc70340@@@@QEAAXAEAVhkOstream@@M@Z",
+        "?AsVec@hkDataObjectMember@@QEBAPEBMH@Z",
+        "?WriteVector@?$XmlValueWriter_c6ffb0@UObjc70340@@@@QEAAXAEAVhkOstream@@PEBMH@Z",
+        "?Object@Objc70340@@QEBA?AVDataObject_c70790@@XZ",
+        "?FindNumberc70340@@YAIAEBVHandleMap_c70790@@AEBVDataObject_c70790@@@Z",
+        "?g_numberFormatc70340@@3QBDB",
+        "??1DataObject_c70790@@QEAA@XZ",
+        "?WriteObjectNow@XmlTagfileWriter_c72160@@QEAAXAEBVDataObject_c70790@@AEAVhkOstream@@@Z",
+        "?Extend@CharBuffer_c71500@@QEAAPEADXZ",
+        "?Array@Objc70340@@QEBA?AUArrayc70340@@XZ",
+        "?WriteArray@?$XmlValueWriter_c6ffb0@UObjc70340@@@@QEAAXAEBVDataArrayc66110@@AEAVhkOstream@@@Z",
+        "??1DataArrayc66110@@QEAA@XZ",
+        "?Dedent@?$XmlValueWriter_c6ffb0@UObjc70340@@@@QEAAXXZ",
+        "?g_indentFormatc70340@@3QBDB",
+        "?GetSize@DataArrayc66110@@QEBAHXZ",
+        "?g_itemBeginc70340@@3QBDB",
+        "??AArrayc70340@@QEBA?AUObjc6ffb0@@H@Z",
+        "?Object@Objc6ffb0@@QEBA?AVDataObject_c70790@@XZ",
+        "?g_itemEndc70340@@3QBDB",
+        "?AsString@hkDataObjectMember@@QEBAPEBDXZ",
+        "??0Textc70340@@QEAA@PEBD@Z",
+        "?g_escapedAc70340@@3QBDB",
+        "?g_unescapedAc70340@@3QBDB",
+        "?Replace@Textc70340@@QEAAHPEBD0H@Z",
+        "?g_escapedBc70340@@3QBDB",
+        "?g_unescapedBc70340@@3QBDB",
+        "?g_escapedCc70340@@3QBDB",
+        "?g_unescapedCc70340@@3QBDB",
+        "?Write@Streamc70340@@QEAAXPEBDH@Z",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "?g_nullElement@@3QBDB"
+      ]
+    }
+  ]
+}

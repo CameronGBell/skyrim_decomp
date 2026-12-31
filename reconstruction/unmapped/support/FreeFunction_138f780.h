@@ -41,6 +41,3 @@ struct Order138f780
         return CompareEntries138f780(a_left, a_right);
     }
 };
-
-extern template void std::_Pop_heap_hole_by_index<Entry138f780*, Entry138f780, Order138f780>(
-    Entry138f780*, std::ptrdiff_t, std::ptrdiff_t, Entry138f780&&, Order138f780);  // compared: 0x138f780

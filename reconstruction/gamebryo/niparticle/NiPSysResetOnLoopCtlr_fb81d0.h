@@ -4,7 +4,7 @@
 // NiPSysResetOnLoopCtlr, NiTimeController: EXE_RTTI
 // NiObject, MemoryManager, Allocate, NiCloningProcess, CreateClone, CopyMembers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// NiTimeController::unk10, a_size, a_dest, a_cloning: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
+// a_size, a_dest, a_cloning: GUESS(low)
 // NiPSysResetOnLoopCtlr::unk48: GUESS(low); members the constructor sets, named for their offsets
 #pragma once
 
@@ -13,18 +13,7 @@
 #include <cfloat>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
-
-class NiTimeController : public NiObject
-{
-public:
-    NiTimeController();
-
-    // Copy this object's members into a clone; out of line in the image.
-    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);
-
-    std::uint8_t unk10[0x38];  // 10
-};
+#include "../nianimation/NiTimeController_ef7cf0.h"
 
 class NiPSysResetOnLoopCtlr : public NiTimeController
 {

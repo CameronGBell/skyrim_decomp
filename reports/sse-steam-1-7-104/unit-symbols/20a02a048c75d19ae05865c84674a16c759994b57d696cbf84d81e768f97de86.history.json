@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20a02a048c75d19ae05865c84674a16c759994b57d696cbf84d81e768f97de86.json",
+  "versions": [
+    {
+      "sha256": "20a02a048c75d19ae05865c84674a16c759994b57d696cbf84d81e768f97de86",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function22d340@Obj22d340@@QEAAXPEAVTESContainer@@PEAVExtraDataList@@I@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NPEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetLevel@TESActorBaseData@@QEBAGXZ",
+        "?GetCalcLevel@TESObjectREFR@@QEBAG_N@Z",
+        "?Resolve@Obj22d340@@SAXPEAVTESLeveledList@@GFAEAV?$BSTArray@UResult@Obj22d340@@VBSScrapArrayAllocator@@@@I_N@Z",
+        "?Function22d5e0@Obj22d340@@QEAAXPEAVTESForm@@HPEAVContainerItemExtra@@PEAVExtraDataList@@I@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?IsEmpty@Obj22d340@@SA_NPEBVContainerItemExtra@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0List@Obj22d340@@QEAA@XZ",
+        "?Apply@Obj22d340@@SAXPEBVContainerItemExtra@@PEAVExtraDataList@@PEBVTESForm@@@Z",
+        "?Copy@List@Obj22d340@@QEAAXPEAVExtraDataList@@I@Z",
+        "?Add@Obj22d340@@QEAAXPEAVTESForm@@PEAVExtraDataList@@HPEAX@Z",
+        "??1?$BSTArray@UResult@Obj22d340@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

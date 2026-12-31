@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbdf7c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared marker list and heap array, a typed entry swap, a byte copy and a separate sort helper with a comparator."
+      ],
+      "still_differs": "The size agrees but array growth, the index search and partition loop use different registers.",
+      "suspected_cause": "The array accessor and pivot reference may affect the live range of the indices.",
+      "best_similarity": 74.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

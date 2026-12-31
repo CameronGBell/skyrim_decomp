@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x517800",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Modeled the node destructor with five owning handles and shared manager queues. Also tried explicit release and varied exception specs."
+      ],
+      "still_differs": "658/658 aligned but the candidate has an extra trailing byte.",
+      "suspected_cause": "The compiler may mark the end of the destructor differently from the published range.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "noexcept on their declarations passes; plain declarations; the three bodies in the header"
+      ],
+      "still_differs": "without noexcept the handle destructors are called, not inlined; no later call shows an unwind state, so it is not allowed",
+      "suspected_cause": "the original compiler saw the bodies of the three callees",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

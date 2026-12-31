@@ -6,7 +6,7 @@
 // NiObjectNET, NiTimeController, target, name, accumRootName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::Copy, BSFixedString::HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSFixedString::value: GUESS(low); CommonLibSSE-NG calls it _data
-// NiControllerManager::Functionf4feb0, AddSequence, SequenceSource, Functionf55640, unk10, unk18, SequenceArray, SequenceSet, SequenceMap, data, capacity, firstFree, count, growBy, unk00, unk08, free, good, sentinel, unk20, entries, unk0E: GUESS(low)
+// NiControllerManager::Functionf4feb0, NiControllerManager::Functionf4ff80, Functionf55750, AddSequence, SequenceSource, Functionf55640, unk10, unk18, SequenceArray, SequenceSet, SequenceMap, data, capacity, firstFree, count, growBy, unk00, unk08, free, good, sentinel, unk20, entries, unk0E: GUESS(low)
 // NiControllerManager::sequenceArray, NiControllerManager::activeSequences, NiControllerManager::stringMap, NiControllerManager::listener, NiControllerManager::cumulative, NiControllerManager::tempBlendSeqs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the stand-in types are sized as the layout gives
 // Adapted bodies: none; no body is taken from CommonLibSSE-NG (declarations only). NiPointer comes from the shared header reconstruction/gamebryo/nimain/NiPointer_f15600.h, which states its own origin.
 #pragma once
@@ -15,7 +15,7 @@
 #include <cstdint>
 
 #include "../nimain/NiPointer_f15600.h"
-#include "../nimain/NiObject.h"
+#include "NiTimeController_ef7cf0.h"
 
 class BSFixedString
 {
@@ -33,14 +33,6 @@ public:
     std::uint8_t  unk18[0x18];  // 18
 };
 
-class NiTimeController : public NiObject
-{
-public:
-    std::uint8_t unk10[0x28];  // 10
-    NiObjectNET* target;       // 38
-    std::uint8_t unk40[0x8];   // 40
-};
-
 class NiControllerSequence : public NiObject
 {
 public:
@@ -52,6 +44,7 @@ public:
 class SequenceSource;
 
 void Functionf55640(SequenceSource* a_source, std::uint32_t a_index, NiPointer<NiControllerSequence>* a_out);
+void Functionf55750(SequenceSource* a_source, std::uint32_t a_index, NiPointer<NiControllerSequence>* a_out);
 
 // Stand-ins for the engine's sequence containers; only their size and field types are modelled.
 struct SequenceArray
@@ -96,6 +89,7 @@ class NiControllerManager : public NiTimeController
 public:
     bool                  AddSequence(NiControllerSequence* a_sequence, const BSFixedString& a_name, bool a_storeAnimations);
     NiControllerSequence* Functionf4feb0(SequenceSource* a_source, std::uint32_t a_index, const BSFixedString& a_name);  // compared: 0xf4feb0
+    NiControllerSequence* Functionf4ff80(SequenceSource* a_source, std::uint32_t a_index, const BSFixedString& a_name);  // compared: 0xf4ff80
 
     SequenceArray       sequenceArray;    // 48
     SequenceSet         activeSequences;  // 60

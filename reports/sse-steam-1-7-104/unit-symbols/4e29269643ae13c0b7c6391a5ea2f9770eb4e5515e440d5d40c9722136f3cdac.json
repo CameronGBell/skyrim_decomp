@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?UpdateFilterOnPhantom@hkpWorld@@QEAAXPEAVhkpPhantom@@W4FilterUpdateMode@1@@Z": {
+      "rva": 11892496,
+      "size": 794
+    },
+    "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?g_monitorStreamTlsSlot@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?g_timerList19f5078@@3QBDB": {
+      "rva": 27218040,
+      "size": null
+    },
+    "?g_timer19f5090@@3QBDB": {
+      "rva": 27218064,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z": {
+      "rva": 11153824,
+      "size": null
+    },
+    "?g_timer19f50a0@@3QBDB": {
+      "rva": 27218080,
+      "size": null
+    },
+    "?SyncOverlap@@YAXPEAVhkpPhantom@@PEAVhkpCollidable@@PEBVhkpCollisionFilter@@@Z": {
+      "rva": 11916704,
+      "size": null
+    },
+    "?g_timer19f50b8@@3QBDB": {
+      "rva": 27218104,
+      "size": null
+    },
+    "?ExecutePendingOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    },
+    "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11912192,
+      "size": null
+    },
+    "?g_timerEndList_afe840@@3QBDB": {
+      "rva": 26976832,
+      "size": null
+    },
+    "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z": {
+      "rva": 11154480,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateFilterOnPhantom@hkpWorld@@QEAAXPEAVhkpPhantom@@W4FilterUpdateMode@1@@Z",
+        "rva": "0xb57710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_monitorStreamTlsSlot@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerList19f5078@@3QBDB",
+        "rva": "0x19f5078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f5090@@3QBDB",
+        "rva": "0x19f5090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "rva": "0xaa31a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f50a0@@3QBDB",
+        "rva": "0x19f50a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SyncOverlap@@YAXPEAVhkpPhantom@@PEAVhkpCollidable@@PEBVhkpCollisionFilter@@@Z",
+        "rva": "0xb5d5a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f50b8@@3QBDB",
+        "rva": "0x19f50b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb5c400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerEndList_afe840@@3QBDB",
+        "rva": "0x19ba240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
+        "rva": "0xaa3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

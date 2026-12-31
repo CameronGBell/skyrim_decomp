@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8f177295694809a8f477f1e4654ee13afcd316b065285ec8de3eb6a1f1b222d.json",
+  "versions": [
+    {
+      "sha256": "e8f177295694809a8f477f1e4654ee13afcd316b065285ec8de3eb6a1f1b222d",
+      "base": null,
+      "added": [
+        "__real@41200000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessSandbox6ee150@ActorProcess@@QEAAXPEAVActor@@@Z",
+        "?AddToProcedureIndexRunning@ActorProcess@@QEAAXPEAVActor@@H@Z",
+        "?IsPathingComplete@Actor@@QEBA_NXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function7bdce0@State6ee150@@QEAA_NXZ",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?Function1a2200@TES@@QEBA_NPEAVTESObjectCELL@@_N@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?Function677370@Actor@@QEAAXAEBUNiPoint3@@MMPEAVTESObjectCELL@@PEAVTESWorldSpace@@_N@Z",
+        "?GetRunOncePackage@ActorProcess@@QEBAPEAVTESPackage@@XZ",
+        "?GetLocationRadius@TESPackage@@QEAAIPEAVActor@@@Z",
+        "?PathToReference@Actor@@QEAAXPEAVTESObjectREFR@@MPEAX@Z",
+        "?Function7bd8d0@State6ee150@@QEAAXPEAVActor@@PEAVPackageLocation@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

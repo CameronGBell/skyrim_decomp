@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations, sibling symbol-file names and sibling sources through the included shared headers).
-// Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf690c0 / 0xf69440 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.cpp).
+// Code origin: reconstruction from the pinned image listing with the factory adapted from the matched pair 0xf690c0 / 0xf69440 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.cpp).
 // Adapted bodies: the constructors of NiTMapBase, NiTPointerMap, NiTStringTemplateMap and NiTStringPointerMap, from the matched constructor unit 0xf7da30 (reconstruction/gamebryo/nimain/NiKeyframeManager_f7da30.h, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiKeyframeManager, NiTimeController, NiSequence, NiTMapBase, NiTPointerAllocator, NiTPointerMap, NiTStringTemplateMap, NiTStringPointerMap, NiPointer: EXE_RTTI
@@ -7,7 +7,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject: GUESS(low); named after the matched pair 0xf690c0 / 0xf69440, whose names are guesses too
 // Functioneac790: GUESS(low); the engine heap's block function at 0xeac790
-// NiTMapItem, hashSize, hashTable, count, copyKeys, sequences, unk10, a_size, a_hashSize, a_copyKeys: GUESS(low)
+// NiTMapItem, hashSize, hashTable, count, copyKeys, sequences, a_size, a_hashSize, a_copyKeys: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,7 @@
 #include <cstring>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "../nianimation/NiTimeController_ef7cf0.h"
 
 class NiSequence;
 template <class T>
@@ -81,16 +81,6 @@ public:
     {
     }
 };
-
-class NiTimeController : public NiObject
-{
-public:
-    NiTimeController();  // callee at 0xef8230
-    ~NiTimeController() override;
-
-    std::uint8_t unk10[0x38];  // 10
-};
-static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
 class NiKeyframeManager : public NiTimeController
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code names through bscore/BSStringT_10d710.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code names through bscore/BSStringT_10d710.h; the pinned image listing; the image's run-time type information).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, from BSStringT::Set in the merged bscore/BSStringT_10d710.h (MIT)
@@ -22,14 +22,20 @@
 // BSString::Set, BSString::VFormat, a_maxLength, a_arguments, length, limit, needed, old, room, count, text, written, arguments: GUESS(low); as in bsscript/Actor_a00040.h, the bodies are visible as those of a string template are
 // ClampLength10d710, AllocateBlock10d710, FreeBlock10d710: from bscore/BSStringT_10d710.h, labelled there
 // a_item, a_severity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList, ExtraDataList::ExtraDataList: EXE_RTTI; as in the merged unit skyrim_shared/extradata/ExtraDataList_157420.h
+// BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSExtraData, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); member names as in that unit
+// BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in unmapped/support/ActorEquipManager_6de040.h
+// InventoryChanges::Function23cb30: GUESS(low); as in bsscript/Actor_a00040.h
 // BSString, BSString::c_str, BSString::capacity, BSString::data, BSString::size: GUESS(low)
 #pragma once
 
 #include <cstdarg>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 
+#include "../bscore/BSReadWriteLock.h"
 #include "../bscore/BSStringT_10d710.h"
 
 class BGSEquipSlot;
@@ -147,19 +153,43 @@ class BGSDefaultObjectManager
 {
 public:
     static BGSEquipSlot* GetLeftHandEquip();  // callee at 0x38fa30
+    static BGSEquipSlot* GetRightHandEquip();  // callee at 0x38fa40
+};
+
+class BSExtraData;
+
+// The record chain an extra data list owns.
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
 };
 
 class ExtraDataList
 {
 public:
-    void Function1604f0(bool a_set);  // callee at 0x1604f0
+    ExtraDataList();  // callee at 0x157420
+
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
+    void         Function1604f0(bool a_set);        // callee at 0x1604f0
+
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class InventoryChanges
 {
 public:
     // The extra data of the worn stack of an object.
     ExtraDataList* FindEntry234260(TESForm* a_object, void* a_unk, bool a_leftHand);  // callee at 0x234260
+
+    class InventoryEntryData* Function23cb30(TESForm* a_item, std::uint32_t a_count);  // callee at 0x23cb30
 };
 
 class TESForm

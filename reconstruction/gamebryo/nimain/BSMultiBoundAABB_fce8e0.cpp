@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community source).
+// Source exposure: mixed (pinned image listing; community source; sibling sources).
 // Code origin: original, from the pinned image listing; class hierarchy and member names from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfce8e0 BSMultiBoundAABB::SaveBinary

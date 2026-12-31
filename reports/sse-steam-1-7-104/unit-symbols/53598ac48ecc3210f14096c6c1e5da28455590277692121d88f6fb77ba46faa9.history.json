@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/53598ac48ecc3210f14096c6c1e5da28455590277692121d88f6fb77ba46faa9.json",
+  "versions": [
+    {
+      "sha256": "53598ac48ecc3210f14096c6c1e5da28455590277692121d88f6fb77ba46faa9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0PlayerControls@@QEAA@XZ",
+        "??_7?$BSTEventSink@PEAVInputEvent@@@@6B@",
+        "??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@",
+        "??_7?$BSTEventSink@VMenuModeChangeEvent@@@@6B@",
+        "?singleton@?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPlayerControls@@EA",
+        "??_7PlayerControls@@6B?$BSTEventSink@PEAVInputEvent@@@@@",
+        "??_7PlayerControls@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
+        "??_7PlayerControls@@6B?$BSTEventSink@VMenuModeChangeEvent@@@@@",
+        "??_7PlayerControls@@6B?$BSTEventSink@UTESFurnitureEvent@@@@@",
+        "?g_neutralInput331c658@@3UNiPoint2@@A",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "?AddEventSink@?$BSTEventSource@PEAVInputEvent@@@@QEAAXPEAV?$BSTEventSink@PEAVInputEvent@@@@@Z",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?AddEventSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "?AddEventSink@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?AddEventSink@?$BSTEventSource@UTESFurnitureEvent@@@@QEAAXPEAV?$BSTEventSink@UTESFurnitureEvent@@@@@Z",
+        "?CreateHandlers@PlayerControls@@QEAAXXZ",
+        "?LoadControlGraph@PlayerControls@@QEAAXH@Z",
+        "?g_runByDefault20b83e8@@3_NA",
+        "??1?$BSTEventSink@PEAVInputEvent@@@@UEAA@XZ",
+        "??1?$BSTEventSink@VMenuOpenCloseEvent@@@@UEAA@XZ",
+        "??1?$BSTEventSink@VMenuModeChangeEvent@@@@UEAA@XZ",
+        "??1?$BSTSingletonSDM@VPlayerControls@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ",
+        "??1?$BSTEventSink@UTESFurnitureEvent@@@@UEAA@XZ",
+        "??1?$BSTArray@PEAVPlayerInputHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@PEAVHeldStateHandler@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@UPendingHandlerChange@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

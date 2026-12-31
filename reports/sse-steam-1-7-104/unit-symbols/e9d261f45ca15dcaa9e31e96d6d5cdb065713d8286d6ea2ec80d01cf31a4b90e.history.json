@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9d261f45ca15dcaa9e31e96d6d5cdb065713d8286d6ea2ec80d01cf31a4b90e.json",
+  "versions": [
+    {
+      "sha256": "e9d261f45ca15dcaa9e31e96d6d5cdb065713d8286d6ea2ec80d01cf31a4b90e",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "__imp__stricmp",
+        "??_GConsoleEntry_5fcc20@@QEAAPEAXI@Z",
+        "??1Function_10d6a0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Take_5f7950@PendingRequests@BNETRequester@@QEAA_NPEAVForm32049c0@@AEAURequest@2@@Z",
+        "?EMPTY@BSStringT_5f8e60@@2QBDB",
+        "?Set@BSStringT_5f8e60@@QEAA_NPEBDI@Z",
+        "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ",
+        "?Function5fd110@@YA_NHPEBDAEAPEAUConsoleEntry_5fcc20@@AEAUDetails@BNETRequester@@PEAPEAUWaitingForm@PendingRequests@3@@Z",
+        "?Function5fccb0@@YAXPEAVForm32049c0@@V?$shared_ptr@X@std@@PEAPEAUWaitingForm@PendingRequests@BNETRequester@@@Z",
+        "?g_platform31e0138@@3PEAVPlatform5fd110@@EA",
+        "?Function1257f70@Platform5fd110@@QEAAXPEAVForm32049c0@@@Z"
+      ]
+    }
+  ]
+}

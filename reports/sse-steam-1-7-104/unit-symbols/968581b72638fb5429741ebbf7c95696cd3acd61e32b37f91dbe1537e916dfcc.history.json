@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/968581b72638fb5429741ebbf7c95696cd3acd61e32b37f91dbe1537e916dfcc.json",
+  "versions": [
+    {
+      "sha256": "968581b72638fb5429741ebbf7c95696cd3acd61e32b37f91dbe1537e916dfcc",
+      "base": null,
+      "added": [
+        "__real@3f860a92",
+        "__real@358637bd",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__real@3fc00000",
+        "__real@3c8efa35",
+        "__std_terminate",
+        "?Enter@CombatBehaviorFallbackToRanged@@QEAAXXZ",
+        "?Update@CombatBehaviorFallbackToRanged@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?IsActorMovingToward@CombatUtilities@@SA_NPEBVTESObjectREFR@@AEBUNiPoint3@@@Z",
+        "?IsWithinHeadingAngle@TESObjectREFR@@QEAA_NAEBUNiPoint3@@M@Z",
+        "?fCombatRangedDistance@@3VSetting@@A",
+        "?CalculateSpeed@CombatPath@@SAMPEAVActor@@II@Z",
+        "?g_float17e2820@@3MB",
+        "?CheckStraightPath@CombatController@@QEAA_NAEBUNiPoint3@@MM@Z",
+        "?CreateStraightPath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@AEBUNiPoint3@@MI@Z",
+        "??4?$NiPointer@VCombatPath@@@@QEAAAEAV0@PEAVCombatPath@@@Z",
+        "?Start@CombatPath@@QEAAXXZ",
+        "?g_clock324430c@@3MA",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?Update@CombatPath@@QEAAXXZ",
+        "?CheckTargetChanged@CombatBehavior@@QEAA_NXZ",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "?GetPathDestination@CombatPath@@QEBA_NAEAVBSPathingLocation@@@Z",
+        "?GetBoundRadius@Actor@@QEAAMXZ",
+        "?fCombatFallbackMaxAngle@@3VSetting@@A",
+        "?CheckMovementAngle@CombatUtilities@@SA_NAEBUNiPoint3@@00M@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "__real@bf800000"
+      ]
+    }
+  ]
+}

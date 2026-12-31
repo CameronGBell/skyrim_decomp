@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf3e700",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "the arrays of the box are set to zero twice in a row, a statement without effect (#5164)",
+      "suspected_cause": "an inlined constructor followed by a clearing call",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

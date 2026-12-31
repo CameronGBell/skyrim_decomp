@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x291f50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared scratch array and table entry types, then added occupied-entry scans and an explicit end iterator."
+      ],
+      "still_differs": "131/655. The snapshot setup, iterator lifetimes and table destruction differ.",
+      "suspected_cause": "A full table iterator may be required instead of two pointer ranges.",
+      "best_similarity": 20.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

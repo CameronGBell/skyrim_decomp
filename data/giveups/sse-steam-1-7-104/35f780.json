@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x35f780",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Selected category labels with conditional expressions and with if statements."
+      ],
+      "still_differs": "222/764 best. Two additional labels are kept in saved registers across the output calls.",
+      "suspected_cause": "The compiler hoists all three string addresses out of both loops.",
+      "best_similarity": 29.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 // TESDataHandler::Function1c2280: GUESS(low); the owner and name some merged units give it
 // kTrespassEnabled: GUESS(low); after SetTrespassEnabled, which the cited sibling destructor calls at this place
 // TESForm::ClearData, TESDataHandler, a_formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/forms/TESDataHandler_1e6010.h
+// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the local declaration uses the same form ID type as skyrim_shared/forms/TESDataHandler_1e6010.h
 // TESDataHandler::singleton: GUESS(low)
 #pragma once
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe063a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried shared gradient and color types, cached color output, narrow and wide counters, placement construction and an allocation helper."
+      ],
+      "still_differs": "At equal length the constructor result uses another register, color loads move and unwind coverage still differs.",
+      "suspected_cause": "The gradient pointer stays live across both assignment and color lookup. Saving its register splits the unwind range.",
+      "best_similarity": 89.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

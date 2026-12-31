@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RemoveFavorite@InventoryChanges@@QEAAXPEAVInventoryEntryData@@PEAVExtraDataList@@@Z": {
+      "rva": 2325024,
+      "size": 435
+    },
+    "?HasHotkey@ExtraDataList@@QEAA_NXZ": {
+      "rva": 1456448,
+      "size": null
+    },
+    "?RemoveHotkey@ExtraDataList@@QEAAXXZ": {
+      "rva": 1456528,
+      "size": null
+    },
+    "?GetCount@ExtraDataList@@QEBAFXZ": {
+      "rva": 1460464,
+      "size": null
+    },
+    "?CountNodes@ExtraDataList@@QEAAIXZ": {
+      "rva": 1568320,
+      "size": null
+    },
+    "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z": {
+      "rva": 1863472,
+      "size": null
+    },
+    "?SendInventoryUpdateMessage@@YAXPEAVTESObjectREFR@@PEBVTESBoundObject@@@Z": {
+      "rva": 10018464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFavorite@InventoryChanges@@QEAAXPEAVInventoryEntryData@@PEAVExtraDataList@@@Z",
+        "rva": "0x237a20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasHotkey@ExtraDataList@@QEAA_NXZ",
+        "rva": "0x163940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveHotkey@ExtraDataList@@QEAAXXZ",
+        "rva": "0x163990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCount@ExtraDataList@@QEBAFXZ",
+        "rva": "0x1648f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountNodes@ExtraDataList@@QEAAIXZ",
+        "rva": "0x17ee40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z",
+        "rva": "0x1c6f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendInventoryUpdateMessage@@YAXPEAVTESObjectREFR@@PEBVTESBoundObject@@@Z",
+        "rva": "0x98dea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

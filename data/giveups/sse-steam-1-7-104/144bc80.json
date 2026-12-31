@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x144bc80",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one helper for all fields and one for each, forms with early returns and a flag, a split parser of the unit"
+      ],
+      "still_differs": "plain inline leaves the readers of the fields out of line (615 of 1412 bytes); all forced inline gives 1427",
+      "suspected_cause": "unknown",
+      "best_similarity": 7.79,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

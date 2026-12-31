@@ -1,24 +1,31 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function126e3c0, Elem126e3c0, Range126e3c0, Reset126e3c0: GUESS(low) STANDIN
+// Range126e3c0, Range126e3c0::first, Range126e3c0::last, Function126e3c0, DestroyElement126e3c0, a_element, a_range: GUESS(low) STANDIN; the two ends of a run of finished elements
+// Obj126ff30, Function126ff30: from the included FreeFunction_126ff30.h, labelled there
+// Adapted bodies: none
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
-struct Elem126e3c0
+#include "FreeFunction_126ff30.h"
+
+// Destroys one element in place, if there is one, as the destroy function of a container's allocator does. The merged
+// function is the destructor call with a flag that says whether the memory goes too.
+inline void DestroyElement126e3c0(Obj126ff30* a_element)
 {
-    std::uint8_t unk00[0xC0];  // +0x00
-};
-static_assert(sizeof(Elem126e3c0) == 0xC0, "Elem126e3c0 size mismatch");
+    if (a_element) {
+        Function126ff30(a_element, 0);
+    }
+}
 
+// The elements that a container has finished so far.
 struct Range126e3c0
 {
-    Elem126e3c0* begin;  // +0x00
-    Elem126e3c0* end;    // +0x08
+    Obj126ff30* first;  // 00
+    Obj126ff30* last;   // 08
 };
-static_assert(offsetof(Range126e3c0, end) == 0x08, "Range126e3c0::end offset mismatch");
+static_assert(offsetof(Range126e3c0, last) == 0x08, "Range126e3c0::last offset");
 
-void Reset126e3c0(Elem126e3c0* a_elem, bool a_flag);
+// Destroys the elements of the range in place. Their memory stays.
 void Function126e3c0(Range126e3c0* a_range);  // compared: 0x126e3c0

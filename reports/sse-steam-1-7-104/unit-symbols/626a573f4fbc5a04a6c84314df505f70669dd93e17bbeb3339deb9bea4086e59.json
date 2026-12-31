@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__imp_Sleep": {
+      "rva": 24937544,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateNearbyMapMarkers@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7735280,
+      "size": 848
+    },
+    "?g_mapMarkerLock3244cf0@@3VBSSpinLock@@A": {
+      "rva": 52710640,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?g_mapMarkerBudget20b7218@@3MA": {
+      "rva": 34304536,
+      "size": null
+    },
+    "?g_markerTimer3245308@@3UBudgetTimer@@A": {
+      "rva": 52712200,
+      "size": null
+    },
+    "?QueryPerformanceCounterTicks@@YA_JXZ": {
+      "rva": 13517776,
+      "size": null
+    },
+    "?g_tickScale20ccad4@@3MA": {
+      "rva": 34392788,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?GetMapMarkerData301120@@YAPEAVMapMarkerData@@PEAVTESObjectREFR@@@Z": {
+      "rva": 3150112,
+      "size": null
+    },
+    "?GetRadius@TESObjectREFR@@QEBAMXZ": {
+      "rva": 3145072,
+      "size": null
+    },
+    "?GetVisible@MapMarkerData@@QEBA_NXZ": {
+      "rva": 1641216,
+      "size": null
+    },
+    "?GetCanTravelTo@MapMarkerData@@QEBA_NXZ": {
+      "rva": 1641280,
+      "size": null
+    },
+    "?GetLocationName@MapMarkerData@@QEBAPEBDXZ": {
+      "rva": 1641104,
+      "size": null
+    },
+    "?ShowLocationName@SendHUDMessage@@SAXPEBD@Z": {
+      "rva": 9656752,
+      "size": null
+    },
+    "?SetVisible@MapMarkerData@@QEAAX_N@Z": {
+      "rva": 1641232,
+      "size": null
+    },
+    "?SetCanTravelTo@MapMarkerData@@QEAAX_N@Z": {
+      "rva": 1641296,
+      "size": null
+    },
+    "?GetType@MapMarkerData@@QEBAIXZ": {
+      "rva": 1641408,
+      "size": null
+    },
+    "?ShowLocationDiscovery936680@@YAXPEBDI@Z": {
+      "rva": 9660032,
+      "size": null
+    },
+    "?GetEventSource@LocationDiscovery@@SAPEAV?$BSTEventSource@UEvent@LocationDiscovery@@@@XZ": {
+      "rva": 7794304,
+      "size": null
+    },
+    "?Notify@?$BSTEventSource@UEvent@LocationDiscovery@@@@QEAAXPEBUEvent@LocationDiscovery@@@Z": {
+      "rva": 7783504,
+      "size": null
+    },
+    "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ": {
+      "rva": 1553872,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_Sleep",
+        "rva": "0x17c8448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateNearbyMapMarkers@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x7607f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mapMarkerLock3244cf0@@3VBSSpinLock@@A",
+        "rva": "0x3244cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mapMarkerBudget20b7218@@3MA",
+        "rva": "0x20b7218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_markerTimer3245308@@3UBudgetTimer@@A",
+        "rva": "0x3245308",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryPerformanceCounterTicks@@YA_JXZ",
+        "rva": "0xce43d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tickScale20ccad4@@3MA",
+        "rva": "0x20ccad4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMapMarkerData301120@@YAPEAVMapMarkerData@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x301120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRadius@TESObjectREFR@@QEBAMXZ",
+        "rva": "0x2ffd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVisible@MapMarkerData@@QEBA_NXZ",
+        "rva": "0x190b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCanTravelTo@MapMarkerData@@QEBA_NXZ",
+        "rva": "0x190b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocationName@MapMarkerData@@QEBAPEBDXZ",
+        "rva": "0x190a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowLocationName@SendHUDMessage@@SAXPEBD@Z",
+        "rva": "0x9359b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVisible@MapMarkerData@@QEAAX_N@Z",
+        "rva": "0x190b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCanTravelTo@MapMarkerData@@QEAAX_N@Z",
+        "rva": "0x190b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetType@MapMarkerData@@QEBAIXZ",
+        "rva": "0x190bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowLocationDiscovery936680@@YAXPEBDI@Z",
+        "rva": "0x936680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEventSource@LocationDiscovery@@SAPEAV?$BSTEventSource@UEvent@LocationDiscovery@@@@XZ",
+        "rva": "0x76ee80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Notify@?$BSTEventSource@UEvent@LocationDiscovery@@@@QEAAXPEBUEvent@LocationDiscovery@@@Z",
+        "rva": "0x76c450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ",
+        "rva": "0x17b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

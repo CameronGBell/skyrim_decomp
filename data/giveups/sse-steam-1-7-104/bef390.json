@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbef390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared counted pointers and array assignments, explicit chain construction and memberwise assignment on the pinned toolsets."
+      ],
+      "still_differs": "Only two bone field loads used the opposite base and index order at the same length.",
+      "suspected_cause": "The four short indices belong to a larger chain entry. The compiler chose equivalent addresses for its last two indices.",
+      "best_similarity": 98.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

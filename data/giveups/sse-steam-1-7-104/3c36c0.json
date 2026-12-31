@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3c36c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "face data of a character: the form that passes, withdrawn by us",
+        "the same without the null test: 748 of 754 bytes"
+      ],
+      "still_differs": "matches only with a null test on the address of a member, not offered as source",
+      "suspected_cause": "an inlined helper of the original that takes a pointer",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

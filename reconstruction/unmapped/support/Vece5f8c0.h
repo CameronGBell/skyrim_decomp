@@ -30,6 +30,8 @@ public:
 class Vece5f8c0 : public Allocatore5f8c0
 {
 public:
+    Vece5f8c0() : data(nullptr), size(0), capacity(0) {}
+
     void SetSize(std::size_t a_size);
 
     Entrye5f8c0* data;      // 00

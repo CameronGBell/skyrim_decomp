@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2bec20e978318b3c6847fb9276d090962217602a4a090094cc3c2cdada47adae.json",
+  "versions": [
+    {
+      "sha256": "2bec20e978318b3c6847fb9276d090962217602a4a090094cc3c2cdada47adae",
+      "base": null,
+      "added": [
+        "?GetFaceGenAnimationData@Actor@@UEAAPEAVBSFaceGenAnimationData@@XZ",
+        "?GetFaceAnimationData@AIProcess@@QEAAPEAVBSFaceGenAnimationData@@XZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?NiRTTI_BSFaceGenNiNode@@3VNiRTTI@@B",
+        "?SetFaceAnimationData@AIProcess@@QEAAXPEAVBSFaceGenAnimationData@@@Z"
+      ]
+    }
+  ]
+}

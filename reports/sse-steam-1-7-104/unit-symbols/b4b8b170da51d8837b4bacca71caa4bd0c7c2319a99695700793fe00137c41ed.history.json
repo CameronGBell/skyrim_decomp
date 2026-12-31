@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4b8b170da51d8837b4bacca71caa4bd0c7c2319a99695700793fe00137c41ed.json",
+  "versions": [
+    {
+      "sha256": "b4b8b170da51d8837b4bacca71caa4bd0c7c2319a99695700793fe00137c41ed",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?replaceText@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "__security_cookie",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?GetLength_d0a470@ASConstString@@QEBAIXZ",
+        "?GetLength@StyledText@@QEBA_KXZ",
+        "?GetFormats@StyledText@@QEBA_NPEAPEAVTextFormat@@PEAPEAVParagraphFormat@@_K@Z",
+        "?DecodeString@@YA_KPEA_WPEBD_J@Z",
+        "?ReplaceText@TextDocument@@QEAA_KPEB_W_K11@Z",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?GetCursorPosition@TextEditor@@QEBA_KXZ",
+        "?SetCursorPosition@TextEditor@@QEAAX_K_N@Z",
+        "?SetParagraphFormat@TextDocument@@QEAAXAEBVParagraphFormat@@_K1@Z",
+        "?SetTextFormat@TextDocument@@QEAAXAEBVTextFormat@@_K1@Z",
+        "?Release@TextFormat@@QEAAXXZ",
+        "?Release@ParagraphFormat@@QEAAXXZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

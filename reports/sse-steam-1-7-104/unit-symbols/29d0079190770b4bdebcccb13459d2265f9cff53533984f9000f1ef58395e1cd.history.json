@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29d0079190770b4bdebcccb13459d2265f9cff53533984f9000f1ef58395e1cd.json",
+  "versions": [
+    {
+      "sha256": "29d0079190770b4bdebcccb13459d2265f9cff53533984f9000f1ef58395e1cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GMovementPlannerArbiter@@UEAAPEAXI@Z",
+        "??_7MovementPlannerArbiter@@6BMovementArbiter@@@",
+        "??_7MovementPlannerArbiter@@6BPlannerInterface@@@",
+        "?Free@ArbiterAllocator@@QEAAXXZ",
+        "??1ArraySizeBase@@QEAA@XZ",
+        "??1ArbiterAllocator@@QEAA@XZ",
+        "??_7PlannerInterface@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??1MovementArbiter@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_unk3351000@Obj17b7320@@2VBSFixedString@@A"
+      ]
+    }
+  ]
+}

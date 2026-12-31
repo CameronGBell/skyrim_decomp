@@ -5,6 +5,7 @@
 // CI hash: 0xce11f0 ?Deallocate@BSScrapArrayAllocator@@QEAAXXZ
 // Adapted bodies: none
 #include "BSScrapArrayAllocator.h"
+#include "ScrapHeap_ce01d0.h"
 
 // Returns the buffer to its scrap heap, if there is one, and empties the allocator.
 void BSScrapArrayAllocator::Deallocate()

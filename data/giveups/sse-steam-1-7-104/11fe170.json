@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11fe170",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried rotating shared triangle fields, splitting link updates into helpers and specializing the packed attribute setter by shift."
+      ],
+      "still_differs": "A fixed shift inlined the setter. The link helpers branch but update memory directly and the prologue saves one fewer register.",
+      "suspected_cause": "The compiler keeps the triangle base and folds the flag address into stores. The target carries a distinct pointer to the flags.",
+      "best_similarity": 17.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

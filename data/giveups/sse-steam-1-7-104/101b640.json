@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101b640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared half conversion, array new, checked index copy, separate component counts and a single version field."
+      ],
+      "still_differs": "The checked copy and allocation overflow paths agree. The index count stays in a saved register instead of a stack slot.",
+      "suspected_cause": "The component count is carried through the allocation or recomputed using a different width. That changes which values spill.",
+      "best_similarity": 39.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

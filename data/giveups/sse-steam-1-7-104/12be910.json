@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12be910",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 25 forms: early return, nested tests, local, reference, move"
+      ],
+      "still_differs": "one inlined copy and the shared call",
+      "suspected_cause": "the branches share one call",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

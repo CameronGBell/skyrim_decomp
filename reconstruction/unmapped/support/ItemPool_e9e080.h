@@ -2,15 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GPtr, GRefCountNTSImpl, Release, g_globalHeap, Free: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
-// FixedTarget, g_fixedTarget1a3fbf0: from Obje9e310.h, labelled there
 // Obje9def0, Functione9def0: from Obje9def0.h, labelled there
-// ItemPool, Clear, Bucket, buckets, unknown00, unknown10, target, Blocks, pages, lines, indexed, cache, tail: GUESS(low) STANDIN
+// ItemPool, Clear, Bucket, buckets, unknown00, Listener, listener, unknown08, Blocks, pages, lines, indexed, cache, tail: GUESS(low) STANDIN
 // PageSet, LineSet, IndexedStorage, Cache, Tail, blocks, primary, secondary, first, last, HeapBlock, data, base: GUESS(low) STANDIN
 // unknown48, unknown560, unknown580, unknown5a0, unknown5b9, unknown5d9, unknown621, unknown9c1, ReleasePages, ReleaseLines, ReleaseStorage, ReleaseCache, ReleaseTail: GUESS(low) STANDIN
 #pragma once
 
 #include "../../thirdparty/scaleform/GRefCountImplCore.h"
-#include "Obje9e310.h"
 #include "Obje9def0.h"
 
 class ItemPool
@@ -19,14 +17,21 @@ public:
     ~ItemPool();
 
 private:
+    // guess: a listener inside a bucket. Only its destructor is known; the table at 0x1a3fbf0 is taken to be
+    // its virtual table, while the merged Obje9e310.h has a fixed object at that address.
+    class Listener
+    {
+    public:
+        virtual ~Listener() {}
+
+    private:
+        std::uint64_t unknown08[3];
+    };
+
     struct Bucket
     {
         std::uint64_t unknown00;
-        const FixedTarget* target;
-        std::uint64_t unknown10[3];
-
-        // Restore the shared default when a bucket is destroyed.
-        ~Bucket() { target = &g_fixedTarget1a3fbf0; }
+        Listener      listener;  // 08
     };
 
     struct PageSet {};
@@ -42,7 +47,7 @@ private:
     static void ReleaseLines(LineSet*);  // callee at 0xe25250
     static void ReleasePages(PageSet*);  // callee at 0xe251c0
 
-    std::uint64_t unknown00[4];
+    std::uint64_t unknown00[4];  // 000
     struct Blocks : Obje9def0
     {
         ~Blocks() { Functione9def0(); }

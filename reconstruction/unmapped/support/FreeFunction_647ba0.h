@@ -41,7 +41,7 @@ public:
     std::size_t GetPosition() const override;                                                     // 02
     BSStorageDefs::ErrorCode Seek(std::int32_t a_offset, SeekMode a_seekMode) const override;     // 03, callee at 0xec34c0
     BSStorageDefs::ErrorCode Read(std::uint32_t a_numBytes, std::uint8_t* a_bytes) const override;  // 04
-    BSStorageDefs::ErrorCode Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) override;   // 05
+    BSStorageDefs::ErrorCode Write(std::uint32_t a_numBytes, const std::uint8_t* a_bytes) override;   // 05
 
     bool IsGoodForRead() const;  // callee at 0xec3320
 

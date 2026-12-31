@@ -8,7 +8,5 @@
 void NiPSysBoundUpdateModifier::SaveBinary(NiStream& stream)
 {
     NiPSysModifier::SaveBinary(stream);
-    NiBinaryStream* output = stream.output;
-    std::uint32_t componentSize = sizeof(m_sUpdateSkip);
-    output->position += output->write(output, &m_sUpdateSkip, sizeof(m_sUpdateSkip), &componentSize, 1);
+    stream.oStr->WriteValue(m_sUpdateSkip);
 }

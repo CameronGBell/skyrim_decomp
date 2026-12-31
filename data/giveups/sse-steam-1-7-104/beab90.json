@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 20 forms of the decrement and the element address"
+      ],
+      "still_differs": "one decrement and the place of one address",
+      "suspected_cause": "a remove-last helper that this draft lacks",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,34 +1,35 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; F3 sibling cited for resemblance only, its files not opened).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The header's NiRefObject::DecRefCount and IncRefCount follow, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. The origin check reports NiPoint3::operator=, NiRefObject::IncRefCount, NiObject::IsKindOf and TestBit as similar to the momusdigital/f3_decomp@f5bac1b5 files cited in the Sibling source lines (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. HandleFor follows the handle helper of this project's merged unit skyrim/ai/AIProcess_6f2560.h.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known in this file. NiRefObject::DecRefCount and IncRefCount resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. NiRefObject::IncRefCount, NiObject::IsKindOf and TestBit resemble the momusdigital/f3_decomp@f5bac1b5 files cited in the Sibling source lines (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. HandleFor follows the handle helper of this project's merged unit skyrim/ai/AIProcess_6f2560.h. The point assignment is in the included gamebryo/nimain/NiPoint3_f23b90.h, the smart pointer in gamebryo/nimain/NiPointer_194880.h; both headers credit their adapted bodies.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 resembles NiObject::IsKindOf (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 resembles NiObject::IsKindOf (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, cameraAction, location, target, flags, playerTimeMult, targetTimeMult, globalTimeMult, maxTime, minTime, targetPercentBetweenActors, nearTargetDistance, HitData::flags, NiObjectNET::controllers, NiUpdateData::flags, IncRefCount, DecRefCount, unk9C, unkA8, unkB1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCameraShot::Play, RequestModel2, BSAudioManager::GetSoundHandleByName, BSSoundHandle::Play: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFadeNode::SetControllerFloatFieldRecursive, NiAVObject::UpdateObjectUpwards, NiObjectNET::GetController, NiObject::DynamicCast: CRASHLOGGER_PDB(59818@2026.10.24)
 // VATS, VATSCommand, VATSCommand::hitData, HitData, kCritical, kCriticalOnDeath, kFatal, BSAudioManager, BSAudioManager::GetSingleton, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSoundHandle, soundID, assumeSuccess, state, kInvalidID, NiPointer, NiRTTI, name, baseRTTI, NiObject, NiObject::GetRTTI, NiRefObject, NiRefObject::DeleteThis, NiUpdateData, time: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObjectNET, NiAVObject, NiNode, NiNode::children, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, BSFadeNode, NiTimeController, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle, soundID, assumeSuccess, state, kInvalidID, NiRTTI, name, baseRTTI, NiObject, NiObject::GetRTTI, NiRefObject, NiRefObject::DeleteThis, NiUpdateData, time: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET, NiAVObject, NiAVObject::parent, NiNode, NiNode::children, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, BSFadeNode, NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel, TESModel::model, TESModel::GetModel, TESImageSpaceModifiableForm, imageSpaceModifying, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle, HandleFor, handleRefCount, nativeHandle, kNullHandle: GUESS(low); the handle helper shape of the merged unit skyrim/ai/AIProcess_6f2560.h
 // VATS::GetCurrentCommand, g_vats31a5720, kStartAtTimeZeroBit, kHit, kZoom, refCount, IsKindOf, CastTo, TestBit, NiTimeController::GetInterpolator: GUESS(low)
 // BGSCameraShot::shotHandle, BGSCameraShot::shotRoot, BGSCameraShot::hasRotationKeys, BGSCameraShot::modelEntry, ModelEntry, ModelEntry::root, ModelLoadArgs, flag08, flag09, flag0A, flag0B: GUESS(low)
 // AnimInterpolator, AnimInterpolator::keyData, AnimKeyData, AnimKeyData::rotationKeyCount, TESModel::modelExtras, Slot03 to Slot32: GUESS(low)
 // g_shotActive31df560, g_shotSoundPlaying31df561, g_shotUnk31df564, g_shotUnk31df568, g_shotDuration31df56c, g_shotStartPoint31df580, g_shotEndPoint31df590: GUESS(low)
-// g_pointZero331c458, g_defaultShotDuration207bea8, g_animationTime3252a48, kShotEnterSound182d5c0, kShotExitSound182d5d0: GUESS(low)
+// g_defaultShotDuration207bea8, g_animationTime3252a48, kShotEnterSound182d5c0, kShotExitSound182d5d0: GUESS(low)
 // g_rttiShotRoot331c690, g_rttiShotController331ebe8, g_rttiKeyedInterpolator331ebf8, g_rttiSplineInterpolator331ec08: GUESS(low); runtime type records of node, controller and interpolator classes this unit does not identify
-// unk00, unk04, unk05, unk06, unk10, unk20, unk84, unkB2: GUESS(low); unrecovered storage
+// unk00, unk04, unk05, unk06, unk10, unk20, unk38, unk84, unkB2: GUESS(low); unrecovered storage
 // BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// g_pointOrigin331c458: GUESS(low) STANDIN; through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -37,24 +38,11 @@
 
 #include "../../skyrim_shared/forms/TESForm.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 static_assert(sizeof(BSFixedString) == 0x08, "fixed string is one pointer");
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "three floats");
 
 class NiRTTI
@@ -115,32 +103,6 @@ inline T* CastTo(const NiRTTI* type, NiObject* object)
     }
     return object->IsKindOf(type) ? static_cast<T*>(object) : nullptr;
 }
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        T* old = ptr;
-        if (old != other) {
-            if (other != nullptr) {
-                other->IncRefCount();
-            }
-            ptr = other;
-            if (old != nullptr) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    explicit operator bool() const { return ptr != nullptr; }
-
-    T* ptr;  // 00
-};
 
 class NiTimeController : public NiObject
 {
@@ -227,13 +189,18 @@ public:
     NiTimeController* controllers;  // 18
 };
 
+class NiNode;
+
 class NiAVObject : public NiObjectNET
 {
 public:
     void UpdateObjectUpwards(NiUpdateData& updateData);  // compared callee: 0xee0930
 
-    std::uint8_t unk20[0xF0];  // 20
+    std::uint8_t unk20[0x10];  // 20
+    NiNode*      parent;       // 30
+    std::uint8_t unk38[0xD8];  // 38
 };
+static_assert(offsetof(NiAVObject, parent) == 0x30, "parent offset");
 static_assert(sizeof(NiAVObject) == 0x110, "scene object size");
 
 template <class T>
@@ -427,7 +394,6 @@ extern float          g_shotUnk31df568;
 extern float          g_shotDuration31df56c;
 extern NiPoint3       g_shotStartPoint31df580;
 extern NiPoint3       g_shotEndPoint31df590;
-extern const NiPoint3 g_pointZero331c458;
 extern float          g_defaultShotDuration207bea8;
 extern float          g_animationTime3252a48;
 

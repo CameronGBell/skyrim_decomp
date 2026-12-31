@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x437050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the form that came closest for 0x437520"
+      ],
+      "still_differs": "same length, 1211 of 1218 bytes; the same two instructions as in 0x437520",
+      "suspected_cause": "unknown; one change would probably solve both",
+      "best_similarity": 99.43,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

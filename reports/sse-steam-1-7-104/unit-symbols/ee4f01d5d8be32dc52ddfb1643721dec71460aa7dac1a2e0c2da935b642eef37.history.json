@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee4f01d5d8be32dc52ddfb1643721dec71460aa7dac1a2e0c2da935b642eef37.json",
+  "versions": [
+    {
+      "sha256": "ee4f01d5d8be32dc52ddfb1643721dec71460aa7dac1a2e0c2da935b642eef37",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AllocateStaticData@BGSDistantTreeBlock@@SAXPEAVTESWorldSpace@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "memset",
+        "?Function51cbc0@@YAXPEADIPEBD@Z",
+        "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "?Function51cb90@@YAXPEADIPEBD@Z",
+        "?Functionfd39a0@@YAHPEBDAEAV?$NiPointer@VNiTexture@@@@_N2I22@Z",
+        "?g_treeTexture31f4e00@@3V?$NiPointer@VNiTexture@@@@A",
+        "?g_distantTreeTexture@@3PEAVNiTexture@@EA",
+        "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@@@_N1@Z",
+        "?Function50b8b0@BGSDistantTreeBlock@@SAXAEAVBSResourceNiBinaryStream@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiObjectNET@@QEAA@XZ",
+        "??_7NiAlphaProperty@@6B@",
+        "?g_treeLODAlphaProperty31f4e08@@3V?$NiPointer@VNiAlphaProperty@@@@A",
+        "??1BSResourceNiBinaryStream@@UEAA@XZ",
+        "?g_staticDataLoaded31f4de8@@3_NA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiTexture@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

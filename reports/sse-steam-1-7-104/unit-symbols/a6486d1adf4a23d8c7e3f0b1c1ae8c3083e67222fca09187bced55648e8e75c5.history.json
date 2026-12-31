@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6486d1adf4a23d8c7e3f0b1c1ae8c3083e67222fca09187bced55648e8e75c5.json",
+  "versions": [
+    {
+      "sha256": "a6486d1adf4a23d8c7e3f0b1c1ae8c3083e67222fca09187bced55648e8e75c5",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?SendTranslations@@YAXAEAV?$vector@PEBDV?$allocator@PEBD@std@@@std@@@Z",
+        "?g_translationMark18f0420@@3QBDB",
+        "memmove",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?Function57fa00@@YA_NPEBDAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??$_Emplace_reallocate@AEBQEBD@?$vector@PEBDV?$allocator@PEBD@std@@@std@@QEAAPEAPEBDQEAPEBDAEBQEBD@Z",
+        "?Function15bb460@@YAXIAEAV?$vector@PEBDV?$allocator@PEBD@std@@@std@@H@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ",
+        "??1?$vector@PEBDV?$allocator@PEBD@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

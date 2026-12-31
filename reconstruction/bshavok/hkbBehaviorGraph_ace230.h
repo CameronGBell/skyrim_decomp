@@ -81,7 +81,7 @@ struct SyncSpan
 struct hkbGeneratorSyncInfo
 {
     void FindSpan(float a_time, SyncSpan& a_span) const;        // callee at 0xadc520
-    void TimeOfSpan(const SyncSpan& a_span, float& a_time) const;  // callee at 0xadc8d0; guess: the time of this cycle that lies at a span
+    int  TimeOfSpan(const SyncSpan& a_span, float& a_time) const;  // callee at 0xadc8d0; guess: the time of this cycle that lies at a span
 
     SyncMarker  syncPoints[8];  // 00
     float       baseFrequency;  // 40

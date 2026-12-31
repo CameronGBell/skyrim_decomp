@@ -1,36 +1,19 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (binary-analysis; sibling sources).
 // Code origin: original reconstruction from pinned-image observations.
 // Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // SPDX-License-Identifier: CC0-1.0
-// NiRefObject, NiPointer, BSMasterParticleSystem, BSNiNode, BSValueNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::DeleteThis, BSValueNode::flags, BSValueNode::value, BSValueNode::associatedObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::refCount, NiRefObject::unk0C, NiRefObject::DecRefCount, NiPointer::_ptr, BSNiNode::unk08, BSValueNode::unk129: GUESS(low)
+// NiPointer, BSMasterParticleSystem, BSNiNode, BSValueNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSValueNode::flags, BSValueNode::value, BSValueNode::associatedObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPointer::_ptr, BSNiNode::unk08, BSValueNode::unk129: GUESS(low)
+// NiRefObject: from gamebryo/nimain/NiRefObject.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // atomic reference count decrement required by intrusive smart pointers
-        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-    std::uint32_t unk0C;
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
+#include "NiRefObject.h"
 
 template <class T>
 class NiPointer

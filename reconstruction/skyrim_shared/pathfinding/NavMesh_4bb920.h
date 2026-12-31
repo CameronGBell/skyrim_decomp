@@ -12,6 +12,9 @@
 // NavMeshInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetAdjacentMeshID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_index, a_mesh, unk43: GUESS(low)
+// NavmeshPtr::get: GUESS(low)
+// UpdateFromNavMesh, a_navMesh: GUESS(low); as in the merged NavMeshInfoMap_4c5d80.h
+// BuildListOfConnectedInfos, a_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged NavMeshInfoMap_4c5d80.h
 // RemoveAdjacentMeshByIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unmapped/support/FreeFunction_11eabd0.h has it as the free function Function11eabd0 with a stand-in for the object
 // NavMeshInfoMap, BSNavmeshInfoMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, a_id, a_results: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -67,6 +70,7 @@ public:
     }
 
     T* operator->() const { return pointer; }
+    T* get() const { return pointer; }
     explicit operator bool() const { return pointer != nullptr; }
 
 private:
@@ -88,6 +92,9 @@ public:
 
     // Takes one neighbouring mesh out of the list.
     void RemoveAdjacentMeshByIndex(std::uint16_t a_index);  // callee at 0x11eabd0
+
+    // Takes over what a loaded mesh says about itself.
+    void UpdateFromNavMesh(const NavMesh* a_navMesh);  // callee at 0x4c2bd0
 
     std::uint32_t                   navMeshID;            // 00
     NiPoint3                        approxLocation;       // 04
@@ -115,7 +122,7 @@ class NavMeshInfo : public BSNavmeshInfo
 // Infos that belong to the map; the list only frees its own storage.
 using NavmeshInfoArray = OwningArray5b6ed0<BSNavmeshInfo*>;
 
-// The engine's view of the map of all infos. Partial view: two more functions follow.
+// The engine's view of the map of all infos. Partial view: one more function follows.
 class BSNavmeshInfoMap
 {
 public:
@@ -123,6 +130,7 @@ public:
     virtual BSNavmeshInfo* GetNavMeshInfoFixID(std::uint32_t a_id) = 0;         // 01
     virtual BSNavmeshInfo* GetNavmeshInfo(std::uint32_t a_id) = 0;              // 02
     virtual void           GetAllNavMeshInfo(NavmeshInfoArray& a_results) = 0;  // 03
+    virtual void           BuildListOfConnectedInfos(const BSNavmeshInfo* a_info, NavmeshInfoArray& a_results) = 0;  // 04
 };
 
 // The infos of all navigation meshes, as a form of the game. Partial view: its other base and its members are left out.

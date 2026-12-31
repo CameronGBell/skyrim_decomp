@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "9 combinations of grow, create and remove forms"
+      ],
+      "still_differs": "the exception state, the entry copy, one conditional",
+      "suspected_cause": "the entry class and its copy",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/043e36fa50f68cb2fdaac87cb1ea0d1ae6781f31574468811b5d49e0db318fc0.json",
+  "versions": [
+    {
+      "sha256": "043e36fa50f68cb2fdaac87cb1ea0d1ae6781f31574468811b5d49e0db318fc0",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionb5e070@hkpWorld@@QEAAXPEAVhkpEntity@@@Z",
+        "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "?CollideEntities@@YAXPEBUhkpProcessCollisionInput@@PEAPEAVhkpEntity@@H@Z",
+        "?removeDuplicates@hkpTypedBroadPhaseDispatcher@@SAXAEAV?$hkArray@VhkpBroadPhaseHandlePair@@@@0@Z",
+        "?removePairs@hkpTypedBroadPhaseDispatcher@@QEBAXPEAVhkpBroadPhaseHandlePair@@H@Z",
+        "?addPairs@hkpTypedBroadPhaseDispatcher@@QEBAXPEAVhkpBroadPhaseHandlePair@@HPEBVhkpCollidableCollidableFilter@@@Z",
+        "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?ExecutePendingOperations@hkpWorld@@QEAAXXZ",
+        "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}

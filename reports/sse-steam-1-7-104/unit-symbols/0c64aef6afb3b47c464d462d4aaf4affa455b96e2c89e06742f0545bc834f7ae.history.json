@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c64aef6afb3b47c464d462d4aaf4affa455b96e2c89e06742f0545bc834f7ae.json",
+  "versions": [
+    {
+      "sha256": "0c64aef6afb3b47c464d462d4aaf4affa455b96e2c89e06742f0545bc834f7ae",
+      "base": null,
+      "added": [
+        "?saveContactPointsOfEntities@hkpSaveContactPointsUtil@@SAXAEBUInput@1@AEBUIsland@1@PEBQEAVhkpEntity@@H@Z",
+        "?clear@EntitySet_ba9980@@QEAAXXZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?reserve@EntitySet_ba9980@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "?insert@EntitySet_ba9980@@QEAAXAEAVhkMemoryAllocator@@PEBVhkpEntity@@_K@Z",
+        "?clearAndDeallocate@hkPointerMap@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "?destroy@hkPointerMap@@QEAAXXZ",
+        "?loadContactPoints@hkpSaveContactPointsUtil@@SAXAEBUInput@1@AEBUIsland@1@PEAVhkpWorld@@PEAVEntitySelector@1@@Z",
+        "??_7hkEntitySelectorListed@?A0x7c4e2c59@@6B@"
+      ]
+    }
+  ]
+}

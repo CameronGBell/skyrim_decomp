@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2b960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared fill and matrix, pixel and scaled dimensions, a constructor or separate path stores, a helper and rectangle by value."
+      ],
+      "still_differs": "The frame size agrees with direct field initialization. The rectangle and path use different stack slots, changing later call setup.",
+      "suspected_cause": "The buffer check and alignment of the path builder, pixel bounds and matrix influence stack ordering.",
+      "best_similarity": 58.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

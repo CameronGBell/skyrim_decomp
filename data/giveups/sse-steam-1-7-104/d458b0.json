@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 forms: heap taken early, early return, a bool local"
+      ],
+      "still_differs": "where a register is saved; two operand orders",
+      "suspected_cause": "the scope of the guard object",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

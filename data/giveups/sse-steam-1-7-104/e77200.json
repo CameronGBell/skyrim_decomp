@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe77200",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared style, per-field assignment, aggregate and member initialization, a named hit test and overlap clipping."
+      ],
+      "still_differs": "The result spills differently across the scan and the hit test branches directly. Field copies do avoid the wide copy.",
+      "suspected_cause": "A full highlight record spans two loops. Its initializer and assignments change how many fields stay in registers.",
+      "best_similarity": 18.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

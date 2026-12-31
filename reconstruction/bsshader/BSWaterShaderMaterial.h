@@ -1,23 +1,26 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG and meh321/AddressLibraryDatabase, additional names from CrashLogger PDB; retains existing GetDefault and GetType reconstructions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/movement/actormover.cpp:794 (CC0-1.0); that upstream file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/movement/actormover.cpp:794 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Base form: local stand-ins (BSShaderMaterial, NiRefObject, NiSourceTexture, NiPointer, NiPoint3, NiPlane have no shared header).
+// Base form: local stand-ins (BSShaderMaterial, NiSourceTexture, NiPointer, NiPoint3, NiPlane have no shared header).
 // BSWaterShaderMaterial: EXE_RTTI
 // BSWaterShaderMaterial::~BSWaterShaderMaterial, BSWaterShaderMaterial::CopyMembers, BSWaterShaderMaterial::DoIsCopy, BSWaterShaderMaterial::ComputeCRC32, BSWaterShaderMaterial::GetDefault, BSWaterShaderMaterial::staticReflectionTexture, BSWaterShaderMaterial::normalTexture1, BSWaterShaderMaterial::normalTexture2, BSWaterShaderMaterial::normalTexture3, BSWaterShaderMaterial::normalTexture4, BSWaterShaderMaterial::deepWaterColor, BSWaterShaderMaterial::reflectionColor, BSWaterShaderMaterial::depthProperties, BSWaterShaderMaterial::plane, BSWaterShaderMaterial::unk150, BSWaterShaderMaterial::flowmapScale, BSWaterShaderMaterial::aboveWaterFogDistFar, BSWaterShaderMaterial::unk15C, BSWaterShaderMaterial::unk160, BSWaterShaderMaterial::underwaterFogDistFar, BSWaterShaderMaterial::unk168, BSWaterShaderMaterial::underwaterFogAmount, BSWaterShaderMaterial::fresnelAmount, BSWaterShaderMaterial::unk174, BSWaterShaderMaterial::unk178, BSWaterShaderMaterial::unk17C, BSWaterShaderMaterial::unk17D, BSWaterShaderMaterial::unk17E, BSWaterShaderMaterial::unk17F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSWaterShaderMaterial::GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSWaterShaderMaterial::BSWaterShaderMaterial: CRASHLOGGER_PDB(59818@2026.10.24); C++ constructor matching ctor in the CrashLogger PDB
 // NiPlane: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSShaderMaterial, BSShaderMaterial::Create, BSShaderMaterial::CopyMembers, BSShaderMaterial::DoIsCopy, BSShaderMaterial::ComputeCRC32, BSShaderMaterial::GetFeature, BSShaderMaterial::GetType, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount, NiSourceTexture, NiPointer, NiPointer::_ptr, NiPoint3, NiPlane::normal, NiPlane::constant: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderMaterial, BSShaderMaterial::Create, BSShaderMaterial::CopyMembers, BSShaderMaterial::DoIsCopy, BSShaderMaterial::ComputeCRC32, BSShaderMaterial::GetFeature, BSShaderMaterial::GetType, NiSourceTexture, NiPointer, NiPointer::_ptr, NiPoint3, NiPlane::normal, NiPlane::constant: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaterVector4, WaterVector4::IsCloseTo, BSShaderMaterial::baseStorage, BSShaderMaterial::GetDefaultMaterial, CRC32Bytes_ce2510: GUESS(low) STANDIN
 // BSWaterShaderMaterial::vec060, BSWaterShaderMaterial::vec090, BSWaterShaderMaterial::vec0A0, BSWaterShaderMaterial::vec0B0, BSWaterShaderMaterial::vec0C0, BSWaterShaderMaterial::vec0D0, BSWaterShaderMaterial::vec0E0, BSWaterShaderMaterial::vec100, BSWaterShaderMaterial::vec110, BSWaterShaderMaterial::vec120, BSWaterShaderMaterial::vec130, g_BSWaterShaderMaterialDefault: GUESS(low)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject::IncRefCount, NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../gamebryo/nimain/NiRefObject.h"
 
 void CRC32Bytes_ce2510(std::uint32_t* a_out, const void* a_data, std::uint32_t a_size);
 
@@ -66,31 +69,6 @@ struct WaterVector4
     bool operator==(const WaterVector4& a_rhs) const;
 };
 static_assert(sizeof(WaterVector4) == 0x10, "WaterVector4 size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void IncRefCount()
-    {
-        // Atomic increment maintains shared reference count.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    void DecRefCount()
-    {
-        // Atomic decrement releases shared reference count and deletes on last reference.
-        const std::uint32_t count = static_cast<std::uint32_t>(_InterlockedDecrement(&_refCount));
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: required by MSVC interlocked reference-count intrinsics on shared objects.
-    volatile long _refCount;  // 08
-};
 
 class NiSourceTexture : public NiRefObject
 {

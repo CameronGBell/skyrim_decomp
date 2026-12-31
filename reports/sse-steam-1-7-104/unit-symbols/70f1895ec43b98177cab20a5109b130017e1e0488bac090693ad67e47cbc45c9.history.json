@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70f1895ec43b98177cab20a5109b130017e1e0488bac090693ad67e47cbc45c9.json",
+  "versions": [
+    {
+      "sha256": "70f1895ec43b98177cab20a5109b130017e1e0488bac090693ad67e47cbc45c9",
+      "base": null,
+      "added": [
+        "?GetIsOmniLight@BSShadowParabolicLight@@UEAA_NXZ",
+        "?ReturnShadowmaps@BSShadowParabolicLight@@UEAAXXZ",
+        "?ReturnShadowmapsTarget@BSShadowParabolicLight@@QEAAXXZ",
+        "?GetIsParabolicLight@BSShadowParabolicLight@@UEAA_NXZ",
+        "?GetNeedsClipPlanes@BSShadowParabolicLight@@UEAA_NXZ",
+        "?GetPassExtraParam@BSShadowParabolicLight@@UEAAIXZ",
+        "??1ShadowRefLeaf@@UEAA@XZ",
+        "??_7NiRefObjectInline@@6B@",
+        "?ms_totalObjects@NiRefObject@@2JC"
+      ]
+    }
+  ]
+}

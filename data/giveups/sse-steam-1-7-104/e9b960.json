@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe9b960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried inline and named vector deltas, swapped products, double absolute values with float sums and two exception recipes."
+      ],
+      "still_differs": "The triangle-side test agrees. The line intersection denominator uses different registers and extra moves.",
+      "suspected_cause": "Reusing the edge direction in the determinant and interpolation changes how long both input coordinates stay live.",
+      "best_similarity": 69.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

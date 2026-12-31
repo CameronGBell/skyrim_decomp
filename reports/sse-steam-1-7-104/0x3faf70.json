@@ -1,0 +1,214 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "25e72f38c07c1b66d186938088c3cde82922ceec41027e8b6562117de9839426",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/CellMopp_3faf70.cpp",
+          "reconstruction/bshavok/CellMopp_3faf70.h",
+          "reconstruction/bshavok/VectorLength.h",
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkColor_aa5420.h",
+          "reconstruction/bshavok/hkQuaternion_aa49c0.h",
+          "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+          "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/gamebryo/nimain/NiPointer_1ff8e0.h",
+          "reconstruction/gamebryo/nimain/NiTArray_3fa4e0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3c2c8612e511b9dcbf7db00c54492b1756825f8f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "659e6f6b626175f813c028849258aabe8550ccce",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "960b63ad0d557590a56b20dec0d955a6b157c9392ebbb1af636dab80c596780e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d45f7a89fba8e6b6a6f885cb5ccc38481caaea414235422171d7f2faca57d654",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52997327779,
+    "rva": "0x3faf70",
+    "schema": 2,
+    "source_sha256": "5ca0aab98ea923e858296bd1ec4b559706297ce10e9a82f5c90f278397f2eaa0",
+    "status": "pass",
+    "symbols": [
+      "?PlaceGridObjects@CellMopp@@QEAA_NPEAVbhkWorld@@AEBVNiPoint3@@AEBVNiQuaternion@@AEBUNiPoint2@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "960b63ad0d557590a56b20dec0d955a6b157c9392ebbb1af636dab80c596780e",
+      "normalized_sha256": "d45f7a89fba8e6b6a6f885cb5ccc38481caaea414235422171d7f2faca57d654",
+      "rva": 4173680,
+      "size": 695
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/CellMopp_3faf70.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x3faf70",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "75c086ec39a058d5f39f6d880acc00151c2c25ef3ce75cfa24ba2894b2f93e65",
+          "code_sections": 1,
+          "object_sha256": "25e72f38c07c1b66d186938088c3cde82922ceec41027e8b6562117de9839426"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 663,
+          "code_bytes_total": 695,
+          "eh": {
+            "bytes": 132,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 84,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4173680,
+          "size": 695,
+          "symbol": "?PlaceGridObjects@CellMopp@@QEAA_NPEAVbhkWorld@@AEBVNiPoint3@@AEBVNiQuaternion@@AEBUNiPoint2@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/CellMopp_3faf70.cpp",
+          "source_revision": "5ca0aab98ea923e858296bd1ec4b559706297ce10e9a82f5c90f278397f2eaa0"
+        },
+        "symbol_map_sha256": "cd654e241a22d7cd10a8789c6f91dfd57a65690fb6021bcf3680dc7b949005bf",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x3faf70"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/CellMopp_3faf70.cpp",
+    "digest": "5ca0aab98ea923e858296bd1ec4b559706297ce10e9a82f5c90f278397f2eaa0",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/CellMopp_3faf70.cpp",
+      "reconstruction/bshavok/CellMopp_3faf70.h",
+      "reconstruction/bshavok/VectorLength.h",
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkColor_aa5420.h",
+      "reconstruction/bshavok/hkQuaternion_aa49c0.h",
+      "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+      "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/gamebryo/nimain/NiPointer_1ff8e0.h",
+      "reconstruction/gamebryo/nimain/NiTArray_3fa4e0.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/cd654e241a22d7cd10a8789c6f91dfd57a65690fb6021bcf3680dc7b949005bf.json",
+    "sha256": "cd654e241a22d7cd10a8789c6f91dfd57a65690fb6021bcf3680dc7b949005bf"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

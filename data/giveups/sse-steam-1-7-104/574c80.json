@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x574c80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft: equal bytes, but it asks an entry twice whether it is defined"
+      ],
+      "still_differs": "the image asks the entry that it has just found defined again before it tries the second list, a test that can never hold",
+      "suspected_cause": "a mistake of the original, which surely meant the list",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

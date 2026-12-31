@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x137df80",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 8 forms of the element text"
+      ],
+      "still_differs": "one branch, one exception state store and two registers",
+      "suspected_cause": "the text class of the element",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

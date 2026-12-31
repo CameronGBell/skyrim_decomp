@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011.json",
+  "versions": [
+    {
+      "sha256": "175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitializeModel@BSTerrainEffect@@QEAA_NPEBD@Z",
+        "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z",
+        "??$TraverseScenegraphGeometries@USetTerrainPhysics@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetTerrainPhysics@@@Z",
+        "?RequestModel2@@YAHPEBDAEAVModelHandle@@AEBUArgsType@BSModelDB@@@Z",
+        "?unk@Global219dee8@@2PEAXEA",
+        "?Acquire@?$EntryDBBase@UTraits20b450@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraits20b450@@@2@_N@Z",
+        "?Function20b970@BSResource@@YA?AW4ErrorCode@1@PEAU?$EntryDBBase@UTraits20b450@@@1@PEAXPEAV?$Entry@UTraits20b450@@@1@11@Z",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@PEAV1@@@2EB",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@_N@@2EB",
+        "?kDefaultCopyType@@3IB",
+        "?kDefaultAppendChar@@3EB",
+        "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z",
+        "??1?$PointerMapTable@PEAVNiObject@@_N@@QEAA@XZ",
+        "??1?$PointerMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ",
+        "?Callee20c650@@YAXPEAX@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??1ModelHandle@@QEAA@XZ",
+        "??1NiCloningProcess@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?Functionce0c10@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@III@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?kInitialBoneRotation@@3VNiMatrix3@@B",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?NiRTTI_NiParticleSystem@@3VNiRTTI@@B",
+        "?kHavokUpdateModifierName@@3VBSFixedString@@B",
+        "?NiRTTI_BSPSysHavokUpdateModifier@@3VNiRTTI@@B",
+        "??2@YAPEAX_K@Z",
+        "??_7PhysicsWorldHandler@@6B@",
+        "?SetCollisionObjectHandler@BSPSysHavokUpdateModifier@@QEAAXPEAVICollisionObjectHandler@1@@Z"
+      ]
+    }
+  ]
+}

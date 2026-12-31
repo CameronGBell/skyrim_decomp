@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function636260@@YAIPEAUTable_636260@@PEAUContext_636260@@@Z": {
+      "rva": 6513248,
+      "size": 507
+    },
+    "?g_formTypeMap_636260@@3PAIA": {
+      "rva": 34297280,
+      "size": null
+    },
+    "?GetVal1_636260@@YAIPEAUUnloadedRef_636260@@@Z": {
+      "rva": 6533920,
+      "size": null
+    },
+    "?GetVal2_636260@@YAIPEAUUnloadedRef_636260@@@Z": {
+      "rva": 6533728,
+      "size": null
+    },
+    "?GetVal3_636260@@YAIPEAUUnloadedRef_636260@@@Z": {
+      "rva": 6533792,
+      "size": null
+    },
+    "?LookupFormByID_636260@@YAPEAUForm_636260@@I@Z": {
+      "rva": 1988704,
+      "size": null
+    },
+    "?SaveForm_636260@@YAXPEAUManager_636260@@PEAUForm_636260@@IPEAUSaveBuffer_636260@@@Z": {
+      "rva": 6510704,
+      "size": null
+    },
+    "?CompressBuffer_636260@@YAIPEAUManager_636260@@PEAUSaveBuffer_636260@@@Z": {
+      "rva": 6510864,
+      "size": null
+    },
+    "?GetHeaderSize_636260@@YAIPEAUSaveBuffer_636260@@@Z": {
+      "rva": 6527120,
+      "size": null
+    },
+    "?RecordForm_636260@@YAXPEAUManager_636260@@IPEAUForm_636260@@IIIIIIE_N@Z": {
+      "rva": 6501936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function636260@@YAIPEAUTable_636260@@PEAUContext_636260@@@Z",
+        "rva": "0x636260",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_formTypeMap_636260@@3PAIA",
+        "rva": "0x20b55c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVal1_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "rva": "0x63b320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVal2_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "rva": "0x63b260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVal3_636260@@YAIPEAUUnloadedRef_636260@@@Z",
+        "rva": "0x63b2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupFormByID_636260@@YAPEAUForm_636260@@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveForm_636260@@YAXPEAUManager_636260@@PEAUForm_636260@@IPEAUSaveBuffer_636260@@@Z",
+        "rva": "0x635870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompressBuffer_636260@@YAIPEAUManager_636260@@PEAUSaveBuffer_636260@@@Z",
+        "rva": "0x635910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHeaderSize_636260@@YAIPEAUSaveBuffer_636260@@@Z",
+        "rva": "0x639890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecordForm_636260@@YAXPEAUManager_636260@@IPEAUForm_636260@@IIIIIIE_N@Z",
+        "rva": "0x633630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

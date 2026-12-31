@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12ea910",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one rough draft, then the merged DownloadBuffer_12ec1e0 and DownloadHandler_12ec1e0"
+      ],
+      "still_differs": "the image tests the data and the size again after it stored them in the record, and both were tested before; the second test cannot matter",
+      "suspected_cause": "an inlined function that tests its own parameters",
+      "best_similarity": 20.93,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (pinned image and cited public declarations; sibling sources).
 // Code origin: reconstruction using cited declarations and stand-in layouts; see Adapted bodies.
 // Adapted bodies: NiBinaryStream::WriteValue, treated as adapted: it has the shape of the stream WriteValue helper, for which the origin check reports similar sibling bodies (cited below, CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197

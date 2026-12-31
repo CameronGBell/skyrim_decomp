@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; sibling sources through the included header; names from a sibling symbol file (fo4-pdb); Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; the factory form follows the matched 0x157d270 (reconstruction/gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.cpp).
+// Code origin: reconstruction from the pinned image listing with the factory adapted from the matched 0x157d270 (reconstruction/gamebryo/niparticle/BSPSysSimpleColorModifier_157d270.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPathController, NiTimeController: EXE_RTTI
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,9 +7,8 @@
 // CreateObject: GUESS(low); the stream loader registration takes its address
 // NiPointer, NiPosData, NiFloatData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearCVData, FreePartialLength, ptr: GUESS(low); the names the matched 0xf64f40 uses (reconstruction/gamebryo/nianimation/NiPathInterpolator_f64f40.h)
-// unk10, a_size: GUESS(low)
-// Partial declaration of NiPathController for this unit: units of its other functions still keep their own (open R1 work).
-// Adapted bodies: as named in the .cpp file. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// a_size: GUESS(low)
+// Adapted bodies: none in this file. The factory adaptation is credited in the implementation.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f4.cpp:151 resembles NiPathController::CreateObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -17,7 +16,7 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "NiTimeController_ef7cf0.h"
 #include "gamebryo/nimain/NiPointer_f15600.h"
 
 // The path positions.
@@ -32,16 +31,6 @@ class NiFloatData : public NiObject
 
 // Frees the memory of the partial lengths.
 void FreePartialLength(float* ptr);
-
-class NiTimeController : public NiObject
-{
-public:
-    NiTimeController();  // out of line, at 0xef8230
-    ~NiTimeController() override;
-
-    std::uint8_t unk10[0x38];  // 10
-};
-static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
 class NiPathController : public NiTimeController
 {

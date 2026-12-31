@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12bf090",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "the assignment of a one-text list to the search parameters has no merged template yet",
+      "suspected_cause": "the FixedList family of the online library",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

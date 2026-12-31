@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1478170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations, helper forms"
+      ],
+      "still_differs": "same length, 10 bytes; the stack slots of two readers are swapped",
+      "suspected_cause": "unknown; the merged detail classes would also need default constructors",
+      "best_similarity": 95.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

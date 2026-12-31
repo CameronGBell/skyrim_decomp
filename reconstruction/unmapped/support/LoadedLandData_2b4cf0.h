@@ -6,6 +6,8 @@
 // hkReferencedObject::addReference: GUESS(low); after the merged removeReference
 // MoppByteArray2b4cf0, data, size, capacityAndFlags, kDontDeallocate, offset, buildType, kBuildTypeNotSet, code, unk31, memSizeAndFlags, referenceCount: STANDIN GUESS(low)
 // BorderShape2b4cf0, g_defaultLandTexture31def00, unk49B0, cellX, cellY: GUESS(low)
+// LoadedLandData::GetData, LoadedLandData::operator new, a_size: GUESS(low)
+// LoadedLandData::unk49C8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/LoadedLandData_2b4ad0.h, a pointer here
 // NiPointer, NiRefObject: declared and labelled in the included header
 #pragma once
 
@@ -93,6 +95,10 @@ extern TESLandTexture* g_defaultLandTexture31def00;  // data at 0x31def00
 struct LoadedLandData
 {
     LoadedLandData();  // compared: 0x2b4cf0
+    // Takes a kept record, or makes one in the memory context of the land data. Running out of memory is not handled.
+    static LoadedLandData* GetData();  // compared: 0x2b4820
+
+    static void* operator new(std::size_t a_size);  // defined in the unit of 0x2b4820
 
     NiNode*                mesh[4];              // 0000
     float                  heights[4][289];      // 0020
@@ -109,8 +115,10 @@ struct LoadedLandData
     std::int32_t           cellX;                // 49B8
     std::int32_t           cellY;                // 49BC
     float                  baseHeight;           // 49C0
+    LoadedLandData*        unk49C8;              // 49C8, the next kept record
 };
 static_assert(offsetof(LoadedLandData, geom) == 0x4860, "LoadedLandData::geom offset");
 static_assert(offsetof(LoadedLandData, defQuadTextures) == 0x4890, "LoadedLandData::defQuadTextures offset");
 static_assert(offsetof(LoadedLandData, moppCode) == 0x4970, "LoadedLandData::moppCode offset");
 static_assert(offsetof(LoadedLandData, baseHeight) == 0x49C0, "LoadedLandData::baseHeight offset");
+static_assert(offsetof(LoadedLandData, unk49C8) == 0x49C8, "LoadedLandData::unk49C8 offset");

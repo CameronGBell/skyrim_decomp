@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d99778dd26482751994d36f6959c57ef24dd57ca78e58b9d6f6f1c711ae49c2f.json",
+  "versions": [
+    {
+      "sha256": "d99778dd26482751994d36f6959c57ef24dd57ca78e58b9d6f6f1c711ae49c2f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?WriteValue@ScriptValueWriter148bb00@@QEAAXAEBVSimpleValue@BoundScript@BSScript@@@Z",
+        "?AsBool@SimpleValue@BoundScript@BSScript@@QEBAXAEA_N@Z",
+        "??$WriteValue@E@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@E@Z",
+        "?AsFloat@SimpleValue@BoundScript@BSScript@@QEBAXAEAM@Z",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?AsInt@SimpleValue@BoundScript@BSScript@@QEBAXAEAH@Z",
+        "?AsString@SimpleValue@BoundScript@BSScript@@QEBAXAEAVBSFixedString@@@Z",
+        "??$WriteValue@G@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@G@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?AsObjectHandle@SimpleValue@BoundScript@BSScript@@QEBAXAEA_K@Z"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ad10cf88399880ac553265a649e24cf2f0ac2ae1fe45657405d9cc8e270bf6d4",
+        "object_sha256": "63f0fe3e3605dc294f1f8db8ddff4727be2817c4a7d6d77d7b3d1a8f38e5751a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -51,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
+    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
+    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52909523950,
+    "run_id": 52957656635,
     "rva": "0x8f8e70",
     "schema": 2,
-    "source_sha256": "d13b813e77a70597fc2a5337dae219c16525dbc63ecb0964398b33722dc3d798",
+    "source_sha256": "154f1ffe87b2fc56326c3c1c2a2c2384cb2c9f3f166a25f2cf3874674caa817f",
     "status": "pass",
     "symbols": [
       "?Function8f8e70@PlayerCamera_8f8e70@@QEAAXXZ"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "c1d2bc012c1d9402f4845e0b40949ae9e6cb5caf585f3dc2408ba3605ecec7fa",
           "code_sections": 1,
-          "object_sha256": "ad10cf88399880ac553265a649e24cf2f0ac2ae1fe45657405d9cc8e270bf6d4"
+          "object_sha256": "63f0fe3e3605dc294f1f8db8ddff4727be2817c4a7d6d77d7b3d1a8f38e5751a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8f8e70.cpp",
-          "source_revision": "d13b813e77a70597fc2a5337dae219c16525dbc63ecb0964398b33722dc3d798"
+          "source_revision": "154f1ffe87b2fc56326c3c1c2a2c2384cb2c9f3f166a25f2cf3874674caa817f"
         },
         "symbol_map_sha256": "83a8bb785e19546142db9594e339f9678d4b5fd3db68b6ea408afe5fdc62a325",
         "target": {
@@ -190,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f8e70.cpp",
-    "digest": "d13b813e77a70597fc2a5337dae219c16525dbc63ecb0964398b33722dc3d798",
+    "digest": "154f1ffe87b2fc56326c3c1c2a2c2384cb2c9f3f166a25f2cf3874674caa817f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

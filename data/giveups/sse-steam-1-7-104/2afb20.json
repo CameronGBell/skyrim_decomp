@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2afb20",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Tried one grass initializer, then separate helpers for the model, wave, ranges and flags. Also tried a counted sum and a per-texture countdown."
+      ],
+      "still_differs": "A single initializer stayed out of line for the default texture. Smaller helpers restored the property reads in both loops. The best build still uses the current record for the density sum where the target indexes the output array again.",
+      "suspected_cause": "Check the lifetime of the output index across the two texture walks. Each emits a 3 by 3 neighborhood. The default texture queries weights individually, while each of the six layers first tests coverage. Keep the per-texture limit separate from total capacity.",
+      "best_similarity": 36.23,
+      "similarity_basis": "772/2131 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/2afb20-grass-layer-construction.md"
+      }
+    }
+  ]
+}

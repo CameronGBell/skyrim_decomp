@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b28ef86b4c35b959600545700cc46854f1dfc403cc75d966e9f515a274cc1fc.json",
+  "versions": [
+    {
+      "sha256": "9b28ef86b4c35b959600545700cc46854f1dfc403cc75d966e9f515a274cc1fc",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?AddFrameName@LoadTaskData_d7d900@@QEAAXAEBVGString@@PEAX@Z",
+        "?FindIndex@FrameLabels_d7d900@@QEAA_JAEBULabelKey_d7d900@@@Z",
+        "?BernsteinHashFunctionCIS@GString@@SA_KPEBX_K1@Z",
+        "?Add@FrameLabels_d7d900@@QEAAXPEAXAEBULabelRef_d7d900@@_K@Z",
+        "?Functiond7f260@LoadTaskData_d7d900@@QEAAXAEBVGString@@AEBIAEBUExportHandle_d7f260@@@Z",
+        "?FindIndex@ExportsMap_d7f260@@QEAA_JAEBULabelKey_d7d900@@@Z",
+        "?ExportHandle_AddRef_d7f260@@YAXPEAX@Z",
+        "?ExportHandle_Release_d7f260@@YAXPEAX@Z",
+        "?Add@ExportsMap_d7f260@@QEAAXPEAXAEBUExportRef_d7f260@@_K@Z",
+        "?GString_Assign_d7f260@@YAXPEAVGString@@PEBV1@@Z",
+        "?Add@InvExportsMap_d7f260@@QEAAXPEAXAEBUInvExportRef_d7f260@@_K@Z"
+      ]
+    }
+  ]
+}

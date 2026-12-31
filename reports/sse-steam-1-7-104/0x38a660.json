@@ -26,22 +26,31 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4637ee1ba841137a3f73efe75b68777495dfb3823c6ddf2ca15e19fa45e594a8",
+        "object_sha256": "305ba6312ef5ebabbd66f4261079a79a9ca13c8e73e7a5b50bc063181a62f110",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSCriticalSection_cea7e0.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/FreeFunction_38a660.cpp",
           "reconstruction/gamebryo/nimain/FreeFunction_38a660.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiNode.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +61,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 53010932373,
     "rva": "0x38a660",
     "schema": 2,
-    "source_sha256": "91f823407583f8194e88e3cb354b729549eef7e4a1c4cbc78516b205ef678711",
+    "source_sha256": "bf965c311a0295e33d6ae782cec1247d8c6a35d29c6c35d6f6a09a0fad265ee1",
     "status": "pass",
     "symbols": [
       "?Function38a660@@YAXIPEAVNiAVObject@@@Z"
@@ -104,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "7a0f155a49b31eea748461a828ea6a2fca562625a51919840287a327d48d9e8e",
           "code_sections": 1,
-          "object_sha256": "4637ee1ba841137a3f73efe75b68777495dfb3823c6ddf2ca15e19fa45e594a8"
+          "object_sha256": "305ba6312ef5ebabbd66f4261079a79a9ca13c8e73e7a5b50bc063181a62f110"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/FreeFunction_38a660.cpp",
-          "source_revision": "91f823407583f8194e88e3cb354b729549eef7e4a1c4cbc78516b205ef678711"
+          "source_revision": "bf965c311a0295e33d6ae782cec1247d8c6a35d29c6c35d6f6a09a0fad265ee1"
         },
         "symbol_map_sha256": "18b96432bb64badae60b74117f22701d48e6eb61d170070878d515b8d3e431bd",
         "target": {
@@ -180,16 +189,25 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/FreeFunction_38a660.cpp",
-    "digest": "91f823407583f8194e88e3cb354b729549eef7e4a1c4cbc78516b205ef678711",
+    "digest": "bf965c311a0295e33d6ae782cec1247d8c6a35d29c6c35d6f6a09a0fad265ee1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSCriticalSection_cea7e0.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/FreeFunction_38a660.cpp",
       "reconstruction/gamebryo/nimain/FreeFunction_38a660.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiNode.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h"
     ]
   },
   "submitter": "camerongbell",

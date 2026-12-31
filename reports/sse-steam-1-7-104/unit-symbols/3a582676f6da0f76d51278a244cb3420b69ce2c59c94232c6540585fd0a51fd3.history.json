@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a582676f6da0f76d51278a244cb3420b69ce2c59c94232c6540585fd0a51fd3.json",
+  "versions": [
+    {
+      "sha256": "3a582676f6da0f76d51278a244cb3420b69ce2c59c94232c6540585fd0a51fd3",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetBestSummonLocation@SummonCreatureEffect@@QEAA_NPEAVActor@@AEAUNiPoint3@@@Z",
+        "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?MakePathingLocation@Pathing@@QEAA?AVBSPathingLocation@@PEBVActor@@@Z",
+        "?GetBoundRadius@Actor@@QEBAMXZ",
+        "?GetBoundXYSize@TESBoundObject@@QEBAMXZ",
+        "__libm_sse2_sincosf_",
+        "?g_summonSearchRadius20ab868@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??_7CheckLineOfSightFilterMisc@@6B@",
+        "?g_largeActorRadius20d40b8@@3V?$SettingT@VINISettingCollection@@@@A",
+        "?CheckLineOfSight@BSPathing@@QEAA_NAEAVBSPathingLocation@@AEBUNiPoint3@@PEAV2@PEAUCheckLineOfSightFilter@1@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?FindClosestLocationForSphere@Pathing@@QEBA_NAEAVBSPathingLocation@@MM0PEAVBSPathingAvoidNodeArray@@_N@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7CheckLineOfSightFilter@BSPathing@@6B@",
+        "??1CheckLineOfSightFilterMisc@@UEAA@XZ",
+        "??1BSPathingAvoidNodeArray@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

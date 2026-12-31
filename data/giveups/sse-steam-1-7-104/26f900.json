@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x26f900",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared counted pointers, a single model name check and a scalar rotation matrix."
+      ],
+      "still_differs": "321/755 best. The model guard, attachment setup and matrix stores differ.",
+      "suspected_cause": "An inline resource helper may validate the model again and use a separate rotation constructor.",
+      "best_similarity": 42.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

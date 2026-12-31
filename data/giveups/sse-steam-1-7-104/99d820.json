@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99d820",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "clamp as if/else, nested ternary, by-value function with early returns, by-reference template",
+        "ratio as a named inner edge, inline and in a small helper",
+        "floor test as if, ternary and helper with early exit",
+        "normalise by x then y, y then x, whole-point product and division; orders of the centres"
+      ],
+      "still_differs": "after the y value is clamped to zero ours jumps over the test for greater than zero, the target tests again; first scratch registers of the two centres are swapped",
+      "suspected_cause": "the clamp helper of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

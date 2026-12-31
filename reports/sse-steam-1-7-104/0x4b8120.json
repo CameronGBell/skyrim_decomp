@@ -1,0 +1,305 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "97814cc1662c94d54708dfd52006a933d9d1e1fad5905482d5e05a9b846fdc8b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSCriticalSection_cea7e0.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bshavok/PhysicsWorldHandler_4b86f0.h",
+          "reconstruction/bssystem/ArgsType.h",
+          "reconstruction/bssystem/EntryDBBase_20bd20.h",
+          "reconstruction/bssystem/EntryDBBase_fcaee0.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
+          "reconstruction/bssystem/ModelEntry_193770.h",
+          "reconstruction/bssystem/ModelHandle_5e0220.h",
+          "reconstruction/gamebryo/nimain/BSGeometry.h",
+          "reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h",
+          "reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h",
+          "reconstruction/gamebryo/nimain/NiAVObject.h",
+          "reconstruction/gamebryo/nimain/NiNode.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+          "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.h",
+          "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h",
+          "reconstruction/skyrim_shared/audio/BGSSoundDescriptorForm_559970.h",
+          "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
+          "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.h",
+          "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b8668.h",
+          "reconstruction/unmapped/support/FreeFunction_1d1610.h",
+          "reconstruction/unmapped/support/FreeFunction_428a80.h",
+          "reconstruction/unmapped/support/FreeFunction_42f150.h",
+          "reconstruction/unmapped/support/FreeFunction_509980.h",
+          "reconstruction/unmapped/support/FreeFunction_51a180.h",
+          "reconstruction/unmapped/support/FreeFunction_bc8780.h",
+          "reconstruction/unmapped/support/FreeFunction_be24f0.h",
+          "reconstruction/unmapped/support/Global219dee8.h",
+          "reconstruction/unmapped/support/Global31e1178.h",
+          "reconstruction/unmapped/support/Global31eeb80.h",
+          "reconstruction/unmapped/support/Global32045f0.h",
+          "reconstruction/unmapped/support/Loaderbeb520_beb520.h",
+          "reconstruction/unmapped/support/Objce3eb0.h",
+          "reconstruction/unmapped/support/Owner21eab0_21eab0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "4759647b6d54f3ea6a90115b6eb924f9d7423e5fccfc258ec6c92560ba43b017",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7fa081b2932608006c37aed7a0e1038b5e441d23bd31f1a068bdec29a2835543",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53010932373,
+    "rva": "0x4b8120",
+    "schema": 2,
+    "source_sha256": "1e7f26f834b73481e91e40d84e2baaed26c3e19eec973696a5c446890cd45c13",
+    "status": "pass",
+    "symbols": [
+      "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "4759647b6d54f3ea6a90115b6eb924f9d7423e5fccfc258ec6c92560ba43b017",
+      "normalized_sha256": "7fa081b2932608006c37aed7a0e1038b5e441d23bd31f1a068bdec29a2835543",
+      "rva": 4948256,
+      "size": 542
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "openai-codex/gpt-6.3-astra",
+  "function_id": "sse-steam-1-7-104-0x4b8120",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2bfb1ea0a63214642dedff1f8a5420ada1f64d2d2afd266b666ca55fe1a3a9e9",
+          "code_sections": 4,
+          "object_sha256": "97814cc1662c94d54708dfd52006a933d9d1e1fad5905482d5e05a9b846fdc8b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 490,
+          "code_bytes_total": 542,
+          "eh": {
+            "bytes": 140,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 14,
+            "ref_fields": 14,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 5,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 12,
+          "funclet_bytes_exact": 24,
+          "funclet_bytes_total": 36,
+          "funclet_end_evidence": {
+            "int3-padding": 3
+          },
+          "funclet_ranges": [
+            [
+              23529392,
+              12
+            ],
+            [
+              23529408,
+              12
+            ],
+            [
+              23529424,
+              12
+            ]
+          ],
+          "funclet_sections": 3,
+          "relocations_by_type": {
+            "REL32": 16
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4948256,
+          "size": 542,
+          "symbol": "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
+          "source_revision": "1e7f26f834b73481e91e40d84e2baaed26c3e19eec973696a5c446890cd45c13"
+        },
+        "symbol_map_sha256": "175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x4b8120"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
+    "digest": "1e7f26f834b73481e91e40d84e2baaed26c3e19eec973696a5c446890cd45c13",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSCriticalSection_cea7e0.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bshavok/PhysicsWorldHandler_4b86f0.h",
+      "reconstruction/bssystem/ArgsType.h",
+      "reconstruction/bssystem/EntryDBBase_20bd20.h",
+      "reconstruction/bssystem/EntryDBBase_fcaee0.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
+      "reconstruction/bssystem/ModelEntry_193770.h",
+      "reconstruction/bssystem/ModelHandle_5e0220.h",
+      "reconstruction/gamebryo/nimain/BSGeometry.h",
+      "reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h",
+      "reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h",
+      "reconstruction/gamebryo/nimain/NiAVObject.h",
+      "reconstruction/gamebryo/nimain/NiNode.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiSkinInstance.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
+      "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.h",
+      "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h",
+      "reconstruction/skyrim_shared/audio/BGSSoundDescriptorForm_559970.h",
+      "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
+      "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.h",
+      "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b8668.h",
+      "reconstruction/unmapped/support/FreeFunction_1d1610.h",
+      "reconstruction/unmapped/support/FreeFunction_428a80.h",
+      "reconstruction/unmapped/support/FreeFunction_42f150.h",
+      "reconstruction/unmapped/support/FreeFunction_509980.h",
+      "reconstruction/unmapped/support/FreeFunction_51a180.h",
+      "reconstruction/unmapped/support/FreeFunction_bc8780.h",
+      "reconstruction/unmapped/support/FreeFunction_be24f0.h",
+      "reconstruction/unmapped/support/Global219dee8.h",
+      "reconstruction/unmapped/support/Global31e1178.h",
+      "reconstruction/unmapped/support/Global31eeb80.h",
+      "reconstruction/unmapped/support/Global32045f0.h",
+      "reconstruction/unmapped/support/Loaderbeb520_beb520.h",
+      "reconstruction/unmapped/support/Objce3eb0.h",
+      "reconstruction/unmapped/support/Owner21eab0_21eab0.h"
+    ]
+  },
+  "submitter": "wyrmkeep",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011.json",
+    "sha256": "175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

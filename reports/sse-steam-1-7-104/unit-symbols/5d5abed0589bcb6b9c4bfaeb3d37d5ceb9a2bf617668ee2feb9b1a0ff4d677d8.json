@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function657930@Main@@QEAAXXZ": {
+      "rva": 6650160,
+      "size": 856
+    },
+    "?g_autoWaterEnabled20b3730@@3_NA": {
+      "rva": 34289456,
+      "size": null
+    },
+    "?g_interfaceStrings21a05c8@@3PEAUInterfaceStrings@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?g_ui219e5c0@@3PEAVUI@@EA": {
+      "rva": 35251648,
+      "size": null
+    },
+    "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z": {
+      "rva": 18257200,
+      "size": null
+    },
+    "?g_unk31def28@@3IA": {
+      "rva": 52293416,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?g_mode20d69d8@@3HA": {
+      "rva": 34433496,
+      "size": null
+    },
+    "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA": {
+      "rva": 35259880,
+      "size": null
+    },
+    "?Function52da20@TESWaterSystem@@QEAAXXZ": {
+      "rva": 5429792,
+      "size": null
+    },
+    "?Function52d380@TESWaterSystem@@QEAAXXZ": {
+      "rva": 5428096,
+      "size": null
+    },
+    "?g_cullingProcess3436048@@3PEAVBSCullingProcess@@EA": {
+      "rva": 54747208,
+      "size": null
+    },
+    "?Prethread@BSCompoundFrustum@@QEAAXXZ": {
+      "rva": 16749408,
+      "size": null
+    },
+    "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?Update@TESWaterSystem@@QEAAXPEAVBSCullingProcess@@@Z": {
+      "rva": 5413296,
+      "size": null
+    },
+    "?g_autoWater21a05e0@@3PEAVBGSAutoWater@@EA": {
+      "rva": 35259872,
+      "size": null
+    },
+    "?GetEntryObject_fd66f0@@YAXAEAV?$NiPointer@VNiTexture@@@@AEBUTextureHandle@@@Z": {
+      "rva": 16606960,
+      "size": null
+    },
+    "?g_waterTexture33d3e60@@3V?$NiPointer@VNiSourceTexture@@@@A": {
+      "rva": 54345312,
+      "size": null
+    },
+    "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA": {
+      "rva": 54345888,
+      "size": null
+    },
+    "?SetTextures1540f30@CopyShaderPass@@QEAAXPEAUTexture@BSGraphics@@0I@Z": {
+      "rva": 22286128,
+      "size": null
+    },
+    "?Function1540f70@CopyShaderPass@@QEAAXIIIIII@Z": {
+      "rva": 22286192,
+      "size": null
+    },
+    "?Dispatch@CopyShaderPass@@QEAAIII@Z": {
+      "rva": 22285744,
+      "size": null
+    },
+    "?Add@?$PtrMultiProdCons@UWaterTextureRequest@@$0BAA@@BSTLocklessQueue@@QEAAXPEAUWaterTextureRequest@@@Z": {
+      "rva": 5383968,
+      "size": null
+    },
+    "??1?$NiPointer@VNiTexture@@@@QEAA@XZ": {
+      "rva": 1780176,
+      "size": null
+    },
+    "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ": {
+      "rva": 1780128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function657930@Main@@QEAAXXZ",
+        "rva": "0x657930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_autoWaterEnabled20b3730@@3_NA",
+        "rva": "0x20b3730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interfaceStrings21a05c8@@3PEAUInterfaceStrings@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ui219e5c0@@3PEAVUI@@EA",
+        "rva": "0x219e5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z",
+        "rva": "0x1169530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31def28@@3IA",
+        "rva": "0x31def28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mode20d69d8@@3HA",
+        "rva": "0x20d69d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA",
+        "rva": "0x21a05e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function52da20@TESWaterSystem@@QEAAXXZ",
+        "rva": "0x52da20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function52d380@TESWaterSystem@@QEAAXXZ",
+        "rva": "0x52d380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cullingProcess3436048@@3PEAVBSCullingProcess@@EA",
+        "rva": "0x3436048",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Prethread@BSCompoundFrustum@@QEAAXXZ",
+        "rva": "0xff9360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@TESWaterSystem@@QEAAXPEAVBSCullingProcess@@@Z",
+        "rva": "0x5299b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_autoWater21a05e0@@3PEAVBGSAutoWater@@EA",
+        "rva": "0x21a05e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEntryObject_fd66f0@@YAXAEAV?$NiPointer@VNiTexture@@@@AEBUTextureHandle@@@Z",
+        "rva": "0xfd66f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_waterTexture33d3e60@@3V?$NiPointer@VNiSourceTexture@@@@A",
+        "rva": "0x33d3e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "rva": "0x33d40a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTextures1540f30@CopyShaderPass@@QEAAXPEAUTexture@BSGraphics@@0I@Z",
+        "rva": "0x1540f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1540f70@CopyShaderPass@@QEAAXIIIIII@Z",
+        "rva": "0x1540f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Dispatch@CopyShaderPass@@QEAAIII@Z",
+        "rva": "0x1540db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$PtrMultiProdCons@UWaterTextureRequest@@$0BAA@@BSTLocklessQueue@@QEAAXPEAUWaterTextureRequest@@@Z",
+        "rva": "0x522720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiTexture@@@@QEAA@XZ",
+        "rva": "0x1b29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ",
+        "rva": "0x1b29a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

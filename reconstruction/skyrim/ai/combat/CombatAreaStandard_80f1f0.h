@@ -5,7 +5,7 @@
 // NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // CombatAreaStandard::ctor, AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// niRefObjectTotalCount: GUESS(low); the global count the unit gamebryo/nimain/NiRefObject.h names
+// niRefObjectTotalCount: GUESS(low); the global count at RVA 0x331c620, NiRefObject::ms_totalObjects in gamebryo/nimain/NiRefObject.h
 // gCombatAreaStandardRadius, AreaLocation, position, space, location, radius, refCount, unk0C, unk10, areaForm, unk20, unk28, unk2C, unk2D, a_owner, a_location, a_radius: GUESS(low)
 // CombatObject, CombatArea, CombatAreaRadius, CombatAreaStandard: STANDIN GUESS(low); inline constructors no shared header has
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

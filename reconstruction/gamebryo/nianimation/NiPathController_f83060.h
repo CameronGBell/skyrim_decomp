@@ -2,29 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; layout and names follow the unit for 0xf824c0 (reconstruction/gamebryo/nianimation/NiPathController_f824c0.h) and the unit for 0xf656c0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// NiPathController, NiTimeController, NiObject, NiRefObject: EXE_RTTI
-// NiRefObject, NiObject, NiPointer, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPathController, NiTimeController: EXE_RTTI
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // partialLength, totalLength, pathData, percentData, flags, lastPathIdx, lastPctIdx, maxBankAngle, smoothing, followAxis, maxCurvature: SYMBOLS(fo4-pdb)
-// NiPosData, NiFloatData, keyCount, GetTotalLength, Functionf84370, Functioneaca30, Functioneac790, unk10, unk14, unk4A, unk054, unk7E, unk84, unk0C, unk18: GUESS(low)
+// NiPosData, NiFloatData, keyCount, GetTotalLength, Functionf84370, Functioneaca30, Functioneac790, unk10, unk14, unk4A, unk054, unk7E, unk84, unk18: GUESS(low)
 // keys, type, stride: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-class NiObject : public NiRefObject
-{
-};
+#include "../nimain/NiObject.h"
 
 // Smart pointer member; only its stored pointer is read here.
 template <class T>

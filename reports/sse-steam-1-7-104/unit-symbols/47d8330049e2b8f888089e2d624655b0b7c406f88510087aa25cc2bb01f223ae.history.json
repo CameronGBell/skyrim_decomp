@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47d8330049e2b8f888089e2d624655b0b7c406f88510087aa25cc2bb01f223ae.json",
+  "versions": [
+    {
+      "sha256": "47d8330049e2b8f888089e2d624655b0b7c406f88510087aa25cc2bb01f223ae",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__real@3dcccccd",
+        "?ComputeCurrentMovementDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBUPathFollowerStateUpdateData@@AEAUNiPoint3@@@Z",
+        "?FindPointOnPath@BSPathingSolution@@QEBA_NMM_NAEAMAEAUNiPoint3@@M@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?ComputeCurrentPathDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBVBSPathingSolution@@AEBUNiPoint3@@M1AEAU3@@Z",
+        "?g_fDistFromPathForFollowingRadiusMult20d4ce8@@3VSetting@@A",
+        "?g_minSqrDistance18c1508@@3MB"
+      ]
+    }
+  ]
+}

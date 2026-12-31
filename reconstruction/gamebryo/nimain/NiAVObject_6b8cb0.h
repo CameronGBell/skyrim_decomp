@@ -6,13 +6,14 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:13697 (similar body: IsKindOf)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f80000_e_o2.cpp:409 resembles IsKindOf (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTI, NiPointer, NiTArray, NiObjectNET, NiCollisionObject, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here because the shared declarations/NiAVObject.h keeps the name and the collision object as opaque storage
+// NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTArray_150ed00.h
+// NiRTTI, NiPointer, NiObjectNET, NiCollisionObject, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here because the shared declarations/NiAVObject.h keeps the name and the collision object as opaque storage
 // bhkNiCollisionObject, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, hkpWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // bhkNiCollisionObject::Flag, bhkNiCollisionObject::kReset, name, baseRTTI, _data, _capacity, _freeIdx, sceneObject, flags, body, referencedObject, collisionObject, children, NiRTTI_bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject, AsNode, AsBhkNiCollisionObject, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from declarations/NiObject.h, labelled there
 // hkStringPtr, ctor_1409cb860: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkStringPtr_aa77f0.h, labelled there
 // NameRigidBodyVisitor: STANDIN GUESS(low)
-// kSkipChildren, IsKindOf, CastToRigidBody, CollisionObjectOf, ChildAt, a_index, a_type, a_world, a_object, a_visitor, rtti, collision, rigidBody, node, childCount, visitResult, arrayVtable, unk00, unk14, unk18, unk1A, unk1C, unk20, unk30, unk48, object: GUESS(low)
+// kSkipChildren, IsKindOf, CastToRigidBody, CollisionObjectOf, ChildAt, a_index, a_type, a_world, a_object, a_visitor, rtti, collision, rigidBody, node, childCount, visitResult, unk00, unk18, unk1A, unk1C, unk20, unk30, unk48, object: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -22,6 +23,7 @@
 #include "bshavok/hkStringPtr_aa77f0.h"
 #include "declarations/NiObject.h"
 #include "../../bscore/BSFixedString.h"
+#include "NiTArray_150ed00.h"
 
 class NiRTTI
 {
@@ -38,18 +40,6 @@ class NiPointer
 {
 public:
     T* object;  // 00
-};
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;  // 00
-    T*            _data;        // 08
-    std::uint16_t _capacity;    // 10
-    std::uint16_t _freeIdx;     // 12
-    std::uint8_t  unk14[0x4];   // 14
 };
 
 class NiAVObject;

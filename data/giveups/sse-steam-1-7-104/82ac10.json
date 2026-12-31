@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 40 forms: named, temporary, scoped, noexcept, defaulted destructor"
+      ],
+      "still_differs": "the ranges of the exception states",
+      "suspected_cause": "how the function object is built and destroyed",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

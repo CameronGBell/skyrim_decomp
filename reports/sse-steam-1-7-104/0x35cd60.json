@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9c844bed9084b8a51703cf2003e581bd49f2a05ee52b5c74623e851cf8368d9a",
+        "object_sha256": "76fbb6aa04099368e43112933e38ef60044347fe532193fba7a7fa2fd5f2fe5a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -56,7 +56,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
+    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -67,7 +67,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
+    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -80,10 +80,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52926502525,
+    "run_id": 52957656635,
     "rva": "0x35cd60",
     "schema": 2,
-    "source_sha256": "cf7fcb877f2e687580c44554f1a28e6afa4e4eb2616f828f52217d07a3c31cb0",
+    "source_sha256": "d53e3a61c8e1c23ff97cd0acf0c0cd7e007c4d637619aa543a95bc72cc346829",
     "status": "pass",
     "symbols": [
       "?ForceFlee@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -119,7 +119,7 @@
         "candidate": {
           "code_section_sha256": "465728af994741666daf19adf2f685dca3548316f7f7ec45ac168c337df3e2e0",
           "code_sections": 1,
-          "object_sha256": "9c844bed9084b8a51703cf2003e581bd49f2a05ee52b5c74623e851cf8368d9a"
+          "object_sha256": "76fbb6aa04099368e43112933e38ef60044347fe532193fba7a7fa2fd5f2fe5a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_35cd60.cpp",
-          "source_revision": "cf7fcb877f2e687580c44554f1a28e6afa4e4eb2616f828f52217d07a3c31cb0"
+          "source_revision": "d53e3a61c8e1c23ff97cd0acf0c0cd7e007c4d637619aa543a95bc72cc346829"
         },
         "symbol_map_sha256": "4a8ccfc8dd08eb7833e2b7fffc253877a3b834745793f9f8a9e155116590669f",
         "target": {
@@ -195,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_35cd60.cpp",
-    "digest": "cf7fcb877f2e687580c44554f1a28e6afa4e4eb2616f828f52217d07a3c31cb0",
+    "digest": "d53e3a61c8e1c23ff97cd0acf0c0cd7e007c4d637619aa543a95bc72cc346829",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

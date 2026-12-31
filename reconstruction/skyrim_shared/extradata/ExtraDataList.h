@@ -7,7 +7,6 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
-#include "../../bscore/BSSpinLock.h"
 namespace ResearchLayouts {
 class BGSScene; class BGSLocation; class TESGlobal; class BGSAcousticSpace;
 class REFR_LIGHT; class MapMarkerData; class REFR_LOCK; class BGSLocationRefType;

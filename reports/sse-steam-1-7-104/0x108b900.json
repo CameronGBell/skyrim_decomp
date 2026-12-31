@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "92801199e3b2440461306e708b893f07d79dd967d60881a4d4f95a7daa9bce6b",
+        "object_sha256": "197ca9df180a03f8e2e1905817459f392da363611f04c9d88ec6f60de9775721",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -45,6 +45,7 @@
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/NiPointer.h"
         ]
@@ -52,18 +53,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52925747793,
+    "run_id": 52974725336,
     "rva": "0x108b900",
     "schema": 2,
-    "source_sha256": "ee21fc613a20b08d34e96d2edf1b883a285a69cb994da46c1ee3a366bfe66864",
+    "source_sha256": "99d9bcc2d8845ebcd6274741fa4b3c1144795272b62e3873dfa4822a9cfadc82",
     "status": "pass",
     "symbols": [
       "??$TraverseScenegraphObjects@UNamedTriangleVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUNamedTriangleVisitor@@@Z"
@@ -108,14 +109,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3fc9bf659c54aa969761d8a2e6eec86232920482529f5472a5d68833064b671a",
           "code_sections": 1,
-          "object_sha256": "92801199e3b2440461306e708b893f07d79dd967d60881a4d4f95a7daa9bce6b"
+          "object_sha256": "197ca9df180a03f8e2e1905817459f392da363611f04c9d88ec6f60de9775721"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/NiAVObject_108b900.cpp",
-          "source_revision": "ee21fc613a20b08d34e96d2edf1b883a285a69cb994da46c1ee3a366bfe66864"
+          "source_revision": "99d9bcc2d8845ebcd6274741fa4b3c1144795272b62e3873dfa4822a9cfadc82"
         },
         "symbol_map_sha256": "906ac5adc058f79e00868b38980a213c5a77e3ba9d6b88b26a7ca579b8ee403e",
         "target": {
@@ -191,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/NiAVObject_108b900.cpp",
-    "digest": "ee21fc613a20b08d34e96d2edf1b883a285a69cb994da46c1ee3a366bfe66864",
+    "digest": "99d9bcc2d8845ebcd6274741fa4b3c1144795272b62e3873dfa4822a9cfadc82",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -210,6 +211,7 @@
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/NiPointer.h"
     ]

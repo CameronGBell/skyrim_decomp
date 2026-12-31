@@ -13,6 +13,7 @@
 
 #include <intrin.h>
 #include <cstdint>
+#include "../nimain/NiTArray_150ed00.h"
 
 class BSReadWriteLock
 {
@@ -128,29 +129,6 @@ public:
 
     // 10
     std::uint8_t unk010[0x100];
-};
-
-template <class T>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    // 08
-    T* _data;
-    // 10
-    std::uint16_t _capacity;
-    // 12
-    std::uint16_t _freeIdx;
-    // 14
-    std::uint16_t _size;
-    // 16
-    std::uint16_t _growthSize;
-};
-
-template <class T>
-class NiTObjectArray : public NiTArray<T>
-{
 };
 
 class NiNode : public NiAVObject

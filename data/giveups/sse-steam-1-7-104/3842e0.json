@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3842e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared script variables, pooled strings, an owning type handle and a switch over scalar types."
+      ],
+      "still_differs": "313/750 best. The destructor calls and temporary values differ across the conversion cases.",
+      "suspected_cause": "The shared type handles may have different inlining and cleanup policies.",
+      "best_similarity": 41.73,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

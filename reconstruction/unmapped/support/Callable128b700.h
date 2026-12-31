@@ -20,6 +20,9 @@ class CallableOwner128b700
 public:
     using Release = void (*)(void*);
 
+    // Starts without an object.
+    CallableOwner128b700() : data(nullptr), release(nullptr) {}
+
     // Takes the other owner's object and function and leaves it empty.
     CallableOwner128b700(CallableOwner128b700&& a_other)
     {
@@ -64,6 +67,9 @@ template <class Signature>
 class Callable128b700
 {
 public:
+    // Starts without an object; the room for one is left as it is.
+    Callable128b700() {}
+
     // Takes over the other callable's object: one in its buffer moves into the buffer here, one on the heap changes hands.
     // noexcept: the exception data of the two compared assignments has a terminate state over the virtual move.
     Callable128b700& operator=(Callable128b700&& a_other) noexcept

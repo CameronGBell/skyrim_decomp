@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x129f6a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "the image moves the function of the request three times on its way into the callback, the merged Callback.h only copies it",
+      "suspected_cause": "the moving callback family of MovedCallback138d6f0.h",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54af00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Boolean reference or wrapped hit result, scaled endpoints prepared together or separately."
+      ],
+      "still_differs": "248/719 best. Lock state takes less space and vector stores differ.",
+      "suspected_cause": "An additional lock mode or a component-based input vector may be needed.",
+      "best_similarity": 34.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

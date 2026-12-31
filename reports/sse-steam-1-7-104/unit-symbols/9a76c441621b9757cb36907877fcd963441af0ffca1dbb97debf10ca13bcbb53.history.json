@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a76c441621b9757cb36907877fcd963441af0ffca1dbb97debf10ca13bcbb53.json",
+  "versions": [
+    {
+      "sha256": "9a76c441621b9757cb36907877fcd963441af0ffca1dbb97debf10ca13bcbb53",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RunNavMeshSearch@BSPathBuilder@@QEAA_NAEAVBSPathingLocation@@0AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV3@AEBV?$BSScrapArray@PEAVBSNavmeshInfo@@@@@Z",
+        "?Function11b6ec0@BSPathingLocation@@QEBA_NAEAPEAVBSNavmesh@@AEAG@Z",
+        "?GetLog@BSPathBuilder@@QEAAPEAVIPathBuilderTracker@@XZ",
+        "?g_searchRuns1ac3440@@3QBDB",
+        "?PostMessage0@IPathBuilderTracker@@QEAAXPEBDZZ",
+        "?g_startTriangle1ac3458@@3QBDB",
+        "?g_goalTriangle1ac3478@@3QBDB",
+        "??0BSNavmeshSearchFilters@@QEAA@AEBVBSPathingRequest@@AEBV?$BSScrapArray@PEAVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "??0BSNavmeshSearch@@QEAA@XZ",
+        "?BuildNodePath@BSNavmeshSearch@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@@Z",
+        "?g_searchSucceeded1ac3498@@3QBDB",
+        "?g_searchFailed1ac34c8@@3QBDB",
+        "?PostMessage1@IPathBuilderTracker@@QEAAXPEBDZZ",
+        "??1BSNavmeshSearch@@UEAA@XZ",
+        "?Release@AvoidNodesPointer@@QEAAXPEAVBSPathingAvoidNodeArray@@@Z",
+        "?Free@?$PlainSmallArray@UBSNavmeshFlagCosts@@$03@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?Free@?$OwningSmallArray@V?$BSTSmartPointer@VBSNavmesh@@@@$0CA@@@QEAAXXZ",
+        "??1INavmeshSearchFilterSet@@UEAA@XZ",
+        "?g_goalNotLoaded1ac34f8@@3QBDB",
+        "?g_startNotLoaded1ac3530@@3QBDB",
+        "?PostMessage2@IPathBuilderTracker@@QEAAXPEBDZZ",
+        "??1BSNavmeshSearchFilters@@UEAA@XZ"
+      ]
+    }
+  ]
+}

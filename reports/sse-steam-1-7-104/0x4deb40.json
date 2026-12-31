@@ -1,0 +1,237 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "fb654c635ba29b0acfafddaf9959dbf49c2df5309a65ef01086603d6db8afe58",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSScrapArrayAllocator.h",
+          "reconstruction/bscore/BSTArray_3aa130.h",
+          "reconstruction/bscore/BSTArray_4e9760.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/skyrim_shared/pathfinding/BSNavmeshInfoMap.h",
+          "reconstruction/skyrim_shared/pathfinding/Pathing_11bc2c0.h",
+          "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.cpp",
+          "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.h",
+          "reconstruction/unmapped/support/FreeFunction_4dd310.h",
+          "reconstruction/unmapped/support/List6b7650.h",
+          "reconstruction/unmapped/support/Reference6b7650.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "59e00558ae17345051fc9acf87306365954056f6fb4fc4786d25e671807fa960",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "9acc5040bffeb084d7e6c2541fada467fba184297458bc2d2153266e2d0f86f5",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53010932373,
+    "rva": "0x4deb40",
+    "schema": 2,
+    "source_sha256": "c832733b947ce80883e47e1f6c37e0754ad38968976e8a19c11e9dfc8300cfa9",
+    "status": "pass",
+    "symbols": [
+      "??R?$FetchConnectedNavmeshPtrFunctor_4deb40@VBSScrapArrayAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSNavmeshInfo_4dd310@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "59e00558ae17345051fc9acf87306365954056f6fb4fc4786d25e671807fa960",
+      "normalized_sha256": "9acc5040bffeb084d7e6c2541fada467fba184297458bc2d2153266e2d0f86f5",
+      "rva": 5106496,
+      "size": 260
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "openai-codex/gpt-6.3-astra",
+  "function_id": "sse-steam-1-7-104-0x4deb40",
+  "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "wyrmkeep"
+    },
+    {
+      "handle": "schmuck176"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "9d5d17bddff9a0f1c47e564c23fa5af7dd7a62b199d09211030caddc93484d3f",
+          "code_sections": 3,
+          "object_sha256": "fb654c635ba29b0acfafddaf9959dbf49c2df5309a65ef01086603d6db8afe58"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 248,
+          "code_bytes_total": 260,
+          "eh": {
+            "bytes": 92,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "int3-padding": 2
+          },
+          "funclet_ranges": [
+            [
+              23539568,
+              12
+            ],
+            [
+              23539584,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5106496,
+          "size": 260,
+          "symbol": "??R?$FetchConnectedNavmeshPtrFunctor_4deb40@VBSScrapArrayAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSNavmeshInfo_4dd310@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.cpp",
+          "source_revision": "c832733b947ce80883e47e1f6c37e0754ad38968976e8a19c11e9dfc8300cfa9"
+        },
+        "symbol_map_sha256": "d7909b336e6cb9a6c3e9d13262074b3fc1aef95a2ec9908ef29dd8de2226697c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x4deb40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.cpp",
+    "digest": "c832733b947ce80883e47e1f6c37e0754ad38968976e8a19c11e9dfc8300cfa9",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSScrapArrayAllocator.h",
+      "reconstruction/bscore/BSTArray_3aa130.h",
+      "reconstruction/bscore/BSTArray_4e9760.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/skyrim_shared/pathfinding/BSNavmeshInfoMap.h",
+      "reconstruction/skyrim_shared/pathfinding/Pathing_11bc2c0.h",
+      "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.cpp",
+      "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4deb40.h",
+      "reconstruction/unmapped/support/FreeFunction_4dd310.h",
+      "reconstruction/unmapped/support/List6b7650.h",
+      "reconstruction/unmapped/support/Reference6b7650.h"
+    ]
+  },
+  "submitter": "wyrmkeep",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d7909b336e6cb9a6c3e9d13262074b3fc1aef95a2ec9908ef29dd8de2226697c.json",
+    "sha256": "d7909b336e6cb9a6c3e9d13262074b3fc1aef95a2ec9908ef29dd8de2226697c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

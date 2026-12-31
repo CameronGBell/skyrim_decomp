@@ -1,12 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and the resource ID through bssystem/ID_bea4f0.h).
 // Code origin: declarations from the pinned image listing; one declaration for the units that share this class.
 // SPDX-License-Identifier: CC0-1.0
-// ModelEntry, kStateMask, kStateQueued, kStateLoading, kStateLoaded, kStateFailed, state, loadState, data, IsReady, IsPending, unk00, unk08, unk10: GUESS(low); the state word as in the merged unit unmapped/support/Handle19adc0.h
+// ModelEntry, kStateMask, kStateQueued, kStateLoading, kStateLoaded, kStateFailed, state, loadState, data, IsReady, IsPending, id, unk10: GUESS(low); the state word as in the merged unit unmapped/support/Handle19adc0.h
+// BSResource::ID: from ID_bea4f0.h, labelled there
 // NiAVObject: from the headers that declare it
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "ID_bea4f0.h"
 
 class NiAVObject;
 
@@ -34,8 +36,7 @@ public:
         return loadState == kStateLoaded || loadState == kStateFailed;
     }
 
-    std::uint64_t unk00;  // 00
-    std::uint32_t unk08;  // 08
+    BSResource::ID id;  // 00
     // volatile: other threads change the state with interlocked operations, as in the merged unit unmapped/support/Handle19adc0.h
     volatile std::uint32_t state;      // 0C
     std::uint64_t          unk10[3];  // 10

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e35ada0f8a00e8a0736ef6da0f8273fe76b3db95cf087a496f8dc95dbd2c77bb",
+        "object_sha256": "8b74b5ff2a5d95061fe51f5305642713ce0b22217ba8a13f8822f6472a5ed3fc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -37,6 +37,7 @@
           "reconstruction/bsscript/IObjectHandlePolicy.h",
           "reconstruction/bsscript/Key810d20.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
           "reconstruction/skyrim/ai/combat/CombatBlackboardKey_84c6c0.h",
           "reconstruction/skyrim/ai/combat/CombatBlackboard_84a4f0.h",
           "reconstruction/skyrim/ai/combat/CombatController.h",
@@ -47,18 +48,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa9b52225ca9fc54dc9b63dca9e42eb65b3b88c5",
+    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "07ed1d80cfc6d737a738d70d7eb676176e94f19c",
+    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52949461890,
+    "run_id": 52975850659,
     "rva": "0x8f2d80",
     "schema": 2,
-    "source_sha256": "298631e3f3709dc3f65dd8095a073ea1e3e518a3d4be36f73c842779a4e34dd5",
+    "source_sha256": "12d2075b69bb36aa58fe3178324334178cd0769d60b7ef4ac145d81793950357",
     "status": "pass",
     "symbols": [
       "?Function8f2d80@Obj8f2d80@@QEBAMXZ"
@@ -103,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "307ceff8a997ee0de1251be0489764ed1716dba614bf256d8f139a17bf1ed4cc",
           "code_sections": 1,
-          "object_sha256": "e35ada0f8a00e8a0736ef6da0f8273fe76b3db95cf087a496f8dc95dbd2c77bb"
+          "object_sha256": "8b74b5ff2a5d95061fe51f5305642713ce0b22217ba8a13f8822f6472a5ed3fc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -174,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Obj8f2d80.cpp",
-          "source_revision": "298631e3f3709dc3f65dd8095a073ea1e3e518a3d4be36f73c842779a4e34dd5"
+          "source_revision": "12d2075b69bb36aa58fe3178324334178cd0769d60b7ef4ac145d81793950357"
         },
         "symbol_map_sha256": "20f10caffea78becf1f95e07c829ebde59573adfda2d5165791d2e85d792a4ef",
         "target": {
@@ -187,7 +188,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Obj8f2d80.cpp",
-    "digest": "298631e3f3709dc3f65dd8095a073ea1e3e518a3d4be36f73c842779a4e34dd5",
+    "digest": "12d2075b69bb36aa58fe3178324334178cd0769d60b7ef4ac145d81793950357",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -197,6 +198,7 @@
       "reconstruction/bsscript/IObjectHandlePolicy.h",
       "reconstruction/bsscript/Key810d20.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboard.h",
       "reconstruction/skyrim/ai/combat/CombatBlackboardKey_84c6c0.h",
       "reconstruction/skyrim/ai/combat/CombatBlackboard_84a4f0.h",
       "reconstruction/skyrim/ai/combat/CombatController.h",

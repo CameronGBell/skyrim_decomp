@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d877d210a747c8037efca1e1b43d2bd77a01341a7697b3f8d509d78329f71052.json",
+  "versions": [
+    {
+      "sha256": "d877d210a747c8037efca1e1b43d2bd77a01341a7697b3f8d509d78329f71052",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearData@TESNPC@@UEAAXXZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function3c5850@TESNPC@@QEAAXXZ",
+        "??1CreatureSounds@@QEAA@XZ",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Function3c14a0@TESNPC@@QEAAXXZ",
+        "?g_defaultFaceData209c9d0@@3UFaceData@TESNPC@@A"
+      ]
+    }
+  ]
+}

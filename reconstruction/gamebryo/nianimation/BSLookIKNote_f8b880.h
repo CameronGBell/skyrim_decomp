@@ -5,50 +5,12 @@
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSAnimNote::LoadBinary, BSLookIKNote::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream::iStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReadFromStream, NiBinaryStream::position, NiBinaryStream::reader, Reader, targetBytes, elementSizes, elementCount, value18, value1C, unk*: GUESS(low)
+// value18, value1C, unk*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiStream_f06bd0.h"
 #include "../nimain/NiObject.h"
-
-class NiBinaryStream
-{
-public:
-    using Reader = std::uint32_t(NiBinaryStream* stream, void* targetBytes, std::uint32_t byteCount, std::uint32_t* elementSizes, std::uint32_t elementCount);
-
-    virtual ~NiBinaryStream();
-
-    // 08
-    std::uint32_t position;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    Reader* reader;
-    // 18
-    void* unk18;
-};
-static_assert(0x20 == sizeof(NiBinaryStream), "size of the binary stream");
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-
-    // 008
-    std::uint8_t unk008[0x290];
-    // 298
-    NiBinaryStream* iStr;
-    // 2A0
-    NiBinaryStream* unk2A0;
-};
-
-// Reads one value of a plain type from the stream's input and advances its position.
-template <class T>
-inline void ReadFromStream(NiBinaryStream* input, T& value)
-{
-    std::uint32_t elementSize = sizeof(T);
-    input->position += input->reader(input, &value, sizeof(T), &elementSize, 1);
-}
 
 class BSAnimNote : public NiObject
 {

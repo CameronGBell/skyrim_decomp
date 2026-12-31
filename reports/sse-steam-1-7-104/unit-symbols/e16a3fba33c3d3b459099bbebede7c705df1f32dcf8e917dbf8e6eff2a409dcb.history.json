@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e16a3fba33c3d3b459099bbebede7c705df1f32dcf8e917dbf8e6eff2a409dcb.json",
+  "versions": [
+    {
+      "sha256": "e16a3fba33c3d3b459099bbebede7c705df1f32dcf8e917dbf8e6eff2a409dcb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CleanUp@HUDNotifications@@UEAAXXZ",
+        "??1ObjectiveArray936b10@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "?Free@PairArrayAllocator@@QEAAXXZ",
+        "?RemoveElements@ArrayInterface936b10@@QEAA_NPEAXIH@Z",
+        "?g_emptyText1b58020@@3QBDB",
+        "?g_variablePath1976d30@@3QBDB",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_variablePath1976d58@@3QBDB",
+        "?g_memberFormat1976d80@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "??0Matrixd02350@@QEAA@XZ",
+        "?GetDisplayInfo@ArrayInterface936b10@@QEBA_NPEAXPEAUDisplayInfo@@@Z",
+        "?SetDisplayInfo@ArrayInterface936b10@@QEAA_NPEAXAEBUDisplayInfo@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function78dc60@PlayerSkills@@QEAAXPEAM0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??1NotificationValue936b10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

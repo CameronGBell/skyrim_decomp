@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7ebfbd1d30f2affef6900d09ec8399e5ec7d2d2e8c97683a132a4a17aafb866.json",
+  "versions": [
+    {
+      "sha256": "f7ebfbd1d30f2affef6900d09ec8399e5ec7d2d2e8c97683a132a4a17aafb866",
+      "base": null,
+      "added": [
+        "?Functionc71e60@Objc71e60@@QEAAXAEBVDataClass_c70790@@AEAUOutputc71e60@@@Z",
+        "?GetVersion@@YAHAEBVDataClass_c70790@@@Z",
+        "?GetName@DataClass_c70790@@QEBAPEBDXZ",
+        "?g_classFormat@@3QBDB",
+        "?Printc71e60@@YAXAEAUOutputc71e60@@PEBDZZ",
+        "?GetParent@DataClass_c70790@@QEBA?AV1@XZ",
+        "??1DataClass_c70790@@QEAA@XZ",
+        "?g_parentFormat@@3QBDB",
+        "?g_openClass@@3QBDB",
+        "?Extend@CharBuffer_c71500@@QEAAPEADXZ",
+        "?GetNumDeclaredMembers@DataClass_c70790@@QEBAHXZ",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?GetAllDeclaredMembers@DataClass_c70790@@QEBAXAEAV?$hkTempArray@UMemberInfo@@@@@Z",
+        "?g_typeNames@@3PAPEBDA",
+        "?g_memberFormat@@3QBDB",
+        "?g_arrayMarker@@3QBDB",
+        "?g_sizeFormat@@3QBDB",
+        "??0DataClass_c70790@@QEAA@PEBX@Z",
+        "?g_typeFormat@@3QBDB",
+        "?g_closeMember@@3QBDB",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?g_closeClass@@3QBDB"
+      ]
+    }
+  ]
+}

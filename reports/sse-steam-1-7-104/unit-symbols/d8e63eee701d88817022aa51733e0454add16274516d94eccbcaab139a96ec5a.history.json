@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d8e63eee701d88817022aa51733e0454add16274516d94eccbcaab139a96ec5a.json",
+  "versions": [
+    {
+      "sha256": "d8e63eee701d88817022aa51733e0454add16274516d94eccbcaab139a96ec5a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ForEach@UDebugTextPrinterFunctor@@@?$HashMapTable@IV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@@QEAA?AW4ForEachResult@BSContainer@@AEBUDebugTextPrinterFunctor@@@Z",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z",
+        "?g_referenceFormat18dbcc8@@3QBDB",
+        "?g_navmeshFormat18dbce0@@3QBDB",
+        "??1?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

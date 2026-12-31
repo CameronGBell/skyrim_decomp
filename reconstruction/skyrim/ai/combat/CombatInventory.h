@@ -303,11 +303,7 @@ class CombatBlackboardKey : public CombatBlackboardKeyBase
 {
 };
 
-class CombatBlackboard
-{
-public:
-    void Function84a5b0(const CombatBlackboardKey<AITimer>* a_key, const AITimer& a_value);  // callee at 0x84a5b0
-};
+#include "CombatBlackboard.h"
 
 // Casts one magic item for the combat AI.
 class CombatMagicCaster : public CombatObject
@@ -335,6 +331,13 @@ public:
     static CombatActorRef GetDeliveryTarget(const CombatController* a_controller, CombatInventoryItemMagic* a_item)
     {
         return a_item->GetMagic()->GetDelivery() == Delivery::kSelf ? a_controller->GetAttacker() : a_controller->GetTarget();
+    }
+
+    // Overload for a spell already in hand.
+    // CombatMagicCaster::GetDeliveryTarget, a_magic: GUESS(low)
+    static CombatActorRef GetDeliveryTarget(const CombatController* a_controller, MagicItem* a_magic)
+    {
+        return a_magic->GetDelivery() == Delivery::kSelf ? a_controller->GetAttacker() : a_controller->GetTarget();
     }
 
     CombatInventoryItemMagic* inventoryItem;  // 10

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6478f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "with these two tests the compare passes; without them it does not"
+      ],
+      "still_differs": "two byte tests that can never be false, which the code rules refuse",
+      "suspected_cause": "the original tests the pointer and the character behind one helper or macro",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

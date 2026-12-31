@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d0307cd6c9ba32dd11f28a9ada3903dcea8c557eee98a0981682bfd864763ce.json",
+  "versions": [
+    {
+      "sha256": "3d0307cd6c9ba32dd11f28a9ada3903dcea8c557eee98a0981682bfd864763ce",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load@Script@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetFormType@TESFile@@QEAAIXZ",
+        "?PrepareLoad@TESForm@@QEAA_NAEAVTESFile@@@Z",
+        "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "??2ScriptVariable@@SAPEAX_K@Z",
+        "??0ScriptVariable@@QEAA@XZ",
+        "?ReadLocalData@ScriptVariable@@QEAAXPEAVTESFile@@@Z",
+        "?AddLast@?$BSSimpleList@PEAUScriptVariable@@@@QEAAXAEBQEAUScriptVariable@@P6APEAUEntry@1@PEAU2@PEAX@Z2@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?LoadScriptData@TESForm@@QEAAXPEAVTESFile@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "memset",
+        "?ReadChunk@TESFile@@QEAAXPEAX@Z",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "?SwapBytes@SCRIPT_HEADER@@QEAAXXZ",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Code origin: original implementation written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASTextFieldProto::setNewTextFormat, GASTextFieldProto::getNewTextFormat, GASTextFieldProto::getCharIndexAtPoint, GASTextFieldProto::getLineOffset, GASTextFieldProto::appendHtml, GASTextFieldProto::copyToClipboard, GASTextFieldProto::cutToClipboard, GASTextFieldProto::pasteFromClipboard: OBSERVED; the names of native functions in the tables of the image
+// GASTextFieldProto::replaceText: OBSERVED; the name of a native function in the tables of the image
 // GASTextFieldProto: GUESS(low) STANDIN
 // GASTextFieldProto::kTwipsPerPixel: GUESS(low)
 // Adapted bodies: none.
@@ -18,6 +19,7 @@ public:
     static void getCharIndexAtPoint(const GASFnCall& a_call);
     static void getLineOffset(const GASFnCall& a_call);
     static void appendHtml(const GASFnCall& a_call);
+    static void replaceText(const GASFnCall& a_call);  // compared: 0xd89af0, in GASTextFieldProto_d89af0.cpp
     static void copyToClipboard(const GASFnCall& a_call);
     static void cutToClipboard(const GASFnCall& a_call);
     static void pasteFromClipboard(const GASFnCall& a_call);

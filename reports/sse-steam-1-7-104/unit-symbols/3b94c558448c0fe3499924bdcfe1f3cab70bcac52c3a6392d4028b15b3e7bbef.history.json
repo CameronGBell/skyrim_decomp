@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b94c558448c0fe3499924bdcfe1f3cab70bcac52c3a6392d4028b15b3e7bbef.json",
+  "versions": [
+    {
+      "sha256": "3b94c558448c0fe3499924bdcfe1f3cab70bcac52c3a6392d4028b15b3e7bbef",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@@@_N1@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0NiBinaryStream@@QEAA@XZ",
+        "??_7BSResourceNiBinaryStream@@6B@",
+        "?Allocate@ReadBuffer_edb9b0@@SAPEAX_K@Z",
+        "?Allocate121170@@YAPEAX_K@Z",
+        "?Functionf01910@@YAIPEAVNiBinaryStream@@PEAXIPEAII@Z",
+        "?Functionf01980@@YAIPEAVNiBinaryStream@@PEBXIPEAII@Z",
+        "??1NiBinaryStream@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

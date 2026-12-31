@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb1a70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared spline points and owning arrays, separate point construction, looped and direct coordinates, cached buffers and array views."
+      ],
+      "still_differs": "The temporary input arrays are loaded after fitting. With independent views the compiler preserves extra copies of the input fields.",
+      "suspected_cause": "Taking the address of the inputs for the fit affects propagation of the sizes and capacities into the destructors.",
+      "best_similarity": 47.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

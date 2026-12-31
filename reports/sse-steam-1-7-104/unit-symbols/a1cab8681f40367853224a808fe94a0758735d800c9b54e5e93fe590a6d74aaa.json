@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Functione66a90@Obje66a90@@QEAAXPEAUCtx_e03fe0@@PEAUFille66a90@@IIIMPEAUMatrix2D_e03fe0@@_N@Z": {
+      "rva": 15100560,
+      "size": 512
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "??0Matrix2D_e03fe0@@QEAA@XZ": {
+      "rva": 13646496,
+      "size": null
+    },
+    "?Build@Fille66a90@@QEAA_NPEAUFillBinding_e66a90@@PEAUCtx_e03fe0@@MPEAUMatrix2D_e03fe0@@@Z": {
+      "rva": 14700544,
+      "size": null
+    },
+    "?Functione03fe0@@YAXPEAUFill_e03fe0@@PEAUCtx_e03fe0@@MPEAX@Z": {
+      "rva": 14696416,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione66a90@Obje66a90@@QEAAXPEAUCtx_e03fe0@@PEAUFille66a90@@IIIMPEAUMatrix2D_e03fe0@@_N@Z",
+        "rva": "0xe66a90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Matrix2D_e03fe0@@QEAA@XZ",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Build@Fille66a90@@QEAA_NPEAUFillBinding_e66a90@@PEAUCtx_e03fe0@@MPEAUMatrix2D_e03fe0@@@Z",
+        "rva": "0xe05000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione03fe0@@YAXPEAUFill_e03fe0@@PEAUCtx_e03fe0@@MPEAX@Z",
+        "rva": "0xe03fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6fe930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried early and late fallback, cached radius bounds and a separate vertical offset."
+      ],
+      "still_differs": "583/762 best. Extra unordered checks remain and coordinate operations have a different order.",
+      "suspected_cause": "Precise floating-point comparisons preserve NaN handling. The point construction order may also differ.",
+      "best_similarity": 76.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

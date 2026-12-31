@@ -9,5 +9,5 @@
 // Ends the entries in use and leaves the map empty.
 StaticHashMap_17bba0::~StaticHashMap_17bba0()
 {
-    Clear();
+    Clear(EntryCallback17bba0{&ReleaseValue17eec0});
 }

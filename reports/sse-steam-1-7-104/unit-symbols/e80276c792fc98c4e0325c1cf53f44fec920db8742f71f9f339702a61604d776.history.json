@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e80276c792fc98c4e0325c1cf53f44fec920db8742f71f9f339702a61604d776.json",
+  "versions": [
+    {
+      "sha256": "e80276c792fc98c4e0325c1cf53f44fec920db8742f71f9f339702a61604d776",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?SetLanguage@NotificationPlayer1306ce0@@QEAAXI@Z",
+        "__security_cookie",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "?IsConnected@NotificationSession1306ce0@@QEAA_NXZ",
+        "gLogChannel_20d5020",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "?g_text1ae7bb8@@3QBDB",
+        "?Function12f8170@Obj12f8170@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ",
+        "??_7?$CopyableCallable@ULanguageReply1306ce0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?Destroy@LanguageReply1306ce0@@SAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@6B@",
+        "?SendLanguage_138a1b0@@YA?AVOperationProxy1306ce0@@V?$shared_ptr@VNotificationSession1306ce0@@@std@@I_KVCallbackQueue1306ce0@@AEBV?$Callback@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z",
+        "?Detach@OperationLink1306ce0@@QEAAXXZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "__security_check_cookie",
+        "??1LockGuard_12f9b10@@QEAA@XZ",
+        "??1?$Callback@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

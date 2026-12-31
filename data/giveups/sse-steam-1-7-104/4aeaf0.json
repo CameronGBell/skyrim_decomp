@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4aeaf0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the request for the model written out in the function: matches, but calls off an earlier request that a new effect cannot have",
+        "one method that only calls off the request: matches, same objection",
+        "one method that calls off, creates and sets the flags: 875 bytes",
+        "one method for everything after the constructor: 507 bytes, kept out of line; forced in line 760"
+      ],
+      "still_differs": "matches only with a branch that a new effect never takes, not offered as source",
+      "suspected_cause": "the original has an inlined method that places the effect and asks for the model",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

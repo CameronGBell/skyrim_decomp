@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5de270",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared handle lookup, the model request loop with a move helper, separate flag words, enum and integer defaults and both FP modes."
+      ],
+      "still_differs": "The compiler kept the initial negative value for reference release, displacing the zero constant and reloading after model requests.",
+      "suspected_cause": "The array construction and handle cleanup share a constant across a loop with many live registers.",
+      "best_similarity": 71.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

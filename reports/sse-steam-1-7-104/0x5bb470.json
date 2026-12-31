@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "28098ace90a457c9ddd28d60435802db5aa87cd26423e27d1d80b2a6ba25914c",
+        "object_sha256": "4678b07059cb04c0a918d3ce3c014764a4d087cb1c37c06dd9f0dae3578afe62",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/Setting.h",
@@ -43,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53008332875,
     "rva": "0x5bb470",
     "schema": 2,
-    "source_sha256": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1",
+    "source_sha256": "3dbf705ffdecd85ec2371c32468a731cd44e8b5bfc6042ebd24b40d1cc17892d",
     "status": "pass",
     "symbols": [
       "?RefreshConditionState@ActiveEffect@@QEAAXM_N@Z"
@@ -99,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "b4e62baf3a8692bcdc101684835ee78eeb25a27f2156136eb8c78e30bef04727",
+          "code_section_sha256": "aae1fa489e07cc628988893eba729f6bf80c90f6019dc7d160fa414fa7cd7743",
           "code_sections": 4,
-          "object_sha256": "28098ace90a457c9ddd28d60435802db5aa87cd26423e27d1d80b2a6ba25914c"
+          "object_sha256": "4678b07059cb04c0a918d3ce3c014764a4d087cb1c37c06dd9f0dae3578afe62"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,9 +204,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/ActiveEffect_5bb470.cpp",
-          "source_revision": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1"
+          "source_revision": "3dbf705ffdecd85ec2371c32468a731cd44e8b5bfc6042ebd24b40d1cc17892d"
         },
-        "symbol_map_sha256": "6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4",
+        "symbol_map_sha256": "cd42ce35ea22a8680e116a3fd9352cf7dbf706fa981700d052dd0d47a40f3872",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -217,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/ActiveEffect_5bb470.cpp",
-    "digest": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1",
+    "digest": "3dbf705ffdecd85ec2371c32468a731cd44e8b5bfc6042ebd24b40d1cc17892d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/Setting.h",
@@ -232,8 +232,8 @@
   },
   "submitter": "redwatchwanderer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4.json",
-    "sha256": "6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/cd42ce35ea22a8680e116a3fd9352cf7dbf706fa981700d052dd0d47a40f3872.json",
+    "sha256": "cd42ce35ea22a8680e116a3fd9352cf7dbf706fa981700d052dd0d47a40f3872"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

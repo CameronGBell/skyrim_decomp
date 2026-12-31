@@ -1,15 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiAdditionalGeometryData, NiObject: EXE_RTTI
+// NiAdditionalGeometryData: EXE_RTTI
 // NiAdditionalGeometryData::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject::LoadBinary, NiStream, NiBinaryStream, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream, NiBinaryStream, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAGDDataStream, NiAGDDataBlock, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, numVertices, numStreams, dataStreams, dataBlock, dataBlockSize, data, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown0C, unknown10, unknown11, unknown17, ownsData: GUESS(low) STANDIN
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiObject::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 class MemoryManager
 {
@@ -62,16 +65,6 @@ inline void NiStreamLoadBinary(NiStream& a_stream, T* a_values, std::uint32_t a_
 {
     a_stream.iStr->ReadValues(a_values, a_count);
 }
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LoadBinary(NiStream& a_stream);
-
-    std::uint8_t unknown08[0x8];  // 08
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiAGDDataStream
 {

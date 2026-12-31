@@ -5,48 +5,12 @@
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSAnimNote::SaveBinary, BSLookIKNote::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WriteToStream, NiBinaryStream::position, NiBinaryStream::writer, Writer, sourceBytes, elementSizes, elementCount, value18, value1C, unk*: GUESS(low)
+// value18, value1C, unk*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiStream_f06bd0.h"
 #include "../nimain/NiObject.h"
-
-class NiBinaryStream
-{
-public:
-    using Writer = std::uint32_t(NiBinaryStream* stream, const void* sourceBytes, std::uint32_t byteCount, std::uint32_t* elementSizes, std::uint32_t elementCount);
-
-    virtual ~NiBinaryStream();
-
-    // 08
-    std::uint32_t position;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    void* unk10;
-    // 18
-    Writer* writer;
-};
-static_assert(0x20 == sizeof(NiBinaryStream), "size of the binary stream");
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-
-    // 008
-    std::uint8_t unk008[0x298];
-    // 2A0
-    NiBinaryStream* oStr;
-};
-
-// Writes one value of a plain type to the stream's output and advances its position.
-template <class T>
-inline void WriteToStream(NiBinaryStream* output, const T& value)
-{
-    std::uint32_t elementSize = sizeof(T);
-    output->position += output->writer(output, &value, sizeof(T), &elementSize, 1);
-}
 
 class BSAnimNote : public NiObject
 {

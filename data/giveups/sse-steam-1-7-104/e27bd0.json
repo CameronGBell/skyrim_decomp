@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe27bd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared path reader and float scale view, typed input helpers, separate reads for each width and pair cursor updates."
+      ],
+      "still_differs": "The flag test follows both input reads and both width paths save an extra register. The scaled curve output largely agrees.",
+      "suspected_cause": "Choosing a narrow or wide cursor changes the lifetime of the signed coordinate pair before the curve branch.",
+      "best_similarity": 50.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

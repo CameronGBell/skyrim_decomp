@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ff810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "angle limit, 604 of 613 bytes: squares before roots; five denominator spellings; three square root spellings",
+        "clamp as if/else, two ifs, three calls, setter, helpers by value and by reference",
+        "limit as a local and as an extern; angle sum swapped and through a local"
+      ],
+      "still_differs": "the clamp of the angle and the register order after it; about 52 lines",
+      "suspected_cause": "the clamp helper of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdc5340",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the key and the root, a local for the node, early return, a compare helper",
+        "one permuter run with 481 candidates"
+      ],
+      "still_differs": "same length; 2 of 780 bytes differ, the form of the walk to the node is not found yet",
+      "suspected_cause": "unknown",
+      "best_similarity": 98.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
