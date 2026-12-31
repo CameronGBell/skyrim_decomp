@@ -6,12 +6,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // InputEvent, HelpMessageManager: EXE_RTTI STANDIN; partial views, other headers declare their own
 // HelpMessageManager::HelpMessageManager, HelpMessageManager::~HelpMessageManager: EXE_RTTI
-// BSTEventSource, BSTEventSink, BSTArray, BSTSingletonSDM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
-// BSTEventSink::~BSTEventSink, BSTEventSink::ProcessEvent, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::~BSTArray, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, HelpMessageManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSEventNotifyControl, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, other headers declare their own
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase, BSTArrayBase::~BSTArrayBase, BSEventNotifyControl::kContinue: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSTSingletonSDM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase, BSTArrayBase::~BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24); declared in bscore/BSScrapArray.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSTEventSink::ProcessEvent, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, HelpMessageManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // HelpMessageManager::Data: SYMBOLS(tesv-2013-map) STANDIN; partial views, other headers declare their own
-// BSTArrayHeapAllocator::items, BSTSingletonSDM::Create, BSTSingletonSDM::g_instance, BSTSingletonSDM::g_storage, HelpMessageManager::Show, HelpMessageManager::unk08, HelpMessageManager::unk10, HelpMessageManager::unk28, HelpMessageManager::unk40: GUESS(low)
+// BSTSingletonSDM::Create, BSTSingletonSDM::g_instance, BSTSingletonSDM::g_storage, HelpMessageManager::Show, HelpMessageManager::unk08, HelpMessageManager::unk10, HelpMessageManager::unk28, HelpMessageManager::unk40: GUESS(low)
 // a_event, a_source, context: GUESS(low)
 #pragma once
 
@@ -21,55 +24,11 @@
 
 #include "UIMessageQueue.h"
 #include "bscore/AutoMemContext.h"
+#include "../../bscore/BSScrapArray.h"
+#include "../../bscore/BSTEventSink.h"
 
 class InputEvent;
 
-// What an event sink answers.
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-};
-
-template <class Event>
-class BSTEventSource;
-
-// Receives events of one type.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_source) = 0;
-};
-
-// The heap block of an engine array. The shared bscore/BSTArray.h has no constructors, which this unit calls.
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();   // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();  // callee at 0xce0f30
-
-    void*         items;     // 00
-    std::uint32_t capacity;  // 08
-};
-
-// The element count of an engine array.
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t size;  // 00
-};
-
-// An engine array.
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray();
-};
 static_assert(sizeof(BSTArray<int>) == 0x18, "BSTArray size");
 
 // Keeps the one instance of a class. The object is built in place, in storage that lives as long as the program.

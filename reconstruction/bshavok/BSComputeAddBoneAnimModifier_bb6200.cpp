@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb6200 BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier
 // CI hash: 0xbb6200 ??0BSComputeAddBoneAnimModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSComputeAddBoneAnimModifier_bb6200.h"
 
 // Copies another object.

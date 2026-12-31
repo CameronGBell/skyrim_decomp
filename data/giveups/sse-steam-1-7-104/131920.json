@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x131920",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "over a tenth of the instructions; the cause was not narrowed down",
+      "suspected_cause": "unknown",
+      "best_similarity": 0.88,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 10 forms: catch bodies, member or free function"
+      ],
+      "still_differs": "the target stores the source pointer once more for the catch block; about 10% of the instructions",
+      "suspected_cause": "form of the catch block",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x145e870",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one rough draft of the allocation of the job"
+      ],
+      "still_differs": "a large frame with a stack check, a callback object, a shared pointer and a release; about 82% of the instructions",
+      "suspected_cause": "the job and callback types",
+      "best_similarity": 18.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

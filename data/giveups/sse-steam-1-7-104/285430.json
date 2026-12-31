@@ -27,6 +27,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/285430/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "read from the listing only"
+      ],
+      "still_differs": "the target tests the address of a member of the body for null, which the rules refuse",
+      "suspected_cause": "the lookup of the collidable",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

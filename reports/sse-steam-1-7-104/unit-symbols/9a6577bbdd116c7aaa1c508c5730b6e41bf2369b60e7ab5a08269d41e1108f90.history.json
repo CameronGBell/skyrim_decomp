@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a6577bbdd116c7aaa1c508c5730b6e41bf2369b60e7ab5a08269d41e1108f90.json",
+  "versions": [
+    {
+      "sha256": "9a6577bbdd116c7aaa1c508c5730b6e41bf2369b60e7ab5a08269d41e1108f90",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ConstructItems@?$BSTArray@UElement93cb20@@VBSTArrayHeapAllocator@@@@QEAAXIIAEBUElement93cb20@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BSString@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14dd4f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a table search with a static sentinel"
+      ],
+      "still_differs": "the early return stands at the end, and the key comparison uses other registers; about 26% of the instructions",
+      "suspected_cause": "the form of the search",
+      "best_similarity": 74.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

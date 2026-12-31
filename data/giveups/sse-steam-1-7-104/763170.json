@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x763170",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried scoped handle resolution, an action assignment operator, a source getter and nested positive tests."
+      ],
+      "still_differs": "The owning pointers and allocation temporary trade places and exception state count differs.",
+      "suspected_cause": "The allocation cleanup or handle conversion likely has another exception boundary.",
+      "best_similarity": 89.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

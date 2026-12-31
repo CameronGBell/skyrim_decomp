@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16107d0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "reference and pointer forms of the dialog",
+        "several registration helpers",
+        "an empty extra argument, which scores a little higher but has no reason"
+      ],
+      "still_differs": "the original gives the setup call the dialog as one more argument, the draft does not",
+      "suspected_cause": "the setup function has a parameter that it does not read",
+      "best_similarity": 94.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

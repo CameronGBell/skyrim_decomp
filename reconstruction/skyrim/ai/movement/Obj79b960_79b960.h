@@ -1,5 +1,9 @@
-// Source exposure: mixed (community declarations; permitted sibling game code through the merged type-name accessors; the pinned image listing).
+// Source exposure: mixed (community declarations; permitted sibling game code through the merged type-name accessors; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: adapted (BSTSmallArrayHeapAllocator::GetData and BSTSmallArray::~BSTSmallArray); the class declarations and the constructors are original, from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_c_f4.cpp:53 resembles BSTSmallArrayHeapAllocator::GetData (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140be0000_5_o2.cpp:982 resembles BSTSmallArrayHeapAllocator::GetData (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:125 resembles BSTSmallArray::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_7_o2.cpp:453 resembles BSTSingletonExplicit::BSTSingletonExplicit (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmallArrayHeapAllocator::GetData, from the inline accessor CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), and BSTSmallArray::~BSTSmallArray, both as in the merged bscore/BSTSmallArray_19aa30.h.
 // BSFixedString: from bscore/BSFixedString.h, labelled there

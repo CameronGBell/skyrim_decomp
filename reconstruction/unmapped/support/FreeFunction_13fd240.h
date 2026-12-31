@@ -2,7 +2,8 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertBundle_13fd240, ConvertBundleBase_13fd330: OBSERVED; the messages that each function writes carry its name
-// BundleLayout_13fd240, BundleLayout_13fd240::achievementFriendly, BundleLayout_13fd240::deleted, BundleLayout_13fd240::moderated, BundleLayout_13fd240::published, BundleLayout_13fd240::bookmarked, BundleLayout_13fd240::isAuthor, BundleLayout_13fd240::editable, BundleLayout_13fd240::marketplace, BundleLayout_13fd240::authorVerified, BundleLayout_13fd240::authorOfficial, BundleLayout_13fd240::reviewRevision, BundleLayout_13fd240::userReported, BundleLayout_13fd240::body, BundleLayout_13fd240::bundleItems, BundleLayout_13fd240::bundleDiscount, BundleLayout_13fd240::coverImage, BundleLayout_13fd240::screenshotImages, BundleLayout_13fd240::videos, MediaItemConverter_13e8e70, ReadMediaItems_13e8e70, VideoConverter_13e9160, ReadVideos_13e9160, Text_1b0fd28, Text_1b0f858, Text_1b0f868, Text_1b0f87c: GUESS(low) STANDIN; the members are named after the keys of their fields
+// BundleLayout_13fd240, MediaItemConverter_13e8e70, ReadMediaItems_13e8e70, VideoConverter_13e9160, ReadVideos_13e9160, Text_1b0fd28, Text_1b0f858, Text_1b0f868, Text_1b0f87c: GUESS(low) STANDIN; the members are named after the keys of their fields
+// achievementFriendly, deleted, moderated, published, bookmarked, isAuthor, editable, marketplace, authorVerified, authorOfficial, reviewRevision, userReported, body, bundleItems, bundleDiscount, coverImage, screenshotImages, videos: from unmapped/support/FreeFunction_13ff560.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
@@ -15,34 +16,8 @@
 #include "FreeFunction_1401fe0.h"
 #include "JsonText.h"
 
-// All members of a bundle. The merged Bundle_13fd240 is the same class and has the pictures and videos as unknown bytes.
-class BundleLayout_13fd240 : public CatalogEntryHead
-{
-public:
-    bool achievementFriendly;                            // 7C0
-    bool deleted;                                        // 7C1
-    bool moderated;                                      // 7C2
-    bool published;                                      // 7C3
-    bool bookmarked;                                     // 7C4
-    bool isAuthor;                                       // 7C5
-    bool editable;                                       // 7C6
-    bool marketplace;                                    // 7C7
-    bool authorVerified;                                 // 7C8
-    bool authorOfficial;                                 // 7C9
-    bool reviewRevision;                                 // 7CA
-    bool userReported;                                   // 7CB
-    CatalogEntryBody body;                               // 7D0
-    InlineList<InlineText<char, 0x28>, 8> bundleItems;   // 5740
-    std::uint64_t bundleDiscount;                        // 59A0
-    MediaItem_1400a60 coverImage;                        // 59A8
-    InlineList<MediaItem_1400a60, 12> screenshotImages;  // 5F50
-    InlineList<VideoLinkItem_1401fe0, 12> videos;        // A350
-};
-static_assert(offsetof(BundleLayout_13fd240, body) == 0x7D0, "BundleLayout_13fd240 body offset");
-static_assert(offsetof(BundleLayout_13fd240, coverImage) == 0x59A8, "BundleLayout_13fd240 coverImage offset");
-static_assert(offsetof(BundleLayout_13fd240, videos) == 0xA350, "BundleLayout_13fd240 videos offset");
-static_assert(sizeof(BundleLayout_13fd240) == 0xAC70, "BundleLayout_13fd240 size");
-static_assert(sizeof(BundleLayout_13fd240) == sizeof(Bundle_13fd240), "BundleLayout_13fd240 and Bundle_13fd240");
+// The class has one declaration now, Bundle_13fd240 in FreeFunction_13ff560.h.
+using BundleLayout_13fd240 = Bundle_13fd240;
 
 // Fill a list in from a JSON array, one item at a time.
 using MediaItemConverter_13e8e70 = void (*)(void* a_json, MediaItem_1400a60* a_value, JsonErrorState* a_state, JsonErrorText* a_message);

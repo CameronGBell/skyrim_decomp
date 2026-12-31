@@ -1,11 +1,16 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Hazard, Hazard::Revert, Hazard::age, Hazard::lifetime, Hazard::TargetTimer, Hazard::Radius, Hazard::magnitude, Hazard::flags, BSSoundHandle, BSSoundHandle::Stop, NiLight, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, BGSLoadFormBuffer, NiLight::DeleteThis, RefCountedHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
-// Hazard::OwnerActorRefHandle, Hazard::light, Hazard::sound, Hazard::hazard, Hazard::unk98, g_invalidRefHandle219e55c: GUESS(low); these members follow the offsets the target body touches
+// Hazard, Hazard::Revert, Hazard::age, Hazard::lifetime, Hazard::TargetTimer, Hazard::Radius, Hazard::magnitude, Hazard::flags, BSSoundHandle, BSSoundHandle::Stop, NiLight: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSLoadFormBuffer, NiLight::DeleteThis, RefCountedHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
+// Hazard::ownerActorRefHandle, Hazard::light, Hazard::sound, Hazard::hazard, g_invalidRefHandle219e55c: GUESS(low); these members follow the offsets the target body touches
+// unkA0: GUESS(low); unused storage before the next known field
+// TESForm: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESObjectREFR: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <intrin.h>
 #include <cstddef>
@@ -16,21 +21,6 @@ extern std::uint32_t g_invalidRefHandle219e55c;
 
 class BGSLoadFormBuffer;
 class BGSHazard;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Revert(BGSLoadFormBuffer* a_buf);
-};
-
-class TESObjectREFR : public TESForm
-{
-public:
-    virtual void Revert(BGSLoadFormBuffer* a_buf);
-    std::uint8_t unk08[0x90];  // 08
-};
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
 
 class NiLight
 {
@@ -81,8 +71,7 @@ class Hazard : public TESObjectREFR
 {
 public:
     virtual void Revert(BGSLoadFormBuffer* a_buf);  // 12
-
-    std::uint8_t      unk98[0x10];          // 98
+    std::uint8_t unkA0[0x8];  // A0
     std::uint32_t     ownerActorRefHandle;  // A8
     float             age;                  // AC
     float             lifetime;             // B0

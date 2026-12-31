@@ -1,52 +1,52 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function5f6870, SysUtil_5f6870, Manager_5f6870, CallbackBox_5f6870, g_client_5f6870, g_vtable_5f6870, GetSysUtil_1598ef0, OnError_5f6f50, Callback_5f9ea0, Submit_1253010, Register_5f7140: GUESS(low)
+// Function5f6870, State1598ef0, flag11F, Fn1598ef0, Fn5f6f50, Fn5f7140, Function5f9ea0, SignInRequester5f6870, unk00, PendingRequests5f7140, pending, g_platform31e0138: GUESS(low); the first names of the callees are those of the merged FreeFunction_5f3ee0.h
+// a_unk00, a_name, a_password, a_result, a_request, a_requests, kRequestFailed, kUnavailable, kNoRequest: GUESS(low)
+// BSPlatform::BSBethesdaPlatform, BSPlatform::BNetResult: declared and labelled in the included header
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct SysUtil_5f6870 {
-    std::uint8_t unk00[0x11F];
-    std::uint8_t flag11F;
+#include "BSBethesdaPlatform_1253010.h"
+
+struct State1598ef0
+{
+    std::uint8_t unk00[0x11F];  // 000
+    bool         flag11F;       // 11F
 };
-static_assert(offsetof(SysUtil_5f6870, flag11F) == 0x11F, "SysUtil_5f6870::flag11F offset mismatch");
+static_assert(offsetof(State1598ef0, flag11F) == 0x11F, "State1598ef0::flag11F offset");
 
-struct Manager_5f6870 {
-    std::uint8_t unk00[0x08];
-    std::uint8_t sub08[0x08];
+State1598ef0* Fn1598ef0();  // callee at 0x1598ef0
+
+// Receives the outcome of the sign-in.
+void Function5f9ea0(BSPlatform::BNetResult a_result, std::uint64_t a_request);  // address taken: 0x5f9ea0
+
+// The requests that wait for an answer; only passed on here.
+struct PendingRequests5f7140
+{
+    std::uint64_t unk00;  // 00
 };
-static_assert(offsetof(Manager_5f6870, sub08) == 0x08, "Manager_5f6870::sub08 offset mismatch");
+void Fn5f7140(PendingRequests5f7140* a_requests, std::uint32_t a_unk00, const char* a_name, std::uint64_t a_request);  // callee at 0x5f7140
 
-extern const void* g_vtable_5f6870[];
+extern BSPlatform::BSBethesdaPlatform* g_platform31e0138;
 
-struct CallbackBox_5f6870 {
-    const void* vtable;
-    void (*fn)();
-    std::uint8_t unk10[0x28];
-    CallbackBox_5f6870* selfPtr;
+class SignInRequester5f6870
+{
+public:
+    // The results reported here without asking the platform; the names of the enumerators are not known.
+    static constexpr std::uint32_t kRequestFailed = 2;
+    static constexpr std::uint32_t kUnavailable = 0x30;
+    // The number that stands for no request.
+    static constexpr std::uint64_t kNoRequest = static_cast<std::uint64_t>(-1);
 
-    // Initializes the callback wrapper with the vtable, target function pointer, and self link.
-    CallbackBox_5f6870(void (*target)())
-    {
-        vtable = g_vtable_5f6870;
-        fn = target;
-        selfPtr = this;
-    }
+    std::uint64_t Function5f6870(std::uint32_t a_unk00, const char* a_name, const char* a_password);  // compared: 0x5f6870
 
-    CallbackBox_5f6870(const CallbackBox_5f6870& other);
-    ~CallbackBox_5f6870();
+    // Reports the result of a request that is known only by its number and its name.
+    void Fn5f6f50(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_result);  // callee at 0x5f6f50
+
+    std::uint64_t         unk00;    // 00
+    PendingRequests5f7140 pending;  // 08
 };
-static_assert(sizeof(CallbackBox_5f6870) == 0x40, "CallbackBox_5f6870 size mismatch");
-static_assert(offsetof(CallbackBox_5f6870, fn) == 0x08, "CallbackBox_5f6870::fn offset mismatch");
-static_assert(offsetof(CallbackBox_5f6870, selfPtr) == 0x38, "CallbackBox_5f6870::selfPtr offset mismatch");
-
-extern void* g_client_5f6870;
-
-SysUtil_5f6870* GetSysUtil_1598ef0();
-void OnError_5f6f50(Manager_5f6870* self, std::uint32_t code, void* arg2, std::uint32_t errCode);
-void Callback_5f9ea0();
-std::int64_t Submit_1253010(void* client, void* arg2, void* arg3, CallbackBox_5f6870 callback);
-void Register_5f7140(void* sub, std::uint32_t code, void* arg2, std::int64_t handle);
-std::int64_t Function5f6870(Manager_5f6870* self, std::uint32_t code, void* arg2, void* arg3);

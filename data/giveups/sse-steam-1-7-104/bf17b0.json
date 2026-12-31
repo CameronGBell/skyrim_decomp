@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf17b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared direct pose indexing and advancing a source pointer, both FP recipes, reference order and two root-selection conditions."
+      ],
+      "still_differs": "Testing for a real parent first aligns the selection. The loop advances a destination pointer and saves fewer registers.",
+      "suspected_cause": "The local transform access may have been separated from output writes by an inlined transform composition routine.",
+      "best_similarity": 48.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

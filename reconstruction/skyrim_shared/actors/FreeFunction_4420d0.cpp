@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing). See ActorCause_441af0.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing; the lock, the list and the handle check come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4420d0 FreeFunction_4420d0

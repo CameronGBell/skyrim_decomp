@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x814110 CombatCoverSearch::CombatCoverSearch
 // CI hash: 0x814110 ??0CombatCoverSearch@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "CombatCoverSearch_814110.h"
 
 // Builds the object from its arguments.

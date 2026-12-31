@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb404b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "a masked word for the test"
+      ],
+      "still_differs": "two temporaries are laid out in another way",
+      "suspected_cause": "the class of the small result",
+      "best_similarity": 78.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

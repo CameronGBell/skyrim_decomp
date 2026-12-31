@@ -7,7 +7,7 @@
 
 void PlayerCharacter::Function754980()
 {
-    BSSoundHandle& handle = loopSound;
+    BSSoundHandle& handle = unusedSound;
     if (handle.IsValid()) {
         handle.soundID = g_defaultSoundID20cc2f0;
         handle.assumeSuccess = g_defaultAssumeSuccess20cc2f4;

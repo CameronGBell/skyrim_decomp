@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb13a70 hkbLookAtModifier::hkbLookAtModifier
 // CI hash: 0xb13a70 ??0hkbLookAtModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbLookAtModifier_b13a70.h"
 
 // Copies another object.

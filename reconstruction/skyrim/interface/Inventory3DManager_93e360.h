@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; the in-tree unit Inventory3DManager_93e3d0; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the model array declarations follow the in-tree unit Inventory3DManager_93e3d0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Inventory3DManager, NiMatrix3, NiPoint3: STANDIN GUESS(low)
-// NiMatrix3::entry, Inventory3DManager::loadedModels, Inventory3DManager::loadTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Inventory3DManager, NiPoint3: STANDIN GUESS(low)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// Inventory3DManager::loadedModels, Inventory3DManager::loadTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ModelNode, ModelNode::unk00, ModelNode::worldRotate, ModelNode::position, LoadedModel, LoadedModel::unk00, LoadedModel::unk08, LoadedModel::model, LoadedModel::unk18: GUESS(low)
 // SmallModelArray, capacity, local, unk04, data, heap, localData, size, GetData, Empty, Back: GUESS(low)
 // Inventory3DManager::Function93e360, Inventory3DManager::unk00, Inventory3DManager::unk150, defaultPosition: GUESS(low)
@@ -10,11 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
+#include "../../gamebryo/nimain/NiMatrix3_ede280.h"
 
 struct NiPoint3
 {

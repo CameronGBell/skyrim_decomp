@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers, symbol tables, and the pinned image listing; CrashLogger PDB names; through BSMultiBound_fcdb70.h, sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401b0000_c_f5_mnipoint3copy.cpp:97 resembles BSMultiBoundAABB::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSMultiBoundAABB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundAABB::CreateClone, BSMultiBoundAABB::IsEqual, BSMultiBoundAABB::GetType, BSMultiBoundAABB::GetLength, BSMultiBoundAABB::GetWithinPoint, BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center, BSMultiBoundAABB::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundAABB::CheckBound, BSMultiBoundAABB::WithinFrustum, BSMultiBoundAABB::CompletelyWithinFrustum, BSMultiBoundAABB::GetNiBound, BSMultiBoundAABB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md

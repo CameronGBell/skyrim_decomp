@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x74a530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried distinct yaw and pitch matrices, conditional camera predicate and coordinate copy for the forward column."
+      ],
+      "still_differs": "The two matrices trade stack locations and the final vector copy differs.",
+      "suspected_cause": "Temporary order for the rotations and inlining of the column getter affect vectorization.",
+      "best_similarity": 74.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

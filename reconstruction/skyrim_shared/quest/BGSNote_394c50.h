@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling source fnv_decomp and f3_decomp; sibling-build symbol names through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling source fnv_decomp and f3_decomp; sibling-build symbol names through the included headers; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the list helpers follow the BSSimpleList members of the merged reconstruction/skyrim_shared/quest/TESQuestStage_3e1820.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404812d0.cpp:151 resembles BSSimpleList::RemoveHead (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_1_o2.cpp:325 resembles BSSimpleList::Remove (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; adapted; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97 (RemoveHead; adapted; CC0-1.0)

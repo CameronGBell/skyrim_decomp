@@ -12,7 +12,7 @@ std::uint32_t Character::Function692b40(Actor* a_actor, std::uint32_t a_flags, f
 {
 	float first = Function41d550(a_value);
 	float second = Function41d530(a_value);
-	std::uint32_t state = a_actor->actorState.Function6e14f0();
+	std::uint32_t state = a_actor->Function6e14f0();
 	if (!(a_range >= first * first)) {
 		a_flags = (a_flags & ~0x80u) | 0x40;
 	} else if (Function674390()) {

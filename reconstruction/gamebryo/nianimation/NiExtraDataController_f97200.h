@@ -2,24 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiExtraDataController, NiSingleInterpController: EXE_RTTI
-// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSingleInterpController::NiSingleInterpController, BSFixedString::~BSFixedString, NiExtraDataPointer, NiExtraDataPointer::~NiExtraDataPointer, _ptr, extraDataName, extraData, unk08: GUESS(low)
+// NiSingleInterpController::NiSingleInterpController, NiExtraDataPointer, NiExtraDataPointer::~NiExtraDataPointer, _ptr, extraDataName, extraData, unk08: GUESS(low)
 // NiExtraData: GUESS(low); names not taken from a source
+// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();
-    void Copy(const BSFixedString& a_source);
-
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiExtraData;
 

@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, AsReference2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, TESForm, BSScript::AnimationEventArguments: EXE_RTTI
+// BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, BSScript::AnimationEventArguments: EXE_RTTI
 // ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, GetAnimationEventName, SendAnimationEventUnregistered, LookupFormByID, sender, tag, vm, entry, previous, EntryRef, data, ScriptEventName, ReportMissingEventName: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
+#include "../skyrim_shared/forms/TESForm.h"
 
 using VMHandle = std::uint64_t;
 class ScriptArgumentArray;
@@ -21,6 +23,7 @@ public:
     ~BSFixedString();
 
 private:
+    // A member with its own copy and clean-up: the target's unwind data has a step for it inside this class.
     struct EntryRef
     {
         EntryRef() = default;
@@ -34,7 +37,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
@@ -66,58 +71,7 @@ private:
 
 class TESObjectREFR;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01() = 0;  // 01
-    virtual void Slot02() = 0;  // 02
-    virtual void Slot03() = 0;  // 03
-    virtual void Slot04() = 0;  // 04
-    virtual void Slot05() = 0;  // 05
-    virtual void Slot06() = 0;  // 06
-    virtual void Slot07() = 0;  // 07
-    virtual void Slot08() = 0;  // 08
-    virtual void Slot09() = 0;  // 09
-    virtual void Slot0A() = 0;  // 0A
-    virtual void Slot0B() = 0;  // 0B
-    virtual void Slot0C() = 0;  // 0C
-    virtual void Slot0D() = 0;  // 0D
-    virtual void Slot0E() = 0;  // 0E
-    virtual void Slot0F() = 0;  // 0F
-    virtual void Slot10() = 0;  // 10
-    virtual void Slot11() = 0;  // 11
-    virtual void Slot12() = 0;  // 12
-    virtual void Slot13() = 0;  // 13
-    virtual void Slot14() = 0;  // 14
-    virtual void Slot15() = 0;  // 15
-    virtual void Slot16() = 0;  // 16
-    virtual void Slot17() = 0;  // 17
-    virtual void Slot18() = 0;  // 18
-    virtual void Slot19() = 0;  // 19
-    virtual void Slot1A() = 0;  // 1A
-    virtual void Slot1B() = 0;  // 1B
-    virtual void Slot1C() = 0;  // 1C
-    virtual void Slot1D() = 0;  // 1D
-    virtual void Slot1E() = 0;  // 1E
-    virtual void Slot1F() = 0;  // 1F
-    virtual void Slot20() = 0;  // 20
-    virtual void Slot21() = 0;  // 21
-    virtual void Slot22() = 0;  // 22
-    virtual void Slot23() = 0;  // 23
-    virtual void Slot24() = 0;  // 24
-    virtual void Slot25() = 0;  // 25
-    virtual void Slot26() = 0;  // 26
-    virtual void Slot27() = 0;  // 27
-    virtual void Slot28() = 0;  // 28
-    virtual void Slot29() = 0;  // 29
-    virtual void Slot2A() = 0;  // 2A
-    virtual void Slot2B() = 0;  // 2B
-    virtual const TESObjectREFR* AsReference2() const = 0;  // 2C
-};
-
 TESForm* LookupFormByID(std::uint32_t a_formID);
-
 
 namespace BSScript
 {
@@ -195,3 +149,6 @@ public:
     std::uint8_t unk000[0x210];  // 000
     BSScript::IVirtualMachine* impl;  // 210
 };
+
+// g_text_1992270: GUESS(low) STANDIN
+extern const char g_text_1992270[];

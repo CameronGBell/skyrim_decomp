@@ -1,13 +1,15 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky, Sky::sub_1403B6250, Sky::extLightingOverride, Sky::skyColorUnknown, Sky::skyColorSunlight, Sky::skyColorSun, Sky::skyColorSkyStatics, BGSLightingTemplate, TESObjectCELL, TES, NiColor, GetSky: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sky, Sky::sub_1403B6250, Sky::extLightingOverride, Sky::skyColorUnknown, Sky::skyColorSunlight, Sky::skyColorSun, Sky::skyColorSkyStatics, BGSLightingTemplate, TESObjectCELL, NiColor, GetSky: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES: GUESS(low); through bsmain/TES.h
 // TES::interiorCell, NiColor::red, NiColor::green, NiColor::blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_tes, Function295690, Function295610, Function2957a0, Function295800, Function2bbf30, Function2bbe40, Function2bc1b0, Function2bc240, unk00, unk30, unkC0, unkE4: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsmain/TES.h"
 
 struct NiColor
 {
@@ -34,12 +36,6 @@ public:
     void Function2bc240(NiColor& a_out);
 };
 
-class TES
-{
-public:
-    std::uint8_t unk00[0xc0];
-    TESObjectCELL* interiorCell;  // C0
-};
 static_assert(offsetof(TES, interiorCell) == 0xc0, "TES interiorCell offset");
 
 extern TES* g_tes;

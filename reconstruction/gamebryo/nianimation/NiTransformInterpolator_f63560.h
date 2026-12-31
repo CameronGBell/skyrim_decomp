@@ -6,7 +6,8 @@
 // Adapted bodies: none
 // NiTransformInterpolator: CRASHLOGGER_PDB(59818@2026.10.24); class name from the map entries covering this address range
 // NiTransformInterpolator::IsEqual: OBSERVED; the comparator bound the target symbol ?IsEqual@NiTransformInterpolator@@UEAA_NPEAVNiObject@@@Z to this declaration
-// NiQuatTransform, NiPoint3, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuatTransform, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // translation, rotation, scale, value, data: GUESS(low); members named for the measured accesses: transform at 0x18, key data at 0x38
 // IsEqualInterpolatorBase: GUESS(low); the base IsEqual body this override calls with itself and the compared object; declared here because the base header is outside this unit's edit scope
 #pragma once
@@ -14,13 +15,8 @@
 #include <cstdint>
 #include <cstddef>
 #include "NiKeyBasedInterpolator.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "point size");
 
 struct NiQuaternion

@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing, community declarations and the executable's run-time type information).
 // Code origin: original reconstruction; existing Transition preserved.
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x75e4a0 Transition
@@ -11,10 +11,14 @@
 // CI hash: 0x11d67b0 ?Function11d67b0@ActorState@P2073@@QEAAMXZ
 // 0x11d6c80 P2073::ActorState::Function11d6c80
 // CI hash: 0x11d6c80 ?Function11d6c80@ActorState@P2073@@QEAAMM@Z
+// 0x1226ed0 P2073::ActorState::Function1226ed0
 // Unk120f780::Function120f780, FloatScale120f780: GUESS(low); the accepted declarations in
 // unmapped/leaves/Unk120f780_120f780.h, called with the out block the state query fills
 #include "ActorState.h"
 #include "../../unmapped/leaves/Unk120f780_120f780.h"
+#include "../../unmapped/leaves/Unk120eb60_120eb60.h"
+#include "../../unmapped/leaves/Unk12442c0_12442c0.h"
+#include <cmath>
 namespace P2073 {
 // Zeroes the ten-float out block the query starts from.
 ActorState::Unknown08Arg::Unknown08Arg()
@@ -82,4 +86,33 @@ float ActorState::Function11d6c80(float a_val) {
     }
     return 0.0f;
 }
+void ActorState::Function1226ed0(ActorStateFactorSource* a_source, ActorStateFlagSource* a_flag, ActorStateContext* a_context, float* a_out5, float* a_out6, float* a_out7)
+{
+    Unknown08Arg arg;
+    arg.unk28 = 0.0f;
+    Unknown08(&arg);
+    const float scale = Unknown05();
+    if (scale > arg.values[5]) {
+        *a_out5 = a_source->Function10() * scale;
+        *a_out6 = a_source->Function18() * scale;
+    } else {
+        *a_out5 = Function11d6c80(a_source->Function10());
+        *a_out6 = Function11d6c80(a_source->Function18());
+    }
+    const bool positive = reinterpret_cast<Unk120eb60*>(&arg)->Function120eb60();
+    const bool flag = a_flag != nullptr && a_flag->Function08()->Function12442c0();
+    float limit;
+    if (5.0f > a_context->unk0C || (flag && positive)) {
+        limit = arg.values[9];
+    } else {
+        limit = arg.unk28;
+    }
+    const float magnitude = fabsf(Unknown06());
+    if (magnitude > limit) {
+        *a_out7 = a_source->Function20() * magnitude;
+    } else {
+        *a_out7 = a_source->Function20() * limit;
+    }
+}
+
 }

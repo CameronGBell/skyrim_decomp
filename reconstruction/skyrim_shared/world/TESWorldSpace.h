@@ -1,11 +1,11 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: reconstruction from the pinned image with names and declarations as labelled in this unit.
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, executable RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
-// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // TESWorldSpace, IsFormTypeChild, GetFormEditorID, SetFormEditorID, FindInFileFast, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCellByPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 20504, no declaration in either community header
-// BaseFormComponent, TESForm, TESFile, TESObjectCELL, BSString, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent, TESForm, TESFile, TESObjectCELL, BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Seek, GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RVAs 0x1cd860, 0x1cd7d0.
 // GetOffsetData: GUESS(low); RVA 0x313020, the per-file offset record of a world space; a field at 0x18 is a file offset.
 // OffsetData: GUESS(low); what GetOffsetData returns, only the file offset is read.
@@ -16,21 +16,18 @@
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
 // TESWorldSpace::IsParentForm, TESForm::IsParentForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 34 of TESForm
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPoint3::x, NiPoint3::y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectCELL;
 
 // Empty text of a BSString (global in the image).
 extern const char kEmptyString[];
 
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiPoint3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "layout");
 
 struct OffsetData {

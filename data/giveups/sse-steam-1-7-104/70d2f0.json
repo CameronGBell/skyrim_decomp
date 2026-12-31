@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x70d2f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "2 forms: with and without raw pointers for the two lookups"
+      ],
+      "still_differs": "more saved registers, the order of the locals and the later branches; about 52% of the instructions",
+      "suspected_cause": "not known",
+      "best_similarity": 48.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

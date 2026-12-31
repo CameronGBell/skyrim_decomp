@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1486700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "the register that holds the end of the text's heap block in one comparison",
+      "suspected_cause": "unknown",
+      "best_similarity": 97,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "16 forms: locals for this, the text, the target pointer, the holder and the count"
+      ],
+      "still_differs": "this and the text pointer have each other's register; about 18% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x145ea30",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a constructor of a job with two bases, with the operation number written into a made record"
+      ],
+      "still_differs": "eh-funclet-extent for the second cleanup handler",
+      "suspected_cause": "a further cleanup handler of the original that no table names",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2daa80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "NiPoint3 copy constructor versus copy assignment",
+        "several NiBound copy constructor shapes",
+        "counted pointer returned by value from the next helper",
+        "best length declared before the bound"
+      ],
+      "still_differs": "The counted pointer of the loop sits in a different frame slot, the bound radius is copied through a float register, and a few registers and the reference increment order differ.",
+      "suspected_cause": "A frame slot residue with no known lever, plus register scheduling.",
+      "best_similarity": 91.93,
+      "similarity_basis": "similar bytes of the best align 467/508",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2daa80.cpp"
+      }
+    }
+  ]
+}

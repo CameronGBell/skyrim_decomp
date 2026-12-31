@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aa9fb613c544c29756c5f54fca6fcc4360936afcb731f31a602169eb1f2fc1da.json",
+  "versions": [
+    {
+      "sha256": "aa9fb613c544c29756c5f54fca6fcc4360936afcb731f31a602169eb1f2fc1da",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functiond89860@@YAXAEBUGASFnCall_d89860@@@Z",
+        "__security_cookie",
+        "?Arg@GASFnCall_d89860@@QEBAPEBVGASValue_d89860@@I@Z",
+        "?ToStringImpl@GASValue_d89860@@QEBA?AVASString_d89860@@PEAXH_N@Z",
+        "?GetLength@ASString_d89860@@QEBAIXZ",
+        "?DecodeUTF8_d89860@@YAXPEA_WPEBD_K@Z",
+        "?ReplaceText@DocView_d89860@@QEAA_KPEB_W_K11@Z",
+        "?g_globalHeap_d89860@@3PEAVMemoryHeap_d89860@@EA",
+        "?SetCursorPos@EditorKit_d89860@@QEAAX_K_N@Z",
+        "?SetParagraphFormat@DocView_d89860@@QEAAXPEBX_K1@Z",
+        "?SetTextFormat@DocView_d89860@@QEAAXPEBX_K1@Z",
+        "?ReleaseNode@ASStringNode_d89860@@QEAAXXZ",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

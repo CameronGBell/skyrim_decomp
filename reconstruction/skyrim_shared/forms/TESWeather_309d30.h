@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; permitted sibling game code and names from the 2013 linker map symbol file through the included shared headers; sibling source fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; permitted sibling game code and names from the 2013 linker map symbol file through the included shared headers; sibling source fnv_decomp, cited for a resemblance only; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; TESWeather::ClearData follows the merged unit for 0x309420, the array follows the merged BSTArray.h; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:163 resembles BSTArray::Clear (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_d_o2.cpp:327 resembles TESWeather::ClearData (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesweather.cpp:339 (similar body: TESWeather::~TESWeather; this body follows the image listing)
 // TESForm, BaseFormComponent, TESTexture: from TESFaction_3b6190.h and the headers it includes; all labelled there

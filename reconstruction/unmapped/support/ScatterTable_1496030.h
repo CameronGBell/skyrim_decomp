@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
 // SetAtImpl, NoOpPreviousValueFunctor, GenerateCRC, CRC: SYMBOLS(fo4-pdb) STANDIN
-// ScatterTable_1496030, ScatterTableTraits_1496030, Entry_1496030, NoOpPreviousValueFunctor_1496030, GenerateCRC_1496030, CRC_1496030, FixedString_1496030, Grow, pSentinel, unk18, pTable, Key, pNext, pData, Value: GUESS(low)
+// ScatterTable_1496030, ScatterTableTraits_1496030, Entry_1496030, NoOpPreviousValueFunctor_1496030, GenerateCRC_1496030, CRC_1496030, FixedString_1496030, Grow, pSentinel, pHeap, ScrapHeap, pTable, Key, pNext, pData, Value: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
@@ -13,6 +13,8 @@
 #include <cstdint>
 #include <cstring>
 #include <new>
+
+class ScrapHeap;  // the heap that the table has its block from
 
 struct FixedString_1496030
 {
@@ -64,6 +66,6 @@ struct ScatterTable_1496030 : public BSTScatterTableKernel<ScatterTableTraits_14
     void Grow();
 
     Entry_1496030* pSentinel;
-    std::uint64_t unk18;
+    ScrapHeap* pHeap;
     Entry_1496030* pTable;
 };

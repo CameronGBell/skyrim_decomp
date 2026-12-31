@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverSearchResult, CombatTargetLocation, CombatTargetLocationSearchResult, DiveBombSpeedController, CombatDisableActionController, CombatApproachTargetSpeedController, CombatPathSpeedController: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // CombatObject: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view without the slots past the destructor
-// CombatTargetLocationSearch, search, ans, angle, V, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24); the members of the two location classes' layouts
-// x, y, z, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// CombatTargetLocationSearch, search, ans, angle, V: CRASHLOGGER_PDB(59818@2026.10.24); the members of the two location classes' layouts
+// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the empty start. That the four-byte members are handles, and to what, is a guess
 // unk10, unk14, unk18, unk24, unk28, a_size: GUESS(low)
 #pragma once
@@ -15,6 +16,7 @@
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The base of the combat objects; its slots past the destructor are not declared here.
 class CombatObject : public NiRefObject
@@ -61,21 +63,6 @@ public:
     NiPointer<NiRefObject> unk18;  // 18
 };
 static_assert(sizeof(CombatCoverSearchResult) == 0x20, "the allocation size the creator requests");
-
-// A position whose coordinates start at zero.
-struct NiPoint3
-{
-    NiPoint3() :
-        x(0.0f),
-        y(0.0f),
-        z(0.0f)
-    {
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 class CombatTargetLocation : public CombatObject
 {

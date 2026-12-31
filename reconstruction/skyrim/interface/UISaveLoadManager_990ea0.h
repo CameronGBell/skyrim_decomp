@@ -10,56 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-
-    const char* stringData;
-};
-
-enum class UI_MESSAGE_TYPE : std::uint32_t
-{
-    kUpdate = 0,
-};
-
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();
-
-    std::uint64_t field08;
-};
-
-class BSUIMessageData : public IUIMessageData
-{
-public:
-    union Data
-    {
-        bool b;
-        std::uint32_t u;
-        float f;
-        void* p;
-    };
-
-    // 10
-    void* str;
-    // 18
-    BSFixedString fixedStr;
-    // 20
-    Data data;
-};
-static_assert(0x28 == sizeof(BSUIMessageData), "string message payload size");
-
-class UIMessageQueue
-{
-public:
-    void AddMessage(const BSFixedString& targetMenu, UI_MESSAGE_TYPE type, IUIMessageData* payload);
-};
-
-// Makes an empty message payload of the type registered under typeName.
-IUIMessageData* CreateMessageData(const BSFixedString& typeName);
+#include "BSUIMessageData_98e450.h"
 
 extern UIMessageQueue* g_uiMessageQueue21a05c0;
 extern BSFixedString g_messageDataName3258b70;
@@ -77,5 +28,3 @@ public:
     // 48
     BSFixedString ownerMenu;
 };
-
-extern UISaveLoadManager* g_uiSaveLoadManager31e0140;

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29a9c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "took the layout from a merged location header",
+        "used nested ifs for the boss loop",
+        "used an elapsed hours subtraction for the early return",
+        "brace initialised the record with two zeros"
+      ],
+      "still_differs": "The hours and the cleared count swap registers, the entry address is formed in a different way, and the return value is kept where the target reloads it. The candidate is 501 bytes and the target is 486.",
+      "suspected_cause": "Register allocation and address forming choices with no known source cause.",
+      "best_similarity": 87.65,
+      "similarity_basis": "similar bytes of the best align 426/486",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/29a9c0.cpp"
+      }
+    }
+  ]
+}

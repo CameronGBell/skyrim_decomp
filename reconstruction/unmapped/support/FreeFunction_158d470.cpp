@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x158d470 Function158d470
+// CI hash: 0x158d470 ?Function158d470@@YAPEBDI@Z
 // Adapted bodies: none
 #include "FreeFunction_158d470.h"
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba1490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Native bool and hkBool, references, pointer comparison, nested capacity test and a signed pointer-width index."
+      ],
+      "still_differs": "Two registers are exchanged and the operations are scheduled differently.",
+      "suspected_cause": "The boolean return type helped, but the index type or lifetime of the array may still differ.",
+      "best_similarity": 70.18,
+      "similarity_basis": "80 of 114 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

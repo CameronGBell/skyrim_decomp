@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x138fc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 orders and forms of the subtraction"
+      ],
+      "still_differs": "the order of two loads and four stores; about 14% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared aggregate return, named corners, a reference destination and delayed coordinate updates."
+      ],
+      "still_differs": "36/64. Both horizontal coordinates use different temporaries, and the final vertical difference starts later.",
+      "suspected_cause": "Output aliasing and temporary lifetimes for corner arithmetic.",
+      "best_similarity": 56.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

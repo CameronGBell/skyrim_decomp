@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x128fdb0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form on the merged inline text types"
+      ],
+      "still_differs": "the order of the default and the copy path; about 71% of the instructions",
+      "suspected_cause": "the copy constructors of the three texts",
+      "best_similarity": 29.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

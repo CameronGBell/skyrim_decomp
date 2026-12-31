@@ -1,17 +1,19 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESForm, TESFullName, BaseFormComponent, TESWorldSpace, TESObjectLAND, ExtraDataList: EXE_RTTI
+// TESObjectCELL, TESForm, TESFullName, TESWorldSpace, TESObjectLAND, ExtraDataList: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESFullName::GetFullNameLength, TESForm::formFlags, ExtraDataList::GetByType, ExtraDataType, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::cellFlags, cellLand, waterHeight, references, worldSpace, extraList, IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kIsInteriorCell, kHasWater, kCanTravelFromHere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2c4a60, TESWorldSpace::Function30dba0, TESWorldSpace::Function30dbf0, g_float182481c: GUESS(low)
 // ReferenceSetHeader, head, kind, slotCount, freeCount, ReferenceCount, kNoWaitFlag, landFlags, kExtra03, kExtra07, kExtra08, kExtra56: GUESS(low)
-// Slot01, Slot02, Slot03, unk08, unk10, unk18, unk20, unk24, unk30, unk42, unk60, unk7C, unk88, unk90, unk9C, unkB0: GUESS(low)
+// unk08, unk10, unk18, unk20, unk30, unk42, unk60, unk7C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class BSExtraData;
 
@@ -36,15 +38,6 @@ public:
 static_assert(0x18 == sizeof(ExtraDataList), "three words of extra list state");
 
 // Only the name length slot of the component chain is called here.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-};
-
 class TESFullName : public BaseFormComponent
 {
 public:

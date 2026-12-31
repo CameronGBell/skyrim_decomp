@@ -3,18 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESNPC, TESNPC::GetTextForParsedSubTag: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESFullName, TESRace, BSFixedString, BGSLocalizedStringDL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESFullName, TESRace, BGSLocalizedStringDL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_subTag0, g_subTag1, g_subTag2, g_subTag3, g_subTag4, g_subTag5, g_subTag6, g_subTagRace, g_subTagShortName, g_maleText0, g_femaleText0, g_maleText1, g_femaleText1, g_maleText2, g_femaleText2, g_maleText3, g_femaleText3, g_maleText4, g_femaleText4, g_maleText5, g_femaleText5, g_maleText6, g_femaleText6, fullName, race, shortName, unk00, unkE0, unk160: GUESS(low) STANDIN
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class TESFullName
 {

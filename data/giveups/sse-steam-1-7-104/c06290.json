@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc06290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms on the merged dispatch classes; the corrected motion layout gained most"
+      ],
+      "still_differs": "the exit of the loop, and when the kind is read as a byte; about 20% of the instructions",
+      "suspected_cause": "the shape of the loop",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

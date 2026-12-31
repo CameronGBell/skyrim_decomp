@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a8ab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "used an iterator struct for the body part array",
+        "used stand in bases so the preload part lands at the right offset",
+        "passed the queued handle as a task pointer",
+        "tried an unnatural end spelling that reached the size but was not kept"
+      ],
+      "still_differs": "A saved register goes to home slot 3 where the target uses slot 4, and a scratch register differs inside end. The candidate is 488 bytes and the target is 485.",
+      "suspected_cause": "Home slot choice and register allocation in the iterator end.",
+      "best_similarity": 97.32,
+      "similarity_basis": "similar bytes of the best align 472/485",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1a8ab0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Returning early from the end helper lost ground. Last-owner deletion in the release helper and a typed iterator comparison by const reference tied the best."
+      ],
+      "still_differs": "Test for zero size first in both array bounds, use null for the empty case and recompute the end in the loop. With a named queued task and a raw form cursor this raised the score from 447 to 473. All 122 instructions line up. Only the save and restore of one register differ, along with its unwind entry.",
+      "suspected_cause": "The compiler uses the third incoming home slot where the target uses the fourth. The same gap survives both the smart pointer release change and the iterator comparison change. Check stack allocation before revisiting the queue calls.",
+      "best_similarity": 97.53,
+      "similarity_basis": "473/485 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1a8ab0-tes-register-homes.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfe3610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 32 variants: lock, add, read and by-reference forms"
+      ],
+      "still_differs": "Only the home slot layout: the target leaves the first slot free for a saved register. Best: 394 of 394 bytes long, no usable score (unwind-info-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried direct queue growth, aggregate placement and copying a named entry. Tested 83 additional variants."
+      ],
+      "still_differs": "The size agrees but the unwind layout and local placement differ.",
+      "suspected_cause": "The lock guard and allocation temporary appear to have different lifetimes.",
+      "best_similarity": 93.91,
+      "similarity_basis": "370 of 394 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

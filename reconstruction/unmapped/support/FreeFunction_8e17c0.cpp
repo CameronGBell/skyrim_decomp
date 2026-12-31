@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (derived from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x8e17c0 Function8e17c0
+// 0x8e16b0 Function8e16b0
 // Adapted bodies: none
 #include "FreeFunction_8e17c0.h"
 
@@ -19,5 +20,18 @@ void Function8e17c0(Owner_8e17c0* self)
         }
     } else if (!CheckPath_8e17c0(&self->sub50, &self->sub18)) {
         self->state48 = 4u;
+    }
+}
+
+// Updates the state in the way that belongs to the kind of path; other kinds have nothing to update.
+void Function8e16b0(Owner_8e17c0* self)
+{
+    switch (self->kind4C) {
+    case kPathOf8e17c0:
+        Function8e17c0(self);
+        break;
+    case kPathOf8e18b0:
+        Function8e18b0(self);
+        break;
     }
 }

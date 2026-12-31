@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionc41680, Function110b450, Function110b740, Function110b9d0, Functionc41730, Functionc16d70, Functionc263a0, JobQueuec41680::Functionbf9980, BeginTimer, EndTimer: GUESS(low); placeholder names, and helper names that say what the helper does
 // Jobc41680, JobQueuec41680, Thread110b450, Job110b450, Job110b740, Solver110b740, Job110b9d0, JobOwner110b9d0, StepWorld110b450: STANDIN GUESS(low); partial views, only what the code reads is declared
-// hkpSolverInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only its size is declared
+// hkpSolverInfo: declared and labelled in hkpSolverInfo_10d9d10.h
 // solverInfo: CRASHLOGGER_PDB(59818@2026.10.24); the PDB layout of hkpWorld places it at 0x2C0, inside dynamicsStepInfo
 // hkpWorld, hkTimerBeginList, hkTimerSplitList, hkTimerEndList: from hkpWorld_b5a190.h, labelled there
 // D942F0Island: GUESS(low); the merged stand-in of Globals_110b970.h
@@ -18,6 +18,7 @@
 
 #include "Globals_110b970.h"
 #include "hkpWorld_b5a190.h"
+#include "hkpSolverInfo_10d9d10.h"
 
 extern const char g_timerEnd19c09c0[];
 extern const char g_timerList19f5970[];
@@ -50,12 +51,6 @@ public:
     // callee at 0xbf9980; a guess: marks a_done as finished and writes the next job to a_next
     std::int32_t Functionbf9980(const Jobc41680* a_done, Jobc41680* a_next, std::uint32_t a_mode);
 };
-
-struct hkpSolverInfo
-{
-    std::uint8_t unk00[0x130];  // 000
-};
-static_assert(sizeof(hkpSolverInfo) == 0x130, "hkpSolverInfo size");
 
 // hkpWorld up to the solver settings of the current step.
 class StepWorld110b450 : public hkpWorld

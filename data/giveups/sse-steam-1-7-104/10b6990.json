@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10b6990",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the prototype of 0x10ed6c0 that main has"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the prototype of GetChainInfo at 0x10ed6c0 on main does not fit this call and has to be corrected with its users",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

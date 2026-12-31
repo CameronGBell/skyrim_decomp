@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11853b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Moved the page map into the segment and reloaded page size at commit."
+      ],
+      "still_differs": "Compiled output differs in the map position and page address expressions.",
+      "suspected_cause": "The order of the index and bitmap calculations affects register reuse.",
+      "best_similarity": 86.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

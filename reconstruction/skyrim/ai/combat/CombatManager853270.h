@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers; a community address name).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers; a community address name; through bscore/BSReadWriteLock.h; through skyrim/ai/combat/CombatGroup8195c0.h; through skyrim/ai/combat/CombatScatterTable853270.h).
 // Code origin: declarations adapted from the cited sibling; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141080000_5_f4.cpp:704
@@ -7,9 +7,10 @@
 // ActorHandle853270, CreateHandle, handle, a_actor, a_out: GUESS(low) STANDIN; the handle constructor follows the cited sibling
 // unk00: GUESS(low)
 // gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the 32-bit null reference handle at RVA 0x219e55c, id 400312; the name there is gNullHandle_*, as in skyrim_shared/world/BGSLocation.h
-// CombatActor8195c0: declared in skyrim/ai/combat/CombatGroup8195c0.h; BSHandleRefObject: declared in skyrim_shared/refs/BSPointerHandleLookup.h
-// CombatScatterTable853270: declared in skyrim/ai/combat/CombatScatterTable853270.h
-// BSReadWriteLock, BSWriteLockGuard: declared in bscore/BSReadWriteLock.h
+// Remove, CombatScatterTable853270: from skyrim/ai/combat/CombatScatterTable853270.h, labelled there
+// CombatActor8195c0: from skyrim/ai/combat/CombatGroup8195c0.h, labelled there
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// created: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

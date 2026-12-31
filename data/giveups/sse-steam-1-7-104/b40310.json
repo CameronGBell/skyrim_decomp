@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb40310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Child count captured before the bit operation, a word pointer, destination reference and alternate compiler."
+      ],
+      "still_differs": "Loop counter allocation differs in the enabled child mask update.",
+      "suspected_cause": "The original mask access helper and count lifetime are uncertain.",
+      "best_similarity": 61.11,
+      "similarity_basis": "55 of 90 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d3460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "member by member copy of the viewport",
+        "order of the arguments"
+      ],
+      "still_differs": "same length; only the order in which number arguments are set up, 12 instructions",
+      "suspected_cause": "guess: the arguments come from another expression",
+      "best_similarity": 44.61,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

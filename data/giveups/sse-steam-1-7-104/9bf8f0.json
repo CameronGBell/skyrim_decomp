@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "11 forms of the node and of the insertion"
+      ],
+      "still_differs": "the slots of the exception state; when the next pointer is stored",
+      "suspected_cause": "another form of the node's constructor",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

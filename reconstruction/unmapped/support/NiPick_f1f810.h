@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiPick, NiPick::NiPick: CRASHLOGGER_PDB(59818@2026.10.24)
 // PickTargetObject, PickTargetPtr, PickResultsBase, PickResults, ReservePickArray, AllocPickEntries, DeleteThis, Reset, refCount, unk0C, ptr, entries, maxSize, size, freeIdx, growBy, validEntries, unk1C, field00, field08, field0C, field10, field11, unk12, target, results, field40, flag48, flag49, flag4A, flag4B, unk4C: GUESS(low)
+// NiPick::AddRecord_f22f60, NiPickRecord_f22000, a_object: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,9 +102,13 @@ public:
 static_assert(offsetof(PickResults, validEntries) == 0x18, "PickResults::validEntries offset");
 static_assert(sizeof(PickResults) == 0x20, "PickResults size");
 
+class NiAVObject;
+struct NiPickRecord_f22000;
+
 class NiPick
 {
 public:
+    NiPickRecord_f22000* AddRecord_f22f60(NiAVObject* a_object);  // callee at 0xf22f60
     NiPick(std::uint32_t arraySize, std::uint32_t growBy);  // compared: 0xf1f810
 
     void* field00;

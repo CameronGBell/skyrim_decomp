@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb7a540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "size locals, helpers, array forms"
+      ],
+      "still_differs": "the table is read a step too early",
+      "suspected_cause": "the constructor of the array",
+      "best_similarity": 98.48,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

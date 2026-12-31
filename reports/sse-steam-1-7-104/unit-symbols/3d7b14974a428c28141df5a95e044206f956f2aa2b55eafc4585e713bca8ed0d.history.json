@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d7b14974a428c28141df5a95e044206f956f2aa2b55eafc4585e713bca8ed0d.json",
+  "versions": [
+    {
+      "sha256": "3d7b14974a428c28141df5a95e044206f956f2aa2b55eafc4585e713bca8ed0d",
+      "base": null,
+      "added": [
+        "??_GBGSAnimSoundStateManager@@UEAAPEAXI@Z",
+        "??1BGSAnimSoundStateManager@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "__std_terminate"
+      ]
+    }
+  ]
+}

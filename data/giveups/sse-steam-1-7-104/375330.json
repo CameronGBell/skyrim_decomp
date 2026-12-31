@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "one try with the texts as external arrays"
+      ],
+      "still_differs": "the draft prepares both state texts before the loop, the original only one of them",
+      "suspected_cause": "not known",
+      "best_similarity": 77.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

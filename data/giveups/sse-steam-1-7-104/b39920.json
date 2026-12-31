@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb39920",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain vectors and vector objects",
+        "both orders of the plane distances, three forms of the interpolation (best: 42 percent)",
+        "fast floating point flags: no change"
+      ],
+      "still_differs": "register choice and order in the loop over the planes",
+      "suspected_cause": "unknown shape of the distance and interpolation helpers",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

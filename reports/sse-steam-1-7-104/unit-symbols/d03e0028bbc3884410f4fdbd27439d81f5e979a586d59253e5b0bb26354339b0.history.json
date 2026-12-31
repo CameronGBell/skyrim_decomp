@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d03e0028bbc3884410f4fdbd27439d81f5e979a586d59253e5b0bb26354339b0.json",
+  "versions": [
+    {
+      "sha256": "d03e0028bbc3884410f4fdbd27439d81f5e979a586d59253e5b0bb26354339b0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CalculateCurrentVendorFaction@Actor@@QEAAXXZ",
+        "?g_clock324430c@@3MA",
+        "?g_neverTime17f4248@@3MB",
+        "?g_vendorFactionInterval20b6800@@3MA",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?GetFactionChanges@ExtraDataList@@QEAAPEAVExtraFactionChanges@@XZ",
+        "?Function1dc190@FactionArray@@QEAAXAEAV?$BSTArray@UFACTION_RANK@@VBSTArrayHeapAllocator@@@@0@Z",
+        "?Function1dc3e0@FactionArray@@QEAAXAEAV?$BSTArray@UFACTION_RANK@@VBSTArrayHeapAllocator@@@@@Z",
+        "?g_hour3244174@@3MA",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "?IsAtLocation@PackageLocation@@QEAA_NPEAVActor@@I@Z",
+        "?Release@FactionArray@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1FactionArray@@QEAA@XZ"
+      ]
+    }
+  ]
+}

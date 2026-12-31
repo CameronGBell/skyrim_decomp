@@ -2,7 +2,7 @@
 // Code origin: declarations only; the slot counts are those of the classes' virtual tables
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FxDelegateHandler, IMenu: EXE_RTTI; the counting base classes of FxDelegateHandler are left out, a partial view that keeps their count
-// IMenu::PreDisplay, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, IMenu::fxDelegate, UI_MENU_FLAGS, kUsesCursor, FxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IMenu::PreDisplay, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, IMenu::fxDelegate, UI_MENU_FLAGS, kAlwaysOpen, kUsesCursor, kRequiresUpdate, kAllowSaving, kCustomRendering, kAssignCursorToRenderer, FxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateHandler::_refCount, unk0C, unk19, unk1A, unk24, Unk_01 to Unk_08: GUESS(low); unnamed slots and members no code here uses
 // GPtr, GFxMovieView: from bsscaleform/GFxMovieView_907130.h; labelled there
 #pragma once
@@ -16,7 +16,12 @@ class FxDelegate;
 
 enum UI_MENU_FLAGS : std::uint32_t
 {
-    kUsesCursor = 1u << 2
+    kAlwaysOpen = 1u << 1,
+    kUsesCursor = 1u << 2,
+    kRequiresUpdate = 1u << 8,
+    kAllowSaving = 1u << 11,
+    kCustomRendering = 1u << 15,
+    kAssignCursorToRenderer = 1u << 16
 };
 
 // Partial view: the base class GRefCountBase is left out.
@@ -35,6 +40,8 @@ static_assert(sizeof(FxDelegateHandler) == 0x10, "FxDelegateHandler size");
 class IMenu : public FxDelegateHandler
 {
 public:
+    IMenu();  // callee at 0x116ed40
+
     virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06();
     virtual void PreDisplay();  // 07
     virtual void Unk_08();

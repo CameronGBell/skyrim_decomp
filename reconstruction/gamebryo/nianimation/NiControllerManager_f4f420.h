@@ -4,12 +4,13 @@
 // NiControllerManager, NiTimeController: EXE_RTTI
 // NiControllerManager, NiTimeController, NiStream, NiObject, NiControllerSequence, LinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerManager::LinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddSequence, SequenceArray, SetSize, ReadLinkCount, ResolveLinkID, BSFixedString, g_fixedString331d820, sequences, timeControllerBytes, unk00: GUESS(low)
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddSequence, SequenceArray, SetSize, ReadLinkCount, ResolveLinkID, g_fixedString331d820, sequences, timeControllerBytes, unk00: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiStream;
 
@@ -22,12 +23,6 @@ public:
 
 class NiControllerSequence : public NiObject
 {
-};
-
-class BSFixedString
-{
-public:
-    const char* _data;
 };
 
 extern BSFixedString g_fixedString331d820;

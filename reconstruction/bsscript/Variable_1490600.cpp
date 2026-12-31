@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources).
-// Code origin: original reconstruction; names as labelled in the headers.
+// Code origin: original reconstruction; names as labelled in the headers; 0x17c0450 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1490600 BSScript::Variable::GetString
@@ -8,7 +8,10 @@
 // CI hash: 0x1490780 ?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ
 // 0x14909a0 BSScript::Variable::GetArray
 // CI hash: 0x14909a0 ?GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ
-// Adapted bodies: through the included headers TypeInfo::GetUnmangledRawType, IsArray, IsLiteralArray, IsObject and IsString (src/RE/T/TypeInfo.cpp:91 to :154); a BSTSmartPointer constructor (include/RE/B/BSTSmartPointer.h:59) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
+// 0x17c0450 `BSScript::Variable::GetObject'::`2'::`dynamic atexit destructor for 'none''
+// CI hash: 0x17c0450 ??__Fnone@?1??GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ@YAXXZ
+// Adapted bodies: through the included headers TypeInfo::GetUnmangledRawType, IsArray, IsLiteralArray, IsObject and IsString (src/RE/T/TypeInfo.cpp:91 to :154); a BSTSmartPointer constructor (include/RE/B/BSTSmartPointer.h:59) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT). 0x17c0450 is the atexit destructor of the static `none` in Variable::GetObject (0x1490780), the body in the merged bsscript/Variable_1490600.cpp, unchanged.
+// none: GUESS(low)
 #include "Variable_1490600.h"
 
 namespace BSScript

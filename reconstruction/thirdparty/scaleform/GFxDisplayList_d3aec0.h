@@ -79,6 +79,7 @@ public:
 class GFxDisplayList
 {
 public:
+    ~GFxDisplayList();
     void MarkCharactersCreatedAfter(std::uint32_t a_frame);
     void ReplaceCharacterAt(std::size_t a_index, DisplayCharacter_d3aec0* a_character);
 

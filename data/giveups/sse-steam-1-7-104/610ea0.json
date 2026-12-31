@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x610ea0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct string construction with default construction and assignment, then used a copy constructor."
+      ],
+      "still_differs": "The pooled string search matches well. The callback and buffer release keep the saved text live over different scopes.",
+      "suspected_cause": "The notification helper may take ownership of the copied text in a separate object.",
+      "best_similarity": 55.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

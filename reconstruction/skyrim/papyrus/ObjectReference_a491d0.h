@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the functor shape and the smart pointer follow the merged skyrim/papyrus/ObjectReference_a484c0.h, the script machine the merged skyrim/papyrus/Quest_a5fd00.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_e_f4.cpp:59 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141400000_f_o2.cpp:326 resembles SetMotionTypeFunctor::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSTSmartPointer and the constructor of SkyrimScript::DelayFunctor, after the merged skyrim/papyrus/ObjectReference_a484c0.h; the functor constructor has the shape of ResetFunctor there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::ObjectReference::SetMotionType, SkyrimVM::QueuePostRenderCall, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -26,35 +29,7 @@
 #include "bscore/MemoryManager.h"
 #include "bsscript/NativeFunctionBase.h"
 #include "gamebryo/nimain/NiPointer.h"
-
-// An intrusive reference-counting pointer: it takes a reference on construction and deletes the object when it drops the last one.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Adopts a_ptr and takes a reference on it.
-    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (ptr) {
-            // the count is shared across threads
-            _InterlockedIncrement(&ptr->refCount);
-        }
-    }
-
-    // Drops the reference and deletes the object when it was the last one.
-    ~BSTSmartPointer()
-    {
-        T* const old = ptr;
-        if (old) {
-            // the count is shared across threads
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-    }
-
-    T* ptr;  // 00
-};
+#include "BSTSmartPointer_a31e60.h"
 
 // Script log severities.
 enum class Severity : std::uint32_t

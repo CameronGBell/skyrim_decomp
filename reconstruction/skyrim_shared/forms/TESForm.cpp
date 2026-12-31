@@ -1,5 +1,6 @@
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from local listings of the pinned image
-// with types from the header beside this file.
+// with types from the headers beside this file.
+// Code origin: drafted from listings of the pinned image with the labelled community declarations.
 // 0x1e36b0 TESForm::ClearData
 // 0x2e4ac0 TESForm::IsPersistent
 // 0x1e6010 TESForm::IsTemporaryFormID
@@ -8,8 +9,17 @@
 // 0x1f3560 TESForm::GetGoldValue
 // 0x1e5770 TESForm::LoadGame
 #include "TESForm.h"
+#include "BGSLoadFormBuffer_1e5770.h"
+#include "BGSSaveFormBuffer_1e5700.h"
+#include "ExtraDataList_1e1fd0.h"
+#include "MagicItem_1f3560.h"
+#include "TESDataHandler_1e6010.h"
 
+#include <cstddef>
 #include <typeinfo>
+
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 
 TESDataHandler* TESDataHandler::singleton;
 

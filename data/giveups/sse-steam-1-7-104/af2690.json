@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaf2690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other orders and event forms"
+      ],
+      "still_differs": "the number of the event is read at another place",
+      "suspected_cause": "the constructor of the event",
+      "best_similarity": 96.19,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the event number and its test"
+      ],
+      "still_differs": "the place of the widening; the order of the first instructions",
+      "suspected_cause": "another type of the event number",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

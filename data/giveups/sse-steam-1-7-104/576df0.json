@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x576df0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early returns",
+        "one result variable with nested conditions"
+      ],
+      "still_differs": "branch layout of the comparison of two entries",
+      "suspected_cause": "other nesting of the comparison",
+      "best_distance": 14.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "some hundred forms of the comparison"
+      ],
+      "still_differs": "one branch is reversed and three choices are moves in the draft; 329 of 334 bytes",
+      "suspected_cause": "other nesting of the comparison",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

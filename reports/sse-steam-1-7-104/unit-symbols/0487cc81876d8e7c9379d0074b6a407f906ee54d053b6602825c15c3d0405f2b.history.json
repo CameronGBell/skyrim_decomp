@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0487cc81876d8e7c9379d0074b6a407f906ee54d053b6602825c15c3d0405f2b.json",
+  "versions": [
+    {
+      "sha256": "0487cc81876d8e7c9379d0074b6a407f906ee54d053b6602825c15c3d0405f2b",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "?Function1228eb0@MovementAgentPathFollowerFlight@@QEAAXAEBMAEAUFlightMovement@@@Z",
+        "?Function11d5f80@ActorState@@QEAAXPEAX_N@Z",
+        "?QApproximateLength@BSBezierCurve@@QEBAMXZ",
+        "?UpdateCurve@MovementAgentPathFollowerFlight@@QEAAXAEBUNiPoint3@@0@Z",
+        "?GetDirection@BSBezierCurve@@QEBAXMAEAUNiPoint3@@@Z",
+        "?Function11d6a50@ActorState@@QEAAMM@Z",
+        "atan2f"
+      ]
+    }
+  ]
+}

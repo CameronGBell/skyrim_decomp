@@ -12,6 +12,6 @@ void Actor::Function6d8710()
     ActorHandle       handle;
     const ActorRefPtr actor(currentProcess->Function726eb0(handle));
     if (actor) {
-        Function6d87a0(actor.get(), false);
+        Function6d87a0(actor.get(), nullptr);
     }
 }

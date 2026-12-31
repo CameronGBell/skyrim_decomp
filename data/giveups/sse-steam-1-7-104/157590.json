@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x157590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the body of the merged 0x159ec0 with a parameter for the delete"
+      ],
+      "still_differs": "three saved registers and the offsets of the thread's data; about 13% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

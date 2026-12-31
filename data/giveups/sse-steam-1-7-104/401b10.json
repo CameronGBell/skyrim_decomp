@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x401b10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "function static with the bound as a parameter",
+        "box declared outside the loop",
+        "nested conditions instead of early continues",
+        "locked box read moved into an inline helper"
+      ],
+      "still_differs": "The bound pointer is kept in a home slot instead of a saved register, so later save offsets and three register names shift.",
+      "suspected_cause": "Register allocation only; none of the tried source shapes moved it.",
+      "best_similarity": 91.48,
+      "similarity_basis": "similar bytes of the best align 419/458",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/401b10.cpp"
+      }
+    }
+  ]
+}

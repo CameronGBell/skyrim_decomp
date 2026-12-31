@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x116fda0 BSScaleformManager::LoadMovie
-// Adapted bodies: BSScaleformManager::LoadMovie from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0)
+// CI hash: 0x116fda0 ?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@GFxMovieView@@M@Z
+// Adapted bodies: BSScaleformManager::LoadMovie and its loading step BSScaleformManager::LoadMovieDef (in the header), both from LoadMovie at momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0)
 #include "BSScaleformManager_116fda0.h"
 
 // The allocation context of the movies.

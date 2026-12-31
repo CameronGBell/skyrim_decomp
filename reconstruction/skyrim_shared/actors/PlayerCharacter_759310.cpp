@@ -8,7 +8,7 @@
 std::uint32_t PlayerCharacter::GetNonViolentCrimeGold759310(const TESFaction* creditor) const
 {
     if (creditor) {
-        CrimeGold759310 gold;
+        CrimeGold759270 gold;
         gold.nonViolent = 0;
         crimeGoldMap.Lookup(creditor, gold);
         return gold.nonViolent;

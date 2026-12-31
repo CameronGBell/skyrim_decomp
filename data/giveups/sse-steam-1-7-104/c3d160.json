@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc3d160",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "30 spellings in 7 rounds"
+      ],
+      "still_differs": "the original chooses between two addresses that are already indexed, the draft branches or keeps another base",
+      "suspected_cause": "an inlined section accessor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Accessors with a cached count and different placements of the selection."
+      ],
+      "still_differs": "The selection is hoisted or expressed as a branch instead of choosing between indexed addresses.",
+      "suspected_cause": "The order of indexing and selection may depend on the accessor shape.",
+      "best_similarity": 31.21,
+      "similarity_basis": "44 of 141 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "accessors and conditions"
+      ],
+      "still_differs": "the target keeps the number for the choice and reads it again for the loop",
+      "suspected_cause": "how the sections are reached",
+      "best_similarity": 31.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,11 +1,9 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
 // Code origin: original reconstruction with names and declarations labelled in the header.
 // 0x9e12d0 SkyrimVM::SendAnimationEventUnregistered
+// CI hash: 0x9e12d0 ?SendAnimationEventUnregistered@SkyrimVM@@QEAAX_KIAEBVBSFixedString@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e12d0.h"
-
-// g_text_1992270: GUESS(low) STANDIN
-extern const char g_text_1992270[];
 
 namespace
 {

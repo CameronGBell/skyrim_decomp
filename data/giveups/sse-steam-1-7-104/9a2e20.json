@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9a2e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used two scoped reference lookups and the shared numeric result setter within a target list walk."
+      ],
+      "still_differs": "Compiled output differs in the target search and reference scope cleanup.",
+      "suspected_cause": "The search may return an index or visitor control code.",
+      "best_similarity": 52.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

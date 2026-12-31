@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance and through the included headers; the 2013 symbol map; the executable's run-time type information; CrashLogger PDB names and layouts; community declarations; the pinned image listing).
+// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance and through the included headers; the 2013 sibling symbol map; the executable's run-time type information; CrashLogger PDB names and layouts; community declarations; the pinned image listing).
 // Code origin: written from the pinned image listing; IndexOf follows hkArraySearch (reconstruction/bshavok/hkArraySearch.h) in open pull request 4148 (commit 45c50e6b17, same contributor, MIT), RemoveAt and CopyElements follow bshavok/hkpPhysicsSystem_b7afa0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAabbPhantom: EXE_RTTI STANDIN; the function is in slot 0x0A of the table of this class
@@ -70,25 +70,25 @@ inline void RemoveAt(hkArray<T>& a_array, std::int32_t a_index)
     }
 }
 
+// Tells every overlap listener, last one first; a place in the list may be empty.
+inline void hkpPhantom::FireCollidableRemoved(hkpCollidable* a_collidable, hkBool a_wasAdded)
+{
+    hkpCollidableRemovedEvent removed;
+    removed.collidable = a_collidable;
+    removed.phantom = this;
+    removed.collidableWasAdded = a_wasAdded;
+    for (std::int32_t i = overlapListeners._size - 1; i >= 0; --i) {
+        if (overlapListeners._data[i]) {
+            overlapListeners._data[i]->collidableRemovedCallback(removed);
+        }
+    }
+}
+
 // A phantom with the shape of a box along the axes.
 class hkpAabbPhantom : public hkpPhantom
 {
 public:
     void RemoveOverlappingCollidable(hkpCollidable* a_collidable) override;  // compared: 0xb4ec60
-
-    // Tells every overlap listener, last one first; a place in the list may be empty.
-    void FireCollidableRemoved(hkpCollidable* a_collidable, hkBool a_wasAdded)
-    {
-        hkpCollidableRemovedEvent removed;
-        removed.collidable = a_collidable;
-        removed.phantom = this;
-        removed.collidableWasAdded = a_wasAdded;
-        for (std::int32_t i = overlapListeners._size - 1; i >= 0; --i) {
-            if (overlapListeners._data[i]) {
-                overlapListeners._data[i]->collidableRemovedCallback(removed);
-            }
-        }
-    }
 
     hkVector4               aabb[2];                 // 0F0, the lower and the upper corner
     hkArray<hkpCollidable*> overlappingCollidables;  // 110

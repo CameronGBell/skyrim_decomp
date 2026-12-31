@@ -16,7 +16,7 @@ void BGSSaveLoadManager::Function624c40(char (&buffer)[0x104], bool a_wideHours)
 {
     PlayerCharacter* player = g_player3230778;
     player->UpdatePlayTime();
-    std::uint64_t total = player->totalPlayTime;
+    std::uint64_t total = player->totalPlayingTime;
     const std::uint64_t hours = total / kMsPerHour;
     total -= hours * kMsPerHour;
     const std::uint64_t minutes = total / kMsPerMinute;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13dfaa0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the library's sort over the merged entry type"
+      ],
+      "still_differs": "the target calls the insertion sort and the heap sort, the draft has them inlined; about 65% of the instructions",
+      "suspected_cause": "the comparison object of the sort",
+      "best_similarity": 35.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

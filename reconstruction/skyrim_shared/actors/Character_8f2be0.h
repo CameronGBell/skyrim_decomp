@@ -1,19 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, Actor::IsAttacking, NiPoint3, Actor::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, Actor::IsAttacking, Actor::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Character, Settings8f2be0, Function8f2be0, Function867ca0, Character::Function6c8000, Actor::Function6cb980, Actor::Function6aef60, Character::location, Character::unk08, Actor::unk08, Actor::unk60, Actor::location, Settings8f2be0::unk00, Settings8f2be0::base, Settings8f2be0::first, Settings8f2be0::second, Settings8f2be0::third, g_20a1798: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct Settings8f2be0
 {

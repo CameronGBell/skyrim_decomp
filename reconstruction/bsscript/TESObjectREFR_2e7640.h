@@ -1,17 +1,22 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, NiAVObject: EXE_RTTI
+// NiAVObject: EXE_RTTI
 // NiAVObject::LookupBoneNodeByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2e7640, NiAVObject::flagsF4, NiAVObject::SetBitZero, NiAVObject::unk00, FixedStrings2e7640, FixedStrings2e7640::Instance1544f0, FixedStrings2e7640::unk000, FixedStrings2e7640::unk220, FixedStrings2e7640::unk258, root, enable, strings, bone, set: GUESS(low)
+// NiAVObject::flagsF4, NiAVObject::SetBitZero, NiAVObject::unk00, FixedStrings2e7640, FixedStrings2e7640::Instance1544f0, FixedStrings2e7640::unk000, FixedStrings2e7640::unk220, FixedStrings2e7640::unk258, root, enable, bone, set: GUESS(low)
+// TESObjectREFR::Function2e7640: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-struct BSFixedString
+class BSFixedString
 {
+public:
     const char* data;
 };
 
@@ -52,10 +57,3 @@ public:
     BSFixedString unk258;
 };
 static_assert(0x258 == offsetof(FixedStrings2e7640, unk258), "second name offset");
-
-class TESObjectREFR
-{
-public:
-    // Sets bit 0 of the flag word on two named nodes below root: to enable on the first and to its inverse on the second.
-    void Function2e7640(NiAVObject* root, bool enable);
-};

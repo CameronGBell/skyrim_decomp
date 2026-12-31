@@ -5,26 +5,17 @@
 // BoxScatterTable, BoxTableStorage, BoxScatterTable::~BoxScatterTable, DestroyEntries, Free, Release, storage, pSentinel, pTable, a_table, a_block, a_key, a_value, entry, left, unk18: GUESS(low)
 // Traits9b7100, Traits9cae60, Traits14c7580, Traits14c7680, Discard: GUESS(low)
 // Box14c7580, Box14c7580::~Box14c7580, refCount, unk04, unk08: GUESS(low) STANDIN; what the box holds is not known beyond its size and its clean-up
-// BSFixedString, BSFixedString::~BSFixedString: GUESS(medium) STANDIN; the string release at 0xeb1100, as in the merged unit bsinput/ButtonEvent_7b1690.h
-// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // BSTScatterTableKernel, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, BoxPointer, Box9b7330, Box9cafb0, Box14c7830, MemoryManager: from the headers used below, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
 #include "../../bscore/BoxPointer_42a650.h"
 #include "../../bscore/MemoryManager.h"
-
-// A shared string.
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
 
 // The block of entries a table owns.
 template <class EntryType>

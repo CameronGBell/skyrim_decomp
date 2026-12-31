@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; 2013 map symbol names, CrashLogger PDB names and community declarations, partly through the included headers; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling resemblance only, the executable's run-time type information; 2013 map symbol names, CrashLogger PDB names and community declarations, partly through the included headers; the pinned image listing).
 // Code origin: written from the pinned image listing; no other unit was followed for the two functions, and the shared collision stand-ins come through the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

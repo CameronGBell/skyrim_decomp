@@ -1,32 +1,11 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x12ebfa0 Function12ebfa0
+// Source exposure: mixed (the pinned image listing and its run-time type information; community and sibling declarations through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x12ebfa0 BSPlatform::BSMarketplaceImage::~BSMarketplaceImage (deleting)
+// CI hash: 0x12ebfa0 ??_GBSMarketplaceImage@BSPlatform@@UEAAPEAXI@Z
 // Adapted bodies: none.
 #include "FreeFunction_12ebfa0.h"
 
-// Tear down both texts and shared ownership before optional deallocation.
-Holder_12ebfa0* Function12ebfa0(Holder_12ebfa0* holder, unsigned flags)
-{
-    holder->dispatch = &g_derived_12ebfa0;
-    Clear_12ebfa0(&holder->second);
-    Clear_12ebfa0(&holder->first);
-    holder->dispatch = &g_base_12ebfa0;
-    Reset_12ebfa0(holder);
-
-    Control_12ebfa0* control = holder->control;
-    if (control) {
-// Release the shared ownership count.
-        if (_InterlockedExchangeAdd(&control->strong, -1) == 1) {
-            control->Dispose_12ebfa0();
-// Drop the implicit weak reference.
-            if (_InterlockedExchangeAdd(&control->weak, -1) == 1) {
-                control->Destroy_12ebfa0();
-            }
-        }
-    }
-    if (flags & 1) {
-        Free_12ebfa0(holder, sizeof(Holder_12ebfa0));
-    }
-    return holder;
-}
+// Nothing of its own to do: the two texts go with the members, then the base lets go of the picture.
+BSPlatform::BSMarketplaceImage::~BSMarketplaceImage() {}

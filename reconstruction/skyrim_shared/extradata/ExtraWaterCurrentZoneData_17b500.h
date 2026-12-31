@@ -1,26 +1,18 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// ExtraWaterCurrentZoneData, ExtraWaterCurrentZoneData::ctor, BSExtraData, Action, TESObjectCELL, NiPoint3, ExtraWaterCurrentZoneData::referenceToActionMap, ExtraWaterCurrentZoneData::cellAction, ExtraWaterCurrentZoneData::affectedCell, ExtraWaterCurrentZoneData::angularVelocity, ExtraWaterCurrentZoneData::linearVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSExtraData::next, ActionMap, ActionMap::unk00, ActionMap::capacity, ActionMap::freeCount, ActionMap::freeIdx, ActionMap::sentinel, ActionMap::unk20, ActionMap::entries, NiPoint3::x, NiPoint3::y, NiPoint3::z, g_scatterTableSentinel, g_zeroPoint: GUESS(low) STANDIN
+// ExtraWaterCurrentZoneData, ExtraWaterCurrentZoneData::ctor, BSExtraData, Action, TESObjectCELL, ExtraWaterCurrentZoneData::referenceToActionMap, ExtraWaterCurrentZoneData::cellAction, ExtraWaterCurrentZoneData::affectedCell, ExtraWaterCurrentZoneData::angularVelocity, ExtraWaterCurrentZoneData::linearVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSExtraData::next, ActionMap, ActionMap::unk00, ActionMap::capacity, ActionMap::freeCount, ActionMap::freeIdx, ActionMap::sentinel, ActionMap::unk20, ActionMap::entries, g_scatterTableSentinel, g_zeroPoint: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct Action;
 struct TESObjectCELL;
 
 extern std::uint8_t g_scatterTableSentinel;
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 extern const NiPoint3 g_zeroPoint;
 

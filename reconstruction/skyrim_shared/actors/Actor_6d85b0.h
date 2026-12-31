@@ -4,7 +4,7 @@
 // Adapted bodies: the compared body, from its twin 0x6cc970 (skyrim_shared/actors/Character_6cc970.cpp)
 // Actor_6d85b0: STANDIN GUESS(low); a view of Actor with a MagicTarget base; the merged skyrim_shared/actors/Actor_6d50c0.h declares the slot of this function with another result type
 // Function723310, a_process, unkB8: GUESS(low)
-// Actor_6d85b0::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); slot 0x07 of the RTTI tables of the MagicTarget base of Actor, Character and PlayerCharacter
+// GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); slot 0x07 of the RTTI tables of the MagicTarget base of Actor, Character and PlayerCharacter
 // ActorProcess, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim_shared/actors/Actor_6740b0.h
 // TESObjectREFR: from skyrim_shared/conditions/ConditionFunctions_338540.h, labelled there
 // MagicTarget, TargetEffectNode: from skyrim_shared/magic/MagicTarget.h, labelled there

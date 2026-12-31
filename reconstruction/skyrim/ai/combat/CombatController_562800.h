@@ -2,6 +2,7 @@
 // Code origin: written from the pinned image listing; the lock guard follows BSAutoLock in the merged bsshader/ShadowSceneNode_Pool.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: BSAutoLock::~BSAutoLock, after the merged bsshader/ShadowSceneNode_Pool.h; BSTArray::Add and BSSpinLock::Unlock stand in the included headers, which name their sources
 // CombatController, aimControllers, aimControllerLock, currentAimController, CombatAimController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the listing shows the array and the lock at the same offsets
 // CombatController::RegisterController, a_controller: GUESS(low); the merged unmapped/support/CombatTrackTargetAimController_80ae40.h uses this name for the callee at 0x562800, on an owner of its own
@@ -23,7 +24,9 @@ class CombatAimController;
 class BSAutoLock
 {
 public:
-    // noexcept: a guess, as the merged bscore/BSSpinLockGuard_199fa0.h declares it
+    // The exception data of 0x562800, 0x6f3970 and 0x7af6f0, which all use this guard, has no entry for the call that
+    // takes the lock. A call that may throw has one there.
+    // noexcept: shown by that exception data
     explicit BSAutoLock(BSSpinLock* a_lock) noexcept;  // callee at 0x199fa0
 
     // Gives the lock back.

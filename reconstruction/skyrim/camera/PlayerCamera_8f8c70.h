@@ -1,18 +1,16 @@
-// Source exposure: mixed (pinned image and the cited public declarations).
+// Source exposure: mixed (pinned image and the cited public declarations, community declarations, CrashLogger PDB names, RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: partial camera declarations follow the existing PlayerCamera unit and the cited public headers.
 // PlayerCamera, TESCamera, cameraTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
-// Actor: EXE_RTTI
-class Actor {
-public:
-    bool Function6abb10() const;
-};
 
-// BSTPoint2, BSTPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct Point2 {
     float x;
     float y;
@@ -123,7 +121,7 @@ public:
 };
 
 // ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorHandle::value, ActorHandle::GetTarget, FunctionSlot declarations, padding, Function declarations: STANDIN GUESS(low)
+// ActorHandle::value, ActorHandle::GetTarget, FunctionSlot declarations, Function declarations: STANDIN GUESS(low)
 // ActorPointer, ActorPointer::pointer: STANDIN GUESS(medium)
 struct ActorPointer {
     Actor* pointer;

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x747b90",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Inline clearing check instead of storing a bool local",
+        "Adjust local audio pointer temporaries",
+        "Check PlayerCharacter::Set3D shape"
+      ],
+      "still_differs": "Non-volatile register spill slots in the frame prologue skip a home slot, producing an unwind-info mismatch.",
+      "suspected_cause": "True method appears to be PlayerCharacter::Set3D; frame spill-slot placement did not match with current parameter/inline shape.",
+      "best_similarity": 94.36,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

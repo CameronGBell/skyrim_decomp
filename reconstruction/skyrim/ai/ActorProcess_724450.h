@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
-// ActorProcess, Actor, PlayerCharacter, InventoryEntryData, MiddleHighProcessData, TESObjectWEAP, VATS: EXE_RTTI
+// ActorProcess, InventoryEntryData, MiddleHighProcessData, TESObjectWEAP, VATS: EXE_RTTI
+// PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/Actor.h
+// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/Actor.h
 // GetGlobalTimeMultiplier: CRASHLOGGER_PDB(59818@2026.10.24)
 // rightHand, unk2A4, object, rangedData, RangedData, unk04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::Function724450, VATS::PlayerTimeScale8082d0, g_player3230778, g_vats31a5720, g_frameSeconds3275608, g_defaultShotRate207b160, kAutomaticFlag, gap00, gap08, gap000, gap170, gap19F, gap228, gap268, gap0B0, weaponFlags, vatsTarget, actor, weapon, interval, frameSeconds, timer: GUESS(low)
@@ -9,14 +11,7 @@
 #pragma once
 
 #include <cstdint>
-
-class Actor
-{
-};
-
-class PlayerCharacter : public Actor
-{
-};
+#include "Actor.h"
 
 struct RangedData
 {

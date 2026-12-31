@@ -2,7 +2,7 @@
 // Code origin: original; the object has the type of the vftable in its initial data, as the run-time type information names it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Fast floating point: the comparison with one leaves out the test for unordered numbers.
+// Fast floating point: the default is a plain number, so the comparison with one need not care about a value that is not a number.
 // 0xa9ce0 g_prefSetting20b83b0 (initializer)
 // CI hash: 0xa9ce0 ??__Eg_prefSetting20b83b0@@YAXXZ
 // Adapted bodies: none.

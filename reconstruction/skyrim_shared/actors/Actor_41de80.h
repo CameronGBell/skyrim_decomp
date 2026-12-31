@@ -3,14 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESObjectREFR, InventoryChanges, InventoryChanges::IItemChangeVisitor, (anonymous namespace)::WarmthCalcFunc: EXE_RTTI
 // Actor::GetWarmthRating: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::GetInventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor::Visit, ShouldVisit, Unk_03, ActorValueOwner::GetActorValue, InventoryEntryData, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::pad00, Actor::pad0A0, Actor::actorValueOwner, WarmthCalcFunc::warmth, VisitResult: GUESS(low)
+// TESObjectREFR::GetInventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor::Visit, ShouldVisit, Unk_03, ActorValueOwner::GetActorValue, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objectReference, rotation, position, parentCell, loadedData, extraList, unk88, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESBoundObject: from the included header, labelled there
+// handleRefObject, animationGraphEvents, animationGraphHolder, unk94, unk98, Actor::unk0A0, Actor::actorValueOwner, WarmthCalcFunc::warmth, VisitResult: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
+#include "../forms/TESForm.h"
+
 class InventoryEntryData;
-class TESBoundObject;
+class TESObjectCELL;
 
 class ActorValueOwner
 {
@@ -40,19 +44,34 @@ public:
     void VisitWornItems(IItemChangeVisitor& a_visitor);
 };
 
-class TESObjectREFR
+class TESObjectREFR : public TESForm
 {
 public:
-    InventoryChanges* GetInventoryChanges();
+    InventoryChanges* GetInventoryChanges();  // callee at 0x22b2c0
 
-    std::uint8_t pad00[0xa0];
+    std::uint64_t handleRefObject[2];     // 20, a base class in the community headers
+    std::uint64_t animationGraphEvents;   // 30, a base class in the community headers
+    std::uint64_t animationGraphHolder;   // 38, a base class in the community headers
+    TESBoundObject* objectReference;      // 40
+    float rotation[3];                    // 48
+    float position[3];                    // 54
+    TESObjectCELL* parentCell;            // 60
+    void* loadedData;                     // 68
+    std::uint64_t extraList[3];           // 70
+    std::uint64_t unk88;                  // 88
+    std::uint16_t refScale;               // 90
+    std::int8_t modelState;               // 92
+    bool preDestroyed;                    // 93
+    std::uint32_t unk94;                  // 94
+    std::uint64_t unk98;                  // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
 public:
     float GetWarmthRating();  // compared: 0x41de80
 
-    std::uint8_t    pad0A0[0x18];
+    std::uint8_t    unk0A0[0x18];
     ActorValueOwner actorValueOwner;  // B8, a base class in the community headers
 };

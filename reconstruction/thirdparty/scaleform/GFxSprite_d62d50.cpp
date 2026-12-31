@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included header).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd62d50 GFxSprite_d62d50::HasEventHandler

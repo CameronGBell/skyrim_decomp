@@ -1,19 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
-// Labels: v2
-// 0xa0b230 Function_a0b230::Function_a0b230
-// CI hash: 0xa0b230 ??0Function_a0b230@@QEAA@PEBD0PEAX@Z
-// Adapted bodies: none
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through NativeFunctionBase_a0b3b0.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0xa0b230 BSScript::NativeFunction0<Actor, std::int32_t>::NativeFunction0
+// CI hash: 0xa0b230 ??0?$NativeFunction0@VActor@@H@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z
+// Adapted bodies: none.
 #include "Function_a0b230.h"
 
-// Constructs the base, stores the callback and sets the return type under a saved thread-local value (guess).
-Function_a0b230::Function_a0b230(const char* a_fnName, const char* a_className, void* a_callback) :
-    Base_a0b230(a_fnName, a_className, 0, 0),
-    callback(a_callback)
-{
-    AutoMemContext_a0b230 memCtx;
-    TypeInfo_a0b230 ret;
-    ret.SetType(3);
-    retType = ret;
-}
+// Binds a native callback that a script calls on an actor and that returns a whole number.
+template BSScript::NativeFunction0<Actor, std::int32_t>::NativeFunction0(
+    const char*, const char*, void*, const BSScript::BSTSmartPointer<BSScript::IVirtualMachine>&);

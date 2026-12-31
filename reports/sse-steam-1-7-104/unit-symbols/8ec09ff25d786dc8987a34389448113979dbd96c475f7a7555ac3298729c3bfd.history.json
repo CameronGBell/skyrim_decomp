@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ec09ff25d786dc8987a34389448113979dbd96c475f7a7555ac3298729c3bfd.json",
+  "versions": [
+    {
+      "sha256": "8ec09ff25d786dc8987a34389448113979dbd96c475f7a7555ac3298729c3bfd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InSameWorldSpace@PlayerCharacter@@QEAA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?IsOnFlyingMount@Actor@@QEAA_NXZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?GetLinkedRef@TESObjectREFR@@QEAAPEAV1@PEAVBGSKeyword@@@Z"
+      ]
+    }
+  ]
+}

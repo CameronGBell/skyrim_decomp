@@ -19,6 +19,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Saving the start position and guarding construction settled the reservation.",
+        "Setting the kind from the initialized member after withdrawing a redundant assignment."
+      ],
+      "still_differs": "Revised default parameter initialization folds into a shorter result. The initial local pass had a redundant assignment.",
+      "suspected_cause": "The default vector is constant, unlike the sphere supplied by the caller.",
+      "best_similarity": 51.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/fcc5a0-action-parameters.md"
+      }
     }
   ]
 }

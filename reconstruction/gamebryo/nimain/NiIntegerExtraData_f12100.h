@@ -4,6 +4,7 @@
 // NiIntegerExtraData: EXE_RTTI
 // NiIntegerExtraData::LoadBinary, ::SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiIntegerExtraData::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_value: GUESS(low)
 #pragma once
 
 #include "NiExtraData_ef9840.h"
@@ -12,6 +13,11 @@ class NiIntegerExtraData : public NiExtraData
 {
 public:
     NiIntegerExtraData();
+    // The same with a given value; the placement vector data starts with 0.
+    explicit NiIntegerExtraData(std::int32_t a_value) :
+        value(a_value)
+    {
+    }
     void LoadBinary(NiStream& stream) override;
     void SaveBinary(NiStream& stream) override;
     ~NiIntegerExtraData() override;

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x691b20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bit-test helper",
+        "early return for the non-player case",
+        "operator delete on the new type"
+      ],
+      "still_differs": "the target saves two more registers, orders a global load against the owner call differently, and uses another cleanup slot",
+      "suspected_cause": "extra live values in the new expression; the argument evaluation order of the original is unknown",
+      "best_similarity": 33.5,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a record kind accessor, a named new result, a proxy flag reader and a reference to the extra list."
+      ],
+      "still_differs": "The cell, previous flag and list locals cycle through three different registers. The proxy test also differs.",
+      "suspected_cause": "The compiler keeps the cell live across record creation and dispatch.",
+      "best_similarity": 84.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112acb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared pointer differences and int counts, separate or paired rank outputs, a flag stored as bool or byte and different balance comparisons."
+      ],
+      "still_differs": "Two adjacent output slots and a pointer-sized count align the setup. The compiler finishes one range length before computing the other.",
+      "suspected_cause": "The range counts may be produced by inlined iterator subtraction before being scaled for the balancing decision.",
+      "best_similarity": 68.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

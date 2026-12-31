@@ -3,14 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaRadius, CombatArea, CombatObject, TESForm: EXE_RTTI
 // BGSLoadGameBuffer::LoadDataEndian, AITimer, AITimer::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatArea::LoadGame, CombatAreaRadius::LoadGame, BGSLoadGameBuffer, FormID, TESForm::LookupByID, NiPoint3, x, y, z, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatArea::LoadGame, CombatAreaRadius::LoadGame, BGSLoadGameBuffer, FormID, TESForm::LookupByID, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BGSLoadGameBuffer::ReadSavedFormID, BGSLoadGameBuffer::ReadForm, BGSLoadGameBuffer::LoadValue, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
-// AreaLocation, AreaLocation::LoadGame, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, CombatAreaRadius::location, CombatAreaRadius::radius, NiRefObject::refCount, NiRefObject::unk0C, a_buffer, a_id, a_data, a_size, a_swapSize, a_value: GUESS(low); the names of the merged unit CombatAreaReference_80ef80.h
+// AreaLocation, AreaLocation::LoadGame, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, CombatAreaRadius::location, CombatAreaRadius::radius, a_buffer, a_id, a_data, a_size, a_swapSize, a_value: GUESS(low); the names of the merged unit CombatAreaReference_80ef80.h
 // TESForm, BGSLoadGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function reads
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 using FormID = std::uint32_t;
 
@@ -50,13 +54,6 @@ struct AITimer
     float timer;    // 04
 };
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 // A position and the space that holds it.
 struct AreaLocation
 {
@@ -67,16 +64,6 @@ struct AreaLocation
     TESForm*      space;     // 10
 };
 static_assert(sizeof(AreaLocation) == 0x18, "AreaLocation size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class CombatObject : public NiRefObject
 {

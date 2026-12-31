@@ -23,6 +23,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/6e4b60/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Varied thread mask ownership and signedness, volatile flag access and explicit retry with unsigned replacement."
+      ],
+      "still_differs": "62/141. The second mask fetch reloads local state and the final compare disappears.",
+      "suspected_cause": "The optimizer reuses compare-exchange status and treats the previous-state write as an alias.",
+      "best_similarity": 43.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

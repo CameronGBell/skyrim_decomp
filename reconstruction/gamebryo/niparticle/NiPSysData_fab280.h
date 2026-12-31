@@ -3,20 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysData, NiParticlesData: EXE_RTTI
 // NiPSysData::~NiPSysData, NiParticlesData::~NiParticlesData, NiParticleInfo, particleInfo, rotationSpeeds: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitMemoryManager, NiFree, unk08, unkA0: GUESS(low)
+// g_memoryManager369a810, g_memoryManagerState369ac98, InitMemoryManager, NiFree, unk08, unkA0: GUESS(low)
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through bscore/MemoryManager.h
 // Adapted bodies: none
 // Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/MemoryManager.h"
 
-// MemoryManager: STANDIN GUESS(low); declares only the members this unit uses
-class MemoryManager
-{
-public:
-    void Deallocate(void* block, bool alignmentRequired);
-};
 // The engine memory manager and its once-init state; each unit declares only the members it uses.
 extern MemoryManager g_memoryManager369a810;
 extern std::uint32_t g_memoryManagerState369ac98;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114e8a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared the order of edge access, cached the entries or count and used a helper for the successor vertex."
+      ],
+      "still_differs": "The loop body mostly aligns but the target vertex load is delayed until the nonempty list path. The unwind data differs.",
+      "suspected_cause": "A shared setup helper may return the endpoint before testing the list count.",
+      "best_similarity": 86.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

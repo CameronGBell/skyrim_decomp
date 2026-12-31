@@ -6,6 +6,7 @@
 // BSPCOrbisGamepadDevice::pad00, PadState: GUESS(low); pad00 stands in for the device delegate base
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 struct TouchPadData
@@ -57,19 +58,25 @@ public:
     void Reset();  // compared: 0xe7c2d0
 
     std::uint8_t pad00[0xD8];
-    GamepadData  previousPadState;  // D8
-    float        previousLT;        // 150
-    float        previousRT;        // 154
-    float        previousLX;        // 158
-    float        previousLY;        // 15C
-    float        previousRX;        // 160
-    float        previousRY;        // 164
-    GamepadData  currentPadState;   // 168
-    float        currentLT;         // 1E0
-    float        currentRT;         // 1E4
-    float        currentLX;         // 1E8
-    float        currentLY;         // 1EC
-    float        currentRX;         // 1F0
-    float        currentRY;         // 1F4
+    // PadHistory: GUESS(low); Reset spans both complete samples and their normalized axes.
+    struct PadHistory
+    {
+        GamepadData  previousPadState;  // D8
+        float        previousLT;        // 150
+        float        previousRT;        // 154
+        float        previousLX;        // 158
+        float        previousLY;        // 15C
+        float        previousRX;        // 160
+        float        previousRY;        // 164
+        GamepadData  currentPadState;   // 168
+        float        currentLT;         // 1E0
+        float        currentRT;         // 1E4
+        float        currentLX;         // 1E8
+        float        currentLY;         // 1EC
+        float        currentRX;         // 1F0
+        float        currentRY;         // 1F4
+    } history;  // D8
 };
 static_assert(sizeof(BSPCOrbisGamepadDevice) == 0x1F8, "BSPCOrbisGamepadDevice size");
+
+static_assert(offsetof(BSPCOrbisGamepadDevice, history) == 0xD8, "pad history offset");

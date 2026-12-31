@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; image RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; image RTTI; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f9830.cpp:174 resembles ExtraDataList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList: EXE_RTTI STANDIN; declared again because the merged extradata/ExtraDataList_157420.h has neither the type of the list items nor the lock functions
 // ExtraDataList::Function15a2f0, a_source, a_removeFromSource: GUESS(low)

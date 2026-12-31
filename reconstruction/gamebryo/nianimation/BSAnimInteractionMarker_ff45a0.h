@@ -2,21 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimInteractionMarker: EXE_RTTI
-// NiExtraData, NiExtraData::name, NiExtraData::SetName, BSFixedString, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData, NiExtraData::name, NiExtraData::SetName, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, CreateStreamObject, markerX, markerY, markerZ, markerFlags, g_pointOrigin331c458, unk08, g_fixedString332e3f8, g_fixedString331d820: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiExtraData
 {

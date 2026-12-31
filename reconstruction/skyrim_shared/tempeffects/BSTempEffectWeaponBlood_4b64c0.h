@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; sibling decompilations f3_decomp and fnv_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing and community declarations only; the NiPointer release and assignment follow TESWaterForm_306300.h in this repository
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffectWeaponBlood, BSTempEffectWeaponBlood::~BSTempEffectWeaponBlood, ::weapon3D, ::alphaThreshold, BSTempEffect, BSTempEffect::~BSTempEffect, NiAVObject, NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,11 +7,14 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "../sky/NiPointer_2a52d0.h"
 
 class NiRefObject
 {
@@ -36,34 +39,6 @@ public:
     // volatile: the count is changed atomically with interlocked operations
     volatile long m_uiRefCount;  // 08
     std::uint32_t unk0C;         // 0C
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        if (_ptr != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            T* old = _ptr;
-            _ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;  // 00
 };
 
 class NiAVObject : public NiRefObject

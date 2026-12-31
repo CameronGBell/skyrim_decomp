@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8d8395065b8d2c89e9201766099bec6428afd8801aa86aca00edccce5bcefcc.json",
+  "versions": [
+    {
+      "sha256": "e8d8395065b8d2c89e9201766099bec6428afd8801aa86aca00edccce5bcefcc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?KillTable@?$BSTScatterTableBase@II@@QEAAXXZ",
+        "?Leaf1562020Pass@@YAXAEBI0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXAEAI@Z",
+        "?Free@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8903b0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form of the distance test and the angle key, with the three divisors as external values"
+      ],
+      "still_differs": "a larger frame, and registers that are saved but not used; about 58% of the instructions",
+      "suspected_cause": "perhaps whole-program optimization",
+      "best_similarity": 42.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

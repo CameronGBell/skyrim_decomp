@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2cfd9a25ab446d7e2ccf312f486fb1a9edee2bce2f6b95c37b68f899765071d.json",
+  "versions": [
+    {
+      "sha256": "e2cfd9a25ab446d7e2ccf312f486fb1a9edee2bce2f6b95c37b68f899765071d",
+      "base": null,
+      "added": [
+        "?Functiondb8f90@@YA_NPEAUEnv_db8f90@@PEAUObj_db8f90@@PEB_KPEAUCallback_db8f90@@@Z",
+        "?ToRefObject@Value_db8f90@@QEAAPEAURefObject_db8f90@@PEAUEnv_db8f90@@@Z",
+        "?ConstructArray_db8f90@@YAPEAUArrayObj_db8f90@@PEAXPEAUEnv_db8f90@@@Z",
+        "?CopyArray_db8f90@@YAXPEAUArrayObj_db8f90@@PEAUHeap_db8f90@@0@Z",
+        "?ToObject@Value_db8f90@@QEAAPEAUObj_db8f90@@PEAUEnv_db8f90@@@Z",
+        "?ToCharacter@Value_db8f90@@QEAAPEAUCharacter_db8f90@@PEAUEnv_db8f90@@@Z",
+        "?ToFunction@Value_db8f90@@QEAA?AUFunctionRef_db8f90@@PEAUEnv_db8f90@@@Z",
+        "?ReleaseSlow@RefBase_db8f90@@QEAAXXZ",
+        "??1Value_db8f90@@QEAA@XZ",
+        "?Release@Character_db8f90@@QEAAXXZ"
+      ]
+    }
+  ]
+}

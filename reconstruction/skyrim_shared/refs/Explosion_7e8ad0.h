@@ -1,10 +1,14 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
 // Code origin: original, from the pinned image listing; names and offsets also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// Explosion, Explosion::GetAffectedLimbArray, TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24)
+// Explosion, Explosion::GetAffectedLimbArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectRefHandle, AffectedLimbArray, AffectedActorEntry, AffectedActorNode, CreateRefHandle, kNullHandle: STANDIN GUESS(low)
-// nativeHandle, handleRefCount, actorHandle, limbs, item, next, affectedActors, a_ref: GUESS(low)
+// nativeHandle, actorHandle, limbs, item, next, affectedActors, a_ref: GUESS(low)
+// TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// BSHandleRefObject::refCount: STANDIN GUESS(low); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -33,15 +37,6 @@ struct AffectedActorNode
     AffectedActorEntry* item;
     AffectedActorNode* next;
 };
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t pad00[0x28];
-    std::uint32_t handleRefCount;
-};
-
-static_assert(offsetof(TESObjectREFR, handleRefCount) == 0x28, "TESObjectREFR::handleRefCount offset");
 
 extern ObjectRefHandle kNullHandle;
 ObjectRefHandle& CreateRefHandle(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // external

@@ -11,8 +11,7 @@
 
 // Puts the text, the flag and the second text of a_input into the path, then sets the headers that all these requests have.
 QueryRequest1353f50::QueryRequest1353f50(const Input1353f50& a_input, RequestCallback<Reply1353b50>&& a_callback) :
-    // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply1353b50>(kMethod10, const_cast<char*>(MakeQueryPath1353f50(g_path1af3d78, a_input).text.Get()),
+    WebRequest<Reply1353b50>(kMethod10, MakeQueryPath1353f50(g_path1af3d78, a_input).GetPath(),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
@@ -20,8 +19,7 @@ QueryRequest1353f50::QueryRequest1353f50(const Input1353f50& a_input, RequestCal
 
 // Puts the text, the flag and the second text of a_input into the path, then sets the headers that all these requests have.
 QueryRequest1357630::QueryRequest1357630(const Input1353f50& a_input, RequestCallback<Reply1357580>&& a_callback) :
-    // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply1357580>(kMethod10, const_cast<char*>(MakeQueryPath1353f50(g_path1af4988, a_input).text.Get()),
+    WebRequest<Reply1357580>(kMethod10, MakeQueryPath1353f50(g_path1af4988, a_input).GetPath(),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);

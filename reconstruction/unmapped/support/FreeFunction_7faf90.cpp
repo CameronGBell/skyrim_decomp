@@ -6,6 +6,7 @@
 // CI hash: 0x7faf90 ?Function7faf90@@YA_NPEBVTESForm@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_7faf90.h"
+#include "../../skyrim_shared/forms/TESDataHandler_1e6010.h"
 
 // Asks the data handler about the form's identifier.
 bool Function7faf90(const TESForm* a_form)

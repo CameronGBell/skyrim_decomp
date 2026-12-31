@@ -157,7 +157,11 @@ choose family -> claim all candidates (one issue) -> hand-match one per shape
 **Search the cookbook before spending attempts on a residue.** Once a draft is close, describe the
 remaining difference in a few words (a register swap, a store order, an extra null test) and search
 the cookbook and `docs/cookbook-notes/` for it. One batch spent attempts on a residue whose fix the
-cookbook already held; with it applied, all 134 members passed.
+cookbook already held; with it applied, all 134 members passed. If it is not in the local cookbook,
+run `./sr odl <symptom>` (e.g. `./sr odl register-swap`, `./sr odl --passes`) to query the Open
+Decompilation Library's verified MSVC x64 rules and `c2.dll` passes (abstract symptom words only,
+never bytes, disassembly or RVAs; agents that support remote MCP can also add
+`https://odl.hashemlabs.com/mcp` in personal config).
 
 **Diagnose before tweaking.** When three compares have not moved the score, classify the difference
 with the `wall-identifier` skill (inline or call set, control flow, register and schedule, or a
@@ -236,7 +240,8 @@ explaining it away in a comment.
 
 - `noinline`, `__assume`, `volatile`, intrinsics or `#pragma` used only because they change the
   bytes (R38). A `noexcept` helper is allowed only with a `// noexcept:` comment that names the
-  terminate state in the target's exception data.
+  terminate state in the target's exception data. `noexcept` on a function you only declare has its own
+  conditions ([code rules](code-rules.md), below the R38 row).
 - A constructor or helper that exists only to change code generation (one taking its owner to reach
   a member). Try defaulted special members (`= default`) first.
 - A loop that null-tests its own iterator (R41, refused at intake), or a one-element byte array
@@ -261,8 +266,14 @@ explaining it away in a comment.
     such text `extern`.
   - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
     maintainer. Library text has no limit.
+  - A table a function fills: references only, any length; values of the game's data, at most 8
+    entries in one table, not split (`docs/authorizations.md`, #5173). A code from the program's own enum (a result
+    or kind number the code computes or tests, not a form ID or other identifier taken from the game's data) is an
+    enumerator value, not a code of the game's data; a default-object slot number the code looks up at run time is an
+    enumerator value.
   - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
-    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
+    `; compared inline`, `; copied inline`, `; empty string`, `; comparison selected by length` (only an argument
+    of a `strcmp` call that the compiler makes because it knows the length, #6888), or `// literal: LIBRARY` (the unit's
     `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in
     `tools/lint_reconstruction.py`; a names-only source such as CommonLibSSE does not count).
   - Literals merged before the rule are not precedent; turn an address-only one into an `extern` when you next
@@ -317,6 +328,12 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   the result is `ready`, so the bot never sees it without one. A PR you open by hand: open it as a
   draft too. CI does not compile a draft: the CI hash runs when the PR is marked ready, so your
   local `compare` is the only byte check until then. Mark it ready once, after the review is posted.
+- A merge can leave some of your functions out. The bot then puts the `unfixed-functions` label on the
+  merged PR, and its comment there lists them with the reasons. Have your agent check for the label, and
+  fix those functions in a follow-up PR if you wish; nothing requires it:
+  `gh pr list --repo <owner>/<repo> --state merged --author @me --label unfixed-functions`.
+  An hourly job removes the label once each of them is matched or your claim on it has lapsed or been released
+  ([claims](go.md#6-claim-the-whole-batch-first)). From January 2, 2027 a claim cannot be renewed, so open the follow-up PR early.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
 - Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the script types come from skyrim/interface/FxDelegateArgs_94bb30.h; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MainMenu: EXE_RTTI STANDIN; the owner is a guess from the neighbouring functions
 // a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

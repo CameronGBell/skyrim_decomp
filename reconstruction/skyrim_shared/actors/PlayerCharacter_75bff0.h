@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
-// PlayerCharacter, Func279_1406B45C0, NiPoint3, x, y, z: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter, Func279_1406B45C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera75bff0, ActorNode75bff0, g_playerCamera75bff0, g_zeroPoint75bff0, unk00, unk08, unk54, unkA0, IsCameraActive, GetNode, VFunc: GUESS(low)
 // 0x75bff0 PlayerCharacter::Func279_1406B45C0
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -10,13 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct ActorNode75bff0
 {

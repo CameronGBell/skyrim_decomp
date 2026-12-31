@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b44ccc1d6dc4856c25254100a64222a036b7f8719f407edc63e274508975751a.json",
+  "versions": [
+    {
+      "sha256": "b44ccc1d6dc4856c25254100a64222a036b7f8719f407edc63e274508975751a",
+      "base": null,
+      "added": [
+        "?Function3cfc20@TESQuest@@QEAAXPEAUBGSQuestObjective@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

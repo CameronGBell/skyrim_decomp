@@ -1,24 +1,15 @@
 // Source exposure: mixed (local pinned-image analysis and labelled declarations).
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiAVObject, NiTransform, NiMatrix3, NiPoint3, NiBound, NiFrustum, NiUpdateData, world, worldBound, worldToCam, viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, left, right, top, bottom, time, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCamera, NiAVObject, NiTransform, NiPoint3, NiBound, NiFrustum, NiUpdateData, world, worldBound, worldToCam, viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, left, right, top, bottom, time, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiRect, center, radius, Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WorldToCamMatrix: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
+#include "NiPoint3_fe54f0.h"
+#include "NiMatrix3_ede280.h"
 
 struct NiTransform
 {

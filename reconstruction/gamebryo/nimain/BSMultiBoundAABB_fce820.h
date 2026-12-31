@@ -1,20 +1,15 @@
-// Source exposure: mixed (pinned image and public declarations).
+// Source exposure: mixed (public Fallout 4 sibling; 2013 linker map; pinned image and public declarations, CrashLogger PDB names, community declarations).
 // Code origin: original partial layout of the axis-aligned bound.
-// BSMultiBoundAABB, BSMultiBoundShape, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundAABB, BSMultiBoundShape, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CopyShapeMembers, halfExtents: GUESS(low)
 // BSMultiBoundAABB::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include "BSMultiBoundShape.h"
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
+#include "NiPoint3_f23b90.h"
 class BSMultiBoundAABB : public BSMultiBoundShape
 {
 public:

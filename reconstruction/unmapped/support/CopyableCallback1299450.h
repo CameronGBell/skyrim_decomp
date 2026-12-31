@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; the classes are bnet::detail::CallbackImpl and bnet::Callback of the merged Callback.h, written again because those cannot be copied. The copying of the function follows the merged Obj13a7820.
 // SPDX-License-Identifier: CC0-1.0
-// CallbackFunction1299450, CallbackState1299450, CopyableCallback1299450, CreatorCheck12bb630, Response, Params, Callable, callable, storage, function, params, isFilled, isVerified, NewCopy, MakeCopy, Release, Clone, MoveToHeap, a_other, a_source, a_callback: GUESS(low) STANDIN; guess: the third response is the image's bnet::Mods::VerifiedCreatorCheckResponse
+// CallbackFunction1299450, CallbackInfo1299450, Type, CallbackState1299450, CopyableCallback1299450, CreatorCheck12bb630, Response, Params, Callable, callable, storage, function, params, isFilled, isVerified, NewCopy, MakeCopy, Release, Clone, MoveToHeap, a_other, a_source, a_callback: GUESS(low) STANDIN; guess: the third response is the image's bnet::Mods::VerifiedCreatorCheckResponse
 // bnet::BaseCallback, bnet::CallbackParams, bnet::HttpResponseInfo, bnet_std::void_t, bnet::UniquePtr, FunctionImpl, ICopyableCallable, CopyTo, gGlobalAllocFn: declared and labelled in the included headers
 #pragma once
 
@@ -31,12 +31,19 @@ public:
     std::aligned_storage_t<0x60, 0x8> storage;   // 10
 };
 
+// What a kind of request gives beside its answer: what is known about the HTTP reply, unless the kind has a type of its own here.
+template <class Response>
+struct CallbackInfo1299450
+{
+    using Type = bnet::HttpResponseInfo;
+};
+
 // Keeps the function to call beside the parameters it will be called with.
 template <class Response>
 class CallbackState1299450 : public bnet::BaseCallback
 {
 public:
-    using Params = bnet::CallbackParams<Response, bnet::HttpResponseInfo>;
+    using Params = bnet::CallbackParams<Response, typename CallbackInfo1299450<Response>::Type>;
 
     // Copies the function and says which request it belongs to; a reply is not copied.
     CallbackState1299450(const CallbackState1299450& a_other) :
@@ -85,7 +92,7 @@ public:
         return bnet::UniquePtr<CopyableCallback1299450>(a_source.NewCopy(), &Release);
     }
 
-    static void Release(CopyableCallback1299450* a_callback);  // callees at 0x1299090 and 0x12a9060
+    static void Release(CopyableCallback1299450* a_callback);  // callees at 0x1299090, 0x12a9060 and 0x141c400
 };
 
 // The answer to the question whether a creator is verified.

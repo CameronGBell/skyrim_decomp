@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaf7730",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the graph flag set to true, copied from the flag of the machine, both orders"
+      ],
+      "still_differs": "it matches only when the flag is combined with one that was just set to true, which can have no effect",
+      "suspected_cause": "the method that passes the flag on",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

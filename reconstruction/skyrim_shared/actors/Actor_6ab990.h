@@ -1,21 +1,23 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV and Fallout 3 sibling resemblances, neither opened while drafting; community headers; CrashLogger PDB names; the pinned image and its RTTI; public Fallout 4 sibling helpers through the shared header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, PlayerCharacter, BGSKeyword, TESRace: EXE_RTTI
 // Actor::GetMountedBy, Actor::race: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::HasKeywordHelper, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, ::objects, ::objectInit, NiPointer, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6ab990, PlayerCharacter::Function75dc60, PlayerCharacter::Function756bf0, g_player3230778, g_actor31df300, kKeyword155, LookupDefault, TESRace::flags164, NiPointer::pointee, refWord, unk0C, unk08, unk160, SlotNN: GUESS(low)
-// Adapted bodies: none
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount), include/RE/N/NiSmartPointer.h:75 (NiPointer::~NiPointer), src/RE/B/BGSDefaultObjectManager.cpp:26 (BGSDefaultObjectManager::GetObject) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// TESObjectREFR::HasKeywordHelper, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, ::objects, ::objectInit, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::Function6ab990, PlayerCharacter::Function75dc60, PlayerCharacter::Function756bf0, g_player3230778, g_actor31df300, kKeyword155, LookupDefault, TESRace::flags164, refWord, unk0C, unk08, SlotNN: GUESS(low)
+// Adapted bodies: gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; the former NiPointer::~NiPointer resembles it (not opened while drafting)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513; the former NiPointer::~NiPointer resembles it (not opened while drafting)
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount), include/RE/N/NiSmartPointer.h:75 (former NiPointer::~NiPointer), src/RE/B/BGSDefaultObjectManager.cpp:26 (BGSDefaultObjectManager::GetObject) (MIT, not opened while drafting).
 // NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::kTotal, BGSDefaultObjectManager::unk00, TESRace::unk20, Actor::unk30: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 class TESForm
 {
@@ -108,27 +110,6 @@ public:
             DeleteThis();
         }
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        pointee(nullptr)
-    {
-    }
-
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    T* get() const { return pointee; }
-
-    T* pointee;
 };
 
 class BGSDefaultObjectManager

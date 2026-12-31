@@ -2,8 +2,8 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_6_o2.cpp:122
-// BSTArray, BSTArray::RemoveFast, BSTArrayBase, BSTArrayBase::MoveItems, BSTArrayIterator, BSTSmallArrayHeapAllocator, NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetData, IndexOf, capacity, isLocal, heap, local, size, current, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArray, BSTArray::RemoveFast, BSTArrayBase, BSTArrayBase::MoveItems, BSTArrayIterator, BSTSmallArrayHeapAllocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetData, IndexOf, capacity, isLocal, heap, local, size, current: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PointArray524890: GUESS(low) STANDIN
 // Adapted bodies: GetData, BSTArrayIterator, IndexOf are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_5_o2.cpp:165
@@ -12,13 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // Keeps a few bytes in the object and takes a heap block when they are not enough.
 template <std::uint32_t N>

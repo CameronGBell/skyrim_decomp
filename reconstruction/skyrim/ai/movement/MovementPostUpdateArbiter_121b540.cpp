@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling source f3_decomp, cited for a resemblance only; sibling-build symbol names through the included shared header).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling sources f3_decomp and f4_decomp, cited for resemblances only; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations and the constructor are written from the pinned image listing and the image's run-time type information, and MovementArbiter follows the merged skyrim/ai/movement/MovementArbiter.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names as labelled in the header.

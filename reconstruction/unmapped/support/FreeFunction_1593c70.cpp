@@ -6,7 +6,8 @@
 // CI hash: 0x1593c70 ?ResizeArray_1593c70@@YA_NPEAUArray_1593c70@@I@Z
 #include "FreeFunction_1593c70.h"
 
-// Gives the array a_newSize elements: it gets storage when it needs more, and new elements are default-constructed.
+// Gives the array a_newSize elements and reports success: it gets storage when it needs more, and new elements are
+// default-constructed.
 bool ResizeArray_1593c70(Array_1593c70* a_array, std::uint32_t a_newSize)
 {
     // The merged declarations of the two storage functions name a type of their own for the same array.

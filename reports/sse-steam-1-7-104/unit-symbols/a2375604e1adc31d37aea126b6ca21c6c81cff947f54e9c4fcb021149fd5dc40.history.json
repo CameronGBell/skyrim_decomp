@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2375604e1adc31d37aea126b6ca21c6c81cff947f54e9c4fcb021149fd5dc40.json",
+  "versions": [
+    {
+      "sha256": "a2375604e1adc31d37aea126b6ca21c6c81cff947f54e9c4fcb021149fd5dc40",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "?InitializeData@BGSEquipSlot@@UEAAXXZ",
+        "?ClearData@BGSEquipSlot@@UEAAXXZ",
+        "?IsHandEquipSlot@BGSEquipSlot@@SA_NPEBV1@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Release@EquipSlotArray@@QEAAXXZ",
+        "?ContainsSlot@BGSEquipSlot@@QEBA_NPEBVTESForm@@@Z",
+        "??1FileMemoryContext@?A0xe9193c7e@@QEAA@XZ"
+      ]
+    }
+  ]
+}

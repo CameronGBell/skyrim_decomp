@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd942f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "bit fields, masks and getters for two flag tests"
+      ],
+      "still_differs": "16 bytes too short; the image calls 0xd94d60 again right after it returned false, a test that cannot matter",
+      "suspected_cause": "an inlined helper that asks again",
+      "best_similarity": 77.76,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

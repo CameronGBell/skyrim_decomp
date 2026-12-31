@@ -17,6 +17,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2_2.cpp:2115 resembles GetMemoryRouter (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00960000_od.cpp:7464 resembles hkReferencedObject::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The bodies, contact points and filters that the collision callbacks of the physics library pass around.
+// setMulInverseMul, a_a, a_b: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -63,6 +64,8 @@ struct hkHalf
 // Three axes and a position.
 struct hkTransform
 {
+    void setMulInverseMul(const hkTransform& a_a, const hkTransform& a_b);
+
     // Whether the axes are unit length and at right angles, within a tolerance.
     hkBool IsOk(float a_tolerance) const;  // callee at 0xaa4010
 

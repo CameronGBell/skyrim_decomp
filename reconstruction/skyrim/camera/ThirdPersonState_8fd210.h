@@ -1,9 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; a Fallout 3 sibling source is named only for a resemblance the origin check found, and was not opened; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
+// Source exposure: mixed (the executable's run-time type information; community declarations; sibling-build symbol names through MemoryManager.h, labelled there; the pinned image listing; a Fallout 3 sibling source is named only for a resemblance the origin check found, and was not opened; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ThirdPersonState, TESCameraState, PlayerInputHandler, BSIntrusiveRefCounted: EXE_RTTI
-// NiPoint2, NiPoint3, NiQuaternion, BSIntrusiveRefCounted::refCount, TESCameraState::camera, TESCameraState::id, PlayerInputHandler::inputEventHandlingEnabled, thirdPersonCameraObj, thirdPersonFOVControl, translation, rotation, posOffsetExpected, posOffsetActual, targetZoomOffset, currentZoomOffset, targetYaw, currentYaw, savedZoomOffset, pitchZoomOffset, unk8C, collisionPos, collisionPosValid, animatedBoneName, animationRotation, freeRotation, freeRotationEnabled, toggleAnimCam, applyOffsets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ThirdPersonState::ThirdPersonState, animatedBone, unkC0, unkCC, unkD0, unkE2, BonePointer8fd210, BonePointer8fd210::ptr, BoneName8fd210, BoneName8fd210::text, g_zeroPoint331c458, g_zeroPoint331c658, g_identity20cf010, g_overShoulderPosX20ba600, g_overShoulderPosZ20ba618, a_camera, a_id, the numbered slots: GUESS(low)
+// NiPoint2, NiPoint3, NiQuaternion, BSIntrusiveRefCounted::_refCount, TESCameraState::camera, TESCameraState::id, PlayerInputHandler::inputEventHandlingEnabled, thirdPersonCameraObj, thirdPersonFOVControl, translation, rotation, posOffsetExpected, posOffsetActual, targetZoomOffset, currentZoomOffset, targetYaw, currentYaw, savedZoomOffset, pitchZoomOffset, unk8C, collisionPos, collisionPosValid, animatedBoneName, animationRotation, freeRotation, freeRotationEnabled, toggleAnimCam, applyOffsets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ThirdPersonState::ThirdPersonState, animatedBone, unkC0, unkCC, unkD0, unkE2, BonePointer8fd210, BonePointer8fd210::ptr, BoneName8fd210, BoneName8fd210::text, g_zeroPoint331c458, g_zeroPoint331c658, g_identity20cf010, g_overShoulderPosX20ba600, g_overShoulderPosZ20ba618, a_camera, a_id, a_size, the numbered slots: GUESS(low)
+// BSIntrusiveRefCounted::operator new: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class gets it from TES_HEAP_REDEFINE_NEW
+// MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
 // Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,6 +14,8 @@
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/MemoryManager.h"
 
 struct NiPoint2
 {
@@ -59,9 +63,12 @@ class TESCamera;
 class BSIntrusiveRefCounted
 {
 public:
-    BSIntrusiveRefCounted() : refCount(0) {}
+    BSIntrusiveRefCounted() : _refCount(0) {}
 
-    std::uint32_t refCount;  // 00
+    // Counted objects live in the game's own heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    std::uint32_t _refCount;  // 00
 };
 
 class TESCameraStateTable

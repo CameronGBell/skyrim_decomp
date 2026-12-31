@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75a180",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adjust decrement/constant usage",
+        "Reorder local lifetimes",
+        "Test branch layout"
+      ],
+      "still_differs": "Candidate is one byte shorter because a negative-one constant is hoisted differently.",
+      "suspected_cause": "Constant hoisting and register allocation difference.",
+      "best_similarity": 77.54,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

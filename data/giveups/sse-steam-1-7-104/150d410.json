@@ -26,6 +26,23 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/150d410-shadowscenenode-processqueuedlights.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passing the end by value in all three queues put the allocator one slot too high. Naming the initial active count did not change the best code."
+      ],
+      "still_differs": "Keep the add queue's end iterator by const reference. Compare the two removal queues with the end passed by value as in 0x150dbf0. That closed the 16-byte frame gap and placed the allocator correctly. Construct a three-coordinate point and use member-wise assignment as in 0x15121a0. Use explicit index removal and rebuild the cursor from the new size and buffer.",
+      "suspected_cause": "The result has 549 instructions on both sides. All 649 register uses agree. Two thread-local offsets have corresponding relocations. The remaining difference is order. The target checks the active count before initializing the iterator to null. The candidate initializes first, then checks the count and assigns the buffer when nonempty.",
+      "best_similarity": 99.35,
+      "similarity_basis": "1994/2007 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/150d410-queued-light-lifetimes.md"
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See GFxValue_918c30.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the player stand-ins and the callback follow skyrim/interface/LoadingMenu_94bb30.h and LoadingMenu::Function94bb30 of skyrim/interface/LoadingMenu_94bb30.cpp of pull request 4634 at 25741b858b (same contributor, MIT); names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // response, dateText, experience, nextExperience, percent: GUESS(low)

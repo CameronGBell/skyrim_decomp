@@ -3,14 +3,14 @@
 // Code origin: original; the pinned image listing and community declarations
 // 0x527fe0 TESWaterReflections::ctor_WithFlags
 // CI hash: 0x527fe0 ??0TESWaterReflections@@QEAA@AEBUNiPlane@@PEAVBSWaterShaderMaterial@@GPEBD@Z
-// Adapted bodies: none; the origin check reports NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator= and NiPoint3::operator= as similar to the sibling files cited below.
+// Adapted bodies: NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator= and the former NiPoint3::operator= resemble the cited sibling bodies. The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; former NiPoint3 assignment
 #include "TESWaterReflections_527fe0.h"
 
 #include <cstring>

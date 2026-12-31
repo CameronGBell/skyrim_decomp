@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12f76a0 Function12f76a0
+// CI hash: 0x12f76a0 ?Function12f76a0@@YAHH@Z
 // Adapted bodies: none
 #include "FreeFunction_12f76a0.h"
 

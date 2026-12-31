@@ -6,6 +6,7 @@
 // Adapted bodies: none
 // TESObjectLAND, TESObjectCELL, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2aee30, Unk_2bf880, flags, quadrants, LandQuadrant, unk94, unk98, g_landFlags: GUESS(low)
+// IsQuadrantHidden: GUESS(low); the merged Function2aee30 sets the lowest quadrant flag on the same condition
 #pragma once
 
 #include <cstdint>
@@ -39,6 +40,7 @@ static_assert(offsetof(LandQuadrant, flags) == 0xF4, "quadrant flags offset");
 class TESObjectLAND : public TESForm
 {
 public:
+    bool IsQuadrantHidden(std::uint32_t a_index);  // compared: 0x2aedd0
     void Function2aee30();  // compared: 0x2aee30
 
     std::uint8_t unknown20[0x8];  // 20

@@ -13,29 +13,10 @@
 
 #include <cstdint>
 #include <cstddef>
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
+#include "../gamebryo/nimain/AutoMemContext_9e3870.h"
 
 class NiStream;
 class NiSourceTexture;
-
-// Switches the thread's allocation context for the lifetime of the object.
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
 
 template <class T>
 class NiPointer

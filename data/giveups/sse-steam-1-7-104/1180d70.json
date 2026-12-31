@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1180d70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested-flag test first",
+        "inline log getter",
+        "byte flag test",
+        "colour as local, temporary and chain",
+        "non-trivial destructor"
+      ],
+      "still_differs": "the store of a colour temporary is scheduled before the render-config loads",
+      "suspected_cause": "scheduling of a by-reference temporary; it is GFxDrawTextManager BeginDisplay and needs the gs root-includes recipe",
+      "best_similarity": 98.35,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms with local types"
+      ],
+      "still_differs": "the arguments of the last call are computed in another order; about 17% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

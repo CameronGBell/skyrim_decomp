@@ -3,12 +3,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_7_o2.cpp:371
 // Adapted bodies: NonActorMagicCaster::CastSpellImmediate from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_7_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NonActorMagicCaster, ExtraMagicCaster, BSExtraData, MagicCaster: EXE_RTTI
-// NonActorMagicCaster::CastSpellImmediate, NonActorMagicCaster::blameActor, BSExtraData::next, MagicCaster::CastSpellImmediate, MagicCaster::GetCasterStatsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NonActorMagicCaster, ExtraMagicCaster, MagicCaster: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// NonActorMagicCaster::CastSpellImmediate, NonActorMagicCaster::blameActor, MagicCaster::CastSpellImmediate, MagicCaster::GetCasterStatsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::Function5ceea0: name from the merged unit skyrim/magic/MagicCaster_5ceea0.h
 // MagicCaster::PrepareCastingSounds, CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
 // NonActorMagicCaster::Manager, NonActorMagicCaster::Manager::Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, Actor, ActorHandle, MagicItem, MagicItem::GetCastingType, MagicItem::GetDelivery, MagicSystem::CastingType, MagicSystem::Delivery, kConcentration, kAimed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// ActorHandle, MagicItem, MagicItem::GetCastingType, MagicItem::GetDelivery, MagicSystem::CastingType, MagicSystem::Delivery, kConcentration, kAimed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // gNullHandle_219e55c: STANDIN GUESS(low); the 32-bit null reference handle; the list of meh321/AddressLibraryDatabase has it as gNullHandle_*, id 400312, the address is added here
 // g_nonActorMagicCasterManager_3211910, GetActorHandle, ExtraMagicCaster::unk58, Slot00 to Slot56, unk08: GUESS(low); placeholders for the parts not used here and local names
 // BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -18,6 +22,8 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
+#include "../../skyrim_shared/extradata/BSExtraData.h"
 
 class Actor;
 
@@ -34,22 +40,7 @@ namespace MagicSystem
     };
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 
@@ -150,13 +141,6 @@ public:
     virtual MagicSystem::Delivery GetDelivery() const;  // 57
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 class MagicCaster

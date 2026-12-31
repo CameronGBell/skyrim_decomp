@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (pinned image, Fallout 3 sibling resemblance, CrashLogger PDB names, community headers).
 // Code origin: original reconstruction from pinned-image observations.
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // BSNavmesh: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh::Function11df7f0: GUESS(low)

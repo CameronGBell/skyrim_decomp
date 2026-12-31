@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/649ed07fe7322c5e37dbbb382dd348ae31988f899b83690e0a13ed5e0776ae3e.json",
+  "versions": [
+    {
+      "sha256": "649ed07fe7322c5e37dbbb382dd348ae31988f899b83690e0a13ed5e0776ae3e",
+      "base": null,
+      "added": [
+        "?Function73e7b0@@YAXPEAUTintState_73e7b0@@PEAUSaveBuffer_73e7b0@@PEAUActor_73e7b0@@@Z",
+        "?GetActorBase@Actor_73e7b0@@QEBAPEAUNPC_73e7b0@@XZ",
+        "?SaveFormID@SaveBuffer_73e7b0@@QEAAXPEBXI@Z",
+        "?IsFemale@NPC_73e7b0@@QEBAIXZ",
+        "?SaveDataEndian@SaveBuffer_73e7b0@@QEAAXPEBXIII@Z",
+        "?GetSex@Actor_73e7b0@@QEBAHXZ"
+      ]
+    }
+  ]
+}

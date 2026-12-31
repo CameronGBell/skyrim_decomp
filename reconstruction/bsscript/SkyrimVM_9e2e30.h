@@ -3,17 +3,23 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // SkyrimVM, IFreezeQuery, IStackCallbackSaveInterface, BSTEventSink: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCombatEvent, TESContainerChangedEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESTopicInfoEvent, TESTrackedStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCombatEvent, TESContainerChangedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
+// TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
+// TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
+// TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
+// TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESTopicInfoEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
+// TESTrackedStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24); a base of SkyrimVM there
+// TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
 // BSTEventSource, ScriptEventSourceHolder, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/SkyrimVM_9e27f0.h
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
+// data, capacity, size, unk0C, unk14: GUESS(low)
 // SkyrimVM::UnregisterScriptEventSinks, SkyrimVM::UnregisterScriptEvent, BSTEventSource::DetachSink, UnmodelledSinkRegion: GUESS(low); event source member names
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSSpinLock.h"
 
 struct TESActivateEvent;
 struct TESActiveEffectApplyRemoveEvent;
@@ -71,6 +77,17 @@ public:
     virtual ~BSTEventSink();
 };
 
+template<class T>
+struct BSTArray
+{
+    T* data; // 00
+    std::uint32_t capacity; // 08
+    std::uint32_t unk0C; // 0C
+    std::uint32_t size; // 10
+    std::uint32_t unk14; // 14
+};
+
+// Tells its sinks about one kind of event. Sinks that come or go during a call wait in the two pending lists.
 template<class Event>
 class BSTEventSource
 {
@@ -78,8 +95,13 @@ public:
     void DetachSink(BSTEventSink<Event>* sink);
 
 private:
-    std::uint8_t storage[0x58];
+    BSTArray<BSTEventSink<Event>*> sinks; // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters; // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters; // 30
+    BSSpinLock lock; // 48
+    bool notifying; // 50
 };
+static_assert(sizeof(BSTEventSource<TESActivateEvent>) == 0x58, "BSTEventSource size");
 
 class ScriptEventSourceHolder
 {

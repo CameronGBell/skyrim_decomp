@@ -11,13 +11,13 @@
 
 // Makes an empty object that belongs to a_collector, then clears its prototype.
 GASObject::GASObject(GASRefCountCollector* a_collector)
-    : GRefCountBaseGC(a_collector), unk38(nullptr), unk58(nullptr), unk60(false), unk61(false)
+    : GRefCountBaseGC(a_collector), unk58(nullptr), unk60(false), unk61(false)
 {
     __proto__ = nullptr;
 }
 
 // Makes an empty object without a collector, then clears its prototype.
-GASObject::GASObject() : unk38(nullptr), unk58(nullptr), unk60(false), unk61(false)
+GASObject::GASObject() : unk58(nullptr), unk60(false), unk61(false)
 {
     __proto__ = nullptr;
 }

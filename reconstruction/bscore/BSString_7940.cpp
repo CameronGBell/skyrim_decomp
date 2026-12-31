@@ -6,5 +6,6 @@
 // Adapted bodies: none.
 #include "BSString_7940.h"
 
+// The global vector owns its strings. Their destructor is defined in BSString_9a840.h.
 // The functions from 0x15c23c0 to 0x15c29c0 fill this list, walk it and clear it.
 std::vector<BSString> g_names369ad70;

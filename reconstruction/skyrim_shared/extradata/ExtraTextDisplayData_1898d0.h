@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraTextDisplayData, BSExtraData: EXE_RTTI
+// ExtraTextDisplayData: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraTextDisplayData::displayName, ExtraTextDisplayData::displayNameText, ExtraTextDisplayData::ownerQuest, ExtraTextDisplayData::ownerInstance, ExtraTextDisplayData::temperFactor, ExtraTextDisplayData::customNameLength, BSFixedString, BSFixedString::Copy, BGSMessage, TESQuest: CRASHLOGGER_PDB(59818@2026.10.24)
 // kCustomName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraTextDisplayData::Function1898d0, ExtraTextDisplayData::unk32, ExtraTextDisplayData::unk34, ExtraTextDisplayData::Function189df0, BSExtraData::nextExtra: GUESS(low)
+// ExtraTextDisplayData::Function1898d0, ExtraTextDisplayData::unk32, ExtraTextDisplayData::unk34, ExtraTextDisplayData::Function189df0: GUESS(low)
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "BSExtraData.h"
 
 class BGSMessage;
 class TESQuest;
@@ -19,14 +21,6 @@ public:
     void Copy(const BSFixedString& a_source);
 
     const char* data;  // 00
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* nextExtra;  // 08
 };
 
 class ExtraTextDisplayData : public BSExtraData

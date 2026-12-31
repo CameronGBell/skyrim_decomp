@@ -6,8 +6,8 @@
 
 #include "InstanceCounted.h"
 
-// The counted classes this source file uses, in the order of its copies: each one gives the file a copy of that
-// counter's start-up function.
-#include "Counted3351400.h"
-#include "Counted33513f8.h"
-#include "Counted33513f0.h"
+// The counted classes whose counters this source file defines. A counter does not depend on what its class holds,
+// so the names are enough. The address is the base destructor that takes an object out of the same counter.
+struct Counted3351400;  // 0x1346490
+struct Counted33513f8;  // 0x1303dd0
+struct Counted33513f0;  // 0x1303df0

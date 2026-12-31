@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13def60",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "4 forms of the element type, and two more settings for the merged one"
+      ],
+      "still_differs": "the held element is loaded in four parts; the draft copies the last two at once; about 30% of the instructions",
+      "suspected_cause": "copy or move of the element class",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

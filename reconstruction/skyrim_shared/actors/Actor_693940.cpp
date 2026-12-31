@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (binary-analysis; community declarations and CrashLogger PDB names through the included header)
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Actor: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function693940: GUESS(low); provisional member name
@@ -8,16 +9,22 @@
 // CI hash: 0x693940 ?Function693940@Actor@@QEAAX_N@Z
 #include "Actor_693940.h"
 
-// Guess: Enable the actor mode or restore its state and numeric value on disabling.
-void Actor::Function693940(bool enabled)
+// Guess: puts an essential actor down, or lets it get up again: alive, healed of its damage and without the bleedout animation.
+void Actor::Function693940(bool a_enabled)
 {
-    if (enabled) { SetState(false); SetMode(7); return; }
-    if ((flags & 0x1e00000) == 0xe00000) {
-        SetMode(0);
-        if (!manager693940->Busy()) {
-            float value = ReadValue(2, 24);
-            if (value < 0.0f) { SetValue(24, 1.0f - value); }
+    if (a_enabled) {
+        SetCurrentSceneActionComplete(false);
+        SetLifeState(ACTOR_LIFE_STATE::kEssentialDown);
+        return;
+    }
+    if (actorState1.lifeState == static_cast<std::uint32_t>(ACTOR_LIFE_STATE::kEssentialDown)) {
+        SetLifeState(ACTOR_LIFE_STATE::kAlive);
+        if (!g_dataHandler219ded8->IsClearingData()) {
+            const float damage = GetActorValueModifier(ACTOR_VALUE_MODIFIER::kDamage, kHealth);
+            if (damage < 0.0f) {
+                RestoreActorValue(kHealth, 1.0f - damage);
+            }
         }
-        state &= ~0x40u;
+        boolFlags &= ~kInBleedoutAnimation;
     }
 }

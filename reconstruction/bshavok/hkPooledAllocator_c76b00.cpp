@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc76b00 hkPooledAllocator::hkPooledAllocator
 // CI hash: 0xc76b00 ??0hkPooledAllocator@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkPooledAllocator_c76b00.h"
 
 // Sets a new object to its starting values.

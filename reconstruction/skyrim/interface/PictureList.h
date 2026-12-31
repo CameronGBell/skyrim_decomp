@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PictureList, Picture, kPicture_7, kPicture_8, Find, entry, first, next, id, picture, Draw, unk04: GUESS(low)
+// PictureList, Picture, kPicture_7, kPicture_8, Find, FindSecond, FindIn, a_first, entry, first, second, next, id, picture, Draw, unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,9 +20,22 @@ public:
         kPicture_8 = 8
     };
 
+    // The picture with the number in the first chain.
     static UIPicture* Find(std::int32_t a_id)
     {
-        for (PictureList* entry = first; entry; entry = entry->next) {
+        return FindIn(first, a_id);
+    }
+
+    // The picture with the number in the second chain.
+    static UIPicture* FindSecond(std::int32_t a_id)
+    {
+        return FindIn(second, a_id);
+    }
+
+    // The picture with the number in the chain that starts at a_first, or null.
+    static UIPicture* FindIn(PictureList* a_first, std::int32_t a_id)
+    {
+        for (PictureList* entry = a_first; entry; entry = entry->next) {
             if (entry->id == a_id) {
                 return entry->picture;
             }
@@ -33,7 +46,8 @@ public:
     // Draws a picture in a rectangle.
     static void Draw(const UIRect& a_bounds, UIPicture* a_picture);  // callee at 0x15d38f0
 
-    static PictureList* first;  // 0x369aea8
+    static PictureList* first;   // 0x369aea8
+    static PictureList* second;  // 0x369aff8; the second chain, searched by the merged Function15e37f0
 
     std::int32_t id;           // 00
     std::uint8_t unk04[0x24];  // 04

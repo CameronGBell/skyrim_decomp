@@ -3,26 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieView, GFxMovieView::Ownerd41380, Interfaced41380, SlotNN, g_globalHeap3275ae0, unk08, unk0C: GUESS(low) STANDIN; real owner and second base unknown, the table stored at 0x10 has no RTTI
 // GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24)
-// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GMemoryHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscaleform/GMemoryHeap.h
 #pragma once
 
-class GMemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0a();
-    virtual void Slot0b();
-    virtual void Free(void* block);
-};
+#include "../../bsscaleform/GMemoryHeap.h"
 
 extern GMemoryHeap* g_globalHeap3275ae0;
 

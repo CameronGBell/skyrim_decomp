@@ -5,7 +5,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSoundHandle::IsValid, BSSoundHandle::SetPosition, BSSoundHandle::Play, BSAudioManager::GetSoundHandleByName, TESWaterSystem::AddRipple, TaskQueueInterface::QueueAddRipple: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSWaterCollisionManager, BGSWaterCollisionManager::PlaySplashEffects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSSoundHandle, BSSoundHandle::IsValid, BSSoundHandle::SetPosition, BSSoundHandle::Play, BSSoundHandle::soundID, BSSoundHandle::state, BSAudioManager, BSAudioManager::GetSingleton, TESWaterForm, TESWaterForm::GetDangerous, TESObjectCELL, PlayerCharacter, PlayerCharacter::parentCell, PlayerCharacter::GetParentCell, TESWaterSystem, TaskQueueInterface, NiPoint3, NiMatrix3, NiMatrix3::entry, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// BSSoundHandle, BSSoundHandle::IsValid, BSSoundHandle::SetPosition, BSSoundHandle::Play, BSSoundHandle::soundID, BSSoundHandle::state, BSAudioManager, BSAudioManager::GetSingleton, TESWaterForm, TESWaterForm::GetDangerous, TESObjectCELL, PlayerCharacter, PlayerCharacter::parentCell, PlayerCharacter::GetParentCell, TESWaterSystem, TaskQueueInterface, NiMatrix3, NiMatrix3::entry, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSSoundHandle::assumedSource: GUESS(low); CommonLibSSE-NG names the member assumeSuccess
 // Function15a8050: name from the merged unit skyrim_shared/actors/PlayerCharacter_6a1540.h
 // the globals named g_ with an address, TESObjectCELL::GetWaterType_2bf3e0, GetRandomGenerator_1ea850, BSRandom, BSRandom::GetNumber_ce44e0, IsTaskPoolRequired_6e49e0, SpawnParticle_4aeaf0, GetRandomAngle, SetZRotation, kSplashSoundFlags, kRadiansPerRandomStep, kRippleSize, Slot00 to Slot1A, unk00: GUESS(low); local names after what the code does
@@ -16,15 +17,9 @@
 #include <cstdint>
 
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiAVObject;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiMatrix3
 {

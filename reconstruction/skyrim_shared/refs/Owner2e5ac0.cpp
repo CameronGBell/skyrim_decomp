@@ -7,6 +7,7 @@
 // Adapted bodies: none
 // 0x2e5ac0 Owner2e5ac0::Function2e5ac0
 #include "Owner2e5ac0.h"
+#include "../inventory/InventoryChanges.h"
 #include <limits>
 
 // guess: same compiled code as matched 0x2e5a60 apart from relocated fields; its role here is not established.

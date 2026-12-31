@@ -10,35 +10,8 @@
 #pragma once
 
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(std::uint32_t aFormID);
-};
+#include "TESForm_148de0.h"
 
 class TESClass : public TESForm
 {
 };
-
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual std::uint8_t GetVersion();
-
-    bool LoadFormID(std::uint32_t& aFormID);
-
-    template <class T>
-    bool LoadFormID(T*& arpForm);
-};
-
-template <class T>
-inline bool BGSLoadGameBuffer::LoadFormID(T*& arpForm)
-{
-    std::uint32_t uiFormID = 0;
-    bool bResult = LoadFormID(uiFormID);
-    arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(uiFormID));
-    return bResult;
-}

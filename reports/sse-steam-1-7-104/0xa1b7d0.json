@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,20 +27,30 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e5aa1238fa1883d9d1552a4fe340bd9d5b5651c2ccb79e13b9d036d1ac733ebd",
+        "object_sha256": "75f81b0563368b40aed61e0e34f34a3e5654f9d734e4c65a0137aa2179908a0f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/IFunction.h",
           "reconstruction/bsscript/NativeFunctionBase.h",
           "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
           "reconstruction/bsscript/SkyrimVM_9d8e40.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/leaves/VPtrDispatch1.h",
           "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.cpp",
           "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleSmartPointer.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/FreeFunction_a1b620.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/FreeFunction_a135b0.h",
           "reconstruction/unmapped/support/Obj9fece0.h",
           "reconstruction/unmapped/support/Ownera1b5d0_a1b5d0.h",
@@ -50,18 +60,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "93a69c5284c3c23c9ffdc3783a2b855e6f9482b0",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "193b59cb9b20825c655cdd95834d047cb4443bbe",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +84,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51869410201,
+    "run_id": 52897243518,
     "rva": "0xa1b7d0",
     "schema": 2,
-    "source_sha256": "8077a810e3bf7dad77b9aa119914e34276caa700b90c777648aa79ee190da489",
+    "source_sha256": "6ab4556bd135e7908681e8dddacf25be3ce1f1c9fc7efde742dede58a431ae5e",
     "status": "pass",
     "symbols": [
       "?RegisterReferenceAliasNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
@@ -106,14 +116,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "10afc13edd16fdf893d170941c89a200650f2a769aa0f53c955760bd52e608db",
           "code_sections": 12,
-          "object_sha256": "e5aa1238fa1883d9d1552a4fe340bd9d5b5651c2ccb79e13b9d036d1ac733ebd"
+          "object_sha256": "75f81b0563368b40aed61e0e34f34a3e5654f9d734e4c65a0137aa2179908a0f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -234,7 +244,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.cpp",
-          "source_revision": "8077a810e3bf7dad77b9aa119914e34276caa700b90c777648aa79ee190da489"
+          "source_revision": "6ab4556bd135e7908681e8dddacf25be3ce1f1c9fc7efde742dede58a431ae5e"
         },
         "symbol_map_sha256": "0276514907ccf55a8b4a0e2a814f18a18e250696177cfc06785c444a8d7e42ac",
         "target": {
@@ -247,20 +257,30 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.cpp",
-    "digest": "8077a810e3bf7dad77b9aa119914e34276caa700b90c777648aa79ee190da489",
+    "digest": "6ab4556bd135e7908681e8dddacf25be3ce1f1c9fc7efde742dede58a431ae5e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/IFunction.h",
       "reconstruction/bsscript/NativeFunctionBase.h",
       "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
       "reconstruction/bsscript/SkyrimVM_9d8e40.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/leaves/VPtrDispatch1.h",
       "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.cpp",
       "reconstruction/skyrim/papyrus/FreeFunction_a1b7d0.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleSmartPointer.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/FreeFunction_a1b620.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/FreeFunction_a135b0.h",
       "reconstruction/unmapped/support/Obj9fece0.h",
       "reconstruction/unmapped/support/Ownera1b5d0_a1b5d0.h",

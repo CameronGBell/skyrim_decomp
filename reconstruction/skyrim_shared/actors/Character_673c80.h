@@ -10,10 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class CharacterBlockArg
-{
-};
+#include "CharacterSubobject_673c80.h"
 
 class CharacterBlock
 {
@@ -22,30 +19,6 @@ public:
     CharacterBlockArg unk3C0;   // 3C0
 };
 static_assert(offsetof(CharacterBlock, unk3C0) == 0x3C0, "CharacterBlock::unk3C0 offset");
-
-class CharacterSubobject
-{
-public:
-    virtual void VirtualSlot00();  // 00
-    virtual void VirtualSlot01();  // 01
-    virtual void VirtualSlot02();  // 02
-    virtual void VirtualSlot03();  // 03
-    virtual void VirtualSlot04();  // 04
-    virtual void VirtualSlot05();  // 05
-    virtual void VirtualSlot06();  // 06
-    virtual void VirtualSlot07();  // 07
-    virtual void VirtualSlot08();  // 08
-    virtual void VirtualSlot09();  // 09
-    virtual void VirtualSlot10();  // 10
-    virtual void VirtualSlot11();  // 11
-    virtual void VirtualSlot12();  // 12
-    virtual void VirtualSlot13();  // 13
-    virtual void VirtualSlot14();  // 14
-    virtual void VirtualSlot15();  // 15
-    virtual void VirtualSlot16();  // 16
-    virtual void VirtualSlot17();  // 17
-    virtual void Process(CharacterBlockArg* a_arg, bool* a_out);  // 18
-};
 
 class Character
 {

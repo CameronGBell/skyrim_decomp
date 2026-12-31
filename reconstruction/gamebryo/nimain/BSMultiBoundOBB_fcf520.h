@@ -5,8 +5,9 @@
 // NiObject, MemoryManager, Allocate, NiCloningProcess, CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
-// NiMatrix3, BSMultiBoundOBB::rotation, ::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the compared unit BSMultiBoundOBB_fcf6e0.h
-// BSMultiBoundAABB::unk10, a_cloning, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundOBB::rotation, ::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the compared unit BSMultiBoundOBB_fcf6e0.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// BSMultiBoundAABB::unk10, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers: GUESS(low)
 #pragma once
 
@@ -15,11 +16,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "NiMatrix3_ede280.h"
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "three rows of three floats");
 
 class BSMultiBoundAABB : public NiObject

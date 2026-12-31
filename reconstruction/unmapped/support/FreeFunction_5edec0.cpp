@@ -1,16 +1,14 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations and the other sources of the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
-// 0x5edec0 Function5edec0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-
+// 0x5edec0 FirstResponse
+// Adapted bodies: none
 #include "FreeFunction_5edec0.h"
 
-// Resets cursor40 to &head18 and returns true if cursor40 and *cursor40 are non-null.
-bool Function5edec0(Obj5edec0* a_obj)
+// Goes back to the first response and reports whether there is one.
+bool FirstResponse(Dialogue_5edec0& a_owner)
 {
-	void** cursor = &a_obj->head18;
-	a_obj->cursor40 = cursor;
-	return cursor != nullptr && *cursor != nullptr;
+    a_owner.currentResponse = &a_owner.responses;
+    return a_owner.HasResponse();
 }

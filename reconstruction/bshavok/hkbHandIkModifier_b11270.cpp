@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb11270 hkbHandIkModifier::hkbHandIkModifier
 // CI hash: 0xb11270 ??0hkbHandIkModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbHandIkModifier_b11270.h"
 
 // Sets a new object to its starting values.

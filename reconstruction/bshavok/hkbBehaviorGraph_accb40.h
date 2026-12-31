@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph_accb40: EXE_RTTI STANDIN; a view of hkbBehaviorGraph with all its members; the merged views (hkbBehaviorGraph.h, hkbBehaviorGraph_acd750.h, BSiStateTaggingGenerator_bb5830.h) keep most members as unknown bytes or leave them out
 // Functionaccb40: GUESS(low); a placeholder, CrashLogger gives only an old-build address for it
+// Activate, doUpdateActiveNodes: CRASHLOGGER_PDB(59818@2026.10.24)
+// CreateVariableValues: GUESS(low); as in bshavok/hkbBehaviorGraph.h
+// a_context, a_arg2: GUESS(low)
 // variableMode, uniqueIdPool, idToStateMachineTemplateMap, mirroredExternalIdMap, pseudoRandomGenerator, rootGenerator, data, rootGeneratorClone, activeNodes, activeNodeTemplateToIndexMap, activeNodesChildrenIndices, globalTransitionData, eventIdMap, attributeIdMap, variableIdMap, characterPropertyIdMap, variableValueSet, nodeTemplateToCloneMap, nodeCloneToTemplateMap, stateListenerTemplateToCloneMap, nodePartitionInfo, numIntermediateOutputs, jobs, allPartitionMemory, numStaticNodes, nextUniqueId, isActive, isLinked, updateActiveNodes, stateOrTransitionChanged: OBSERVED; names and offsets from the image's reflection data. guess: the element types of the arrays
 // Functionacd790, Functionacd7e0, Functionacd830, Functionacd880, Functionace880, a_object: GUESS(low); the merged Owneracd790.h, Owneracd7e0.h, Owneracd830.h, Owneracd880.h and Ownerace880.h declare them on owners that they do not know
 // hkbNode_accb40: EXE_RTTI STANDIN; hkbNode with a name that can be assigned; the name in hkbModifierGenerator_b03a80.h has a constructor only
@@ -143,6 +146,9 @@ public:
     }
 
     hkbBehaviorGraph_accb40* Functionaccb40(hkReferencedObject* a_rootGenerator);  // compared: 0xaccb40
+    void Activate(hkbContext_accb40& a_context);
+    void doUpdateActiveNodes(hkbContext_accb40& a_context, void* a_arg2);  // callee at 0xb29f40
+    void CreateVariableValues();  // callee at 0xacd680
 
     // Each replaces one of the counted members, in this order: eventIdMap, attributeIdMap, variableIdMap, characterPropertyIdMap, globalTransitionData.
     void Functionacd790(hkReferencedObject* a_object);  // callee at 0xacd790

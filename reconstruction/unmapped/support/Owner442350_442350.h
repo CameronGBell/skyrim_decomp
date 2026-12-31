@@ -1,37 +1,25 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: adapted in part from the merged unit skyrim/ai/combat/Owner8ae8c0; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::LookupByID, BSHandleRefObject, BSHandleRefObject::refCount, ObjectRefHandle, BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; TESForm and the reference classes only have what the body uses
+// ObjectRefHandle, BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Owner442350: GUESS(low) STANDIN
-// LoadGame, CreateHandle17e4b0, LoadFormID_637ab0, g_emptyHandle219e55c, kCountMask, native, handle, position, unk08, unk0C, unk10: GUESS(low)
+// LoadGame, CreateHandle17e4b0, LoadFormID_637ab0, g_emptyHandle219e55c, native, handle, position, unk10: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// BSHandleRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the name this unit was drafted with; declared in the included skyrim_shared/refs/BSHandleRefObject.h, which names its own source
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// BSHandleRefObject::kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    static constexpr std::uint32_t kCountMask = 0x3FF;
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 struct ObjectRefHandle
@@ -48,9 +36,6 @@ public:
     void LoadFormID_637ab0(std::uint32_t* a_formID);                                    // callee at 0x637ab0
 };
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
 static_assert(offsetof(Actor, refCount) == 0x28, "Actor::refCount offset");
 
 void CreateHandle17e4b0(ObjectRefHandle& a_out, Actor* a_actor);  // callee at 0x17e4b0

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x804210",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the loop without the result of the functor",
+        "the walk as an inline helper over the functor type, which is then called instead of expanded"
+      ],
+      "still_differs": "agrees only when the loop tests a result that is always \"continue\" for this functor",
+      "suspected_cause": "one walk template over the functor type; 0x804040 is the same walk with another functor, so both should be explicit instantiations",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

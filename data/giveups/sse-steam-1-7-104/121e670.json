@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x121e670",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the sibling form, helper shapes, every recipe"
+      ],
+      "still_differs": "the path without room uses minus one from a register and the velocity is computed in another order; 430 against 417 bytes",
+      "suspected_cause": "the append of the array",
+      "best_similarity": 84.17,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

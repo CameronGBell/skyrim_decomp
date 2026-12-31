@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESModelLODList: EXE_RTTI
-// BaseFormComponent: STANDIN EXE_RTTI; only its virtual destructor is declared
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESModelLODList::unk08, TESModelLODList::Function1eca50, Obj1eca50, kModelLODContext, context, count: GUESS(low)
 #pragma once
 
@@ -11,6 +11,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSTArray.h"
+#include "../../declarations/BaseFormComponent.h"
 
 // Memory context the engine records while the list is emptied.
 constexpr std::uint32_t kModelLODContext = 0x65;
@@ -20,12 +21,6 @@ class Obj1eca50
 {
 public:
     virtual ~Obj1eca50();
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESModelLODList : public BaseFormComponent

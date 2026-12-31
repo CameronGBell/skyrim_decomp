@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x128d480",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "constructor, append, conversion and resize in other forms"
+      ],
+      "still_differs": "the warning for missing input loses one test of the count",
+      "suspected_cause": "not known",
+      "best_similarity": 65.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // 0x855240 ScatterTable_855240::SetAtImpl
 // CI hash: 0x855240 ??$SetAtImpl@UNoOpPreviousValueFunctor_855240@@@ScatterTable_855240@@QEAA_NAEBIAEBUSmartPointer_855240@@AEAUNoOpPreviousValueFunctor_855240@@@Z
+// 0x855790 SavedObjects855790::Add
+// CI hash: 0x855790 ?Add@SavedObjects855790@@QEAAXIPEAURefObject_855240@@@Z
 // Adapted bodies: none here; BSTScatterTableKernel::GetNewEntry is included, not copied.
 #include "ScatterTable_855240.h"
 
@@ -50,3 +52,11 @@ bool ScatterTable_855240::SetAtImpl(const std::uint32_t& arKey, const SmartPoint
 
 template bool ScatterTable_855240::SetAtImpl<NoOpPreviousValueFunctor_855240>(
     const std::uint32_t&, const SmartPointer_855240&, NoOpPreviousValueFunctor_855240&);
+
+// Stores the object under the number, in place of one that was there.
+void SavedObjects855790::Add(std::uint32_t auiNumber, RefObject_855240* apObject)
+{
+    const SmartPointer_855240      pointer(apObject);
+    NoOpPreviousValueFunctor_855240 previous;
+    objects.SetAtImpl(auiNumber, pointer, previous);
+}

@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // 0x43d330 Function43d330
+// CI hash: 0x43d330 ?Function43d330@@YAHH@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 
 #include "FreeFunction_43d330.h"

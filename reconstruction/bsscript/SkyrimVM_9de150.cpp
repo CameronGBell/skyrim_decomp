@@ -1,6 +1,9 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations; Fallout 4 sibling source only as resemblances found by the origin check).
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9de150 SkyrimVM::ProcessEvent
+// 0x9ed350 PerkFragmentArguments::~PerkFragmentArguments
+// CI hash: 0x9de150 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESPerkEntryRunEvent@@PEAV?$BSTEventSource@UTESPerkEntryRunEvent@@@@@Z
+// CI hash: 0x9ed350 ??1PerkFragmentArguments@@UEAA@XZ
 // Adapted bodies: none
 #include "SkyrimVM_9de150.h"
 

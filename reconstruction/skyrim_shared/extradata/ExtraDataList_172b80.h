@@ -16,18 +16,7 @@
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
-
-enum class ExtraDataType : std::uint32_t
-{
-    kReferenceHandle = 0x1C,
-    kAliasInstanceArray = 0x88
-};
-
-class BSExtraData
-{
-public:
-    std::uint8_t unk00[0x10];  // 00
-};
+#include "TESForm_172b80.h"
 
 class AliasFunctor;
 
@@ -40,26 +29,6 @@ public:
     std::uint8_t unk00[0x18];  // 00
 };
 
-class TESForm
-{
-public:
-    struct RecordFlags
-    {
-        enum RecordFlag : std::uint32_t
-        {
-            kDeleted = 1 << 5
-        };
-    };
-
-    virtual ~TESForm();  // 00
-
-    std::uint8_t  unk08[0x08];  // 08
-    std::uint32_t formFlags;    // 10
-    std::uint8_t  unk14[0x0C];  // 14
-};
-static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -70,8 +39,6 @@ static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraL
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
-
-extern const std::uint32_t g_invalidHandle219e55c;
 
 class ExtraReferenceHandle : public BSExtraData
 {

@@ -2,21 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneLODExtraData: EXE_RTTI
-// NiExtraData, NiExtraData::name, NiExtraData::SetName, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData, NiExtraData::name, NiExtraData::SetName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSBoneLODExtraData::BSBoneLODExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BoneLODPartA, BoneLODPartB, BoneLODLists, lists, g_fixedString432fe80, unk00, unk08: GUESS(low)
 // first, second: GUESS(low)
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiExtraData
 {

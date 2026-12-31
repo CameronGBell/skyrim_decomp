@@ -1,10 +1,21 @@
-// Source exposure: mixed (sibling game-code body; the pinned image listing).
-// Code origin: adapted from the sibling body listed in the header; names and prototypes as labelled there
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// CI hash: 0x582580 ?ConstructDefaultItems@?$BSTArray@UTransientRefData@Manager@Explosion@@VBSTArrayHeapAllocator@@@@QEAAXII@Z
-// 0x582580 BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructDefaultItems
-// Adapted bodies: BSTArray::ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427
+// 0x582580 BSTArray<ArrayItem_582580, BSTArrayHeapAllocator>::DestroyItems
+// CI hash: 0x582580 ?DestroyItems@?$BSTArray@UArrayItem_582580@@VBSTArrayHeapAllocator@@@@AEAAXII@Z
+// Adapted bodies: none
 #include "BSTArray_582580.h"
 
-template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+// Runs the destructor of a_number elements from a_first on.
+template <class T, class Allocator>
+void BSTArray<T, Allocator>::DestroyItems(std::uint32_t a_first, std::uint32_t a_number)
+{
+    T* item = static_cast<T*>(this->data) + a_first;
+    for (std::uint32_t i = 0; i < a_number; ++i) {
+        item->~T();
+        ++item;
+    }
+}
+
+template void BSTArray<ArrayItem_582580, BSTArrayHeapAllocator>::DestroyItems(std::uint32_t, std::uint32_t);

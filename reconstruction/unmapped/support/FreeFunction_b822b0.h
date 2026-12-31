@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; unmapped/support/Objb5e940.h, unmapped/support/hkbWorld_ad98a0.h, unmapped/support/bshavok/hkpEntity_b4af40.h and unmapped/support/bshavok/hkpConstrainedSystemFilter_ba56a0.h, labelled there; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; Objb5e940.h, hkbWorld_ad98a0.h, bshavok/hkpEntity_b4af40.h, bshavok/hkpConstrainedSystemFilter_ba56a0.h and Ownerb82550_b82550.h in unmapped/support or on main, which draw on CrashLogger names, the image's type information, the sibling decompilation and community declarations; labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Calleeb822b0: GUESS(low); the name main declares it under in unmapped/support/Objb5e940.h
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // hkSmallArray, m_data, m_size: from bshavok/hkpEntity_b4af40.h, labelled there
-// hkpConstraintListener: from bshavok/hkpConstrainedSystemFilter_ba56a0.h, labelled there
-// constraintRemovedCallback, m_listeners: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpConstraintInstance_b822b0, hkpConstraintListener_b822b0, Unk_01, unk00, a_instance, g_timerNameb822b0_19f5798: GUESS(low) STANDIN; partial views, only what the code uses is declared; the timer name is in the image and not yet defined in this repository
+// hkpConstraintListener, constraintRemovedCallback: from bshavok/hkpConstrainedSystemFilter_ba56a0.h, labelled there
+// hkpConstraintInstance, m_listeners: from unmapped/support/Ownerb82550_b82550.h, labelled there
+// hkpConstraintInstance_b822b0, a_instance, g_timerNameb822b0_19f5798: GUESS(low) STANDIN; the timer name is in the image, bound by address and not yet defined in this repository
 // i, j: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,29 +15,12 @@
 
 #include "Objb5e940.h"
 #include "hkbWorld_ad98a0.h"
+#include "Ownerb82550_b82550.h"
 #include "bshavok/hkpEntity_b4af40.h"
 #include "bshavok/hkpConstrainedSystemFilter_ba56a0.h"
 
-class hkpConstraintInstance_b822b0;
-
-// guess: the listener with the slots up to the one called here, which main's class lacks.
-class hkpConstraintListener_b822b0 : public hkpConstraintListener
-{
-public:
-    // Not reconstructed here; guess: the slot for an added constraint.
-    virtual void Unk_01();  // 01
-    // Not reconstructed here; guess: tells the listener that the constraint was removed.
-    virtual void constraintRemovedCallback(hkpConstraintInstance_b822b0* a_instance);  // 02
-};
-
-// guess: partial view of the constraint; its list of listeners.
-class hkpConstraintInstance_b822b0
-{
-public:
-    std::uint8_t                                unk00[0x40];  // 00
-    hkSmallArray<hkpConstraintListener_b822b0*> m_listeners;  // 40
-};
-static_assert(offsetof(hkpConstraintInstance_b822b0, m_listeners) == 0x40, "m_listeners offset");
+// The constraint with its list of listeners, under the name this unit was written with.
+typedef hkpConstraintInstance hkpConstraintInstance_b822b0;
 
 // guess: the name the listener calls are timed under.
 extern const char g_timerNameb822b0_19f5798[];

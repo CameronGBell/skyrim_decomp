@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xafdde0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a loop over a ring queue with a helper for the translation"
+      ],
+      "still_differs": "registers and the form of the loop counter; about 44% of the instructions",
+      "suspected_cause": "the types behind the remapper",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

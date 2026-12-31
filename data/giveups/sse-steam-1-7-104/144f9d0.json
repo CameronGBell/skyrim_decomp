@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x144f9d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about a seventh of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "noexcept, inline and a template class",
+        "an empty list and then an assignment"
+      ],
+      "still_differs": "the constructor of the member list stays a call; the structure is known",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 6.5,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

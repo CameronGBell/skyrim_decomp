@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11b5140",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared inline heap repair with a sift helper and different placements of the root test."
+      ],
+      "still_differs": "Moving heap repair into a helper still schedules the added flag and initial heap positions differently.",
+      "suspected_cause": "A reusable slot copy operation may affect temporary lifetimes when reordering the heap.",
+      "best_similarity": 51.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

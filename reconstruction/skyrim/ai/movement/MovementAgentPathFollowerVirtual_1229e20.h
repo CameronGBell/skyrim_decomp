@@ -2,17 +2,13 @@
 // Code origin: adapted from the matched twin 0x11ccfa0 (reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.cpp); checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAgentPathFollowerVirtual: EXE_RTTI; declared in MovementAgentPathFollowerVirtual_122a340.h; the compared function stands in slot 4 of its first virtual table
-// IMovementControllerRegisterInterface, Unk_02, Unk_03, BSFixedString, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in MovementAgentPathFollowerStandard_11ccfa0.h, whose bases do not show the slot that 0x122a340 fills
+// IMovementControllerRegisterInterface, Unk_02, Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in MovementAgentPathFollowerStandard_11ccfa0.h, whose bases do not show the slot that 0x122a340 fills
 // RegisterInterface, UnregisterInterface, a_key, a_handler, queryPathFollowingName, setPathFollowingName: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include "MovementAgentPathFollowerVirtual_122a340.h"
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../../bscore/BSFixedString.h"
 
 // Keeps the interfaces of a movement controller by name.
 class IMovementControllerRegisterInterface

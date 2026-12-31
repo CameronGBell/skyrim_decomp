@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged headers; the image's run-time type information; the pinned image listing). See BGSProcedureDialogueActivateExecState_4634d0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the save steps follow skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (open pull request 4603 at commit b1d25081d4, same contributor, MIT), the count and the loop over the handles skyrim/ai/Crime_7b7830, the handle array skyrim/ai/SandBoxActorPackageData_7bf6b0.h, the load steps skyrim/ai/BGSProcedureShoutExecState_484e30 (all three open pull request 4634 at commit 25741b858b, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x46a980 BGSProcedureFleeExecState::SaveGame

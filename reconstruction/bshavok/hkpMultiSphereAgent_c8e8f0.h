@@ -1,7 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; 2013 map symbol names, CrashLogger PDB names and community declarations, partly through the included headers; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling resemblance only, the executable's run-time type information; 2013 map symbol names, CrashLogger PDB names and community declarations, partly through the included headers; the pinned image listing).
 // Code origin: written from the pinned image listing; no other unit was followed for the two functions, and the shared collision stand-ins come through the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the copy constructor and operator= of hkVector4 follow CommonLibSSE-NG@b93280e include/RE/H/hkVector4.h and src/RE/H/hkVector4.cpp:6 (MIT), with the aligned load added.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp (similar body: hkVector4::operator=; not opened, this body follows CommonLibSSE-NG; CC0-1.0)
 // hkpMultiSphereAgent: STANDIN EXE_RTTI; declared again because the merged bshavok/hkpSymmetricAgentLinearCast_c7bc10.h keeps the child agents as untyped words and has its own hkpCollisionInput, which cannot stand beside bshavok/hkpWorld_b5a190.h
 // KeyAgentPair, KeyAgentPair::key, agent, childAgents, storage: GUESS(low)
 // hkpMultiSphereShape, hkpSphereShape: STANDIN EXE_RTTI; declared again because the merged bshavok/bhkMultiSphereShape_10b08c0.h and bshavok/bhkSphereShape_1089d10.h stand on their own hkpShape, which cannot stand beside bshavok/hkpWorld_b5a190.h

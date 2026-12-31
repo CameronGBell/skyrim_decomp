@@ -4,6 +4,7 @@
 // InventoryUtils, GetWornMaskVisitor: EXE_RTTI STANDIN
 // GetWornMaskVisitor::Visit: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWornMaskVisitor::slotMask, GetEntrySlotMask, GetWeaponSlotMask, a_weapon, a_entry, object, biped, type, mask, kLightForm, kWeaponForm, kAmmoForm, kAmmoMask, kNoWeaponType, kWeaponTypes, GetWornMaskVisitor_2422f0: GUESS(low)
+// FormType, FormType::Light, FormType::Weapon, FormType::Ammo: declared and labelled in skyrim_shared/forms/TESForm.h, which the included header includes
 #pragma once
 
 #include <cstddef>

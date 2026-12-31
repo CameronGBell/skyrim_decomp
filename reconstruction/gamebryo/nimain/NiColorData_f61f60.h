@@ -4,7 +4,7 @@
 // Base form: shared header declarations/NiObject.h for NiObject.
 // NiColorData, KeyType, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiColorData::~NiColorData, NiColorData::GetRTTI, NiColorData::LoadBinary, NiColorData::SaveBinary, NiColorData::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiColorData::Functionf61f60, g_colorKeyDeleters331e790, g_colorKeySizes331eb92: GUESS(low); the function name is the queue placeholder and the two globals are named after the RVAs they occupy.
+// NiColorData::Functionf61f60, g_colorKeyDeleters331e790, g_colorKeySizes331eb92: GUESS(low); the function and globals are named after their RVAs.
 // NiColorKey: GUESS(low); only referenced behind a pointer, its layout is never read here.
 #pragma once
 

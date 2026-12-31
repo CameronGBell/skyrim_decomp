@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x81ec40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a ternary, an if and a helper, forms of the constructors of the timer and the location, a helper for the loop, several recipes"
+      ],
+      "still_differs": "same length and equal exception data; 9 instructions, two float parameters in other registers and a kept copy of the start time",
+      "suspected_cause": "unknown; an isNew flag in place of an early return gives the right exception states",
+      "best_similarity": 89.12,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, NiObject, BSFixedString, NiPointer, SimpleArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to what the constructor touches
+// NiObject, BSFixedString, NiPointer, SimpleArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to what the constructor touches
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // NiControllerSequence, InterpArrayItem, IDTag, NiControllerSequence::name, arraySize, arrayGrowBy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // interpArray, idTagArray, seqWeight, textKeys: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,6 +13,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "../../declarations/NiRefObject.h"
 
 class NiAVObject;
 class NiControllerManager;
@@ -19,15 +21,6 @@ class NiStringPalette;
 class NiTextKeyExtraData;
 class BSAnimNote;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;  // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiObject : public NiRefObject

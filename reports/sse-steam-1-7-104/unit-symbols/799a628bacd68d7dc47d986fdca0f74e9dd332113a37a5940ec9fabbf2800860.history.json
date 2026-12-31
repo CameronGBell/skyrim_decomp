@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/799a628bacd68d7dc47d986fdca0f74e9dd332113a37a5940ec9fabbf2800860.json",
+  "versions": [
+    {
+      "sha256": "799a628bacd68d7dc47d986fdca0f74e9dd332113a37a5940ec9fabbf2800860",
+      "base": null,
+      "added": [
+        "?RunPendingSteps_eafdd0@@YAXXZ",
+        "?g_pending_3281570@@3_NA",
+        "?RunFirstStep_eadaa0@@YAXXZ",
+        "?Functioneae560@@YAXXZ"
+      ]
+    }
+  ]
+}

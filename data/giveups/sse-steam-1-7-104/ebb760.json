@@ -25,6 +25,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/ebb760/2"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read listing only; observed loop/control-flow shape outside getter/setter/thunk"
+      ],
+      "still_differs": "not attempted; shape excluded",
+      "suspected_cause": "loop or complex control flow",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x811d10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a three argument span constructor, named center and half width with fast floating point."
+      ],
+      "still_differs": "Compiled output differs in the initial span copy and scan alignment.",
+      "suspected_cause": "The compiler discards a temporary span write before the array store.",
+      "best_similarity": 93.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

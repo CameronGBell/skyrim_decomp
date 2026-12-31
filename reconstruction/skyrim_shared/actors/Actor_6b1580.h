@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, ActorProcess, Actor, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess, Actor, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Func282_14060AA70: CRASHLOGGER_PDB(59818@2026.10.24)
 // CharController282, ActorProcess::GetController, kNiPointZero: GUESS(low)
 // CharController282::unk00, CharController282::unk314, CharController282::unk318, CharController282::unk31d, Actor::unk00: GUESS(low)
@@ -9,13 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern const NiPoint3 kNiPointZero;
 

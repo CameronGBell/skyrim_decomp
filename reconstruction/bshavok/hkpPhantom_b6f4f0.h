@@ -7,11 +7,13 @@
 // GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, UpdateShapeCollectionFilter, DeallocateInternalArrays, a_aabb, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OwningArray_b6f4f0: STANDIN GUESS(low); stands for the Havok array that frees itself
 // hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h, labelled there; hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
+// FireCollidableRemoved, a_wasAdded: GUESS(low); shared notification for overlap listeners
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkBool.h"
 #include "bshavok/hkHeapArray_b96a60.h"
 #include "bshavok/hkpWorldObject_b5dc00.h"
 
@@ -49,6 +51,8 @@ public:
     virtual void           DeallocateInternalArrays();                                           // 0E
 
     void Routine140A913B0();  // callee at 0xb6f9a0
+
+    void FireCollidableRemoved(hkpCollidable* a_collidable, hkBool a_wasAdded);
 
     OwningArray_b6f4f0<hkpPhantomOverlapListener*> overlapListeners;  // D0
     OwningArray_b6f4f0<hkpPhantomListener*>        phantomListeners;  // E0

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb1c7d0 hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect
 // CI hash: 0xb1c7d0 ??0hkbGeneratorTransitionEffect@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbGeneratorTransitionEffect_b1c7d0.h"
 
 // Copies another object.

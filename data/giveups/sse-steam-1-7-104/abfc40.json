@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xabfc40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one form with both compilers: collects the values of a key and works through them"
+      ],
+      "still_differs": "the order of loops and calls; about 84% of the instructions",
+      "suspected_cause": "the shape of the search helper",
+      "best_similarity": 16.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of key and value"
+      ],
+      "still_differs": "the key and the value are in each other place",
+      "suspected_cause": "the iterator of the map; the signature of the callee is unsettled too",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

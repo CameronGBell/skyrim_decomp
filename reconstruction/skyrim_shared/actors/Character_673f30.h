@@ -1,27 +1,22 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, Actor, Character, TESBoundObject, TESActorBaseData, TESActorBase, ExtraDataList, BaseExtraList, BSExtraData: EXE_RTTI
+// TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, Actor, Character, TESActorBaseData, TESActorBase, ExtraDataList, BaseExtraList, BSExtraData: EXE_RTTI
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // ExtraDataList::GetLeveledNPC: CRASHLOGGER_PDB(59818@2026.10.24); prototype read from the listing
 // ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kReanimate, ActorState::ActorState1, ActorState::actorState1, ActorState::actorState2, ActorState1::lifeState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::boolFlags, Actor::BOOL_FLAGS, Actor::kEssential, Actor::kProtected, TESActorBaseData::actorData, ACTOR_BASE_DATA, ACTOR_BASE_DATA::actorBaseFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::kEssential, ACTOR_BASE_DATA::kProtected, TESObjectREFR::extraList, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // Character::Function673f30, ExtraDataList::Function172ec0, ExtraDataList::Function172ef0, TESObjectREFR::baseObject, unk*, pad*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "../forms/TESForm_6b3a20.h"
 
 class BSExtraData;
-
-class BSReadWriteLock
-{
-public:
-    // 00
-    std::uint32_t _writerThread;
-    // 04
-    std::uint32_t _lock;
-};
 
 class BaseExtraList
 {
@@ -50,15 +45,6 @@ public:
     BSReadWriteLock _lock;
 };
 static_assert(0x20 == sizeof(ExtraDataList), "the extra data list spans 0x20 bytes in this build");
-
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    // 08
-    std::uint8_t unk08[0x28];
-};
 
 struct ACTOR_BASE_DATA
 {

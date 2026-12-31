@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/640d1971d7cd7d482e4c35e3403803c9cdaa96c25efb03ef174ceb0ba6a6d5fb.json",
+  "versions": [
+    {
+      "sha256": "640d1971d7cd7d482e4c35e3403803c9cdaa96c25efb03ef174ceb0ba6a6d5fb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function11c7210@@YA_NPEAVContext_11c7210@@@Z",
+        "??0ScrapItems_11c7210@@QEAA@II@Z",
+        "?BuildItems@Context_11c7210@@QEAA_NAEAVScrapItems_11c7210@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?SortIndicesOutOfLine_11c7210@@YAXAEAVScrapUIntArray_11c7210@@AEBUCompare_11c7210@@II@Z",
+        "?MergePair@Context_11c7210@@QEAAXPEAUScoredItem_11c7210@@0@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1ScrapItems_11c7210@@QEAA@XZ",
+        "??1ScrapUIntArray_11c7210@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

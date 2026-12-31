@@ -9,10 +9,11 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/IngredientItem.cpp:250
 // IngredientItem and bases: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 #pragma once
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 class BGSLoadFormBuffer;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent {
 public:
     void LoadGame(BGSLoadFormBuffer*); void Revert(BGSLoadFormBuffer*);

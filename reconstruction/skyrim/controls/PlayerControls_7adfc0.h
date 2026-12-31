@@ -1,13 +1,15 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerControls, BSTEventSink, BSTEventSource, InputEvent, MenuOpenCloseEvent, MenuModeChangeEvent, TESFurnitureEvent, LookHandler: EXE_RTTI
+// PlayerControls, BSTEventSource, InputEvent, MenuOpenCloseEvent, MenuModeChangeEvent, TESFurnitureEvent, LookHandler: EXE_RTTI
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // PlayerControls::ProcessEvent, PlayerControlsData, data, lookHandler, movementHandler, mode, menu, unk2A: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSEventNotifyControl, kContinue, kStop, Mode, kHidden, kDisplayed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::Function7ae8b0, LookHandler::Function7b4d10, MovementHandler, kNoTarget, lookTarget, unk00, unk20, gap2B, unk54, a_change, a_sender, a_events: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BSTEventSink.h"
 
 enum class BSEventNotifyControl
 {
@@ -17,14 +19,6 @@ enum class BSEventNotifyControl
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_change, BSTEventSource<Event>* a_sender) = 0;
-};
 
 class InputEvent;
 class MenuOpenCloseEvent;

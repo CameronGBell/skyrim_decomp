@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc23430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a general two-pivot builder with the same pivot twice, then inlined it and evaluated the opposite arm first."
+      ],
+      "still_differs": "252/438. Length agrees but angular terms and the weighted sum use different registers.",
+      "suspected_cause": "The common pivot changes when the compiler can discard one input and reuse the shuffled axis.",
+      "best_similarity": 57.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

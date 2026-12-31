@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::Remove (its RemoveHead step split off here), from pull request 4119, commit a9ff0c2244, skyrim_shared/extradata/ExtraWaterLightRefs_183f20.h (same contributor, MIT); BSSimpleList::~BSSimpleList (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66), through the same header
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 resembles BSSimpleList::RemoveHead (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // TESRegionObject, TESRegionObjectList: STANDIN EXE_RTTI; the class names come from the type descriptors of the image, only what the compared code uses is declared
 // BSSimpleList: STANDIN SIBLING(fo4-private@1b765c70, author-permission)
 // m_item, m_pkNext, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)

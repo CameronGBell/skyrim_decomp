@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd89f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 19 forms, among them a constructor for the rectangle and other orders of the statements"
+      ],
+      "still_differs": "the position of one 16-byte store of zero before a call; about 1% of the instructions",
+      "suspected_cause": "the order in which the compiler places the store",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,7 +2,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function12f69f0, Ctx_12f69f0, CtxInner_12f69f0, OutObj_12f69f0, GetErrCode_12f69f0, gCleanupGate_12f69f0, gCleanupFn_12f69f0: GUESS(low)
+// proxy: GUESS(low)
+// bnet::AsyncOperationProxy: from Owner_13977f0.h, labelled there
 #pragma once
+
+#include "Owner_13977f0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -62,7 +66,10 @@ static_assert(sizeof(Ctx_12f69f0) == 0x60, "Ctx_12f69f0 size");
 struct OutObj_12f69f0
 {
     OutObj_12f69f0(std::uint32_t zero, void* arg1, Ctx_12f69f0* ctx, std::uint64_t errCode, void* arg2);
-    ~OutObj_12f69f0();
+
+    bnet::AsyncOperationProxy proxy;  // 00
 };
+static_assert(offsetof(OutObj_12f69f0, proxy) == 0, "proxy offset");
+static_assert(sizeof(OutObj_12f69f0) == 0x28, "operation result size");
 
 OutObj_12f69f0 Function12f69f0(void* arg1, void* arg2);  // compared: 0x12f69f0

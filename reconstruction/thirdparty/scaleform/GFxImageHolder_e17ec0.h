@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxImageResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxImageInfo, GetResource, GFxImageHolder, unk10, info, resource, unk28, key, unk40, unk48, unk50: GUESS(low); offsets and sizes are from the listing
+// GFxImageInfo, GetResource, GFxImageHolder, unk10, info, resource, unk28, key, unk40, unk48, unk50, a_info, a_key, a_unk28: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@ class GFxImageHolder : public GRefCountNTSImpl
 {
 public:
     GFxImageHolder(GFxImageInfo* a_info, const ResourceKey& a_key);
+    GFxImageHolder(GFxImageInfo* a_info, std::uint64_t a_unk28);  // compared: 0xe17fb0
     ~GFxImageHolder() override;
 
     std::uint64_t          unk10;     // 10

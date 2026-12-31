@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb56c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the body of the merged 0xb56e40 with a search that keeps the size"
+      ],
+      "still_differs": "the size is read again, and the order of two arguments; about 8% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

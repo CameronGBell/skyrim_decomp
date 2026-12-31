@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6a9d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "over a third of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "144 forms of the fill and of the count"
+      ],
+      "still_differs": "the number is kept at another place",
+      "suspected_cause": "something before the fill",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -31,6 +31,9 @@ static_assert(sizeof(TechniqueData_1f7d20) == 0x28, "TechniqueData_1f7d20 size")
 class BGSMultiTechniqueAttach : public MultiTechniqueBase_1f7d20
 {
 public:
+    class ActionPolicy;  // defined in skyrim_shared/forms/BGSMultiTechniqueAttach_1f8660.h
+    class DetachPolicy;  // the same
+
     ~BGSMultiTechniqueAttach() override;  // compared: 0x1f7d20
 
     std::uint8_t unk08[0x08];    // 08

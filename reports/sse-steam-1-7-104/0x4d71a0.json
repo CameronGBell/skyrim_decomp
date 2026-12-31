@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,36 +27,39 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4749b21f4f3066262014271806459d1f622184f17be13b16bbe8836a4eb347f1",
+        "object_sha256": "4d5f888593917aba02ba782a5ccb583de5c111d46a873b765d3ae0f0605c26d0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
           "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/BGSWorldLocation.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
           "reconstruction/skyrim_shared/pathfinding/Pathing.h",
           "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.cpp",
           "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "7926fe151d735e5820227e15c3fb1638341f485d",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "1c38bc2bcb008573bc73a9dbc53977fc6a8a0698",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51877815240,
+    "run_id": 52876103914,
     "rva": "0x4d71a0",
     "schema": 2,
-    "source_sha256": "73126bd691e174541d773d02d4266796fc646450a0f0d93ca148cd5b77ef29fc",
+    "source_sha256": "e0cdaabb6cfdfaff6282d8fcf97fae8a06bf13f1de8e70e6d161e0829771fd5f",
     "status": "pass",
     "symbols": [
       "?Function4d71a0@Pathing@@QEAA?AVBSPathingLocation@@PEAVActor@@@Z"
@@ -101,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "39f66223a5866ed242525580caa7851f87f342c7701b6e963ff2da55dc48022a",
           "code_sections": 4,
-          "object_sha256": "4749b21f4f3066262014271806459d1f622184f17be13b16bbe8836a4eb347f1"
+          "object_sha256": "4d5f888593917aba02ba782a5ccb583de5c111d46a873b765d3ae0f0605c26d0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.cpp",
-          "source_revision": "73126bd691e174541d773d02d4266796fc646450a0f0d93ca148cd5b77ef29fc"
+          "source_revision": "e0cdaabb6cfdfaff6282d8fcf97fae8a06bf13f1de8e70e6d161e0829771fd5f"
         },
         "symbol_map_sha256": "514ab28ccb582532b15107e3c56277933d5761cea257af5b9ae14d2f0f572558",
         "target": {
@@ -208,18 +211,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.cpp",
-    "digest": "73126bd691e174541d773d02d4266796fc646450a0f0d93ca148cd5b77ef29fc",
+    "digest": "e0cdaabb6cfdfaff6282d8fcf97fae8a06bf13f1de8e70e6d161e0829771fd5f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
       "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/BGSWorldLocation.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
       "reconstruction/skyrim_shared/pathfinding/Pathing.h",
       "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.cpp",
       "reconstruction/skyrim_shared/pathfinding/Pathing_4d71a0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },

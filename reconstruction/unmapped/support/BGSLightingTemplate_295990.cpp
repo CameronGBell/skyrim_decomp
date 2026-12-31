@@ -3,10 +3,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x295990 BGSLightingTemplate::Load
+// CI hash: 0x295990 ?Load@BGSLightingTemplate@@QEAA_NPEAUBGSLightingTemplateFile@@@Z
 // Adapted bodies: none.
 #include "BGSLightingTemplate_295990.h"
 
 // Load lighting subrecords and supply the primary color when the fallback is absent.
+// The CrashLogger PDB lists Load without parameters and returning nothing; this declaration follows what the body reads and returns.
 bool BGSLightingTemplate::Load(BGSLightingTemplateFile* file)
 {
     if (file->type() != 0x6C) {

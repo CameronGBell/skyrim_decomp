@@ -18,6 +18,8 @@
 // SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, DeadCountItem, actor, count, item, SliceBSSimpleList::next, unkD8, unk124, unkF4: GUESS(low); unk00..unk2B8
 // NiSourceTexture, Sky, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerManager: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES::Function1a4cc0, TESObjectCELL::Function2cacc0, TESObjectLAND::Function2aee30, a_hide, a_layer, a_show, a_attachedOnly: GUESS(low)
+// NiAVObject::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 
@@ -93,6 +95,7 @@ public:
     bool Function2b09e0(const NiPoint3& a_pos, NiColorA& a_color);
     TESLandTexture* Function2b0f50(const NiPoint3& a_pos);
     TESLandTexture* Function2aaa70(const NiPoint3& a_pos);
+    void Function2aee30();  // callee at 0x2aee30
 };
 
 class NiNode;
@@ -111,7 +114,8 @@ public:
     virtual NiNode* AsNode();              // 18
     void UpdateObjectUpwards(NiUpdateData& a_data);
 
-    std::uint8_t unk10[0xE4];           // 10
+    const char* name;                   // 10
+    std::uint8_t unk18[0xDC];           // 18
     union
     {
         std::uint8_t flags;             // F4
@@ -189,6 +193,7 @@ public:
     TESObjectLAND* Function2bcbf0();
     NiNode* GetCell3D();
     void Function2c72b0(bool a_flag);
+    void Function2cacc0(bool a_hide, std::uint32_t a_layer);  // callee at 0x2cacc0
     void Function1acc70(bool* a_flag);
 
     std::uint64_t unk30;       // 30
@@ -308,6 +313,7 @@ public:
     void Function1a4900();
     void Function1a4a30(TESActorBase* a_actor, std::int16_t a_count);
     void Function1a4b80(const char* a_filename);
+    void Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly);
     TESObjectCELL* GetCellAtGrid(std::int32_t a_x, std::int32_t a_y);
     bool IsCellLoaded(const TESObjectCELL* a_cell, bool a_flag) const
     {

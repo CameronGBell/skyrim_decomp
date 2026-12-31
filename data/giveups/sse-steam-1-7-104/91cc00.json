@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x91cc00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the sorted insert of the merged BSBoneLODExtraData_fffbf0.h on a scrap array: same length, 6 lines",
+        "a sorted insert of its own with a test for a missing place: equal bytes, but the test can never hold"
+      ],
+      "still_differs": "the image has the sorted insert with a test that can never hold, on a scrap array; the merged BSTArray_3ac6e0.h has that insert for the heap array only",
+      "suspected_cause": "a merged sorted insert with an allocator parameter that sets the lower bound after the test for an empty array",
+      "best_similarity": 96.59,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

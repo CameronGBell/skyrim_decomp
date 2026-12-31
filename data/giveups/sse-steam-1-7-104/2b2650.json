@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b2650",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "shared the header of the sibling land function",
+        "built the bound from center and radius",
+        "tried an inline helper that takes the bound, which was worse"
+      ],
+      "still_differs": "The stack slot of the built bound sits before the per quadrant bounds in ours and after them in the target, plus the same double radius store as the sibling. The candidate is 358 bytes and the target is 382.",
+      "suspected_cause": "Stack layout and an unknown bound copy form.",
+      "best_similarity": 63.87,
+      "similarity_basis": "aligned matching bytes of the best compare 244/382 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2b2650.cpp"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the radius of the bound as a number and as an integer, which settles the copy",
+        "an accessor for the geometry, no second question, the question in the loop"
+      ],
+      "still_differs": "the form that matches asks twice whether the data have been read, although nothing in between can change it; without that 372 of 382 bytes",
+      "suspected_cause": "an accessor of the original that asks for itself",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1158e10",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "forms of the product"
+      ],
+      "still_differs": "the product is built in another order",
+      "suspected_cause": "the multiply method of the matrix class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

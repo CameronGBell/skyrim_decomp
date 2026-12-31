@@ -1,14 +1,18 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
-// Code origin: original reconstruction from binary analysis; names from CommonLibSSE-NG (MIT) and powerof3/CommonLibSSE (GPL-3.0); no external implementation body is copied
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; Function2c4400 adapted from the sibling decompilation; other sibling source lines named by the origin check, not opened).
+// Code origin: original reconstruction from binary analysis; names from CommonLibSSE-NG (MIT) and powerof3/CommonLibSSE (GPL-3.0); no external implementation body is copied into this header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // The names CreateDuplicateForm and IsParentForm come from powerof3/CommonLibSSE 654e55f, which is GPL-3.0; that licence applies to those declarations.
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
-// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Adapted bodies: TESObjectCELL::Function2c4400, from src/f4staging/f4blk_1403b0000_c_f2.cpp (0x1403bc730) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// It is compared in unmapped/support/TESObjectCELL_2c4400.cpp. tools/check_origin.py reports short helpers of main's text here as similar to the last two Sibling source lines.
 // TESObjectCELL, GetbhkWorld, GetCoordinates, GetLocation, GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterReferenceListLock, ExitReferenceListLock, GetEncounterZone: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); names from the Address Library function table, no declaration in the community headers.
 // BaseFormComponent, TESForm, BGSEncounterZone, BGSLocation, bhkWorld, TESWorldSpace, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, ExtraDataList, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
 // Function2da2e0, ForEachDecalRef: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_c_f2.cpp:14
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -56,6 +60,7 @@ class BGSLoadFormBuffer;
 class TESFile;
 class TESObjectREFR;
 class bhkWorld;
+class NiPoint3;
 
 class IDecalRefFunctor
 {
@@ -334,5 +339,9 @@ public:
     int  Function2c1210();
     bool QCanHideLOD() const;
     void Function2c5ca0(LODSource* a_src);
+
+    // Function2c4400, a_start, a_end: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+    // Returns true when a segment stays in the own cell at either end or crosses its rectangle between them.
+    bool Function2c4400(const NiPoint3& a_start, const NiPoint3& a_end);
 };
 static_assert(sizeof(TESObjectCELL) == 0x148, "layout");

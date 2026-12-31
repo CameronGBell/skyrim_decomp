@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc54d80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared whole matrix copies and explicit columns with several start clamps and remaining-count loops."
+      ],
+      "still_differs": "395/441. Matrix columns agree, but start clamping and the order of the loop updates differ.",
+      "suspected_cause": "Clamping the starting index may change how the compiler selects the first matrix.",
+      "best_similarity": 89.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

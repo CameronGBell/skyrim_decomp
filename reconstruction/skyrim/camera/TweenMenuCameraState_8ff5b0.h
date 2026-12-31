@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Base form: shared header skyrim/camera/TESCameraState.h for TESCameraState.
+// Base form: shared header skyrim/camera/ThirdPersonState_8fd390.h for TESCameraState.
 // TweenMenuCameraState, TweenMenuCameraState::GetRotation, TweenMenuCameraState::~TweenMenuCameraState, TweenMenuCameraState::Begin, TweenMenuCameraState::End, TweenMenuCameraState::Update, TweenMenuCameraState::GetTranslation: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TweenMenuCameraState layout fields: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiQuaternion::FromEulerAnglesXYZ: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -11,19 +11,17 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "skyrim/camera/TESCameraState.h"
-
-template <class T> class BSTSmartPointer;
+#include "skyrim/camera/ThirdPersonState_8fd390.h"
 
 class TweenMenuCameraState : public TESCameraState
 {
 public:
-    virtual ~TweenMenuCameraState() ;  // 00
-    virtual void Begin() ;  // 01
-    virtual void End() ;  // 02
-    virtual void Update(BSTSmartPointer<TESCameraState>& a_nextState) ;  // 03
-    virtual void GetRotation(NiQuaternion& a_rotation);  // compared: 0x8ff5b0  // slot 04
-    virtual void GetTranslation(NiPoint3& a_translation) ;  // 05
+    ~TweenMenuCameraState() override;  // 00
+    void Begin() override;  // 01
+    void End() override;  // 02
+    void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03
+    void GetRotation(NiQuaternion& a_rotation) const override;  // compared: 0x8ff5b0  // slot 04
+    void GetTranslation(NiPoint3& a_translation) const override;  // 05
 
     NiQuaternion initialRotation;  // 20
     float initialFOV;  // 30

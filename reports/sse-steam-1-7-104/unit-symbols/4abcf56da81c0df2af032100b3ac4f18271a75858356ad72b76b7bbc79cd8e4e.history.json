@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4abcf56da81c0df2af032100b3ac4f18271a75858356ad72b76b7bbc79cd8e4e.json",
+  "versions": [
+    {
+      "sha256": "4abcf56da81c0df2af032100b3ac4f18271a75858356ad72b76b7bbc79cd8e4e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?FindBestNode11911c0@@YAPEAUTreeBinNode_1191530@@PEBVTreeBinLookup_1191530@@_K@Z",
+        "?g_upperBits1ab7ad0@Scaleform@@3QBEB",
+        "?g_lowerBits1ab7bd0@Scaleform@@3QBEB"
+      ]
+    }
+  ]
+}

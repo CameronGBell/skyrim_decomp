@@ -6,9 +6,10 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESForm, TESObjectREFR, OBJ_REFR, Actor, NiPoint3, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, data at 0x40 with location at 0x14, currentProcess at 0xF8 (RE/T/TESForm.h, RE/T/TESObjectREFR.h, RE/A/Actor.h)
-// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// TESForm, TESObjectREFR, Actor, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR::location, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, data at 0x40 with location at 0x14, currentProcess at 0xF8 (RE/T/TESForm.h, RE/T/TESObjectREFR.h, RE/A/Actor.h)
 // AIProcess::SetActorsDetectionEvent: SYMBOLS(tesv-2013-map); declared as the merged unit skyrim/ai/AIProcess_6f2560.h declares it
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unk60, target, loudness, actor, process: GUESS(low)
@@ -16,32 +17,19 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-class TESBoundObject;
 
 enum class FormType : std::uint8_t
 {
     ActorCharacter = 0x3E
 };
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(offsetof(OBJ_REFR, location) == 0x14, "OBJ_REFR::location offset");
 
 class TESForm

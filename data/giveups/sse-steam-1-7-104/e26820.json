@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe26820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Integer address arithmetic, byte pointers and reordered addition for pool padding."
+      ],
+      "still_differs": "Register allocation and scheduling of the padding calculation still differ.",
+      "suspected_cause": "Pointer types and intermediate sum lifetimes may account for the difference.",
+      "best_similarity": 65.25,
+      "similarity_basis": "154 of 236 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

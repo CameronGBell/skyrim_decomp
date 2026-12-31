@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequencedData: EXE_RTTI; the base of the four sequenced data classes
-// hkbContext: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view, only its first member
-// hkbContext::character, hkbCharacter, hkbEventQueue: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbContext: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view, two of its members
+// hkbContext::character, hkbContext::eventQueue, hkbCharacter, hkbEventQueue: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk08: GUESS(low)
 // a_flag, hkbSequencedData::Update, a_sender, a_context, a_time, a_queue, a_symbolIdMap, a_nextSample: GUESS(low); slot 3, named for what the four overrides do
 #pragma once
 
@@ -19,7 +20,9 @@ struct hkbEventQueue;
 class hkbContext
 {
 public:
-    hkbCharacter* character;  // 00
+    hkbCharacter*  character;    // 00
+    std::uint8_t   unk08[0x10];  // 08
+    hkbEventQueue* eventQueue;   // 18, may be missing
 };
 
 // Values or events that a sequence plays over time, in time order.

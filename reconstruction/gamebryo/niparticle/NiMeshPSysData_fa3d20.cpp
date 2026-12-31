@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfa3d20 NiMeshPSysData::`scalar deleting destructor'
 // CI hash: 0xfa3d20 ??_GNiMeshPSysData@@UEAAPEAXI@Z
+// 0xfa3410 NiMeshPSysData::~NiMeshPSysData
+// CI hash: 0xfa3410 ??1NiMeshPSysData@@UEAA@XZ
 // RemoveLastPool, a_pools, pool: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:299
 // Adapted bodies: NiMeshPSysData::~NiMeshPSysData

@@ -4,26 +4,18 @@
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
 // TESProduceForm, TESProduceForm::Function1ee500, TESProduceForm::~TESProduceForm, TESProduceForm::InitializeDataComponent, TESProduceForm::ClearDataComponent, TESProduceForm::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // harvestSound, produceItem, produceChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESBoundObject: STANDIN GUESS(low); minimal polymorphic stand-ins so the dynamic_cast on produceItem emits a real RTTI cast
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // BGSSoundDescriptorForm: GUESS(low); pointee of harvestSound, only stored here
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/BaseFormComponent.h"
+#include "TESForm_6b3a20.h"
 
 class TESFile;
 class BGSSoundDescriptorForm;
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-};
-
-class TESBoundObject : public TESForm
-{
-};
-
 class TESProduceForm : public BaseFormComponent
 {
 public:

@@ -2,23 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: EXE_RTTI
-// BSFixedString, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, TESBoundObject::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, TESBoundObject::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Function2fd880, TESObjectREFR::Function2eeb70, TESObjectREFR::unk00, TESObjectREFR::HasSearchableBase, TESBoundObject::unk00, NiAVObject2fd880, NiAVObject2fd880::Function549600, NameTarget2fd880, NameTarget2fd880::Function19ebc0, SearchResult2fd880, root, sink, name, result, pooledName, start, searchable, found, kFormType24, kFormType28, kFormType29, kFormType36, kFormType50, kFormType51: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString() :
-        data(nullptr) {}
-    ~BSFixedString();
-
-    // 00
-    const char* data;
-};
+#include "../bscore/BSFixedString.h"
 
 class TESBoundObject
 {

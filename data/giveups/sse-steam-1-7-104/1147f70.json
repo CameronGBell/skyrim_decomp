@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1147f70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried direct assignment, a typed sample element and in-place construction for each sample."
+      ],
+      "still_differs": "The sign flag initialization and sample append differ despite equal function lengths in the strongest draft.",
+      "suspected_cause": "The sign flag lifetime and array indexing form change scheduling.",
+      "best_similarity": 94.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

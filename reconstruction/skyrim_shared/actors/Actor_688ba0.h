@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 4 PDB names and sibling source f3_decomp, both through bscore/AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 4 PDB names and sibling source f3_decomp, both through bscore/AutoMemContext.h; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the lock follows the merged unit bscore/BSTEventSource_cf2b60, the handle constructor follows skyrim_shared/actors/Actor_68fb00
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), in the form of the merged unit bscore/BSTEventSource_cf2b60 (MIT); ActorHandle::ActorHandle follows TESObjectREFR::GetHandle in the merged unit skyrim_shared/actors/Actor_68fb00 (MIT)
 // Actor, Actor::SetProcessLevel, ActorProcess, TESObjectREFR: from skyrim_shared/actors/Actor_690780.h; BSSpinLock, a_pauses: from bscore/BSSpinLock.h; MemoryManager: from bscore/MemoryManager.h; labelled there

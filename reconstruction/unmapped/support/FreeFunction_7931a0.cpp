@@ -2,14 +2,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// CI hash: 0x7931a0 ?Function7931a0@@YAXPEAUObj7931a0@@@Z
 // 0x7931a0 Function7931a0
 // Adapted bodies: none
 #include "FreeFunction_7931a0.h"
 
-// Restores the vtable on a_obj and clears both associated global pointers.
-void Function7931a0(Obj7931a0* a_obj)
+// Clear the derived registration before the base clears its instance pointer.
+void Function7931a0(Obj7931a0* a_object)
 {
-    g_global0_7931a0 = nullptr;
-    a_obj->vtable00 = g_vtable7931a0;
-    g_global1_7931a0 = nullptr;
+    a_object->~Obj7931a0();
 }

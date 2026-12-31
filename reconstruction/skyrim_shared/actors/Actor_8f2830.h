@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::GetAttackChance, GetAttackChance: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, NiPoint3, AttackData, IsBlocking, attackChance, x, y, z, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, AttackData, IsBlocking, attackChance, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // GetCombatStyle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // position: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Function86aa30, Function867ca0, normalAttackMult, powerAttackMult, bashMult, unk00, unk20: GUESS(low) STANDIN
@@ -11,13 +12,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0c, "NiPoint3 size mismatch");
 
 struct AttackData

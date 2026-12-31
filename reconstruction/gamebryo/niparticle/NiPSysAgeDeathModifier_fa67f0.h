@@ -1,23 +1,22 @@
-// Source exposure: mixed (community class declarations; the pinned image listing).
+// Source exposure: mixed (FNV sibling; FO4 PDB; community class declarations; the pinned image listing, CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysAgeDeathModifier, NiPSysModifier, NiPSysData, NiPSysSpawnModifier, NiParticleInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysAgeDeathModifier, NiPSysData, NiPSysSpawnModifier, NiParticleInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // spawnOnDeath, spawnModifier: SYMBOLS(fo4-pdb)
 // numVertices, particleInfo, age, lifeSpan, lastUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Update: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape lead, rewritten against the pinned listing
 // SpawnChildParticles, RemoveParticle, fTime, fCollisionTime, uiIndex, pkPosition, pkRadii, pkRotation: GUESS(low)
-// unk08, unk28, pad31, slot01 through slot41, unk80: GUESS(low); storage and vtable slots placed from the listing offsets
+// unk08, pad31, slot01 through slot41, unk80: GUESS(low); storage and vtable slots placed from the listing offsets
+// NiPSysModifier: EXE_RTTI; through gamebryo/niparticle/NiPSysModifier_fa12b0.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPSysModifier: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included gamebryo/niparticle/NiPSysModifier_fa12b0.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
+#include "NiPSysModifier_fa12b0.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct NiColorA
@@ -92,14 +91,6 @@ public:
 static_assert(offsetof(NiPSysData, numVertices) == 0x7C, "numVertices offset");
 static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "particleInfo offset");
 
-class NiPSysModifier
-{
-public:
-    virtual ~NiPSysModifier();  // 00
-    std::uint8_t      unk08[0x18];    // 08
-    NiParticleSystem* target;         // 20
-    std::uint8_t      unk28[0x08];    // 28
-};
 static_assert(offsetof(NiPSysModifier, target) == 0x20, "target offset");
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 

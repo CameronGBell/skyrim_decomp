@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxShapeBase, GFxShapeBase::GFxShapeBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the layout is the one of CommonLibSSE-NG, and only the destructor of the virtual functions is declared
-// GFxShapeBase::~GFxShapeBase, edgeBounds, unk20, unk28, unk30, unk38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk38 is 16 bits wide here, which is what the constructor clears
+// GFxShapeBase::~GFxShapeBase, edgeBounds, unk20, unk28, unk30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// flags, unk39: GUESS(low); unk38 in CommonLibSSE-NG, but the shape functions test and set single bits of the first byte only, so the two cleared bytes are separate members here
 // refCount: GUESS(low); unk18 in CommonLibSSE-NG, but the merged 0xe26370 (unmapped/support/Obje26370) counts a shape up there with an atomic addition
 // GRect::Clear: GUESS(low)
 // GRect, GRectF, left, top, right, bottom: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -41,9 +42,10 @@ public:
     std::uint64_t            unk20;       // 20
     std::uint64_t            unk28;       // 28
     std::uint64_t            unk30;       // 30
-    std::uint16_t            unk38;       // 38
+    std::uint8_t             flags;       // 38
+    std::uint8_t             unk39;       // 39
 };
 static_assert(offsetof(GFxShapeBase, edgeBounds) == 0x08, "GFxShapeBase::edgeBounds offset");
 static_assert(offsetof(GFxShapeBase, refCount) == 0x18, "GFxShapeBase::refCount offset");
-static_assert(offsetof(GFxShapeBase, unk38) == 0x38, "GFxShapeBase::unk38 offset");
+static_assert(offsetof(GFxShapeBase, flags) == 0x38, "GFxShapeBase::flags offset");
 static_assert(sizeof(GFxShapeBase) == 0x40, "GFxShapeBase size");

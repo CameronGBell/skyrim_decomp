@@ -14,8 +14,8 @@
 #pragma once
 #include <cstdint>
 #include <cstddef>
-struct NiPoint2 { float x, y; };
-struct NiPoint3 { float x, y, z; };
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 struct NiQuaternion { float w, x, y, z; };
 class NiAVObject;
 class NiNode;
@@ -68,7 +68,6 @@ struct PlayerControlsData
 };
 static_assert(offsetof(PlayerControlsData, fovSlideMode) == 0x27, "field of view slide flag offset");
 static_assert(sizeof(PlayerControlsData) == 0x30, "PlayerControlsData size");
-template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class InputEvent;
 class MenuOpenCloseEvent;
 class MenuModeChangeEvent;

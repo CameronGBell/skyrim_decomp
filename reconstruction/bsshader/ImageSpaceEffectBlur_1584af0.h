@@ -10,55 +10,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
-
-class ParamArray
-{
-public:
-    virtual ~ParamArray();
-
-    ImageSpaceEffectParam*& operator[](std::uint32_t a_index) { return _data[a_index]; }
-
-    void SetAt(std::uint32_t a_index, ImageSpaceEffectParam* a_element)
-    {
-        if (a_index >= _freeIdx) {
-            _freeIdx = static_cast<std::uint16_t>(a_index + 1);
-            if (a_element) {
-                ++_size;
-            }
-        } else if (_data[a_index]) {
-            if (!a_element) {
-                --_size;
-            }
-        } else if (a_element) {
-            ++_size;
-        }
-        _data[a_index] = a_element;
-    }
-
-    ImageSpaceEffectParam** _data;  // 08
-    std::uint16_t _capacity;        // 10
-    std::uint16_t _freeIdx;         // 12
-    std::uint16_t _size;            // 14
-    std::uint16_t _growthSize;      // 16
-};
-
-class ImageSpaceEffect
-{
-public:
-    ImageSpaceEffect();
-    virtual ~ImageSpaceEffect();
-
-    std::uint8_t unk08[0x20];
-    ParamArray params;  // 28
-    std::uint8_t unk40[0x50];
-};
-static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
+#include "ParamArray_1583340.h"
 
 class ImageSpaceEffectBlur : public ImageSpaceEffect
 {

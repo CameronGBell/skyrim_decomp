@@ -2,21 +2,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiAdditionalGeometryData, NiObject, NiRefObject: EXE_RTTI
-// MemoryManager, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through bscore/MemoryManager.h
 // NiAGDDataStream, NiFree, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, ClearDataStream, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, ownsData, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown24, unknown31, unknown32, unknown33: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/MemoryManager.h"
 
 void NiFree(void* a_memory);
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* a_memory, bool a_aligned);
-};
 extern MemoryManager g_memoryManager;
 extern std::int32_t  g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);

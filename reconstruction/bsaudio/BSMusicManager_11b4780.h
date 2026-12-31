@@ -1,8 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSMusicManager, BSTEventSink, BSMusicEvent: EXE_RTTI
-// BSIMusicType, BSMusicManager::musicQueue, BSMusicManager::current, BSMusicManager::unk30, BSTEventSource, BSEventNotifyControl, kContinue, kStop, BSMusicManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMusicManager, BSMusicEvent: EXE_RTTI
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSIMusicType, BSMusicManager::musicQueue, BSMusicManager::current, BSMusicManager::unk30, BSTEventSource, BSMusicManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSSpinLock, BSSpinLockGuard: from the merged header skyrim_shared/actors/PlayerCharacter_75b510.h, labelled there
 // BSMusicManager::Function11b4780, MusicTypeArray, MusicTypeArray::Release, MusicTypeArray::Clear, MusicTypeArray::Push, MusicTypeArray::entries, MusicTypeArray::capacity, MusicTypeArray::unk0C, MusicTypeArray::count, MusicTypeArray::unk14, BSMusicManager::unk34, DefaultMusicType, BSMusicManager::unk08, g_defaultMusicType20d3cb0, g_musicLock33508e0, a_type, a_event, a_source: GUESS(low)
 #pragma once
@@ -11,26 +13,13 @@
 #include <cstdint>
 
 #include "../skyrim_shared/actors/PlayerCharacter_75b510.h"
+#include "../bscore/BSTEventSink.h"
 
 class BSIMusicType;
 struct BSMusicEvent;
 
 template <class Event>
 class BSTEventSource;
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-    kStop = 1
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}                                                                        // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_source) = 0;  // 01
-};
 
 // The music types that wait to be played. bsaudio/BSMusicManager_11b46e0.h declares it too, without the push.
 class MusicTypeArray

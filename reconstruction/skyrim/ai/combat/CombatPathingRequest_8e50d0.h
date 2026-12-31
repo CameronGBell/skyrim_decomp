@@ -1,12 +1,13 @@
-// Source exposure: mixed (the executable's run-time type information; symbol names of the 2013 map, through the merged CombatPathRequest_8f0e30.h; community declarations through the save buffer header; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; symbol names of the 2013 map, through the merged CombatPathRequest_8f0e30.h; community declarations through the save buffer header; the pinned image listing; CrashLogger PDB names and sibling names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPathingRequest, PathingRequest, PathingStreamSaveGame, BSPathingStreamWrite: EXE_RTTI
+// CombatPathingRequest, PathingRequest, PathingStreamSaveGame, BSPathingStreamWrite, BSPathingStreamRead: EXE_RTTI
 // BSPathingStreamWrite::DoWritePathingRequest, BSPathingStreamWrite::DoWritePathingSolution, BSPathingStreamWrite::DoWritePlayIdleResult: SYMBOLS(tesv-2013-map); through the merged header CombatPathRequest_8f0e30.h
+// BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ObjectRefHandle, TESObjectREFR, BGSSaveGameBuffer, BSPointerHandleSmartPointer: from the merged header skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, RefrPointer18ff80, a_handle, a_out: GUESS(low); the image looks this handle up through 0x18ff80, a further copy of the lookup
 // SaveObject854fa0: the name the merged header CombatBehaviorSearchInvestigateDoor_8c8990.h gives it
-// PathingRequest::Slot00 to PathingRequest::Slot0A, PathingRequest::SaveGame, CombatPathingRequest::SaveGame, PathingSolution_8e50d0, PathingSolutionPointer_8e50d0, BSPathingStreamWrite::Slot00 to BSPathingStreamWrite::Slot0B, PathingStreamSaveGame::Slot00 to PathingStreamSaveGame::Slot0B, PathingStreamSaveGame::buffer: GUESS(low)
+// PathingRequest::Slot00 to PathingRequest::Slot0A, PathingRequest::SaveGame, CombatPathingRequest::SaveGame, CombatPathingRequest::LoadGame, PathingSolution_8e50d0, PathingSolutionPointer_8e50d0, BSPathingStreamWrite::Slot00 to BSPathingStreamWrite::Slot0B, PathingStreamSaveGame::Slot00 to PathingStreamSaveGame::Slot0B, PathingStreamSaveGame::buffer: GUESS(low)
 // PathingRequest::unk08, CombatPathingRequest::target, CombatPathingRequest::unk104, CombatPathingRequest::unk108, CombatPathingRequest::unk10C, CombatPathingRequest::solution, a_buffer, a_stream, a_object, a_solution: GUESS(low)
 #pragma once
 
@@ -15,6 +16,8 @@
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 
+class BGSLoadGameBuffer;
+class BSPathingStreamRead;
 class CombatObject;
 
 void SaveObject854fa0(BGSSaveGameBuffer* a_buffer, void* a_object);  // callee at 0x854fa0, declared only
@@ -95,7 +98,7 @@ public:
     virtual void Slot01();                               // 01
     virtual void Slot02();                               // 02
     virtual void Slot03(BSPathingStreamWrite& a_stream);  // 03; callee at 0x4e3380
-    virtual void Slot04();                               // 04
+    virtual void Slot04(BSPathingStreamRead& a_stream);   // 04; callee at 0x4e3390
     virtual void Slot05();                               // 05
     virtual void Slot06();                               // 06
     virtual void Slot07();                               // 07
@@ -111,6 +114,7 @@ class CombatPathingRequest : public PathingRequest
 {
 public:
     virtual void SaveGame(BGSSaveGameBuffer* a_buffer);  // 0B; compared: 0x8e50d0
+    virtual void LoadGame(BGSLoadGameBuffer* a_buffer);  // 0C; compared: 0x8e51e0
 
     ObjectRefHandle               target;    // 100
     std::uint32_t                 unk104;    // 104

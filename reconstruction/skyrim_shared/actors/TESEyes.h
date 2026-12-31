@@ -2,26 +2,18 @@
 // Code origin: original reconstruction written for this project from the pinned image listing; no body copied or adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared.
-// BSFixedString, TESForm, TESFullName, TESTexture, TESEyes, TESEyes::InitializeData, TESEyes::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESFullName, TESTexture, TESEyes, TESEyes::InitializeData, TESEyes::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseFormComponent, BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::data, TESFullName::fullName, TESTexture::textureName, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName::fullName, TESTexture::textureName, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unknown1B, TESForm::unknown1C, TESEyes::unknown41, TESEyes::unknown42, TESEyes::unknown44: GUESS(low); no instruction in this unit reads them, so only their size and offset are evidenced
-// TESForm::~TESForm, TESTexture::~TESTexture, BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::~TESForm, TESTexture::~TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEyes, TESFullName, TESTexture: EXE_RTTI; the layer order and the three vftable slots come from the image RTTI and the listing stores
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 0x8-byte member, only its destructor is called here
-class BSFixedString
-{
-public:
-    // BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    ~BSFixedString();
-
-    // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the inline empty destructor is needed because the target inlines it into the layer destructors below

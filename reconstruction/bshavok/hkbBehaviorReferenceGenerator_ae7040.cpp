@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xae7040 hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator
 // CI hash: 0xae7040 ??0hkbBehaviorReferenceGenerator@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbBehaviorReferenceGenerator_ae7040.h"
 
 // Sets a new object to its starting values.

@@ -1,55 +1,26 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
-// Character, Actor, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess, Function701380, Function6aded0, unk00..unkF0: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// Character: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function701380, Function6aded0, a_value: GUESS(low)
+// AIProcess: defined here. The name follows the forward declaration in skyrim_shared/actors/Actor_6d32c0.h.
+// Actor, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-struct ActorProcess {
-    void Function701380();
-};
-
-class Actor {
+class AIProcess
+{
 public:
-    std::uint64_t unk00;
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
-    std::uint64_t unk20;
-    std::uint64_t unk28;
-    std::uint64_t unk30;
-    std::uint64_t unk38;
-    std::uint64_t unk40;
-    std::uint64_t unk48;
-    std::uint64_t unk50;
-    std::uint64_t unk58;
-    std::uint64_t unk60;
-    std::uint64_t unk68;
-    std::uint64_t unk70;
-    std::uint64_t unk78;
-    std::uint64_t unk80;
-    std::uint64_t unk88;
-    std::uint64_t unk90;
-    std::uint64_t unk98;
-    std::uint64_t unkA0;
-    std::uint64_t unkA8;
-    std::uint64_t unkB0;
-    std::uint64_t unkB8;
-    std::uint64_t unkC0;
-    std::uint64_t unkC8;
-    std::uint64_t unkD0;
-    std::uint64_t unkD8;
-    std::uint64_t unkE0;
-    std::uint64_t unkE8;
-    std::uint64_t unkF0;
-    ActorProcess* currentProcess;
+    void Function701380(bool a_value);  // callee at 0x701380
 };
 
 class Character : public Actor {
 public:
-    void Function6aded0();
+    void Function6aded0(bool a_value);
 };
 
 static_assert(offsetof(Actor, currentProcess) == 0xF8,

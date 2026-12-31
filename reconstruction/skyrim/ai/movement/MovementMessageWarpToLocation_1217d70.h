@@ -4,11 +4,12 @@
 // MovementMessageWarpToLocation, MovementMessage: EXE_RTTI
 // MovementMessageWarpToLocation::Func3: CRASHLOGGER_PDB(59818@2026.10.24)
 // Location, EulerAngles, BSPathingLocation: SYMBOLS(fo4-pdb)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPathingLocation::Function11b81e0, MovementStream1217d70, Slot00, Slot01, unk00, unk08, a_stream, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The stream the message passes through; slot 1 handles one float.
 class MovementStream1217d70
@@ -24,13 +25,6 @@ public:
     void Function11b81e0(MovementStream1217d70* a_stream);
 
     std::uint8_t unk00[0x30];
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 class MovementMessage

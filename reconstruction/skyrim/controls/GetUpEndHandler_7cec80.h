@@ -6,14 +6,16 @@
 // IHandlerFunctor, BSFixedStringCI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetUpEndHandler::Handle: CRASHLOGGER_PDB(59818@2026.10.24); GetUpEndHandler::Handle_140722DC0
 // IHandlerFunctor::Handle: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG names this slot ExecuteHandler
-// IHandlerFunctor, BSIntrusiveRefCounted, BSHandleRefObject, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IHandlerFunctor, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // TESObjectREFR, Actor, FixedStrings, TaskQueueInterface, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder::GetGraphVariableImpl2, IAnimationGraphManagerHolder::GetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Get3D2, FixedStrings::GetSingleton, FixedStrings::iGetUpType, TaskQueueInterface::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24); TESObjectREFR::GetNiNode_1402917B0
 // Actor::Function6d98f0, TaskQueueInterface::Function668310, TaskQueueInterface::Function668480: GUESS(low)
 // TaskQueueInterface::Function6684c0, TaskQueueInterface::Function668500, TaskQueueInterface::singleton: GUESS(low)
-// Slot01..Slot10, Slot3B..Slot6F, refCount, pad0C, unk00, unk40, pad04: GUESS(low); only the slot order matters here
+// Slot01..Slot10, Slot3B..Slot6F, pad0C, unk00, unk40: GUESS(low); only the slot order matters here
 // Origin note: IAnimationGraphManagerHolder::GetGraphVariableInt resembles CharmedBaryon/CommonLibSSE-NG@b93280e
 // src/RE/I/IAnimationGraphManagerHolder.cpp:16 (MIT); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
@@ -23,6 +25,8 @@
 #include "declarations/BSTEventSink.h"
 #include "declarations/NiRefObject.h"
 #include "declarations/TESForm.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class BSAnimationGraphEvent;
 class BSFixedStringCI;
@@ -34,12 +38,6 @@ public:
     const char* data;  // 00
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    std::uint32_t refCount;  // 00
-};
-
 template <class Handler, class Parameter>
 class IHandlerFunctor : public BSIntrusiveRefCounted
 {
@@ -48,10 +46,6 @@ public:
     virtual bool Handle(Handler& a_handler, const Parameter& a_parameter) = 0;  // 01
 
     std::uint32_t pad0C;  // 0C
-};
-
-class BSHandleRefObject : public NiRefObject
-{
 };
 
 class IAnimationGraphManagerHolder

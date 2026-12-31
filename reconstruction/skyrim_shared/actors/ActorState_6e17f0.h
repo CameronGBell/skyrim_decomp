@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: IMovementState is folded into the vtable pointer of this standalone view.
@@ -6,6 +6,7 @@
 // ActorState::sub_14063C5F0: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorState::ActorState1, ActorState::actorState1, ActorState::actorState2, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState2::talkingToPlayer, ActorState2::forceRun, ActorState2::forceSneak, ActorState2::headTracking, ActorState2::reanimating, ActorState2::weaponState, ActorState2::wantBlocking, ActorState2::flightBlocked, ActorState2::recoil, ActorState2::allowFlying, ActorState2::staggered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::SaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState1::unk00, ActorState2::unk14: GUESS(low)
 #pragma once
 
@@ -51,6 +52,7 @@ public:
     virtual void Unk_08(void);  // 08
     virtual void Unk_14(void);  // 14
     virtual void Unk_15(void);  // 15
+    void SaveGame(class BGSSaveGameBuffer* a_buffer);       // compared: 0x6e1550
     void sub_14063C5F0(class BGSLoadGameBuffer* a_buffer);  // compared: 0x6e17f0
 
     ActorState1 actorState1;  // 08

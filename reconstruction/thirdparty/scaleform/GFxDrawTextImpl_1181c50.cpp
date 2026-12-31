@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FO3 and FO4 sibling resemblances named in the header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x1181c50 GFxDrawTextImpl::GetAlignment
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

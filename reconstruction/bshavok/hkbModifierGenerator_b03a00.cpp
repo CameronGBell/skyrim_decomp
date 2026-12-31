@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb03a00 hkbModifierGenerator::hkbModifierGenerator
 // CI hash: 0xb03a00 ??0hkbModifierGenerator@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbModifierGenerator_b03a00.h"
 
 // Sets a new object to its starting values.

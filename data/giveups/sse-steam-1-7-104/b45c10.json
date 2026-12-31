@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb45c10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a descending transform loop, named basis, indexed and pointer-based sphere access, both FP recipes and different index widths."
+      ],
+      "still_differs": "The precise recipe aligns the vector loads. The transform loop uses the center array as its address base and sign-extends the count early.",
+      "suspected_cause": "The source and destination may have been passed to a separate transformation helper before inlining.",
+      "best_similarity": 55.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

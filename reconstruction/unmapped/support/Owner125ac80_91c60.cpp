@@ -7,5 +7,5 @@
 // Adapted bodies: none.
 #include "Owner125ac80_91c60.h"
 
-// 0x597d50 and 0x598020 use it.
+// The functions at 0x597d50 and 0x598020 use it.
 static Owner125ac80 g_unk3210f28;

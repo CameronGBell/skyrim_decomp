@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing). See FreeFunction_991670.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing; the argument list comes from skyrim/interface/FreeFunction_991670.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

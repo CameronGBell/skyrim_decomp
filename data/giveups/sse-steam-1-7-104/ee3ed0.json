@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee3ed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a discarded temporary, a named one and one in an inlined helper",
+        "the object as a pointer, a reference and a counted pointer"
+      ],
+      "still_differs": "only the stack place of the returned pointer",
+      "suspected_cause": "A temporary pointer lives in a different parameter slot",
+      "best_similarity": 91.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

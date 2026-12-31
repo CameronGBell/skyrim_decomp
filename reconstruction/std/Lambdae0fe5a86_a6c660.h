@@ -13,20 +13,9 @@
 
 // Builds the standard library without exception handling. The image does not free the new wrapper when copying the
 // captured object fails, so its library was probably built this way (a guess).
-#define _HAS_EXCEPTIONS 0
-
-#include <cstddef>
-#include <cstdint>
+#include "GameAllocation_10ec50.h"
 #include <functional>
-
-#include "../bscore/MemoryManager.h"
 #include "Lambda22f0981d_5ae5a0.h"
-
-// The game's own allocation function, which takes the memory from the process allocator.
-inline void* operator new(std::size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
 
 namespace BSPlatform
 {

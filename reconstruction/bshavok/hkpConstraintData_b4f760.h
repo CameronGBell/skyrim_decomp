@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names, also through hkReferencedObject_af3a50.h; locations in the FNV and FO3 siblings, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names, also through hkReferencedObject_af3a50.h; 2013 map names through the same header; locations in the FNV and FO3 siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction written from the pinned image listing; the atom types and their members after CommonLibSSE-NG, for the types it has.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintData, userData, hkMatrix3, col0, col1, col2, hkRotation, hkTransform, rotation, translation, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkpConstraintAtom, AtomType, type, enabled, hkpSetLocalTransformsConstraintAtom, transformA, transformB, hkpSetupStabilizationAtom, maxAngle, hkpBallSocketConstraintAtom, SolvingMethod, solvingMethod, bodiesToNotify, hkUFloat8, velocityStabilizationFactor, maxImpulse, inertiaStabilizationFactor, hkp2dAngConstraintAtom, freeRotationAxis, hkpAngLimitConstraintAtom, limitAxis, minAngle, angularLimitsTauFactor, hkpTwistLimitConstraintAtom, twistAxis, refAxis, hkpConeLimitConstraintAtom, MeasurementMode, twistAxisInA, refAxisInB, angleMeasurementMode, memOffsetToAngleOffset, hkpAngFrictionConstraintAtom, firstFrictionAxis, numFrictionAxes, maxFrictionTorque, hkpAngMotorConstraintAtom, motorAxis, initializedOffset, previousTargetAngleOffset, correspondingAngLimitSolverResultOffset, targetAngle, motor, hkpRagdollMotorConstraintAtom, previousTargetAnglesOffset, target_bRca, motors, hkpConstraintMotor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kBridge, kSetLocalTransforms, kSetLocalTranslations, kSetLocalRotations, kBallSocket, kLin, kLinSoft, kLinLimit, kLinFriction, kLinMotor, k2DAng, kAng, kTwistLimit, kConeLimit, kSetupStabilization, kStabilized, kOld, kZeroWhenVectorsAligned, kZeroWhenVectorsPerpendicular: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kBridge, kSetLocalTransforms, kSetLocalTranslations, kSetLocalRotations, kBallSocket, kLin, kLinSoft, kLinLimit, kLinFriction, kLinMotor, k2DAng, kAng, kAngLimit, kTwistLimit, kConeLimit, kAngFriction, kAngMotor, kRagdollMotor, kSetupStabilization, kStabilized, kOld, kZeroWhenVectorsAligned, kZeroWhenVectorsPerpendicular: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // init: CRASHLOGGER_PDB(59818@2026.10.24)
 // LocalTranslationsAtom, LocalRotationsAtom, BridgeAtom, LinearAtom, LinearLimitAtom, LinearSoftAtom, LinearMotorAtom, LinearFrictionAtom, AngularAtom, translationA, translationB, rotationA, rotationB, axisIndex, min, max, tau, damping, isEnabled, previousTargetPositionOffset, targetPosition, frictionAxis, maxFrictionForce, firstConstrainedAxis, numConstrainedAxes, buildJacobianFunc, constraintData: GUESS(medium); named as in bshavok/hkpConstraintAtom.h, for the role in the atom
 // getIdentity, setMulInverseMul, a_a, a_b, setIdentity, kLargestImpulse, a_type, a_value, a_owner: GUESS(low)
@@ -82,8 +82,12 @@ struct hkpConstraintAtom
         kLinMotor = 11,
         k2DAng = 12,
         kAng = 13,
+        kAngLimit = 14,
         kTwistLimit = 15,
         kConeLimit = 16,
+        kAngFriction = 17,
+        kAngMotor = 18,
+        kRagdollMotor = 19,
         kSetupStabilization = 23
     };
 
@@ -163,6 +167,11 @@ struct hkp2dAngConstraintAtom : hkpConstraintAtom
 
 struct hkpAngLimitConstraintAtom : hkpConstraintAtom
 {
+    hkpAngLimitConstraintAtom() :
+        hkpConstraintAtom(kAngLimit),
+        enabled(true)
+    {}
+
     hkBool       enabled;                 // 02
     std::uint8_t limitAxis;               // 03
     float        minAngle;                // 04
@@ -211,6 +220,12 @@ struct hkpConeLimitConstraintAtom : hkpConstraintAtom
 
 struct hkpAngFrictionConstraintAtom : hkpConstraintAtom
 {
+    hkpAngFrictionConstraintAtom() :
+        hkpConstraintAtom(kAngFriction),
+        enabled(true),
+        numFrictionAxes(1)
+    {}
+
     hkBool       enabled;            // 02
     std::uint8_t firstFrictionAxis;  // 03
     std::uint8_t numFrictionAxes;    // 04
@@ -219,6 +234,13 @@ struct hkpAngFrictionConstraintAtom : hkpConstraintAtom
 
 struct hkpAngMotorConstraintAtom : hkpConstraintAtom
 {
+    hkpAngMotorConstraintAtom() :
+        hkpConstraintAtom(kAngMotor),
+        enabled(true),
+        initializedOffset(0),
+        previousTargetAngleOffset(0)
+    {}
+
     hkBool              enabled;                                  // 02
     std::uint8_t        motorAxis;                                // 03
     std::int16_t        initializedOffset;                        // 04
@@ -230,6 +252,13 @@ struct hkpAngMotorConstraintAtom : hkpConstraintAtom
 
 struct hkpRagdollMotorConstraintAtom : hkpConstraintAtom
 {
+    hkpRagdollMotorConstraintAtom() :
+        hkpConstraintAtom(kRagdollMotor),
+        enabled(true),
+        initializedOffset(0),
+        previousTargetAnglesOffset(0)
+    {}
+
     hkBool              enabled;                     // 02
     std::int16_t        initializedOffset;           // 04
     std::int16_t        previousTargetAnglesOffset;  // 06

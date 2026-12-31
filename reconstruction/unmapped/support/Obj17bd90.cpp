@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x17bd90 Obj17bd90::Assign
-// CI hash: 0x17bd90 ??4Obj17bd90@@QEAAAEAU0@PEAUTarget17bd90@@@Z
+// CI hash: 0x17bd90 ?Assign@Obj17bd90@@QEAAAEAU1@PEAUTarget17bd90@@@Z
 // Adapted bodies: none.
 #include "Obj17bd90.h"
 #include <intrin.h>
 
+// Replaces the target: bumps the new target's reference count, then releases the old one.
 Obj17bd90& Obj17bd90::Assign(Target17bd90* a_rhs)
 {
     Target17bd90* rhs = a_rhs;

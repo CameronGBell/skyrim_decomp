@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1055840",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the constraint read once and twice"
+      ],
+      "still_differs": "two loads stand in the other order",
+      "suspected_cause": "an accessor of the constraint",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

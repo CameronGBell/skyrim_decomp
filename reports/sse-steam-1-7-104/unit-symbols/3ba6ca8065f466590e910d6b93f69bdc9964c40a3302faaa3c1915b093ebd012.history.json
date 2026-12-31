@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ba6ca8065f466590e910d6b93f69bdc9964c40a3302faaa3c1915b093ebd012.json",
+  "versions": [
+    {
+      "sha256": "3ba6ca8065f466590e910d6b93f69bdc9964c40a3302faaa3c1915b093ebd012",
+      "base": null,
+      "added": [
+        "?IsDead@Actor@@QEBA_N_N@Z"
+      ]
+    }
+  ]
+}

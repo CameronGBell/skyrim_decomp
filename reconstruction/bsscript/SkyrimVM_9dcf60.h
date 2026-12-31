@@ -1,35 +1,18 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, IFreezeQuery, IStackCallbackSaveInterface, BSTEventSink, BSTEventSource, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, StatsEvent, SkyrimScript, BSScript, the event types: EXE_RTTI
+// SkyrimVM, IFreezeQuery, IStackCallbackSaveInterface, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, StatsEvent, SkyrimScript, BSScript, the event types: EXE_RTTI
+// BSTEventSource: EXE_RTTI STANDIN; through bscore/BSTEventSource_2e1810.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSource_2e1810.h
 // objectBindPolicy, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSEventNotifyControl, kContinue, ProcessEvent, ObjectBindPolicy, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, VMHandle, VMTypeID, HandlePolicy, IVirtualMachine, GetObjectHandlePolicy1, BSTSmartPointer, _ptr, impl, TESForm, formType, TESObjectREFR, objectInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource::unk00, SkyrimVM::unk210, eventData, eventSource, ObjectBindPolicy::Function9bbec0, unk00, HandlePolicy::gap08, IVirtualMachine::Slot01 to Slot2C, TESForm::unk00, unk1B, SkyrimVM::unk218, typeID, handle, object: GUESS(low)
+// kContinue, ProcessEvent, ObjectBindPolicy, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, VMHandle, VMTypeID, HandlePolicy, IVirtualMachine, GetObjectHandlePolicy1, BSTSmartPointer, _ptr, impl, TESForm, formType, TESObjectREFR, objectInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSource_2e1810.h
+// eventData, eventSource, ObjectBindPolicy::Function9bbec0, unk00, HandlePolicy::gap08, IVirtualMachine::Slot01 to Slot2C, TESForm::unk00, unk1B, SkyrimVM::unk218, typeID, handle, object: GUESS(low)
 // Adapted bodies: none known. The header's smart pointer accessor follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:203 (MIT); that body was not opened.
 #pragma once
 
 #include <cstdint>
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    // 00
-    std::uint8_t unk00[0x58];
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event* eventData, BSTEventSource<Event>* eventSource) = 0;
-};
+#include "../bscore/BSTEventSource_2e1810.h"
 
 template <class Owner>
 struct BSTSingletonSDMOpStaticBuffer

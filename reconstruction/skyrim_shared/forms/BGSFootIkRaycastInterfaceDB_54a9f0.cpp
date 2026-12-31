@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing). See BGSFootIkRaycastInterfaceDB_54a9f0.h for F4 sibling comparisons of included definitions.
 // Code origin: adapted; the body and the stand-ins follow skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560 and _54a2a0 of open pull request 4108 (commit 37670cbba4, same contributor, MIT); names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x54a9f0 BGSFootIkRaycastInterfaceDB::Function54a9f0

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6670",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "buffer accessor spelling of the index search",
+        "index search with swapped conditions, as a while loop or conditional assignment",
+        "type search as a for loop and as a while loop with an if"
+      ],
+      "still_differs": "The index search is turned into a running byte offset with an equality exit, while the target indexes with the counter and tests below.",
+      "suspected_cause": "Loop strength reduction applied by our build but not in the original, which shifts the registers of both loops.",
+      "best_similarity": 83.43,
+      "similarity_basis": "similar bytes of the best align 297/356",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e6670.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 spellings of the lookup and removal, with the index tested in different forms"
+      ],
+      "still_differs": "the order of two instructions before the search loop",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 4.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 55 forms: five first loops, index searches, old and new pointers"
+      ],
+      "still_differs": "the previous item and its copy use other registers in the first loop; an earlier record has a closer draft that this one did not start from; about 34% of the instructions",
+      "suspected_cause": "loop form",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

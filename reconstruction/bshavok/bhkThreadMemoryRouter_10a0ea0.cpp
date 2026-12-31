@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a Fallout 3 sibling file, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a Fallout 3 sibling file, cited for a resemblance only; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: adapted; the first step and the class view follow bshavok/bhkThreadMemoryRouter_10a1140 of open pull request 4108 (commit 37670cbba4, same contributor, MIT), the member destructor the merged bshavok/hkThreadMemory_10a1a00.cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dd0000_6_o2.cpp:599 resembles hkThreadMemory::~hkThreadMemory (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x10a0ea0 bhkThreadMemoryRouter::~bhkThreadMemoryRouter
 // CI hash: 0x10a0ea0 ??1bhkThreadMemoryRouter@@QEAA@XZ

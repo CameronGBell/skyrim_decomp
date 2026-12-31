@@ -340,10 +340,12 @@ Match record, recomputed from the tree:
   equal the inventory entry's, and the current symbol map places the symbol at that range.
 - **Recipe and compiler.** The recipe and `tools/verifier/pinned.sha256` match their recorded
   hashes. The recipe's compiler is the pinned `cl.exe`, and every report names that recipe's
-  hash, compiler and flags. Two other compilers are accepted: a recipe whose `compiler.binary_sha256`
+  hash, compiler and flags. Four other compilers are accepted: a recipe whose `compiler.binary_sha256`
   is the `cl.exe` of `tools/verifier/pinned/19.00.23918.sha256` (VS 2015 Update 2, the build of the
   target's Havok objects) or of `tools/verifier/pinned/19.00.23506.sha256` (Update 1, for units of recorded
-  libraries; `check.SECOND_TOOLCHAIN_PINS`) binds that pin file as its `toolchain_pin`
+  libraries and Havok code that Update 2 does not match) or of `tools/verifier/pinned/19.11.25548.sha256` (VS 2017
+  15.4, only for functions wholly inside 0xe7b0d0-0xe7bf50 or 0xea2910-0xea7fd0) or of `tools/verifier/pinned/14.00.50727.sha256` (VS 2005, for the XAPOBase range 0x1000-0x7870;
+  `check.SECOND_TOOLCHAIN_PINS`) binds that pin file as its `toolchain_pin`
   instead, and every host then checks its compiler binaries against that file. Which pin file applies is
   read from the recipe, never chosen by the record; other pin files under `pinned/` (the compiler-build
   sweep's stand-ins) are not accepted. Each host and the CI hash job build a unit with the toolchain its
@@ -825,8 +827,15 @@ symbol to be among them, so both hosts are bound to the same function. The bot b
 `pass` counts: `regressed`, `fail`, `preexisting-fail` and `unverified` give no confirmation, and a
 record without both hosts is refused as before.
 
-When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
-first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
+After exporting the current packs, the bot can reuse a whole unit's first-host comparison from any try of the
+same PR (`tools/verifier/reuse_compares.py`). Before a retry in the same slot it moves completed attempts
+aside so the export starts clean even after an interruption. The newest attempt for those inputs must have
+passed every function together within two days. The bot checks the current include closure, raw file hashes,
+v2 digest, recipe, compiler pins, target image and rows, tools, runner configuration and binding inputs.
+It checks the copied object, bound map, hints and reports against the finished attempt. A split or incomplete
+unit runs again. The original reports and host facts stay with the attempt.
+
+First-host confirmation is a separate step (`tools/verifier/reuse_confirms.py`). An earlier
 head's confirmation is reused only when it ran on the registered first host at most two days ago, it is the newest one
 finished from the same inputs, it passed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
 function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one

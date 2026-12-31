@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5f0250",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "index loop and range loop",
+        "other captures of the lambda",
+        "joined conditions and another use of the visitor result"
+      ],
+      "still_differs": "the end iterator and the choice of the fallback",
+      "suspected_cause": "not known",
+      "best_similarity": 49.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

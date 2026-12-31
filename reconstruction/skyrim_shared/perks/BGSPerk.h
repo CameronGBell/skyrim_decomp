@@ -4,14 +4,16 @@
 // bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPerk, BGSPerk::InitializeData, BGSPerk::~BGSPerk, BGSPerk::ClearData, BGSPerk::Load, BGSPerk::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// TESFullName, TESDescription, TESTexture, TESIcon, TESCondition, BSFixedString, BSTArray, BGSPerkEntry, PerkData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// TESFullName, TESDescription, TESTexture, TESIcon, TESCondition, BSFixedString, BGSPerkEntry, PerkData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // TESFullName::fullName, TESDescription::fileOffset, TESDescription::descriptionText, TESTexture::textureName, PerkData::trait, PerkData::level, PerkData::numRanks, PerkData::playable, PerkData::hidden, BGSPerk::data, BGSPerk::pad55, BGSPerk::pad56, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// BSFixedString::_data, TESCondition::head, BSTArray::_data, BSTArray::_capacity, BSTArray::_pad0C, BSTArray::_size, BSTArray::_pad14: STANDIN GUESS(low); layout-only placeholders
+// BSFixedString::_data, TESCondition::head: STANDIN GUESS(low); layout-only placeholders
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "../../bscore/BSScrapArray.h"
 
 class BGSPerkEntry;
 class TESConditionItem;
@@ -24,17 +26,6 @@ public:
 };
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
-// Layout of NG's BSTArray with the default heap allocator: data and capacity first, then the element count.
-template <class T>
-class BSTArray
-{
-public:
-    T* _data;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t _pad0C;  // 0C
-    std::uint32_t _size;  // 10
-    std::uint32_t _pad14;  // 14
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 class TESFullName : public BaseFormComponent

@@ -2,20 +2,16 @@
 // Code origin: original reconstruction using cited declarations and stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysGravityModifier, CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPSysModifier, NiCloningProcess, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysModifier, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // gravityAxis, decay, strength, forceType, turbulence, turbulenceScale, worldAligned, unk00: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiCloningProcess;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class NiPSysModifier

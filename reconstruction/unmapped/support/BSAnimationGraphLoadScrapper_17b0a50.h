@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSAnimationGraphLoadScrapper: EXE_RTTI STANDIN; partial
-// Object17b0a50: GUESS(low) STANDIN
+// ScrapperFactory: GUESS(low) STANDIN
 // g_object20c5c80: GUESS(low)
 #pragma once
 
@@ -12,11 +12,21 @@ public:
     virtual ~BSAnimationGraphLoadScrapper() {}  // 00
 };
 
-// guess: the class of the object is unknown; its base is on record
-class Object17b0a50 : public BSAnimationGraphLoadScrapper
+// AutoRegisterFactory: EXE_RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator
 {
 public:
-    Object17b0a50();
+    AutoRegisterFactory();
 };
 
-extern Object17b0a50 g_object20c5c80;
+// BShkbAnimationGraphLoadScrapper, BSTFactoryManager, BSFixedString, BSTSingletonImplicit: EXE_RTTI
+class BShkbAnimationGraphLoadScrapper : public BSAnimationGraphLoadScrapper {};
+class BSFixedString;
+class BSTSingletonImplicit;
+template <class Key, class Product, int Count, class Policy>
+class BSTFactoryManager;
+
+using ScrapperManager = BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>;
+using ScrapperFactory = AutoRegisterFactory<BShkbAnimationGraphLoadScrapper, ScrapperManager>;
+extern ScrapperFactory g_object20c5c80;

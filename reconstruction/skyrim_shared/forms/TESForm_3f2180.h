@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; sibling symbol map; the pinned image listing; the sources the included headers name).
 // Code origin: declarations only, except the one-line TESForm::IsInitialized and SpellData::GetSpell; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
 // Adapted bodies: TESForm::IsInitialized from TESForm::GetInitialized at momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_5_o2.cpp:1137 (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -14,9 +14,13 @@
 // NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fullName, model, textures, addons, numTextures, numAddons, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::IsInitialized, TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSKeywordForm::LoadKeywords, a_mod: GUESS(low); as in the merged TESFullName_3c8410.h
+// TESForm::LookupByID, a_formID, FormType::Keyword, TESForm::IsInitialized, TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormID, TESForm::kInitializedBit, TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
+// FormType::Location, FormType::LightingMaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::HasEditorID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESForm::SetInitialized: SYMBOLS(tesv-2013-map); as in skyrim_shared/forms/FreeFunction_1e60b0.h
 #pragma once
 
 #include <cstddef>
@@ -43,9 +47,12 @@ using FormID = std::uint32_t;
 
 enum class FormType : std::uint8_t
 {
+    Keyword = 0x04,
     ActorCharacter = 0x3E,
     Package = 0x4F,
-    FormList = 0x5B
+    FormList = 0x5B,
+    Location = 0x68,
+    LightingMaster = 0x6C
 };
 
 // The base of everything the game's data files define.
@@ -116,6 +123,10 @@ public:
 
     TESFile*     GetFile(std::int32_t a_idx) const;               // callee at 0x1e5ae0
     static void  AddCompileIndex(FormID& a_id, TESFile* a_file);      // callee at 0x1e6d00
+
+    static TESForm* LookupByID(FormID a_formID);                  // callee at 0x1e5860
+    void         SetInitialized(bool a_set);                      // callee at 0x1e60b0
+    std::int32_t HasEditorID() const;                             // callee at 0x2f9fe0
 
     // Whether the references of this form are resolved.
     bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }
@@ -193,6 +204,8 @@ static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 class BGSKeywordForm : public BaseFormComponent
 {
 public:
+    void LoadKeywords(TESFile* a_mod);  // compared: 0x1d87b0
+
     BGSKeyword**  keywords;     // 08
     std::uint32_t numKeywords;  // 10
     std::uint32_t unk14;        // 14

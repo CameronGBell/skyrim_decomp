@@ -5,23 +5,15 @@
 // BGSKeywordForm, BGSKeywordForm::~BGSKeywordForm, BGSKeywordForm::InitializeDataComponent, BGSKeywordForm::ClearDataComponent, BGSKeywordForm::CopyComponent, BGSKeywordForm::HasKeyword, BGSKeywordForm::GetDefaultKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // keywords, numKeywords, unk14: CRASHLOGGER_PDB(59818@2026.10.24); member layout at size 0x18
-// MemoryManager::EnsureInit, MemoryManager::Deallocate, g_memoryManager, g_memoryManagerGuard: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "bscore/MemoryManager.h"
 #include "declarations/BaseFormComponent.h"
 
 class BGSKeyword;
-
-struct MemoryManager
-{
-    void EnsureInit(std::uint32_t* guard);
-    void Deallocate(void* memory, bool aligned);
-};
-
-extern MemoryManager g_memoryManager;
-extern std::uint32_t g_memoryManagerGuard;
 
 class BGSKeywordForm : public BaseFormComponent
 {

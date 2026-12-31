@@ -106,7 +106,7 @@ public:
 
     // Reads the numbers of vertex and pixel shaders from the stream, then loads that many of each into the shader maps.
     // A step of its own in the cited sibling too.
-    void Load(BSIStream* apStream);
+    void Load(BSIStream* apStream);  // compared: 0x1578f50
 
     std::int32_t                        shaderType;     // 20
     std::uint32_t                       unk24;          // 24
@@ -117,25 +117,3 @@ public:
 static_assert(offsetof(BSShader, vertexShaders) == 0x28, "BSShader::vertexShaders offset");
 static_assert(offsetof(BSShader, pixelShaders) == 0x58, "BSShader::pixelShaders offset");
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
-
-inline void BSShader::Load(BSIStream* apStream)
-{
-    std::uint32_t vertexShaderCount = 0;
-    std::uint32_t pixelShaderCount = 0;
-    if (apStream && apStream->bValid) {
-        apStream->Read(&vertexShaderCount, sizeof(vertexShaderCount));
-        apStream->Read(&pixelShaderCount, sizeof(pixelShaderCount));
-        for (std::uint32_t i = 0; i < vertexShaderCount; ++i) {
-            BSGraphics::VertexShader* shader = g_renderer3331f40.Function100fc10(apStream, this);
-            if (shader) {
-                vertexShaders.SetAt(shader);
-            }
-        }
-        for (std::uint32_t i = 0; i < pixelShaderCount; ++i) {
-            BSGraphics::PixelShader* shader = g_renderer3331f40.Function100ffe0(apStream, this);
-            if (shader) {
-                pixelShaders.SetAt(shader);
-            }
-        }
-    }
-}

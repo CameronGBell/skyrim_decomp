@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb05250 hkbReferencePoseGenerator::hkbReferencePoseGenerator
 // CI hash: 0xb05250 ??0hkbReferencePoseGenerator@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbReferencePoseGenerator_b05250.h"
 
 // Builds the object from its arguments.

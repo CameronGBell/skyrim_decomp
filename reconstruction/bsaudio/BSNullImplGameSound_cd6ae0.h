@@ -3,18 +3,12 @@
 // Code origin: the partial BSGameSound prefix follows the cited base declaration and pinned field accesses.
 // BSNullImplGameSound: EXE_RTTI
 // BSGameSound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Function declarations, FunctionSlot00, soundFlags, stateFlags, value74, value78, padding, position: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSGameSound
 {

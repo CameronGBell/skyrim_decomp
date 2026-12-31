@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc85c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms: an early return, and the zeros first with one exit"
+      ],
+      "still_differs": "a frame pointer, a larger frame and zeros that are kept from the start; about 52% of the instructions",
+      "suspected_cause": "one exit and values that live through the function",
+      "best_similarity": 48.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

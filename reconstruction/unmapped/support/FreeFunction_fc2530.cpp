@@ -1,16 +1,17 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xfc2530 Functionfc2530
+// CI hash: 0xfc2530 ?Functionfc2530@@YAIPEBVSetting@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_fc2530.h"
 
-// Compute the encoded size of the first format item, including the string terminator.
-unsigned Functionfc2530(const Argument_fc2530* argument)
+// Gives the number of bytes the value takes, for a text with its terminator; zero for a type it does not know.
+std::uint32_t Functionfc2530(const Setting* a_setting)
 {
-    unsigned size = 0;
-    if (argument->format) {
-        switch (*argument->format) {
+    std::uint32_t size = 0;
+    if (a_setting->name) {
+        switch (*a_setting->name) {
         case 'b':
         case 'c':
         case 'h':
@@ -25,8 +26,9 @@ unsigned Functionfc2530(const Argument_fc2530* argument)
             break;
         case 'S':
         case 's':
-            if (argument->text)
-                size = static_cast<unsigned>(std::strlen(argument->text)) + 1;
+            if (a_setting->data.text) {
+                size = static_cast<std::uint32_t>(std::strlen(a_setting->data.text)) + 1;
+            }
             break;
         }
     }

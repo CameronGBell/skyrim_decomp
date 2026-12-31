@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,33 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "241449bcb7c40107fbb11967fe4eedbc4fd87b4b3d4de196821c32e79315fcb7",
+        "object_sha256": "61e0d50cc7eb056ec6cd8d239b43c762cf44e0619bf592a1ac8db9b7b90e38e1",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim_shared/actors/Actor_6860b0.cpp",
           "reconstruction/skyrim_shared/actors/Actor_6860b0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52876103914,
     "rva": "0x6860b0",
     "schema": 2,
-    "source_sha256": "f4f3dd209dc1435abaf5f7da11ecdb848f6f9bd5459a94df30ac9fde33f24e92",
+    "source_sha256": "1d5caea9ebfaba542f00c41ea736239e151b1fe3612a49ea5bae59dd53f66039",
     "status": "pass",
     "symbols": [
       "?Function6860b0@Actor@@SAMPEAVActorValueOwner@@@Z"
@@ -93,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "6192787087e31ee52f3551e4b6d0c4338f32cc137c70ee8d827c83859b37226e",
           "code_sections": 1,
-          "object_sha256": "241449bcb7c40107fbb11967fe4eedbc4fd87b4b3d4de196821c32e79315fcb7"
+          "object_sha256": "61e0d50cc7eb056ec6cd8d239b43c762cf44e0619bf592a1ac8db9b7b90e38e1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6860b0.cpp",
-          "source_revision": "f4f3dd209dc1435abaf5f7da11ecdb848f6f9bd5459a94df30ac9fde33f24e92"
+          "source_revision": "1d5caea9ebfaba542f00c41ea736239e151b1fe3612a49ea5bae59dd53f66039"
         },
         "symbol_map_sha256": "b75b2521f9c1bb4c848c051d114c6d839ca331cb3deee2be6d4d597258c2f5b3",
         "target": {
@@ -176,11 +180,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6860b0.cpp",
-    "digest": "f4f3dd209dc1435abaf5f7da11ecdb848f6f9bd5459a94df30ac9fde33f24e92",
+    "digest": "1d5caea9ebfaba542f00c41ea736239e151b1fe3612a49ea5bae59dd53f66039",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim_shared/actors/Actor_6860b0.cpp",
       "reconstruction/skyrim_shared/actors/Actor_6860b0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },

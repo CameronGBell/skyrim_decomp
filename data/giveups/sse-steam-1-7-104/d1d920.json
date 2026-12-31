@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd1d920",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the value built before the name"
+      ],
+      "still_differs": "other registers over the whole function",
+      "suspected_cause": "the prototype base needs a constructor that the merged header does not declare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

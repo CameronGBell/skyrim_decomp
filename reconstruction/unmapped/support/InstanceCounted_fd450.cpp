@@ -14,3 +14,10 @@
 // Adapted bodies: none.
 // Copies: GUESS(medium); each translation unit that uses a counted class has its own copy of the initializer, which stores to the same counter.
 #include "InstanceCounted_fd450.h"
+
+// This source file's definitions of the counters. Each starts at zero.
+template InstanceCounter InstanceCounted<Counted3351410>::live;
+template InstanceCounter InstanceCounted<Counted3351400>::live;
+template InstanceCounter InstanceCounted<Counted33513f8>::live;
+template InstanceCounter InstanceCounted<Counted33513f0>::live;
+template InstanceCounter InstanceCounted<Counted3351408>::live;

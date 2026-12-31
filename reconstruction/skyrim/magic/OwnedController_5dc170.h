@@ -3,28 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffectController, OwnedController, OwnedController::GetFacingTarget: CRASHLOGGER_PDB(59818@2026.10.24); the compared code returns the raw pointer
 // ReferenceEffectController::Slot01..Slot17, OwnedController::facingTarget, OwnedController::unk08, ReferenceRefLock: STANDIN GUESS(low)
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
-// BSPointerHandle, BSPointerHandleLock, BSPointerHandleManagerInterface, HandleManager17ebe0, NiPointer, BSHandleRefObject: from the included shared header, labelled there
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// BSPointerHandle, BSPointerHandleLock, BSPointerHandleManagerInterface, NiPointer: from the included shared header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLock.h"
+#include "../../bsscript/Actor_6c5220.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ReferenceRefLock = BSPointerHandleLock<BSPointerHandleManagerInterface<TESObjectREFR>>;
 

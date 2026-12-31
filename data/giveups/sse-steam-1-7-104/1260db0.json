@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1260db0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms: plain, a reference to the text, a helper with the loop"
+      ],
+      "still_differs": "the address of the text is computed late, and a register is saved elsewhere; about 58% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 42.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

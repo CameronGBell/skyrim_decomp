@@ -27,10 +27,10 @@
 
 #pragma once
 #include <cstdint>
+#include "BSExtraData.h"
 
-// BSExtraData, next, ExtraHotkey, ExtraLevCreaModifier, ExtraNorthRotation, ExtraFavorCost, ExtraHealth, ExtraTimeLeft, ExtraCharge, ExtraCachedScale, ExtraScale, ExtraObjectHealth, ExtraHeadTrackingWeight, ExtraAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
+// ExtraHotkey, ExtraLevCreaModifier, ExtraNorthRotation, ExtraFavorCost, ExtraHealth, ExtraTimeLeft, ExtraCharge, ExtraCachedScale, ExtraScale, ExtraObjectHealth, ExtraHeadTrackingWeight, ExtraAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSExtraData: from skyrim_shared/extradata/BSExtraData.h, labelled there
 // hotkey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 class ExtraHotkey : public BSExtraData { public: std::uint8_t hotkey; };
 // modifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

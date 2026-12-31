@@ -2,27 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // NiBoxSphereIntersector, NiBoxSphereIntersector::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiIntersector, NiBox, NiSphere, NiPoint3, closestPoint, fields: GUESS(low)
+// NiIntersector, NiBox, NiSphere, closestPoint, fields: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "NiPoint3_2dfa60.h"
 
 struct NiBox;
-
-struct NiPoint3
-{
-    NiPoint3(float x, float y, float z)
-        : x(x)
-        , y(y)
-        , z(z)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct NiSphere
 {

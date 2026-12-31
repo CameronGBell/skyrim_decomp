@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
-// Code origin: original reconstruction from the pinned image listing, except the adapted body named below.
+// Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_b_o2.cpp:246
-// Adapted bodies: ReadOpaqueColor is treated as adapted; the unnamed function in the sibling source above has the same steps (CC0-1.0)
+// Adapted bodies: none here; those of ReadColor and ReadOpaqueColor are in StreamReaderd79300.cpp
 // StreamReaderd79300, ReadColor, ReadOpaqueColor, ReadByte, FillBuffer, buffer, a_color, a_byteCount: GUESS(low) STANDIN; a buffered reader of a movie file, with the functions and the buffer that StreamBuffer leaves out
 // StreamBuffer, StreamBuffer::atEnd, StreamBuffer::cursor, StreamBuffer::filled: declared in FreeFunction_d79cc0.h
 // Colord79300, blue, green, red, alpha: GUESS(low) STANDIN
@@ -30,13 +30,7 @@ public:
     void ReadColor(Colord79300* a_color);
 
     // Reads a color without one: red, green, blue. The color is opaque.
-    void ReadOpaqueColor(Colord79300* a_color)
-    {
-        a_color->red = ReadByte();
-        a_color->green = ReadByte();
-        a_color->blue = ReadByte();
-        a_color->alpha = 0xFF;
-    }
+    void ReadOpaqueColor(Colord79300* a_color);
 
     // The next byte; fills the buffer again when all of it has been read. The flag at 0x29 is cleared by every read.
     std::uint8_t ReadByte()

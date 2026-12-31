@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x14a2080 Function14a2080
+// CI hash: 0x14a2080 ?Function14a2080@@YAPEAUValue_14a2080@@PEAU1@PEBU1@@Z
 // Adapted bodies: none.
 #include "FreeFunction_14a2080.h"
 

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only.
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; public Fallout 4 sibling; community declarations and the contributor-owned pack, CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing with the shared helpers credited below.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/pathfinding/BSPathing.h for BSPathing and FindTriangleForLocationFilter.
@@ -9,34 +9,20 @@
 // BSPathingLocation::ResolveToClosestNavmeshAndTriangle, BSPathingLocation::GetNavMeshAndTriangle: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingLocation::BSPathingLocation, BSPathingLocation::GetNavMeshAndTriangle: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation::~BSPathingLocation: GUESS(low); the community header defaults it, the listing calls it out of line
-// BSIntrusiveRefCounted, _refCount, BSTSmartPointer, BSNavmesh, BSPathingCell, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshInfo, pad0C, pad2C, _pad04, unknown18: GUESS(low)
-// Origin note: NiPoint3::operator= resembles momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting
-// and nothing was adapted from it.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (resemblance of NiPoint3::operator= found by the similarity scan after drafting;
-// the body was not opened while drafting; nothing was adapted from it)
+// BSIntrusiveRefCounted, _refCount, BSTSmartPointer, BSNavmesh, BSPathingCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshInfo, pad0C, pad2C, unknown18: GUESS(low)
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting, CC0-1.0)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
 #include "skyrim_shared/pathfinding/BSPathing.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class BSIntrusiveRefCounted

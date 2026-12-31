@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc25d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Fast and precise floating point, local rotation results and both cross-product operand orders."
+      ],
+      "still_differs": "Vector scheduling and register assignments differ.",
+      "suspected_cause": "The rotation expression and temporary vector lifetimes are uncertain.",
+      "best_similarity": 29.83,
+      "similarity_basis": "88 of 295 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -29,6 +29,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/75f510.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "current player by base reference and a lambda capturing the result each tied the published draft",
+        "conditional initialization from the cell and an explicit null world fallback both regressed",
+        "one bounded permuter run with 481 candidates did not improve the starting distance"
+      ],
+      "still_differs": "the current player and parent cell trade registers at the choice of encounter zone",
+      "suspected_cause": "the player and its cell compete for the argument register of different calls",
+      "best_similarity": 97.97,
+      "similarity_basis": "aligned matching bytes of the best comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/75f510-zone-lookup-colouring.md"
+      }
     }
   ]
 }

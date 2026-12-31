@@ -1,4 +1,4 @@
-// Source exposure: mixed
+// Source exposure: mixed (public headers; FNV sibling).
 // Origin: body structure adapted from the permitted FNV sibling cited below; declarations from public headers.
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesconditionfunctions.cpp:1973
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declaration kit.
@@ -10,22 +10,19 @@
 // ConditionFunctions: GUESS(low); the static source container and original signature are unverified.
 // ConditionFunctions::GetIsID: OBSERVED; conditionFunction pointer (+0x40) paired with functionName (+0x00) in the image's 0x50-byte SCRIPT_FUNCTION table (confirmed across >20 entries).
 // 0x333dd0 Condition::GetIsID
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 #include "ConditionFunctions_333dd0.h"
 #include "../forms/TESForm_333dd0.h"
+#include "../refs/BSHandleRefObject.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 class TESBoundObject;
-struct NiPoint3 { float x, y, z; };
-struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle, location; };
 class BSExtraData;
 struct ExtraDataList {
     virtual ~ExtraDataList();
     BSExtraData* data;
     void* presence;
     unsigned int lockThread, lockCount;
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    volatile unsigned int refCount;
 };
 class AnimationEventSink {
 public:

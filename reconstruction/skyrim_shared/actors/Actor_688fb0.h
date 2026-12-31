@@ -1,10 +1,12 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, EnableAI: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::boolBits, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the members the body reads
 // AIProcess, Function722110, Function38, Vec4, gScale, gDir, Vec3: GUESS(low)
+// Actor, Actor::boolBits, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// EnableAI: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -40,15 +42,5 @@ struct Vec3
 };
 extern Vec3 gDir;
 
-class Actor
-{
-public:
-    void EnableAI(bool a_enable);  // compared: 0x688fb0
-
-    std::uint8_t pad00[0xE8];
-    std::uint32_t boolBits;
-    std::uint8_t padEC[0xF8 - 0xEC];
-    AIProcess* currentProcess;
-};
 static_assert(offsetof(Actor, boolBits) == 0xE8, "boolBits");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess");

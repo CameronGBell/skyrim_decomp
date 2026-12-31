@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z": {
+      "rva": 7119216,
+      "size": 70
+    },
+    "?GetEnchantment@TESForm@@QEAAPEAVEnchantmentItem@@PEAVExtraDataList@@@Z": {
+      "rva": 1974224,
+      "size": null
+    },
+    "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAVInventoryEntryData@@_N@Z": {
+      "rva": 7472736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z",
+        "rva": "0x6ca170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEnchantment@TESForm@@QEAAPEAVEnchantmentItem@@PEAVExtraDataList@@@Z",
+        "rva": "0x1e1fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAVInventoryEntryData@@_N@Z",
+        "rva": "0x720660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

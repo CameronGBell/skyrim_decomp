@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb5c5c0 hkpCollisionCallbackUtil::requireCollisionCallbackUtil
 // CI hash: 0xb5c5c0 ?requireCollisionCallbackUtil@hkpCollisionCallbackUtil@@SAXPEAVhkpWorld@@@Z
+// 0xb5c710 hkpEndOfStepCallbackUtil::~hkpEndOfStepCallbackUtil
+// CI hash: 0xb5c710 ??1hkpEndOfStepCallbackUtil@@UEAA@XZ
 // Adapted bodies: none.
 #include "hkpCollisionCallbackUtil_b5c5c0.h"
 

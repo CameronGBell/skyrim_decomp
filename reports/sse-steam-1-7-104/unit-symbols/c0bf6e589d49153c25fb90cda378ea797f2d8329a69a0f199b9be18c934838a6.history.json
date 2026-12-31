@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0bf6e589d49153c25fb90cda378ea797f2d8329a69a0f199b9be18c934838a6.json",
+  "versions": [
+    {
+      "sha256": "c0bf6e589d49153c25fb90cda378ea797f2d8329a69a0f199b9be18c934838a6",
+      "base": null,
+      "added": [
+        "?GetDetectLevel@CombatGroup@@QEBAHPEAVActor@@@Z",
+        "?GetHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ"
+      ]
+    }
+  ]
+}

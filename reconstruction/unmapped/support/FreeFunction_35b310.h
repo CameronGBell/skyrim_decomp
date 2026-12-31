@@ -1,33 +1,27 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetPackageTarget: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, Actor, MagicTarget: STANDIN EXE_RTTI
+// Actor: STANDIN EXE_RTTI
 // Sink35b310: STANDIN GUESS(low)
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Function345810, g_sink31dfb70, k_fmt183e4e0, Function35b310_tls_0x600, unk08, unk18, unk30, Actor::Function67f580, ObjectRefHandle, RefPtr17ed00: GUESS(low)
-// formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function345810, g_sink31dfb70, k_fmt183e4e0, Function35b310_tls_0x600, Actor::Function67f580, ObjectRefHandle, RefPtr17ed00: GUESS(low)
 // Adapted bodies: none
+// MagicTarget: STANDIN EXE_RTTI; the name this unit was drafted with; forward-declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm: STANDIN EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    std::uint8_t  unk08[0xC];
-    std::uint32_t formID;
-    std::uint8_t  unk18[8];
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm stand-in size");
 static_assert(offsetof(TESForm, formID) == 0x14, "formID sits at 0x14");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    ~TESObjectREFR() override;
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

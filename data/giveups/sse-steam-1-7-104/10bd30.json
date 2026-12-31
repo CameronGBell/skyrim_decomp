@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10bd30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the standard ownership helper"
+      ],
+      "still_differs": "the standard helper calls the virtual function; the original has a guarded release for the concrete resource",
+      "suspected_cause": "the release was specialized for the concrete resource",
+      "best_similarity": 31.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

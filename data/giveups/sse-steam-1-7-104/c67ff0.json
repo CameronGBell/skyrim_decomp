@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc67ff0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "operand order, key by value, record copy forms"
+      ],
+      "still_differs": "the key is loaded after the array pointer, and the copy uses another register",
+      "suspected_cause": "the lookup method of the array",
+      "best_similarity": 60.91,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

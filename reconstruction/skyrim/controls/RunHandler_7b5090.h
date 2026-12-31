@@ -2,14 +2,14 @@
 // Code origin: original; naming and represented declarations use the sources below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RunHandler, RunHandler::CanProcess, InputEvent, InputEvent::HasIDCode, InputEvent::QUserEvent, UserEvents, UserEvents::run, UserEvents::sneak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_userEvents: OBSERVED; singleton pointer reference in the pinned target.
 // unknown, unknown98: GUESS(low) STANDIN; unaccessed layout extent before the declared field.
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSFixedString.h"
 
-struct BSFixedString { const char* _data; };
 class InputEvent {
 public:
     virtual ~InputEvent();

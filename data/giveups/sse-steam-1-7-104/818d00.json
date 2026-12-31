@@ -25,6 +25,25 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/818d00/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the typed target array under a read guard with a handle passed by value.",
+        "Changed the handle to a borrowed parameter.",
+        "Tested for a missing result first and read the backing pointer in the loop."
+      ],
+      "still_differs": "The search keeps the array count in a local instead of reading it on each pass.",
+      "suspected_cause": "The result selection also differs. The search condition may retain the count even with a separate pointer local.",
+      "best_similarity": 58.21,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/818d00-combat-targets.md"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8dcf80",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft: finds a path request under a read lock and stores the result under a write lock"
+      ],
+      "still_differs": "how the locals are initialised, and the layout of the first members; about 56% of the instructions",
+      "suspected_cause": "types not known",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x111cc90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms: a cross product put on the array and taken off when it is too short"
+      ],
+      "still_differs": "aligned moves, and the plane is read again from memory; about 44% of the instructions",
+      "suspected_cause": "how the plane is kept",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@
  */
 #pragma once
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 // ActiveEffect, ActiveEffect::Forward5da320, ActiveEffect::WeaponForm, EffectSetting::Call14b4f0: GUESS(low) STANDIN
 class EffectSetting; class TESForm;
 class ActiveEffect { public: EffectSetting* GetBaseEffect(); void* Forward5da320(); TESForm* WeaponForm(); };
@@ -44,9 +45,8 @@ SOFTWARE.
 */
 
 // ActiveEffect::GetBaseEffect: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91, permission)
-// BaseFormComponent, TESForm, TESFullName, BGSMenuDisplayObject, BGSKeywordForm, EffectSetting, EffectSetting::EffectSettingData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// TESForm, TESFullName, BGSMenuDisplayObject, BGSKeywordForm, EffectSetting, EffectSetting::EffectSettingData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // The interfaces below expose documented data prefixes and omit unneeded virtual methods and later fields.
-class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0; virtual void CopyComponent(BaseFormComponent*); };
 class TESFileArray; class TESBoundObject; class BGSKeyword;
 class BSFixedString { const char* data; };
 class TESForm : public BaseFormComponent { public: TESFileArray* sourceFiles; std::uint32_t formFlags; std::uint32_t formID; std::uint16_t inGameFormFlags; std::uint8_t formType; std::uint8_t pad1B; std::uint32_t pad1C; };
@@ -62,7 +62,6 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm prefix size");
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 static_assert(sizeof(BGSMenuDisplayObject) == 0x10, "BGSMenuDisplayObject size");
 static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
-// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::pad1B, TESForm::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BGSMenuDisplayObject::menuDispObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

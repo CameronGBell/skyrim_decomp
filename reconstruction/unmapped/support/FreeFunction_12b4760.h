@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function12b4760, ItemList12b4760, GetMode1290fc0, items, count, a_list: GUESS(low)
+// end, it, itemCat, modeCat: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

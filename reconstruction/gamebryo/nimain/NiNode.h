@@ -4,59 +4,22 @@
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PerformOpFunc, operator(), NiTObjectArray, _data, _capacity, _size, _freeIdx, _growthSize, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot01..Slot26, unk08: GUESS(low); placeholders
+// Slot25, Slot26, unk10: GUESS(low); placeholders
 #pragma once
 
 #include "NiAVObject.h"
 
 #include <cstdint>
 
-// NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot placeholders so Update lands on slot 27
-class NiTimeController
+// NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a NiObject with slot placeholders so Update lands on slot 27
+class NiTimeController : public NiObject
 {
 public:
-	virtual ~NiTimeController();
-	virtual void Slot01();
-	virtual void Slot02();
-	virtual void Slot03();
-	virtual void Slot04();
-	virtual void Slot05();
-	virtual void Slot06();
-	virtual void Slot07();
-	virtual void Slot08();
-	virtual void Slot09();
-	virtual void Slot0A();
-	virtual void Slot0B();
-	virtual void Slot0C();
-	virtual void Slot0D();
-	virtual void Slot0E();
-	virtual void Slot0F();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot1A();
-	virtual void Slot1B();
-	virtual void Slot1C();
-	virtual void Slot1D();
-	virtual void Slot1E();
-	virtual void Slot1F();
-	virtual void Slot20();
-	virtual void Slot21();
-	virtual void Slot22();
-	virtual void Slot23();
-	virtual void Slot24();
 	virtual void Slot25();
 	virtual void Slot26();
 	virtual void Update(NiUpdateData& a_data);  // 27
 
-	std::uint8_t       unk08[0x38];  // 08
+	std::uint8_t       unk10[0x30];  // 10
 	NiTimeController*  next;         // 40
 };
 

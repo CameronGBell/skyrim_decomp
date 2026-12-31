@@ -1,17 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
 // Code origin: original reconstruction written from the pinned image listing; the type id value from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR: EXE_RTTI STANDIN; a per-unit stand-in holding only the script type id, named by the RTTI of the native-function dispatchers that call this function (their argument type)
-// FORMTYPE, FormType::Reference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
 
-#include "IVirtualMachine.h"
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
-class TESObjectREFR
-{
-public:
-    static constexpr VMTypeID FORMTYPE = 0x3D;  // FormType::Reference
-};
+#include "IVirtualMachine.h"
 
 namespace BSScript
 {

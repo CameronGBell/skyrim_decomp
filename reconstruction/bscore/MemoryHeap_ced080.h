@@ -7,7 +7,16 @@
 #include <cstdint>
 #include <cstddef>
 
-struct HeapBlock;
+// HeapBlock: GUESS(low) STANDIN; FreeOrUsed read as a pointer word
+struct HeapBlock
+{
+    std::uint64_t memSize;          // 00
+    HeapBlock* previous;            // 08
+    HeapBlock* freeOrUsedPtr;   // 10
+    HeapBlock* nextFree;        // 18
+};
+static_assert(offsetof(HeapBlock, freeOrUsedPtr) == 0x10, "freeOrUsedPtr offset");
+static_assert(offsetof(HeapBlock, nextFree) == 0x18, "nextFree offset");
 
 class MemoryHeap
 {

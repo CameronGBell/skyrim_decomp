@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; sibling declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, BSTriShape, BSTriShape::~BSTriShape, DeleteThis, BSLightingShaderProperty, BSShaderPropertyLightData, NiBound, NiPoint3, x, y, z, NiPointer, Allocate, IncRefCount, DecRefCount, lightData, worldBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, BSTriShape, BSTriShape::~BSTriShape, DeleteThis, BSLightingShaderProperty, BSShaderPropertyLightData, NiPointer, Allocate, IncRefCount, DecRefCount, lightData, worldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // AutoMemContext, Instance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // BSLight::AttachGeometry, BSShaderPropertyLightData::AddLight, geomListFence, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiLight, BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, NiBound, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiLight, BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState, g_memoryContext_tls_0x768, s_pendingShape, BSTriShapeListItem, BSTriShapeList, shapeList, head, tail, IsValidLight, refCount, next, prev, element, count, fenceItem, previous, ptr, Assign, GetNext, AddHead, MoveBeforeFence, unknown00, unknown0C, unknown10, unknown14, unknown38, unknown70, unknownF4: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp -- AutoMemContext::AutoMemContext; independently reconstructed overlap, CC0-1.0.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp -- NiPointer::~NiPointer; independently reconstructed overlap, CC0-1.0.
@@ -15,22 +16,10 @@
 #include <intrin.h>
 #include <new>
 #include "declarations/NiRefObject.h"
+#include "../gamebryo/nimain/NiPoint3_331c458.h"
 
 class BSLight;
 class NiLight;
-
-struct NiPoint3
-{
-    float x;                                 // 00
-    float y;                                 // 04
-    float z;                                 // 08
-};
-
-struct NiBound
-{
-    NiPoint3 center;                         // 00
-    float radius;                            // 0C
-};
 
 class MemoryManager
 {

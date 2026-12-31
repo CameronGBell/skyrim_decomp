@@ -11,15 +11,17 @@
 // BSResource::ArchiveRegisteredEvent::archiveName, BSResource::ArchiveRegisteredEvent::archive: GUESS(low) STANDIN; the name the sink compares and the shared object it keeps
 // Sharedec6230::Functionec6660, a_bytes: GUESS(low); the merged unit unmapped/leaves/Leafec6660.h names the empty body at 0xec6660 Leafec6660::Invoke without parameters; here it is called on the kept object with a byte count
 // g_text1914330: GUESS(low); the archive name the sink waits for
-// Setting, Setting::GetFloat, Setting::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value at 0x08 read as a float (RE/S/Setting.h)
+// Setting::GetFloat: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value at 0x08 read as a float (RE/S/Setting.h)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // g_setting20b5888: GUESS(low); a setting object whose float value, read as megabytes, gives the byte count
-// Setting::unk00: GUESS(low)
+// Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <intrin.h>
+#include "../skyrim/ai/combat/Setting.h"
 
 // The reference count that shared engine objects carry as a base class.
 class BSIntrusiveRefCounted
@@ -72,16 +74,6 @@ public:
 };
 static_assert(sizeof(Sharedec6230) == 0x50, "the size the holder frees");
 
-// A game setting; only its float value is read.
-class Setting
-{
-public:
-    // Returns the float value.
-    float GetFloat() const { return data; }
-
-    std::uint8_t unk00[0x08];  // 00
-    float        data;         // 08
-};
 static_assert(offsetof(Setting, data) == 0x08, "Setting::data offset");
 
 extern Setting    g_setting20b5888;

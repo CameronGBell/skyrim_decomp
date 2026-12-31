@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c1120",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the first callee only declared, without noexcept",
+        "the pool as a class and as a plain vector"
+      ],
+      "still_differs": "agrees only when the first callee is declared noexcept, and no object is alive at that call to show it",
+      "suspected_cause": "the caller knew that the first callee cannot throw",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

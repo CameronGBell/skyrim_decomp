@@ -1,0 +1,372 @@
+// Source exposure: mixed (community declarations; sibling names and bodies, one body of the compared function read there; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers and merged units).
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: IsLargeEnough, from BoxOwner::UpdateIsLarge in the merged unmapped/support/BoxOwner_4d0830.cpp (CC0-1.0); InsertValue, AddUnchecked and RebuildObstacles, from the merged NavMeshObstacleManager_4cd4f0.h; the CalcHash specialization, from the merged NavMeshObstacleManager_4ceea0.h; the setting of the form ID in RebuildObstacles and operator new of BSNavmeshReferenceObstacleArray, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_b_f4_mbsscraparray-bstarray.cpp:704 and the code in front of it (CC0-1.0); the NiPointer copy constructor, from momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_b_f4_mbsscraparray-bstarray.cpp:704
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19
+// NavMeshObstacleManager, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, NavMesh, BSNavmesh, TESForm, TESChildCell, TESObjectREFR, NiAVObject, bhkRigidBody, hkpRigidBody, CellAttachDetachEvent: EXE_RTTI STANDIN; partial views, only what the compared code uses is declared
+// NavMeshObstacleManager::ReallyAddObstaclesForReference, AddObstacleToUpdateList, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiAVObject::AddNavmeshObstaclesRecursive, TESObjectREFR::GetWorldSpace, hkpRigidBody::isActive: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); only named
+// a_rhs, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::GetFormID, TESObjectREFR::Get3D2, TESWorldSpace, bhkNiCollisionObject, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BSTArray, BSTArrayBase, BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted, BSTArrayAllocatorFunctor: from bscore/BSScrapArray.h; BSTHashMap, BSTScatterTable, BSTScatterTable::CalcHash, NoOpPreviousValueFunctor: from bscore/BSTHashMap_3dad50.h; BSTEventSink: from bscore/BSTEventSink.h; MemoryManager: from bscore/MemoryManager.h; hkBool: from bshavok/hkBool.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
+// g_minHeight20b3270, g_minWidth20b3288: GUESS(low); named for the size test that reads them
+// GetTaskData4ce6f0, AddOperation4d5680, FindNavMeshes4d42d0, GetInfo11deea0, HashKeyce2570, Function4cf130: GUESS(low); the number is an address, and AddOperation is the name in the sibling body adapted here
+// ObstacleOperationType4cea00, kAddNew: GUESS(low); the value is from the image, the meaning from where it is used
+// rigidBody: GUESS(low); as in the merged NavMeshObstacleManager_4ceea0.h. The sibling names the table that has it as key after a collision object
+// InsertValue, IsLargeEnough, AddUnchecked, RebuildObstacles, ObstaclePointer, ReferenceArrayPointer, ReferenceMap, ObstacleMap, BSNavmeshReferenceObstacleArray::formID, navmeshInfos, boundsMin, boundsMax, isLarge, inWorldSpace, height, width, size, hash, previous, index: GUESS(low)
+// a_table, a_key, a_value, a_out, a_array, a_item, a_info, a_body, a_obstacle, a_obstacles, a_operation, a_navmeshes, a_inWorldSpace, a_ref, a_size, a_block: GUESS(low)
+// TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, unk08, unk10, unk14, unk1B, unk1C, unk20, unk94, unkB8: GUESS(low); placeholders, purpose unknown
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; MIT); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:503 resembles BSNavmeshReferenceObstacleArray::operatornew (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <new>
+
+#include "bscore/BSScrapArray.h"
+#include "bscore/BSTEventSink.h"
+#include "bscore/BSTHashMap_3dad50.h"
+#include "bscore/MemoryManager.h"
+#include "bshavok/hkBool.h"
+#include "gamebryo/nimain/NiPointer_f54030.h"
+#include "gamebryo/nimain/NiRefObject_435d30.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+
+struct BSNavmeshInfo;
+struct CellAttachDetachEvent;
+class BSNavmeshReferenceObstacleArray;
+class TESWorldSpace;
+class bhkNiCollisionObject;
+
+class NiAVObject
+{
+public:
+    // Collects the obstacles of this object and of everything below it.
+    bool AddNavmeshObstaclesRecursive(NiPointer<BSNavmeshReferenceObstacleArray>& a_obstacles, bool a_inWorldSpace);  // callee at 0x4cf2c0
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();  // 00
+
+    // The number that names the form.
+    std::uint32_t GetFormID() const { return formID; }
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESObjectREFR : public TESForm
+{
+public:
+    virtual void Slot01();  // 01
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual void Slot0D();  // 0D
+    virtual void Slot0E();  // 0E
+    virtual void Slot0F();  // 0F
+    virtual void Slot10();  // 10
+    virtual void Slot11();  // 11
+    virtual void Slot12();  // 12
+    virtual void Slot13();  // 13
+    virtual void Slot14();  // 14
+    virtual void Slot15();  // 15
+    virtual void Slot16();  // 16
+    virtual void Slot17();  // 17
+    virtual void Slot18();  // 18
+    virtual void Slot19();  // 19
+    virtual void Slot1A();  // 1A
+    virtual void Slot1B();  // 1B
+    virtual void Slot1C();  // 1C
+    virtual void Slot1D();  // 1D
+    virtual void Slot1E();  // 1E
+    virtual void Slot1F();  // 1F
+    virtual void Slot20();  // 20
+    virtual void Slot21();  // 21
+    virtual void Slot22();  // 22
+    virtual void Slot23();  // 23
+    virtual void Slot24();  // 24
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual void Slot2A();  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void Slot2C();  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+    virtual void Slot35();  // 35
+    virtual void Slot36();  // 36
+    virtual void Slot37();  // 37
+    virtual void Slot38();  // 38
+    virtual void Slot39();  // 39
+    virtual void Slot3A();  // 3A
+    virtual void Slot3B();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D
+    virtual void Slot3E();  // 3E
+    virtual void Slot3F();  // 3F
+    virtual void Slot40();  // 40
+    virtual void Slot41();  // 41
+    virtual void Slot42();  // 42
+    virtual void Slot43();  // 43
+    virtual void Slot44();  // 44
+    virtual void Slot45();  // 45
+    virtual void Slot46();  // 46
+    virtual void Slot47();  // 47
+    virtual void Slot48();  // 48
+    virtual void Slot49();  // 49
+    virtual void Slot4A();  // 4A
+    virtual void Slot4B();  // 4B
+    virtual void Slot4C();  // 4C
+    virtual void Slot4D();  // 4D
+    virtual void Slot4E();  // 4E
+    virtual void Slot4F();  // 4F
+    virtual void Slot50();  // 50
+    virtual void Slot51();  // 51
+    virtual void Slot52();  // 52
+    virtual void Slot53();  // 53
+    virtual void Slot54();  // 54
+    virtual void Slot55();  // 55
+    virtual void Slot56();  // 56
+    virtual void Slot57();  // 57
+    virtual void Slot58();  // 58
+    virtual void Slot59();  // 59
+    virtual void Slot5A();  // 5A
+    virtual void Slot5B();  // 5B
+    virtual void Slot5C();  // 5C
+    virtual void Slot5D();  // 5D
+    virtual void Slot5E();  // 5E
+    virtual void Slot5F();  // 5F
+    virtual void Slot60();  // 60
+    virtual void Slot61();  // 61
+    virtual void Slot62();  // 62
+    virtual void Slot63();  // 63
+    virtual void Slot64();  // 64
+    virtual void Slot65();  // 65
+    virtual void Slot66();  // 66
+    virtual void Slot67();  // 67
+    virtual void Slot68();  // 68
+    virtual void Slot69();  // 69
+    virtual void Slot6A();  // 6A
+    virtual void Slot6B();  // 6B
+    virtual void Slot6C();  // 6C
+    virtual void Slot6D();  // 6D
+    virtual void Slot6E();  // 6E
+    virtual void Slot6F();  // 6F
+    virtual NiAVObject* Get3D2() const;  // 70
+
+    TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
+};
+
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();  // 00
+};
+
+class BSNavmesh : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSNavmesh();  // 00
+
+    BSNavmeshInfo* GetInfo11deea0() const;  // callee at 0x11deea0
+};
+
+// A navigation mesh as a game form.
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
+{
+};
+
+class hkpRigidBody
+{
+public:
+    hkBool isActive() const;  // callee at 0xb4b240
+};
+
+// The game's owner of a physics body.
+class bhkRigidBody : public NiRefObject
+{
+public:
+    hkpRigidBody* referencedObject;  // 10
+};
+
+// One obstacle, with the body it is made from and the navigation meshes it is cut into.
+class BSNavmeshObstacleData : public NiRefObject
+{
+public:
+    std::uint64_t            unk10;         // 10
+    NiPointer<bhkRigidBody>  rigidBody;     // 18
+    std::uint8_t             unk20[0x5C];   // 20
+    NiPoint3                 boundsMin;     // 7C
+    NiPoint3                 boundsMax;     // 88
+    std::uint32_t            unk94;         // 94
+    bool                     isLarge;       // 98
+    BSTArray<BSNavmeshInfo*> navmeshInfos;  // A0
+    void*                    unkB8;         // B8
+};
+static_assert(offsetof(BSNavmeshObstacleData, rigidBody) == 0x18, "BSNavmeshObstacleData::rigidBody offset");
+static_assert(offsetof(BSNavmeshObstacleData, navmeshInfos) == 0xA0, "BSNavmeshObstacleData::navmeshInfos offset");
+static_assert(sizeof(BSNavmeshObstacleData) == 0xC0, "BSNavmeshObstacleData size");
+
+using ObstaclePointer = NiPointer<BSNavmeshObstacleData>;
+
+// Shares the object another pointer holds. gamebryo/nimain/NiPointer_f54030.h declares this copy constructor
+// without a body and defines Acquire(T*) to increment the reference count when non-null and return the pointer.
+// The initializer-plus-assignment double form is taken verbatim from the cited CC0-1.0 sibling
+// momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (which initializes m_pObject from the source and then
+// assigns Acquire(source) in the body), matching the merged gamebryo/nimain/NiPointer_4cb130.h and NiPointer_f55f10.h.
+template <class T>
+inline NiPointer<T>::NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
+{
+    _ptr = Acquire(a_rhs._ptr);
+}
+
+// The obstacles that one placed object makes.
+class BSNavmeshReferenceObstacleArray : public NiRefObject
+{
+public:
+    BSNavmeshReferenceObstacleArray();  // callee at 0x4d2980
+    ~BSNavmeshReferenceObstacleArray() override;
+
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    std::uint32_t             formID;     // 10
+    std::uint32_t             unk14;      // 14
+    BSTArray<ObstaclePointer> ObstacleA;  // 18
+};
+static_assert(offsetof(BSNavmeshReferenceObstacleArray, ObstacleA) == 0x18, "BSNavmeshReferenceObstacleArray::ObstacleA offset");
+static_assert(sizeof(BSNavmeshReferenceObstacleArray) == 0x30, "BSNavmeshReferenceObstacleArray size");
+
+using ReferenceArrayPointer = NiPointer<BSNavmeshReferenceObstacleArray>;
+
+// Hashes a number into the out word.
+void HashKeyce2570(std::uint32_t& a_out, std::uint32_t a_key);  // callee at 0xce2570
+
+// Form IDs are hashed as 32-bit numbers.
+template <>
+inline std::uint32_t BSTScatterTable<std::uint32_t, ReferenceArrayPointer>::CalcHash(const std::uint32_t& a_key)
+{
+    std::uint32_t hash;
+    HashKeyce2570(hash, a_key);
+    return hash;
+}
+
+// Stores a value under the key, in place of the one that was there.
+template <class K, class V>
+inline void InsertValue(BSTScatterTable<K, V>& a_table, const K& a_key, const V& a_value)
+{
+    NoOpPreviousValueFunctor previous;
+    a_table.SetAtImpl(a_key, a_value, previous);
+}
+
+// What is to be done with an obstacle on a navigation mesh.
+enum ObstacleOperationType4cea00 : std::uint32_t
+{
+    kAddNew = 0x10
+};
+
+// The changes queued for one navigation mesh.
+class ObstacleTaskData
+{
+public:
+    void AddOperation4d5680(ObstaclePointer& a_obstacle, ObstacleOperationType4cea00 a_operation);  // callee at 0x4d5680
+};
+
+// Collects the navigation meshes that the bounds of an obstacle touch.
+void FindNavMeshes4d42d0(ObstaclePointer& a_obstacle, BSScrapArray<BSTSmartPointer<NavMesh>>& a_navmeshes);  // callee at 0x4d42d0
+
+// Appends a copy of an element. NOTE: unlike BSTArray::Add it does not test the index, so running out of memory is not handled.
+template <class T>
+inline void AddUnchecked(BSTArray<T>& a_array, const T& a_item)
+{
+    const std::uint32_t index = a_array.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_array), a_array._capacity, sizeof(T));
+    new (a_array.data() + index) T(a_item);
+}
+
+extern float g_minHeight20b3270;  // data at 0x20b3270
+extern float g_minWidth20b3288;   // data at 0x20b3288
+
+// Tells whether an obstacle is large enough to matter. Twice the least height is enough. With less than that, but at least
+// the least height, the two widths decide.
+// BUG: the second width counts when it is too small, not when it is large enough.
+inline bool IsLargeEnough(const ObstaclePointer& a_obstacle)
+{
+    const float    height = g_minHeight20b3270;
+    const float    width = g_minWidth20b3288;
+    const NiPoint3 size = a_obstacle->boundsMax - a_obstacle->boundsMin;
+    if (size.z >= height + height || (size.z >= height && (size.x >= width || !(size.y >= width)))) {
+        return true;
+    }
+    return false;
+}
+
+// Gives the obstacle array the form ID of the reference, empties it and, if its model is loaded, collects the obstacles from that again.
+inline bool RebuildObstacles(const TESObjectREFR* a_ref, ReferenceArrayPointer& a_obstacles)
+{
+    a_obstacles->formID = a_ref->GetFormID();
+    a_obstacles->ObstacleA.clear(true);
+    if (a_ref->Get3D2()) {
+        const bool inWorldSpace = a_ref->GetWorldSpace() != nullptr;
+        return a_ref->Get3D2()->AddNavmeshObstaclesRecursive(a_obstacles, inWorldSpace);
+    }
+    return false;
+}
+
+// Keeps the obstacles that placed objects make on the navigation meshes.
+class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>
+{
+public:
+    using ReferenceMap = BSTHashMap<std::uint32_t, ReferenceArrayPointer>;
+    using ObstacleMap = BSTHashMap<bhkRigidBody*, ObstaclePointer>;
+
+    ~NavMeshObstacleManager() override;
+
+    void ReallyAddObstaclesForReference(TESObjectREFR* a_ref);  // compared: 0x4cea00
+
+    void Function4cf130(bhkRigidBody* a_body);  // callee at 0x4cf130
+    void AddObstacleToUpdateList(bhkRigidBody* a_body);  // callee at 0x4ca890
+
+    ObstacleTaskData* GetTaskData4ce6f0(BSNavmeshInfo* a_info);  // callee at 0x4ce6f0
+
+    std::uint64_t                         unk08;                         // 008
+    ReferenceMap                          FormIDMap;                     // 010
+    BSTArray<TESObjectREFR*>              QueuedRefsToAddA;              // 040
+    BSTArray<std::uint32_t>               QueuedRefsToRemoveA;           // 058
+    BSTArray<ObstaclePointer>             ObstaclesUpdateA;              // 070
+    BSTArray<const bhkNiCollisionObject*> ObstaclesToAddToUpdateA;       // 088
+    BSTArray<const bhkNiCollisionObject*> ObstaclesToRemoveFromUpdateA;  // 0A0
+    ObstacleMap                           ColObjToObstacleMap;           // 0B8
+};
+static_assert(offsetof(NavMeshObstacleManager, FormIDMap) == 0x10, "NavMeshObstacleManager::FormIDMap offset");
+static_assert(offsetof(NavMeshObstacleManager, ColObjToObstacleMap) == 0xB8, "NavMeshObstacleManager::ColObjToObstacleMap offset");

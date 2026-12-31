@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/870b9751f86b410d4ccbe838605c5406b2d1da8619fcfad46f5b2013219c8a72.json",
+  "versions": [
+    {
+      "sha256": "870b9751f86b410d4ccbe838605c5406b2d1da8619fcfad46f5b2013219c8a72",
+      "base": null,
+      "added": [
+        "?GetCrimeGold@@YA_NPEAVTESObjectREFR@@PEAX1PEAN@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?g_goldSource@@3PEAUGoldSource@@EA",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_fmt1838e38@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?GetCrimeFaction@Actor@@QEAAPEAVTESFaction@@XZ"
+      ]
+    }
+  ]
+}

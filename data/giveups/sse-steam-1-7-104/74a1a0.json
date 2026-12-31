@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x74a1a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x7466e0 only",
+        "30 spellings in 8 measured drafts, both floating-point modes"
+      ],
+      "still_differs": "the original computes the end time of the turn twice, the draft once",
+      "suspected_cause": "an inlined timer helper that is called twice",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Timed view blending with an early completion check, a bounded fraction and state-based camera calls."
+      ],
+      "still_differs": "The float interpolation and camera state checks differ.",
+      "suspected_cause": "Compiler keeps the end time live and emits different clamp logic.",
+      "best_similarity": 63.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

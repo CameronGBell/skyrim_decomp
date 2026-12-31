@@ -9,8 +9,9 @@
 #include <cstdint>
 #include <cstddef>
 #include "../forms/TESForm.h"
+#include "../forms/ExtraDataList_1e1fd0.h"
 // The following bases and members represent the AE object rather than allocation-size storage.
-// NiRefObject, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, NiPoint3, NiTransform, OBJ_REFR, BaseExtraList, ReferenceExtraDataList, TESObjectREFR, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, NiPoint3, NiTransform, OBJ_REFR, TESObjectREFR, Projectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile std::uint32_t refCount; };
 class BSHandleRefObject : public NiRefObject { public: ~BSHandleRefObject() override; };
 class BSAnimationGraphEvent;
@@ -22,9 +23,7 @@ struct NiTransform { float rotate[3][3]; NiPoint3 translate; float scale; };
 extern const NiPoint3 g_zeroPoint331c458;
 class ProjectileNode7ec670 { public: void Function404e40(const NiPoint3& a_velocity, bool a_arg2); };
 struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle,location; };
-class BSExtraData;
-class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; void* presence; };
-struct ReferenceExtraDataList { BaseExtraList data; std::uint32_t threadID,lock; };
+// ExtraDataList: declared and labelled in the included ExtraDataList_1e1fd0.h
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder {
 public:
  virtual ~TESObjectREFR();
@@ -83,7 +82,7 @@ public:
  virtual void unk6E();
  virtual void unk6F();
  virtual ProjectileNode7ec670* Get3D2();  // slot 0x70
- OBJ_REFR data; void* parentCell; void* loadedData; ReferenceExtraDataList extraList;
+ OBJ_REFR data; void* parentCell; void* loadedData; ExtraDataList extraList;
  std::uint64_t unk90; std::uint16_t refScale; std::int8_t modelState; bool preDestroyed;
 };
 static_assert(sizeof(TESObjectREFR)==0xA0,"AE reference size");

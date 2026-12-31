@@ -12,7 +12,7 @@
 
 namespace DirectX
 {
-// Averages the squared difference of two uncompressed pictures of one size, per channel and as a sum.
+// Computes the mean squared error of two uncompressed pictures of one size: the sum in mse and, when asked, each channel in mseV.
 HRESULT _ComputeMSE( const Image& image1, const Image& image2, float& mse, float* mseV )
 {
     if ( !image1.pixels || !image2.pixels )

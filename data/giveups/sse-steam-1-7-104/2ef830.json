@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ef830",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separate thread-local cached owner and value globals",
+        "BSTSmartPointer assign before vs after increment",
+        "IncRef and DecRef helpers",
+        "Ternary vs if for actor virtual call",
+        "Early return vs wrapped if on cached data"
+      ],
+      "still_differs": "399/398 bytes with all 117 instructions matching structurally; two registers swap between zero/actor and the decrement constant, plus smart-pointer increment ordering.",
+      "suspected_cause": "Smart-pointer assignment helper ordering that places the pointer copy before the atomic increment.",
+      "best_similarity": 73.12,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

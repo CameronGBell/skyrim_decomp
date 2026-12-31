@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b25e1fbbd8af6e323af03342dee11e66b661c210737fafaad6c4967911cfcdf.json",
+  "versions": [
+    {
+      "sha256": "9b25e1fbbd8af6e323af03342dee11e66b661c210737fafaad6c4967911cfcdf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1make_EventHandlerEnabler@MarketplaceEvent@@QEAA@XZ",
+        "?g_callbacks369ae78@@3V?$BSTArray@PEAUNode15e4800@@VBSTArrayHeapAllocator@@@@A",
+        "?Move@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

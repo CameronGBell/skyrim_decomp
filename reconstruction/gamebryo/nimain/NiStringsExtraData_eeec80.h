@@ -4,18 +4,13 @@
 // NiStringsExtraData, NiStringsExtraData::Functioneeec80, NiStringsExtraData::~NiStringsExtraData, NiStringsExtraData::GetRTTI, NiStringsExtraData::CreateClone, NiStringsExtraData::LoadBinary, NiStringsExtraData::LinkObject, NiStringsExtraData::RegisterStreamables, NiStringsExtraData::SaveBinary, NiStringsExtraData::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI, NiObject, NiCloningProcess, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // field18, field20, NiFreeStorage, NiMalloc: GUESS(low)
-// NiExtraData: GUESS(low)
+// NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "NiObject_eeae90.h"
 
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    std::uint8_t unknown08[0x10];  // 08
-};
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
 class NiRTTI;

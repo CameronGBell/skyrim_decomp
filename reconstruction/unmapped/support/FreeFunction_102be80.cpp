@@ -1092,7 +1092,7 @@ bool _LoadScanline( XMVECTOR* pDestination, std::size_t count,
     }
 }
 
-// Converts an image to four floats per pixel.
+// Fills a new scratch image of format R32G32B32A32_FLOAT with the pixels of the given image.
 HRESULT _ConvertToR32G32B32A32( const Image& srcImage, ScratchImage& image )
 {
     if ( !srcImage.pixels )

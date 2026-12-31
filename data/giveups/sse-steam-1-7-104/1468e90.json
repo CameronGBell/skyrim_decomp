@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1468e90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared advancing a frame cursor and indexing from the mask, a do-while loop on nonempty data and factored masking. Tried both GS settings."
+      ],
+      "still_differs": "With the do-while loop the frame length and header match, but the output address reuses the mask cursor register.",
+      "suspected_cause": "The payload accessor might return a span, affecting how the compiler tracks the output pointer.",
+      "best_similarity": 96.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

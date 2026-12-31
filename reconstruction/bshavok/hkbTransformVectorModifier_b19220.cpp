@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb19220 hkbTransformVectorModifier::hkbTransformVectorModifier
 // CI hash: 0xb19220 ??0hkbTransformVectorModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbTransformVectorModifier_b19220.h"
 
 // Copies another object.

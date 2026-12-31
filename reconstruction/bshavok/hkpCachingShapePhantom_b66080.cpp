@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb66080 hkpCachingShapePhantom::hkpCachingShapePhantom
 // CI hash: 0xb66080 ??0hkpCachingShapePhantom@@QEAA@PEAX0I@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpCachingShapePhantom_b66080.h"
 
 // Builds the object from its arguments.

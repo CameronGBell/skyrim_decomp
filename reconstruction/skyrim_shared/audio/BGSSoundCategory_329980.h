@@ -1,31 +1,19 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSoundCategory, TESForm, TESFullName, BSISoundCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BGSSoundCategory, BSISoundCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // BGSSoundCategory::GetCategoryAttenuation: CRASHLOGGER_PDB(59818@2026.10.24)
 // Matches, GetCategoryVolume, SetCategoryVolume, GetCategoryFrequency, SetCategoryFrequency, SetCategoryAttenuation, flags, unk3C, parentCategory, categoryStateFlags, attenuation, staticMult, defaultMenuValue, volumeMult, frequencyMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, TESFullName::unk08: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../forms/TESForm_6b3a20.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();  // 00
-
-    std::uint64_t unk08;  // 08
-};
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
 class BSISoundCategory

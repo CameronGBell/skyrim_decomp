@@ -1,21 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction from the pinned image listing.
-// NiFloatExtraDataController, NiSingleInterpController, NiCloningProcess, CopyMembers, extraDataName, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, data: GUESS(low)
-// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFloatExtraDataController, NiSingleInterpController, NiCloningProcess, CopyMembers, extraDataName, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
+// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names other sources for them
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiCloningProcess;
 
-class BSFixedString
-{
-public:
-    void Copy(const BSFixedString& other);
-
-    const char* data;
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 class NiSingleInterpController

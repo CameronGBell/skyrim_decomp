@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14d8400",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft that reads two tables"
+      ],
+      "still_differs": "the frame, and the swap of the members of the tables; about 70% of the instructions",
+      "suspected_cause": "the table type",
+      "best_similarity": 30.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft; the frame and the swap of the tables agree"
+      ],
+      "still_differs": "the two functors that read an entry",
+      "suspected_cause": "the functor classes of 0x14dc490 and 0x14a33f0",
+      "best_similarity": 20.57,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

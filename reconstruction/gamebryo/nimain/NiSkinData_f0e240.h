@@ -1,16 +1,18 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling decompilations f3_decomp and fnv_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiSkinData, NiSkinPartition, NiObject, NiRefObject: EXE_RTTI
 // NiSkinData::BoneData, NiSkinData::BoneVertData, skinPartition, boneData, bones, boneVertData, NiPointer, DeleteThis, DecRefCount, MemoryManager, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, refCount, ptr, unknown00, unknown0C, unknown18, unknown50, unknown5C: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiRefObject_efa800.h"
 
 class MemoryManager
 {
@@ -20,40 +22,6 @@ public:
 extern MemoryManager g_memoryManager;
 extern std::int32_t  g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // Atomic decrement of the global live-object counter.
-        _InterlockedDecrement(&ms_totalObjects);
-    }
-
-    virtual void DeleteThis();  // 01
-
-    void DecRefCount()
-    {
-        // Atomic decrement of the shared reference counter.
-        const long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    static long ms_totalObjects;
-
-    long          refCount;   // 08
-    std::uint32_t unknown0C;  // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override = default;
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiSkinPartition : public NiObject
 {

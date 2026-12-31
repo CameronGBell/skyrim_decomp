@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb4e6c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a ray cast over the bodies of the world with a pointer as iterator"
+      ],
+      "still_differs": "the null filter is stored in the branch, and the null test of the shape; about 13% of the instructions",
+      "suspected_cause": "how the loop was written",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

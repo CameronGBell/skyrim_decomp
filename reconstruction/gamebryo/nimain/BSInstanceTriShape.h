@@ -1,13 +1,17 @@
 // Code origin: original reconstruction from binary analysis by Taylor Turner, assisted by claude-sonnet-5-5; class and member names come from CharmedBaryon/CommonLibSSE-NG (MIT); the member offsets, types and sizes follow that declaration; no external implementation body is copied.
-// Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
+// Source exposure: mixed (a local listing of the contributor's own copy of the pinned image; community declarations; the 2013 linker map and the FO4 PDB for one name; names from generated/crashlogger_pdb/types/NiPoint3.h, labelled there).
 // BSInstanceTriShape, BSInstanceTriShape::BSInstanceTriShape, BSInstanceTriShape::~BSInstanceTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSTriShape, BSTriShape::~BSTriShape, BSFixedString, NiPoint3, NiMatrix3, NiBound, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names and sizes as declared there, stand-ins limited to the members below
-// _refCount, _pad0C, name, controllers, extra, extraDataSize, maxSize, pad2C, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, pad10C, modelBound, properties, skinInstance, rendererData, unk20, vertexDesc, type, pad31, pad32, pad34, triangleCount, vertexCount, pad15C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there (NiRefObject, NiObjectNET, NiAVObject and BSGeometry members are flattened into BSTriShape)
+// BSTriShape, BSTriShape::~BSTriShape, BSFixedString, _data, NiMatrix3, entry, NiBound, center, radius, NiTransform, rotate, translate, scale, NiTimeController, NiExtraData, NiNode, NiProperty, NiSkinInstance, NiCollisionObject, TESObjectREFR, _refCount, _pad0C, name, controllers, extra, extraDataSize, maxSize, pad2C, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, pad10C, modelBound, properties, skinInstance, rendererData, unk20, vertexDesc, type, pad31, pad32, pad34, triangleCount, vertexCount, pad15C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there, stand-ins limited to the members below (NiRefObject, NiObjectNET, NiAVObject and BSGeometry members are flattened into BSTriShape)
+// NiPoint3, x, y, z: from generated/crashlogger_pdb/types/NiPoint3.h, labelled there
+// NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
+// a_count, a_points: GUESS(low)
 // The community smart-pointer members, the enumeration members and BSGraphics::VertexDesc: GUESS(low); declared as raw pointers, plain integers and std::uint64_t
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstdint>
+
+#include "../../generated/crashlogger_pdb/types/NiPoint3.h"
 
 class NiTimeController;
 class NiExtraData;
@@ -22,13 +26,6 @@ public:
     const char* _data;  // 0
 };
 
-class NiPoint3 {
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
 class NiMatrix3 {
 public:
     float entry[3][3];  // 00
@@ -36,6 +33,9 @@ public:
 
 class NiBound {
 public:
+    // Not reconstructed here; guess: makes the bound enclose a_count points.
+    void ComputeFromData(std::int32_t a_count, const NiPoint3* a_points);  // callee: 0xefe640
+
     NiPoint3 center;  // 00
     float radius;     // 0C
 };

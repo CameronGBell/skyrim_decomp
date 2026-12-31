@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x107fd40",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a walk helper with plain inline: 326 bytes",
+        "one helper that walks and joins, forced inline: 589 bytes",
+        "the walk helper forced inline and a join helper that tests child and ancestor: equal bytes, but refused in review"
+      ],
+      "still_differs": "the walk up to the next rigid body is expanded at both places, and the child is tested although an ancestor implies it",
+      "suspected_cause": "a small member function that the compiler expands by itself",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

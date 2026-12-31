@@ -1,4 +1,5 @@
-// Source exposure: mixed (the pinned image listing; class names from the siblings fo4-private and momusdigital/fnv_decomp).
+// Source exposure: mixed (the pinned image listing; class names from the siblings fo4-private and momusdigital/fnv_decomp). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: adapted from the matched twin 0x438e50 (gamebryo/nianimation/Owner438e50.cpp); the class is declared in the merged BSFaceGenMorphDataHair_4387f0.h.
 // Sibling source: fo4-private@1b765c70 src/Shared/FaceGen/BSFaceGenMorphData.cpp:117 (cited by the included header for the class; not opened for this unit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenmorphdata.cpp:616 (only its function names were read; CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names, through GRefCountNTSImpl.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and bodies, from GArrayDataBase.h, GConstructorMov.h and, through the included headers, GString.cpp; CrashLogger PDB names, through GRefCountNTSImpl.h).
 // Code origin: the array destructor comes from FunctionArgumentd16340_d16340.h, which adapts it from CommonLibSSE-NG; the element layout is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ScaleformArray::~ScaleformArray and DestructArray, through FunctionArgumentd16340_d16340.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:26 and include/RE/G/GConstructorMov.h:54 (MIT).

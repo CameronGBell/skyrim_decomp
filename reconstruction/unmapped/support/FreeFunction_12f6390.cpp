@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x12f6390 Function12f6390
+// CI hash: 0x12f6390 ?Function12f6390@@YAHXZ
 // Adapted bodies: none.
 #include "FreeFunction_12f6390.h"
 
@@ -9,8 +10,9 @@
 int Function12f6390()
 {
     int status = Status12f6390(GetContext12f6390());
-    if (status)
+    if (status) {
         return status;
+    }
 
     switch (Mode12f6390(GetContext12f6390())) {
     case 1: return 3;

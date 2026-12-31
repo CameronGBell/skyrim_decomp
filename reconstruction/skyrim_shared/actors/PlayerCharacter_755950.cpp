@@ -10,8 +10,8 @@ float gDefaultValue;
 
 void PlayerCharacter::BumpCounter755950()
 {
-    counter++;
-    if (tracked == -1.0f) {
-        tracked = gDefaultValue;
+    numberofStealWarnings++;
+    if (stealWarningTimer == -1.0f) {
+        stealWarningTimer = gDefaultValue;
     }
 }

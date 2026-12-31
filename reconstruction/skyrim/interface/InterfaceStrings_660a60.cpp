@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing). See InterfaceStrings_660a60.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing; the singleton base follows the merged unit bsaudio/BSMusicManager_11b5050 (MIT); names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x660a60 InterfaceStrings::~InterfaceStrings

@@ -1,5 +1,6 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the public Fallout 4 sibling decompilation).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_3_o2.cpp:1051 resembles EquipSlotArray::Clear (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Bodies adapted from community sources: none; tools/check_origin.py reports none above its threshold at the pinned checkouts.
 // BGSEquipSlot, BGSEquipSlot::InitializeData, BGSEquipSlot::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEquipSlot::parentSlots, BGSEquipSlot::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

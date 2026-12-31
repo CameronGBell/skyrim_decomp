@@ -8,6 +8,8 @@
 // Projectile_7f5210::baseObject, FixedStrings_7f5210, FixedStrings_7f5210::GetSingleton, BGSProjectile_7f5210::flagsAndTypes: GUESS(low)
 // TESObjectREFR_7f5210::unk08, BSHandleRefObject_7f5210::unk08, Projectile_7f5210::unk48, BGSProjectile_7f5210::unk00, FixedStrings_7f5210::unk000, FixedStrings_7f5210::unk1F8, MissileProjectile_7f5210::unk1E4: GUESS(low)
 // MissileProjectile_7f5210::impactResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, GetObjectByName, parent, DetachChild2: from gamebryo/nimain/NiAVObject.h, labelled there
+// child, root, strings: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

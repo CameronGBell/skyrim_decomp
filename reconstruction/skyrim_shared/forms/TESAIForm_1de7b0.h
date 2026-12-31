@@ -2,13 +2,15 @@
 // Code origin: adapted from the cited sibling body; layout checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESAIForm.cpp:27
-// BaseFormComponent, TESAIForm, TESAIForm::~TESAIForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESAIForm, TESAIForm::~TESAIForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 // FreePackageList: SIBLING(fo4-private@1b765c70, author-permission)
 // AIPackList: GUESS(medium); the name the sibling's destructor uses for this member
 // PackageList, unknown08, head, tail: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "TESForm_2636c0.h"
 
 struct PackageList
 {
@@ -19,14 +21,6 @@ struct PackageList
     void* tail;  // 08
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}  // 00
-    virtual void InitializeDataComponent() = 0;  // 01
-    virtual void ClearDataComponent() = 0;  // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 class TESAIForm : public BaseFormComponent

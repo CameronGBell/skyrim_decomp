@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f59729e992d23660d2293b7601c4d2b117184af0bc8422efb8906d0d0bacf3f.json",
+  "versions": [
+    {
+      "sha256": "6f59729e992d23660d2293b7601c4d2b117184af0bc8422efb8906d0d0bacf3f",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@40400000",
+        "__real@3eaaa64c",
+        "?Function11c5b60@@YAXPEBUPathContext_11c5b60@@PEBUNavPoint_11c5b60@@PEBUVec3_11c5b60@@M12MPEAM3@Z",
+        "?FilterCallback_11c13c0@@YA_NPEAX0PEBI@Z",
+        "?Raycast_11c2850@@YA_NPEBURaycastQuery_11c5b60@@PEAXP6A_N11PEBI@ZPEAUNavLocation_11c5b60@@@Z"
+      ]
+    }
+  ]
+}

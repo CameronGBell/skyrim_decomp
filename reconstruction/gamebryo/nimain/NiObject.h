@@ -1,9 +1,14 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; sibling bodies the origin check flagged as similar, not opened).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 (similar body: NiRefObject::NiRefObject, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiRefObject.h:49 (similar body: NiRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT) include/RE/N/NiObject.h, include/RE/N/NiRefObject.h, include/RE/N/NiCloningProcess.h and powerof3/CommonLibSSE 654e55f (GPL-3.0) include/RE/N/NiObject.h for Clone; because of that one name this file states GPL-3.0
 // as its licence. It does not reproduce the GPL-3.0 text.
 // Adapted code: the inline bodies of AsNode through AsBhkLimitedHingeConstraint (slots 03 to 16, each returning nullptr) are taken from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiObject.h under its MIT licence. The body of NiObject::IsEqual in NiObject.cpp is adapted from NG b93280e src/RE/N/NiObject.cpp under the same licence, with NiRTTI's name read through its member instead of NG's GetName(). The NiRefObject constructor follows the logic of NG src/RE/N/NiRefObject.cpp, written here with a compiler intrinsic and a counter named by guess. CreateClone, StreamCanSkip and GetGroup are single-statement bodies (return this, false, nullptr) that necessarily coincide with NG's inline declarations.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice is the SPDX line below, with its full text in licenses/CommonLibSSE-NG.txt.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // NiObject, NiRefObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
 
@@ -51,6 +56,7 @@ public:
 // NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares it volatile, which makes this recipe order the constructor's stores differently from the image, so it is declared without volatile here
 // _pad0C, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ms_totalObjects: GUESS(low); NG reaches the counter through GetTotalObjectCount()
 class NiRefObject
 {
@@ -60,6 +66,9 @@ public:
 	NiRefObject() { _InterlockedIncrement(&ms_totalObjects); }
 	virtual ~NiRefObject();  // 00
 	virtual void DeleteThis();  // 01
+
+	// hot path: reference counts are bumped atomically
+	void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount)); }
 
 	static volatile long ms_totalObjects;
 
@@ -73,6 +82,7 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 // GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
 // AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
 // PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject virtuals in NG's slot order
+// CopyMembers: GUESS(low); the base member copy at 0xedc750; CrashLogger names the NiObjectNET override at 0xeea3e0 CopyMembers
 class NiObject : public NiRefObject
 {
 public:
@@ -115,5 +125,6 @@ public:
 	virtual NiControllerManager* AsNiControllerManager();  // 24
 
 	NiObject* Clone(NiCloningProcess& a_cloning);
+	void CopyMembers(NiObject* a_dest, NiCloningProcess& a_cloning);  // callee at 0xedc750
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");

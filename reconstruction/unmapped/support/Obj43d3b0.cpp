@@ -32,8 +32,6 @@ std::int32_t Obj43d3b0::MapCode(std::int32_t a_code)
     case 7:
         result = 5;
         break;
-    default:
-        break;
     }
     return result;
 }

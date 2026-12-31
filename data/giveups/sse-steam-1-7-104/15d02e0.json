@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d02e0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a string with a copy in each round, a comparison without case and an erase"
+      ],
+      "still_differs": "the copy of the string in each round, and a separate null test; about 41% of the instructions",
+      "suspected_cause": "the inline comparison of two strings",
+      "best_similarity": 59.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

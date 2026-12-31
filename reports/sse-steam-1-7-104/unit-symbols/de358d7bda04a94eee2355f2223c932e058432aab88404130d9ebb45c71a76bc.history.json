@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de358d7bda04a94eee2355f2223c932e058432aab88404130d9ebb45c71a76bc.json",
+  "versions": [
+    {
+      "sha256": "de358d7bda04a94eee2355f2223c932e058432aab88404130d9ebb45c71a76bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReadPluginList_6484a0@@YAIAEBVBSFixedString@@_N@Z",
+        "??0FileStorage_5b3e10@@QEAA@PEBDI_N@Z",
+        "?IsGood@FileStorage_5b3e10@@QEAA_NXZ",
+        "??0ArrayBase_5b3e10@@QEAA@XZ",
+        "?ReadLines@FileStorage_5b3e10@@QEAAXAEAUScrapStringArray_5b3e10@@@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?FindModByFileName_14016D1B0@TESDataHandler@@QEBAPEAVTESFile@@PEBD@Z",
+        "?Op15999d0@StaticSingleton@@SAPEAVBSWin32GameDataSystemUtility@@XZ",
+        "?g_pathFormat17f6430@@3QBDB",
+        "?Format@FixedString260@@QEAAHPEBDZZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "??0TESFile@@QEAA@PEBD0IIPEAX@Z",
+        "?Function1cc730@TESFile@@QEAAXXZ",
+        "?SetChecked@TESFile@@QEAAX_N@Z",
+        "??1FixedString_5b3e10@@QEAA@XZ",
+        "?Free@ScrapAlloc_5b3e10@@QEAAXXZ",
+        "??1ArrayBase_5b3e10@@QEAA@XZ",
+        "??1FileStorage_5b3e10@@QEAA@XZ",
+        "??1ScrapStringArray_5b3e10@@QEAA@XZ",
+        "??1FixedString260@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

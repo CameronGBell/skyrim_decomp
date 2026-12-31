@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, hkpWorldObject::ctor_140A7F610: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpTypedBroadPhaseHandle, hkpLinkedCollidable, BoundingVolumeData, hkMultiThreadCheck, hkStringPtr, FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion: GUESS(low)
+// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion, a_broadPhaseType: GUESS(low)
+// hkStringPtr::operator=, a_text: GUESS(low); as in the merged hkReferencedObject_af3a50.h
+// hkStringPtr::c_str: GUESS(low)
 // finishWorldCollidable, hkStringPtr::Finish: GUESS(low); local names for completion helpers
 // BoundingVolumeData (invalidation body): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -16,6 +18,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkStringPtr.h:16 (analogous nonthrowing flag constructor)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/FinishingFlag.h:3
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/hkpworldobject.cpp:169
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f50000_d_o2.cpp:356 resembles hkStringPtr::c_str (found by the origin check; not opened while drafting, nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -103,6 +106,9 @@ struct hkStringPtr
     char* m_stringAndFlag;
     // The nonthrowing specification is inferred from the sibling flag constructor.
     void Finish(FinishingFlag flag) throw();
+    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0, compared in hkStringPtr_aa77f0.cpp
+    // The text without the flag bit that marks an owned copy.
+    const char* c_str() const { return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(m_stringAndFlag) & ~std::uintptr_t{ 1 }); }
 };
 
 class hkpShape;
@@ -126,6 +132,7 @@ class hkpWorldObject : public hkReferencedObject
 {
 public:
     explicit hkpWorldObject(FinishingFlag flag);  // compared: 0xb5dc00
+    hkpWorldObject(const hkpShape* a_shape, std::int32_t a_broadPhaseType);  // callee at 0xb5db20
     ~hkpWorldObject() override;
     void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;
     virtual hkWorldOperation::Result SetShape(const hkpShape* a_shape);

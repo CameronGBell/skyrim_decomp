@@ -8,10 +8,17 @@
 
 #include <cstdint>
 
-// Eight values of unknown meaning.
+// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
+class TESBoundObject;
+
+// One found object: 0x6efd80 stores a reference handle in unk00, the object in unk08, how many there are in unk10 and its
+// caller's value in unk18. What the other four mean is unknown.
 // The copy constructor is written out: the image copies the members one by one, not in blocks.
 struct Element6efce0
 {
+    // A new element: unk14 starts at the largest signed 32-bit value, the two flags clear; the creator fills the rest.
+    Element6efce0() : unk14(0x7FFFFFFF), unk24(0), unk25(0) {}
+
     Element6efce0(const Element6efce0& a_other) :
         unk00(a_other.unk00),
         unk08(a_other.unk08),
@@ -25,7 +32,7 @@ struct Element6efce0
     }
 
     std::uint32_t unk00;  // 00
-    std::uint64_t unk08;  // 08
+    TESBoundObject* unk08;  // 08; the object that 0x6efd80 records
     std::uint32_t unk10;  // 10
     std::uint32_t unk14;  // 14
     std::uint64_t unk18;  // 18

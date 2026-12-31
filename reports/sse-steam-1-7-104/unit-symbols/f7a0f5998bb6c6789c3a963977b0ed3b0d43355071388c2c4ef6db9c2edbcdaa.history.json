@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7a0f5998bb6c6789c3a963977b0ed3b0d43355071388c2c4ef6db9c2edbcdaa.json",
+  "versions": [
+    {
+      "sha256": "f7a0f5998bb6c6789c3a963977b0ed3b0d43355071388c2c4ef6db9c2edbcdaa",
+      "base": null,
+      "added": [
+        "local-twxhkjml-bqo5nfjb-j2sd4pam-2f4bmnl3-hflm2ez5-wa4pm6b5-2u5q",
+        "local-aqgbjgu6-6lh6i4mc-u752qcef-2gk3j2w3-jgaalxod-gsvlhgx3-4ixa",
+        "?RegisterFactory1e2de0@Unit1e2de0@@SAXEPEAX@Z",
+        "local-5gtzheid-i3cmtbfq-p3e5kscd-r3tlqgvz-uhet7275-jtrg5x43-leha",
+        "atexit",
+        "??1IFormFactory@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

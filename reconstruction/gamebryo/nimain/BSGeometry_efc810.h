@@ -1,16 +1,18 @@
 // Source exposure: mixed (community declarations; sibling declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSGeometry, UpdateWorldBound, AsSkinnedDecalTriShape, BSSkinnedDecalTriShape, NiBound, NiPoint3, NiMatrix3, NiTransform, NiSkinInstance, world, worldBound, flags, modelBound, skinInstance, center, radius, rotate, translate, scale, entry, x, y, z, kFixedBound, kRenderUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry, UpdateWorldBound, AsSkinnedDecalTriShape, BSSkinnedDecalTriShape, NiBound, NiPoint3, NiTransform, NiSkinInstance, world, worldBound, flags, modelBound, skinInstance, center, radius, rotate, translate, scale, x, y, z, kFixedBound, kRenderUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Update, ZERO: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // AssignBound, UpdateBound, TestBit, baseGeometry, unk08, unkB0, unkF8, unk120, unk138, unk158, VirtualSlot01, VirtualSlot02, VirtualSlot03, VirtualSlot04, VirtualSlot05, VirtualSlot06, VirtualSlot07, VirtualSlot08, VirtualSlot09, VirtualSlot0A, VirtualSlot0B, VirtualSlot0C, VirtualSlot0D, VirtualSlot0E, VirtualSlot0F, VirtualSlot10, VirtualSlot11, VirtualSlot12, VirtualSlot13, VirtualSlot14, VirtualSlot15, VirtualSlot16, VirtualSlot17, VirtualSlot18, VirtualSlot19, VirtualSlot1A, VirtualSlot1B, VirtualSlot1C, VirtualSlot1D, VirtualSlot1E, VirtualSlot1F, VirtualSlot20, VirtualSlot21, VirtualSlot22, VirtualSlot23, VirtualSlot24, VirtualSlot25, VirtualSlot26, VirtualSlot27, VirtualSlot28, VirtualSlot29, VirtualSlot2A, VirtualSlot2B, VirtualSlot2C, VirtualSlot2D, VirtualSlot2E, VirtualSlot30, VirtualSlot31, VirtualSlot32, VirtualSlot33, VirtualSlot34, VirtualSlot35: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262 resembles NiBound::AssignBound (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsshader/boltshader.cpp:59 resembles NiBound::AssignBound (not opened while drafting; nothing was adapted from it; no-licence)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262 resembles NiBound::AssignBound (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsshader/boltshader.cpp:59 resembles NiBound::AssignBound (not opened while drafting; nothing was adapted from it; no-licence)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiMatrix3_ede280.h"
 
 class BSSkinnedDecalTriShape;
 
@@ -32,10 +34,6 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 struct NiTransform

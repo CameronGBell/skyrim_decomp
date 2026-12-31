@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe199b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inline destructors of the handle and the key, a base class for the holder, five places of the result"
+      ],
+      "still_differs": "two registers are swapped, and the release after a failed creation is shared; about 32% of the instructions",
+      "suspected_cause": "form of the failure path",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

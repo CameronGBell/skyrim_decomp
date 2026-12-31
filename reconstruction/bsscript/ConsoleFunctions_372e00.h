@@ -6,7 +6,8 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/GameFunctions.h
 // NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only (RE/N/NiCamera.h)
 // ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the call this command makes (RE/S/ShadowSceneNode.h)
 // ShadowSceneNode::Function1510080: GUESS(low); an empty function in this build, presumably a test-light hook whose body was compiled out
@@ -17,11 +18,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GameFunctions.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 class NiCamera;
 
 // The shadow scene node, reduced to the call this command makes.
@@ -40,14 +38,6 @@ static_assert(offsetof(CameraOwner3230740, camera128) == 0x128, "CameraOwner3230
 
 extern ShadowSceneNode*    g_shadowSceneNode20d68b0;
 extern CameraOwner3230740* g_cameraOwner3230740;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
 
 class ConsoleFunctions
 {

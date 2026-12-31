@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15a6cec",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "direct virtual dispatch via delete facet->Decref()"
+      ],
+      "still_differs": "target routes both virtual calls through guard dispatch; candidate uses direct calls",
+      "suspected_cause": "target uses CFG guard dispatch absent from available recipes",
+      "best_similarity": 52.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

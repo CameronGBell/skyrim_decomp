@@ -1,25 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraEditorID, BSExtraData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraEditorID, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraEditorID::ExtraEditorID: CRASHLOGGER_PDB(59818@2026.10.24); ExtraEditorID::ctor
 // BSExtraData::next, ExtraEditorID::editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::data: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    explicit BSFixedString(const char* a_str);            // external
-    ~BSFixedString();                                     // external
-    BSFixedString& operator=(const BSFixedString& a_rhs); // external
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 class BSExtraData

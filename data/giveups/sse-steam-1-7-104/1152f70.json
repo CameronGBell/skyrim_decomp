@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1152f70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "forms of the constructor, its body moved into a method, smaller sets of forced helpers"
+      ],
+      "still_differs": "The constructor of the table and its array helpers are not inlined; the function is exact when four of them are forced inline",
+      "suspected_cause": "The library forces these helpers inline; two of them are called only once here, so we do not offer it",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the helpers with and without forced inlining"
+      ],
+      "still_differs": "the constructor is a call in the draft",
+      "suspected_cause": "the methods of the array",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

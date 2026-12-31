@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbda2c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Removed impossible guards and the separate search helper, kept the optional bone entry, tried an optional track and trailing table."
+      ],
+      "still_differs": "Control flow changes when the redundant pointer guards are removed.",
+      "suspected_cause": "A nullable data source or a different track representation may explain the original checks.",
+      "best_similarity": 83.56,
+      "similarity_basis": "183 of 219 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

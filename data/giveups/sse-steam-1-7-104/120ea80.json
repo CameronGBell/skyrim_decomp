@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "single weights and a weight array",
+        "helpers for the minimum",
+        "other forms of the return"
+      ],
+      "still_differs": "the temporaries of the calculation, and the way for a zero result",
+      "suspected_cause": "not known",
+      "best_similarity": 53.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

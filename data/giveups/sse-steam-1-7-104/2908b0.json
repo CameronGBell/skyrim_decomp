@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2908b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several lookup methods",
+        "other expressions for the packed key",
+        "other sizes of the copy"
+      ],
+      "still_differs": "the packed cell coordinates and the temporaries of the allocation live differently",
+      "suspected_cause": "not known",
+      "best_similarity": 57.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::Remove, from pull request 4119, commit a9ff0c2244, skyrim_shared/extradata/ExtraWaterLightRefs_183f20.h (same contributor, MIT), through skyrim_shared/world/TESRegionObjectList_2588d0.h
 // 0x7b81c0 AlarmPackage::Function7b81c0
+// CI hash: 0x7b81c0 ?Function7b81c0@AlarmPackage@@QEAAXPEAUItem7b81c0@@PEAVActor@@@Z
 #include "AlarmPackage_7b81c0.h"
 
 // Takes an entry out of the list, if it is there, and calls the function at 0x687080 for the actor once

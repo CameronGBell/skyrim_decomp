@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f6e60",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a find-or-create over a list with a stand-in entry"
+      ],
+      "still_differs": "the order of the first stores into the new entry; about 50% of the instructions",
+      "suspected_cause": "the members of the entry",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

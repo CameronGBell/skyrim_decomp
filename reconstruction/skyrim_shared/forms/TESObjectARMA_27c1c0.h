@@ -2,20 +2,14 @@
 // Code origin: original; handwritten from local target observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectARMA, TESObjectARMA::ClearData, TESObjectARMA::bipedModels, TESObjectARMA::bipedModel1stPersons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModelTextureSwap, TESModelTextureSwap::~TESModelTextureSwap, TESModelTextureSwap::InitializeDataComponent, TESModelTextureSwap::ClearDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectARMA::unknown00, TESModelTextureSwap::unknown08: GUESS(low)
+// TESModelTextureSwap::ClearDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
+// TESObjectARMA::unknown00: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include "TESForm_2636c0.h"
 
-class TESModelTextureSwap
-{
-public:
-    virtual ~TESModelTextureSwap();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    std::uint8_t unknown08[0x30];
-};
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "community component stride");
 class TESObjectARMA
 {

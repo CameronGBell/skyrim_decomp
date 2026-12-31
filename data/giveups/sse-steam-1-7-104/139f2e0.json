@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x139f2e0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two drafts of the constructor"
+      ],
+      "still_differs": "three pointers are kept in locals, and the frame is larger; about 38% of the instructions",
+      "suspected_cause": "a helper object that holds references",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

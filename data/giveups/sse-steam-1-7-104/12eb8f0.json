@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12eb8f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the library's shared allocation"
+      ],
+      "still_differs": "the library function is inline and tests the allocation; about 91% of the instructions",
+      "suspected_cause": "an inline decision of the compiler",
+      "best_similarity": 9.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

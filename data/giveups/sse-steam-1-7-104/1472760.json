@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1472760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 measured variants of the accepted form of its twin 0x1472850"
+      ],
+      "still_differs": "the original keeps the parameter and the cursor in two registers",
+      "suspected_cause": "a copy of the parameter that the twin does not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the source of the neighbour",
+        "helpers that take a reference",
+        "separate cursors"
+      ],
+      "still_differs": "the original keeps two cursors at the same time",
+      "suspected_cause": "not known",
+      "best_similarity": 55.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

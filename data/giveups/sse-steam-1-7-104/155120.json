@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x155120",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "guard check before build"
+      ],
+      "still_differs": "not attempted; duplicate-RVA guard blocks",
+      "suspected_cause": "address already covered by merged unit file",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

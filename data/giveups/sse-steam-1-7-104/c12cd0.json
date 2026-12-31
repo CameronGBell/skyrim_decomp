@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc12cd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Union of two roots with indexed stores, references, local weights and an alternate compiler."
+      ],
+      "still_differs": "The root weight updates are scheduled differently.",
+      "suspected_cause": "The lifetime of the weights and the form of the indexed stores remain uncertain.",
+      "best_similarity": 53.19,
+      "similarity_basis": "50 of 94 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

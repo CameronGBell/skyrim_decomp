@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xfeb1a0 (reconstruction/gamebryo/nimain/BSBehaviorGraphExtraData_feb1a0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PArrayPoint, NiExtraData: EXE_RTTI
-// NiObject, NiExtraData::name, SetName, BSFixedString, _data, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiExtraData::name, SetName, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // Create: GUESS(low); the factory of this class
 // g_arrayPointName332e1d0, g_fixedString331d820, a_name, a_size: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -14,12 +15,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiExtraData : public NiObject
 {

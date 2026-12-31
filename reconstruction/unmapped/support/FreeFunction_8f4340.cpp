@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations, sibling names and the other sources of the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0x8f4340 Function8f4340
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x8f4340 GetRotationMatrix
 // Adapted bodies: none
 #include "FreeFunction_8f4340.h"
 
-// Copies the 0x24-byte dataE8 record from a_src into a_dst.
-void Function8f4340(const Src_8f4340* a_src, Data_8f4340* a_dst)
+// Gives the rotation of the camera as a matrix.
+void GetRotationMatrix(const BleedoutCameraState& a_owner, NiMatrix3& a_rotation)
 {
-    *a_dst = a_src->dataE8;
+    a_rotation = a_owner.rotationMtx;
 }

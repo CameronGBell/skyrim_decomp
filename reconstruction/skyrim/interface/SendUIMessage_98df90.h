@@ -6,7 +6,7 @@
 // LoadingMenuData: EXE_RTTI
 // SubtitleManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // BSUIMessageData::str, BSUIMessageData::fixedStr, SendUIMessage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RefHandleUIData::refHandle, TESFormUIData::form, LoadingMenuData::unk10, LoadingMenuData::unk18, KinectStateChangeData::unk10, KinectStateChangeData::unk18, KinectUserEventData::unk10, KinectUserEventData::unk18, SubtitleManager::ShowDialogueSubtitles, g_subtitleManager21a05b0, SendUIMessage::SendRefHandle, SendUIMessage::SendForm, SendUIMessage::SendLoadingMenu, SendUIMessage::ShowDialogueMenu, SendUIMessage::ShowDialogueText, SendUIMessage::HideDialogueText, SendUIMessage::ShowDialogueList, SendUIMessage::SendKinectUserEvent, SendUIMessage::SendKinectState: GUESS(low)
+// RefHandleUIData::refHandle, TESFormUIData::form, LoadingMenuData::unk10, LoadingMenuData::unk18, KinectStateChangeData::unk10, KinectStateChangeData::unk18, KinectUserEventData::unk10, KinectUserEventData::unk18, SubtitleManager::ShowDialogueSubtitles, SubtitleManager::ShowGeneralSubtitles, g_subtitleManager21a05b0, SendUIMessage::SendRefHandle, SendUIMessage::SendForm, SendUIMessage::SendLoadingMenu, SendUIMessage::ShowDialogueMenu, SendUIMessage::ShowDialogueText, SendUIMessage::HideDialogueText, SendUIMessage::ShowDialogueList, SendUIMessage::SendKinectUserEvent, SendUIMessage::SendKinectState: GUESS(low)
 // b, p, a_menuName, a_type, a_ref, a_form, a_location, a_unk18, a_text, a_flag, a_first, a_second, a_name, context, data: GUESS(low)
 #pragma once
 
@@ -68,10 +68,12 @@ public:
 static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData size");
 
 // Knows whether dialogue subtitles are on.
+// guess: also whether the general subtitles are on.
 class SubtitleManager
 {
 public:
     bool ShowDialogueSubtitles() const;  // callee at 0x9844c0
+    bool ShowGeneralSubtitles() const;   // callee at 0x9844b0
 };
 
 extern SubtitleManager* g_subtitleManager21a05b0;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5ea590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a walk over the table with the size kept in the inner loop"
+      ],
+      "still_differs": "the registers of a flag and of two pointers; about 11% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

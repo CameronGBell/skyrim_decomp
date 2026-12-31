@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e6ae0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "the original compares the class table or the slot with one fixed address before a virtual call and has the known body inline",
+      "suspected_cause": "a call resolved with profile data",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

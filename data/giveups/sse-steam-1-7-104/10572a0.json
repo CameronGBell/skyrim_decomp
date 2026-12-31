@@ -20,6 +20,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/10572a0.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "4 getters: early return, view struct, two variables, bool first; all give the same code"
+      ],
+      "still_differs": "the test of the shape",
+      "suspected_cause": "another inline getter of the shape",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

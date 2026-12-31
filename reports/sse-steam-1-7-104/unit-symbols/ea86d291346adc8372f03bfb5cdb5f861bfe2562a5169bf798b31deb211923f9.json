@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionbc30d0@@YAIAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@AEBVBSFixedString@@AEBUChannelNameEquals_bc30d0@@@Z": {
+      "rva": 12333264,
+      "size": 187
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionbc30d0@@YAIAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@AEBVBSFixedString@@AEBUChannelNameEquals_bc30d0@@@Z",
+        "rva": "0xbc30d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

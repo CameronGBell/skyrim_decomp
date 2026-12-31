@@ -2,11 +2,17 @@
 // Code origin: original reconstruction; declarations adapted from pinned MIT community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScaleformManager, GFxState, StateType, kTranslator, GFxStateBag, GetStateBagImpl, SetState, GetStateAddRef, GetStatesAddRef, GFxLoader, CheckTagLoader, loader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScaleformManager::LoadMovie, a_menu, a_viewOut, a_fileName, a_scaleMode, a_backgroundAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged BSScaleformManager_116fda0.h
+// IMenu: from skyrim/interface/IMenu_99bbf0.h, labelled there
 // SetTranslator, translatorState, unk00, unk10, unk18, unk20, unk28, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "GFxMovieView_907130.h"
+
+class IMenu;
 
 class GFxState
 {
@@ -43,6 +49,9 @@ class BSScaleformManager
 {
 public:
     void SetTranslator(GFxState* a_translator);  // compared: 0x1170310
+    // Loads a movie file for a menu; tells whether that worked. callee at 0x116fda0
+    bool LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut, const char* a_fileName, GFxMovieView::ScaleModeType a_scaleMode,
+        float a_backgroundAlpha);
 
     std::uint64_t unk00;       // 00
     GFxLoader*    loader;      // 08

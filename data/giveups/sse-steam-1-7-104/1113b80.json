@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1113b80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared 32- and 48-byte direction records, direct returns and shared exits, two compiler versions and both FP recipes."
+      ],
+      "still_differs": "The smaller direction fits the frame but several vector saves are in the entry sequence instead of inside the positive iteration path.",
+      "suspected_cause": "Inlining of the basis copy or loop conditions could affect whether the compiler delays nonvolatile saves.",
+      "best_similarity": 56.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

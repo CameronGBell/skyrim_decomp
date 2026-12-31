@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a5c7e0eb8fbad894929fa0003929b889c9fe334f2147795ca7bb8b8befbb783.json",
+  "versions": [
+    {
+      "sha256": "1a5c7e0eb8fbad894929fa0003929b889c9fe334f2147795ca7bb8b8befbb783",
+      "base": null,
+      "added": [
+        "?ShouldRespondToActorCollision@Actor@@QEAA_NPEAXPEAPEAV1@@Z",
+        "?g_singleton31df408_6b5430@@3PEAUSingleton31df408_6b5430@@EA",
+        "?IsRunning@Actor@@QEBA_NXZ",
+        "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z",
+        "?IsMoving@Actor@@QEBA_NXZ",
+        "?Function702520@AIProcess@@QEAAXXZ",
+        "?IsGhost@Actor@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

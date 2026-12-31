@@ -1,19 +1,23 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function1378800, Block_1378800, Part_1378800, Record_1378800, bytes, tag, owner, flags, link, block, first, second, third, fourth: GUESS(low)
+// Function1378800, Block_1378800, Part_1378800, Record_1378800, begin, end, capacity, head, tag, owner, flags, link, block, first, second, third, fourth: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 struct Block_1378800 {
-    std::uint8_t bytes[0x20420];
+    void* begin;
+    void* end;
+    void* capacity;
+    std::uint8_t unk18[0x20408];
     Block_1378800(const Block_1378800&);
     ~Block_1378800();
 };
 
 struct Part_1378800 {
-    std::uint8_t bytes[0x1E8];
+    void* head;
+    std::uint8_t unk08[0x1E0];
     Part_1378800(const Part_1378800&);
     ~Part_1378800();
 };

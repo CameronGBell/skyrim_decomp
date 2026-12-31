@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156ba20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "which registers hold the lengths",
+      "suspected_cause": "unknown",
+      "best_similarity": 94,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Widened the exclusive range length for the bounded copy, varied the destination local and tested 113 variants."
+      ],
+      "still_differs": "Register allocation still differs around the range copy.",
+      "suspected_cause": "The conversion between index and copy length types may have occurred in a separate helper.",
+      "best_similarity": 91.01,
+      "similarity_basis": "253 of 278 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

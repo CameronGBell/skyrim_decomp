@@ -1,14 +1,16 @@
 // Source exposure: mixed (the pinned image listing; community declarations; generated CrashLogger names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraSoul: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, next, SOUL_LEVEL, ExtraSoul::ExtraSoul: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraSoul: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, SOUL_LEVEL, ExtraSoul::ExtraSoul: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::SetSoul, ExtraDataList::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250, recordKind, containedSoul, list, writerOwner, readerCount, held, owner, kind, record, level, holder, bytes, self, state, alignment, aligned, kReadyState: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "BSExtraData.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
@@ -28,14 +30,6 @@ void* MemMgrAlloc_cde250(void* self, std::size_t bytes, std::uint32_t alignment,
 
 // the guard value once the manager is set up
 constexpr std::uint32_t kReadyState = 2;
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-};
 
 class ExtraSoul : public BSExtraData
 {

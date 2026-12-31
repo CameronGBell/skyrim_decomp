@@ -7,7 +7,7 @@
 
 void TESObjectREFR::Function2e3ac0(bool a_set)
 {
-    std::uint8_t type = objectReference->formType;
+    std::uint8_t type = data.objectReference->formType;
     if (type == 0x1D || type == 0x1F) {
         return;
     }

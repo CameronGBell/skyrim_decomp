@@ -1,7 +1,9 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB layout and names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB layout and names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original, from the pinned image listing; names and layout from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // TESCustomPackageData, GetProcedureTree, procedureTree, templateParent, IProcedureTreeItem, TESPackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCustomPackageData, unk00, unk08, unk10, unk18, unk28, unk38: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_0_o2.cpp:195 resembles TESCustomPackageData::GetProcedureTree (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

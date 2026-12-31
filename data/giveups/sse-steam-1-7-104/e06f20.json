@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe06f20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with the argument structure built on the stack, with the stack check on"
+      ],
+      "still_differs": "a stack check and the end of the function; about 45% of the instructions",
+      "suspected_cause": "a local array of another type",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

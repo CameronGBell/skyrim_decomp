@@ -8,7 +8,7 @@
 
 Actor* Actor::GetCombatTarget(IVirtualMachine*, std::uint32_t, Actor* a_self)
 {
-    const BSPointerHandle<Actor> handle = a_self->combatTargetHandle;
+    const BSPointerHandle<Actor> handle = a_self->currentCombatTarget;
     const ActorRefPtr target(handle);
     return target.get();
 }

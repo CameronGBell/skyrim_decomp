@@ -5,9 +5,35 @@
 // ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // PlayerReceiver, SetValue, Transition, Function6e1ab0, stateWord, stateWord2, Unknown00: STANDIN GUESS(medium); omitted virtual identities unknown.
 // Function11d6760, Function11d67b0, Function11d6c80, values, unk28, arg, a_val, p, count: GUESS(low)
+// Function1226ed0, ActorStateFactorSource, ActorStateFlagSource, ActorStateContext, a_source, a_flag, a_context, a_out5, a_out6, a_out7: GUESS(low)
 #pragma once
 #include <cstdint>
 #include "skyrim_shared/actors/ActorTargetPrefix.h"
+class Unk12442c0;
+
+class ActorStateFactorSource
+{
+public:
+    virtual ~ActorStateFactorSource();
+    virtual void Unknown01();
+    virtual float Function10();
+    virtual float Function18();
+    virtual float Function20();
+};
+
+class ActorStateFlagSource
+{
+public:
+    virtual ~ActorStateFlagSource();
+    virtual Unk12442c0* Function08();
+};
+
+struct ActorStateContext
+{
+    std::uint8_t unknown00[0x0c];
+    float unk0C;
+};
+static_assert(offsetof(ActorStateContext, unk0C) == 0x0c, "ActorStateContext offset");
 namespace P2073 {
 class ActorState {
 public:
@@ -17,7 +43,7 @@ public:
     struct Unknown08Arg {
         Unknown08Arg();
         float values[10];      // 00
-        std::uint32_t unk28;   // 28
+        float unk28;   // 28
     };
     static_assert(sizeof(Unknown08Arg) == 0x2C, "Unknown08Arg size");
     virtual void Unknown00();
@@ -25,8 +51,8 @@ public:
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual float Unknown05();
+    virtual float Unknown06();
     virtual void Unknown07();
     virtual bool Unknown08(Unknown08Arg*);
     virtual void Unknown09();
@@ -45,6 +71,7 @@ public:
     float Function11d6760();
     float Function11d67b0();
     float Function11d6c80(float);
+    void Function1226ed0(ActorStateFactorSource* a_source, ActorStateFlagSource* a_flag, ActorStateContext* a_context, float* a_out5, float* a_out6, float* a_out7);
     std::uint32_t stateWord;
     struct StateWord2 {
         std::uint32_t talkingToPlayer : 1;

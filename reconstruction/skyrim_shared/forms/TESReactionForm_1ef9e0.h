@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; sibling game-code declarations; sibling source fnv_decomp; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; sibling game-code declarations; sibling source fnv_decomp; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the BSSimpleList members follow the units and the pull request named on the Adapted bodies line.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_5_f4.cpp:70 resembles GROUP_REACTION::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSSimpleList::IsEmpty, RemoveHead, Remove and ~BSSimpleList from skyrim_shared/quest/TESQuestStage_3e1820.h (fnv_decomp, CC0-1.0); BSSimpleList::AddTail from bscore/BSSimpleList_1c7780.h (fo4-private, author-permission); the callback parameters of RemoveHead and Remove from pull request 4148 at 45c50e6b17, skyrim_shared/world/TESRegionObjectList_2588d0.h (same contributor, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; adapted; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:75 (~BSSimpleList; adapted; CC0-1.0)
@@ -18,6 +20,7 @@
 // TESReactionForm::Function1efca0, TESReactionForm::Function1efe90, TESReactionForm::Function1f0130, a_form, a_reaction, a_change, unk19: GUESS(low)
 // source, target, copy, entry, following, context, kReactionContext: GUESS(low)
 // BaseFormComponent, MemoryManager: from declarations/BaseFormComponent.h and bscore/MemoryManager.h, labelled there
+// TESReactionForm::RemoveReaction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -134,7 +137,8 @@ public:
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03, compared: 0x1ef9e0
 
-    void Function1efca0();                                              // callee at 0x1efca0, presumably empties the list
+    void Function1efca0();                                          // compared: 0x1efca0
+    void RemoveReaction(GROUP_REACTION* a_reaction);                // compared: 0x1f0780
     void Function1efe90(TESForm* a_form, std::int32_t a_reaction);  // compared: 0x1efe90
     void Function1f0130(TESForm* a_form, std::int32_t a_change);    // compared: 0x1f0130
 

@@ -1,8 +1,9 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x17be10 (unmapped/support/SmartPtr17be10): source copied, names replaced by placeholders.
+// Code origin: written after its twin, the merged 0x17be10 (unmapped/support/SmartPtr17be10), and checked against the pinned image listing; the names are stand-ins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x71cbd0 SmartPtr71cbd0::operator=
 // CI hash: 0x71cbd0 ??4SmartPtr71cbd0@@QEAAAEAU0@PEAURefObject71cbd0@@@Z
+// Adapted bodies: the function and its classes, from unmapped/support/SmartPtr17be10
 #include "SmartPtr71cbd0.h"
 
 // Rebinds the smart pointer, incrementing the new target and releasing the previous one.

@@ -12,7 +12,7 @@ bool IsInCriticalStage(TESObjectREFR* ref, std::int32_t stage, void*, double* re
     double       value = 0.0;
     const double one = g_doubleOne;
     *result = 0.0;
-    Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+    Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
     if (actor && actor->criticalStage == stage) {
         value = one;
         *result = 1.0;

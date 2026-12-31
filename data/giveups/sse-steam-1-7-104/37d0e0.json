@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x37d0e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms: kept test, helper, letter comparison, chain of else branches"
+      ],
+      "still_differs": "the first letter of the value is kept across the tests in the original",
+      "suspected_cause": "guess: the options are compared by a helper that keeps the first letter",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

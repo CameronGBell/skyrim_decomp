@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; a Fallout 4 sibling body (f4_decomp) named by the origin check only, not opened for this revision).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -14,11 +14,23 @@
 // Actor::Function6d6930: GUESS(low); called with the third parsed value, presumably the cast target; the owner and the parameter type are guesses
 // SpellItem: GUESS(low); the type of the parsed spell, only declared
 // g_actor31df300: GUESS(low); declared as most merged units declare it (for example bsscript/Actor_a00d20.h); presumably the player
-// TESForm::unk00, TESForm::unk1B, TESObjectREFR::unk20, a_slotIndex, a_parsedSpell, a_refund, actor, spell, unusedValue, castTarget: GUESS(low)
+// a_slotIndex, a_parsedSpell, a_refund, actor, spell, unusedValue, castTarget: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; not opened while this unit was revised, and nothing was adapted from it then; CC0-1.0)
+// TESObjectREFR::unk20: GUESS(low); the table of that base
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// TESObjectCELL, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last three at their places in the later runtimes
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90: GUESS(low); the first two are the tables of base classes that are left out here
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk00, TESForm::unk1B, TESForm::unk1C: GUESS(low); not used here, the types are guesses
+// TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim_shared/extradata/ExtraDataList_2ff700.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -33,14 +45,26 @@ enum class FormType : std::uint8_t
 class TESForm
 {
 public:
-    std::uint8_t unk00[0x1A];  // 00
+    void* unk00;  // 00
+    void* sourceFiles;  // 08
+    std::uint32_t formFlags;  // 10
+    std::uint32_t formID;  // 14
+    std::uint16_t inGameFormFlags;  // 18
     FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
+    std::uint8_t unk1B;  // 1B
+    std::uint32_t unk1C;  // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class Actor;
+
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR : public TESForm
 {
@@ -48,7 +72,18 @@ public:
     // Returns this reference as an Actor when its form type says it is one, otherwise null.
     Actor* AsActor();
 
-    std::uint8_t unk20[0x80];  // 20
+    void*            unk20;         // 20
+    std::uint32_t    refCount;      // 28
+    void*            unk30;         // 30
+    void*            unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

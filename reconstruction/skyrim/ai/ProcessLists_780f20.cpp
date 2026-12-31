@@ -11,7 +11,7 @@ void ProcessLists::Function780f20()
     for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
         const ActorRefPtr actor(highActorHandles[i]);
         if (actor) {
-            actor->Function6a61f0();
+            actor->StopMovement();
         }
     }
 }

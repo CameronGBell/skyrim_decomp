@@ -1,15 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatArea, CombatObject, NiRefObject, TESForm: EXE_RTTI
+// CombatArea, CombatObject, TESForm: EXE_RTTI
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // BGSLoadGameBuffer::LoadDataEndian, AITimer, AITimer::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer, FormID, aiTimer, timer, CombatObject::LoadGame, TESForm::LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatArea::LoadGame, ReadSavedFormID, ReadForm, LoadValue, destination, byteCount, swapSize, saveBuffer, wantedID, savedID, loaded, areaForm, unk*: GUESS(low)
-// refCount: GUESS(low)
-// DeleteThis, GetObjectType, SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetObjectType, SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
 
 using FormID = std::uint32_t;
 
@@ -49,17 +50,6 @@ struct AITimer
     float aiTimer;
     // 04
     float timer;
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // 08
-    long refCount;
-    std::uint32_t unk0C;
 };
 
 class CombatObject : public NiRefObject

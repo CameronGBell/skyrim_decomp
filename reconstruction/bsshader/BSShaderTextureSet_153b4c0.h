@@ -1,21 +1,13 @@
-// Source exposure: mixed (pinned image listing and public names).
+// Source exposure: mixed (pinned image listing and public names; community declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderTextureSet, BSShaderTextureSet::SetTexturePath_1412E5480: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, texturePathStrings: GUESS(low) STANDIN
+// texturePathStrings: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& a_rhs);
-
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class BSShaderTextureSet

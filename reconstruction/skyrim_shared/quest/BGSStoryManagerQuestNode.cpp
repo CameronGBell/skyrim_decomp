@@ -8,6 +8,7 @@
 // 0x539050 BGSStoryManagerQuestNode::SaveGame
 // 0x538c20 BGSStoryManagerQuestNode::AcceptVisitor
 #include "BGSStoryManagerQuestNode.h"
+#include "../forms/BGSSaveFormBuffer_1e5700.h"
 
 void BGSStoryManagerQuestNode::Revert(BGSLoadFormBuffer*)
 {

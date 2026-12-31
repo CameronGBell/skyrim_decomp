@@ -1,32 +1,21 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted; the action part follows the merged unit skyrim_shared/actors/Character_6ca540, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESForm, TESIdleForm, BSFixedString, BSFixedString::data, Clone, Process, BGSDefaultObjectManager, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESIdleForm, Clone, Process, BGSDefaultObjectManager, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::ActionInput, ActionInput::~ActionInput: CRASHLOGGER_PDB(59818@2026.10.24)
-// Character::Function6cbdb0, Character::Function6aef60, Character::Function867ca0, Character::Function6c9fa0, Character::Function6cc490, GetDefaultObject, ActionOutput::ActionOutput, unk14, unk24, unk2C, unk5C, Slot00 to Slot03, a_firstSide, a_place, a_against, a_otherPlace, a_distanceScale, a_index, a_unk20, a_source, a_action, a_receiver, opponent, position, actionForm, actionData, kActionObject, kActionKind: GUESS(low)
+// Character::Function6cbdb0, Character::Function6aef60, Character::Function867ca0, Character::Function6c9fa0, Character::Function6cc490, GetDefaultObject, ActionOutput::ActionOutput, unk14, unk24, unk2C, unk5C, Slot01 to Slot03, a_firstSide, a_place, a_against, a_otherPlace, a_distanceScale, a_index, a_unk20, a_source, a_action, a_receiver, opponent, position, actionForm, actionData, kActionObject, kActionKind: GUESS(low)
 // Actor, AIProcess, TESObjectREFR, NiPoint3: from skyrim_shared/actors/Actor_681560.h, labelled there
 // Adapted bodies: the constructors and the destructor of BGSActionData and TESActionData, with the action stand-ins, are taken from the merged header skyrim_shared/actors/Character_6ca540.h (MIT).
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "Actor_681560.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
-};
-
-class TESForm
-{
-public:
-    virtual void Slot00();  // 00
-};
+#include "../../bscore/BSFixedString.h"
+#include "../forms/TESForm.h"
 
 class BGSAction : public TESForm
 {

@@ -30,6 +30,38 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/64fc10/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 9 forms: early return, min helper, element pointer, place of the delete"
+      ],
+      "still_differs": "other saved registers, and one null test more before the delete; an earlier record has a closer draft that this one did not start from; about 55% of the instructions",
+      "suspected_cause": "release helper",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Called the existing collector array removal with a queued file release method and a local removal count."
+      ],
+      "still_differs": "The two saved registers use earlier stack slots, with a different unwind record.",
+      "suspected_cause": "An inlined destructor or iterator may require another stack slot.",
+      "best_similarity": 88.17,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

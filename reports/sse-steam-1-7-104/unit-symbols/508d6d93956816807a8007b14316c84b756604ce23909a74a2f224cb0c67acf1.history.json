@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/508d6d93956816807a8007b14316c84b756604ce23909a74a2f224cb0c67acf1.json",
+  "versions": [
+    {
+      "sha256": "508d6d93956816807a8007b14316c84b756604ce23909a74a2f224cb0c67acf1",
+      "base": null,
+      "added": [
+        "?Function6a5f80@Character@@QEAAIM@Z",
+        "?g_landingSpeed20b6a40@@3VSetting@@A",
+        "?g_farLodFraction191c7b0@@3MB",
+        "?g_unitsPerCell18215d4@@3MB",
+        "?g_hardLandingSpeed20b6a28@@3VSetting@@A",
+        "?GetCharacterController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ"
+      ]
+    }
+  ]
+}

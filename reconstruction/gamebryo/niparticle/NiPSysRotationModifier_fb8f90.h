@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysRotationModifier, NiPSysModifier: EXE_RTTI
 // NiPSysRotationModifier::NiPSysRotationModifier: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, ~NiRefObject, DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3Stand, kAxisDefaultfb8f90, unk0C, unk10, speed, speedVariation, angle, angleVariation, axis, flagA, flagB: GUESS(low); the global holds the axis the constructor copies
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
+// NiPoint3Stand, kAxisDefaultfb8f90, unk10, speed, speedVariation, angle, angleVariation, axis, flagA, flagB: GUESS(low); the global holds the axis the constructor copies
 // NiPoint3Stand::x, NiPoint3Stand::y, NiPoint3Stand::z: GUESS(low); names not taken from a source
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/NiRefObject.h"
 
 struct NiPoint3Stand
 {
@@ -18,16 +19,6 @@ struct NiPoint3Stand
 };
 
 extern NiPoint3Stand kAxisDefaultfb8f90;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint32_t _refCount;
-    std::uint32_t unk0C;
-};
 
 class NiPSysModifier : public NiRefObject
 {

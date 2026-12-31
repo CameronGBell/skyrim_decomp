@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x972920",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the implicit destructor of a second class; the destructor written out; the same defaulted outside the class"
+      ],
+      "still_differs": "one store of the class's own table when the destructor is written out",
+      "suspected_cause": "a second copy of the destructor of FxResponseArgsList, whose user is not known",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

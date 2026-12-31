@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcd150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the two loops with for, while and guarded do-while, and with 16-bit and 32-bit indexes",
+        "the steps in the loop through accessors, through a track reference and written out",
+        "the same sources with compiler 19.00.23918: further away"
+      ],
+      "still_differs": "both loop entries compare the track count with the register of the index; the target uses the register of the shared zero, all else is equal",
+      "suspected_cause": "the zero of the first comparison is another value in the original source than the first index",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

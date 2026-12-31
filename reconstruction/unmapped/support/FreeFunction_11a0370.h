@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function11a0370, Helper11A16F0, Data11a0370, Obj11a0370, g_default11a0370, a_obj, a_data, a_enable, a_setFlag, a_scale: GUESS(low)
+// Function11a0370, Helper11A16F0, Data11a0370, Obj11a0370, g_warning11a0370, a_obj, a_data, a_enable, a_setFlag, a_scale: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,7 +32,7 @@ static_assert(offsetof(Obj11a0370, flag260) == 0x260, "flag260 offset");
 static_assert(offsetof(Obj11a0370, scale264) == 0x264, "scale264 offset");
 static_assert(offsetof(Obj11a0370, data268) == 0x268, "data268 offset");
 
-extern const Data11a0370 g_default11a0370;
+extern const char g_warning11a0370[];
 
-void Helper11A16F0(Obj11a0370* a_obj, const Data11a0370* a_data, std::uint32_t a_enable, std::uint32_t a_setFlag, double a_scale);
+void Helper11A16F0(Obj11a0370* a_obj, const char* a_warning, std::uint32_t a_code);
 void Function11a0370(Obj11a0370* a_obj, const Data11a0370* a_data, std::uint32_t a_enable, std::uint32_t a_setFlag, double a_scale);  // compared: 0x11a0370

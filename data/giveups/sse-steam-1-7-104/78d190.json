@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x78d190",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two drafts with stand-in types"
+      ],
+      "still_differs": "saved registers, the frame, the shape of the map lookup and of the pointer release; about 60% of the instructions",
+      "suspected_cause": "stand-ins for the map and the pointer",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

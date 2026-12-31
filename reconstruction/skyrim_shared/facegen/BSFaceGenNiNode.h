@@ -1,10 +1,13 @@
 // Source exposure: mixed (pinned image listing, sibling hint, community declarations).
 // Code origin: existing sibling-adapted method plus original reconstruction of Function43d080.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFaceGenNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, NiTObjectArray, NiTransform, NiBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFaceGenNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, NiTObjectArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // Function43d080, Helper43d930: GUESS(low)
 #pragma once
-struct NiPoint3 { float x,y,z; }; struct NiMatrix3 { float entry[3][3]; }; struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; }; struct NiBound { NiPoint3 center; float radius; };
+
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 class NiTimeController; class NiExtraData; class NiCollisionObject; class TESObjectREFR; class NiUpdateData; class NiNode;
 class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount; };
 class NiObject : public NiRefObject {};

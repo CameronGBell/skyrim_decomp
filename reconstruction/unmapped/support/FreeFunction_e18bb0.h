@@ -17,7 +17,9 @@ struct Owner_e18bb0 {
     void* unknown[2];
     void* payload;
     std::uintptr_t tagged;
+    std::uint64_t unk20;
 };
+static_assert(sizeof(Owner_e18bb0) == 40, "sized deallocation");
 
 struct Allocator_e18bb0;
 struct Methods_e18bb0 {

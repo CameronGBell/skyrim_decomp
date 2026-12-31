@@ -5,6 +5,7 @@
 // CombatBehaviorCastConcentrationSpell::Exit, CombatBehaviorCastConcentrationSpell::Enter, CombatBehaviorCastConcentrationSpell::LoadGame, CombatBehaviorCastConcentrationSpell::SaveGame, CombatBehaviorCastImmediateSpell::Exit, CombatBehaviorCastImmediateSpell::Enter, CombatBehaviorCastImmediateSpell::LoadGame, CombatBehaviorCastImmediateSpell::SaveGame, CombatBehaviorContextMagic::Enter, CombatBehaviorContextShout::Enter, CombatBehaviorContextShout::LoadGame, CombatBehaviorContextShout::Exit, CombatBehaviorContextUsePotion::Enter, CombatBehaviorContextUsePotion::LoadGame, CombatBehaviorContextUsePotion::Exit: GUESS(low); named after the node slots that call them
 // CombatBehaviorCastConcentrationSpell::CombatBehaviorCastConcentrationSpell, CombatBehaviorCastConcentrationSpell::Update, CombatBehaviorCastConcentrationSpell::timer, CombatBehaviorCastConcentrationSpell::unk08, CombatBehaviorCastImmediateSpell::CombatBehaviorCastImmediateSpell, CombatBehaviorCastImmediateSpell::Update, CombatBehaviorCastImmediateSpell::timer, CombatBehaviorCastImmediateSpell::unk08, CombatCasterFormData, CombatCasterFormData::CombatCasterFormData, CombatCasterFormData::SaveGame, CombatCasterFormData::caster, CombatCasterFormData::form, g_aimAngle20a2a70, g_aimAngleScale20a2b30: GUESS(low); the offsets, sizes, order and constants are from the listing
 // CombatBehaviorAccessors, CombatBehaviorAccessors::Fail: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorContextShout::Function8d0fa0: GUESS(low); the name, the float result and const are read from its use as the chance of a node of the shout tree
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -143,6 +144,8 @@ public:
     void Enter();
     void LoadGame(BGSLoadGameBuffer* a_buffer);
     void Exit() {}
+
+    float Function8d0fa0() const;  // callee at 0x8d0fa0, declared only
 };
 
 // The form is the potion.

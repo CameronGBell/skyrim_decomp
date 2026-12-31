@@ -16,7 +16,8 @@ namespace DirectX
 {
 using namespace PackedVector;
 
-// Writes one row of float vectors in the given format.
+// Writes one row of up to count float vectors, in the given format, into a destination of size bytes; false for a null
+// source or a format it has no case for.
 // NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it takes no threshold, bounds each loop
 // by size rather than by the last whole value, gives true where the destination is too small for one value, lacks several format cases, does not clamp half
 // floats, packs R1 from the low bit up with a threshold of 0.5, and stores XR bias pictures as plain UDecN4.

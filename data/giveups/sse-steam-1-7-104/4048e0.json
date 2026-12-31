@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4048e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "the image tests the address of a member of the physics object for null, a form the project refuses (#7206)",
+      "suspected_cause": "a helper that gives the address of the member or null",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -80,3 +80,4 @@ struct Obj14d7400
 };
 static_assert(offsetof(Obj14d7400, member18) == 0x18, "Obj14d7400::member18");
 static_assert(offsetof(Obj14d7400, head30) == 0x30, "Obj14d7400::head30");
+static_assert(sizeof(Obj14d7400) == 0x38, "Obj14d7400 size");

@@ -5,7 +5,7 @@
 // addChildObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetData, GetSize, GetCapacity: GUESS(low) STANDIN; after hkArray::begin, hkArray::getSize and hkArray::getCapacity
 // hkArray::begin, hkArray::getSize, hkArray::getCapacity: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AddMemory, AddArray, MemoryKind, kObjectMemory, kArrayMemory, kDontDeallocate, Unk_04, Unk_06, Unk_07, allocated, a_name, a_object, a_class, a_type, a_data, a_used, a_allocated, a_array: GUESS(low)
+// AddMemory, AddArray, MemoryKind, kObjectMemory, kArrayMemory, kDontDeallocate, Unk_04, PushDir, PopDir, allocated, a_name, a_object, a_class, a_type, a_data, a_used, a_allocated, a_array: GUESS(low)
 // Functionab0710: GUESS(low); declared by FreeFunction_ab0710.h
 #pragma once
 
@@ -54,8 +54,8 @@ public:
     virtual void Unk_04();                                                                          // 04
     // Takes note of one block: its kind, its name, where it is, and the bytes used and allocated.
     virtual void AddMemory(std::int32_t a_type, const char* a_name, const void* a_data, std::int32_t a_used, std::int32_t a_allocated);  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
+    virtual void PushDir(const char* a_name);  // 06
+    virtual void PopDir();                     // 07
 
     // Reports the storage of an array that owns it, or of any array when asked to.
     template <class T>

@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "24 forms: the context by pointer and by reference, the actor as pointer and as reference, the flag as a condition and as a sum",
+        "three ways to release the pointer, and a static helper that takes the actor and the owner"
+      ],
+      "still_differs": "best is 11 lines; two registers are swapped through the function",
+      "suspected_cause": "an inlined helper with another parameter order",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "internal",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

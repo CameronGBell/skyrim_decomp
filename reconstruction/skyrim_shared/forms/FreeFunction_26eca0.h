@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiAVObject::ProcessExtraDataChildren (gamebryo/nimain/NiAVObject_26f870.cpp of this repository), written out here
 // Function26eca0, a_ref, a_detach: GUESS(low)
-// TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members and the slot the compared code uses are declared
-// TESObjectREFR::Get3D2, OBJ_REFR::objectReference, TESObjectREFR::data, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot01 to Slot6F, unk08, unk20, furniture, root, node, child, i: GUESS(low); virtual slots whose names are unknown here and locals
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members and the slot the compared code uses are declared
+// TESObjectREFR::Get3D2, OBJ_REFR::objectReference, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot01 to Slot6F, unk20, furniture, root, node, child, i: GUESS(low); virtual slots whose names are unknown here and locals
 // TESForm, TESFurniture, TESFurniture::Unk26f900, NiAVObject, NiNode: from skyrim_shared/forms/TESFurniture_26e110.h and gamebryo/nimain/NiAVObject_26f870.h, labelled there
 #pragma once
 
@@ -14,12 +15,8 @@
 
 #include "../../gamebryo/nimain/NiAVObject_26f870.h"
 #include "TESFurniture_26e110.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint8_t    unk08[0x18];      // 08
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm

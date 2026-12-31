@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x222340",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about five forms; the changed word and a lock passed through its guard gained most"
+      ],
+      "still_differs": "two registers are swapped, and how the second array loop reads its size; about 37% of the instructions",
+      "suspected_cause": "the word at 0x40 of the merged PooledObjects_222a20.h is 32-bit here",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSShaderManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderManager::SetRenderMode: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSShaderManager::Initialize: CRASHLOGGER_PDB(59818@2026.10.24)
 // RenderMode, g_currentRenderMode, g_renderModeTableA, g_renderModeTableB, g_activeRenderModeEntryA, g_activeRenderModeEntryB: GUESS(low)
 #pragma once
 
@@ -22,5 +23,6 @@ extern void*      g_activeRenderModeEntryB;
 class BSShaderManager
 {
 public:
+    static void Initialize();                            // callee at 0x14ea2d0, declared only
     static void SetRenderMode(RenderMode a_renderMode);  // compared: 0x14ec290
 };

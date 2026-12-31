@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1137920",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared direct and helper parent queries, loop forms, root initialization, combined flag updates and FP modes."
+      ],
+      "still_differs": "The 16-bit layout preserves the compare and update order but materializes the parent mask earlier. The emitted body is shorter.",
+      "suspected_cause": "The two pool accessor return types and index promotion may affect which registers hold the constant masks.",
+      "best_similarity": 34.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

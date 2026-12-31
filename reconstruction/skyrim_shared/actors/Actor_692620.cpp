@@ -7,7 +7,7 @@
 
 void Actor::SetProcessValue692620(float newValue)
 {
-    ActorProcess* state = process;
+    AIProcess* state = currentProcess;
     if (state && state->values) {
         state->values->unk1C = newValue;
         state->values->flags |= 0x2000;

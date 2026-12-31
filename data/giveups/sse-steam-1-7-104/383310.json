@@ -21,6 +21,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/383310/1"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "one draft"
+      ],
+      "still_differs": "the original counts user flags and nothing reads the count",
+      "suspected_cause": "a check that was left out of the release build",
+      "best_similarity": 32.01,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

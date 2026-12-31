@@ -10,7 +10,7 @@ BSNavmeshInfo* Pathing::Function4d7880(TESObjectREFR* a_ref)
     TESObjectCELL* const cell = a_ref->parentCell;
     if (cell == nullptr) {
         TESWorldSpace* const world = a_ref->GetWorldSpace();
-        const std::uint32_t gridKey = TESWorldSpace::GridKey30e860(a_ref->position);
+        const std::uint32_t gridKey = TESWorldSpace::GridKey30e860(a_ref->data.location);
         return g_tes32303b8->GetNavMeshInfoMap1a9290()->FindForWorld4c6b60(world, gridKey);
     }
     return g_tes32303b8->GetNavMeshInfoMap1a9290()->FindForCell4c6ac0(cell);

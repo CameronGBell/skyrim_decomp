@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x196880",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "direct and returned iterators",
+        "the reference taken out first",
+        "other expressions for the time limit and the merged removal"
+      ],
+      "still_differs": "copies of the iterator, temporaries and the call of the removal",
+      "suspected_cause": "the iterator type of the original",
+      "best_similarity": 37.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

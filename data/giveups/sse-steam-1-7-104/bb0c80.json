@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb0c80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms with stand-in classes; the flag as int, bool, byte and ternary"
+      ],
+      "still_differs": "the width of the ready flag, and where the child pointer is read again; about 31% of the instructions",
+      "suspected_cause": "the type of the flag",
+      "best_similarity": 69.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

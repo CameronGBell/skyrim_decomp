@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/35dc415af2e5db4c301e23cbf0cf7791442bf163b157c94867628d7dee6e82c5.json",
+  "versions": [
+    {
+      "sha256": "35dc415af2e5db4c301e23cbf0cf7791442bf163b157c94867628d7dee6e82c5",
+      "base": null,
+      "added": [
+        "?AddValue@SharedObjectLoaderdcd230@@UEAAXAEBVGString@@0H@Z",
+        "?Functiond0a130@@YAPEAUGASStringNode@@PEAVGASStringManager@@PEBD_K@Z",
+        "?DropRefsd0cd70@StoredValuedcd230@@QEAAXXZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "atof",
+        "?kTrueTextdcd230@@3QBDB",
+        "strncmp",
+        "?PushBackd6cd40@LoadedObjectdcdb40@@QEAAXAEBVGASValue@@@Z",
+        "??1GASValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

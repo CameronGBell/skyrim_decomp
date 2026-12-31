@@ -1,34 +1,22 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSGeometry, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37, NiPoint3, NiBound, NiPointer, BSShaderProperty, NiAlphaProperty, DeleteThis, DecRefCount, modelBound, center, radius, vertexDesc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37, NiBound, NiPointer, BSShaderProperty, NiAlphaProperty, DeleteThis, DecRefCount, modelBound, center, radius, vertexDesc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGeometry::CopyMembers, alphaProperty, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiPoint3, NiBound, NiPointer, BSShaderProperty, NiAlphaProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiBound, NiPointer, BSShaderProperty, NiAlphaProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseCopyMembers, CloneMember, SharedBlock140, AssignBound, refCount, pointer, unknown130, unknown140, unknown150, Unk_00: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
 #include "declarations/NiAVObject.h"
+#include "NiPoint3_2dfa60.h"
 
 class BSMultiIndexTriShape;
 class BSSkinnedDecalTriShape;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;                                  // 00
-    float y;                                  // 04
-    float z;                                  // 08
-};
 
 struct NiBound
 {

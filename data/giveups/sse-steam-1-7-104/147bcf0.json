@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x147bcf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "8 forms: wide texts, a copy of the view for the resolver, a return after the second failure"
+      ],
+      "still_differs": "the stack slots of the owning pointer and of a text view are swapped; about 7% of the instructions",
+      "suspected_cause": "lifetime of the temporaries",
+      "best_similarity": 93.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

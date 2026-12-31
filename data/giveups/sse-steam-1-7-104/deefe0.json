@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdeefe0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared the order of the four region flags, a running index and explicit conditionals around the bit updates."
+      ],
+      "still_differs": "Both expression forms combine the right edge test before the left edge. Explicit branches change more of the index calculation.",
+      "suspected_cause": "A separate region lookup may form the index from grouped horizontal and vertical masks.",
+      "best_similarity": 90.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

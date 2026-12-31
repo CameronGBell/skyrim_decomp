@@ -1,4 +1,5 @@
 // 0x180e10 Function180e10
+// CI hash: 0x180e10 ?Function180e10@@YA_NH@Z
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none

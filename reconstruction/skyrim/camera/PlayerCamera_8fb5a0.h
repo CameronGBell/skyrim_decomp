@@ -1,40 +1,18 @@
 // Source exposure: mixed (public community declarations and pinned local listing).
 // Code origin: minimal layout declarations for the locally observed function, with community names and signatures.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, TESCameraState, ThirdPersonState, Actor, PlayerCharacter, ExtraDataList, BSReadWriteLock, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera, TESCameraState, ThirdPersonState, Actor, PlayerCharacter, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // UpdateThirdPerson, cameraStates, CameraStates, kThirdPerson, kMount, kDragon, kTotal, ProcessWeaponDrawnChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// extraList, boolFlags, LockForRead, UnlockForRead, ExtraDataType, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// extraList, boolFlags, ExtraDataType, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, SetCameraHandle, Unk_0A, BGSSaveFormBuffer, BGSLoadFormBuffer, BSTSmartPointer, NiQuaternion, NiPoint3, RefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function6abb10, Function1573e0, singleton, actorPrefix, cameraPrefix, unk90, lock, storage: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-private:
-    std::uint32_t storage[2];
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* lock;
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 enum ExtraDataType : std::uint32_t
 {

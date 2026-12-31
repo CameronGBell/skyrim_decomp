@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function2e9a90@@YAIPEAVTESObjectREFR@@@Z": {
+      "rva": 3054224,
+      "size": 122
+    },
+    "?Listener407aa0@@YAPEAVTESTrapListener@@PEAVTESObjectREFR@@@Z": {
+      "rva": 4225696,
+      "size": null
+    },
+    "?g_invalidHandle219e55c@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?EntryValue407e00@@YAIPEBVTESTrapListener@@AEBV?$RefHandle@VTESObjectREFR@@@@@Z": {
+      "rva": 4226560,
+      "size": null
+    },
+    "?Create@?$RefHandleCreator@VTESObjectREFR@@@@SA?AV?$RefHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z": {
+      "rva": 1566272,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function2e9a90@@YAIPEAVTESObjectREFR@@@Z",
+        "rva": "0x2e9a90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Listener407aa0@@YAPEAVTESTrapListener@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x407aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidHandle219e55c@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EntryValue407e00@@YAIPEBVTESTrapListener@@AEBV?$RefHandle@VTESObjectREFR@@@@@Z",
+        "rva": "0x407e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create@?$RefHandleCreator@VTESObjectREFR@@@@SA?AV?$RefHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13f89a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "36 combinations of move constructors that may throw and of destructors for the parts of the element"
+      ],
+      "still_differs": "two padding instructions after calls; about 2% of the instructions",
+      "suspected_cause": "the exception states of the element's move constructor",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x121cd50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 5 forms: new without a constructor, a copy by member, a free function, both orders of the parameters"
+      ],
+      "still_differs": "the object and the parameter have each other's register; about 50% of the instructions",
+      "suspected_cause": "roles of the parameters and the copy of the items",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

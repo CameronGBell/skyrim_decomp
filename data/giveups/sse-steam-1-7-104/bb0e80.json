@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb0e80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one rough skeleton of a validity check that writes messages"
+      ],
+      "still_differs": "nearly everything; about 83% of the instructions",
+      "suspected_cause": "types not known",
+      "best_similarity": 17.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through ScatterTable_383a40.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x2ef5f0 RefHolder2ef5f0::GetSingleton
 // CI hash: 0x2ef5f0 ?GetSingleton@RefHolder2ef5f0@@SAPEAV1@XZ
@@ -10,6 +10,8 @@
 // CI hash: 0x992740 ?GetSingleton@EventSource992740@@SAPEAV1@XZ
 // 0x9f1dc0 ScriptFoundCallback::GetSingleton
 // CI hash: 0x9f1dc0 ?GetSingleton@ScriptFoundCallback@@SAPEAV1@XZ
+// 0x17aded0 instance
+// CI hash: 0x17aded0 ??__Finstance@?1??GetSingleton@ScriptFoundCallback@@SAPEAV1@XZ@YAXXZ
 // 0xd76010 Object0xd76010::GetSingleton
 // CI hash: 0xd76010 ?GetSingleton@Object0xd76010@@SAPEAV1@XZ
 // 0x11d6fd0 MovementParameters::GetSingleton
@@ -42,7 +44,7 @@ EventSource992740* EventSource992740::GetSingleton()
     return &instance;
 }
 
-// Returns the one ScriptFoundCallback of the program.
+// Returns the one ScriptFoundCallback of the program, which ends when the program does.
 ScriptFoundCallback* ScriptFoundCallback::GetSingleton()
 {
     static ScriptFoundCallback instance;

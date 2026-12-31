@@ -1,12 +1,16 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations, 2013 map names and sibling hints through bhkRigidBody.h; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::CreateClone (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// bhkShape, bhkConvexShape, bhkShapeCollection, bhkBvTreeShape, bhkHeightFieldShape, bhkCapsuleShape, bhkBoxShape, bhkSphereShape, bhkConvexTransformShape, bhkConvexTranslateShape, bhkConvexVerticesShape, bhkCylinderShape, bhkTriangleShape, bhkNiTriStripsShape, bhkPackedNiTriStripsShape, bhkTriSampledHeightFieldBvTreeShape, bhkPlaneShape, bhkMoppBvTreeShape: EXE_RTTI; bhkSphereRepShape, between bhkConvexShape and bhkShape in the image, is left out here
+// bhkShape, bhkSphereRepShape, bhkConvexShape, bhkShapeCollection, bhkBvTreeShape, bhkHeightFieldShape, bhkCapsuleShape, bhkBoxShape, bhkSphereShape, bhkConvexTransformShape, bhkConvexTranslateShape, bhkConvexVerticesShape, bhkCylinderShape, bhkTriangleShape, bhkNiTriStripsShape, bhkPackedNiTriStripsShape, bhkTriSampledHeightFieldBvTreeShape, bhkPlaneShape, bhkMoppBvTreeShape: EXE_RTTI
 // CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB gives five of the clones the same name
 // bhkShape::CopyMembers, bhkShape::unk20, objectCount: GUESS(low)
 // CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
-// Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
+// Unk_2B, Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
 // bhkShapeCinfo, bhkConvexShapeCinfo, bhkCapsuleShapeCinfo, bhkBoxShapeCinfo, bhkConvexTransformShapeCinfo, bhkConvexTranslateShapeCinfo, bhkConvexVerticesShapeCinfo, bhkCylinderShapeCinfo, bhkTriangleShapeCinfo, bhkPlaneShapeCinfo, bhkBvTreeShapeCinfo, bhkMoppBvTreeShapeCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// BuildTree, a_collection, a_option: GUESS(low)
+// a_first, a_second, a_radius, a_free: GUESS(low)
+// SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); old address suffix omitted
+// a_stream: GUESS(low)
 #pragma once
 
 #include "bhkRigidBody_10568d0.h"
@@ -42,9 +46,26 @@ public:
 };
 static_assert(sizeof(bhkShape) == 0x28, "the allocation size every clone requests");
 
-class bhkConvexShape : public bhkShape
+class bhkSphereRepShape : public bhkShape
 {
 public:
+    // Count the new sphere representation.
+    bhkSphereRepShape() { ++objectCount; }
+
+    static std::uint32_t objectCount;
+};
+
+class bhkConvexShape : public bhkSphereRepShape
+{
+public:
+    void SaveBinary(NiStream& a_stream) override;  // 1B, callee at 0x1083c90
+
+    // Count the new convex wrapper.
+    bhkConvexShape() { ++objectCount; }
+    ~bhkConvexShape() override;
+
+    static std::uint32_t objectCount;
+
     void CopyCinfo(bhkConvexShapeCinfo* a_info);  // callee at 0x1083d00
 };
 
@@ -135,6 +156,8 @@ public:
 class bhkConvexVerticesShape : public bhkConvexShape
 {
 public:
+    void SaveBinary(NiStream& a_stream) override;  // 1B, compared at 0x10ae9a0
+
     bhkConvexVerticesShape();  // callee at 0x10af580
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
@@ -147,6 +170,7 @@ public:
 class bhkCylinderShape : public bhkConvexShape
 {
 public:
+    bhkCylinderShape(const float* a_first, const float* a_second, float a_radius);
     bhkCylinderShape();  // callee at 0x10b04e0
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
@@ -174,6 +198,7 @@ public:
     bhkNiTriStripsShape() { ++objectCount; }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
+    void Unk_2B(bool a_free) override;                            // 2B
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 
@@ -212,6 +237,7 @@ public:
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
+    void CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning) override;  // 32
 
     void CopyCinfo(bhkPlaneShapeCinfo* a_info);
 
@@ -222,11 +248,13 @@ class bhkMoppBvTreeShape : public bhkBvTreeShape
 {
 public:
     bhkMoppBvTreeShape() { ++objectCount; }
+    bhkMoppBvTreeShape(const bhkShapeCollection* a_collection, bool a_option);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 
+    void BuildTree(const bhkShapeCollection* a_collection, bool a_option);
     void CopyCinfo(bhkMoppBvTreeShapeCinfo* a_info);
 
     static std::uint32_t objectCount;

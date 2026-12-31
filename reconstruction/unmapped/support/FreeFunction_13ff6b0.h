@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the declarations of the included merged headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertCuratedListCollectionData_13ff6b0, ConvertCollection_13fddc0: OBSERVED; the messages that each function writes carry its name
-// CuratedListCollectionData_13ff6b0, CuratedListCollectionData_13ff6b0::order, Collection_13fddc0, Collection_13fddc0::language, Collection_13fddc0::deleted, Collection_13fddc0::moderated, Collection_13fddc0::subscribed, Collection_13fddc0::bookmarked, Collection_13fddc0::beta, Collection_13fddc0::maintenance, Collection_13fddc0::published, Collection_13fddc0::isAuthor, Collection_13fddc0::editable, Collection_13fddc0::authorVerified, Collection_13fddc0::authorOfficial, Collection_13fddc0::createTime, Collection_13fddc0::updateTime, Collection_13fddc0::publishTime, Collection_13fddc0::hasPublishTime, Collection_13fddc0::deleteTime, Collection_13fddc0::hasDeleteTime, FindJson_13e6bd0, ReadUnsigned_1448b90, Text_1b0f530, Text_1af6eb8, Text_1905a90: GUESS(low) STANDIN; original names unknown
+// CuratedListCollectionData_13ff6b0, CuratedListCollectionData_13ff6b0::order, Collection_13fddc0, Collection_13fddc0::collectionID, Collection_13fddc0::product, Collection_13fddc0::title, Collection_13fddc0::description, Collection_13fddc0::overview, Collection_13fddc0::customData, Collection_13fddc0::language, Collection_13fddc0::deleted, Collection_13fddc0::moderated, Collection_13fddc0::subscribed, Collection_13fddc0::bookmarked, Collection_13fddc0::beta, Collection_13fddc0::maintenance, Collection_13fddc0::published, Collection_13fddc0::isAuthor, Collection_13fddc0::editable, Collection_13fddc0::authorVerified, Collection_13fddc0::authorOfficial, Collection_13fddc0::authorBuid, Collection_13fddc0::authorDisplayName, Collection_13fddc0::updatedBuid, Collection_13fddc0::publishedBuid, Collection_13fddc0::deletedBuid, Collection_13fddc0::createTime, Collection_13fddc0::updateTime, Collection_13fddc0::publishTime, Collection_13fddc0::deleteTime, Collection_13fddc0::categories, Collection_13fddc0::hardwarePlatforms, Collection_13fddc0::previewImage, Collection_13fddc0::contentVersions, Collection_13fddc0::draftContentVersions, Collection_13fddc0::moderationState, FindJson_13e6bd0, ReadUnsigned_1448b90, Text_1b0f530, Text_1af6eb8, Text_1905a90: GUESS(low) STANDIN; original names unknown
+// ContentVersion_13ff420, FixedText, HeapBlock, InlineList, InlineText, MediaItem_1400a60, OptionalField, OptionalText13e7bc0, ServiceText: from unmapped/support/FreeFunction_13ff420.h, unmapped/support/FreeFunction_1400a60.h, unmapped/support/JsonText.h, unmapped/support/OptionalText13e7bc0.h, unmapped/support/ReplyRequest.h, unmapped/support/ServiceRequest.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
@@ -10,36 +11,62 @@
 #include <cstdint>
 
 #include "../wrappers/JsonFieldExtractors1.h"
+#include "FreeFunction_13ff420.h"
+#include "FreeFunction_1400a60.h"
+#include "JsonText.h"
+#include "OptionalText13e7bc0.h"
+#include "ReplyRequest.h"
+#include "ServiceRequest.h"
 
 // A collection of content.
 // The members are those ConvertCollection_13fddc0 and what it calls fill in, named after their keys.
 class Collection_13fddc0
 {
 public:
-    std::uint8_t unk0000[0x518];  // 0000
-    std::int32_t language;  // 0518
-    bool deleted;  // 051C
-    bool moderated;  // 051D
-    bool subscribed;  // 051E
-    bool bookmarked;  // 051F
-    bool beta;  // 0520
-    bool maintenance;  // 0521
-    bool published;  // 0522
-    bool isAuthor;  // 0523
-    bool editable;  // 0524
-    bool authorVerified;  // 0525
-    bool authorOfficial;  // 0526
-    std::uint8_t unk0527[0x191];  // 0527
-    std::int64_t createTime;  // 06B8
-    std::int64_t updateTime;  // 06C0
-    std::int64_t publishTime;  // 06C8
-    bool hasPublishTime;  // 06D0
-    std::int64_t deleteTime;  // 06D8
-    bool hasDeleteTime;  // 06E0
-    std::uint8_t unk06E1[0x2457];  // 06E1
+    InlineText<char, 0x28> collectionID;                     // 000
+    FixedText<0x100> product;                                // 048
+    InlineText<char, 0x40> title;                            // 158
+    InlineText<char, 0x100> description;                     // 1B8
+    InlineText<char, 0x100> overview;                        // 2D8
+    ServiceText<0x100> customData;                           // 3F8
+    std::int32_t language;                                   // 518
+    bool deleted;                                            // 51C
+    bool moderated;                                          // 51D
+    bool subscribed;                                         // 51E
+    bool bookmarked;                                         // 51F
+    bool beta;                                               // 520
+    bool maintenance;                                        // 521
+    bool published;                                          // 522
+    bool isAuthor;                                           // 523
+    bool editable;                                           // 524
+    bool authorVerified;                                     // 525
+    bool authorOfficial;                                     // 526
+    InlineText<char, 0x28> authorBuid;                       // 528
+    InlineText<char, 0x40> authorDisplayName;                // 570
+    InlineText<char, 0x28> updatedBuid;                      // 5D0
+    OptionalText13e7bc0 publishedBuid;                       // 618
+    OptionalText13e7bc0 deletedBuid;                         // 668
+    std::int64_t createTime;                                 // 6B8
+    std::int64_t updateTime;                                 // 6C0
+    OptionalField<std::int64_t> publishTime;                 // 6C8
+    OptionalField<std::int64_t> deleteTime;                  // 6D8
+    InlineList<InlineText<char, 0x40>, 4> categories;        // 6E8
+    InlineList<std::uint64_t, 9> hardwarePlatforms;          // 888
+    MediaItem_1400a60 previewImage;                          // 8F0
+    HeapBlock<ContentVersion_13ff420> contentVersions;       // E98
+    HeapBlock<ContentVersion_13ff420> draftContentVersions;  // EB0
+    std::uint64_t moderationState;                           // EC8
+    std::uint8_t unk0ED0[0x1C68];                            // ED0; its entries and what follows them
 };
+static_assert(offsetof(Collection_13fddc0, customData) == 0x3F8, "customData offset");
 static_assert(offsetof(Collection_13fddc0, language) == 0x518, "language offset");
+static_assert(offsetof(Collection_13fddc0, deleted) == 0x51C, "deleted offset");
+static_assert(offsetof(Collection_13fddc0, authorBuid) == 0x528, "authorBuid offset");
+static_assert(offsetof(Collection_13fddc0, publishedBuid) == 0x618, "publishedBuid offset");
 static_assert(offsetof(Collection_13fddc0, createTime) == 0x6b8, "createTime offset");
+static_assert(offsetof(Collection_13fddc0, categories) == 0x6E8, "categories offset");
+static_assert(offsetof(Collection_13fddc0, previewImage) == 0x8F0, "previewImage offset");
+static_assert(offsetof(Collection_13fddc0, contentVersions) == 0xE98, "contentVersions offset");
 static_assert(sizeof(Collection_13fddc0) == 0x2b38, "Collection_13fddc0 size");
 
 // A collection on a curated list.

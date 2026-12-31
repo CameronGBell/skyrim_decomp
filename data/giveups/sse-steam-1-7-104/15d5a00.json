@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d5a00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ten orders of the four stores and the two halved sizes"
+      ],
+      "still_differs": "the order in which the two sizes are read; about 53% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 47.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

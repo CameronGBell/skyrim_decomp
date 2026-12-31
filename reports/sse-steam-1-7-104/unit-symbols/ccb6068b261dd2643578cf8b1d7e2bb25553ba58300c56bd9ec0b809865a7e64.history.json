@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ccb6068b261dd2643578cf8b1d7e2bb25553ba58300c56bd9ec0b809865a7e64.json",
+  "versions": [
+    {
+      "sha256": "ccb6068b261dd2643578cf8b1d7e2bb25553ba58300c56bd9ec0b809865a7e64",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?PruneFrustumPlanes@BSOcclusionBox@@QEAA_NAEBUNiPoint3@@@Z",
+        "?g_frustumPlanes@@3UNiFrustumPlanes@@A",
+        "?QuadIntersectsPlanes@NiFrustumPlanes@@QEBA_NPEBUNiPoint3@@PEAE@Z",
+        "?kFaceTriangles@?A0x2a8fa40e@@3QAY05$$CBIA"
+      ]
+    }
+  ]
+}

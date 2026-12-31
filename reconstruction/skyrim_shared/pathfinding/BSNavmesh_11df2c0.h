@@ -9,7 +9,8 @@
 // BSNavmeshVertex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangleDoorPortal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// location, door, owningTriangleIndex, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// location, door, owningTriangleIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, triangleFlags, traversalFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingDoor, BSIntrusiveRefCounted, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted, BSPathingDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copies
@@ -33,13 +34,13 @@
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor::allocator: GUESS(low)
 // unk00, unk08, unk0C, unk40: GUESS(low); members not used here
-// NiPoint3::NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the user-written copy form copying each component is guessed
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
@@ -196,16 +197,6 @@ private:
     }
 };
 static_assert(sizeof(BSTArray<std::uint32_t, BSTArrayHeapAllocator>) == 0x18, "array size");
-
-struct NiPoint3
-{
-    // Copies the three components from another point.
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 struct BSNavmeshVertex
 {

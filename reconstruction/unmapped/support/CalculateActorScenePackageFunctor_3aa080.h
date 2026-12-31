@@ -1,10 +1,14 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing, CrashLogger PDB names, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CalculateActorScenePackageFunctor, CalculateActorScenePackageFunctor::operator: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSScene, BGSSceneAction, TESQuest, Actor, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// scene, actor, parentQuest, actorId, flags, nativeHandle, GetAliasHandle, GetRefHandle, GetType, ApplyToActor, unknown00, unknown0C, unknown10: GUESS(low)
+// BGSScene, BGSSceneAction, TESQuest, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// scene, actor, parentQuest, actorId, flags, nativeHandle, GetAliasHandle, GetType, ApplyToActor, unknown00, unknown0C, unknown10: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSPointerHandle::handle: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -31,12 +35,6 @@ class BGSScene
 public:
     std::uint8_t unknown00[0x98];  // 00
     TESQuest* parentQuest;         // 98
-};
-
-class Actor
-{
-public:
-    ObjectRefHandle GetRefHandle();  // external: 0x2f60c0
 };
 
 class BGSSceneAction

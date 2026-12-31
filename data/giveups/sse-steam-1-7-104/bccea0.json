@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbccea0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared queue, mapped names and pooled text. Compared string wrapper types, three ID translation forms and event scope."
+      ],
+      "still_differs": "The nonnull payload aligns storage but the symbol ID map is fetched inside the loop instead of being retained.",
+      "suspected_cause": "Inlining the queue lookup may depend on the exact placement of the event ID helper.",
+      "best_similarity": 65.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

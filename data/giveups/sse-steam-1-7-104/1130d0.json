@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1130d0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "two wrappers around a global map from text to pointer, one with a type in an unnamed namespace"
+      ],
+      "still_differs": "the whole body; the insert step is a call in the draft",
+      "suspected_cause": "the tree's insert step is expanded on a global map, which the draft leaves as a call",
+      "best_similarity": 5.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

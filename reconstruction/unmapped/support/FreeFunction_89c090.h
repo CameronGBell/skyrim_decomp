@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Function89c090, Entry89c090, Table89c090, DestMap89c090, DestHolder89c090, DestWrapper89c090, Iterator, Insert, Begin, End, key, value, next, cur, end, unk00, capacity, unk10, entries, map, target, a_src, a_dst, a_key, a_value, a_out, a_table, a_atEnd, a_rhs: GUESS(low)
 #pragma once
 

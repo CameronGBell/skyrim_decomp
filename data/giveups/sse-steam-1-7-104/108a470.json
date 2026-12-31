@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x108a470",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two forms of the load from a stream with a swap of the byte order"
+      ],
+      "still_differs": "what the slot returns and what is swapped; about 39% of the instructions",
+      "suspected_cause": "the structure is not understood",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared array growth, an external default radius, two scope guards, a copy-based swap and a strip helper."
+      ],
+      "still_differs": "The saved allocation context and component sizes occupy different stack slots. The context reload also moves.",
+      "suspected_cause": "Inlining of the stream reads may change the lifetime of the saved context.",
+      "best_similarity": 71.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

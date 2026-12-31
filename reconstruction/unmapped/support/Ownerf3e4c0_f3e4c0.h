@@ -4,6 +4,8 @@
 // Ownerf3e4c0, Create, a_radius, a_center, kInitialRadius, a_size, object: GUESS(low)
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // SphereCtorLeaff3bec0, SphereCtorPoint, sphere, center, radius, x, y, z, gSphereDefault: from gamebryo/nimain/SphereCtorLeaff3bec0_f3bec0.h, labelled there
+// Adapted bodies: none known. The origin check reports operator new as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "bscore/MemoryManager.h"

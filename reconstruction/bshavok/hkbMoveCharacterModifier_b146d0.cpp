@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb146d0 hkbMoveCharacterModifier::hkbMoveCharacterModifier
 // CI hash: 0xb146d0 ??0hkbMoveCharacterModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbMoveCharacterModifier_b146d0.h"
 
 // Sets a new object to its starting values.

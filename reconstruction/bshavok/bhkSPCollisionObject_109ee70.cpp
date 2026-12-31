@@ -6,6 +6,7 @@
 // CI hash: 0x109ee70 ?Unk_2C@bhkSPCollisionObject@@UEAAXXZ
 // kHavokScale, SetHavokTransform, translation, object, phantom: GUESS(low)
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "bhkSPCollisionObject_109ee70.h"
 
 // Game units to Havok units.

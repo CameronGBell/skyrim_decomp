@@ -4,6 +4,7 @@
 // AlternateTexture, textureSet, index3D, name3D, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BGSTextureSet: EXE_RTTI STANDIN; only that both are polymorphic is used
 // TESModelTextureSwap_1ed110, TESModelTextureSwap_1ed110::Function1ed110, AlternateTexture_1ed110, formID, Function1e5ae0, Function1e6d00, Function1e5860, a_owner, a_form, a_index, a_formID, a_file, a_rhs, context, i, pad34: GUESS(low) STANDIN
+// FreeAlternateTextures, RemoveAlternateTexture, kNoIndex, a_index3D: GUESS(low)
 // alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModelTextureSwap, TESModel, BaseFormComponent: from skyrim_shared/forms/TESModelTextureSwap.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
@@ -36,6 +37,8 @@ TESForm* Function1e5860(std::uint32_t a_formID);                       // callee
 // A texture set that replaces the one of a part of the model. Until the forms are linked it is a form ID.
 struct AlternateTexture_1ed110
 {
+    ~AlternateTexture_1ed110();  // the callee releases the name
+
     AlternateTexture_1ed110& operator=(const AlternateTexture_1ed110& a_rhs)
     {
         textureSet = a_rhs.textureSet;
@@ -58,7 +61,11 @@ static_assert(sizeof(AlternateTexture_1ed110) == 0x18, "alternate texture size")
 class TESModelTextureSwap_1ed110 : public TESModel
 {
 public:
-    void Function1ed110(const TESForm* a_owner);  // compared: 0x1ed110
+    static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
+
+    void Function1ed110(const TESForm* a_owner);          // compared: 0x1ed110
+    void FreeAlternateTextures();                         // compared: 0x1ed430
+    void RemoveAlternateTexture(std::uint32_t a_index3D);  // compared: 0x1ed6e0
 
     AlternateTexture_1ed110* alternateTextures;  // 28
     std::uint32_t numAlternateTextures;          // 30

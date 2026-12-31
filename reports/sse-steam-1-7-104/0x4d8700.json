@@ -1,0 +1,234 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "d30c0760f3e4081d1615c19941e78df12418114a7466a672b26fa29df9695aa5",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.cpp",
+          "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "9b43d345589b2850e5be91cd2be82dfc762056f50f476d5af7a55da2fed338a1",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "fee81b793c574fc8537cf17268c05efb76a34d9dbc353ea7d49b2bd2c96e4f1f",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894404806,
+    "rva": "0x4d8700",
+    "schema": 2,
+    "source_sha256": "30740513230bb7c894f34c4f97031fbebe9508ce70a9cf0ca237b0247450b16c",
+    "status": "pass",
+    "symbols": [
+      "?FindSafeStraightLinePathPoint@Pathing@@QEAA_NPEAVTESObjectREFR@@0MAEAUNiPoint3@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "9b43d345589b2850e5be91cd2be82dfc762056f50f476d5af7a55da2fed338a1",
+      "normalized_sha256": "fee81b793c574fc8537cf17268c05efb76a34d9dbc353ea7d49b2bd2c96e4f1f",
+      "rva": 5080832,
+      "size": 793
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x4d8700",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "127cd356547edc9d890685283e0a39e5f8f632371a71f30734f439aec25ae018",
+          "code_sections": 7,
+          "object_sha256": "d30c0760f3e4081d1615c19941e78df12418114a7466a672b26fa29df9695aa5"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 84,
+          "code_bytes_exact": 709,
+          "code_bytes_total": 793,
+          "eh": {
+            "bytes": 208,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 20,
+            "ref_fields": 20,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 8,
+              "unwind_map_entry": 6
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 24,
+          "funclet_bytes_exact": 48,
+          "funclet_bytes_total": 72,
+          "funclet_end_evidence": {
+            "compared-code": 5,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23537665,
+              12
+            ],
+            [
+              23537677,
+              12
+            ],
+            [
+              23537689,
+              12
+            ],
+            [
+              23537701,
+              12
+            ],
+            [
+              23537713,
+              12
+            ],
+            [
+              23537725,
+              12
+            ]
+          ],
+          "funclet_sections": 6,
+          "relocations_by_type": {
+            "REL32": 27
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 48,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5080832,
+          "size": 793,
+          "symbol": "?FindSafeStraightLinePathPoint@Pathing@@QEAA_NPEAVTESObjectREFR@@0MAEAUNiPoint3@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.cpp",
+          "source_revision": "30740513230bb7c894f34c4f97031fbebe9508ce70a9cf0ca237b0247450b16c"
+        },
+        "symbol_map_sha256": "c2581e3e3390ad6b20569b845316a12698369ce4f7227bdd8884a8b575056561",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x4d8700"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.cpp",
+    "digest": "30740513230bb7c894f34c4f97031fbebe9508ce70a9cf0ca237b0247450b16c",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.cpp",
+      "reconstruction/skyrim_shared/pathfinding/Pathing_4d8700.h"
+    ]
+  },
+  "submitter": "tooandrew",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c2581e3e3390ad6b20569b845316a12698369ce4f7227bdd8884a8b575056561.json",
+    "sha256": "c2581e3e3390ad6b20569b845316a12698369ce4f7227bdd8884a8b575056561"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

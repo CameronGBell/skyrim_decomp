@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1194f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the locals, else branch and early return, forms of the maximum"
+      ],
+      "still_differs": "Same size; where the empty result is set relative to working out the segment size, and how the index of the small list is formed",
+      "suspected_cause": "Another form of the early exit",
+      "best_similarity": 92.6,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -11,5 +11,5 @@
 // Clears the previous and current pad states, the last members of the device, in one block.
 void BSPCOrbisGamepadDevice::Reset()
 {
-    std::memset(&previousPadState, 0, sizeof(BSPCOrbisGamepadDevice) - offsetof(BSPCOrbisGamepadDevice, previousPadState));
+    std::memset(&history, 0, sizeof(history));
 }

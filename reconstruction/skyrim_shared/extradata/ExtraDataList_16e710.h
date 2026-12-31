@@ -1,39 +1,18 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; reduced CommonLibSSE-NG declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraDataList, GetByType, RemoveByType, _extraData, _lock, BaseExtraList, presence, BSExtraData, ExtraScriptedAnimDependence, TESObjectREFR, CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::ReleaseAnimDependent, ExtraScriptedAnimDependence::DropManager, kAnimDependenceExtraType, header00, header08, table, head, writerThread, lockCount, held, bits, manager, ObjectRefHandle: GUESS(low); a stand-in class for the community handle alias
+// ExtraDataList, GetByType, RemoveByType, _extraData, _lock, BaseExtraList, presence, ExtraScriptedAnimDependence, TESObjectREFR, CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// ExtraDataList::ReleaseAnimDependent, ExtraScriptedAnimDependence::DropManager, kAnimDependenceExtraType, table, head, bits, manager, ObjectRefHandle: GUESS(low); a stand-in class for the community handle alias
 // 0x16e710 ExtraDataList::ReleaseAnimDependent
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    std::uint32_t writerThread;
-    std::uint32_t lockCount;
-};
-
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& target) : held(&target) { held->LockForWrite(); }
-    ~BSWriteLockGuard()
-    {
-        if (held) {
-            held->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
+#include "../../bscore/BSReadWriteLock.h"
+#include "BSExtraData.h"
 
 class ObjectRefHandle
 {
@@ -47,14 +26,6 @@ class TESObjectREFR
 {
 public:
     ObjectRefHandle CreateRefHandle();
-};
-
-class BSExtraData
-{
-public:
-    // vtable pointer and the next link of the chain
-    void* header00;
-    BSExtraData* header08;
 };
 
 class ExtraScriptedAnimDependence : public BSExtraData

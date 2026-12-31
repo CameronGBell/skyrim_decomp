@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1159e80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the read and of the report"
+      ],
+      "still_differs": "the line and the file name are set in another order",
+      "suspected_cause": "the report macro of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

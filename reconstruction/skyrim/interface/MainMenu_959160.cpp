@@ -20,7 +20,7 @@ void MainMenu_959160::BeginNewGame()
         bool started = false;
         if (static_cast<Quest_959160*>(form)->EnsureStarted_3d0cb0(started, true)) {
             if (PlayerCharacter* player = g_player3230778) {
-                player->flag = g_dataHandler219ded8->GetFlag_1bfa00(false);
+                player->playerFlags.everModded = g_dataHandler219ded8->GetFlag_1bfa00(false);
             }
             g_saveLoadManager_3223e60->Notify_624840();
         }

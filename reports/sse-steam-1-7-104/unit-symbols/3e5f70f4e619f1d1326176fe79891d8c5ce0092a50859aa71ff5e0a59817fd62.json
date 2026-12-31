@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Func117@Actor@@QEAAIXZ": {
+      "rva": 7119296,
+      "size": 99
+    },
+    "?kTypeTable@@3QBIB": {
+      "rva": 34058712,
+      "size": null
+    },
+    "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAPEAUWeaponLike@@_N@Z": {
+      "rva": 7472736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Func117@Actor@@QEAAIXZ",
+        "rva": "0x6ca1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTypeTable@@3QBIB",
+        "rva": "0x207b1d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAPEAUWeaponLike@@_N@Z",
+        "rva": "0x720660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

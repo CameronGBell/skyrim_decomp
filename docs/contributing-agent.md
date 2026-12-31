@@ -94,7 +94,9 @@ corrected between plain types (`void`, `bool`, integers, floats), for example `v
 missing trailing parameters added after the existing ones (plain types, pointers or references), which
 do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
 function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
-stay blocked.
+stay blocked. Two renames are the only exception ([#6334](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6334)),
+each to exactly this symbol: `0xa6de20` to `??4FileSortRecord@@QEAAAEAU0@AEBU0@@Z` and `0xa6e040` to
+`?GetFile@FileSortRecord@@QEBAPEBDXZ`. They too are named in the PR description and compared on both hosts.
 If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
 function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
 restores accepted definitions in such a file to main's copy.
@@ -177,14 +179,43 @@ The recipes are `msvc-19.00.23918-o2` (no include root), `-o2-reconstruction` an
 headers by reconstruction path, like their 19.16 twins), plus the same shapes as the existing variants: `-o2-noeh*`
 (no `/EHsc`, tried automatically after a failed compare when the target has no exception frame), `-o2-fpfast*`
 (`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
-unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). A different flag set needs its own
-recipe file and manifest entry.
+unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). `msvc-19.16.27054-o2-gs-noeh*` is
+`-o2-gs*` without `/EHsc`, for a function with a stack cookie check and no exception states; no retry tries it, so the
+unit names it on its `Recipe:` line. `msvc-19.00.23918-od-ob1-noeh*` is `-o2-noeh*` with `/Od /Ob1 /GF` in place of `/O2`,
+for the Havok functions that were built without the optimizer but with their inline helpers expanded; a unit names it the
+same way. A different flag set needs its own recipe file and manifest entry.
 
-Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
-for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
-Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothing tries them automatically. The steps
+Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for two kinds of code (`docs/authorizations.md`):
+
+- Units of the libraries recorded in `PROVENANCE.md`: recipes `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`.
+- Havok code that Update 2 does not match: `msvc-19.00.23506-o2`, `-o2-noeh`, `-o2-fpfast` and `-o2-fpfast-noeh`, each
+  also with `-reconstruction` or `-root-includes`.
+  Try the Update 2 recipes first. The unit then says in its header comment why the code is Havok's and what differed,
+  and the lint refuses it without that line:
+
+  ```cpp
+  // Update 1: Havok code, called only by the Havok packfile reader; 19.00.23918 tried, the static guards are laid out differently
+  ```
+
+  A sign to look for: guarded local static constants whose set-up code Update 2 lays out differently. Do not use
+  Update 1 to settle a register difference that the source may explain.
+
+`start --toolchain vs2015u1` writes the library recipe; for Havok code, change the unit's `Recipe:` line yourself. The steps
 below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
 and the CI confirm workflow install it when a unit's recipe names it.
+
+x64 Visual Studio 2005 (`cl` 14.00.50727.762) is admitted for the functions of the XAPOBase range 0x1000 to 0x7870,
+and for no other (`docs/authorizations.md`; that the range was built with VS 2005 is an inference). Its recipes are
+`msvc-14.00.50727-o1-gs*`, which optimize for size (`/O1`), and `msvc-14.00.50727-o2-gs*`, which optimize for speed
+(`/O2`); `start` writes `-o1-gs`, so change the unit's `Recipe:` line yourself for `/O2`. Use `vs2005` in place of `havok` below, with
+`--accept-vs2005-license`: the licence is `License/License.htm` of Microsoft's Windows SDK Update for Windows Vista
+image, which `setup` names. It reads about 11 MB of that image and needs `cabextract` on macOS/Linux. This compiler is
+C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
+
+Visual Studio 2017 15.4 (`cl` 19.11.25548) is admitted for whole functions inside the two pad library ranges,
+0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fd0, and for no other (`docs/authorizations.md`). Its recipes are
+`msvc-19.11.25548-o2*`. Use `vs2017-15.4` in place of `havok` below, with `--accept-vs2017-license` (the Visual Studio
+2017 Build Tools licence, which a person reads and accepts). It needs `git`. A PR bot does not install it itself.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
@@ -205,6 +236,11 @@ and the CI confirm workflow install it when a unit's recipe names it.
 
 Original Havok SDK source stays excluded (`docs/authorizations.md`); this changes only the compiler.
 
+## c2scope
+
+You may use c2scope locally if the person decides to; do not use MSVC6-decomp or the MSVC-2005/2012 decompilations.
+Read the limits first ([authorizations](authorizations.md), "c2scope and MSVC decompilations").
+
 ## When to ask the person
 
 Ask when the helper reports these decisions; account, fork and sign-in steps also need them.
@@ -212,7 +248,8 @@ Ask when the helper reports these decisions; account, fork and sign-in steps als
 1. The path to their `SkyrimSE.exe`, if `setup` cannot find it (exit 5).
 2. Microsoft's licence for the Visual Studio 2017 Build Tools (exit 7, `licence` field). Show
    the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The two
-   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`), asked the same way.
+   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`) and VS 2005 the
+   Windows SDK's (`--accept-vs2005-license`), asked the same way, as is VS 2017 15.4 (`--accept-vs2017-license`).
 3. System prompts such as Rosetta 2, a `sudo` password or winget source terms. Package installs
    themselves need no decision: pass `--yes`.
 

@@ -1,19 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, AIProcess, TESPackage, NiPoint3, TESObjectCELL, Character::currentProcess, Character::location, Character::parentCell, TESPackage::packType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character, AIProcess, TESPackage, TESObjectCELL, Character::currentProcess, Character::location, Character::parentCell, TESPackage::packType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Character::Function6a2150, Character::angleZ, Character::unk08, Character::unk68, Function2f3e00, Function303ba0, AIProcess::GetPackageThatIsRunning, AIProcess::unk00, TESPackage::Function499c10, TESPackage::locationData, TESPackage::unk00, TESPackage::unk25, PackageLocation, PackageLocation::Function4a3480, CustomPackageData6a2150, CustomPackageData6a2150::unk00, CustomPackageData6a2150::entry, Entry6a2150, Entry6a2150::Function44c460, Entry6a2150::unk00: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectCELL;
 

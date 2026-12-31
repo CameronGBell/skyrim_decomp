@@ -1,20 +1,16 @@
-// Source exposure: mixed (community declarations and pinned-image observations).
+// Source exposure: mixed (FO4 PDB; community declarations and pinned-image observations, CrashLogger PDB names).
 // Code origin: original; observed accesses and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSpotLight: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_kWorldDir, m_fOuterSpotAngle, m_fInnerSpotAngle, m_fSpotExponent: SYMBOLS(fo4-pdb)
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointLight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // baseData: GUESS(low) STANDIN
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    float x, y, z;
-};
 class NiPointLight
 {
 public:

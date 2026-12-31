@@ -14,11 +14,13 @@
 
 #include "skyrim/ai/combat/CombatController_562800.h"
 
+// Says which actor is meant: a number, not a pointer.
 struct ActorHandle
 {
     std::uint32_t bits;  // 00
 };
 
+// A partial view of the data that an actor has only while it is processed in full (a guess, from the community name).
 struct HighProcessData
 {
     std::uint8_t                                 unk000[0x30];       // 000
@@ -28,6 +30,7 @@ struct HighProcessData
 static_assert(offsetof(HighProcessData, lastSpokenToArray) == 0x30, "lastSpokenToArray offset");
 static_assert(offsetof(HighProcessData, lastSpokenToLock) == 0x48, "lastSpokenToLock offset");
 
+// A partial view: only the pointer that the function below follows.
 class AIProcess
 {
 public:

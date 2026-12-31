@@ -1,24 +1,18 @@
-// Source exposure: mixed (community declarations and pinned-image observations).
+// Source exposure: mixed (FO4 PDB; community declarations and pinned-image observations, CrashLogger PDB names).
 // Code origin: original; observed layout and labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSpotLight, NiSpotLight::UpdateWorldData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiMatrix3, NiUpdateData, entry, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiUpdateData, entry, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_kWorldDir: SYMBOLS(fo4-pdb)
 // unknown00, unknownA0, worldRotation, UpdateInheritedWorldData: GUESS(low) STANDIN
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_fe54f0.h"
+#include "NiMatrix3_ede280.h"
 
 class NiUpdateData;
-struct NiPoint3
-{
-    float x, y, z;
-};
-struct NiMatrix3
-{
-    float entry[3][3];
-};
-
 class NiSpotLight
 {
 public:

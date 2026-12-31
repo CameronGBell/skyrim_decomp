@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xadfe60 hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier
 // CI hash: 0xadfe60 ??0hkbEvaluateExpressionModifier@@QEAA@UhkFinishLoadedObjectFlag@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbEvaluateExpressionModifier_adfe60.h"
 
 // Runs on an object that was loaded in place; only what loading leaves open is set.

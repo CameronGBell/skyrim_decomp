@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x37bca0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 32% of the instructions",
+      "suspected_cause": "a helper that the target has inline has another form",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 100 forms of the text comparison"
+      ],
+      "still_differs": "the original unrolls the comparisons of 3 and 1 letters and loops for 6 and 7; 376 against 357 bytes",
+      "suspected_cause": "the comparison helper",
+      "best_similarity": 61.06,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
+// Source exposure: mixed (the pinned image, community declarations, CrashLogger PDB names and layouts, New Vegas and Fallout 3 siblings).
 // Code origin: reconstructed from the contributor-owned image with adapted sibling helpers declared in header.
-// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPoint3::operator= (declared in header).
+// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (declared in header). gamebryo/nimain/NiPoint3_331c458.h supplies the memberwise NiPoint3 assignment. It cites similar sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x248b60 LocalMapCullingProcess::PopulateLocalMapScene
 // CI hash: 0x248b60 ?PopulateLocalMapScene@LocalMapCullingProcess@@QEAAXXZ

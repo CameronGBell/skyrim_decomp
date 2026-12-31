@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers). See ImageSpaceEffectRefraction_15655b0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the shape of Setup follows bsshader/ImageSpaceEffectGetHit_1582c10, the inlined steps come from ImageSpaceEffectRefraction_15655b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the inlined steps, declared in reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h, which names their sources (MIT; CC0-1.0)

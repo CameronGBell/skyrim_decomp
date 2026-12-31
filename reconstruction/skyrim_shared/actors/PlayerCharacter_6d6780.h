@@ -1,10 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, CrashLogger PDB names).
 // Code origin: original; the listing, CommonLibSSE-NG declarations and CrashLogger PDB declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MagicItem, ActorMagicCaster, PlayerCharacter, Actor::magicCasters, PlayerCharacter::IsCasting: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicItem, ActorMagicCaster: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster::currentSpell, MagicCaster::GetCastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorMagicCaster::Unk_01 to Unk_14, ActorMagicCaster::unk08, PlayerCharacter::unk00: GUESS(low)
+// ActorMagicCaster::Unk_01 to Unk_14, ActorMagicCaster::unk08: GUESS(low)
+// Actor::magicCasters: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// PlayerCharacter::IsCasting: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -42,12 +47,4 @@ public:
 };
 static_assert(offsetof(ActorMagicCaster, currentSpell) == 0x28, "ActorMagicCaster::currentSpell offset");
 
-class PlayerCharacter
-{
-public:
-    bool IsCasting(const MagicItem* a_spell) const;
-
-    std::uint8_t      unk00[0x1a8];
-    ActorMagicCaster* magicCasters[4];  // 0x1a8
-};
 static_assert(offsetof(PlayerCharacter, magicCasters) == 0x1a8, "PlayerCharacter::magicCasters offset");

@@ -7,8 +7,8 @@
 // names: GUESS(low); signatures and table interpretation remain provisional
 #pragma once
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 class TESFileArray;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0; virtual void CopyComponent(BaseFormComponent*); };
 struct TESFileContainer { TESFileArray* array; };
 struct FORM { std::uint32_t form; std::uint32_t length; std::uint32_t flags; std::uint32_t formID; std::uint32_t versionControl; std::uint16_t formVersion; std::uint16_t vcVersion; };
 struct FORM_GROUP { FORM groupData; std::uint64_t groupOffset; };

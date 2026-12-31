@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the class, both maps and the destructor follow TESForm_1e7910 of pull request 4634 at 25741b858b (same contributor, MIT); see the Adapted bodies line for the tables.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: TESForm::~TESForm, TESForm::ReleaseFormDataStructures and EditorIDMap1e3350 from skyrim_shared/forms/TESForm_1e7910.h (pull request 4634 at 25741b858b, same contributor, MIT); EditorIDTable1e3350::ClearEachImpl there from bsscript/BSTScatterTableBase_9bb380.h, with the entry loop of unmapped/support/ScatterTable_1e7600.cpp; the ScatterStorage1e3350 and ScatterTable1e3350 constructors after the one in unmapped/support/ScatterTable_dbf0.h (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm: EXE_RTTI; the destructor stores the table of this class

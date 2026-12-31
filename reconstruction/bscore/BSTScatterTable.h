@@ -507,7 +507,7 @@ void BSTScatterTable<Traits>::Rehash()
 {
     std::uint32_t uiOldSize = this->uiSize;
     EntryType* const pOldTable = kStorage.pTable;
-    const std::uint32_t uiNewSize = uiOldSize ? uiOldSize * 2 : Traits::StorageType::kFirstSize;
+    std::uint32_t uiNewSize = uiOldSize ? uiOldSize * 2 : Traits::StorageType::kFirstSize;
 
     EntryType* const pNewTable = kStorage.Allocate(uiNewSize);
     kStorage.pTable = pNewTable;
@@ -516,7 +516,7 @@ void BSTScatterTable<Traits>::Rehash()
     this->uiLastFree = uiNewSize;
     if (pNewTable) {
         EntryType* pInit = pNewTable;
-        for (std::uint32_t i = uiNewSize; i != 0; --i) {
+        for (; uiNewSize != 0; --uiNewSize) {
             pInit->pNext = nullptr;
             ++pInit;
         }

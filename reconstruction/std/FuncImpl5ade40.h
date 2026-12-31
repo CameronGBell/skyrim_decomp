@@ -1,23 +1,31 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Callable5ade40, Allocator5ade40, CallablePair5ade40, FuncImpl5ade40: STANDIN GUESS(low)
-// unk00, callable, pair, Slot00: GUESS(low)
+// ListItem5acd00, first, last, endStorage, callable, pair, Slot00: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+struct ListItem5acd00;
+
+// The copy constructor at 0x5acd00 copies a vector of pointer-sized elements.
+// Its element type follows StdVectorCopy_11cc90.h and remains uncertain.
 struct Callable5ade40 {
     // Copy-constructs the callable state from other.
     Callable5ade40(const Callable5ade40& other);
     // Releases the callable state.
     ~Callable5ade40();
 
-    std::uint8_t unk00[0x10];
+    ListItem5acd00** first;       // 00
+    ListItem5acd00** last;        // 08
+    ListItem5acd00** endStorage;  // 10
 };
 
 // Stateless allocator kept as the empty base of the callable pair.
+static_assert(sizeof(Callable5ade40) == 0x18, "callable vector size");
+
 struct Allocator5ade40 {
 };
 

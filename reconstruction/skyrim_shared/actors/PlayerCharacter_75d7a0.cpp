@@ -6,15 +6,15 @@
 // Adapted bodies: none
 #include "PlayerCharacter_75d7a0.h"
 
-// Only while on a flying mount: whether the reference the handle names (or the reference its
-// Function302050 gives, when there is one) is in the player's world space.
+// Only while on a flying mount: whether the reference the handle names (or the reference
+// linked to it, when there is one) is in the player's world space.
 bool PlayerCharacter::InSameWorldSpace(const ObjectRefHandle& a_handle)
 {
     bool result = false;
     if (IsOnFlyingMount()) {
         BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>> ref(a_handle);
         if (ref) {
-            TESObjectREFR* const other = ref->Function302050(false);
+            TESObjectREFR* const other = ref->GetLinkedRef(nullptr);
             if (other != nullptr && ref.get() != other) {
                 // The shared smart pointer does not re-export the raw-pointer assignment of its base.
                 static_cast<NiPointer<TESObjectREFR>&>(ref) = other;

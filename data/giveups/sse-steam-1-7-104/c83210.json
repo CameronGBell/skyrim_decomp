@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc83210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "a block and a helper for the corners"
+      ],
+      "still_differs": "two steps of the transform are swapped and the normal has no copy of its own",
+      "suspected_cause": "the transform method for a list of points",
+      "best_similarity": 49.66,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

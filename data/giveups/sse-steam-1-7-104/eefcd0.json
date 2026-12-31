@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeefcd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "unitize returning the length, a named squared length, a copy-then-subtract point difference"
+      ],
+      "still_differs": "where the first unitized direction lives: scaled in place in scratch registers in the image, moved through saved registers in ours",
+      "suspected_cause": "inline Unitize shape on a shared NiPoint3; NiCamera needs one model on the NiAVObject.h family",
+      "best_similarity": 46.9,
+      "similarity_basis": "411 of 876 bytes",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7704",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "five forms: chain of tests, switch, a shared helper for the two selection blocks, the zero result declared first"
+      ],
+      "still_differs": "the mode is compared with a register that holds zero; about 40% of the instructions",
+      "suspected_cause": "a zero variable that lives longer",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

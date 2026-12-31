@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xe9650 g_gpuTimerFrames_3334780 (initializer)
 // CI hash: 0xe9650 ??__Eg_gpuTimerFrames_3334780@@YAXXZ
+// 0x17b2c40 g_gpuTimerFrames_3334780 (teardown)
+// CI hash: 0x17b2c40 ??__Fg_gpuTimerFrames_3334780@@YAXXZ
 // Adapted bodies: the compared body, from its twin 0x19b00 (gamebryo/nianimation/NiColorData_19b00)
 #include "GpuTimerFrame_e9650.h"
 

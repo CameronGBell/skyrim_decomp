@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1498610",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "other forms of the comparison and of the typed access",
+        "the arguments of the comparison the other way round, which agrees"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the shared class of the property value needs one view first: its copy writes one member of the union and the comparison reads another",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

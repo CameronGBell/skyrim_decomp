@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb6f2f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form with a guessed buffer for entities, motions and solver values, two settings"
+      ],
+      "still_differs": "all locals share one packed buffer in the target; about 81% of the instructions",
+      "suspected_cause": "layout of the buffer; a callee that is not declared",
+      "best_similarity": 19.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

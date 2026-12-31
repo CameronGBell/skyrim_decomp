@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6a01c0@Character@@QEAAX_N0@Z": {
+      "rva": 6947264,
+      "size": 143
+    },
+    "?gPlayerCharacter@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?Function757ed0@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7700176,
+      "size": null
+    },
+    "?IncreaseTeammatesCount@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7700144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6a01c0@Character@@QEAAX_N0@Z",
+        "rva": "0x6a01c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPlayerCharacter@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function757ed0@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x757ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IncreaseTeammatesCount@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x757eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

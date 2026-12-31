@@ -4,6 +4,7 @@
 // Environmentd85f20, stack, unk000, unk050, CreateString: GUESS(low) STANDIN; a partial view of GASEnvironment
 // GASEnvironment::globalContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // GlobalContextd85f20: GUESS(low) STANDIN; a partial view of GASGlobalContext
+// extensions, kExtensionsOn: GUESS(low); as in GASFnCall_d0c840.h
 // GASStringBuiltinManager::stringManager: CRASHLOGGER_PDB(59818@2026.10.24); the member as GFxMovieRoot_d4b510.h labels it
 // StringManagerd09b20, FindOrCreate, FindOrCopy, CopyString, a_text, a_length, a_flags: GUESS(low) STANDIN
 // StringNoded0a7e0, AddReferences, a_change, text, unk08, refCount: GUESS(low) STANDIN; GASStringNode, whose merged declarations give its text no character type
@@ -45,6 +46,15 @@ struct Stringd85f20
     Stringd85f20(const Stringd85f20& a_other) : node(a_other.node) { node->refCount++; }
     ~Stringd85f20() { node->AddReferences(-1); }
 
+    Stringd85f20& operator=(const Stringd85f20& a_other)
+    {
+        StringNoded0a7e0* const other = a_other.node;
+        other->refCount++;
+        node->AddReferences(-1);
+        node = other;
+        return *this;
+    }
+
     const char*   GetText() const { return node->text; }
     std::uint32_t GetLength() const;  // callee at 0xd0a470, compared as ASConstString::GetLength
 
@@ -81,10 +91,15 @@ struct StringManagerd09b20
 // What all script environments share.
 struct GlobalContextd85f20
 {
+    static constexpr std::uint8_t kExtensionsOn = 1;
+
     std::uint8_t         unk000[0x4F8];  // 000
     StringManagerd09b20* stringManager;  // 4F8
+    std::uint64_t        unk500[0xB];    // 500
+    std::uint8_t         extensions;     // 558; as in GASFnCall_d0c840.h
 };
 static_assert(offsetof(GlobalContextd85f20, stringManager) == 0x4F8, "string manager offset");
+static_assert(offsetof(GlobalContextd85f20, extensions) == 0x558, "extensions offset");
 
 // Where a script runs: its stack and the shared context.
 struct Environmentd85f20

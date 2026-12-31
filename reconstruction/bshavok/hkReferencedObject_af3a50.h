@@ -5,12 +5,13 @@
 // variableBindingSet, cachedBindables, areBindablesCached, userData, name, id, cloneState, hkbEventProperty, payload: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkQsTransform, translation, rotation, scale, hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkbModifier, hkbGenerator, hkpWorldPostSimulationListener: EXE_RTTI
+// PostSimulationCallback, a_world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArrayUtil, _reserve, _reserveMore, addReference, removeReference: SYMBOLS(tesv-2013-map)
 // hkMemoryRouter, hkString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // TlsGetValue: OBSERVED; imported by name
 // g_vector19ba510, g_vector19ba670, g_vector19ba810, setZero, setAll, hkEnum8, hkEnum32, _storage, a_value, setPayload, AllocateBlock, FreeBlock, g_hkMemoryRouterTlsSlot, allocator58, CachedBindable, unk00, unk08, enable, adopt, a_index, a_other, a_payload, a_size: GUESS(low)
 // removeReferenceUnlocked, getBlockAllocator, clear, reserveExactly, setSize, pushBack, pushBackCopy, copyConstruct, assign, hkPointerMap, clearAndDeallocate, destroy, unk0C, _bits, memCpy, IdentityInitializer, kIdentity, getIdentity, g_identity: GUESS(low)
-// a_flag, a_place, a_string, a_allocator, a_array, a_numElements, a_elementSize, a_element, a_fill, a_data, a_source, a_dst, a_src, a_numBytes: GUESS(low)
+// a_flag, a_place, a_string, a_allocator, a_array, a_numElements, a_elementSize, a_element, a_fill, a_data, a_source, a_dst, a_src, a_numBytes, setDataUserFree, a_capacity: GUESS(low)
 // Adapted bodies: the hkRefPtr constructors, assignment and destructor are similar to CommonLibSSE-NG@b93280e include/RE/H/hkRefPtr.h:12-91, the constructors and the assignment (hkVector4::operator=) of hkVector4 to src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp:750 resembles hkReferencedObject::operator new (operatornew in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/actor_o2_nood_variant.cpp:4378 resembles hkReferencedObject::operator new (operatornew in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -124,11 +125,12 @@ public:
 };
 static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 
-// Is told when a world has made a step. The function for that is not declared here, only the destructor.
+// Is told when a world has made a step.
 class hkpWorldPostSimulationListener
 {
 public:
     virtual ~hkpWorldPostSimulationListener() {}
+    virtual void PostSimulationCallback(class hkpWorld* a_world);  // 01
 };
 
 class hkStringPtr
@@ -151,11 +153,12 @@ class hkRefPtr
 {
 public:
     hkRefPtr() : _ptr(nullptr) {}
-    hkRefPtr(T* a_ptr) : _ptr(a_ptr)
+    hkRefPtr(T* a_ptr)
     {
         if (a_ptr) {
             a_ptr->addReference();
         }
+        _ptr = a_ptr;
     }
     // A loaded pointer already points to its object.
     hkRefPtr(hkFinishLoadedObjectFlag) {}
@@ -292,6 +295,25 @@ public:
             data[i].~T();
         }
         _size = 0;
+    }
+
+    // Destroys the elements and gives the block back.
+    void clearAndDeallocate()
+    {
+        clear();
+        if (_capacityAndFlags >= 0) {
+            hkContainerHeapAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * static_cast<std::int32_t>(sizeof(T)));
+        }
+        _data = nullptr;
+        _capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
+    }
+
+    // Lets the array use a block that it does not own.
+    void setDataUserFree(T* a_data, int a_size, int a_capacity)
+    {
+        _data = a_data;
+        _size = a_size;
+        _capacityAndFlags = a_capacity | static_cast<std::int32_t>(0x80000000u);
     }
 
     // Makes room for a number of elements, at least doubling the block.

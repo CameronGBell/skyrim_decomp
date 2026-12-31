@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe4db20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separate returns, a typed row cursor constructor, a cursor accessor returning by value and a scan helper."
+      ],
+      "still_differs": "Backward row traversal and cache exit branches still differ.",
+      "suspected_cause": "The cursor lifetime and the order of the cached row checks may affect the loop.",
+      "best_similarity": 57.63,
+      "similarity_basis": "219 of 380 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "LineBuffer_e32b10.h with three exits"
+      ],
+      "still_differs": "the original keeps the number of lines and reads the size again; 366 against 380 bytes",
+      "suspected_cause": "the row iterator",
+      "best_similarity": 33.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

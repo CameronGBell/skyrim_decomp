@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB class name; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB class name; the pinned image listing; the public Fallout 3 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // 0x10980a0 bhkCharProxyController::ContactPointAddedCallback
+// CI hash: 0x10980a0 ?ContactPointAddedCallback@bhkCharProxyController@@UEAAXPEBXAEBUContactPoint@@@Z
 // Adapted bodies: none
 #include "bhkCharProxyController_10980a0.h"
 

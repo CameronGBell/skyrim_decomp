@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa0b040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed arrays and iterators",
+        "scoped guards and visitor helpers",
+        "other loops"
+      ],
+      "still_differs": "length and walk agree; manager, iterator and lock are kept in other places",
+      "suspected_cause": "not known",
+      "best_similarity": 81.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

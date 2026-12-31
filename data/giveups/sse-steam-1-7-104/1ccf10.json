@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1ccf10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 5 forms with the opening and closing of groups inlined and other styles of the loop"
+      ],
+      "still_differs": "two registers, for the object and the group, are swapped; about 22% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

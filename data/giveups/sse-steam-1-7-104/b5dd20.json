@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb5dd20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged world class with typed collidable, box copied by member, by vector and as a whole"
+      ],
+      "still_differs": "which saved register holds the world and which the capacity",
+      "suspected_cause": "an inline helper around the shape test or the box copy",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations"
+      ],
+      "still_differs": "two registers are swapped",
+      "suspected_cause": "unknown",
+      "best_similarity": 69.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

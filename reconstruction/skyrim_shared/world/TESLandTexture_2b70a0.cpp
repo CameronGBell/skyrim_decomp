@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::Remove, from pull request 4119, commit a9ff0c2244, skyrim_shared/extradata/ExtraWaterLightRefs_183f20.h (same contributor, MIT), through skyrim_shared/world/TESRegionObjectList_2588d0.h
 // 0x2b70a0 TESLandTexture::Function2b70a0
+// CI hash: 0x2b70a0 ?Function2b70a0@TESLandTexture@@QEAAXPEAVTESGrass@@@Z
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "TESLandTexture_2b70a0.h"
 #include "../../bscore/AutoMemContext.h"

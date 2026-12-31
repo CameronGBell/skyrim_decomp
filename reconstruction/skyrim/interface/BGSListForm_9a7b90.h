@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the executable's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the array and its iterators are adapted from skyrim_shared/forms/BGSListForm_3202f0.h; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSTArray, BSTArrayConstIterator, BSTArrayIterator, from the merged unit skyrim_shared/forms/BGSListForm_3202f0.h (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSListForm: EXE_RTTI STANDIN; declared again because the merged BGSListForm_3202f0.h derives it from no form and gives TESForm no virtual functions; that this class owns the two loops is a guess: the callers fetch the list as a default object, and the array sits at 0x20

@@ -1,10 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0x62bd70 Obj62bd70::Function62bd70
-// CI hash: 0x62bd70 ?Function62bd70@Obj62bd70@@QEAAXXZ
+// 0x62bd70 Obj62bd70::DoNothing
+// CI hash: 0x62bd70 ?DoNothing@Obj62bd70@@QEAAXXZ
 // Adapted bodies: none.
+// The refreshed inventory identifies a complete no-op entry.
+// No known caller or virtual slot establishes its signature. The member form is provisional.
 #include "Obj62bd70.h"
-void Obj62bd70::Function62bd70()
+
+// Leaves the object unchanged.
+void Obj62bd70::DoNothing()
 {
 }

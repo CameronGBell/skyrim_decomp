@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,37 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f6dfca665b93c8548be682a095be839e094eea3f88f506323c3abb9ae189e488",
+        "object_sha256": "2c505ebd23ab625b0b4562a4d4d5a673b6c899d4b5f78afb56f21264fc81d8ab",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.cpp",
           "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52894241581,
     "rva": "0xa014e0",
     "schema": 2,
-    "source_sha256": "eeb189ce8f0551ba9ef84194f8315eda5c3a28dc8973d9a5537ac1caf7de4a1d",
+    "source_sha256": "fa3e15c88ebf0ae9bc8906e72979b4cd67fde52c2ddff463cd0c9c3bf10ee171",
     "status": "pass",
     "symbols": [
       "?SaveImpl@MoveToPackLocFunctor@SkyrimScript@@UEBA_NAEAVBSStorage@@@Z"
@@ -93,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8f1e8b2fa745e079b5c2f4cadb8796cbcaf8bd0118ec880ff3da20ce082d994d",
           "code_sections": 3,
-          "object_sha256": "f6dfca665b93c8548be682a095be839e094eea3f88f506323c3abb9ae189e488"
+          "object_sha256": "2c505ebd23ab625b0b4562a4d4d5a673b6c899d4b5f78afb56f21264fc81d8ab"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.cpp",
-          "source_revision": "eeb189ce8f0551ba9ef84194f8315eda5c3a28dc8973d9a5537ac1caf7de4a1d"
+          "source_revision": "fa3e15c88ebf0ae9bc8906e72979b4cd67fde52c2ddff463cd0c9c3bf10ee171"
         },
         "symbol_map_sha256": "9da294250f891a7232b165287c7789a71c1befd24b9d7ee86624d73912675c00",
         "target": {
@@ -204,12 +212,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.cpp",
-    "digest": "eeb189ce8f0551ba9ef84194f8315eda5c3a28dc8973d9a5537ac1caf7de4a1d",
+    "digest": "fa3e15c88ebf0ae9bc8906e72979b4cd67fde52c2ddff463cd0c9c3bf10ee171",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.cpp",
       "reconstruction/skyrim/papyrus/MoveToPackLocFunctor_a014e0.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",

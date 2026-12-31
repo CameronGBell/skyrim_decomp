@@ -25,6 +25,7 @@ struct AIWorldLocationContext
     const BGSPackageDataList& rPackageData;  // 08
     const TESQuest*           pQuest;        // 10
 };
+static_assert(sizeof(AIWorldLocationContext) == 0x18, "AIWorldLocationContext size");
 
 // The user and the quest a target is evaluated for.
 struct AITargetContext
@@ -34,6 +35,7 @@ struct AITargetContext
     TESObjectREFR*  pRef;    // 00
     const TESQuest* pQuest;  // 08
 };
+static_assert(sizeof(AITargetContext) == 0x10, "AITargetContext size");
 
 namespace BGSAIWorldLocationUtils
 {

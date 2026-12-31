@@ -1,20 +1,15 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectANIO, TESForm, TESModelTextureSwap, BaseFormComponent, BSFixedString: EXE_RTTI
+// TESObjectANIO, TESForm, TESModelTextureSwap, BaseFormComponent: EXE_RTTI
 // TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// formData, modelData, firstText, secondText, unk*, data: GUESS(low)
+// formData, modelData, firstText, secondText, unk*: GUESS(low)
+// BSFixedString: EXE_RTTI; declared in the included bscore/BSFixedString.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class BaseFormComponent
 {

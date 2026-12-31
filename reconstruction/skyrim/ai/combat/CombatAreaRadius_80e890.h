@@ -3,18 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaRadius, CombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatArea::unknown08, CombatAreaRadius::IsWithinRadius, center, unknown3C, radius: GUESS(low)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The PDB gives the base two vtable pointers and 0x20 further bytes; only the size matters here.
 class CombatArea

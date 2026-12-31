@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; one name from the fo4-private sibling through the included CombatAreaReference_80f0b0.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; one name from the fo4-private sibling through the included CombatAreaReference_80f0b0.h). See CombatAreaReference_80f0b0.h for F4 sibling comparisons of included definitions.
 // Code origin: from the pinned image listing; the stand-ins and the inline helpers come from CombatAreaReference_80f0b0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8d9df0 CombatPath::LoadGame

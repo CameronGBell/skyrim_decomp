@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names through the included shared header; a sibling source location; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names through the included shared header; a sibling source location; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; TESWaterForm::InitializeData follows the merged unit for 0x306520, NiPoint3::operator[] follows CommonLibSSE-NG; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_2_o2.cpp:959 resembles NiPoint3::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_9_f4.cpp:149 resembles WaterShaderData::WaterShaderData (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases and TESTexture: from TESForm_2636c0.h, labelled there
 // TESWaterForm: STANDIN EXE_RTTI; the bases and their offsets come from the type information. Declared again because the merged TESWaterForm_306300.h and TESWaterForm_306520.h have no constructor for it or its members

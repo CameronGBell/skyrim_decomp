@@ -1,23 +1,31 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// BSBatchRenderer, BSBatchRenderer::StaticInitAlphaGeometryGroups: CRASHLOGGER_PDB(59818@2026.10.24)
-// AlphaGeometryGroup, AlphaGeometryGroup::AlphaGeometryGroup, AlphaGeometryGroup::~AlphaGeometryGroup, state, g_BSBatchRendererAlphaGeometryGroups: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// BSBatchRenderer, GeometryGroup, PersistentPassList, batchRenderer, passList, UnkPtr4,
+// depth, count, flags, StaticInitAlphaGeometryGroups, StaticDestroyAlphaGeometryGroups: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_BSBatchRendererAlphaGeometryGroups: GUESS(high); shared by both array helpers
+// Entry17c66b0: GUESS(high); local tag for the renderer geometry group
 #pragma once
 
-#include <cstdint>
+#include "../../generated/crashlogger_pdb/types/PersistentPassList.h"
 
-class BSBatchRenderer
+struct BSBatchRenderer
 {
-public:
-// The array stride fixes the size of a group, but its fields are unknown.
-    struct AlphaGeometryGroup
-    {
-        AlphaGeometryGroup();
-        ~AlphaGeometryGroup();
-
-        std::uint8_t state[0x28];
-    };
+    virtual ~BSBatchRenderer();  // 00
 };
+struct Entry17c66b0
+{
+    Entry17c66b0();   // 0x1561cf0
+    ~Entry17c66b0();  // 0x155dd40
 
-extern BSBatchRenderer::AlphaGeometryGroup g_BSBatchRendererAlphaGeometryGroups[512];
+    BSBatchRenderer* batchRenderer;
+    PersistentPassList passList;
+    unsigned long long UnkPtr4;
+    float depth;
+    unsigned short count;
+    unsigned char flags;
+};
+using GeometryGroup = Entry17c66b0;
+static_assert(sizeof(GeometryGroup) == 0x28, "GeometryGroup size");
+
+extern GeometryGroup g_BSBatchRendererAlphaGeometryGroups[512];

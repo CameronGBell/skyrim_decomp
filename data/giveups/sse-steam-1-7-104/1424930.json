@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1424930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders, helpers, temporaries, ways to store the result"
+      ],
+      "still_differs": "same length; this and the hidden pointer to the result sit in swapped registers",
+      "suspected_cause": "unknown",
+      "best_similarity": 87.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

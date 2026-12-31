@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d4c3b4b696141d5cf1003e5b3aaabcbc43d8181b9cb7b981630b875a2cb6d505.json",
+  "versions": [
+    {
+      "sha256": "d4c3b4b696141d5cf1003e5b3aaabcbc43d8181b9cb7b981630b875a2cb6d505",
+      "base": null,
+      "added": [
+        "?Lock@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?SetOpenState@BGSOpenCloseForm@@SAXPEAVTESObjectREFR@@_N1@Z",
+        "?GetLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ",
+        "?AddLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ",
+        "?SetLocked@REFR_LOCK@@QEAAX_N@Z",
+        "?Function191c00@@YAXAEBUObjectRefHandle@@PEAVTESObjectREFR@@_N@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format183e318@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?HasAction@TESObjectREFR@@QEBA_NI@Z",
+        "?AddLockChange@TESObjectREFR@@QEAAXXZ",
+        "?GetTeleportData@TESObjectREFR@@QEBAPEAUDoorTeleportData@@XZ",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ"
+      ]
+    }
+  ]
+}

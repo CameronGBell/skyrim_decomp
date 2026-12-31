@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1284f20",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "several types are not known, and the callee 0x12ef510 is not on main",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

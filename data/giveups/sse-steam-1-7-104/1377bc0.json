@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1377bc0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "the loops over the fields test at the top in the image, as in 0x1377730; no source form is known",
+      "suspected_cause": "a loop form that is not rotated",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

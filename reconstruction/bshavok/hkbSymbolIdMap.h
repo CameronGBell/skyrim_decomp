@@ -30,12 +30,12 @@ public:
     };
 
     // The number that all graphs use for the number a_id here. A negative number stays as it is.
-    std::int32_t ToShared(std::int32_t a_id) const { return a_id >= 0 ? sharedIds._data[a_id] : a_id; }
+    std::int32_t ToShared(std::int32_t a_id) const { return a_id < 0 ? a_id : sharedIds._data[a_id]; }
 
     // The number here for the number a_id that all graphs use, or -1. A negative number stays as it is.
     std::int32_t ToLocal(std::int32_t a_id) const
     {
-        return a_id >= 0 ? static_cast<std::int32_t>(localIds.Find(a_id + 1, static_cast<std::uint64_t>(-1))) : a_id;
+        return a_id < 0 ? a_id : static_cast<std::int32_t>(localIds.Find(a_id + 1, static_cast<std::uint64_t>(-1)));
     }
 
     std::uint8_t          unk00[0x10];  // 00

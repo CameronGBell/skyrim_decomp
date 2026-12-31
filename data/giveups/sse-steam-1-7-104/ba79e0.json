@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba79e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "three forms of the search"
+      ],
+      "still_differs": "the target goes on with the next body at once",
+      "suspected_cause": "the search method of the array",
+      "best_similarity": 32.12,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

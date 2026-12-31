@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names, through GRefCountNTSImpl.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names, through GRefCountNTSImpl.h; the public Fallout 4 sibling decompilation).
 // Code origin: GString::DataDesc::Release is adapted from the cited CommonLibSSE-NG body and checked against the pinned image listing; the rest is written from that listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_3_f4.cpp:700 resembles DataDesc::Release (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: GString::DataDesc::Release from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 (MIT).
 // GString, GString::~GString, GString::DataDesc, GString::DataDesc::Release, GString::DataDesc::capacity, GString::DataDesc::refCount, GString::DataDesc::data, GStringDH, GStringDH::heap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GString::GetDesc, GString::descBits, GString::kHeapTypeMask: GUESS(low)

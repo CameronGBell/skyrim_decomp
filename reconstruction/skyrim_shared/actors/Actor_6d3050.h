@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::PutActorOnMountQuick, PutActorOnMountQuick, IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, BSHandleRefObject, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMountInteraction: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorBase_6d3050, NiPointer_6d3050, MountInteraction_6d3050, InteractionPtr_6d3050, PutOnMount, unk00: GUESS(low) STANDIN
 // unk08, GetMount, refCount, ptr: GUESS(low)
@@ -11,25 +12,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // Decrements the reference count and deletes the object if the masked count reaches zero.
-    void DecRefCount()
-    {
-        // Atomically decrement the intrusive handle reference count.
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: updated with interlocked operations in this unit
-    volatile long refCount;  // 08
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "refCount offset mismatch");
 
 class ActorBase_6d3050

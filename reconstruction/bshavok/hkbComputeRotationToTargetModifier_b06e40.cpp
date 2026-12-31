@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb06e40 hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier
 // CI hash: 0xb06e40 ??0hkbComputeRotationToTargetModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbComputeRotationToTargetModifier_b06e40.h"
 
 // Copies another object.

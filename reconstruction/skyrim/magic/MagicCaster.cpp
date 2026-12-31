@@ -7,6 +7,7 @@
 // 0x5cef10 MagicCaster::FindPickTarget
 // 0x5cdf50 MagicCaster::PlayReleaseSound
 // 0x5d03f0 BSPointerHandle<TESObjectREFR>::get
+// 0x5ce000 MagicCaster::FindTarget
 #include "MagicCaster.h"
 
 Actor* MagicCaster::GetCasterAsActor() const
@@ -93,4 +94,93 @@ bool BSPointerHandle<TESObjectREFR>::get(NiPointer<TESObjectREFR>& a_refOut)
         a_refOut = nullptr;
     }
     return a_refOut._ptr != nullptr;
+}
+
+
+class NiNode {
+public:
+    std::uint8_t unk00[0xA0];
+    NiPoint3 location;
+};
+
+class bhkPickData {
+public:
+    bhkPickData() : ray(g_zeroVector19ba670), aabbCache(nullptr), closestRayHitCollector(nullptr), allRayHitCollector(nullptr), allRayHitTempCollector(nullptr), pickFailed(false) {}
+
+    struct Input {
+        Input() : enableShapeCollectionFilter(false), filterInfo(0) {}
+        alignas(16) float from[4];
+        float to[4];
+        bool enableShapeCollectionFilter;
+        std::uint32_t filterInfo;
+    };
+
+    struct CollectorOutput {
+        alignas(16) float normal[4];
+        float hitFraction;
+        std::int32_t extraInfo;
+        std::uint32_t shapeKey;
+        std::int32_t unk1C;
+    };
+
+    struct ShapeOutput {
+        ShapeOutput() { Reset(); }
+        void Reset() {
+            base.hitFraction = 1.0f;
+            base.extraInfo = -1;
+            base.shapeKey = 0xFFFFFFFF;
+            shapeKeyIndex = 0;
+            shapeKeys[0] = 0xFFFFFFFF;
+        }
+        CollectorOutput base;
+        std::uint32_t shapeKeys[8];
+        std::int32_t shapeKeyIndex;
+        std::uint32_t unk44;
+        std::uint64_t unk48;
+    };
+
+    struct WorldOutput : ShapeOutput {
+        WorldOutput() : rootCollidable(nullptr) {}
+        const void* rootCollidable;
+        std::uint64_t unk58;
+    };
+
+    Input rayInput;
+    WorldOutput rayOutput;
+    __m128 ray;
+    void* aabbCache;
+    void* closestRayHitCollector;
+    void* allRayHitCollector;
+    void* allRayHitTempCollector;
+    bool pickFailed;
+};
+static_assert(sizeof(bhkPickData) == 0xD0, "bhkPickData size");
+
+MagicTarget* MagicCaster::FindTarget(float a_range)
+{
+    NiPoint3 location;
+    location.x = 0.0f;
+    location.y = 0.0f;
+    location.z = 0.0f;
+    TESObjectREFR* casterRef = GetCasterObjectReference(nullptr);
+    if (!casterRef) {
+        casterRef = GetCasterObjectReference(nullptr);
+    }
+    if (NiNode* node = GetMagicNode()) {
+        location.x = node->location.x;
+        location.y = node->location.y;
+        location.z = node->location.z;
+        if (Actor* caster = GetCasterAsActor()) {
+            void** vtable = *reinterpret_cast<void***>(caster);
+            using Fn = void(*)(Actor*, NiPoint3*);
+            reinterpret_cast<Fn>(vtable[0x8B8 / 8])(caster, &location);
+        }
+    } else if (casterRef) {
+        location.x = casterRef->data.location.x;
+        location.y = casterRef->data.location.y;
+        location.z = casterRef->data.location.z;
+    }
+    TESObjectCELL* targetCell;
+    bhkPickData pickData;
+    return ContinueFindPickTarget(true, a_range, location, &targetCell, pickData);
 }

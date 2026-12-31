@@ -1,35 +1,19 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEffectShaderProperty, BSEffectShaderProperty::~BSEffectShaderProperty, BSEffectShaderProperty::unk88, BSEffectShaderProperty::unk98, BSShaderProperty, BSShaderProperty::~BSShaderProperty, BSShaderProperty::lightData, BSShaderPropertyLightData, BSShaderProperty::RenderPassArray, NiColor, BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderProperty::RenderPassArray::Clear: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::pad0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::pad04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unknown0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::unknown04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // BSEffectShaderProperty::unk90, BSShaderProperty::unk08, BSShaderProperty::unk78, RenderPassArray::~RenderPassArray, RenderPassArray::passList, BSShaderPropertyLightData::lights, BSShaderPropertyLightData::unk18, BSShaderPropertyLightData::unk20, block, bytes: GUESS(low); the member at 0x90 is cleared by the render-pass list's Clear, so it is modelled as one
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "BSTArrayHeapAllocator_17cdf0.h"
 
 void operator delete(void* block, std::size_t bytes) noexcept;
-
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

@@ -1,8 +1,9 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x202e50 (unmapped/support/Unit202e50): source copied, names replaced by placeholders.
+// Code origin: written after its twin, the merged 0x202e50 (unmapped/support/Unit202e50), and checked against the pinned image listing; the names are stand-ins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xffc490 Unitffc490::EraseUnorderedffc490
 // CI hash: 0xffc490 ?EraseUnorderedffc490@Unitffc490@@QEAA?AUIteratorffc490@@AEBU2@@Z
+// Adapted bodies: the function and its classes, from unmapped/support/Unit202e50
 #include "Unitffc490.h"
 
 // Destroys the element at a_it, moves the tail element into its slot, and returns the updated iterator.

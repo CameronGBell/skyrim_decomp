@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2877cdbc284e0772c110d19cf54e036c16ec066626f2f915c858091d08455ff.json",
+  "versions": [
+    {
+      "sha256": "a2877cdbc284e0772c110d19cf54e036c16ec066626f2f915c858091d08455ff",
+      "base": null,
+      "added": [
+        "?EvaluateCompactCubic@NiBSplineData_f77110@@QEAAXMPEAMIPEAVNiBSplineBasisData_f77110@@IMM@Z",
+        "?GetCubicBasis@@YAPEAVCubicSplineBasis_f77110@@PEAVNiBSplineBasisData_f77110@@@Z",
+        "?ComputeBasisWeights@CubicSplineBasis_f77110@@QEAAXMAEAH0@Z",
+        "?Expand@Unpacker_156b200@@SAXPEBFIMMPEAMI@Z"
+      ]
+    }
+  ]
+}

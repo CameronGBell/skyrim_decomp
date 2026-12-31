@@ -12,7 +12,7 @@
 // RefrDispatcher, RefrDispatcher::Function5503f0, a_handle, g_refrDispatcher31df410: GUESS(low) STANDIN; RefrDispatcher is declared again for the same reason
 // BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again as a plain number, which is all the callee needs
 // BSPointerHandle::handle, g_playerHandle3230774: GUESS(low)
-// BSFixedString, BSFixedString::data, IUIMessageData, a_menuName, a_type, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSFixedString is declared again without a constructor, the names are only passed on
+// IUIMessageData, a_menuName, a_type, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names are only passed on
 // UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, UI_MESSAGE_TYPE::kHide, UIMessageQueue, UIMessageQueue::AddMessage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); UIMessageQueue is declared again because the merged headers of the class belong to single menus
 // InterfaceStrings, InterfaceStrings::tweenMenu, InterfaceStrings::favoritesMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged header has both names
 // InterfaceStrings::unk000, InterfaceStrings::unk0F8, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low)
@@ -22,12 +22,14 @@
 // BGSSaveLoadManager::IsAutosaveDue: GUESS(low); named as in that header
 // g_prefSetting20bc7d0, SettingT: from bsmain/SettingT_c32f0.h and bsmain/SettingT.h, labelled there
 // g_setting20ac4f8, g_flag3258ab0, g_saveLoadManager3223e60: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bsmain/SettingT_c32f0.h"
+#include "../../bscore/BSFixedString.h"
 
 class PlayerCharacter
 {
@@ -82,11 +84,6 @@ struct RefrDispatcher
     bool Function5503f0(BSPointerHandle* a_handle);  // callee at 0x5503f0
 };
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 // The names of the menus; only the two used here are declared.

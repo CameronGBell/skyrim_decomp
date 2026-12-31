@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x85b510",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft with the fast floating point setting: default entry, search of a free one, append"
+      ],
+      "still_differs": "the default entry is built with a vector load and shuffles, and constants load at other points; about 42% of the instructions",
+      "suspected_cause": "how the entry is constructed or copied",
+      "best_similarity": 58.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

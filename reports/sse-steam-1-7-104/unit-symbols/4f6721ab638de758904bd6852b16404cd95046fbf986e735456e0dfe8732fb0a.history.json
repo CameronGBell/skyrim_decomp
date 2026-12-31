@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f6721ab638de758904bd6852b16404cd95046fbf986e735456e0dfe8732fb0a.json",
+  "versions": [
+    {
+      "sha256": "4f6721ab638de758904bd6852b16404cd95046fbf986e735456e0dfe8732fb0a",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function1578ad0@BSEffectShader@@QEAAXPEAVNiAlphaProperty@@PEAVBSShaderProperty@@_N@Z",
+        "?g_state157a5a0@@3URendererShadowState157a5a0@@A"
+      ]
+    }
+  ]
+}

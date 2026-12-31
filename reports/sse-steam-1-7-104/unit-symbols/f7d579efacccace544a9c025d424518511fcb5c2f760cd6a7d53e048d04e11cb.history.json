@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7d579efacccace544a9c025d424518511fcb5c2f760cd6a7d53e048d04e11cb.json",
+  "versions": [
+    {
+      "sha256": "f7d579efacccace544a9c025d424518511fcb5c2f760cd6a7d53e048d04e11cb",
+      "base": null,
+      "added": [
+        "?Function57d090@@YAXI_KI@Z",
+        "?g_array3204da0@@3V?$BSTArray@URequest57d090@@VBSTArrayHeapAllocator@@@@A",
+        "?g_array3204db8@@3V?$BSTArray@_NVBSTArrayHeapAllocator@@@@A",
+        "?GetProcessUtility@BSWin32SystemUtility@@SAPEAV1@XZ",
+        "?g_flag3204d0c@@3_NA",
+        "?g_string3204d70@@3V?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@A",
+        "??_C@_00CNPNBAHC@@",
+        "?g_string3204d60@@3V?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@A",
+        "?Function57c360@@YA_NPEBD0@Z",
+        "??_7?$_Func_impl_no_alloc@P6AXPEAXI@ZXPEAXI@std@@6B@",
+        "?Function57c510@@YAXPEAXI@Z",
+        "?Function60f560@@YAXV?$function@$$A6AXPEAXI@Z@std@@PEAX@Z",
+        "?g_callback3204dd0@@3P6AXI@ZEA",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?Function992430@Owner992430@@SA_NH@Z",
+        "?Function57c1b0@@YAXI@Z",
+        "?Function57bcb0@LoginMenu@@SAXI@Z"
+      ]
+    }
+  ]
+}

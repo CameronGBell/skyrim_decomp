@@ -11,6 +11,7 @@
 // D3D_FEATURE_LEVEL, D3D_FEATURE_LEVEL_9_1, D3D_FEATURE_LEVEL_9_3, D3D_FEATURE_LEVEL_10_0, D3D_FEATURE_LEVEL_10_1, D3D_FEATURE_LEVEL_11_0: GUESS(low) STANDIN; spelled as the platform headers spell them
 // D3D11_BLEND_DESC, D3D11_DEPTH_STENCIL_DESC, D3D11_RASTERIZER_DESC, D3D11_SAMPLER_DESC, D3D11_SHADER_RESOURCE_VIEW_DESC, D3D11_SUBRESOURCE_DATA, D3D11_TEXTURE1D_DESC, D3D11_TEXTURE2D_DESC, D3D11_TEXTURE3D_DESC, ID3D11BlendState, ID3D11DepthStencilState, ID3D11RasterizerState, ID3D11Resource, ID3D11SamplerState, ID3D11ShaderResourceView, ID3D11Texture1D, ID3D11Texture2D, ID3D11Texture3D: GUESS(low) STANDIN; spelled as the platform headers spell them
 // pDesc, pInitialData, ppTexture1D, ppTexture2D, ppTexture3D, pResource, ppSRView, pBlendStateDesc, ppBlendState, pDepthStencilDesc, ppDepthStencilState, pRasterizerDesc, ppRasterizerState, pSamplerDesc, ppSamplerState, Format, pFormatSupport: GUESS(low) STANDIN; spelled as the platform headers spell them
+// ID3D11ClassLinkage, ID3D11ComputeShader, pShaderBytecode, BytecodeLength, pClassLinkage, ppComputeShader: GUESS(low) STANDIN; spelled as the platform headers spell them
 // HANDLE, LPCVOID, LPCWSTR, LARGE_INTEGER, LowPart, HighPart, QuadPart, FILE_STANDARD_INFO, AllocationSize, EndOfFile, NumberOfLinks, DeletePending, Directory: GUESS(low) STANDIN; spelled as the platform headers spell them
 // CreateFileW, GetFileInformationByHandleEx, ReadFile, WriteFile, SetFilePointerEx, CloseHandle, GetLastError: GUESS(low) STANDIN; spelled as the platform headers spell them
 // GENERIC_READ, GENERIC_WRITE, FILE_SHARE_READ, CREATE_ALWAYS, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, FILE_BEGIN, FileStandardInfo, INVALID_HANDLE_VALUE: GUESS(low) STANDIN; spelled as the platform headers spell them
@@ -239,6 +240,8 @@ struct D3D11_TEXTURE1D_DESC;
 struct D3D11_TEXTURE2D_DESC;
 struct D3D11_TEXTURE3D_DESC;
 struct ID3D11BlendState;
+struct ID3D11ClassLinkage;
+struct ID3D11ComputeShader;
 struct ID3D11DepthStencilState;
 struct ID3D11RasterizerState;
 struct ID3D11Resource;
@@ -269,7 +272,7 @@ struct ID3D11Device
     virtual void CreatePixelShader() = 0;
     virtual void CreateHullShader() = 0;
     virtual void CreateDomainShader() = 0;
-    virtual void CreateComputeShader() = 0;
+    virtual HRESULT CreateComputeShader(const void* pShaderBytecode, std::uint64_t BytecodeLength, ID3D11ClassLinkage* pClassLinkage, ID3D11ComputeShader** ppComputeShader) = 0;  // 18
     virtual void CreateClassLinkage() = 0;
     virtual HRESULT CreateBlendState(const D3D11_BLEND_DESC* pBlendStateDesc, ID3D11BlendState** ppBlendState) = 0;  // 20
     virtual HRESULT CreateDepthStencilState(const D3D11_DEPTH_STENCIL_DESC* pDepthStencilDesc, ID3D11DepthStencilState** ppDepthStencilState) = 0;  // 21

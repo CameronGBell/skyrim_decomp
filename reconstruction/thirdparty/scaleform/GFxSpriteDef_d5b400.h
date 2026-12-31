@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// Source exposure: mixed (the pinned image listing; community headers and CrashLogger PDB names through GHashSetBase_d5aa30.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // GFxSpriteDef_d5b400: STANDIN EXE_RTTI; a partial view of the class the image's type descriptor names
-// GlobalHeap_d5b400, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Free, g_globalHeap_3275ae0, SpriteBase_d5b400, TagList_e03140, DestroyTags, FrameLabels_d5aa30, FrameArray_d5b400, a_ptr: GUESS(low) STANDIN
-// unk08, unk20, labels, unk30, unk34, frames, unk50, unk58, tags, count, unk0C, table, data, size, capacity, i: GUESS(low)
+// GlobalHeap_d5b400, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Free, g_globalHeap_3275ae0, SpriteBase_d5b400, TagList_e03140, DestroyTags, FrameArray_d5b400, a_ptr: GUESS(low) STANDIN
+// HashTypes_d59ac0, Table: from thirdparty/scaleform/HashTypes_d59ac0.h, labelled there
+// unk08, unk20, labels, unk30, unk34, frames, unk50, unk58, tags, count, unk0C, data, size, capacity, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "GHashSetBase_d5aa30.h"
 
 // The library's global heap; slot 12 releases a block.
 struct GlobalHeap_d5b400
@@ -50,14 +53,6 @@ struct TagList_e03140
     std::uint32_t unk0C;   // 0C
 };
 
-// The frame label table; its destructor releases the entries.
-struct FrameLabels_d5aa30
-{
-    ~FrameLabels_d5aa30();  // callee at 0xd5aa30
-
-    void* table;  // 00
-};
-
 // The per-frame tag lists; the buffer goes back to the global heap.
 struct FrameArray_d5b400
 {
@@ -71,14 +66,14 @@ struct FrameArray_d5b400
 class GFxSpriteDef_d5b400 : public SpriteBase_d5b400
 {
 public:
-    virtual ~GFxSpriteDef_d5b400() override;
+    virtual ~GFxSpriteDef_d5b400() override;  // 00, compared: 0xd5ae80
 
-    void* unk20;                // 20
-    FrameLabels_d5aa30 labels;  // 28
-    std::int32_t unk30;         // 30
-    std::int32_t unk34;         // 34
-    FrameArray_d5b400 frames;   // 38
-    void* unk50;                // 50
-    std::uint8_t unk58[0x8];    // 58
+    void* unk20;                     // 20
+    HashTypes_d59ac0::Table labels;  // 28, the frames by their labels
+    std::int32_t unk30;              // 30
+    std::int32_t unk34;              // 34
+    FrameArray_d5b400 frames;        // 38
+    void* unk50;                     // 50
+    std::uint8_t unk58[0x8];         // 58
 };
 static_assert(sizeof(GFxSpriteDef_d5b400) == 0x60, "the size the deleting destructor frees");

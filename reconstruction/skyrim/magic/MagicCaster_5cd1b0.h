@@ -5,9 +5,12 @@
 // StartChargeImpl, StartCastImpl, SelectSpellImpl, PrepareSound, AdjustActiveEffect, GetMagicCaster, GetCastingType, GetSpellType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CastingType, SpellType, CastingSource, SoundID, kCharge, kConcentration, kVoicePower, State, kUnk02, kUnk04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, FunctionSlot declarations, Function declarations, padding, ActorHandle, CastingSounds: STANDIN GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::AsReference2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class ActiveEffect;
 class MagicCaster;
@@ -20,75 +23,6 @@ namespace MagicSystem
     enum class CastingSource : std::int32_t;
     enum class SoundID : std::int32_t { kCharge = 1 };
 }
-
-// TESForm, AsReference2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void FunctionSlot01();
-    virtual void FunctionSlot02();
-    virtual void FunctionSlot03();
-    virtual void FunctionSlot04();
-    virtual void FunctionSlot05();
-    virtual void FunctionSlot06();
-    virtual void FunctionSlot07();
-    virtual void FunctionSlot08();
-    virtual void FunctionSlot09();
-    virtual void FunctionSlot0A();
-    virtual void FunctionSlot0B();
-    virtual void FunctionSlot0C();
-    virtual void FunctionSlot0D();
-    virtual void FunctionSlot0E();
-    virtual void FunctionSlot0F();
-    virtual void FunctionSlot10();
-    virtual void FunctionSlot11();
-    virtual void FunctionSlot12();
-    virtual void FunctionSlot13();
-    virtual void FunctionSlot14();
-    virtual void FunctionSlot15();
-    virtual void FunctionSlot16();
-    virtual void FunctionSlot17();
-    virtual void FunctionSlot18();
-    virtual void FunctionSlot19();
-    virtual void FunctionSlot1A();
-    virtual void FunctionSlot1B();
-    virtual void FunctionSlot1C();
-    virtual void FunctionSlot1D();
-    virtual void FunctionSlot1E();
-    virtual void FunctionSlot1F();
-    virtual void FunctionSlot20();
-    virtual void FunctionSlot21();
-    virtual void FunctionSlot22();
-    virtual void FunctionSlot23();
-    virtual void FunctionSlot24();
-    virtual void FunctionSlot25();
-    virtual void FunctionSlot26();
-    virtual void FunctionSlot27();
-    virtual void FunctionSlot28();
-    virtual void FunctionSlot29();
-    virtual void FunctionSlot2A();
-    virtual void FunctionSlot2B();
-    virtual const TESObjectREFR* AsReference2() const;
-    virtual void FunctionSlot2D();
-    virtual void FunctionSlot2E();
-    virtual void FunctionSlot2F();
-    virtual void FunctionSlot30();
-    virtual void FunctionSlot31();
-    virtual void FunctionSlot32();
-    virtual void FunctionSlot33();
-    virtual void FunctionSlot34();
-    virtual void FunctionSlot35();
-    virtual void FunctionSlot36();
-    virtual void FunctionSlot37();
-    virtual void FunctionSlot38();
-    virtual void FunctionSlot39();
-    virtual void FunctionSlot3A();
-
-private:
-    std::uint8_t padding08[0x18];
-};
-static_assert(sizeof(TESForm) == 0x20, "form prefix size");
 
 class BSHandleRefObject
 {

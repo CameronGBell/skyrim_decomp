@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/03e4fb742def4a799289915c36fb0cd49655380b1d7b5a5ac3bf568d6f0a6f89.json",
+  "versions": [
+    {
+      "sha256": "03e4fb742def4a799289915c36fb0cd49655380b1d7b5a5ac3bf568d6f0a6f89",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@BGSProcedureUseMagicExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z",
+        "?Get449860@LocationFactories@@SAPEAV1@XZ",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A",
+        "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z",
+        "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z",
+        "??_R0?AVMagicItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?LoadReferenceHandle17a940@@YA_NPEAVBGSLoadGameBuffer@@PEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?LookupFormById@TESForm@@SAPEAV1@I@Z"
+      ]
+    }
+  ]
+}

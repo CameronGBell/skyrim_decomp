@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling-build symbol names; CrashLogger PDB names and layouts; the sibling decompilation; CommonLibSSE-NG declarations through hkArray.h).
+// Source exposure: mixed (the pinned image listing; the 2013 sibling symbol map; CrashLogger PDB names and layouts; the sibling decompilation; CommonLibSSE-NG declarations through hkArray.h).
 // Code origin: the body follows the sibling's removeToiEventsOfEntity; layouts from the CrashLogger PDB and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpContinuousSimulation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view, the simulation base is left as padding
@@ -7,6 +7,7 @@
 // hkpToiEvent, entities, contactMgr, contactPointProperties, toiEvents, removeToi, removeAtAndCopyLast, kMotionFixed, a_entity, a_island, a_properties, a_index: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp:3064
 // body (removeToiEventsOfEntity and its copy helper): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// RemoveToiEvents, a_entities, a_count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -61,6 +62,7 @@ class hkpContinuousSimulation
 {
 public:
     void removeToiEventsOfEntity(hkpEntity* a_entity);  // compared: 0x10d5f40
+    void RemoveToiEvents(hkpEntity* const* a_entities, int a_count);
 
     std::uint8_t         unk00[0x40];  // 00
     hkArray<hkpToiEvent> toiEvents;    // 40

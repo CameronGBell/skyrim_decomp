@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14224b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "15 forms: named result of the send call, callback holders, payload order, free helper"
+      ],
+      "still_differs": "the registers of the object and of the locked pointer; one stored constant",
+      "suspected_cause": "unknown",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

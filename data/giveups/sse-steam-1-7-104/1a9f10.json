@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a9f10",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the body of the merged 0x1a9df0 with a message for each room"
+      ],
+      "still_differs": "the target has an exception frame; about 55% of the instructions",
+      "suspected_cause": "a local object with a destructor that is not known",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

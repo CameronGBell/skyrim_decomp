@@ -10,6 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "AutoMemContext_9e3870.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -22,26 +23,6 @@ public:
 extern MemoryManager g_memoryManager;
 extern std::int32_t  g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) :
-        previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
 
 class BSTriShape
 {

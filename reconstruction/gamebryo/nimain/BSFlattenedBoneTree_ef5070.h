@@ -6,11 +6,12 @@
 // BoneEntry::unk68: GUESS(low); the PDB fields between world and nodeName, which the compared code does not touch
 // NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMatrix3, NiMatrix3::entry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no initializing constructor here, the compared constructor leaves the rotation unset
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); destructor declared only, body out of unit
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 struct NiPoint3
 {
@@ -33,13 +34,6 @@ public:
     float     scale;      // 30
 };
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
-
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* _data{ nullptr };  // 00
-};
 
 struct BoneEntry
 {

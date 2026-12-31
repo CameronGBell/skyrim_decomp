@@ -1,32 +1,27 @@
 // Code origin: original; the listing and community declarations only
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names; sibling source lines named by the origin check, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
-// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Adapted bodies: none declared. tools/check_origin.py reports the short helpers of the Sibling source lines as similar to those lines.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
+// TESForm, FormType, TESDataHandler, ExtraDataList, DoorTeleportData, InventoryChanges, TESContainer, ContainerObject, TESBoundObject, IsMarker, BSHandleRefObject: declared and labelled in the included forms/TESForm.h, forms/TESDataHandler_1e6010.h, forms/ExtraDataList_1e1fd0.h (InventoryChanges only declared there; its model is inventory/InventoryChanges.h), forms/TESContainer.h (TESBoundObject and IsMarker too) and BSHandleRefObject.h
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_6_o2.cpp:703 resembles TESObjectREFR::As, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
+
+#include "../forms/TESForm.h"
+#include "../forms/ExtraDataList_1e1fd0.h"
+#include "../forms/TESContainer.h"
+#include "../refs/BSHandleRefObject.h"
 
 class BGSLocation;
 class TESObjectREFR;
-// DoorTeleportData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here, only a pointer to it is returned.
-struct DoorTeleportData;
-
-// FormType FormType::Light FormType::Container FormType::Static FormType::StaticCollection FormType::Tree FormType::Flora FormType::Furniture FormType::NPC FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here.
-enum class FormType : std::uint8_t {
-    Container        = 0x1C,
-    Light            = 0x1F,
-    Static           = 0x22,
-    StaticCollection = 0x23,
-    Tree             = 0x26,
-    Flora            = 0x27,
-    Furniture        = 0x28,
-    NPC            = 0x2B,
-    ActorCharacter = 0x3E,
-};
 
 // NiPoint3, NiMatrix3, NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct NiPoint3 {
@@ -48,96 +43,7 @@ struct NiTransform {
     float     scale;      // 30
 };
 
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class TESForm {
-public:
-    virtual ~TESForm();  // 00
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-
-    void*         sourceFiles;       // 08
-    std::uint32_t formFlags;         // 10
-    std::uint32_t formID;            // 14
-    std::uint16_t inGameFormFlags;   // 18
-    FormType      formType;          // 1A
-    std::uint8_t  pad1B[5];          // 1B
-
-    // TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
-    const char* GetFormName() const;
-};
-
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object a
-// reference points at.
-class TESBoundObject : public TESForm {
-public:
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
-    virtual void Unk_40();
-    virtual void Unk_41();
-    // IsMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it on TESObject at slot 0x42.
-    virtual bool IsMarker();
-};
-
-// TESBoundAnimObject, TESActorBaseData, TESContainer, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
+// TESBoundAnimObject, TESActorBaseData, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
 // the base-class order and sizes that put TESContainer at 0x30 in a container and 0x88 in an NPC.
 class TESBoundAnimObject : public TESBoundObject {
 public:
@@ -148,11 +54,6 @@ class TESActorBaseData {
 public:
     virtual ~TESActorBaseData();
     std::uint8_t unk08[0x50];  // 08
-};
-
-class TESContainer {
-public:
-    virtual ~TESContainer();
 };
 
 class TESObjectCONT :
@@ -170,23 +71,6 @@ class TESNPC :
 public:
     // TESNPC::GetScale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x3c65c0 (id 24763), declared as the TESNPC unit declares it
     float GetScale();
-};
-
-// TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler::singleton: GUESS; global pointer at RVA 0x219ded8, which NG reads through TESDataHandler::GetSingleton (RE::Offset::TESDataHandler::Singleton).
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783), declared as the TESForm unit declares it
-class TESDataHandler {
-public:
-    static TESDataHandler* singleton;
-
-    bool IsTemporaryFormID(std::uint32_t a_formID);
-};
-
-// InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::HasQuestItem: GUESS(medium); the callee at RVA 0x234c20 answers for the whole inventory.
-class InventoryChanges {
-public:
-    bool HasQuestItem();
 };
 
 // TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -218,29 +102,6 @@ struct LoadedRefData {
     NiAVObject*  data3D;  // 68
 };
 
-// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class ExtraDataList {
-public:
-    // GetExtraLocation: GUESS(low); the callee at RVA 0x16a1f0 reads a location from the list.
-    BGSLocation* GetExtraLocation() const;
-
-    // ExtraDataList::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1644b0 (id 11688); the result type is a stand-in for NG's DoorTeleportData.
-    DoorTeleportData* GetTeleportData() const;
-
-    // ExtraDataList::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x164c20 (id 11717), taking the same argument as TESObjectREFR::GetInventoryChanges.
-    InventoryChanges* GetInventoryChanges(FormType a_type) const;
-
-    // Unk15eb00, Unk166af0: GUESS(low); the callees at RVA 0x15eb00 and 0x166af0, declared, not defined here.
-    void Unk15eb00(TESObjectREFR* a_ref);
-    void* Unk166af0() const;
-
-    // Function16c9f0, Function16cb90: GUESS(low); per-light extra data, the callees at RVA 0x16c9f0 and 0x16cb90.
-    void Function16c9f0();
-    bool Function16cb90() const;
-
-    std::uint8_t unk00[0x28];
-};
-
 // BGSEncounterZone: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 class BGSEncounterZone {
 public:
@@ -251,15 +112,8 @@ public:
     std::uint16_t GetLevel() const;
 };
 
-// BSHandleRefObject, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases of TESObjectREFR, only their sizes matter here.
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base of TESObjectREFR, only its size matters here.
 // BSAnimationGraphEventSink: STANDIN GUESS; stands in for NG's BSTEventSink<BSAnimationGraphEvent> base at 0x30, only its size matters.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
 class BSAnimationGraphEventSink {
 public:
     virtual ~BSAnimationGraphEventSink();
@@ -386,7 +240,7 @@ public:
     virtual void Unk_87();
     virtual void Unk_88();
     virtual void Unk_89();
-    virtual void Unk_8A();
+    virtual void Unk_8A(bool a_arg);  // 8A
     virtual void Unk_8B();
     virtual void Unk_8C();
     virtual void Unk_8D();
@@ -444,11 +298,18 @@ public:
     // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the world space of the parent cell, null for interiors.
     TESWorldSpace* GetWorldSpace() const;
 
+    // Function2f3d30: GUESS(low); the callee at RVA 0x2f3d30, named as the merged unit refs/TESObjectREFR_2f3d30 names it; guess: the
+    // world space of an exterior reference, otherwise its cell.
+    TESForm* Function2f3d30() const;
+
     // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; the callee at RVA 0x22b2c0 (id 16039). NG
     // declares its own GetInventoryChanges without this parameter: HasQuestObject leaves the base
     // object's form type in the second argument register, and the allocation only matches when it
     // is passed, so it is declared as a parameter.
     InventoryChanges* GetInventoryChanges(FormType a_baseType) const;
+    // TESObjectREFR::GetInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same callee at RVA 0x22b2c0, declared
+    // as NG declares it, without parameters, for the callers that name no form type. One callee has one signature, so which of the two is right is open.
+    InventoryChanges* GetInventoryChanges() const;
 
     // GetAllowPromoteToPersistent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RVA 0x2e4f80. Not virtual here: no vtable slot is known for it, and a new virtual would move the slots after it.
     bool GetAllowPromoteToPersistent() const;
@@ -471,6 +332,8 @@ public:
     TESObjectCELL* parentCell;   // 60
     LoadedRefData* loadedData;   // 68
     ExtraDataList  extraList;    // 70
+    // unk90: GUESS(low); the eight bytes between the list and the scale, not used by the compared functions
+    std::uint64_t  unk90;        // 90
     std::uint16_t  refScale;     // 98
 
     // As: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the checked downcast on references.
@@ -487,13 +350,56 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+
+    void Function2f1e50(TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace);  // callee at 0x2f1e50
+    void Function17fcd0(bool a_first, bool a_second);                         // callee at 0x17fcd0
+    void Function2f0ef0(const NiPoint3* a_position);                          // callee at 0x2f0ef0
+    void Function2dfbd0(void* a_first, void* a_second);                       // callee at 0x2dfbd0
 };
 
+class ActorProcess;
+
+// Unk_8A, Unk_98 to Unk_AB, unkA0, Function2f1e50, Function17fcd0, Function2f0ef0, Function2dfbd0, Function693200, Function691a40, Function67f510, Function678a50, a_arg, a_cell, a_worldSpace, a_position, a_first, a_second, a_state, a_target: GUESS(low); slot numbers and places read from the pinned image
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); the name bsscript/Actor_6acb10.h uses
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.
 class Actor : public TESObjectREFR {
 public:
     static constexpr FormType FORMTYPE = FormType::ActorCharacter;
+
+    virtual void Unk_98();            // 98
+    virtual bool Unk_99(bool a_arg);  // 99
+    virtual void Unk_9A();  // 9A
+    virtual void Unk_9B();  // 9B
+    virtual void Unk_9C();  // 9C
+    virtual void Unk_9D();  // 9D
+    virtual void Unk_9E();  // 9E
+    virtual void Unk_9F();  // 9F
+    virtual void Unk_A0();  // A0
+    virtual void Unk_A1();  // A1
+    virtual void Unk_A2();  // A2
+    virtual void Unk_A3();  // A3
+    virtual void Unk_A4();  // A4
+    virtual void Unk_A5();  // A5
+    virtual void Unk_A6();  // A6
+    virtual void Unk_A7();  // A7
+    virtual void Unk_A8();  // A8
+    virtual void Unk_A9(const NiPoint3* a_position, bool a_arg);  // A9
+    virtual void Unk_AA();  // AA
+    virtual void Unk_AB(bool a_first, bool a_second);  // AB
+
+    void Function693200(std::uint32_t a_state);     // callee at 0x693200
+    void Function691a40();                          // callee at 0x691a40
+    void Function67f510(TESObjectREFR* a_target);  // callee at 0x67f510
+    void Function678a50(std::int32_t a_arg);        // callee at 0x678a50
+
+    std::uint8_t  unkA0[0x58];     // A0
+    ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
+static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 template <class T>
 const T* TESObjectREFR::As() const

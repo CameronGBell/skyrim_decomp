@@ -1,12 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character::Function6ca060, Character::Function6c9fa0, Character::Unk_6F, NiAVObject, NiPoint3, NiPoint3::Function2b6540, g_331c458, AIProcess, AIProcess::Function6f66f0, unk08: STANDIN GUESS(low)
+// Character::Function6ca060, Character::Function6c9fa0, Character::Unk_6F, NiPoint3, NiPoint3::Function2b6540, g_331c458, AIProcess, AIProcess::Function6f66f0, unk08: STANDIN GUESS(low)
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiAVObject.h
 // Character::currentProcess, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/NiAVObject.h"
 
 struct NiPoint3
 {
@@ -18,12 +20,6 @@ struct NiPoint3
 };
 
 extern NiPoint3 g_331c458;
-
-class NiAVObject
-{
-public:
-    virtual void Unk_00();  // 00
-};
 
 class AIProcess
 {

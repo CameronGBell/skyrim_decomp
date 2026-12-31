@@ -20,7 +20,26 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/5f0a50.cpp"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the unchanged public draft and community noexcept constructor forms",
+        "plain and noexcept lookup wrappers, lambdas, and a noexcept lookup constructor in a local multi-variant compile",
+        "one 113-candidate permuter run"
+      ],
+      "still_differs": "a small code-size difference remains in the handle-lookup cleanup region; the exception metadata also differs",
+      "suspected_cause": "the source lifetime or lookup helper boundary remains unidentified",
+      "best_similarity": 99.18,
+      "similarity_basis": "aligned matching bytes in the cleaned reconstruction compare (unverified)",
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/5f0a50.cpp"
       }
     }

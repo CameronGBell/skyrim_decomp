@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10bdd0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a release of a count followed by the virtual call"
+      ],
+      "still_differs": "the target compares the table pointer with a known table before the call; about 54% of the instructions",
+      "suspected_cause": "a call resolved with profile data",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

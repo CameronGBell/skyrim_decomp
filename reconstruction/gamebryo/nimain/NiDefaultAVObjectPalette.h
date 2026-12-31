@@ -40,6 +40,7 @@ class bhkNiCollisionObject;
 class bhkRigidBody;
 
 class NiAVObject;
+class NiDefaultAVObjectPalette;
 
 // BSFixedString: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // _data: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -136,6 +137,11 @@ public:
     PaletteEntry* next;  // 10
 };
 static_assert(sizeof(PaletteEntry) == 0x18, "PaletteEntry size");
+
+// Calleef00b30, Calleeeb1100, Calleeeff550: GUESS(low); declared only, roles not identified
+void Calleef00b30(PaletteEntry* a_entry, NiAVObject** a_value);                // callee at 0xf00b30
+void Calleeeb1100(PaletteEntry* a_entry);                                      // callee at 0xeb1100
+void Calleeeff550(NiAVObject* a_scene, NiDefaultAVObjectPalette* a_palette);  // callee at 0xeff550
 
 class PaletteTable
 {

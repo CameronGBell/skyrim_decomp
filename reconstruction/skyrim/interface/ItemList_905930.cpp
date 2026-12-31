@@ -1,8 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; sibling source f4_decomp, only named by the origin check).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x905930 ItemList::Update_Impl
+// CI hash: 0x905930 ?Update_Impl@ItemList@@QEAAXPEAUTESObjectREFR@@@Z
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141390000_7_f4.cpp:1102 resembles AllocContextScope::AllocContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "ItemList_905930.h"
 
 namespace

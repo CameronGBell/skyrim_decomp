@@ -1,15 +1,17 @@
 // Source exposure: mixed (local pinned-image analysis and labelled declarations).
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiAVObject, NiObject, NiRefObject, NiCloningProcess, AutoMemContext, CreateClone, CopyMembers, worldToCam, viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust, NiFrustum, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCamera, NiAVObject, NiCloningProcess, AutoMemContext, CreateClone, CopyMembers, worldToCam, viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust, NiFrustum, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiRect, NiPoint3, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// worldTranslate, MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, g_memoryContext_tls_0x768, refCount: GUESS(low)
+// worldTranslate, MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, g_memoryContext_tls_0x768: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiCloningProcess;
+#include "NiPoint3_fe54f0.h"
+#include "NiObject.h"
 
 class MemoryManager
 {
@@ -21,13 +23,6 @@ extern std::int32_t g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* manager, std::int32_t* guard);
 
 extern __declspec(thread) unsigned int g_memoryContext_tls_0x768;
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct NiFrustum
 {
@@ -52,21 +47,7 @@ struct NiRect
 };
 static_assert(sizeof(NiRect<float>) == 0x10, "NiRect size");
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;  // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& cloning);
-};
 
 class NiAVObject : public NiObject
 {

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x421170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared compound assignments with explicit addition in the two combined modes."
+      ],
+      "still_differs": "Compiled output differs in the mode switch and floating point additions.",
+      "suspected_cause": "The compiler may share the common bonus calculation across modes.",
+      "best_similarity": 46.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

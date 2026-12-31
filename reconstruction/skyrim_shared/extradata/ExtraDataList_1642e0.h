@@ -1,25 +1,19 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraAnimGraphManager, BSAnimationGraphManager: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataType, BSTSmartPointer, _ptr, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraAnimGraphManager, BSAnimationGraphManager: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList::GetByType, ExtraDataType, BSTSmartPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::CopyAnimGraphManager, ExtraAnimGraphManager::GetAnimGraphManager, recordKind, refCount, unk00, incoming, previous, current, manager, found, holder: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "BSExtraData.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
 {
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
 };
 
 class BSAnimationGraphManager

@@ -2,17 +2,17 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, AIProcess, TESPackage, ExtraDataList, extraList, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function67f5b0, ExtraDataList::lock, BSReadWriteLock, BSExtraData, unk04, TESPackage::Function49c4d0, TESPackage::packFlags, TESPackage::IsBit16Set, TESPackage::IsBit19Set, TESPackage::packType, unk00, unk25, unk90: STANDIN GUESS(low)
+// Character::Function67f5b0, ExtraDataList::lock, BSExtraData, TESPackage::Function49c4d0, TESPackage::packFlags, TESPackage::IsBit16Set, TESPackage::IsBit19Set, TESPackage::packType, unk00, unk25, unk90: STANDIN GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // currentPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UnlockForRead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::procedureType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LockForRead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetPackage: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraDataList::GetExtraDataUnsafe: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESPackage
 {
@@ -39,16 +39,6 @@ public:
     TESPackage*  currentPackage;  // 20
 };
 static_assert(offsetof(AIProcess, currentPackage) == 0x20, "AIProcess::currentPackage offset");
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-};
 
 class BSExtraData;
 

@@ -6,40 +6,27 @@
 // ShaderReferenceEffect, ReferenceEffect, BSTempEffect: EXE_RTTI
 // ShaderReferenceEffect::GetStackableMatch: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect::GetType, BSTempEffect::GetStackableMatch, ReferenceEffect::controller, ReferenceEffect::target, ShaderReferenceEffect::effectData, ShaderReferenceEffect::flags, ShaderReferenceEffect::pushCount, TEMP_EFFECT_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formType, FormType, FormType::ActorCharacter, TESObjectREFR, ObjectRefHandle, Actor, Actor::race, Actor::GetRace, TESRace, TESEffectShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// ObjectRefHandle, TESRace, TESEffectShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEffectShader::kDisableTextureShader: GUESS(low); the counterpart in CommonLibSSE-NG is kDisableTextureShader of EffectShaderData::Flags
 // TESEffectShader::LacksMembraneShader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRace::kAllowMultipleMembraneShadersBit, TESRace::AllowsMultipleMembraneShaders, TESRace::flags, TESEffectShader::flags, TEMP_EFFECT_TYPE::kShaderReferenceEffect, ShaderReferenceEffect::kNonStackableBit, TestBit, ReferencePointer: GUESS(low); the race flag is bit 29, which NG lists as kAllowMultipleMembraneShaders; NG names the effect type kRefShader
 // Slot01 to Slot32, unk08 to unk110: GUESS(low); placeholders for the parts not used here
-// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm, TESForm::formType, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::race, Actor::GetRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSPointerHandle, BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../refs/BSPointerHandleLookup.h"
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ReferencePointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
@@ -62,14 +49,6 @@ public:
 };
 static_assert(offsetof(TESRace, flags) == 0x108, "TESRace::flags offset");
 
-class Actor : public TESObjectREFR
-{
-public:
-    TESRace* GetRace() const { return race; }
-
-    std::uint8_t unk30[0x1C8];  // 30
-    TESRace*     race;          // 1F8
-};
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 
 class TESEffectShader

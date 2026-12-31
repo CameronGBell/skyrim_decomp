@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: follows the merged unmapped/support/FreeFunction_407750 (0x407750); written from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e58840.cpp:562 resembles IsFlagBitSet (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: CC0-1.0
 // FreeFunction406cd0, Owner406cd0, unk00, unk20, unk24, unk28, Function407460, a_owner, a_queue, a_handle: GUESS(low) STANDIN; the owner is not identified, only the members the code uses are named
 // SaveLoadView, unk340, gBGSSaveLoadGame: GUESS(low) STANDIN; the save-load manager pointer, data at 0x3223e18, declared as in the merged skyrim_shared/actors/Character_67d8c0.h, which also declares classes that this unit does not need

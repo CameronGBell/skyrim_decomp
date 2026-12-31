@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb8eaa3052b652c41affaccc37b9c0eb89d66b20deb58fe1624540994d0861b0.json",
+  "versions": [
+    {
+      "sha256": "cb8eaa3052b652c41affaccc37b9c0eb89d66b20deb58fe1624540994d0861b0",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GenerateNodesForSegment@WaterPathPathingNodeGenerator@@UEAA_NAEBUBSFastNavmeshEdgeLocation@@0@Z",
+        "??0?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAA@I@Z",
+        "?fMaxDistanceFromNavmeshMult@@3V?$SettingT@VINISettingCollection@@@@A",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VRaisedEdgeCollector1242a30@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVRaisedEdgeCollector1242a30@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "?InsertAt@?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAA_NIAEBUBSFastNavmeshEdgeLocation@@@Z",
+        "?Add@?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSFastNavmeshEdgeLocation@@@Z",
+        "?Function1243e70@@YA_NAEBV?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@AEAVPathingNodeArray_12418c0@@AEBUNiPoint3@@MM@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1RaisedEdgeCollector1242a30@@QEAA@XZ"
+      ]
+    }
+  ]
+}

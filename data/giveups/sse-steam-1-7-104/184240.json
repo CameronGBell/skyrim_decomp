@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x184240",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "3 forms: an empty test or a plain test in the loop, no null test in the second loop"
+      ],
+      "still_differs": "the test of the list head is not folded, and the item is loaded as 4 bytes, not 8; about 17% of the instructions",
+      "suspected_cause": "item type of the saved list, or the body of the list's add and clear",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

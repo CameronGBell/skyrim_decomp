@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc9c970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft with the fast setting: two blended anchors, two cross products, uneven scaling"
+      ],
+      "still_differs": "numbers kept in the parameter slots, and one register for zero; about 71% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 29.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

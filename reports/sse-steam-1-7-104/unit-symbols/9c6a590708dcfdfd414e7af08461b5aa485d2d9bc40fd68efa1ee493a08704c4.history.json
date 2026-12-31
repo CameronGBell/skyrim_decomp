@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c6a590708dcfdfd414e7af08461b5aa485d2d9bc40fd68efa1ee493a08704c4.json",
+  "versions": [
+    {
+      "sha256": "9c6a590708dcfdfd414e7af08461b5aa485d2d9bc40fd68efa1ee493a08704c4",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__real@3c8efa35",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateCurrentAim@CombatController@@QEAAXXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?Function80a290@CombatAimController@@QEAAIH@Z",
+        "?g_clock324430c@@3MA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_value20a0e80@@3MA",
+        "?Function6ade00@Actor@@QEAAMXZ",
+        "?g_rotationAccelerationMult20a3d78@@3MA",
+        "?g_minRotationSpeed20a3d30@@3MA",
+        "?Function686220@Actor@@QEAAMXZ",
+        "?SetLookingAt@Actor@@QEAAXAEBUNiPoint3@@MMM@Z",
+        "?Function6a6c90@Actor@@QEAAXXZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,18 +1,15 @@
-// Source exposure: binary-analysis (the shape of the compared function in the pinned image).
-// Code origin: original stand-in stamped from matched exemplar 0x275b20 (reconstruction/skyrim_shared/forms/TESObject.cpp); no external declaration or body reused.
-// DtorBaseLeaff183c0, DtorBaseLeaff183c0Base: GUESS(low) STANDIN
+// Source exposure: mixed (the shape of the compared function in the pinned image; CrashLogger PDB names; community declarations through the included header).
+// Code origin: original reconstruction; no external body reused.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// DtorBaseLeaff183c0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the class is NiTriShape there
+// NiTriBasedGeom: declared and labelled in the included header
 #pragma once
 
-class DtorBaseLeaff183c0Base
-{
-public:
-    DtorBaseLeaff183c0Base();
-    virtual ~DtorBaseLeaff183c0Base();
-};
+#include "../../gamebryo/nimain/NiTriBasedGeom.h"
 
-class DtorBaseLeaff183c0 : public DtorBaseLeaff183c0Base
+class DtorBaseLeaff183c0 : public NiTriBasedGeom
 {
 public:
-    DtorBaseLeaff183c0();
-    virtual ~DtorBaseLeaff183c0();  // compared: 0xf183c0
+    ~DtorBaseLeaff183c0() override;  // compared: 0xf183c0
 };
+static_assert(sizeof(DtorBaseLeaff183c0) == 0x138, "NiTriShape size");

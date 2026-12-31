@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x118f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 8 forms: a struct of three floats, orders of the assignments, an array member made of its bases"
+      ],
+      "still_differs": "the stores of four neighbouring fields are grouped in another way; about 6% of the instructions",
+      "suspected_cause": "a float value that is in a register earlier",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

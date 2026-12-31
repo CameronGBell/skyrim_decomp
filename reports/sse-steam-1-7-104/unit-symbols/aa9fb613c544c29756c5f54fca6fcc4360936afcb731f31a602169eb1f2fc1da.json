@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Functiond89860@@YAXAEBUGASFnCall_d89860@@@Z": {
+      "rva": 14194784,
+      "size": 650
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?Arg@GASFnCall_d89860@@QEBAPEBVGASValue_d89860@@I@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "?ToStringImpl@GASValue_d89860@@QEBA?AVASString_d89860@@PEAXH_N@Z": {
+      "rva": 13691600,
+      "size": null
+    },
+    "?GetLength@ASString_d89860@@QEBAIXZ": {
+      "rva": 13673584,
+      "size": null
+    },
+    "?DecodeUTF8_d89860@@YAXPEA_WPEBD_K@Z": {
+      "rva": 13650976,
+      "size": null
+    },
+    "?ReplaceText@DocView_d89860@@QEAA_KPEB_W_K11@Z": {
+      "rva": 15005920,
+      "size": null
+    },
+    "?g_globalHeap_d89860@@3PEAVMemoryHeap_d89860@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?SetCursorPos@EditorKit_d89860@@QEAAX_K_N@Z": {
+      "rva": 15021776,
+      "size": null
+    },
+    "?SetParagraphFormat@DocView_d89860@@QEAAXPEBX_K1@Z": {
+      "rva": 15007232,
+      "size": null
+    },
+    "?SetTextFormat@DocView_d89860@@QEAAXPEBX_K1@Z": {
+      "rva": 15007792,
+      "size": null
+    },
+    "?ReleaseNode@ASStringNode_d89860@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond89860@@YAXAEBUGASFnCall_d89860@@@Z",
+        "rva": "0xd89860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Arg@GASFnCall_d89860@@QEBAPEBVGASValue_d89860@@I@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToStringImpl@GASValue_d89860@@QEBA?AVASString_d89860@@PEAXH_N@Z",
+        "rva": "0xd0ead0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength@ASString_d89860@@QEBAIXZ",
+        "rva": "0xd0a470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DecodeUTF8_d89860@@YAXPEA_WPEBD_K@Z",
+        "rva": "0xd04c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReplaceText@DocView_d89860@@QEAA_KPEB_W_K11@Z",
+        "rva": "0xe4f8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_d89860@@3PEAVMemoryHeap_d89860@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCursorPos@EditorKit_d89860@@QEAAX_K_N@Z",
+        "rva": "0xe536d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetParagraphFormat@DocView_d89860@@QEAAXPEBX_K1@Z",
+        "rva": "0xe4fe00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTextFormat@DocView_d89860@@QEAAXPEBX_K1@Z",
+        "rva": "0xe50030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@ASStringNode_d89860@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

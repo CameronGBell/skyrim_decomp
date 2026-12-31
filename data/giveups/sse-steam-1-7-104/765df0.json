@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x765df0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "placement new with a reference to the member"
+      ],
+      "still_differs": "null check of the upcast at the store and one register spill are missing",
+      "suspected_cause": "another form of the array append",
+      "best_distance": 24.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

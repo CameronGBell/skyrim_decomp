@@ -7,6 +7,8 @@
 // CRC32Calculator, SizeOf64, Function11967a0, ScatterTable11967a0, GetNewEntry: labelled in FreeFunction_11967a0.h
 // ScatterTable_11965d0, KeyValue_11965d0, Pair, Entry_11965d0, FixedString_11965d0, FixedString_11965d0::Copy, value, NoOpPreviousValueFunctor_11965d0, HashOf_11965d0, Entries, Sentinel, TakeFreeEntry: GUESS(low)
 // Key, Value, pNext: SYMBOLS(fo4-pdb) STANDIN
+// BSTranslator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, as in the merged bsscaleform/BSScaleformTranslator_117f070.h
+// BSTranslator::AddTranslation, BSTranslator::unk00, BSTranslator::translations: GUESS(low)
 #pragma once
 
 #include "FreeFunction_11967a0.h"
@@ -75,3 +77,13 @@ struct ScatterTable_11965d0 : public ScatterTable11967a0
     Entry_11965d0* Sentinel() const { return reinterpret_cast<Entry_11965d0*>(pSentinel); }
     Entry_11965d0* TakeFreeEntry() { return reinterpret_cast<Entry_11965d0*>(GetNewEntry(pTable)); }
 };
+
+// The table of loaded translations, from a text's key to the text shown for it.
+struct BSTranslator
+{
+    bool AddTranslation(const FixedString_11965d0& arKey, const FixedString_11965d0& arTranslation);  // compared: 0x1196510
+
+    std::uint64_t unk00;                // 00
+    ScatterTable_11965d0 translations;  // 08
+};
+static_assert(sizeof(BSTranslator) == 0x30, "BSTranslator size");

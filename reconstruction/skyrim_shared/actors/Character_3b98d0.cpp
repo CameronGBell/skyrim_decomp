@@ -3,6 +3,7 @@
 // Code origin: written from the pinned image listing; the array classes follow the merged unit skyrim_shared/actors/Character_3b9a20, and their Add the merged unit bscore/BSTArray_3aa130 (adapted from the sibling cited below).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3b98d0 Character::Function3b98d0
+// CI hash: 0x3b98d0 ?Function3b98d0@Character@@QEAA_NPEBVNameHolder3b98d0@@PEAXI@Z
 // Adapted bodies: Character::Function3b98d0 and the array classes follow the merged unit skyrim_shared/actors/Character_3b9a20; BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #include "Character_3b98d0.h"

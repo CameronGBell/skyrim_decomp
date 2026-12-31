@@ -6,6 +6,7 @@
 // MemoryManager: declared in bscore/MemoryManager.h
 // AppResourceCaching, AppResourceCaching::Manager, BSResource, BSResource::Location: EXE_RTTI; the image has the manager in an unnamed namespace
 // Manager::AddOp, spTask, CacheDrive, CacheDrive::Op, CacheDrive::Task, Task::AddOp, QPathSeparator, NormalizePath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Manager::AddCacheESMOp: GUESS(low)
 // uiFileSize, Path, spAsyncSource, spSource, pSourceLocation, pDestLocation, uiPriority, pCleanFilesList, uiMaximumPacketAlign, uiMaximumBufferSize, bCancel, bInitialCachingCompleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_buffer, a_character, a_cleanFilesList, a_location, a_name, a_object, a_op, a_path, a_priority, a_size: GUESS(low) STANDIN
 // Counted63d100, CountedPointer63d100, IncRef, DecRef, refCount, object, kSeparator, kSlash, character, more, out, path, held, old, unk000, unk10: GUESS(low) STANDIN
@@ -138,6 +139,9 @@ namespace AppResourceCaching
 class Manager
 {
 public:
+    // Queues one master file for the cache drive.
+    void AddCacheESMOp(const char* a_name, BSResource::Location& a_location, std::uint32_t a_priority);  // compared: 0x63cf00
+
     // Queues one file for the cache drive.
     void AddOp(const char* a_name, BSResource::Location& a_location, std::uint32_t a_priority);
 

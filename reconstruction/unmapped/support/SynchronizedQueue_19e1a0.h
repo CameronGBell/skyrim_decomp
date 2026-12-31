@@ -1,5 +1,7 @@
-// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the queue layout follows the merged unit 0x19e980 (unmapped/support/SynchronizedQueue_19e980) and the teardown of the interface table the merged unit 0x19b200 (unmapped/support/HazardTable_19b200).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140510000_6_o2.cpp:408 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_e_f4.cpp:675 resembles NiPointer::operator= (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer, NiPointer::NiPointer, NiPointer::operator=, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // SynchronizedQueue, InterfacedClass: EXE_RTTI STANDIN

@@ -10,7 +10,7 @@
 MovementInterface7d7720* Character::QueryMovementInterface7d7720()
 {
     MovementInterface7d7720* found = nullptr;
-    BSTSmartPointer<MovementControllerNPC> controller = GetMovementControllerRef6a51b0();
+    BSTSmartPointer<MovementControllerNPC> controller = QMovementControllerNPC();
     if (controller.get()) {
         found = controller.get()->QueryInterface7d7720(&g_movementInterfaceId324f0b0);
     }

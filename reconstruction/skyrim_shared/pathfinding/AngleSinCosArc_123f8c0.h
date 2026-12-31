@@ -2,10 +2,13 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_f_f2_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:14
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_e_o2.cpp:462 resembles AngleSinCos::GetQuadrant (CC0-1.0); nothing was adapted from it
 // Adapted bodies: AngleSinCos::operator- and AngleSinCosArc::GetAngleLength follow the cited sibling.
 // AngleSinCos, fCos, fSin, ANGLE_DIRECTION, Counterclockwise, Clockwise: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AngleSinCosArc, GetAngleLength, GetLength, Start, End, Dir: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_twoPi17ed6a0, a_other, a_radius: GUESS(low) STANDIN
+// WithinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name only; its body, operator<= and GetQuadrant follow the pinned image listing)
+// AngleSinCos::operator<=, GetQuadrant, a_angle, quadrant, otherQuadrant, start, end: GUESS(low)
 #pragma once
 
 #include <math.h>
@@ -22,6 +25,31 @@ struct AngleSinCos
         difference.fCos = a_other.fCos * fCos + a_other.fSin * fSin;
         difference.fSin = a_other.fCos * fSin - a_other.fSin * fCos;
         return difference;
+    }
+
+    // The quarter of the circle in which the angle lies, counted from 0 the way the angle grows.
+    int GetQuadrant() const
+    {
+        int quadrant = 0;
+        if (fSin < 0.0f)
+        {
+            quadrant = 3;
+        }
+        if (fCos < 0.0f)
+        {
+            quadrant ^= 1;
+        }
+        return quadrant;
+    }
+
+    // Compares the two as angles from 0 up to a full turn, without working out the angles.
+    bool operator<=(const AngleSinCos& a_other) const
+    {
+        const int quadrant = GetQuadrant();
+        const int otherQuadrant = a_other.GetQuadrant();
+        return quadrant < otherQuadrant ||
+               (quadrant == otherQuadrant &&
+                (((quadrant == 0 || quadrant == 3) && fSin <= a_other.fSin) || ((quadrant == 1 || quadrant == 2) && fSin >= a_other.fSin)));
     }
 
     float fCos;  // 00
@@ -61,6 +89,9 @@ struct AngleSinCosArc
     }
 
     float GetLength(float a_radius) const;
+
+    // Whether an angle lies on the arc.
+    bool WithinRange(const AngleSinCos& a_angle) const;
 
     AngleSinCos     Start;  // 00
     AngleSinCos     End;    // 08

@@ -1,6 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names; a sibling body named below, found by the origin check after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_o2.cpp:135 (similar body: NiPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_f4.cpp:283 (similar body: NiCloningProcess::~NiCloningProcess, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: TestBit, NiPoint3::operator=.
 // TestBit, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
@@ -15,18 +19,20 @@
 // EnableRigidConstraints: GUESS; callee of UpdateRigidConstraints enable path, bound by hint to 0x105c1b0
 // DisableRigidConstraints: GUESS; callee of UpdateRigidConstraints disable path, bound by hint to 0x105c290
 // a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); purpose unknown
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Copy, HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); HasValue returns an int in the image
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer and assignment
+// BSFixedString: declared and labelled in the included bscore/BSFixedString.h
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer, assignment, conversion and member access
+// operator T*: GUESS(low); a plain conversion to the held pointer
+// operator->: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pointer: GUESS(low); NG names the pointer differently
 // NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts from the image
 // operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound by hint to 0x3059a0
 // IsInvalid: GUESS; callee at 0xef5c60 that decides whether the previous world transform needs a refresh, bound by hint
 // NiRTTILink: GUESS; local view of NiRTTI with the parent link at offset 8
-// NiExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque
+// NiExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and the two slots after NiObject's
+// IsStreamable, IsCloneable: CRASHLOGGER_PDB(59818@2026.10.24); named there on the BSFaceGenModelExtraData overrides of slots 25 and 26
 // NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members up to the extra-data array
 // name, controllers, extra, extraDataSize, GetExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the NiObjectNET member copy at 0xeea3e0
 // maxExtraData, unk2C: GUESS(low); the second halfword and padding to sizeof 0x30
 // NiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 25 to 29 and sceneObject
 // sceneObject, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -58,11 +64,16 @@
 // SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::~NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24); out of line at 0xee0890
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetEulerAnglesXYZ, ToEulerAnglesXYZ: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_x, a_y, a_z: GUESS(low)
 // NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
+// NiNode::NiNode (NG declares it as NiNode::Ctor), a_arrBufLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiObject.h"
+#include "../../bscore/BSFixedString.h"
 
 #include <intrin.h>
 #include <cstdint>
@@ -93,14 +104,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 	return ((a_flags >> a_bit) & 1) != 0;
 }
 
-class BSFixedString {
-public:
-	void Copy(const BSFixedString& a_other);
-	std::int32_t HasValue() const;
-
-	const char* _data{ nullptr };  // 00
-};
-
 template <class T>
 class NiPointer {
 public:
@@ -123,6 +126,9 @@ public:
 		return *this;
 	}
 
+	operator T*() const { return pointer; }
+	T* operator->() const { return pointer; }
+
 	T* pointer{ nullptr };  // 00
 };
 
@@ -144,6 +150,9 @@ public:
 
 class NiMatrix3 {
 public:
+	void SetEulerAnglesXYZ(float a_x, float a_y, float a_z);  // external: 0xede280
+	bool ToEulerAnglesXYZ(float& a_x, float& a_y, float& a_z) const;  // external: 0xeddc30
+
 	float entry[3][3];  // 00
 };
 
@@ -175,13 +184,23 @@ extern const NiRTTI NiRTTI_BSFlattenedBoneTree;
 extern const NiRTTI NiRTTI_bhkCollisionObject;
 extern const BSFixedString kBoneMapName;
 
+class NiExtraData : public NiObject {
+public:
+	virtual bool IsStreamable() const;  // 25
+	virtual bool IsCloneable() const;   // 26
+
+	BSFixedString name;  // 10
+};
+static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
+
 class NiObjectNET : public NiObject {
 public:
 	bool RegisterStreamables(NiStream& a_stream) override;       // 1A
+	void CopyMembers(NiObjectNET* a_dest, NiCloningProcess& a_cloning);
 	NiExtraData* GetExtraData(const BSFixedString& a_key) const;
 
 	BSFixedString      name;           // 10
-	NiTimeController*  controllers;    // 18
+	NiPointer<NiTimeController> controllers;  // 18
 	NiExtraData**      extra;          // 20
 	std::uint16_t      extraDataSize;  // 28
 	std::uint16_t      maxExtraData;   // 2A
@@ -202,6 +221,7 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
+	~NiAVObject() override;  // 00
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
 	virtual void UpdateControllers(NiUpdateData& a_data);               // 25
@@ -260,6 +280,8 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class NiNode : public NiAVObject {
 public:
+    explicit NiNode(std::uint16_t a_arrBufLen);
+
     virtual void AttachChild(NiAVObject* a_child, bool a_firstAvailable);  // 35
     virtual void InsertChildAt(std::uint32_t a_index, NiAVObject* a_child);  // 36
     virtual void DetachChild1(NiAVObject* a_child, NiPointer<NiAVObject>& a_out);  // 37

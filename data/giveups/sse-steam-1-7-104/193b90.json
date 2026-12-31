@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x193b90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "used the table slot found through runtime type info",
+        "used a try lock with a bool result",
+        "read the cell and base object again after each call",
+        "tried a scoped try lock guard",
+        "tried unused parameters"
+      ],
+      "still_differs": "Only the frame differs: the target keeps the smart pointer in home slot 4 and leaves slot 3 unused. The candidate is 441 bytes and the target is 455, though the report says the body otherwise matches.",
+      "suspected_cause": "A source form that leaves one home slot unused is unknown.",
+      "best_similarity": 81.76,
+      "similarity_basis": "similar bytes of the best align 372/455",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/193b90.cpp"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "an accessor for the flag"
+      ],
+      "still_differs": "the target has eight more bytes in its frame that nothing uses",
+      "suspected_cause": "a temporary pointer that was optimised away",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

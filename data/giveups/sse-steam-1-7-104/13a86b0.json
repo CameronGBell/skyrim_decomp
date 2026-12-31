@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the same layout as 0x14321a0, which matches that way"
+      ],
+      "still_differs": "nothing in the code; the constructor that makes the compiler write it is missing",
+      "suspected_cause": "that constructor must be reconstructed first",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

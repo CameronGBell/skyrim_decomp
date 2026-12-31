@@ -6,38 +6,7 @@
 // BSSimpleList, m_item, m_pkNext, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
 // Unk317b50Item: GUESS(low); the element type is unknown, only that it is a pointer
 #pragma once
+#include "BSSimpleList_309d30.h"
+
 
 struct Unk317b50Item;
-
-template <class T>
-class BSSimpleList
-{
-public:
-    ~BSSimpleList();
-    void RemoveAll(void (*a_delete)(BSSimpleList*, void*), void* a_data);
-
-    T m_item;                // 00
-    BSSimpleList* m_pkNext;  // 08
-};
-
-template <class T>
-inline void BSSimpleList<T>::RemoveAll(void (*a_delete)(BSSimpleList*, void*), void* a_data)
-{
-    while (m_pkNext) {
-        BSSimpleList* next = m_pkNext->m_pkNext;
-        m_pkNext->m_pkNext = 0;
-        if (a_delete) {
-            a_delete(m_pkNext, a_data);
-        } else {
-            delete m_pkNext;
-        }
-        m_pkNext = next;
-    }
-    m_item = T();
-}
-
-template <class T>
-inline BSSimpleList<T>::~BSSimpleList()
-{
-    RemoveAll(0, 0);
-}

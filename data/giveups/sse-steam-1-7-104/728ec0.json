@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x728ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "accessors, split helpers, every recipe"
+      ],
+      "still_differs": "the original keeps one pointer in two registers; 557 against 564 bytes",
+      "suspected_cause": "an accessor of the process data",
+      "best_similarity": 56.74,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

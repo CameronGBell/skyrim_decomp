@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c9000",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "five forms of the recursive collection of names, with the merged set"
+      ],
+      "still_differs": "the frame, the order of the node creation and the registers; about 54% of the instructions",
+      "suspected_cause": "an inline helper that makes a node",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

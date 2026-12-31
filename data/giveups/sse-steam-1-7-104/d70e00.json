@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd70e00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a flat handler with grouped options, a direct provider argument and parent lookup, plus inline storage accessors."
+      ],
+      "still_differs": "387/454 best. Constructor scheduling and the first access to overflow storage differ.",
+      "suspected_cause": "The shared slot types omit argument indices. The original options and storage accessors remain uncertain.",
+      "best_similarity": 85.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

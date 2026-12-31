@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb26c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an index function that returns minus one, and the search written out",
+        "signed and unsigned counts"
+      ],
+      "still_differs": "one branch tests for zero where the candidate tests for zero or less",
+      "suspected_cause": "The search for the listener is an inlined index function",
+      "best_similarity": 96.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop forms, hkSmallArray::IndexOf"
+      ],
+      "still_differs": "one branch tests for zero or less where the draft tests for zero",
+      "suspected_cause": "the search method of the array",
+      "best_similarity": 96.79,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

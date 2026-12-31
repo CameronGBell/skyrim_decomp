@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:698
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:400
-// Adapted helpers: IncRefCount, DecRefCount, operator=
+// Adapted helpers: IncRefCount, DecRefCount
 #include "NiTriStrips_f19e40.h"
 
 NiTriStrips::NiTriStrips()

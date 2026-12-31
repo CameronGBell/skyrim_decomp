@@ -1,19 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names and the contributor-owned pack).
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
-// NiObject, NiInterpolator, NiAVObject, NiLookAtInterpolator, NiLookAtInterpolator::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, NiQuatTransform, NiQuatTransform::translate, NiQuatTransform::rotate, NiQuatTransform::scale, NiObject::Slot00 to NiObject::Slot1B, NiObject::IsEqual, NiObject::unk08, NiInterpolator::IsEqual, NiInterpolator::unk10, NiLookAtInterpolator::flags, NiLookAtInterpolator::lookAt, NiLookAtInterpolator::unk28, NiLookAtInterpolator::lookAtValue, NiLookAtInterpolator::interpolators, a_object, a_other: GUESS(low)
+// NiInterpolator, NiLookAtInterpolator, NiLookAtInterpolator::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, NiQuatTransform, NiQuatTransform::translate, NiQuatTransform::rotate, NiQuatTransform::scale, NiObject::IsEqual, NiInterpolator::IsEqual, NiInterpolator::unk10, NiLookAtInterpolator::flags, NiLookAtInterpolator::lookAt, NiLookAtInterpolator::unk28, NiLookAtInterpolator::lookAtValue, NiLookAtInterpolator::interpolators, a_object, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiAVObject.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct NiQuaternion
@@ -45,46 +40,7 @@ struct NiQuatTransform
 };
 static_assert(sizeof(NiQuatTransform) == 0x20, "NiQuatTransform size");
 
-class NiObject
-{
-public:
-    virtual void Slot00();                        // 00
-    virtual void Slot01();                        // 01
-    virtual void Slot02();                        // 02
-    virtual void Slot03();                        // 03
-    virtual void Slot04();                        // 04
-    virtual void Slot05();                        // 05
-    virtual void Slot06();                        // 06
-    virtual void Slot07();                        // 07
-    virtual void Slot08();                        // 08
-    virtual void Slot09();                        // 09
-    virtual void Slot0A();                        // 0A
-    virtual void Slot0B();                        // 0B
-    virtual void Slot0C();                        // 0C
-    virtual void Slot0D();                        // 0D
-    virtual void Slot0E();                        // 0E
-    virtual void Slot0F();                        // 0F
-    virtual void Slot10();                        // 10
-    virtual void Slot11();                        // 11
-    virtual void Slot12();                        // 12
-    virtual void Slot13();                        // 13
-    virtual void Slot14();                        // 14
-    virtual void Slot15();                        // 15
-    virtual void Slot16();                        // 16
-    virtual void Slot17();                        // 17
-    virtual void Slot18();                        // 18
-    virtual void Slot19();                        // 19
-    virtual void Slot1A();                        // 1A
-    virtual void Slot1B();                        // 1B
-    virtual bool IsEqual(NiObject* a_object);     // 1C (0xE0)
-
-    std::uint8_t unk08[0x08];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-class NiAVObject : public NiObject
-{
-};
 
 class NiInterpolator : public NiObject
 {

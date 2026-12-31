@@ -9,7 +9,7 @@
 // Adapted bodies: none
 #include "TreeNode1131560.h"
 
-// Copies a node. Both readings of the shared storage are copied, the child numbers first and then the whole value.
+// Copies a node: the box, both readings of the shared storage and the two numbers behind them.
 template <class Index>
 TreeNode1131560<Index>& TreeNode1131560<Index>::operator=(const TreeNode1131560& a_other)
 {

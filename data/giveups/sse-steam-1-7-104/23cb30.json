@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23cb30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms: the container read once or in each branch, the list from the heap function"
+      ],
+      "still_differs": "register order, a missing stack store for the new entry and the loop around the extra list; about 51% of the instructions",
+      "suspected_cause": "probably a guard object is missing",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names, sibling source and symbol map).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x113fef0 hkgpMesh::hkgpMesh
 // CI hash: 0x113fef0 ??0hkgpMesh@@QEAA@XZ
 // Adapted bodies: none.
+#include "bshavok/hkReferencedObject_af3a50.h"
 #include "hkgpMesh_113fef0.h"
 
 // An empty mesh.

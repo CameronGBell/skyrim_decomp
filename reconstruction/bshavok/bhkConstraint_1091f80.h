@@ -6,7 +6,7 @@
 // bhkConstraint::GetEntityA, bhkConstraint::GetEntityB: GUESS(low); as in the merged bshavok/bhkConstraint_10917a0.h, which types the results as wrappers; the offsets read here are those of the Havok object
 // CopyCollisionGroup, kCollisionGroupMask, a_to, a_from, filter, fromFilter, lowHalf: GUESS(low)
 // kConstraintMemoryContext, g_warning1a861a0, g_sourceFile1a86140: GUESS(low)
-// bhkWorld, bhkWorldObject, GetWrapper, AddLateBody: from bshavok/bhkUnaryAction_1090df0.h; hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h; all labelled there
+// MoveToWorld, a_world, bhkWorld, bhkWorldObject, GetWrapper, AddLateBody: from bshavok/bhkUnaryAction_1090df0.h; hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h; all labelled there
 #pragma once
 
 #include "bhkUnaryAction_1090df0.h"
@@ -21,6 +21,8 @@ constexpr std::uint32_t kConstraintMemoryContext = 0x32;
 class bhkConstraint : public bhkSerializable
 {
 public:
+    bool MoveToWorld(bhkWorld* a_world) override;  // 29
+
     virtual void            Slot32();                                  // 32
     virtual void            Slot33(hkpWorldObject* a_entity);          // 33, presumably replaces a body of the constraint
     virtual hkpWorldObject* GetEntityA();                              // 34

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb07090 hkbDampingModifier::hkbDampingModifier
 // CI hash: 0xb07090 ??0hkbDampingModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbDampingModifier_b07090.h"
 
 // Copies another object.

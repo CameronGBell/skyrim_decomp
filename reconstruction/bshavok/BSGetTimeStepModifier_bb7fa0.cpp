@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb7fa0 BSGetTimeStepModifier::BSGetTimeStepModifier
 // CI hash: 0xbb7fa0 ??0BSGetTimeStepModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSGetTimeStepModifier_bb7fa0.h"
 
 // Sets a new object to its starting values.

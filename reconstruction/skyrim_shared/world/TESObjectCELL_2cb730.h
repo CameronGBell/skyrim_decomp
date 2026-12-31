@@ -1,12 +1,16 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESForm, TESFullName, ExtraDataList: EXE_RTTI
-// NiPoint3, x, y, z, fullName, BSSpinLock, _owningThread, _lockCount, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, pad047, extraList, sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESFullName, ExtraDataList: EXE_RTTI
+// NiPoint3, x, y, z, fullName, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, pad047, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // TESObjectCELL::Function2cb730, ExtraDataList::Function1742a0, niPointZero, a_out, a_source, result: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
+#include "../forms/TESForm.h"
 
 class NiPoint3
 {
@@ -29,33 +33,12 @@ public:
     void Function1742a0(NiPoint3& a_out) const;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B;            // 1B
-    std::uint32_t pad1C;            // 1C
-};
-
 class TESFullName
 {
 public:
     virtual ~TESFullName();
 
     const char* fullName;  // 08
-};
-
-class BSSpinLock
-{
-public:
-    volatile std::uint32_t _owningThread;  // 0
-    volatile std::uint32_t _lockCount;     // 4
 };
 
 class TESObjectCELL : public TESForm, public TESFullName

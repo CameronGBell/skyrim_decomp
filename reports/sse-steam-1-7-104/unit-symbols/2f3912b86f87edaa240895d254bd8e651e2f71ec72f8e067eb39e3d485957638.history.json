@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f3912b86f87edaa240895d254bd8e651e2f71ec72f8e067eb39e3d485957638.json",
+  "versions": [
+    {
+      "sha256": "2f3912b86f87edaa240895d254bd8e651e2f71ec72f8e067eb39e3d485957638",
+      "base": null,
+      "added": [
+        "?SeekResource_ecb020@@YA_NPEBUResourceTree_ecb020@@PEAUResourcePath_ecb020@@AEBUID@BSResource@@@Z",
+        "?Less_ed4040@@YA_NAEBUID@BSResource@@0@Z",
+        "?LessEqual_ed4080@@YA_NAEBUID@BSResource@@0@Z"
+      ]
+    }
+  ]
+}

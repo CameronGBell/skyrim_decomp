@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc2b360",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "four drafts of a wrapper with two ways of writing, on stand-in types"
+      ],
+      "still_differs": "the places of the text and of the status on the stack, and the start of the function; about 36% of the instructions",
+      "suspected_cause": "the types of the writer and of the text holder",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the options by value and by reference"
+      ],
+      "still_differs": "the target gives the options to the constructor at 0xc753c0, whose merged declaration takes nothing",
+      "suspected_cause": "the parameters of 0xc753c0",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

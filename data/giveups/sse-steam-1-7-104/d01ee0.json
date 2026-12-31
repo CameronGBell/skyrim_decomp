@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd01ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct writes, a row setter, explicit frustum terms and the shared matrix with zero initialization on two compiler versions."
+      ],
+      "still_differs": "Zeroing the matrix before filling the terms restores more saved float registers but still leaves one fewer than expected.",
+      "suspected_cause": "The order of evaluating the sums and differences appears to affect the lifetimes of the clip planes.",
+      "best_similarity": 21.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

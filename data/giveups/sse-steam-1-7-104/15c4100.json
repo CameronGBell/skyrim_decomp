@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c4100",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the listing was read; no draft was written"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "a call target guessed by whole program optimization, which the recipe does not use",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "ordinary virtual calls",
+        "the called function visible in the unit"
+      ],
+      "still_differs": "the original has a short way for one known override in front of the virtual call",
+      "suspected_cause": "a build that knew which override is the usual one",
+      "best_similarity": 5.6,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

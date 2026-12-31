@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ff270",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "early returns in several places",
+        "inline helpers for the test of the reservation and of the user",
+        "one return in the helper",
+        "a positive test first"
+      ],
+      "still_differs": "all bytes are equal; the exception table has one state more, inside the lock and after the user pointer",
+      "suspected_cause": "an early exit from an inner block that the instructions no longer show",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Lookup of the reserved markers written out before the call of SetMarkerReserved: all code agrees",
+        "A helper that finds or makes the record, called without making: also gives the exception data"
+      ],
+      "still_differs": "One empty exception state near the end. Only a branch that can never run gives it, and it is not offered as source.",
+      "suspected_cause": "guess: a creation step in an inlined helper that the compiler removed",
+      "best_similarity": 100.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a record base, array constructor, handle return by value, owner constructor and a local list reference."
+      ],
+      "still_differs": "The extras pointer and user references have different lifetimes across nested lock scopes.",
+      "suspected_cause": "Inlined handle and reservation lookups may account for the extra spill.",
+      "best_similarity": 44.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

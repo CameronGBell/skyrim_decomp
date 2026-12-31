@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x25a3b0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "a few of the instructions; the cause was not narrowed down",
+      "suspected_cause": "unknown",
+      "best_similarity": 0.94,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 17 forms: loops, early return, swapped sum, locals, pointer walk"
+      ],
+      "still_differs": "the argument is copied before its null test, and one sum has the other operand order; about 6% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared linked list and point types, initialized the cursor before testing the offset, and extracted a corner helper."
+      ],
+      "still_differs": "112/122. Only the order and operand choice for the final vertical sum differ.",
+      "suspected_cause": "The compiler can read the last ordinate before committing the adjacent corner component.",
+      "best_similarity": 91.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a4c00",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one draft: finds or makes a relationship record in a memory context"
+      ],
+      "still_differs": "swapped registers and everything after them; about 53% of the instructions",
+      "suspected_cause": "the hash map lookup is written out in the target",
+      "best_similarity": 47.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

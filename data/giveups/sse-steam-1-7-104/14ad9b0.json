@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14ad9b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct variable visiting and packed user flags, narrow and full-width flag reads, and a separate accessor."
+      ],
+      "still_differs": "Reading packed fields restores the size, but updates of the bit cursor use a conditional move and the collector has different register assignments.",
+      "suspected_cause": "A common visitor that passes flags alongside names may advance the bit iterator in a different scope.",
+      "best_similarity": 83.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

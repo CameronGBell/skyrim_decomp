@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13d230",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a wrapper, an explicit instantiation of reserve, both stack protection settings and instantiating the whole string class."
+      ],
+      "still_differs": "The explicit instantiation has the string growth and shrink paths but saves a different set of registers.",
+      "suspected_cause": "The surrounding compilation unit may affect register choice during allocation and capacity checks.",
+      "best_similarity": 22.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

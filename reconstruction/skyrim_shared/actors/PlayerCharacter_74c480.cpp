@@ -9,7 +9,7 @@ static const float kFullTurn = 6.2831855f;
 
 float PlayerCharacter::Function74c480()
 {
-    float heading = HeadingStep673820(false) + headingOffset;
+    float heading = GetHeading_1405D0740(false) + sitHeadingDelta;
     while (!(heading >= 0.0f)) {
         heading += kFullTurn;
     }

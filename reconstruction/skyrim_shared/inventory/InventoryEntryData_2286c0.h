@@ -1,22 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, ExtraDataList, ExtraDataType, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, ExtraDataList, ExtraDataType, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEntryData::AnyListHasExtra, ExtraDataList::unk00, ExtraDataList::lock, ScopedReadLock, ScopedReadLock::held, BSReadWriteLock::storage: GUESS(low)
+// InventoryEntryData::AnyListHasExtra, ExtraDataList::unk00, ExtraDataList::lock, ScopedReadLock, ScopedReadLock::held: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t storage[0x2];
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 // Holds a read lock for the length of a scope.
 class ScopedReadLock

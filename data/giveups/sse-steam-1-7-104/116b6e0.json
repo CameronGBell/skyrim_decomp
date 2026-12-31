@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116b6e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged MenuManager types",
+        "a local copy of the menu pointer and flag helpers"
+      ],
+      "still_differs": "the menu pointer is loaded again before it is released",
+      "suspected_cause": "The entry is held in a form the compiler keeps in a register to the end",
+      "best_similarity": 66.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Menu flag update with a named previous value and free function and member variants."
+      ],
+      "still_differs": "Registers are exchanged and cleanup reloads a pointer.",
+      "suspected_cause": "The lifetime of the previous flag and menu pointer may affect cleanup.",
+      "best_similarity": 58.87,
+      "similarity_basis": "83 of 141 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

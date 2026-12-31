@@ -7,11 +7,14 @@
 // NotifySaveLoad, g_unk219e588: GUESS(low)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadGame, gBGSSaveLoadGame, IsBusy, flags340, unk80, unk88, unk1E0, unk1E8, form1F0: GUESS(low); the manager view and the offsets are read from the listing
-// BSHandleRefObject, NiRefObject, TESObjectREFR: GUESS(low)
+// TESObjectREFR: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/BSPointerHandle_4792c0.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/BSPointerHandle_4792c0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim_shared/refs/BSPointerHandle_4792c0.h"
 
 // TESForm: only the prefix this unit touches; the form-id test is out of line.
 class TESForm
@@ -24,28 +27,14 @@ public:
     std::uint64_t unk10;  // 10
     std::uint16_t unk18;  // 18
     std::uint8_t formType;        // 1A
-    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1B[4];  // 1B
     std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 static_assert(offsetof(TESForm, formType) == 0x1A, "form type offset");
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unknown0C; // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 class EventSink

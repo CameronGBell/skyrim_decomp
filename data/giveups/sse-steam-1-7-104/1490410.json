@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1490410",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 40 forms of the tests of the type, bodies for the two setters in the same file"
+      ],
+      "still_differs": "the first test of the type differs; the smart pointer destructors vanish only when the bodies of 0x1490830 and 0x1490a30 are visible",
+      "suspected_cause": "those two functions matched first",
+      "best_similarity": 26.14,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

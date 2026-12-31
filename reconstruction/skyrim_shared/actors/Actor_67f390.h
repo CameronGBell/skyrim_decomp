@@ -2,19 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::GetCurrentPackageCoordinate: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ActorProcess, ActorProcess::GetPackageCoordinateHelper, g_defaultPackageCoordinate, Actor::gap00, Actor::currentProcess, Actor::gapFC: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class Actor;

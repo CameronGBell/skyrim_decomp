@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkExtraData: EXE_RTTI
-// NiStream, a_object, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_object, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // GetNumberOfLinkIDs, GetObjectFromLinkID, ObjectReference: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -10,14 +11,7 @@
 
 #include "bscore/BSTArray_3aa130.h"
 #include "gamebryo/nimain/NiBooleanExtraData_f0fd60.h"
-
-// The part of the scene reader that hands out the objects an object was saved with.
-class NiStream
-{
-public:
-    std::uint32_t GetNumberOfLinkIDs();   // callee at 0xee53f0
-    NiObject*     GetObjectFromLinkID();  // callee at 0xee5390
-};
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 // A counted reference to an object of a scene.
 struct ObjectReference

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe1d60",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the merged ProspectiveEventClipAddingFunctor, which gives every byte of the code"
+      ],
+      "still_differs": "a local array that is made and never used, which the project does not accept, and one exception state",
+      "suspected_cause": "a local that was left over",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

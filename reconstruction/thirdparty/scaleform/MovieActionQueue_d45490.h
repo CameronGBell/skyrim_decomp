@@ -9,6 +9,11 @@
 // arguments, queueId, MovieActionQueue, kPriorityCount, Iterator, GetNext, changeCount, queue, action, priority, ActionList, first: GUESS(low)
 // lastAdded, last, AddAction, FreeAction, Clear, lists, freeActions, currentId, freeCount, heap, GFxCharacterWeakProxy, Release: GUESS(low)
 // refCount, GFxCharacterWeakPtr, Get, proxy, kMaxControllers, RunActions, GetFocusedCharacter, actionQueue: GUESS(low)
+// GViewport, bufferWidth, bufferHeight, left, top, width, height, scale, aspectRatio, SetViewport, kNoScale, kShowAll, kExactFit, kNoBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRectF: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// right, bottom, ScaleMode, viewport: GUESS(low)
+// SetNativeCall, a_character, a_function, MovieLevel, level, sprite, levels, levelCount, GetLevelMovie, a_level, kViewportChanged, scaleMode, visibleRect, dirtyFlags, a_source, NotifyStageResize_db1060, UpdateViewport_d54c00: GUESS(low)
+// GetController, kControllerShift, GetFunctionName, SetEvent, a_context: GUESS(low)
 // GFxMovieRoot names only the members that the units use.
 #pragma once
 
@@ -17,7 +22,15 @@
 // What happened to a clip, with the key and the mouse button that belong to it.
 struct GFxEventId
 {
+    static constexpr std::int32_t kControllerShift = 24;
+
     explicit GFxEventId(std::uint32_t a_id) : id(a_id), unk04(0), unk08(0xFF000000), unk0C(0) {}
+
+    // The controller that the event comes from; -1 for none.
+    std::int32_t GetController() const { return static_cast<std::int32_t>(unk08) >> kControllerShift; }
+
+    // The name of the script method that handles the event.
+    GASString GetFunctionName(GASStringContext* a_context) const;  // callee at 0xd27890
 
     std::uint32_t id;     // 00
     std::uint32_t unk04;  // 04
@@ -71,6 +84,24 @@ struct QueuedAction : public GNewOverrideBase
         type = kNone;
         script = nullptr;
         queueId = 0;
+    }
+
+    // Makes the action an event of a character.
+    void SetEvent(GFxASCharacter* a_character, GFxEventId a_event)
+    {
+        type = kEvent;
+        character = a_character;
+        script = nullptr;
+        event = a_event;
+    }
+
+    // Makes the action a call of a C++ function for a character.
+    void SetNativeCall(GFxASCharacter* a_character, NativeFunction a_function)
+    {
+        type = kNativeCall;
+        character = a_character;
+        script = nullptr;
+        nativeFunction = a_function;
     }
 
     QueuedAction*          next;          // 00
@@ -192,13 +223,73 @@ struct GFxFocusGroupDescr
 };
 static_assert(sizeof(GFxFocusGroupDescr) == 0x50, "GFxFocusGroupDescr size");
 
+// The part of the target buffer that shows the movie. Partial view: the scissor box is not named.
+struct GViewport
+{
+    std::int32_t  bufferWidth;   // 00
+    std::int32_t  bufferHeight;  // 04
+    std::int32_t  left;          // 08
+    std::int32_t  top;           // 0C
+    std::int32_t  width;         // 10
+    std::int32_t  height;        // 14
+    std::int32_t  unk18[4];      // 18
+    float         scale;         // 28
+    float         aspectRatio;   // 2C
+    std::uint32_t flags;         // 30
+};
+static_assert(sizeof(GViewport) == 0x34, "GViewport size");
+
+struct GRectF
+{
+    GRectF(const GRectF& a_source) : left(a_source.left), top(a_source.top), right(a_source.right), bottom(a_source.bottom) {}
+
+    float left;    // 00
+    float top;     // 04
+    float right;   // 08
+    float bottom;  // 0C
+};
+
+// The clip that plays at one level of the movie.
+struct MovieLevel
+{
+    std::int32_t    level;   // 00
+    GFxASCharacter* sprite;  // 08
+};
+static_assert(sizeof(MovieLevel) == 0x10, "MovieLevel size");
+
+// Tells the listeners of the Stage object that the size has changed; not compared (0xdb1060).
+void NotifyStageResize_db1060(const GASFnCall& a_call);
+
 // The top of a movie: it owns the levels, the input and the queue of actions.
 class GFxMovieRoot
 {
 public:
     static constexpr std::size_t kMaxControllers = 16;
 
-    void RunActions();  // compared: 0xd46b60
+    static constexpr std::uint32_t kViewportChanged = 1;  // a bit of dirtyFlags
+
+    enum ScaleMode : std::int32_t
+    {
+        kNoScale = 0,
+        kShowAll = 1,
+        kExactFit = 2,
+        kNoBorder = 3
+    };
+
+    void RunActions();                              // compared: 0xd46b60
+    void SetViewport(const GViewport& a_viewport);  // compared: 0xd53280; virtual in the community interface
+    void UpdateViewport_d54c00();                   // works out the visible part again
+
+    // The clip that plays at a level, or null.
+    GFxASCharacter* GetLevelMovie(std::int32_t a_level) const
+    {
+        for (std::uint32_t i = 0; i < levelCount; ++i) {
+            if (levels[i].level == a_level) {
+                return levels[i].sprite;
+            }
+        }
+        return nullptr;
+    }
 
     // The character that has the focus of a controller.
     GPtr<GFxASCharacter> GetFocusedCharacter(std::uint32_t a_controller)
@@ -207,11 +298,22 @@ public:
         return GPtr<GFxASCharacter>(static_cast<GFxASCharacter*>(character.get()));
     }
 
-    void*              unk0000[11];                        // 0000
+    void*              unk0000[8];                         // 0000
+    MovieLevel*        levels;                             // 0040
+    std::size_t        levelCount;                         // 0048
+    void*              unk0050;                            // 0050
     GFxASCharacter*    timeline;                           // 0058
-    void*              unk0060[1174];                      // 0060
+    void*              unk0060[3];                         // 0060
+    GViewport          viewport;                           // 0078
+    std::uint32_t      unk00AC[5];                         // 00AC
+    ScaleMode          scaleMode;                          // 00C0
+    std::uint32_t      unk00C4;                            // 00C4
+    GRectF             visibleRect;                        // 00C8
+    void*              unk00D8[1159];                      // 00D8
     MovieActionQueue   actionQueue;                        // 2510
-    void*              unk25C8[16];                        // 25C8
+    void*              unk25C8[3];                         // 25C8
+    std::uint32_t      dirtyFlags;                         // 25E0
+    void*              unk25E8[12];                        // 25E8
     GFxFocusGroupDescr focusGroups[kMaxControllers];       // 2648
     std::uint32_t      focusGroupCount;                    // 2B48
     std::uint8_t       controllerGroups[kMaxControllers];  // 2B4C

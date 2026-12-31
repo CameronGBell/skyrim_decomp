@@ -3,10 +3,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatTargetSelector, CombatTargetSelector::Function861e80: GUESS(low)
 // Arg636ab0, Arg636ab0::ReadFormID, Arg636ab0::LoadDataEndian, Local17d4b0, Function17d4b0, Function853f90: GUESS(low)
-// TESForm, TESForm::LookupByID, Actor, kNullHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatTargetSelector::unk10, Actor::unk28: GUESS(low); ::unk18, ::unk1C, ::unk20, ::unk24
+// kNullHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatTargetSelector::unk10: GUESS(low); ::unk18, ::unk1C, ::unk20, ::unk24
 // Adapted bodies: none
+// TESForm: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// Actor: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// BSHandleRefObject::refCount: STANDIN GUESS(low); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -16,26 +22,6 @@ struct Arg636ab0
 {
     bool ReadFormID(std::uint32_t& a_formID);
     void LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_count);
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* LookupByID(std::uint32_t a_formID);
-
-    // 08
-    std::uint8_t unknown08[0x18];
-};
-
-class Actor : public TESForm
-{
-public:
-    // 20
-    std::uint8_t unknown20[8];
-    // 28
-    std::uint32_t unk28;
 };
 
 struct Local17d4b0

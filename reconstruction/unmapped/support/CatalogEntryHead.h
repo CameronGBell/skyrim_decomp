@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the declarations of the included headers).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PriceVelocityLimit, PriceVelocityLimit::duration, PriceVelocityLimit::limit, PriceVelocityLimit::seedTime, PriceVelocityLimit::hasSeedTime, PriceVelocityLimit::userRemaining, PriceVelocityLimit::hasUserRemaining, PriceMedia, PriceMedia::mediaID, PriceMedia::tag, PriceMedia::url, MarketplacePrice, MarketplacePrice::priceID, MarketplacePrice::amount, MarketplacePrice::originalAmount, MarketplacePrice::sale, MarketplacePrice::saleType, MarketplacePrice::tag, MarketplacePrice::startTime, MarketplacePrice::endTime, MarketplacePrice::associatedMedia, MarketplacePrice::velocityLimit, MarketplacePrice::currency, MarketplacePrice::hasCurrency, MarketplacePrice::eligibilityEntitlements, MarketplaceData, MarketplaceData::prices, MarketplaceData::purchasedPlatform, MarketplaceData::platform, MarketplaceData::geoRestricted, MarketplaceData::catalogID, MarketplaceData::catalogExternalID, MarketplaceData::catalogItemID, MarketplaceData::catalogItemExternalID, ContentCounts, ContentCounts::unk00, ContentCounts::unk08, ContentCounts::unk10, ContentCounts::unk18, ContentCounts::unk20, ContentCounts::unk28, ContentCounts::unk30, ContentStats, ContentStats::platforms, ContentStats::platform, ContentStats::totals, CatalogEntryHead, CatalogEntryHead::contentID, CatalogEntryHead::unk048, CatalogEntryHead::unk050, CatalogEntryHead::defaultLocale, CatalogEntryHead::supportedLocales, CatalogEntryHead::product, CatalogEntryHead::title, CatalogEntryHead::description, CatalogEntryHead::overview, CatalogEntryHead::contentType, CatalogEntryHead::customData, CatalogEntryHead::authorDisplayName, CatalogEntryHead::authorPrice, CatalogEntryHead::authorBuid, CatalogEntryHead::updatedBuid, CatalogEntryHead::publishedBuid, CatalogEntryHead::hasPublishedBuid, CatalogEntryHead::deletedBuid, CatalogEntryHead::hasDeletedBuid, CatalogEntryHead::createTime, CatalogEntryHead::updateTime, CatalogEntryHead::publishTime, CatalogEntryHead::hasPublishTime, CatalogEntryHead::deleteTime, CatalogEntryHead::hasDeleteTime, CatalogEntryBody, CatalogEntryBody::requiredMods, CatalogEntryBody::requiredDLC, CatalogEntryBody::categories, CatalogEntryBody::hardwarePlatforms, CatalogEntryBody::previewImage, CatalogEntryBody::moderationState, CatalogEntryBody::status, CatalogEntryBody::errorInfo, CatalogEntryBody::catalogInfo, CatalogEntryBody::stats, PlatformReleaseNotes, PlatformReleaseNotes::begin, PlatformReleaseNotes::end, PlatformReleaseNotes::capacityEnd, ReleaseNotesPerHardware: GUESS(low) STANDIN; the members are named after the keys that the converters read them from
+// PriceVelocityLimit, PriceVelocityLimit::duration, PriceVelocityLimit::limit, PriceVelocityLimit::seedTime, PriceVelocityLimit::hasSeedTime, PriceVelocityLimit::userRemaining, PriceVelocityLimit::hasUserRemaining, PriceMedia, PriceMedia::mediaID, PriceMedia::tag, PriceMedia::url, MarketplacePrice, MarketplacePrice::priceID, MarketplacePrice::amount, MarketplacePrice::originalAmount, MarketplacePrice::sale, MarketplacePrice::saleType, MarketplacePrice::tag, MarketplacePrice::startTime, MarketplacePrice::endTime, MarketplacePrice::associatedMedia, MarketplacePrice::velocityLimit, MarketplacePrice::currency, MarketplacePrice::hasCurrency, MarketplacePrice::eligibilityEntitlements, MarketplaceData, MarketplaceData::prices, MarketplaceData::purchasedPlatform, MarketplaceData::platform, MarketplaceData::geoRestricted, MarketplaceData::catalogID, MarketplaceData::catalogExternalID, MarketplaceData::catalogItemID, MarketplaceData::catalogItemExternalID, ContentCounts, ContentCounts::unk00, ContentCounts::unk08, ContentCounts::unk10, ContentCounts::unk18, ContentCounts::unk20, ContentCounts::unk28, ContentCounts::unk30, ContentStats, ContentStats::platforms, ContentStats::platform, ContentStats::totals, CatalogEntryHead, CatalogEntryHead::contentID, CatalogEntryHead::unk048, CatalogEntryHead::unk050, CatalogEntryHead::defaultLocale, CatalogEntryHead::supportedLocales, CatalogEntryHead::product, CatalogEntryHead::title, CatalogEntryHead::description, CatalogEntryHead::overview, CatalogEntryHead::contentType, CatalogEntryHead::customData, CatalogEntryHead::authorDisplayName, CatalogEntryHead::authorPrice, CatalogEntryHead::authorBuid, CatalogEntryHead::updatedBuid, CatalogEntryHead::publishedBuid, CatalogEntryHead::deletedBuid, CatalogEntryHead::createTime, CatalogEntryHead::updateTime, CatalogEntryHead::publishTime, CatalogEntryHead::deleteTime, CatalogEntryBody, CatalogEntryBody::requiredMods, CatalogEntryBody::requiredDLC, CatalogEntryBody::categories, CatalogEntryBody::hardwarePlatforms, CatalogEntryBody::previewImage, CatalogEntryBody::moderationState, CatalogEntryBody::status, CatalogEntryBody::errorInfo, CatalogEntryBody::catalogInfo, CatalogEntryBody::stats, PlatformReleaseNotes, PlatformReleaseNotes::begin, PlatformReleaseNotes::end, PlatformReleaseNotes::capacityEnd, ReleaseNotesPerHardware: GUESS(low) STANDIN; the members are named after the keys that the converters read them from
 // Adapted bodies: none.
 #pragma once
 
@@ -12,10 +12,12 @@
 #include "FreeFunction_1400a60.h"
 #include "FreeFunction_144b3e0.h"
 #include "JsonText.h"
+#include "OptionalText13e7bc0.h"
+#include "ReplyRequest.h"
 #include "ServiceRequest.h"
 
-// The parts that a content (0x13fe9a0 fills one in) and a bundle (0x13fd330) have in common. The merged Content_13fe850
-// and Bundle_13fd240 name some of the members and leave the rest as unknown bytes.
+// The parts that a content (0x13fe9a0 fills one in) and a bundle (0x13fd330) have in common. Content_13fe850
+// and Bundle_13fd240 are derived from CatalogEntryHead.
 
 // How often something can be bought in some time.
 class PriceVelocityLimit
@@ -118,21 +120,17 @@ public:
     InlineText<char, 0x100> description;            // 238
     InlineText<char, 0x100> overview;               // 358
     InlineText<char, 0x40> contentType;             // 478
-    InlineText<char, 0x100> customData;             // 4D8
+    ServiceText<0x100> customData;                  // 4D8
     InlineText<char, 0x40> authorDisplayName;       // 5F8
     std::uint64_t authorPrice;                      // 658
     InlineText<char, 0x28> authorBuid;              // 660
     InlineText<char, 0x28> updatedBuid;             // 6A8
-    InlineText<char, 0x28> publishedBuid;           // 6F0
-    bool hasPublishedBuid;                          // 738
-    InlineText<char, 0x28> deletedBuid;             // 740
-    bool hasDeletedBuid;                            // 788
+    OptionalText13e7bc0 publishedBuid;              // 6F0
+    OptionalText13e7bc0 deletedBuid;                // 740
     std::int64_t createTime;                        // 790
     std::int64_t updateTime;                        // 798
-    std::int64_t publishTime;                       // 7A0
-    bool hasPublishTime;                            // 7A8
-    std::int64_t deleteTime;                        // 7B0
-    bool hasDeleteTime;                             // 7B8
+    OptionalField<std::int64_t> publishTime;        // 7A0
+    OptionalField<std::int64_t> deleteTime;         // 7B0
 };
 static_assert(offsetof(CatalogEntryHead, product) == 0xC8, "CatalogEntryHead product offset");
 static_assert(offsetof(CatalogEntryHead, authorPrice) == 0x658, "CatalogEntryHead authorPrice offset");

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a651dac06702da3221f0d70ae96fc0d6b9501c854568d1de4e2249799e7a61c.json",
+  "versions": [
+    {
+      "sha256": "0a651dac06702da3221f0d70ae96fc0d6b9501c854568d1de4e2249799e7a61c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?g_chunkCount_510d90@@3IA",
+        "?$TSS0@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4HA",
+        "?$TSS1@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4HA",
+        "?$TSS2@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4HA",
+        "?g_sceneGraph_510d90@@3PEAVSceneGraph_510d90@@EA",
+        "?kChunk@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4VFixedString_510d90@@B",
+        "?kLand@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4VFixedString_510d90@@B",
+        "?kWater@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@4VFixedString_510d90@@B",
+        "_Init_thread_header",
+        "?g_waterStr_510d90@@3QBDB",
+        "??0FixedString_510d90@@QEAA@PEBD@Z",
+        "??__FkWater@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "?g_chunkStr_510d90@@3QBDB",
+        "??__FkChunk@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@YAXXZ",
+        "?g_landStr_510d90@@3QBDB",
+        "??__FkLand@?1???0Chunk_510d90@@QEAA@PEAXPEAUSource_510d90@@HH@Z@YAXXZ",
+        "??1?$NiPointer_510d90@VShape_510d90@@@@QEAA@XZ",
+        "??1?$NiPointer_510d90@VNode_510d90@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

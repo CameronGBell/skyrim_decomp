@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd86010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed entries",
+        "reference constructors",
+        "insertion helpers"
+      ],
+      "still_differs": "the order in which the temporary is filled",
+      "suspected_cause": "not known",
+      "best_similarity": 96.9,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

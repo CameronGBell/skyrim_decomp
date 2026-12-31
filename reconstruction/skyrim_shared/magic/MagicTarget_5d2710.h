@@ -9,32 +9,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-class MagicItem;
-class Effect;
-
-class ActiveEffect
-{
-public:
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void EvaluateConditions(float a_delta, bool a_forceUpdate);
-
-    std::uint8_t pad08[0x38];
-    MagicItem* spell;
-    Effect* effect;
-    std::uint8_t pad50[0x18];
-    MagicItem* displacementSpell;
-};
-
-struct ActiveEffectNode
-{
-    ActiveEffect* item;
-    ActiveEffectNode* next;
-};
+#include "ActiveEffect_5d2710.h"
 
 class MagicTarget
 {

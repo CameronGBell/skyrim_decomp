@@ -86,19 +86,23 @@ INCLUDE = re.compile(rb'#\s*include\s*(?:"([^"]+)"|<([^>]+)>)')
 
 
 def unused_additions(ctx, head, changes):
-    """True when every change is a new file and no file outside the change names one of them in an include.
+    """Check whether files outside the supplied additions name them in the given revision.
 
-    No accepted unit can then see the change, and that is the usual batch of new functions. Loading every accepted
-    record and copying the whole source tree out, which the full recheck needs, would take minutes to say so.
-    `affected_units` matches includes by file name as well, so a name that is not found here has no user there.
+    For additions alone this can avoid loading all accepted records and copying the source tree.
+    In a mixed batch a working edit may introduce an include absent from HEAD, so existing units
+    affected by edits still need their closures resolved against the complete change.
     """
     if not all(status == 'A' for status in changes.values()):
         return False
     added = {posixpath.basename(name).encode() for name in changes}
-    # A file outside `changes` is the same in the working tree as in the commit it is read from here.
-    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', r'^[[:space:]]*#[[:space:]]*include', head or 'HEAD',
-                            '--', 'reconstruction'], cwd=ctx.repo, capture_output=True)
-    if found.returncode > 1:
+    from ci_target_hash_check import SOURCE_DIRS
+
+    # An include can start after a UTF-8 BOM. Also find a directive word split
+    # by a line splice, so an incomplete directive falls back to the full scan.
+    pattern = r'#[[:space:]]*include|#[[:space:]]*[a-z]*\\' + '\r?$'
+    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', pattern, head or 'HEAD',
+                            '--', *SOURCE_DIRS], cwd=ctx.repo, capture_output=True)
+    if found.returncode not in (0, 1):
         return False
     for line in found.stdout.splitlines():
         where, _, text = line.partition(b'\0')
@@ -111,14 +115,14 @@ def unused_additions(ctx, head, changes):
     return True
 
 
-def affected_units(root, records, changes):
+def affected_units(root, records, changes, *, scan_additions=True):
     """The accepted closures provide candidates; resolve their edited closures with the match gate."""
     from ci_target_hash_check import include_candidates
 
     changed = set(changes)
     additions = {name for name, status in changes.items() if status == 'A'}
     # A new path can change include resolution even if it was absent from the accepted closure.
-    new_includers = include_candidates(root, additions) if additions else set()
+    new_includers = include_candidates(root, additions) if additions and scan_additions else set()
     units = {}
     for fn, record in records:
         source = record['source']
@@ -464,13 +468,24 @@ def _is_added_parameters_variant(old_symbol, new_symbol):
     return True
 
 
-def _is_allowed_symbol_change(old_symbol, new_symbol):
-    """A recorded symbol of an accepted function may move this way, if the bytes still match."""
-    return (_is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+# The only renames of accepted functions, ruled in #6334: {rva: (recorded symbol, its one permitted new symbol)}.
+# Two stand-ins for the record that main now declares as FileSortRecord. Another entry needs its own ruling.
+RENAMED_SYMBOLS = {
+    0xa6de20: ('?Functiona6de20@@YAPEAURecorda6de20@@PEAU1@PEBU1@@Z', '??4FileSortRecord@@QEAAAEAU0@AEBU0@@Z'),
+    0xa6e040: ('?Functiona6e040@@YAPEBDPEBUStringList_a6e040@@@Z', '?GetFile@FileSortRecord@@QEBAPEBDXZ'),
+}
+
+
+def _is_allowed_symbol_change(old_symbol, new_symbol, rva=None):
+    """A recorded symbol of an accepted function may move this way, if the bytes still match.
+
+    `rva` is the function's address; without it no rename is allowed.
+    """
+    return (RENAMED_SYMBOLS.get(rva) == (old_symbol, new_symbol) or _is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
             or _is_added_parameters_variant(old_symbol, new_symbol))
 
 
-def _moved_symbol_match(blob, symbol, target, hashes, recorded=()):
+def _moved_symbol_match(blob, symbol, target, hashes, recorded=(), rva=None):
     """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None.
 
     `recorded` symbols belong to the unit's accepted functions already and are no candidates.
@@ -484,7 +499,7 @@ def _moved_symbol_match(blob, symbol, target, hashes, recorded=()):
                 continue
             if not (obj.section(sym.section).flags & SCN_CNT_CODE):
                 continue
-            if sym.name not in recorded and _is_allowed_symbol_change(symbol, sym.name):
+            if sym.name not in recorded and _is_allowed_symbol_change(symbol, sym.name, rva):
                 matches.append(sym.name)
         # An unrelated overload can be an allowed change too; only the bytes tell them apart.
         matches = [name for name in matches if hashes.candidate(blob, name, target) == 'hash-match']
@@ -555,12 +570,12 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject) as exc:
-                        alt = (_moved_symbol_match(blob, symbol, target, hashes, recorded)
+                        alt = (_moved_symbol_match(blob, symbol, target, hashes, recorded, rva)
                                if isinstance(exc, Reject) and exc.reason == 'function-symbol-missing'
                                else None)
                         if alt is not None:
                             row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
-                                       reason='symbol changed (keyword, return type or added parameters); bytes match')
+                                       reason='symbol changed (keyword, return type, added parameters or a listed rename); bytes match')
                         else:
                             row['reason'] = 'accepted symbol or object layout changed'
                     else:
@@ -583,14 +598,19 @@ def recheck(ctx, files, head):
                and Path(name).suffix in ('.h', '.hpp', '.inl', '.inc', '.cpp')}
     started = time.monotonic()
     units, rows = [], []
-    if changes and not unused_additions(ctx, head, changes):
+    additions = {name: status for name, status in changes.items() if status == 'A'}
+    # When no unchanged file names an addition, only an edit to a file already
+    # in an accepted closure can introduce it. Still resolve that closure against
+    # all changes, including any newly included files, and report every cause.
+    unused = bool(additions) and unused_additions(ctx, head, additions)
+    if changes and not (unused and len(additions) == len(changes)):
         records = accepted_records(ctx.repo)
         if records:
             ctx.private.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='dependents-', dir=ctx.private) as directory:
                 work = Path(directory)
                 with source_tree(ctx, head, work) as root:
-                    units = list(affected_units(root, records, changes))
+                    units = list(affected_units(root, records, changes, scan_additions=not unused))
                     if units:
                         rows = compare_units(ctx, root, work, units, load_manifest(ctx.repo))
     elapsed = round(time.monotonic() - started, 2)

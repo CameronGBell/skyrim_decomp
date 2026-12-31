@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xad84b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Typed bitfield setup, alternate compiler, reversed offset addition and later table setup."
+      ],
+      "still_differs": "The record table address calculation and fill constant differ.",
+      "suspected_cause": "The record layout and type of the relative offset remain uncertain.",
+      "best_similarity": 66.67,
+      "similarity_basis": "76 of 114 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "35 forms of the bit field and of the fill"
+      ],
+      "still_differs": "the two are swapped",
+      "suspected_cause": "the bit field class",
+      "best_similarity": 59.65,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

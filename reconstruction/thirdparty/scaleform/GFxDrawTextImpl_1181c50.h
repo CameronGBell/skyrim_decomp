@@ -1,19 +1,32 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FO3 and FO4 sibling resemblances named below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // GFxDrawTextImpl: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxDrawTextImpl::dtor, GFxDrawTextImpl::GetAlignment, GFxDrawTextImpl::SetAlignment, GFxDrawTextImpl::SetRendererFloat, GFxDrawTextImpl::SetRendererString: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxDrawTextImpl::dtor, GFxDrawTextImpl::GetAlignment, GFxDrawTextImpl::SetAlignment, GFxDrawTextImpl::SetRendererFloat, GFxDrawTextImpl::SetRendererString, GFxDrawTextImpl::SetColor, GFxDrawTextImpl::SetFont, GFxDrawTextImpl::SetFontSize, GFxDrawTextImpl::SetFontStyle, GFxDrawTextImpl::SetUnderline: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::ParagraphFormat::FreeTabStops: CRASHLOGGER_PDB(59818@2026.10.24)
-// Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::SetParagraphFormat: CRASHLOGGER_PDB(59818@2026.10.24)
+// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::ParagraphFormat::FreeTabStops, Scaleform::Render::Text::TextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
+// Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::SetParagraphFormat, Scaleform::Render::Text::DocView::SetTextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::Render::Text::StyledText, MemoryHeap, g_globalHeap, GFxDrawTextBase, RefPtr, RendererParams, RendererParamsPtr: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0B, Alloc, Free, SetPtr, GetTextAndParagraphFormat, SetDefaultParagraphFormat, UpdateDefaultParagraphFormat, Merge, refCount, tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask, defaultParagraphFormat, styledText, unk00, unk08, unk20, unk40, unk70, manager, docView, cachedData, heap, userData, ptr: GUESS(low)
+// StyledText::SetDefaultTextFormat, StyledText::defaultTextFormat, DocView::UpdateDefaultTextFormat, format, startPos, endPos, color, fontName, fontSize, fontStyle, underline: GUESS(low)
+// DocView::GetTextWidth, DocView::GetTextHeight, DocView::SetText, DocView::SetHtml, HtmlImageArray, html, condenseWhite, images, styleSheet, textFormat, paraFormat, text, size: GUESS(low)
 // Adapted bodies: none
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:1015 resembles RefPtr::~RefPtr (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// MemoryHeap::GetAllocHeap, MemoryHeap::Slot0D, MemoryHeap::AllocAutoHeap, AllocInfo, statId, owner, block, ParagraphFormat::operator=: GUESS(low)
+// Alignment and its values, SetAlignment, SetLeftMargin, SetRightMargin, SetIndent, SetLeading, kAlignmentPresent, kAlignmentShift, kAlignmentBits, value: GUESS(low)
+// kIndentPresent, kLeadingPresent, kLeftMarginPresent, kRightMarginPresent: GUESS(low)
+// ParagraphFormat::InitByDefaultValues: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Says what a block of memory is for.
+struct AllocInfo
+{
+    std::uint32_t statId;  // 00
+};
 
 class MemoryHeap
 {
@@ -31,6 +44,11 @@ public:
     virtual void* Alloc(std::size_t byteCount, void* allocInfo);
     virtual void  Slot0B();
     virtual void  Free(void* ptr);
+    virtual void  Slot0D();
+    // A block of heap memory next to the one that owner lies in.
+    virtual void* AllocAutoHeap(const void* owner, std::size_t byteCount, const AllocInfo* allocInfo);  // 0E
+    // The heap that a block lies on.
+    virtual MemoryHeap* GetAllocHeap(const void* block);  // 0F
 };
 
 extern MemoryHeap* g_globalHeap;
@@ -95,6 +113,23 @@ namespace Text {
 class ParagraphFormat
 {
 public:
+    enum Alignment : std::uint16_t
+    {
+        kLeft = 0,
+        kRight = 1,
+        kJustify = 2,
+        kCenter = 3
+    };
+
+    // Bits of presentMask, which also holds the alignment.
+    static constexpr std::uint16_t kAlignmentPresent = 0x0001;
+    static constexpr std::uint16_t kIndentPresent = 0x0004;
+    static constexpr std::uint16_t kLeadingPresent = 0x0008;
+    static constexpr std::uint16_t kLeftMarginPresent = 0x0010;
+    static constexpr std::uint16_t kRightMarginPresent = 0x0020;
+    static constexpr std::uint16_t kAlignmentShift = 9;
+    static constexpr std::uint16_t kAlignmentBits = 0x0600;
+
     ParagraphFormat()
         : refCount(1)
         , tabStops(nullptr)
@@ -110,6 +145,34 @@ public:
     ~ParagraphFormat()
     {
         FreeTabStops();
+    }
+
+    void            operator=(const ParagraphFormat& other);  // callee at 0xdfd750
+    void            InitByDefaultValues();                    // callee at 0xdff170
+    void SetAlignment(Alignment value)
+    {
+        presentMask = (presentMask & ~kAlignmentBits) | (value << kAlignmentShift);
+        presentMask |= kAlignmentPresent;
+    }
+    void SetLeftMargin(std::uint32_t value)
+    {
+        leftMargin = static_cast<std::uint16_t>(value);
+        presentMask |= kLeftMarginPresent;
+    }
+    void SetRightMargin(std::uint32_t value)
+    {
+        rightMargin = static_cast<std::uint16_t>(value);
+        presentMask |= kRightMarginPresent;
+    }
+    void SetIndent(std::int32_t value)
+    {
+        indent = static_cast<std::int16_t>(value);
+        presentMask |= kIndentPresent;
+    }
+    void SetLeading(std::int32_t value)
+    {
+        leading = static_cast<std::int16_t>(value);
+        presentMask |= kLeadingPresent;
     }
 
     void            FreeTabStops();
@@ -130,16 +193,23 @@ static_assert(offsetof(ParagraphFormat, rightMargin) == 0x18, "rightMargin sits 
 static_assert(offsetof(ParagraphFormat, presentMask) == 0x1A, "presentMask sits at 0x1A");
 static_assert(sizeof(ParagraphFormat) == 0x20, "ParagraphFormat has size 0x20");
 
+class TextFormat;
+
 class StyledText
 {
 public:
     void GetTextAndParagraphFormat(void* textFormat, ParagraphFormat* paraFormat, std::size_t startPos, std::size_t endPos);
     void SetDefaultParagraphFormat(const ParagraphFormat& format);
+    void SetDefaultTextFormat(const TextFormat& format);  // callee at 0xe45180
 
     std::uint8_t     unk00[0x30];
     ParagraphFormat* defaultParagraphFormat;
+    TextFormat*      defaultTextFormat;  // 38
 };
 static_assert(offsetof(StyledText, defaultParagraphFormat) == 0x30, "defaultParagraphFormat sits at 0x30");
+static_assert(offsetof(StyledText, defaultTextFormat) == 0x38, "defaultTextFormat sits at 0x38");
+
+class HtmlImageArray;
 
 class DocView : public GRefCountNTSImpl
 {
@@ -151,6 +221,25 @@ public:
         const ParagraphFormat* defFmt = styledText->defaultParagraphFormat;
         styledText->SetDefaultParagraphFormat(defFmt->Merge(format));
     }
+
+    void SetTextFormat(const TextFormat& format, std::size_t startPos, std::size_t endPos);  // callee at 0xe50030
+    // Gives new text the parts that the format sets; defined where TextFormat is complete.
+    void UpdateDefaultTextFormat(const TextFormat& format);
+
+    float GetTextWidth();   // callee at 0xe4dea0, in twips
+    float GetTextHeight();  // callee at 0xe4de60, in twips
+
+    // Replace the text; with the default size it ends at its zero.
+    void SetText(const char* text, std::size_t size = static_cast<std::size_t>(-1));     // callee at 0xe4ffd0
+    void SetText(const wchar_t* text, std::size_t size = static_cast<std::size_t>(-1));  // callee at 0xe50000
+
+    // Replace the text by the one an HTML text describes and list the images that it names.
+    void SetHtml(
+        const char* html, std::size_t size, bool condenseWhite, HtmlImageArray* images, const void* styleSheet = nullptr,
+        const TextFormat* textFormat = nullptr, const ParagraphFormat* paraFormat = nullptr);  // callee at 0xe4f680
+    void SetHtml(
+        const wchar_t* html, std::size_t size, bool condenseWhite, HtmlImageArray* images, const void* styleSheet = nullptr,
+        const TextFormat* textFormat = nullptr, const ParagraphFormat* paraFormat = nullptr);  // callee at 0xe4f730
 
     std::uint8_t unk00[0x10];
     StyledText*  styledText;
@@ -171,6 +260,13 @@ public:
     void          SetAlignment(std::uint32_t alignment);
     void          SetRendererFloat(float value);
     void          SetRendererString(const char* value);
+
+    // Each of these changes one part of the look of the characters from startPos up to endPos, and of new text.
+    void SetColor(const std::uint32_t& color, std::size_t startPos, std::size_t endPos);       // compared: 0x1183670
+    void SetFont(const char* fontName, std::size_t startPos, std::size_t endPos);              // compared: 0x1183cf0
+    void SetFontSize(float fontSize, std::size_t startPos, std::size_t endPos);                // compared: 0x1183ea0
+    void SetFontStyle(std::uint32_t fontStyle, std::size_t startPos, std::size_t endPos);      // compared: 0x1184070
+    void SetUnderline(bool underline, std::size_t startPos, std::size_t endPos);               // compared: 0x1184bd0
 
     RefPtr<GRefCountNTSImpl>                  manager;
     RefPtr<Scaleform::Render::Text::DocView>  docView;

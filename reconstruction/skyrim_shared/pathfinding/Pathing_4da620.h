@@ -4,18 +4,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Pathing: STANDIN EXE_RTTI
 // Pathing::IsCloseTo, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there on the base BSPathingCellManager with BSPathingCell pointers
-// NiPoint3, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "skyrim_shared/pathfinding/PathingCell.h"
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 template <class T>
 class BSTSmartPointer

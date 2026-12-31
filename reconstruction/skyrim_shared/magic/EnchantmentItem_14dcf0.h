@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EnchantmentItem, TESObject, TESObjectWEAP: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared function uses is named
 // GetSpellType, GetCastingType, GetDelivery, SpellType, CastingType, Delivery, kStaffEnchantment, kConstantEffect, kSelf, animationType, kStaff: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsValidEnchantmentForWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the merged MagicItem_14e7f0.h, which compares it, declares its own MagicItem and cannot be included together with TESForm.h
+// IsValidEnchantmentForWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the merged MagicItem_14e7f0.h, which compares it, declares its own MagicItem
 // kArmor, kWeapon, kAmmo, kNPC, kExplosion: CRASHLOGGER_PDB(59818@2026.10.24); the form type values of its FormType
-// MagicItemView, CanEnchantObject, a_form, unk20, unk3B to unk54, unk56: GUESS(low); MagicItemView is MagicItem, whose class in the included TESForm.h has no virtual functions of its own; the compared function is named for what the body does
+// MagicItemView, CanEnchantObject, a_form, unk20, unk3B to unk54, unk56: GUESS(low); MagicItemView is MagicItem, whose class in skyrim_shared/forms/MagicItem_1f3560.h has no virtual functions of its own; the compared function is named for what the body does
 #pragma once
 
 #include <cstddef>

@@ -1,32 +1,25 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiAVObject, NiNode, BGSDecalManager, BSGeometry: EXE_RTTI
-// NiPointer, NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AsNode, AsGeometry, _ptr, children, _data, _capacity, _freeIdx, BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveDecalsVisitor, BGSDecalManager::Function1ffc40, g_decalManager21a3df8, Slot04, Slot05, Slot06, arrayVtable, Slot01, Slot02, unk00, unk0C, unk14, unk28, unk38, unk104, flags108, refCount08, unkF4: GUESS(low)
+// NiAVObject, NiNode, BGSDecalManager, BSGeometry: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// AsNode, AsGeometry, children, _data, _capacity, _freeIdx, BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RemoveDecalsVisitor, BGSDecalManager::Function1ffc40, g_decalManager21a3df8, arrayVtable, unk00, unk14, unk28, unk38, unk104, flags108, unkF4: GUESS(low)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z, NiTransform::rotate, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiAVObject::parent, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::userData, NiAVObject::fadeAmount, NiTransform, NiTransform::translate, NiTransform::scale, NiBound, NiBound::center, NiBound::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiNode;
+#include "NiPoint3_fe54f0.h"
+#include "NiObject.h"
+#include "NiPointer_194880.h"
 
 enum class BSVisitControl : std::uint32_t
 {
     kContinue = 0,
     kStop = 1,
-};
-
-struct NiPoint3
-{
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
 };
 
 struct NiTransform
@@ -48,15 +41,6 @@ struct NiBound
     float radius;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-
-    T* _ptr;
-};
-
 // An engine array; its used length is kept in _freeIdx.
 template <class T>
 class NiTArray
@@ -70,7 +54,6 @@ public:
 };
 
 class NiAVObject;
-class BSGeometry;
 
 class BGSDecalManager
 {
@@ -80,24 +63,6 @@ public:
 };
 
 extern BGSDecalManager* g_decalManager21a3df8;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();              // 00
-    virtual void    Slot01();         // 01
-    virtual void    Slot02();         // 02
-    virtual NiNode* AsNode();         // 03
-    virtual void    Slot04();         // 04
-    virtual void    Slot05();         // 05
-    virtual void    Slot06();         // 06
-    virtual BSGeometry* AsGeometry(); // 07
-
-    // 08
-    std::int32_t refCount08;
-    // 0C
-    std::uint32_t unk0C;
-};
 
 class NiAVObject : public NiObject
 {

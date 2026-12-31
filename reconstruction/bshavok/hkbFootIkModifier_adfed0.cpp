@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xadfed0 hkbFootIkModifier::hkbFootIkModifier
 // CI hash: 0xadfed0 ??0hkbFootIkModifier@@QEAA@UhkFinishLoadedObjectFlag@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbFootIkModifier_adfed0.h"
 
 // Runs on an object that was loaded in place; only what loading leaves open is set.

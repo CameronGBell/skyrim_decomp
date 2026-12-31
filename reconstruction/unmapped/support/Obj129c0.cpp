@@ -6,5 +6,5 @@
 // Adapted bodies: the compared initializer, after the merged reconstruction/unmapped/support/Obj22510.cpp.
 #include "Obj129c0.h"
 
-// Made from the path at start-up.
-BSResource::ID_ed3e80 Obj129c0::s_id31a4318(g_path2079ed0);
+// The path is a pointer variable. Load its value when constructing the resource ID at startup.
+BSResource::ID_ed3e80 Obj129c0::s_id31a4318{g_path2079ed0};

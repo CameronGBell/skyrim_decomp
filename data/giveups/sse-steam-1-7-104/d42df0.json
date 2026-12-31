@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "helpers, inline destructors of the members"
+      ],
+      "still_differs": "the target calls the deleting destructor at 0xd40980",
+      "suspected_cause": "the class of the action, probably the one at 0xd40980",
+      "best_similarity": 58.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dd6b0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the condition helper 0x4a6710 as main declares it"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the declaration of 0x4a6710 on main has provisional argument types; all its callers have to change together",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

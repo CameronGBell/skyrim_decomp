@@ -6,6 +6,7 @@
 // Adapted bodies: the compared body, from its twin 0x1089f80 (unmapped/support/FreeFunction_1089f80.cpp).
 #include "bhkUnaryAction_1090a80.h"
 
+// The stream parameter is required by the base override and supplies the link ID lookup.
 // Notes the Havok object of the linked body in the settings record, then links the base class part.
 void bhkUnaryAction_1090a80::LinkObject(NiStream& a_stream)
 {

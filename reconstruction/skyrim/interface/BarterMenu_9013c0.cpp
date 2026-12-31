@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the script value and argument-list stand-ins follow Journal_SystemTab_9a74a0.h of the open pull request 4096 (commit 7d97c9fb04, same contributor, MIT), which follows the merged unit unmapped/support/DialogueMenu_92af00.h; the constructor from a truth value and FxResponseArgs::Add follow CommonLibSSE-NG
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the public Fallout 4 sibling decompilation).
+// Code origin: written from the pinned image listing; the script value and argument-list stand-ins follow Journal_SystemTab_9a74a0.h (merged with pull request 4096), which follows the merged unit unmapped/support/DialogueMenu_92af00.h; the constructor from a truth value and FxResponseArgs::Add follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9013c0 BarterMenu::Function9013c0
-// Adapted bodies: the compared function, shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp of the open pull request 4096 (commit 7d97c9fb04, same contributor, MIT)
+// CI hash: 0x9013c0 ?Function9013c0@BarterMenu@@SAXAEBVFxDelegateArgs@@@Z
+// Adapted bodies: the compared function, shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp (merged with pull request 4096)
 #include "BarterMenu_9013c0.h"
 
 // Script callback of the barter menu: hands the selected item to the item card and answers with the card object; without a selected item it does not answer.

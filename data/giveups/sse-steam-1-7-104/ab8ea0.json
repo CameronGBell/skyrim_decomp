@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xab8ea0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "the register that holds a value in the order check",
+      "suspected_cause": "unknown",
+      "best_similarity": 0.97,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft with the 2015 compiler and changes of the first loop"
+      ],
+      "still_differs": "one register in the first loop",
+      "suspected_cause": "another inline comparison",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

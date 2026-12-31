@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbaa760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared raw array setup with a packed track, separate placement construction, cached dispatcher and an id helper."
+      ],
+      "still_differs": "393/411. Only dispatcher lookup and the scaled agent table index differ.",
+      "suspected_cause": "The type index and dispatcher pointer compete for the same temporary register.",
+      "best_similarity": 95.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

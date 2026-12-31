@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x129b6f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "2 forms: the callback as a local and as a temporary inside the call"
+      ],
+      "still_differs": "the places of the parameters and callbacks in the frame; two flags are stored at once; about 46% of the instructions",
+      "suspected_cause": "layout of the search parameters",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,18 +4,15 @@
 // 0x8fd8a0 ThirdPersonState::UpdateActorFadeNode_14084F700
 // Adapted bodies: none
 // ThirdPersonState::UpdateActorFadeNode_14084F700: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject::AsNode, NiAVObject::GetObjectByName, BSFixedString, NiNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject::AsNode, NiAVObject::GetObjectByName, NiNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StringTable1544f0, StringTable1544f0::name1E8, StringTable1544f0::name290, Function1544f0, thirdPersonCameraObj, thirdPersonFOVControl: GUESS(low); offsets read from the listing and the CrashLogger layout
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class NiNode;

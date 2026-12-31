@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f1030",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of both loops on the scrap array, a wrapper of the element with its own copy constructor"
+      ],
+      "still_differs": "7 bytes; the loop over the doors keeps other values in registers",
+      "suspected_cause": "an element type with its own copy constructor",
+      "best_similarity": 77.01,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

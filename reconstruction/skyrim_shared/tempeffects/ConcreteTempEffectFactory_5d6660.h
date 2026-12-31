@@ -2,13 +2,15 @@
 // Code origin: adapted; the constructor steps follow the merged unit unmapped/support/RefAttachTechniqueInput_5d67d0, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/TempEffects/BSTempEffect.cpp:165, for the name Create only, as the merged BSTempEffect_4a9a70.h cites it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_6_f4_mbsuntypedpointerhandle.cpp:92 resembles ModelReferenceEffect::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ConcreteTempEffectFactory, ITempEffectFactory, ModelReferenceEffect, RefAttachTechniqueInput, BSAttachTechniques::AttachTechniqueInput: EXE_RTTI
 // ITempEffectFactory::Create, ConcreteTempEffectFactory::Create: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit skyrim_shared/tempeffects/BSTempEffect_4a9a70.h gives virtual slot 1
-// hitEffectArtData, loadGameSubBuffer, artObject, cloneTask, artObject3D, flags, BGSArtObject, BGSArtObjectCloneTask, NiPointer, BSTSmartPointer, BSTEventSink, BSAnimationGraphEvent, ProcessEvent, Clear, current3DRoot, attachedArt, attachPoint, actor, actorRace, physicsWorld, collisionFilter, nodeName, NiNode, TESObjectREFR, TESRace, bhkWorld, BSFixedString, BSFixedString::data, buffer, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the constructor needs is declared
+// hitEffectArtData, loadGameSubBuffer, artObject, cloneTask, artObject3D, flags, BGSArtObject, BGSArtObjectCloneTask, NiPointer, BSTSmartPointer, BSTEventSink, BSAnimationGraphEvent, ProcessEvent, Clear, current3DRoot, attachedArt, attachPoint, actor, actorRace, physicsWorld, collisionFilter, nodeName, NiNode, TESObjectREFR, TESRace, bhkWorld, buffer, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the constructor needs is declared
 // BGSLoadGameSubBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in include/RE/B/BGSLoadGameSubBuffer.h there
 // kRefModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared effect header declares only one enumerator
 // ptr, unk1C, unk3C, unkD4, a_size, ModelReferenceEffect::ModelReferenceEffect, operator new: GUESS(low)
 // ReferenceEffect, SimpleAnimationGraphManagerHolder, BSTempEffect, MemoryManager: from ReferenceEffect_5dafd0.h, SimpleAnimationGraphManagerHolder_556200.h, BSTempEffect.h and MemoryManager.h, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -17,6 +19,7 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim/interface/SimpleAnimationGraphManagerHolder_556200.h"
 #include "skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h"
+#include "../../bscore/BSFixedString.h"
 
 class BGSArtObject;
 class BGSArtObjectCloneTask;
@@ -48,16 +51,6 @@ public:
     ~BSTSmartPointer();
 
     T* ptr;  // 00
-};
-
-class BSFixedString
-{
-public:
-    // Starts as the empty string.
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();
-
-    const char* data;  // 00
 };
 
 struct BGSLoadGameSubBuffer

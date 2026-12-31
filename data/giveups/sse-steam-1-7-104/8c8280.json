@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8c8280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "stand-ins first, then the merged combat path classes, with the process flags in a local or not"
+      ],
+      "still_differs": "a larger frame, one more saved float register, the flag test and the order of a branch; about 38% of the instructions",
+      "suspected_cause": "one more live float or vector",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

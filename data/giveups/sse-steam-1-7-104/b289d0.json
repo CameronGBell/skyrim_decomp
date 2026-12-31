@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb289d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a reading of the callees"
+      ],
+      "still_differs": "not drafted: the layout of the output tracks is not declared",
+      "suspected_cause": "the track layout of the generator output",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of a scratch block with flags from a map and one more track"
+      ],
+      "still_differs": "the register of the track header and the order of the loads; about 28% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

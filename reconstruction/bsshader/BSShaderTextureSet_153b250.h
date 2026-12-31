@@ -1,9 +1,10 @@
 // Source exposure: mixed (community and sibling declarations, pinned image listing).
 // Code origin: original reconstruction shaped after the cited sibling method; NiBinaryStream::write and binary_write follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSShaderTextureSet, SaveBinary, textures, NiObject, NiStream, NiBinaryStream, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderTextureSet, SaveBinary, textures, NiStream, NiBinaryStream, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // ReadFn, WriteFn, _absoluteCurrentPos, _pad0C, _readFn, _writeFn, write, binary_write: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObject, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); fields and calls used by this unit
+// NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); fields and calls used by this unit
 // unk00, unkStream: GUESS(low)
 // WriteStreamString: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
 // Adapted bodies: BSShaderTextureSet::SaveBinary follows momusdigital/fnv_decomp@91e1b6e8 src/bsshader/bsshadertextureset.cpp
@@ -13,6 +14,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../gamebryo/nimain/NiObject.h"
 
 class NiBinaryStream
 {
@@ -51,16 +53,6 @@ public:
     std::uint64_t unkStream[0x298 / 8];
     NiBinaryStream* iStr;
     NiBinaryStream* oStr;
-};
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream& stream);
-
-private:
-    std::uint64_t unk00;
 };
 
 class BSShaderTextureSet : public NiObject

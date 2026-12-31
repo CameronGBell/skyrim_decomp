@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf72c00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "overloaded virtuals declared in reverse order",
+        "fast floating point recipes",
+        "StoreSingleValue and BlendValues helpers",
+        "nested if and and-return inline helpers",
+        "item pointer local and index type variants"
+      ],
+      "still_differs": "The target tests the item interpolator for null again after the time call; the candidate folds that test and uses a different index register.",
+      "suspected_cause": "A redundant test that the original source shape kept alive and ours does not.",
+      "best_similarity": 86.54,
+      "similarity_basis": "aligned bytes of the best compare 405/468",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f72c00.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "11 forms: item reference or pointer, weight first, 5 getters, a time helper"
+      ],
+      "still_differs": "the second null test is folded away",
+      "suspected_cause": "a getter with its own null test",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

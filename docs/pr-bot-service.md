@@ -23,14 +23,36 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
-(`19.00.23506`, `vs2015u1`). `init` lists neither. For each one, after a person has read and accepted Microsoft's
-[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/):
+(`19.00.23506`, `vs2015u1`), VS 2005 (`14.00.50727`, `vs2005`), or VS 2017 15.4 (`19.11.25548`, `vs2017-15.4`).
+`init` lists none.
+
+A polling bot installs one it lacks by itself, when a PR needs it. **Running the bot is your acceptance of Microsoft's
+licence terms for that compiler** (the ones linked below): the bot passes `--accept-license` for you. To turn this off,
+set `SR_BOT_NO_COMPILER_INSTALL = "1"` in the service's `[extra_env]`. The install runs in the background with the
+pinned installer of `tools/verifier/`, which reads Microsoft's own image and checks every package and binary by
+SHA-256. It needs no administrator rights, changes nothing outside `bot-toolchains/` beside the runners config (about
+1.5 GB a compiler), and has 30 minutes. It needs the default compiler at the local host's `msvc`, and outside Windows
+`msiextract` (VS 2015) or `cabextract` (VS 2005) on the service's PATH; the bot installs no packages. Each compiler is
+tried once: after a failure, delete `bot-toolchains/msvc-<id>.failed` and restart the bot to try again; restart it too
+after installing a missing tool or the default compiler. An install stopped with the service is done again at the next start. The log lines start with
+`compiler install:`. The bot installs only the first three. VS 2017 15.4 it does not install: a person installs it
+with `setup --toolchain vs2017-15.4 --accept-vs2017-license` (the Visual Studio 2017 Build Tools terms,
+https://go.microsoft.com/fwlink/?LinkId=831113; needs git) and names its folder under `"toolchains"` as below.
+
+To install one by hand instead, after a person has read and accepted Microsoft's
+[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/) (VS 2005: `License/License.htm`
+on the Windows SDK image that `setup --toolchain vs2005` names):
 
 1. Install it, unless `.local/toolchains/msvc-<id>` is already there:
    `python3.13 tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license --exe "$TARGET_IMAGE"` (on
-   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2). `--exe` names your local executable.
+   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2; `vs2005` with `--accept-vs2005-license`). `--exe`
+   names your local executable.
 2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
+
+A bot without the compiler a PR's units name leaves that PR to the other bots: it comments nothing, releases its
+claim, goes on with other PRs and logs `left to other bots` with the setup command. It takes the PR once its own
+install has finished or the folder is named under `toolchains`, with no restart.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
 `init` writes half the machine's logical cores, from 2 to 16; one written while the most was 8 can be raised by
@@ -57,9 +79,11 @@ place to the next PR. In the first hour it is looked at again every one to five 
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
 work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
-says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+says `PR #N failed: ...; no other PR starts`. The hold lasts 30 minutes at most for each head, counted from its first fault
+and kept across restarts (`fault-holds.json`; a head that gets past its fault is forgotten): a fault that outlasts it is that PR's more often than the bot's, so the others go on
+while it is still retried. Before that, the hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
-and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
+and if other PRs are ready to start, even after the hold has ended, it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
 later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
@@ -257,8 +281,9 @@ after such a fix; the leak scan itself runs before it. When the review rejects f
 the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
 
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
-  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
-  everything again, and a fresh reviewer judges every function that has no approval yet. The contributor stays the author; the squash commit
+  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head. CI runs again.
+  The first host can reuse [unchanged comparisons](verification.md#ci-hash-check-as-the-second-host-p148).
+  A fresh reviewer judges every function that has no approval yet. The contributor stays the author. The squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
   them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
   started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
@@ -327,17 +352,35 @@ bare `--poll`), answers that it cannot, and keeps running. Write each command as
 ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
 is turned into a Windows path there.
 
+For an urgent fix (such as a red `main`), a maintainer adds the `bot-priority` label to the PR (`gh pr edit N
+--add-label bot-priority`). A bot then takes it before its queue, on a spare slot and past its claim limit, also when
+it is a maintainer's tooling PR. It counts only when a maintainer added the label, skips no check, and the author's own
+bot still leaves it (`SR_BOT_OWN_PRS`).
+
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
 
+The same hourly check names a bot that has finished no PR for two hours while other PRs have been waiting
+for it. It lists the PRs in progress at the last check-in, if any. This is a notice only. A long review can
+trigger it even when the bot is working normally.
+
+The clock runs while the poller sees work deferred by a busy slot, a claim limit or a fault hold. A PR
+waiting only for a retry, its author or another bot does not start it. A merge, a new rejection, a final
+answer to the author or a handoff to a maintainer resets it. A branch repair or a retry does not.
+An empty queue or more than ten minutes between observations starts the clock over. So does a look with
+nothing held back by a slot, claim limit or fault hold, even while PRs still wait for a retry, so a bot whose
+waiting PRs are all backing off is usually not named. A short restart can
+keep the interval but needs a fresh listing. The check ignores observations older than 30 minutes.
+
 When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
 The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
-as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+as it runs, also on battery; the screen may still turn off. On macOS the request lasts 10 minutes longer than the bot, so
+that the computer does not fall asleep while the bot restarts. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
 own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
 Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
 asleep or the bot frozen; the times of the steps can include it.

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x64b650",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "smart pointer lookup object from a handle returned by value",
+        "fast floating point recipe"
+      ],
+      "still_differs": "The target keeps the finished flag in a register across the release and shares one release block; the candidate duplicates the release on the fire path.",
+      "suspected_cause": "Different block merging around the release, with the float mode as a second open point.",
+      "best_similarity": 76.44,
+      "similarity_basis": "similar bytes of the best align 253/331",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/64b650.cpp"
+      }
+    }
+  ]
+}

@@ -1,26 +1,20 @@
 // Source exposure: mixed (class names and bases from the image's RTTI; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSPlayerMusicChanger, BSTEventSource, BSTEventSink, BSTSingletonImplicit, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter: EXE_RTTI
+// BGSPlayerMusicChanger, BSTEventSource, BSTSingletonImplicit, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter: EXE_RTTI
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl, ProcessEvent, AddEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPlayerMusicChanger::AttachToPlayer, BGSPlayerMusicChanger::player, unk70, sourceState, gap00, cellEvents, deathEvents, notice, sender, listener, newPlayer: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
 
 enum class BSEventNotifyControl : std::uint32_t;
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event* notice, BSTEventSource<Event>* sender) = 0;
-};
 
 template <class Event>
 class BSTEventSource

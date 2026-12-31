@@ -1,49 +1,64 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned-image analysis and community boundary metadata).
-// Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none.
-// Callee targets, offsets, sizes and static addresses are observed in the pinned image.
+// Source exposure: mixed (pinned image, community boundary metadata and existing project declarations).
+// Code origin: original reconstruction. Parameter roles inferred from the corresponding target routines.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Target_11506c0, Target_1176670, Target_11ebbf0, Target_5ac640, Target_1262870, Self_Pot2_4, unk_0, field_4, Self_Pot2_d0, field_d0, Self_Pot2_1f8, field_1f8, Self_Pot2_210, field_210, Self_Pot2_240, field_240, Self_Pot2_460, field_460, PtrOffsetTail2, Op1159270, Op11768d0, Op124b070, Op125dd10, Op125dee0, Op125df30: GUESS(low) STANDIN; partial stand-in helper layouts and declarations
+// PtrOffsetTail2, IndexState, IndexKey, IndexOwner, VisitRecord, VisitOwner, Visitor, ArrayStorage, ArrayOwner, Target_11506c0, Target_11ebbf0, Target_5ac640, Target_1262870, Op1159270, Op124b070, Op125dd10, Op125dee0, Op125df30: GUESS(low) STANDIN; partial layouts, inferred types and placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
-void Target_11506c0(void* p);
-void Target_1176670(void* p);
-void Target_11ebbf0(void* p);
-void Target_5ac640(void* p);
-void Target_1262870(void* p);
 
-struct Self_Pot2_4 {
-    std::uint8_t unk_0[0x4];
-    std::uint8_t field_4;
+namespace Tail2 {
+// Partial view of the lookup state shared by the three operations at offset 0x460.
+struct IndexState {
+    void* buckets;
 };
-struct Self_Pot2_d0 {
-    std::uint8_t unk_0[0xd0];
-    std::uint8_t field_d0;
+struct IndexKey {
+    const void* data;
+    std::uint64_t tag;
 };
-struct Self_Pot2_1f8 {
-    std::uint8_t unk_0[0x1f8];
-    std::uint8_t field_1f8;
+struct IndexOwner {
+    std::uint8_t unknown[0x460];
+    IndexState index;
 };
-struct Self_Pot2_210 {
-    std::uint8_t unk_0[0x210];
-    std::uint8_t field_210;
+static_assert(offsetof(IndexOwner, index) == 0x460, "index offset");
+
+// The visitor receives the record immediately after the leading word.
+struct VisitRecord {
+    std::uint32_t unknown;
 };
-struct Self_Pot2_240 {
-    std::uint8_t unk_0[0x240];
-    std::uint8_t field_240;
+struct VisitOwner {
+    std::uint32_t prefix;
+    VisitRecord record;
 };
-struct Self_Pot2_460 {
-    std::uint8_t unk_0[0x460];
-    std::uint8_t field_460;
+struct Visitor;
+struct ArrayStorage {
+    void* data;
+    std::uint32_t capacity;
+    std::uint32_t unknown;
+    std::uint32_t count;
 };
+struct ArrayOwner {
+    std::uint8_t unknown[0x1F8];
+    ArrayStorage first;
+    ArrayStorage second;
+    std::uint8_t unknown228[0x18];
+    ArrayStorage last;
+};
+static_assert(offsetof(ArrayStorage, count) == 0x10, "count offset");
+static_assert(offsetof(ArrayOwner, second) == 0x210, "second array");
+static_assert(offsetof(ArrayOwner, last) == 0x240, "last array");
+
+void Target_11506c0(IndexState*, const IndexKey*, void*);
+std::uint32_t Target_11ebbf0(VisitRecord*, Visitor*);
+void Target_5ac640(ArrayStorage*, const ArrayStorage*);
+bool Target_1262870(const ArrayStorage*, ArrayStorage*);
+}
 
 struct PtrOffsetTail2 {
-    static void Op1159270(Self_Pot2_460* self);
-    static void Op11768d0(Self_Pot2_d0* self);
-    static void Op124b070(Self_Pot2_4* self);
-    static void Op125dd10(Self_Pot2_1f8* self);
-    static void Op125dee0(Self_Pot2_210* self);
-    static void Op125df30(Self_Pot2_240* self);
+    static void Op1159270(Tail2::IndexOwner* owner, const Tail2::IndexKey* key, void* value);
+    static std::uint32_t Op124b070(Tail2::VisitOwner* owner, Tail2::Visitor* visitor);
+    static void Op125dd10(Tail2::ArrayOwner* owner, const Tail2::ArrayStorage* source);
+    static bool Op125dee0(const Tail2::ArrayOwner* owner, Tail2::ArrayStorage* destination);
+    static void Op125df30(Tail2::ArrayOwner* owner, const Tail2::ArrayStorage* source);
 };

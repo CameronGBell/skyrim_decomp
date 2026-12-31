@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: adapted from the merged unit bscore/BSPointerHandleManagerInterface (0x18ff80): the body of GetSmartPointer, here without clearing a stale handle; the types follow the merged header skyrim_shared/refs/BSPointerHandleLookup.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2676c0 BSPointerHandleManagerInterface<Actor>::GetSmartPointer

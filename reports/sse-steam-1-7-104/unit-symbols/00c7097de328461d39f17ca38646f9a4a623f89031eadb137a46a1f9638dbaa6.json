@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "__real@3f758559": {
+      "rva": 27624664,
+      "size": null
+    },
+    "__real@3f6a4b55": {
+      "rva": 27624660,
+      "size": null
+    },
+    "__real@3f26f151": {
+      "rva": 27624656,
+      "size": null
+    },
+    "?Update@NiBSplineTransformInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAUNiQuatTransform@@@Z": {
+      "rva": 16234528,
+      "size": 739
+    },
+    "?Evaluate@NiBSplineData@@QEBAXMPEAMHPEAVNiBSplineBasisData@@I@Z": {
+      "rva": 16216336,
+      "size": null
+    },
+    "??0NiQuaternion@@QEAA@MMMM@Z": {
+      "rva": 15698480,
+      "size": null
+    },
+    "?NiBSplineCompTransformInterpolatorSlope@@3MA": {
+      "rva": 34403116,
+      "size": null
+    },
+    "?NiBSplineCompTransformInterpolatorIntercept@@3MA": {
+      "rva": 34403112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f758559",
+        "rva": "0x1a584d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f6a4b55",
+        "rva": "0x1a584d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f26f151",
+        "rva": "0x1a584d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@NiBSplineTransformInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAUNiQuatTransform@@@Z",
+        "rva": "0xf7b820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Evaluate@NiBSplineData@@QEBAXMPEAMHPEAVNiBSplineBasisData@@I@Z",
+        "rva": "0xf77110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiQuaternion@@QEAA@MMMM@Z",
+        "rva": "0xef8a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiBSplineCompTransformInterpolatorSlope@@3MA",
+        "rva": "0x20cf32c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiBSplineCompTransformInterpolatorIntercept@@3MA",
+        "rva": "0x20cf328",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

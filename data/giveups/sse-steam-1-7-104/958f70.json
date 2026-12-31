@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x958f70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the callback, an empty text and a list of one button before the call"
+      ],
+      "still_differs": "the target ends the array, the text and the pointer, which the compiler drops in the draft; about 53% of the instructions",
+      "suspected_cause": "an inline callee that uses them",
+      "best_similarity": 47.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

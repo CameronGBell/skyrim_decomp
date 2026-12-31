@@ -1,3 +1,4 @@
+// Code origin: reconstruction from the pinned image with community names and declarations.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Adapted bodies: none.

@@ -10,9 +10,9 @@ bool GetIsCrimeFaction(TESObjectREFR* ref, void* value, void*, double* result)
 {
     *result = 0.0;
     if (ref) {
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
-            if (actor->Function67ea40() == value) {
+            if (actor->GetCrimeFaction() == value) {
                 *result = 1.0;
             }
             if (Script_tls_0x600) {

@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms on the shape of 0x7c7210: member, static, free function, eight constructors"
+      ],
+      "still_differs": "the hash and a saved register have swapped stack slots; the table is cleared to its full size; about 12% of the instructions",
+      "suspected_cause": "constructor of the static table",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

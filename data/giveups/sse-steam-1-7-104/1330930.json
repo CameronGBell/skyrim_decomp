@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1330930",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the merged sibling's form with an inline vector; about 20 forms of the loop, the clear and the text"
+      ],
+      "still_differs": "the order of one compare; the empty text is read once here",
+      "suspected_cause": "another inline helper for the text of an entry",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

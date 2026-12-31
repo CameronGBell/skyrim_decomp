@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd7f720",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form with the table access of the merged resource binding written out"
+      ],
+      "still_differs": "how a handle is set up, the early exit, and registers; about 68% of the instructions",
+      "suspected_cause": "the handle type",
+      "best_similarity": 32.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

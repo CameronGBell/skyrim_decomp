@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; declarations/TESForm.h and bscore/AutoMemContext.h, labelled there; locations in the Fallout siblings reported by the origin check, not opened).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; declarations/TESForm.h and bscore/AutoMemContext.h, labelled there; locations in the Fallout siblings reported by the origin check, not opened; the name SeenData::SetSeenBit from a sibling source, labelled below).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::LoadGame, TESForm::AddChange, LookupByID, TESFullName, BSFixedString, cellFlags, cellGameFlags, extraList, ExtraDataList, TESObjectCELL, fullName, a_owner, a_size, a_string, a_aligned, a_alignment, a_data, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,6 +16,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c13f0.cpp:26 resembles SeenData::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// SeenData::SetSeenBit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -94,6 +96,9 @@ public:
     }
 
     SeenData();
+
+    // Marks or unmarks one of the sixteen by sixteen places; says whether it was marked.
+    bool SetSeenBit(std::uint32_t a_x, std::uint32_t a_y, bool a_value);
 
     virtual ~SeenData();                               // 00
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);   // 01

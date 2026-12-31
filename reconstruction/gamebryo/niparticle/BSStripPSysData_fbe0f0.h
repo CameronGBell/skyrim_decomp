@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, NiColorA, StripPointData, StripData, BSStripPSysData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, NiColorA::r, NiColorA::g, NiColorA::b, NiColorA::a: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
+// NiColorA, StripPointData, StripData, BSStripPSysData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiColorA::r, NiColorA::g, NiColorA::b, NiColorA::a: CRASHLOGGER_PDB(59818@2026.10.24)
 // StripPointData::ptCenter, StripPointData::pointColor, StripPointData::pointSize, StripPointData::pointRadius, StripData::ptRingBuffer, BSStripPSysData::stripData: CRASHLOGGER_PDB(59818@2026.10.24)
 // StripData::segmentCount: CRASHLOGGER_PDB(59818@2026.10.24) OBSERVED; signed load in image
 // gDefaultStripColor, StripPointData::verts, StripPointData::tangentSideVectors, StripPointData::unk3C, StripPointData::unk90, StripPointData::unkB4, StripData::unk08, StripData::unk10, BSStripPSysData::unk00, BSStripPSysData::color, BSStripPSysData::unk40: GUESS(low)
@@ -11,13 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_2dfa60.h"
 
 struct NiColorA
 {

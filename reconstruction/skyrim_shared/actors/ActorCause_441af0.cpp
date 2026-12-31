@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing). See ActorCause_441af0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the list and its lock are named as in skyrim_shared/actors/FreeFunction_441fb0 of open pull request 4210 (commit ba18474b9a, same contributor, MIT); names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x441af0 ActorCause::~ActorCause

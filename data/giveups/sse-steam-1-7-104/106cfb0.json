@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x106cfb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms and more by a second look; a corrected array layout and a reread pointer gained most"
+      ],
+      "still_differs": "a flag is tested after the vector stores, and the registers of a count and a link; about 17% of the instructions",
+      "suspected_cause": "the order of declarations",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

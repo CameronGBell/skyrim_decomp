@@ -7,7 +7,7 @@
 // pullBest, InitSegment, PullBestGrEq, FindBestGrEq, FindGrEq, Remove, alignmentIsOK: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pPrev, pNext, Parent, Child, AddrParent, AddrChild, ParentSeg, Size, Tree, Root, MinShift, MinSize, MinMask, SizeTree, AddrTree, FreeBlocks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetMinSize, kMinHeadSize: GUESS(low)
+// GetMinSize, kMinHeadSize, FindLeEq, ExtendSegment, pushNode, a_segment, a_size: GUESS(low)
 // Adapted bodies: PullBestGrEq, FindBestGrEq, alignmentIsOK and the short pullBest follow the source above, Insert the source below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_o2.cpp:1066
 #pragma once
@@ -34,6 +34,9 @@ public:
 
     // Finds the smallest key that is at least as large as the given one.
     const T* FindGrEq(std::size_t a_key) const;  // callee at 0x11b0d60
+
+    // Finds the largest key that is no larger than the given one.
+    const T* FindLeEq(std::size_t a_key) const;  // callee at 0x11b0e20
 
     // Adds a node; hands out the node that already has its key, or null.
     T* Insert(T* a_node)
@@ -75,6 +78,7 @@ template <class T, class Accessor>
 class RadixTreeMulti
 {
 public:
+    void Insert(T* a_node);  // callee at 0x11b1100
     void Remove(T* a_node);  // callee at 0x11b1470
 
     const T* FindBestGrEq(std::size_t a_key) const { return Tree.FindGrEq(a_key); }
@@ -122,6 +126,9 @@ public:
     // Makes a new segment one free run.
     void InitSegment(TreeSeg* a_segment);  // callee at 0x11b1060
 
+    // Adds the bytes that a segment has grown by to the free runs.
+    void ExtendSegment(TreeSeg* a_segment, std::size_t a_size);  // compared: 0x11b0af0
+
 private:
     // A gap in front of an aligned block stays free only when it is at least this large.
     static constexpr std::size_t kMinHeadSize = 0x80;
@@ -150,6 +157,9 @@ private:
     }
 
     DualTNode* pullBest(std::size_t a_blocks, std::size_t a_alignMask);
+
+    // Puts a free run of a segment into both trees.
+    void pushNode(DualTNode* a_node, TreeSeg* a_segment, std::size_t a_blocks);
 
     std::size_t MinShift;                              // 00
     std::size_t MinSize;                               // 08

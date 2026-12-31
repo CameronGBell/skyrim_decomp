@@ -1,29 +1,23 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (F4 sibling via the included point header; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: from the pinned image listing; the walk follows the merged linear-velocity twin at 0x404d20; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiAVObject, NiNode, bhkCollisionObject, bhkRigidBody, hkpRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the run-time type data of the image has these class names
+// NiAVObject, NiNode, bhkCollisionObject, bhkRigidBody, hkpRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the run-time type data of the image has these class names
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiAVObject::SetAngularVelocityRecursive, bhkCollisionObject::GetRigidBody, bhkRigidBody::SetAngularVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiTArray, NiPoint3, hkVector4, hkpMotion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AsNode, GetCollisionObject, x, y, z, _ptr, children, _data, _capacity, _freeIdx, referencedObject, motion, angularVelocity, operator+: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetAngularVelocity, zeroVector19ba670, xyzw, arrayVtable, Slot01, Slot02, unk00, unk08, unk10, unk14, a_top, a_velocity, a_replace, collision, rigidBody, angular, node, a_source, a_value, a_other, body: GUESS(low)
+// NiTArray, hkVector4, hkpMotion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// AsNode, GetCollisionObject, x, y, z, children, _data, _capacity, _freeIdx, referencedObject, motion, angularVelocity, operator+: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetAngularVelocity, zeroVector19ba670, xyzw, arrayVtable, unk00, unk10, unk14, a_top, a_velocity, a_replace, collision, rigidBody, angular, node, a_source, a_value, a_other, body: GUESS(low)
 // Adapted bodies: NiAVObject::SetAngularVelocityRecursive, after gamebryo/nimain/NiAVObject_404d20.cpp. hkVector4::operator+ has the same form as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:12 (MIT), which was not opened
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class NiNode;
-
-template <class T>
-class NiPointer
-{
-public:
-    // The stored pointer.
-    T* get() const { return _ptr; }
-
-    T* _ptr;
-};
+#include "NiObject.h"
+#include "NiPoint3_f23b90.h"
+#include "NiPointer_194880.h"
 
 // An engine array; its used length is kept in _freeIdx.
 template <class T>
@@ -35,14 +29,6 @@ public:
     std::uint16_t _capacity;
     std::uint16_t _freeIdx;
     std::uint8_t  unk14[0x4];
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 struct hkVector4
@@ -85,18 +71,6 @@ public:
     hkpMotion motion;
 };
 static_assert(0x240 == offsetof(hkpRigidBody, motion) + offsetof(hkpMotion, angularVelocity), "angular velocity sits at 0x240");
-
-class NiObject
-{
-public:
-    virtual ~NiObject();              // 00
-    virtual void    Slot01();         // 01
-    virtual void    Slot02();         // 02
-    virtual NiNode* AsNode();         // 03
-
-    // 08
-    std::uint8_t unk08[0x8];
-};
 
 class bhkRigidBody : public NiObject
 {

@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCompressedMeshShapeShared: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of the shape
+// transforms, bigVertices, BigTriangle::a, BigTriangle::b, BigTriangle::c, BigTriangle::unk06, welding, transform: GUESS(low); the triangle as in bshavok/bhkCompressedMeshShapeData_10a6150.h
+// AppendBigTriangles10e9340, a_geometry, kNoTransform: GUESS(low)
 // getMeshMaterial, BigTriangle, Chunk, MaterialType, kNoReference: GUESS(low)
 // Chunk::materialInfo, Chunk::reference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bitsPerWIndex, wIndexMask, materialType, materials, materials16, materials8, bigTriangles, chunks, meshMaterials, materialStriding, a_key: GUESS(low)
@@ -12,14 +14,22 @@
 
 #include "hkArray.h"
 
+struct hkGeometry;
+struct hkQsTransform;
+struct hkVector4;
+
 class hkpCompressedMeshShapeShared
 {
 public:
     struct BigTriangle
     {
-        std::uint64_t unk00;     // 00
-        std::uint32_t material;  // 08
-        std::uint32_t unk0C;     // 0C
+        std::uint16_t a;          // 00, the numbers of the three corners in bigVertices
+        std::uint16_t b;          // 02
+        std::uint16_t c;          // 04
+        std::uint16_t unk06;      // 06
+        std::uint32_t material;   // 08
+        std::uint16_t welding;    // 0C
+        std::uint16_t transform;  // 0E, the number of a transform or kNoTransform
     };
     static_assert(sizeof(BigTriangle) == 0x10, "BigTriangle size");
 
@@ -44,9 +54,13 @@ public:
     };
 
     static constexpr std::uint16_t kNoReference = 0xFFFF;
+    static constexpr std::uint16_t kNoTransform = 0xFFFF;
 
     // Returns the mesh material of the triangle a_key stands for, or null when it has none.
     const void* getMeshMaterial(std::uint32_t a_key) const;  // compared: 0x10e60e0
+
+    // Adds the big triangles to a geometry, each with three corners of its own.
+    void AppendBigTriangles10e9340(hkGeometry& a_geometry) const;  // compared: 0x10e9340
 
     std::uint8_t           unk000[0x34];      // 000
     std::int32_t           bitsPerWIndex;     // 034
@@ -57,7 +71,8 @@ public:
     hkArray<std::uint32_t> materials;         // 048
     hkArray<std::uint16_t> materials16;       // 058
     hkArray<std::uint8_t>  materials8;        // 068
-    std::uint8_t           unk078[0x20];      // 078
+    hkArray<hkQsTransform> transforms;        // 078
+    hkArray<hkVector4>     bigVertices;       // 088
     hkArray<BigTriangle>   bigTriangles;      // 098
     hkArray<Chunk>         chunks;            // 0A8
     std::uint8_t           unk0B8[0x40];      // 0B8

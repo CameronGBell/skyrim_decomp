@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x128f190",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared indexed and advancing pointers across the block loops, scoped the bit offsets separately and factored out the equal prefix."
+      ],
+      "still_differs": "Advancing both pointers matches the body apart from the two saved registers using earlier stack slots. Unwind validation fails.",
+      "suspected_cause": "The mismatch index or one of the block loads could be passed to a helper by address, changing the temporary storage.",
+      "best_similarity": 87.15,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

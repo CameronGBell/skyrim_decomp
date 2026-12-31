@@ -6,11 +6,13 @@
 // AlchemyItem::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, MagicItem, AlchemyItem, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_formID, a_file, IsInitialized, sourceFiles, formFlags, formID, inGameFormFlags, formType, weight, equipSlot, data, pickupSound, putdownSound, costOverride, addictionItem, addictionChance, consumptionSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, BaseFormComponent, BGSSoundDescriptorForm, TESModelTextureSwap, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, GetFile_1e5ae0, a_index, AddCompileIndex_1e6d00, LookupByID_1e5860, LookupByID_559a10, unk20, Init_1ed110, a_owner, unk08, ResolveEquipSlot_1d7240, Init_1d2dc0, Init_1db770, itemFlags: GUESS(low)
+// TESFile, BGSSoundDescriptorForm, TESModelTextureSwap, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, GetFile_1e5ae0, a_index, AddCompileIndex_1e6d00, LookupByID_1e5860, LookupByID_559a10, unk20, Init_1ed110, a_owner, unk08, ResolveEquipSlot_1d7240, Init_1d2dc0, Init_1db770, itemFlags: GUESS(low)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class TESFile;
 
@@ -37,12 +39,6 @@ public:
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class SpellItem : public TESForm
 {

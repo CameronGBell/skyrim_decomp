@@ -1,25 +1,56 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// Functionde05b0: GUESS(low)
-// helper types, members: GUESS(low)
+// GASRefCountBase, GASObject, GASObjectInterface: CRASHLOGGER_PDB(59818@2026.10.24)
+// ScriptObject25, GetType, unk08, unk38, unk68, prototype: GUESS(medium); from interface dispatch and delete sizes
+// FreeScriptStorage: GUESS(medium); sized deallocation helper called by the deleting destructor
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-struct Objde05b0
+class GASObject;
+template <class T>
+class GASRefCountBase
 {
-	const void* const* vtable00;
-	std::uint8_t       unk08[0x18];
-	const void* const* vtable20;
+public:
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual ~GASRefCountBase();  // 02
+    unsigned long long unk08[3];
 };
-static_assert(offsetof(Objde05b0, vtable00) == 0x00, "Objde05b0::vtable00 offset");
-static_assert(offsetof(Objde05b0, vtable20) == 0x20, "Objde05b0::vtable20 offset");
+static_assert(sizeof(GASRefCountBase<GASObject>) == 0x20, "primary base size");
 
-extern const void* const kVtableAde05b0[];
-extern const void* const kVtableBde05b0[];
+class GASObjectInterface
+{
+public:
+    virtual ~GASObjectInterface();  // 00
+    virtual void Unk_01();
+    virtual int GetType();  // 02
+    unsigned long long unk08;
+    GASObject* prototype;
+};
 
-void Helperddd750(Objde05b0* a_obj);
+class GASObject : public GASRefCountBase<GASObject>, public GASObjectInterface
+{
+public:
+    ~GASObject() override;  // 0xd116d0
+    unsigned long long unk38[6];
+};
 
-void Functionde05b0(Objde05b0* a_obj);
+class ScriptObject25 : public GASObject
+{
+public:
+    ~ScriptObject25() override;  // 0xddd750
+    int GetType() override;
+    unsigned long long unk68[20];
+};
+static_assert(sizeof(ScriptObject25) == 0x108, "object size");
+
+// ScriptObject27: GUESS(medium); type code returned by the secondary interface at 0xde0cb0
+class ScriptObject27 : public ScriptObject25
+{
+public:
+    ~ScriptObject27() override;
+    int GetType() override;
+};
+
+// The deleting variant at 0xde0720 passes the complete object and its size to 0x1177a80.
+void FreeScriptStorage(void* a_object, unsigned long long a_size);

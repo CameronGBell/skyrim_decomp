@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// 0x431c90 BSFaceGenKeyframeMultiple::Function431c90
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenKeyframeMultiple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframe: STANDIN EXE_RTTI
 // values, count, isUpdated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // timer: CRASHLOGGER_PDB(59818@2026.10.24); BSFaceGenKeyframe member at 0x0C
 // type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSFaceGenKeyframe member at 0x08
 // BSFaceGenKeyframeMultiple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders that keep the vtable index of the call at 0x60; Unk_01 to Unk_0D
+// GetValue: GUESS(low); the bounds-checked read that the comparison makes on both sides
 // Function431c90: GUESS(low); placeholder name, signature inferred from the listing
 #pragma once
 
@@ -37,6 +37,9 @@ public:
     virtual void Unk_0B();
     virtual bool Unk_0C();  // slot at vtable+0x60
     virtual void Unk_0D();
+
+    // The value at an index; out-of-range indices return zero.
+    float GetValue(std::uint32_t a_index) const { return a_index < count ? values[a_index] : 0.0f; }
 
     float*        values;     // 10
     std::uint32_t count;      // 18

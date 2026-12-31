@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information and reflection data; CrashLogger PDB names and layouts; 2013 map symbol names; community declarations, partly through the included headers; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information and reflection data; CrashLogger PDB names and layouts; names from the 2013 linker map (tesv-2013-map); community declarations, partly through the included bshavok/hkpShapeCollection_b495b0.h, bshavok/hkpWorld_b5a190.h and unmapped/support/FreeFunction_b3b520.h, labelled there; locations in the FO3 and F4 siblings, named by the origin check and not opened).
 // Code origin: written from the pinned image listing; writeTimerCommand follows the merged bshavok/hkpWorldCallbackUtil_b69d40.h, and hkVector4_c34100::operator= follows CommonLibSSE-NG.
-// Adapted bodies: writeTimerCommand, from bshavok/hkpWorldCallbackUtil_b69d40.h; hkVector4_c34100::operator=, from hkVector4::operator= in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:6 (MIT)
+// Adapted bodies: writeTimerCommand, from writeTimerCommand in the merged unit bshavok/hkpWorldCallbackUtil_b69d40.h:68 (commit 08d2f4c0cf, MIT; the body is original there); hkVector4_c34100::operator=, from hkVector4::operator= in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:6 (MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 (similar body: hkVector4::operator=; not opened, nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_3_f2.cpp:25 (similar body: writeTimerCommand, named for the same helper in bshavok/hkMonitorStream_bb3c80.h; not opened, nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionc34100, Functionc34350, Functionc345b0: GUESS(low); an agent table that starts as the one of the merged unmapped/support/FreeFunction_c31090.h gets their addresses afterwards
 // Functionc32bf0, Functionc33050, Functionc33280: GUESS(low); the merged unmapped/support/FreeFunction_c33720.h declares them as Callbackc32bf0, Callbackc33050 and Callbackc33280 without parameters, because it only takes their addresses
@@ -13,16 +14,20 @@
 // hkpCdBody_c34100, hkpCollidable_c34100, hkpTypedBroadPhaseHandle_c34100: STANDIN GUESS(low); views of hkpCdBody, hkpCollidable and hkpTypedBroadPhaseHandle with the constructors and members that the merged bshavok/hkpWorld_b5a190.h leaves out
 // hkpCollidable_c34100::ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, boundingVolumeData, allowedPenetrationDepth: OBSERVED; names and offsets from the image's reflection data
 // setOwner, setShapeAndParent, kNoOwnerOffset, a_owner, a_shape, a_shapeKey, a_motion, a_parent, a_type: GUESS(low)
-// hkVector4_c34100, hkRotation_c34100, hkTransform_c34100: STANDIN GUESS(low); hkVector4, hkRotation and hkTransform declared again because the hkTransform of bshavok/hkpConvexTransformShape_b41c60.h holds its translation as a bare __m128, while the hkVector4 of bshavok/hkVector4_b06940.h and the one of bshavok/hkpMultiSphereAgent_c8e8f0.h write a copy constructor, and these vectors have an assignment operator only
+// hkTransform_c34100: STANDIN GUESS(low); a view of hkTransform with a copy constructor of its own, like hkTransform_c8e8f0 in the merged bshavok/hkpMultiSphereAgent_c8e8f0.h, because the one in bshavok/hkpConvexTransformShape_b41c60.h holds its translation as a bare __m128
+// hkVector4_c34100, hkRotation_c34100: STANDIN GUESS(low); hkVector4 and hkRotation for that view; the merged bshavok/hkpMultiSphereAgent_c8e8f0.h declares both again as well and cannot stand beside bshavok/hkVector4_b06940.h, which bshavok/hkpConvexTransformShape_b41c60.h includes
 // hkVector4::quad, hkVector4::a_rhs, hkRotation::col0, hkRotation::col1, hkRotation::col2, hkTransform::rotation, hkTransform::translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFirstKey, GetNextKey, GetChildShape, a_oldKey, a_key, a_buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk80, otherRotation, otherTranslation, a_other: GUESS(low)
+// unk80, ChildInfo::unk18, otherRotation, otherTranslation, a_other, body, capacity, list, listShape, result: GUESS(low)
 // hkArrayUtil, hkArrayUtil::_reserve: STANDIN SYMBOLS(tesv-2013-map); declared again because the merged bshavok/hkArrayUtil.h brings its own hkMemoryAllocator, which cannot stand beside the one of bshavok/hkpWorld_b5a190.h
 // hkArray_c34100: STANDIN GUESS(low); hkArrayBase of the shared header with the two steps used here
 // hkArray_c34100::reserve, hkArray_c34100::setSize, a_count, a_allocator, a_array, a_numElements, a_elementSize, a_shapes, a_numShapes, a_policy: GUESS(low)
 // writeTimerCommand, stream, command: GUESS(low); the names of the merged bshavok/hkpWorldCallbackUtil_b69d40.h
 // g_timerName1a11db8, a_name, ObjectBuffer_c34100, ObjectBuffer_c34100::get, bytes, ReplaceBodyA, DestroyListShape, a_body, a_list, a_bodyA, a_input, a_entry, a_agentData, a_normal, a_output: GUESS(low)
-// hkpShapeCollection, hkpShapeBuffer, kInvalidShapeKey: from bshavok/hkpShapeCollection_b495b0.h; hkTransform, hkpShape_b41c60, g_timerEnd: from bshavok/hkpConvexTransformShape_b41c60.h; hkVector4: from bshavok/hkVector4_b06940.h; hkpShape, hkpCdBody, hkpTypedBroadPhaseHandle, hkpProcessCollisionInput, hkMonitorStream, hkTimerCommand, hkArrayBase, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkpWorld_b5a190.h; TinyLeafObjb3b520, Functionb3b520: from unmapped/support/FreeFunction_b3b520.h; labelled there
+// hkpShapeCollection, hkpShapeBuffer, kInvalidShapeKey: from bshavok/hkpShapeCollection_b495b0.h; hkTransform, hkpShape_b41c60, g_timerEnd: from bshavok/hkpConvexTransformShape_b41c60.h; hkVector4: from bshavok/hkVector4_b06940.h; labelled there
+// hkpShape, hkpCdBody, hkpTypedBroadPhaseHandle, hkpProcessCollisionInput, hkMonitorStream, hkTimerCommand, current, end, g_hkMonitorStreamTlsIndex, hkArrayBase, capacityAndFlags, hkMemoryAllocator, hkContainerHeapAllocator, getAllocator: from bshavok/hkpWorld_b5a190.h, labelled there
+// TlsGetValue: OBSERVED; the kernel32 import that the target calls, declared in bshavok/hkpWorld_b5a190.h
+// TinyLeafObjb3b520, Functionb3b520: from unmapped/support/FreeFunction_b3b520.h, labelled there
 #pragma once
 
 #include <cstddef>

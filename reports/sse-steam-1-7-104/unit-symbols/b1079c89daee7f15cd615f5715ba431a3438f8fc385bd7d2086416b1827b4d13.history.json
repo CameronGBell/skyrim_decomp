@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b1079c89daee7f15cd615f5715ba431a3438f8fc385bd7d2086416b1827b4d13.json",
+  "versions": [
+    {
+      "sha256": "b1079c89daee7f15cd615f5715ba431a3438f8fc385bd7d2086416b1827b4d13",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?Functiona03900@Actor@@SAXPEAVIVirtualMachine@BSScript@@IPEAV1@@Z",
+        "?Function6e6530@@YAXXZ",
+        "?Function2c2e60@TESObjectCELL@@QEAAXPEAXM0MP6AXXZPEAVActor@@@Z",
+        "?kText1995ee0@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVActor@@PEBDPEAVIVirtualMachine@BSScript@@II@Z",
+        "?sub_1405CF640@Actor@@QEAAPEAVNiPoint3@@XZ"
+      ]
+    }
+  ]
+}

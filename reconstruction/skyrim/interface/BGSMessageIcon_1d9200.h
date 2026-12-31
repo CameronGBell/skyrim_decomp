@@ -29,7 +29,8 @@ SOFTWARE.
 */
 #pragma once
 #include <cstdint>
-class BSString; class BSFixedString { const char* data; };
+#include "../../bscore/BSFixedString.h"
+class BSString;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent()=0; virtual void ClearDataComponent()=0; virtual void CopyComponent(BaseFormComponent*); };
 class TESTexture: public BaseFormComponent { public: void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual std::uint32_t GetMaxAllowedSize(); virtual const char* GetAsNormalFile(BSString&) const; virtual const char* GetDefaultPath() const; BSFixedString textureName; };
 class TESIcon: public TESTexture { public: const char* GetDefaultPath() const override; };

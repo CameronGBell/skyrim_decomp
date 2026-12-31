@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/792af7059c571d5231af7e690798f29461c261921502bf5a3bf846ad94de76df.json",
+  "versions": [
+    {
+      "sha256": "792af7059c571d5231af7e690798f29461c261921502bf5a3bf846ad94de76df",
+      "base": null,
+      "added": [
+        "?EntityRemovedCallback@BGSAcousticSpaceListener@@UEAAXPEAVhkpEntity@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_cameraOwner31a5478@@3PEAUCameraOwner31a5478@@EA",
+        "?Deactivate@BGSAcousticSpace@@SAXPEAV1@@Z",
+        "?FindCollidableRef@TESHavokUtilities@@YAPEAVTESObjectREFR@@AEBVhkpCollidable@@@Z"
+      ]
+    }
+  ]
+}

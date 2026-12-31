@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c3f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms of the release"
+      ],
+      "still_differs": "the image reads the pointer again after the last release and deletes it without a null test; the frame differs too",
+      "suspected_cause": "another form of the smart pointer",
+      "best_similarity": 30.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

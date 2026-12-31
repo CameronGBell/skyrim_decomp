@@ -477,7 +477,7 @@ inline void GetSurfaceInfo(std::size_t width, std::size_t height, DXGI_FORMAT fm
     *outRowBytes = rowBytes;
 }
 
-// Lists where every mip of every picture lies in the file, and leaves out the mips that are larger than maxsize.
+// Fills initData with the address and pitches of every mip of every array item in bitData, leaving out mips larger than maxsize.
 // NOTE: original counts the mips it leaves out for every picture of an array; the text of 8fe9c87 counts them for the first one only.
 HRESULT FillInitData(std::size_t width, std::size_t height, std::size_t depth, std::size_t mipCount, std::size_t arraySize, DXGI_FORMAT format, std::size_t maxsize, std::size_t bitSize, const std::uint8_t* bitData,
     std::size_t& twidth, std::size_t& theight, std::size_t& tdepth, std::size_t& skipMip, D3D11_SUBRESOURCE_DATA* initData)

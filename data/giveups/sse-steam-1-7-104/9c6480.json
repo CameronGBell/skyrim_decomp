@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c6480",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "six forms"
+      ],
+      "still_differs": "the allocation, the copy of the id and the frame",
+      "suspected_cause": "another set of inline helpers",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a separate immutable key for both map operations while retaining the quest value."
+      ],
+      "still_differs": "Compiled output differs in the quest identifier stores and shared record release.",
+      "suspected_cause": "Passing the key by reference may lengthen its lifetime.",
+      "best_similarity": 41.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

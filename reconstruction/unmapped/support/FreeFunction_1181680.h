@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function1181680, Pool1181680, Owner1181680, Context1181680, Obj1181680, RegisterObj1181680, AcquireBlock, SetTarget, SetParent, GetKey, owner18, pool20, slot330, Slot00, Slot08, Slot10, Slot18, Slot20, Slot28, Slot30, Slot38, Slot40, Slot48, Slot50, Slot58, Slot60, Slot68, Slot70, Slot78, Slot80, Slot88, Slot98, SlotA0, SlotA8, SlotB0, SlotB8, SlotC0, SlotC8, SlotD0, SlotD8, SlotE0, SlotE8, SlotF0, SlotF8, Slot100, Slot108, Slot110, Slot118, Slot120, Slot128, Slot130, Slot138, Slot140, Slot148, Slot150, Slot158: GUESS(low)
+// RegisterSlot_1181680, field00, field04, field0C, field10, flag20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,10 +36,20 @@ struct Pool1181680
     virtual void* AcquireBlock(std::size_t a_size, std::uint32_t a_flags);
 };
 
+struct RegisterSlot_1181680 {
+    std::uint32_t field00;
+    std::uint32_t field04;
+    std::uint32_t unk08;
+    std::uint32_t field0C;
+    std::uint32_t field10;
+    std::uint8_t unk14[0xC];
+    std::uint8_t flag20;
+};
+
 struct Owner1181680
 {
     std::uint8_t unk00[0x330];
-    std::uint8_t slot330;
+    RegisterSlot_1181680 slot330;
 };
 static_assert(offsetof(Owner1181680, slot330) == 0x330, "Owner1181680::slot330 offset");
 

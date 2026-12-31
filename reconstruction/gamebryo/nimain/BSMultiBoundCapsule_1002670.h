@@ -6,7 +6,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // BSMultiBoundShape::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
-// NiPoint3, NiPoint3::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSMultiBoundCapsule::pointA, ::pointB, ::radius: GUESS(low); two points the constructor zeroes, then a float it leaves alone
 #pragma once
 
@@ -15,15 +15,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "NiPoint3_2dfa60.h"
 
 class BSMultiBoundShape : public NiObject
 {

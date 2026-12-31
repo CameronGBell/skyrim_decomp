@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9984b0 MapCameraStates__World::sub_1408E0DE0
+// CI hash: 0x9984b0 ?sub_1408E0DE0@MapCameraStates__World@@QEAAXXZ
 // Adapted bodies: none
 #include "MapCameraStates__World_9984b0.h"
 

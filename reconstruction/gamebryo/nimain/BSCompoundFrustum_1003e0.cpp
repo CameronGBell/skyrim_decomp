@@ -8,5 +8,5 @@
 // Adapted bodies: none.
 #include "BSCompoundFrustum_1003e0.h"
 
-// 0x15100b0 uses it; CrashLogger calls that function ShadowSceneNode::PropagateRoomVisibility.
+// Used by ShadowSceneNode::PropagateRoomVisibility at 0x15100b0.
 static BSCompoundFrustum g_compoundFrustum33d4110;

@@ -3,24 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFloatsExtraDataPoint3Controller, NiPoint3Interpolator, NiFloatsExtraData, NiInterpolator: EXE_RTTI
 // NiFloatsExtraDataPoint3Controller::SynchronizePoseInterpolator_140CE9C00, NiFloatsExtraData::GetValue: CRASHLOGGER_PDB(59818@2026.10.24); the name carries a stale address suffix that is not this build's address
-// NiRTTI, name, baseRTTI, GetRTTI, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI, name, baseRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRTTI::MatchesType: GUESS(low); the name is invented, the body is the community one named on the Adapted bodies line
 // AsPoint3Interpolator, SetPoseVector, g_point3InterpolatorType331ef10, floatsData, firstFloat, unk00, slot00, slot01: GUESS(low)
 // Adapted bodies: NiRTTI::MatchesType is adapted from the base walk in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRTTI.h:105 to 111 (MIT); some of those body lines were seen during a declaration search.
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3(float px, float py, float pz) :
-        x(px), y(py), z(pz)
-    {}
-
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_2dfa60.h"
 
 struct NiRTTI
 {

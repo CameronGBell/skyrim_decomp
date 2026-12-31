@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the Fallout 4 sibling (f4_decomp) is cited only in resemblance notes and was not opened; labelled declarations through bscore/MemoryManager.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing are written like the merged unit skyrim/papyrus/ObjectReference_a44940.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa32e90 papyrus::SPELL::Cast
+// CI hash: 0xa32e90 ?Cast@SPELL@papyrus@@SA_NPEAVVM@@IPEAVSpellItem@@PEAVTESObjectREFR@@2@Z
 // Adapted bodies: none
 #include "SPELL_a32e90.h"
 

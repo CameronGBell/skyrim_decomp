@@ -12,9 +12,9 @@ void CombatTargetSelector::Function861e80(Arg636ab0* a_arg)
     {
         std::uint32_t formId = 0;
         a_arg->ReadFormID(formId);
-        Actor* actor = dynamic_cast<Actor*>(TESForm::LookupByID(formId));
+        Actor* actor = dynamic_cast<Actor*>(TESForm::LookupFormById(formId));
         std::uint32_t handle;
-        if (actor && (actor->unk28 & 0x3FF) == 0) {
+        if (actor && (actor->refCount & 0x3FF) == 0) {
             handle = kNullHandle;
         } else {
             Local17d4b0 local;

@@ -1,38 +1,20 @@
 // Source exposure: mixed (image RTTI; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, BSTEventSink, BSTEventSource, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, BSScript::IFreezeQuery, BSScript::IStackCallbackSaveInterface, BSScript::StatsEvent, SkyrimScript::StatsEvent, the event structs named in the base list: EXE_RTTI; the base order and offsets are the RTTI's
-// BSEventNotifyControl, kContinue, ProcessEvent, TESFormDeleteEvent::formID, VMHandle, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, BSScript::IFreezeQuery, BSScript::IStackCallbackSaveInterface, BSScript::StatsEvent, SkyrimScript::StatsEvent, the event structs named in the base list: EXE_RTTI; the base order and offsets are the RTTI's
+// BSTEventSource: EXE_RTTI STANDIN; through bscore/BSTEventSource_2e1810.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSource_2e1810.h
+// kContinue, ProcessEvent, TESFormDeleteEvent::formID, VMHandle, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSource_2e1810.h
 // SkyrimScript::ObjectBindPolicy, SkyrimScript::Profiler, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, SkyrimScript::HandlePolicy::GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::ForgetHandle9da9f0, ObjectBindPolicy::ForgetHandle9bc750, Profiler::ForgetHandle9c3e40, unk210, unk338, unk480, unk488, unk00: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSTEventSource_2e1810.h"
 
 using FormID = std::uint32_t;
 using VMHandle = std::uint64_t;
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-    kStop = 1
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    // 00: sinks, pending registrations and removals, lock and busy flag
-    std::uint64_t unk00[0xB];
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event* event, BSTEventSource<Event>* source) = 0;
-};
 
 template <class Owner>
 struct BSTSDMTraits

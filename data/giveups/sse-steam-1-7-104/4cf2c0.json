@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4cf2c0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "triage only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "needs BSNavmeshObstacleData, whose only model defines its own NiRefObject and NiPointer, and a bhkRigidBody collidable view",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

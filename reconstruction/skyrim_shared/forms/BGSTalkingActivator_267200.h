@@ -1,14 +1,17 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; the included skyrim_shared/forms/TESBoundAnimObject.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; class views follow the shared headers and the task symbol index.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/forms/TESBoundAnimObject.h for TESBoundAnimObject.
 // BGSTalkingActivator, BGSTalkingActivator::~BGSTalkingActivator, BGSTalkingActivator::InitializeData, BGSTalkingActivator::Load, BGSTalkingActivator::SaveGame, BGSTalkingActivator::LoadGame, BGSTalkingActivator::Revert, BGSTalkingActivator::InitItemImpl, BGSTalkingActivator::GetDangerous, BGSTalkingActivator::Activate, BGSTalkingActivator::SetObjectVoiceType, BGSTalkingActivator::GetObjectVoiceType, BGSTalkingActivator::GetReflectedByAutoWater, TESObjectACTI::~TESObjectACTI, TESObjectACTI::InitializeData, TESObjectACTI::ClearData, TESObjectACTI::Load, TESObjectACTI::SaveGame, TESObjectACTI::LoadGame, TESObjectACTI::InitItemImpl, TESObjectACTI::GetIgnoredBySandbox, TESObjectACTI::IsWater, TESObjectACTI::Activate, TESObjectACTI::GetWaterType, TESObjectACTI::GetActivateText, TESObjectACTI::CalculateDoFavor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectACTI, BGSVoiceType, TESWaterForm, BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTalkingActivator::ReadFromFileStream_140212B20: CRASHLOGGER_PDB(59818@2026.10.24)
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
 // unknown30, unknownC8, unkD0, unk2E9: GUESS(low)
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the three methods and the flag byte the body reads are declared
 // TESFile::GetCurrentSubRecordType, TESFile::ReadData, TESFile::SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectACTI::InitBase267200, TESObjectACTI::LoadChunk279900, SetInitialized: GUESS(low); member names read from the task symbol index
+// TESBoundAnimObject, TESBoundObject: from skyrim_shared/forms/TESBoundAnimObject.h, labelled there
+// unk000, a_buf, a_size, a_mod, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_activator, a_dst, a_arg2, a_toActivate, a_file, a_arg4, a_voiceType, a_form, a_set: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaec370",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared descriptor indexing and a channel accessor, checked the active flag as a byte or bool, and used precise and fast FP."
+      ],
+      "still_differs": "Most of the vectorized inner loop aligns. The outer loop caches the count and addresses every field through the same induction variable.",
+      "suspected_cause": "The descriptor used by the format test may be accessed through a different typed view of the block.",
+      "best_similarity": 62.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

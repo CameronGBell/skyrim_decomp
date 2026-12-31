@@ -10,6 +10,8 @@
 // GPtr, Set, object, a_object, ActiveMovieHolder, m_activeMovieHolder, movie, refObj, QueueCall, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, unk00, unk08, unk10, unk20, unk60, entry, holder, a_call: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0); GRefCountNTSImpl::AddRef has the shape of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5 (MIT).
 // GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others and uses the shared GASString.h, while this header has its own GASString with inline counting; no unit uses both. The class name GASGlobalContext is in both sources that the two headers name. stringManager is a member of the GASStringBuiltinManager base there; the view here folds that base into GASGlobalContext.
+// Source_d0bc90: from unmapped/support/FreeFunction_d0bc90.h, labelled there
+// kNull, kNumber, kInteger, number, integer, GetLevel_d48630, a_level: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -94,11 +96,18 @@ struct GASString
     GASStringNode* node;  // 00
 };
 
-// A script value; only the string form is needed here.
+struct Source_d0bc90;
+
+// Script values for queued calls can hold strings, source handles, numbers or null.
 class GASValue
 {
 public:
     GASValue() : type(kUndefined) {}
+    // The null tag carries no payload. Numeric arguments share the string pointer slot.
+    explicit GASValue(std::nullptr_t) : type(kNull) {}
+    explicit GASValue(double a_value) : type(kNumber), number(a_value) {}
+    explicit GASValue(int a_value) : type(kInteger), integer(a_value) {}
+    explicit GASValue(Source_d0bc90* a_value);  // callee at 0xd0bc90
     explicit GASValue(const GASString& a_value) : type(kString), string(a_value.node) { string->AddRef(); }
     GASValue(const GASValue& a_value);  // callee at 0xd0b700
     ~GASValue();                        // callee at 0xd0be30
@@ -106,10 +115,17 @@ public:
 
 private:
     static constexpr std::uint8_t kUndefined = 0;
+    static constexpr std::uint8_t kNull = 1;
+    static constexpr std::uint8_t kNumber = 3;
+    static constexpr std::uint8_t kInteger = 4;
     static constexpr std::uint8_t kString = 5;
 
     std::uint8_t   type;         // 00
-    GASStringNode* string;       // 08
+    union {
+        GASStringNode* string;
+        double         number;
+        int            integer;
+    };                           // 08
     std::uint8_t   unk10[0x10];  // 10
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
@@ -304,6 +320,9 @@ public:
 class GFxMovieRoot
 {
 public:
+    // View the level character as the sprite accepted by SetNativeCall.
+    GFxSprite* GetLevel_d48630(std::int32_t a_level) const;  // callee at 0xd48630
+
     std::uint8_t     unk00[0x58];
     GFxSprite*       timeline;  // 58
     std::uint8_t     unk60[0x24B0];

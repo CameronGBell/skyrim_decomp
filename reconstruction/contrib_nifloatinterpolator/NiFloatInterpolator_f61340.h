@@ -1,17 +1,16 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, NiObject, NiPointer, _ptr, _refCount, NiBinaryStream, _absoluteCurrentPos, _readFn, NiStream, iStr, NiFloatInterpolator, NiFloatInterpolator::LoadBinary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFloatInterpolator::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiKeyBasedInterpolator, NiFloatData, ResolveLinkID, floatValue, floatData, unk10, unk1C, unk00, unk0C, unk1C, unk28: GUESS(low)
 // _InterlockedIncrement, _InterlockedDecrement: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_f_f4_mbsfixedstring.cpp:599 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: atomic reference count increment
-extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: atomic reference count decrement
+#include "../gamebryo/nianimation/NiPointer_f61340.h"
 
 class NiRefObject
 {
@@ -37,29 +36,6 @@ class NiObject : public NiRefObject
 
 class NiFloatData : public NiObject
 {
-};
-
-// Smart pointer that counts references on assignment.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_ptr)
-    {
-        if (_ptr != a_ptr) {
-            T* old = _ptr;
-            if (a_ptr) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&a_ptr->_refCount));  // atomic reference count increment
-            }
-            _ptr = a_ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
 };
 
 class NiBinaryStream

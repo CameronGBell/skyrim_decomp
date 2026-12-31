@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 map names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 map names; the executable's run-time type information; the pinned image listing). See CraftingSubMenu_917de0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; both bodies follow AlchemyMenu::Function917de0 of skyrim/interface/CraftingSubMenu_917de0.cpp; names as labelled in the header
 // Adapted bodies: SmithingMenu::Function917ba0 and ConstructibleObjectMenu::Function9180d0 follow AlchemyMenu::Function917de0 of skyrim/interface/CraftingSubMenu_917de0.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

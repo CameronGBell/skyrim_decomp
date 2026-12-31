@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x502ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged classes of 0x4f9980 for locations, steps and the mesh, forms of the centre of a triangle"
+      ],
+      "still_differs": "same length, 1041 of 1059 bytes; only which registers hold two coordinates and the constant one third",
+      "suspected_cause": "unknown",
+      "best_similarity": 90.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

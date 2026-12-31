@@ -21,5 +21,5 @@ static void* ResolveBase(TESBoundObject* a_base)
 
 bool TESObjectREFR::Function2e3fd0()
 {
-    return ResolveBase(objectReference) != nullptr;
+    return ResolveBase(data.objectReference) != nullptr;
 }

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x984080",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 59% of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the call of 0x98e3a0 as a member of the menu topic manager, which the register of the object supports: one byte short",
+        "five forms of the test for an actor"
+      ],
+      "still_differs": "the form that matches casts to an actor, tests it and casts again, which only repeats the first cast",
+      "suspected_cause": "an inline test that casts for itself",
+      "best_similarity": 86.84,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

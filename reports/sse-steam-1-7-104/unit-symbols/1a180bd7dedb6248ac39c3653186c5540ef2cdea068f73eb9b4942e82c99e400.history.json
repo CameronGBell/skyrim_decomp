@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a180bd7dedb6248ac39c3653186c5540ef2cdea068f73eb9b4942e82c99e400.json",
+  "versions": [
+    {
+      "sha256": "1a180bd7dedb6248ac39c3653186c5540ef2cdea068f73eb9b4942e82c99e400",
+      "base": null,
+      "added": [
+        "?UpdateOwned591050@@YAXPEAUOwned_57f450@@@Z",
+        "?StepA_591c70@@YAXPEAUOwned_57f450@@@Z",
+        "?StepB_5a77a0@@YAXXZ",
+        "?StepC_596780@@YAXXZ",
+        "?StepD_59b870@@YAXXZ",
+        "?Function585f20@@YAXXZ",
+        "?Function582840@@YAXXZ"
+      ]
+    }
+  ]
+}

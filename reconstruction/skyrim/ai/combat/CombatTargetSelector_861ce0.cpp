@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x861ce0 CombatTargetSelector::CombatTargetSelector
 // CI hash: 0x861ce0 ??0CombatTargetSelector@@QEAA@PEAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "CombatTargetSelector_861ce0.h"
 
 // Builds the object from its arguments.

@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the class layout follows skyrim/ai/Crime_7b7830.h (open pull request 4634 at commit 25741b858b, same contributor, MIT), the load helpers skyrim/ai/BGSProcedureDialogueActivateExecState_4634d0.h and the handle array skyrim/ai/BGSProcedureFleeExecState_46a980.h (both open pull request 4687 at commit bab1302e4c, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_8_o2.cpp:196 resembles ReadForm (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_0_o2.cpp:484 resembles ActorHandleArray::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Crime, TESBoundObject, TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Crime is declared again because the one in skyrim/ai/ProcessLists_782700.h has only the number and the faction
 // Crime::actorsKnowOfCrime, Crime::crimeFaction, Crime::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

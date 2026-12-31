@@ -60,6 +60,15 @@ class TaskFiles(unittest.TestCase):
             self.assertIn(name, files)
         self.assertFalse(any(name.startswith(('.local', 'data/', 'findings/')) for name in files))
 
+    def test_a_read_only_manifest_has_the_same_host_inputs(self):
+        self.write()
+        task = pipeline.load_task(self.task_dir)
+        with patch.object(pipeline.sparse, 'source_evidence') as fetch:
+            lookup = pipeline.unit_manifest(task, materialize_evidence=False)
+            fetch.assert_not_called()
+            self.assertEqual(lookup, pipeline.unit_manifest(task))
+            fetch.assert_called_once()
+
     def test_unit_recipe_line_wins_over_the_task_file(self):
         repo = self.tmp / 'repo'
         (repo / 'builds').mkdir(parents=True)

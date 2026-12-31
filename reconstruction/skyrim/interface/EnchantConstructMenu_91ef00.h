@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; it is shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp of the open pull request 4096 (commit 7d97c9fb04, same contributor, MIT)
+// Code origin: written from the pinned image listing; it is shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp (merged with pull request 4096)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header
 // CraftingSubMenus::EnchantConstructMenu: EXE_RTTI STANDIN; the compared function is registered as a script callback by the menu's virtual function 0x91e050

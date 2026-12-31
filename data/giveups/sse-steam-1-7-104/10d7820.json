@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d7820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two rounds: order of the parameters corrected, a struct for the result, timer events"
+      ],
+      "still_differs": "the setup of the loop counter, and the order of a switch and the table stores; about 25% of the instructions",
+      "suspected_cause": "order of the statements",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

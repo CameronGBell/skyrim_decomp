@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xecff70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a draft with the merged registrar of 0xed08e0"
+      ],
+      "still_differs": "the target has an aligned frame, and the stack size differs; about 38% of the instructions",
+      "suspected_cause": "an aligned local object",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatDisableActionController, CombatObject, NiRefObject: EXE_RTTI
+// CombatDisableActionController, CombatObject: EXE_RTTI
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveForm: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
-// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 1 to 4, in the order of the merged unit CombatAreaReference_80ef80.h
-// CombatDisableActionController::SaveGame, CombatDisableActionController::targetHandle, NiRefObject::refCount, NiRefObject::unk0C, RefrPointer18ff80: GUESS(low)
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 1 to 4, in the order of the merged unit CombatAreaReference_80ef80.h
+// CombatDisableActionController::SaveGame, CombatDisableActionController::targetHandle, RefrPointer18ff80: GUESS(low)
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSPointerHandle, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -12,18 +13,9 @@
 #include <cstdint>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "../../../declarations/NiRefObject.h"
 
 class BGSLoadGameBuffer;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class CombatObject : public NiRefObject
 {

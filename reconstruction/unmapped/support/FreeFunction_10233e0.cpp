@@ -219,7 +219,7 @@ bool _LegacyExpandScanline( void* pDestination, std::size_t outSize, DXGI_FORMAT
     return false;
 }
 
-// Copies the pixels of a file into the pictures of an image, converting as asked.
+// Copies the pixel data of a DDS file into each picture of the scratch image, expanding or converting it as the flags ask.
 HRESULT _CopyImage( const void* pPixels, std::size_t size,
                            const TexMetadata& metadata, std::uint32_t cpFlags, std::uint32_t convFlags, const std::uint32_t *pal8, const ScratchImage& image )
 {

@@ -9,6 +9,7 @@
 // kCharacterMemoryContext, kScrapAlignment, kProxyCreationAssert, context, missing, storage, info, lock, error, proxy: GUESS(low)
 // Unk_2F, Unk_2E: CrashLogger has them as bhkCharacterProxyCinfo::Create and ahkpCharacterProxy::Create, after the objects they make
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "bhkCharacterProxy_10de750.h"
 
 #include "bscore/AutoMemContext.h"

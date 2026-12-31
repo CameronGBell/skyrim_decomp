@@ -1,5 +1,10 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: from the pinned image listing; the array stand-ins follow the merged bscore/BSTArray_73c7e0.h, the constructor of the face data the merged unmapped/support/Obj3eafe0, the element access CommonLibSSE-NG, BSTArray::Append the small array of Obj79e930_79e930 (pull request 4634 at 25741b858b, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:36 resembles BSTArray::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_c_f2_mbsscraparray-bstarray-nipoint3ops.cpp:31 resembles BSTArray::Reserve (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140600000_2_f4_mbstarray.cpp:65 resembles FaceRelatedData::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FaceRelatedData::FaceRelatedData, from Obj3eafe0::Obj3eafe0 in the merged unmapped/support/Obj3eafe0 (CC0-1.0), with the community member names; BSTArrayAllocatorFunctor::BSTArrayAllocatorFunctor, from the merged bscore/BSTArray_73c7e0.h (MIT); BSTArray::Append, from BSTSmallArray::push_back in skyrim/ai/movement/Obj79e930_79e930 (pull request 4634 at 25741b858b, same contributor, MIT); BSTArray::operator[] and BSTArray::data, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT)
 // MemoryManager: from bscore/MemoryManager.h, labelled there

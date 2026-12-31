@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "many spellings of the type tests"
+      ],
+      "still_differs": "the register that keeps the raw type and one read of it; 236 of 240 bytes",
+      "suspected_cause": "the inline type tests",
+      "best_similarity": 49.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

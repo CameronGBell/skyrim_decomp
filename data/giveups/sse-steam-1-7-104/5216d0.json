@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5216d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Quad point aggregates, named extents, point helper, explicit normal fields and filling colors in a loop."
+      ],
+      "still_differs": "Thread-local lookup is reordered and zero initialization differs between the two optional buffers.",
+      "suspected_cause": "Vertex constructor inlining and local array initialization.",
+      "best_similarity": 63.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

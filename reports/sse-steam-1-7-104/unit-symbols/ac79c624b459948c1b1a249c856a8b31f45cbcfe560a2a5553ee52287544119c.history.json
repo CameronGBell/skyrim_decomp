@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac79c624b459948c1b1a249c856a8b31f45cbcfe560a2a5553ee52287544119c.json",
+  "versions": [
+    {
+      "sha256": "ac79c624b459948c1b1a249c856a8b31f45cbcfe560a2a5553ee52287544119c",
+      "base": null,
+      "added": [
+        "?calcStraightJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@0MAEBUWidthsType@123@@Z",
+        "?addVertex@StrokerAA@Render@Scaleform@@QEAAIMMI@Z",
+        "?addTriangle@StrokerAA@Render@Scaleform@@QEAAXIII@Z"
+      ]
+    }
+  ]
+}

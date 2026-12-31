@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b62bdfda632e9876d7e92f915ca5554db1dc52d0c4926d1e8dab30316a9775e.json",
+  "versions": [
+    {
+      "sha256": "6b62bdfda632e9876d7e92f915ca5554db1dc52d0c4926d1e8dab30316a9775e",
+      "base": null,
+      "added": [
+        "?SetRestrained@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?SetRestrained@Actor@@QEAAX_N@Z",
+        "?StopMovement@Actor@@QEAAXXZ"
+      ]
+    }
+  ]
+}

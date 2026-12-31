@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original; pinned-image listing
 // Adapted bodies: none
 // JobList, JobList::QueueJob: CRASHLOGGER_PDB(59818@2026.10.24)
 // JobEntry, JobGrowHelper, JobQueueStorage, JobListLocal, JobContextScope: GUESS(low) STANDIN
 // tlsJobContext, callback, userData, owner, Grow, Reserve, jobs, capacity, unknown0c, storage, local, saved, fn, data: GUESS(low)
+// value, helper, count, elemSize: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -40,7 +41,7 @@ struct JobGrowHelper
 {
     explicit JobGrowHelper(JobListLocal* target) : owner(target) {}
     ~JobGrowHelper() {}
-    virtual void Grow() {}
+    virtual void Grow();  // declared only; this unit does not reconstruct its body
 
     JobListLocal* owner;
 };

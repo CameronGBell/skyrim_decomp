@@ -6,7 +6,7 @@ cluster_lists. Cluster lists are JSON objects with build_id and clusters, each w
 members (RVA integers or hex strings). They become half-open ranges of function starts.
 Only the publication builder below may turn local state into issue text.
 """
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -37,19 +37,62 @@ CLAIM_LAPSE = timedelta(hours=24)
 CLAIM_MIN_AGE = timedelta(minutes=15)
 CLAIM_FIRST_FROM_PR = 3214
 MAX_LINKED_CLAIMS = 20
+# The sunset of the old claim rules: 12:00 PM New York time on Saturday, January 2, 2027. Before it claims behave
+# as they always have (activity renews them, and an open PR holds the claim it links); from it on the rules below
+# apply. The bot's sweep and claim gate and `contrib.py` all read this one constant (docs/go.md names the same date).
+RULES_FROM = datetime(2027, 1, 2, 17, 0, tzinfo=timezone.utc)
+MAX_ACCOUNT_CLAIM_FUNCTIONS = 1000  # unmatched functions in one account's live claims
+RECLAIM_COOLDOWN = timedelta(hours=24)
+REFUSED_LABEL = 'claim-refused'  # set by the sweep (maintainers only): such a claim held nothing
 CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')
 GIT_TIMEOUT = 300
 RENEWAL = 'skyrim-claim-renewal-v1'
 DONE_COMMENT = 'All claimed functions are matched; closing.'
 LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims policy. '
                   'Reopen or claim again to continue.')
-# The claims policy as one text, for claim issues and the claim command (docs/go.md, "Claims").
-CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
-               'anyone may then take it over. Functions in an open pull request stay claimed until it is merged or '
-               'closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
+FINAL_LAPSED_COMMENT = ('Claim lapsed 24 hours after it was opened, per the claims policy. '
+                        'The same author must wait 24 hours before claiming these functions again.')
+COOLDOWN_COMMENT = ('Closed: these functions are in your own claim that is still open, or that closed in the last '
+                    '24 hours. Claim them again 24 hours after it closed.')
+CAP_COMMENT = (f'Closed: account claim limit exceeded (at most {MAX_ACCOUNT_CLAIM_FUNCTIONS} unmatched functions in '
+               "one account's claims). Finish or release existing claims before opening new ones.")
+OVERLAP_COMMENT = ('Closed: overlaps an older active claim from another contributor. Remove the overlapping functions '
+                   'or use `--skip-conflicts` when claiming.')
+RULES_DATE = '12:00 PM New York time on Saturday, January 2, 2027'
+# The claims policy as one text, for claim issues and the claim command (docs/go.md, "Claims"): until RULES_FROM
+# and from it on (`claim_rules`).
+OLD_CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
+               'anyone may then take it over. Functions in an open pull request that is not a draft stay claimed '
+               'until it is merged or closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
                'finding, a rejection, a missing self-review or claim link, a conflict) it ends with a "Fix deadline" '
                'line, and the author has 24 hours to do what it asks. Otherwise the bot closes the PR and its '
-               'functions become free to claim again. A status that says the bot is at fault never counts.')
+               'functions become free to claim again. A status that says the bot is at fault never counts. A draft '
+               'pull request with no activity for 24 hours holds nothing, and the bot closes it once every claim it '
+               'links has closed.')
+NEW_CLAIM_RULES = ('A claim lapses 24 hours after it was opened; a comment, an edit or a linked pull request does not '
+                   'renew it. Anyone may then take it over, and you cannot claim the same functions again for 24 '
+                   f'hours after it closes. One account holds at most {MAX_ACCOUNT_CLAIM_FUNCTIONS} unmatched '
+                   'functions in claims. Functions listed in the claim block of an open pull request that is not a '
+                   'draft stay claimed until it is merged or closed, with one limit: when the PR bot\'s status leaves '
+                   'the PR waiting on its author it ends with a "Fix deadline" line, and the author has 24 hours to '
+                   'do what it asks, or the bot closes the PR. A draft pull request holds nothing. Keep the edit '
+                   'history of a claim issue: the cooldown reads every function it has ever listed.')
+
+
+def rules_on(now=None):
+    """True from RULES_FROM on."""
+    return (now or datetime.now(timezone.utc)) >= RULES_FROM
+
+
+def claim_rules(now=None):
+    if rules_on(now):
+        return NEW_CLAIM_RULES
+    return f'{OLD_CLAIM_RULES}\nFrom {RULES_DATE} this changes: {NEW_CLAIM_RULES}'
+
+
+IDLE_DRAFT_COMMENT = ('Closed: this draft had no activity for 24 hours and every claim it links has closed (claims '
+                      'policy in docs/go.md). Your branch is untouched; to continue, claim the functions again (from '
+                      'January 2, 2027, not before 24 hours after your claim on them closed) and open a new pull request.')
 # A linked claim issue the bot could not read (perhaps a GitHub failure on its side): the PR bot's fix deadline
 # never runs on a hold that names one.
 UNREAD_CLAIM = 'could not be read as a claim issue'
@@ -68,12 +111,22 @@ def stamp(value):
         return datetime.now(timezone.utc)
 
 
+def idle_draft(draft, updated_at, now=None):
+    """True for a draft pull request that nothing has touched for CLAIM_LAPSE."""
+    return bool(draft) and (now or datetime.now(timezone.utc)) - stamp(updated_at) >= CLAIM_LAPSE
+
+
 def live(item, now=None):
     # An open pull request is the work itself; it holds its functions until it is merged or closed. The PR bot
-    # closes one that waits on its author for 24 hours after its status (pr_bot.close_overdue_prs).
+    # closes one that waits on its author for 24 hours after its status (pr_bot.close_overdue_prs). A draft
+    # waits on nobody, so an idle one holds nothing.
     if item.get('pull_request'):
-        return True
-    return (now or datetime.now(timezone.utc)) - stamp(item.get('updated_at')) < CLAIM_LAPSE
+        if rules_on(now):
+            return not item.get('draft')  # activity cannot keep a draft holding
+        return not idle_draft(item.get('draft'), item.get('updated_at'), now)
+    # From RULES_FROM a claim issue counts from when it was opened: nothing done to it afterwards renews it.
+    base = (item.get('created_at') if rules_on(now) else None) or item.get('updated_at')
+    return (now or datetime.now(timezone.utc)) - stamp(base) < CLAIM_LAPSE
 
 
 def parse_issue(issue):
@@ -102,9 +155,11 @@ def parse_issue(issue):
     author = assignees[0] if assignees else (issue.get('user') or {}).get('login')
     return dict(number=issue['number'], title=title, body=body, build_id=build, entries=entries,
                 author=author, assignees=assignees, updated_at=issue.get('updated_at'),
-                url=issue.get('html_url'), pull_request='pull_request' in issue,
+                url=issue.get('html_url'), pull_request='pull_request' in issue, draft=bool(issue.get('draft')),
                 created_at=issue.get('created_at'), claim_base_updated_at=issue.get('claim_base_updated_at'),
-                claim_renewals=issue.get('claim_renewals', []))
+                claim_renewals=issue.get('claim_renewals', []),
+                refused=any((label.get('name') if isinstance(label, dict) else label) == REFUSED_LABEL
+                            for label in issue.get('labels') or []))
 
 
 def linked_claims(body):
@@ -120,27 +175,50 @@ def effective_min_age(function_count, min_age=CLAIM_MIN_AGE):
     return timedelta(0) if function_count == 1 else min_age
 
 
-def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None):
+def block_problems(body, functions=None):
+    """Why the PR's claim block, which holds functions for as long as the PR is open, is not the list of its
+    functions. `functions` is what its changed units name; None means that is unknown."""
+    listed = parse_issue(dict(number=0, body=body or ''))['entries'] if MARKER in (body or '') else []
+    if not listed:
+        return []
+    if functions is None:
+        return []
+    have = ClaimIntervals((r, r + 1) for r in functions)
+    extra = [f'0x{a:x}' if b == a + 1 else f'0x{a:x}-0x{b:x}' for a, b in ClaimIntervals(listed).entries
+             if not have.covers(a, b)]
+    if not extra:
+        return []
+    shown = ', '.join(extra[:8]) + (f' and {len(extra) - 8} more' if len(extra) > 8 else '')
+    return [f'the PR\'s `{MARKER}` block lists functions the PR does not contain: {shown}; remove them from the '
+            'block (`./sr submit` rewrites it)']
+
+
+def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None,
+                         taken=()):
     """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
 
     `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
     linked claim must be an issue (not a PR) titled `claim:` that was open when the PR was opened (it may have
     closed since), opened by (or assigned to) the PR author,
     before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
-    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`.
+    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`. A claim that has closed
+    does not cover what `taken`, the open claims of other authors, now holds.
     """
     numbers = linked_claims(body)
     if not numbers:
         return ['the PR body has no `Claim: #<issue>` line linking the claim you opened before starting this work']
     if len(numbers) > MAX_LINKED_CLAIMS:
         return [f'the PR links {len(numbers)} claim issues; link at most {MAX_LINKED_CLAIMS}']
+    block = parse_issue(dict(number=0, body=body or ''))['entries'] if MARKER in (body or '') else []
+    if rules_on() and not block:
+        return [f'the PR body has no `{MARKER}` block listing the functions in this PR (submit with `./sr submit`)']
     requested = entries if entries is not None else [(r, r + 1) for r in (rvas or ())]
     requested_intervals = ClaimIntervals(requested)
     count = sum(end - start for start, end in requested_intervals.entries)
     need_age = effective_min_age(count, min_age)
     opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
     author_key = (author or '').casefold()
-    problems, covered = [], []
+    problems, covered, lapsed_cover = [], [], []
     for number in numbers:
         raw = issues.get(number)
         if raw is None:
@@ -162,12 +240,27 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
             minutes = int(age.total_seconds() // 60)
             problems.append(f'#{number} was opened {minutes} min before the PR; a claim must be at least '
                             f'{int(need_age.total_seconds() // 60)} min old, so claim before you start the work')
+        elif rules_on() and item['refused']:
+            problems.append(f'#{number} was refused by the claim sweep; claim again as its closing comment says')
         elif item['build_id'] not in (None, build):
             problems.append(f'#{number} claims build {item["build_id"]}, not {build}')
         else:
-            covered += item['entries']
+            (lapsed_cover if raw.get('state') == 'closed' else covered).extend(item['entries'])
+    if rules_on() and requested_intervals.entries:
+        held = ClaimIntervals(block)
+        unheld = [a for a, b in requested_intervals.entries if not held.covers(a, b)]
+        if unheld:
+            shown = ', '.join(f'0x{a:x}' for a in unheld[:8]) + (f' and {len(unheld) - 8} more' if len(unheld) > 8 else '')
+            problems.append(f'the PR\'s `{MARKER}` block does not list {shown} (submit with `./sr submit`)')
     if requested_intervals.entries and not problems:
-        have = ClaimIntervals(covered)
+        others = ClaimIntervals(taken)
+        lost = [a for a, b in requested_intervals.entries
+                if others.overlaps(a, b) and not ClaimIntervals(covered).covers(a, b)
+                and ClaimIntervals(lapsed_cover).overlaps(a, b)]
+        if lost:
+            shown = ', '.join(f'0x{a:x}' for a in lost[:8]) + (f' and {len(lost) - 8} more' if len(lost) > 8 else '')
+            problems.append(f'your claim on {shown} has closed and another contributor has claimed it since')
+        have = ClaimIntervals(covered + lapsed_cover)
         missing = [f'0x{start:x}' if end == start + 1 else f'0x{start:x}-0x{end:x}'
                    for start, end in requested_intervals.entries if not have.covers(start, end)]
         if missing:
@@ -245,9 +338,10 @@ def held_by_others(index, me=None):
 
 
 def live_entries(item, now=None):
-    """Scoped machine renewals never refresh untouched members of a mixed batch."""
-    if item.get('pull_request'):
-        return item['entries']
+    """What a claim issue or open pull request holds now. Before RULES_FROM, scoped machine renewals never
+    refresh untouched members of a mixed batch."""
+    if item.get('pull_request') or rules_on(now):
+        return item['entries'] if live(item, now) else []
     now = now or datetime.now(timezone.utc)
     base = item.get('claim_base_updated_at') or item.get('updated_at')
     if now - stamp(base) < CLAIM_LAPSE:
@@ -275,29 +369,51 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def _claim_owners(raw):
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    return {(owner.get('login') or '').casefold() for owner in owners if owner.get('login')}
+
+
 def holds_claim(pull, raw):
     """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
-    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
     login = ((pull.get('user') or {}).get('login') or '').casefold()
-    return ('pull_request' in pull and pull.get('state') == 'open' and bool(login)
-            and login in {(owner.get('login') or '').casefold() for owner in owners}
+    # A draft counts only through its own update time, like any other activity.
+    return ('pull_request' in pull and pull.get('state') == 'open' and not pull.get('draft') and bool(login)
+            and login in _claim_owners(raw)
             and raw.get('number') in linked_claims(pull.get('body')))
 
 
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim.
+    """Comments and linked PR activity from the claimant also renew the containing claim.
 
     A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
-    and nothing else holds the functions of a PR without a claim block."""
-    updated = raw.get('updated_at')
+    and nothing else holds the functions of a PR without a claim block. Only allowlisted owner actions extend the
+    lapse window: comments from others, cross-referenced PRs from others, closed-unmerged PRs (whose updated_at changes
+    when a bot closes them), and passive events such as mentions/labels/subscriptions do not renew the claim. For a
+    merged owner PR, merged_at (not post-merge updated_at) counts."""
+    owners = _claim_owners(raw)
+    updated = raw.get('created_at') if (raw.get('comments') and raw.get('created_at') and owners) else raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
         return updated
+
+    def by_owner(actor):
+        if not owners:
+            return True
+        return ((actor or {}).get('login') or '').casefold() in owners
+
     for page in range(1, 101):
         events = api(f'repos/{repo}/issues/{raw["number"]}/timeline?per_page=100&page={page}')
         for event in events:
+            for match in re.finditer(r'<!-- skyrim-claim-takeover-v1 (0x[0-9a-f]+)-(0x[0-9a-f]+) -->',
+                                     event.get('body') or ''):
+                a, b = int(match[1], 16), int(match[2], 16)
+                if a < b:
+                    raw.setdefault('claim_takeovers', []).append((a, b))
             renewal = re.search(r'<!-- ' + RENEWAL + r' (.*?) -->', event.get('body') or '')
             if renewal:
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
                 try:
                     value = json.loads(renewal[1])
                     entries = [(rva(a), rva(b)) for a, b in value['entries']]
@@ -308,21 +424,34 @@ def activity(api, repo, raw):
                 except (KeyError, TypeError, ValueError):
                     pass  # malformed renewal text cannot extend a claim
                 continue
-            for match in re.finditer(r'<!-- skyrim-claim-takeover-v1 (0x[0-9a-f]+)-(0x[0-9a-f]+) -->',
-                                     event.get('body') or ''):
-                a, b = int(match[1], 16), int(match[2], 16)
-                if a < b:
-                    raw.setdefault('claim_takeovers', []).append((a, b))
-            if event.get('event') == 'renamed' and MANAGED in (raw.get('body') or ''):
-                continue  # automatic scope/title maintenance is not a broad renewal
+            kind = event.get('event')
             linked = (event.get('source') or {}).get('issue') or {}
-            if event.get('event') == 'cross-referenced' and 'pull_request' not in linked:
-                continue  # another issue merely naming the claim is not work on it
-            dates = [event.get('updated_at'), event.get('created_at')]
-            if 'pull_request' in linked:
-                dates.append(linked.get('updated_at'))
-                if holds_claim(linked, raw):
-                    dates.append(datetime.now(timezone.utc).isoformat())
+            if kind == 'commented':
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            elif kind == 'cross-referenced':
+                if 'pull_request' not in linked or not by_owner(linked.get('user')):
+                    continue
+                if linked.get('state') == 'closed':
+                    merged_at = (linked.get('pull_request') or {}).get('merged_at')
+                    if not merged_at:
+                        continue  # closed-unmerged PR (e.g. closed by the PR bot) must not renew the claim
+                    dates = [event.get('created_at'), merged_at]
+                else:
+                    dates = [event.get('updated_at'), event.get('created_at'), linked.get('updated_at')]
+                    if holds_claim(linked, raw):
+                        dates.append(datetime.now(timezone.utc).isoformat())
+            elif kind == 'renamed':
+                if MANAGED in (raw.get('body') or '') or not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            elif kind == 'reopened':
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            else:
+                continue  # passive/non-owner events (mentioned, subscribed, labeled, etc.) do not renew a claim
             ordinary.extend(filter(None, dates))
             for value in filter(None, dates):
                 if not updated or stamp(value) > stamp(updated):
@@ -421,6 +550,14 @@ class GitHub:
     def edit(self, number, title, body, me):
         self.run('issue', 'edit', number, '--repo', REPO, '--title', title, '--add-assignee', me, body=body)
 
+    def graphql(self, query):
+        return json.loads(self.run('api', 'graphql', '-f', f'query={query}'))['data']
+
+    def mark_refused(self, number):
+        self.run('label', 'create', REFUSED_LABEL, '--repo', REPO, '--color', 'd93f0b',
+                 '--description', 'Claim refused by the sweep; it held nothing', '--force')
+        self.run('issue', 'edit', number, '--repo', REPO, '--add-label', REFUSED_LABEL)
+
     def comment(self, number, text):
         self.run('issue', 'comment', number, '--repo', REPO, body=text)
 
@@ -494,7 +631,7 @@ def body(build, entries, public, me, total=None, done=0, managed=False):
     claimant = f'@{me}' if me else '(issue author)'
     text = (f'Claimant: {claimant}\nBuild: {build}\nScope: {scope(entries, public, build)}\n'
             f'Functions: {total}\nAccepted on origin/main: {done} / {total}\n\n'
-            + CLAIM_RULES + '\n' +
+            + claim_rules() + '\n' +
             'Only public metadata belongs in this issue.\n\n'
             + (MANAGED + '\n' if managed else '') + f'```text\n{MARKER} {build}\n' + '\n'.join(lines) + '\n```\n')
     if len(text) >= BODY_LIMIT:
@@ -774,34 +911,254 @@ def close_completed(gh, public, dry_run=False):
     return closed
 
 
+def function_counter(public, build, offered=()):
+    """A function that counts the unmatched functions in claim entries. A range counts the functions in it that
+    the inventory or `offered` (the published target starts) list, not its addresses; a single address neither
+    lists counts as one."""
+    rows = {f['rva']: f['status'] for f in public['functions'] if f['build_id'] == build}
+    known = set(rows) | set(offered)
+    open_starts = sorted(r for r in known if rows.get(r) != 'matched')
+
+    def count(entries):
+        unlisted = {a for a, b in entries if b == a + 1 and a not in known}
+        return len(unlisted) + sum(bisect_left(open_starts, b) - bisect_left(open_starts, a)
+                                   for a, b in ClaimIntervals(entries).entries)
+    return count
+
+
+def offered_starts(root):
+    """The published target starts, empty when the shards cannot be read."""
+    import claimable
+    return set(claimable.published_sizes(root))
+
+
+def _owners(item):
+    return {login.casefold() for login in [item.get('author'), *(item.get('assignees') or ())] if login}
+
+
+def history_item(raw):
+    """A claim issue as `own_claim_conflicts` reads it: parsed, with `closed_at` when it is closed."""
+    return dict(parse_issue(raw), closed_at=raw.get('closed_at') if raw.get('state') == 'closed' else None)
+
+
+EDITS = 'userContentEdits(first:100%s){pageInfo{hasNextPage endCursor} nodes{deletedAt diff}}'
+RENAMES = 'timelineItems(first:100,itemTypes:RENAMED_TITLE_EVENT){nodes{... on RenamedTitleEvent{previousTitle}}}'
+
+
+def add_revisions(graphql, repo, items):
+    """Put on each claim item every function its issue has ever listed, so neither `--trim` nor a hand edit
+    shortens the cooldown: `past_entries` (all revisions and former titles), `original_entries` (as opened) and
+    `history_deleted` (a revision was deleted). `graphql` takes a query and returns its `data`."""
+    owner, name = repo.split('/')
+
+    def ask(wanted):
+        fields = ' '.join(f'i{n}: issue(number:{n}){{{EDITS % after} {RENAMES}}}' for n, after in wanted)
+        return graphql(f'query{{repository(owner:"{owner}",name:"{name}"){{{fields}}}}}')['repository']
+
+    by_number = {item['number']: item for item in items}
+    numbers = sorted(by_number)
+    for offset in range(0, len(numbers), 10):
+        found = ask([(n, '') for n in numbers[offset:offset + 10]])
+        for number in numbers[offset:offset + 10]:
+            item = by_number[number]
+            renamed = found[f'i{number}']['timelineItems']['nodes']
+            page = found[f'i{number}']['userContentEdits']
+            nodes = list(page['nodes'])
+            while page['pageInfo']['hasNextPage']:
+                page = ask([(number, f',after:"{page["pageInfo"]["endCursor"]}"')])[f'i{number}']['userContentEdits']
+                nodes += page['nodes']
+            bodies = [n['diff'] for n in nodes if n.get('diff') is not None]  # newest first
+            item['history_deleted'] = any(n.get('deletedAt') for n in nodes)
+            versions = [parse_issue(dict(number=number, title=item['title'], body=text))['entries'] for text in bodies]
+            versions += [parse_issue(dict(number=number, title=event['previousTitle'], body=''))['entries']
+                         for event in renamed]
+            item['past_entries'] = sorted({e for entries in versions for e in entries})
+            if bodies:
+                item['original_entries'] = parse_issue(
+                    dict(number=number, title=item['title'], body=bodies[-1]))['entries']
+
+
+def own_claim_conflicts(entries, history, author, at=None, number=None, cooldown=RECLAIM_COOLDOWN):
+    """`(number, closed_at, overlap)` for each earlier claim of `author` that forbids claiming `entries` at `at`:
+    one that is still open (`closed_at` None) or closed less than `cooldown` before.
+
+    `history` holds `history_item` rows, open and closed; `number` is the claim being judged, when it exists.
+    A claim counts with every function it has listed (`add_revisions`). Claims closed before RULES_FROM, claims
+    the sweep refused and claims that were forbidden when opened held nothing. A claim withdrawn within
+    CLAIM_MIN_AGE starts no cooldown, but only once: a second quick claim on the same functions does."""
+    who = (author or '').casefold()
+    if not who or not entries:
+        return []
+    ref = at or datetime.now(timezone.utc)
+    oldest = datetime.min.replace(tzinfo=timezone.utc)
+
+    def order(item):
+        return (stamp(item['created_at']) if item.get('created_at') else oldest, item['number'])
+
+    def against(wanted, when, holders):
+        hits = []
+        for held, closed in holders:
+            if closed is not None and when - closed >= cooldown:
+                continue
+            listed = held['entries'] + held.get('past_entries', [])
+            if held.get('history_deleted'):
+                listed = list(wanted)  # what it listed can no longer be read
+            overlap = [(max(a, c), min(b, d)) for a, b in wanted for c, d in listed if a < d and c < b]
+            if overlap:
+                hits.append((held['number'], held.get('closed_at'), overlap))
+        return hits
+
+    holders, withdrawn = [], []
+    for item in sorted(history, key=order):
+        if item.get('pull_request') or not (item.get('title') or '').startswith('claim:') or who not in _owners(item):
+            continue
+        if item['number'] == number or number is not None and order(item) > (ref, number):
+            continue
+        if item.get('refused'):
+            continue
+        created = order(item)[0]
+        closed = stamp(item['closed_at']) if item.get('closed_at') else None
+        if closed is not None and closed < RULES_FROM:
+            continue
+        opened_with = item.get('original_entries') or item['entries']
+        if closed is not None and created != oldest and closed - created < CLAIM_MIN_AGE:
+            if not against(opened_with, created, withdrawn):
+                withdrawn.append((item, closed))
+                continue
+        if not against(opened_with, created, holders):
+            holders.append((item, closed))
+    return against(ClaimIntervals(entries).entries, ref, holders)
+
+
 def lapsed(item, now=None):
-    """True when no part of the claim has seen activity inside the lapse window."""
+    """True when no part of the claim holds anything any more."""
     return not item.get('pull_request') and not live_entries(item, now)
 
 
-def sweep(gh, public, dry_run=False, now=None):
-    """Close every open claim that is finished or has lapsed. Returns (matched, lapsed) issue numbers.
+def sweep(gh, public, dry_run=False, now=None, root=ROOT):
+    """Close every open claim that is finished, lapsed or refused. Returns (matched, closed otherwise) issue numbers.
 
-    A claim whose functions are all matched closes as done even when it is also silent; a silent claim
-    with unmatched functions closes as lapsed; a recently active claim with unmatched functions stays.
-    Claims are advisory, so closing only tidies the list; the single comment says why.
+    A claim whose functions are all matched closes as done even when it is also silent; a lapsed claim with
+    unmatched functions closes as lapsed. Claims are advisory, so closing only tidies the list; the single comment
+    says why. From RULES_FROM a claim opened since then is also refused (and labelled REFUSED_LABEL) when its
+    author held the same functions in an open claim or one closed within RECLAIM_COOLDOWN, when it overlaps another
+    author's older claim, or when it takes its author past MAX_ACCOUNT_CLAIM_FUNCTIONS.
 
-    The timeline is read (one GitHub call each) only for a claim that its listing alone would close as lapsed: the
-    timeline can only show later activity, so it cannot make a claim listed as recently updated lapse any sooner than
-    a day after that update.
+    The timeline is read for any uncompleted claim that looks lapsed or whose created_at is at least CLAIM_LAPSE old,
+    so a non-owner comment or bot update that bumped GitHub's updated_at cannot hide a lapsed claim.
     """
-    done, stale = [], []
-    for item in gh.open_claims(with_activity=lambda item: not completed(item, public) and lapsed(item, now)):
+    ref = now or datetime.now(timezone.utc)
+    final = rules_on(ref)
+
+    def needs_timeline(item):
+        if completed(item, public):
+            return False
+        if lapsed(item, now):
+            return True
+        created = item.get('created_at')
+        return bool(created) and ref - stamp(created) >= CLAIM_LAPSE
+
+    def order_key(item):
+        created = item.get('created_at')
+        return (stamp(created) if created else datetime.min.replace(tzinfo=timezone.utc), item['number'])
+
+    done, stale, active_by_author = [], [], {}
+    items = sorted(gh.open_claims(with_activity=needs_timeline), key=order_key)
+    history, count, offered = [], None, set()
+    if final:
+        # A claim still live was opened within CLAIM_LAPSE, and a cooldown reaches that much further back.
+        since = (ref - CLAIM_LAPSE - RECLAIM_COOLDOWN).strftime('%Y-%m-%dT%H:%M:%SZ')
+        try:
+            for page in range(1, 101):
+                batch = gh.api(f'repos/{REPO}/issues?state=closed&since={since}&per_page=100&page={page}')
+                history += [history_item(r) for r in batch
+                            if r.get('state') == 'closed' and 'pull_request' not in r]
+                if len(batch) < 100:
+                    break
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f'warning: closed claims unreadable ({exc}); no cooldown for them in this sweep', file=sys.stderr)
+        history += items
+        offered = offered_starts(root)
+        if not offered:
+            print('warning: the published target starts are unreadable; ranges are not held to the claim limit '
+                  'in this sweep', file=sys.stderr)
+        count = function_counter(public, public.get('target_build_id'), offered)
+        judged = {who for item in items if item.get('created_at') and stamp(item['created_at']) >= RULES_FROM
+                  for who in _owners(item)}
+        try:
+            add_revisions(gh.graphql, REPO, [it for it in history
+                                             if it['title'].startswith('claim:') and _owners(it) & judged])
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+            print(f'warning: claim edit histories unreadable ({exc}); trimmed functions are not seen in this sweep',
+                  file=sys.stderr)
+    for item in items:
+        reason, bucket = None, None
         if completed(item, public):
             reason, bucket = DONE_COMMENT, done
         elif lapsed(item, now):
-            reason, bucket = LAPSED_COMMENT, stale
-        else:
+            reason, bucket = FINAL_LAPSED_COMMENT if final else LAPSED_COMMENT, stale
+        elif final:
+            author = (item.get('author') or '').casefold()
+            opened = stamp(item['created_at']) if item.get('created_at') else None
+            new = opened is not None and opened >= RULES_FROM
+            if new and own_claim_conflicts(item['entries'], history, author, at=opened, number=item['number']):
+                reason, bucket = COOLDOWN_COMMENT, stale
+            elif new and author and any(ClaimIntervals(entries).overlaps(a, b)
+                                        for other, entries in active_by_author.items() if other != author
+                                        for a, b in item['entries']):
+                reason, bucket = OVERLAP_COMMENT, stale
+            elif author:
+                seen = active_by_author.setdefault(author, [])
+                countable = offered or all(b == a + 1 for a, b in seen + item['entries'])
+                if new and countable and count(seen + item['entries']) > MAX_ACCOUNT_CLAIM_FUNCTIONS:
+                    reason, bucket = CAP_COMMENT, stale
+                else:
+                    seen.extend(item['entries'])
+        if reason is None:
             continue
         if not dry_run:
+            if reason in (COOLDOWN_COMMENT, OVERLAP_COMMENT, CAP_COMMENT):
+                try:
+                    gh.mark_refused(item['number'])
+                except (OSError, ValueError, RuntimeError) as exc:
+                    print(f'warning: #{item["number"]} could not be labelled {REFUSED_LABEL} ({exc}); it starts a '
+                          'cooldown', file=sys.stderr)
             gh.close(item['number'], reason)
         bucket.append(item['number'])
     return done, stale
+
+
+def close_idle_drafts(gh, dry_run=False, now=None):
+    """Close every idle draft whose linked claim issues have all closed. Returns the numbers.
+
+    A draft that links no claim stays: nothing says which functions it was for.
+    """
+    drafts = []
+    for page in range(1, 101):
+        rows = gh.api(f'repos/{REPO}/pulls?state=open&per_page=100&page={page}')
+        drafts += [p for p in rows if idle_draft(p.get('draft'), p.get('updated_at'), now)]
+        if len(rows) < 100:
+            break
+    def closed_claim(number):
+        issue = gh.api(f'repos/{REPO}/issues/{number}')
+        return (issue.get('state') == 'closed' and 'pull_request' not in issue
+                and (issue.get('title') or '').startswith('claim:'))
+
+    closed = []
+    for pull in drafts:
+        linked = linked_claims(pull.get('body'))
+        if not linked or len(linked) > MAX_LINKED_CLAIMS:
+            continue
+        try:
+            if not all(closed_claim(n) for n in linked):
+                continue
+            if not dry_run:
+                gh.run('pr', 'close', pull['number'], '--repo', REPO, '--comment', IDLE_DRAFT_COMMENT)
+        except Exception as exc:  # one unreadable number or failed close must not stop the others
+            print(f'warning: idle draft #{pull["number"]} left open ({exc})', file=sys.stderr, flush=True)
+            continue
+        closed.append(pull['number'])
+    return closed
 
 
 def sync_safe(root):
@@ -837,9 +1194,10 @@ def main(argv=None):
             done = close_completed(gh, git_json(a.root, 'origin/main'), a.dry_run)
             print(('would close: ' if a.dry_run else 'closed: ') + (', '.join(f'#{n}' for n in done) or 'none'))
         elif a.cmd == 'sweep':
-            done, stale = sweep(gh, git_json(a.root, 'origin/main'), a.dry_run)
+            done, stale = sweep(gh, git_json(a.root, 'origin/main'), a.dry_run, root=a.root)
             verb = 'would close' if a.dry_run else 'closed'
-            for label, numbers in (('matched', done), ('lapsed', stale)):
+            drafts = close_idle_drafts(gh, a.dry_run)
+            for label, numbers in (('matched', done), ('lapsed', stale), ('idle drafts', drafts)):
                 print(f'{verb} ({label}): ' + (', '.join(f'#{n}' for n in numbers) or 'none'))
         else:
             index, _ = cached(a.root, a.refresh, gh, a.cache_dir)

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcf86c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "compile without exception frames and with the stack cookie, which fixed the prologue and the frame",
+        "a named interned string instead of a temporary",
+        "unsigned reference count of the interned string with a release member",
+        "forms of the environment: pointer, reference, helper on the movie root",
+        "about a thousand combinations of small spellings of the type test, the string release and the number text"
+      ],
+      "still_differs": "Same size and same instructions; the registers of the value and of the script environment are swapped.",
+      "suspected_cause": "Priority of the two variables in register allocation; the original may reach the environment or use the value in another way.",
+      "best_similarity": 78.18,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/cf86c0.cpp"
+      }
+    }
+  ]
+}

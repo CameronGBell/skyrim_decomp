@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdd4b80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about a sixth of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Typed text field, caret rectangle transform, output references, signed clamp, branch and composition query."
+      ],
+      "still_differs": "The coordinate division and clamped caret index differ.",
+      "suspected_cause": "The division expression and the signedness of the caret index are uncertain.",
+      "best_similarity": 81.5,
+      "similarity_basis": "260 of 319 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

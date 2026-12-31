@@ -18,6 +18,12 @@ import repo_slug
 IDLE_LIMIT = timedelta(hours=6)
 STICKY = '<!-- pr-bot -->'
 STICKY_MARKER = re.compile(r'\A\s*<!-- pr-bot(?: sha=([0-9a-f]{7,40}))? -->')
+BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+TOOLING_COMMENT = ('This is a tooling PR: it changes no file under reconstruction/, so it is not a function PR and '
+                   'the function pipeline does not apply to it. Nothing is wrong with it. The bot does not merge it; '
+                   'the maintainer agent reviews it and merges it if it is safe. Checks that only apply to '
+                   'function PRs (scope, hash) do not count against it. A PR that mixes tooling with '
+                   'reconstruction/ files has to be split in two.')
 LAPSED_COMMENT = 'Claim lapsed after 24 hours without activity, per the PR claims policy.'
 ACTIVITY = re.compile(r'\n<!-- pr-claim activity=[0-9]+ -->')
 STEP = re.compile(r'\n\n<!-- pr-step -->[^\n]*')  # what the bot is doing right now; gone once it has a result
@@ -130,7 +136,7 @@ class Claims:
         return self.github('api', '-X', method, f'{self.issue_path(number)}/assignees',
                            *(arg for who in logins for arg in ('-f', f'assignees[]={who}')))
 
-    def take(self, number, *, steal=False, check_pull=None):
+    def take(self, number, *, steal=False, check_pull=None, over_cap=False):
         """Return the assignment and whether a previous claim lapsed. A refusal changes no live claim."""
         with self.lock:
             if check_pull is None:
@@ -152,7 +158,7 @@ class Claims:
             # Each other assigned PR counts at most once. Only expiry can bring a full list below the cap.
             assigned = self.assigned_pull_requests(self.operator)
             assigned.pop(number, None)
-            if len(assigned) >= self.cap:
+            if not over_cap and len(assigned) >= self.cap:
                 count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in self.claims(row))
                             for row in assigned.values())
                 if count >= self.cap:

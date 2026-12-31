@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b9b90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "copy constructor storing the pointer again after the increment",
+        "job passed as a temporary or built as an aggregate",
+        "job constructor taking the pointer by value",
+        "element built in place from the cell and the pointer"
+      ],
+      "still_differs": "An allocator table address is kept in a saved register across the loop, shifting every register role, and the new array element is copied from the job local instead of the loop pointer.",
+      "suspected_cause": "Loop invariant hoisting in register allocation, plus one unexplained copy source.",
+      "best_similarity": 74.89,
+      "similarity_basis": "similar bytes of the best align 343/458",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2b9b90.cpp"
+      }
+    }
+  ]
+}

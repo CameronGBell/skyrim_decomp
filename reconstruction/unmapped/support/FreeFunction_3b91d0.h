@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Context_3b91d0, Actor_3b91d0, Action_3b91d0, TreeNode_3b91d0, Entry_3b91d0, QueryBuf_3b91d0, Result_3b91d0, LookupDefaultAction_3b91d0, LookupNode_3b91d0, FindEntry_3b91d0, InitQuery_3b91d0, FindResult_3b91d0, CheckResult_3b91d0, Function3b91d0: GUESS(low)
+// actor, target, extra, flag28, result30: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +25,14 @@ struct Action_3b91d0 {
 static_assert(offsetof(Action_3b91d0, id28) == 0x28, "Action_3b91d0::id28 offset");
 
 struct QueryBuf_3b91d0 {
-    std::uint64_t unk00[8];
+    Actor_3b91d0* actor;
+    void* target;
+    void* extra;
+    std::uint64_t unk18;
+    std::uint64_t unk20;
+    bool flag28;
+    void* result30;
+    std::uint64_t unk38;
 };
 static_assert(sizeof(QueryBuf_3b91d0) == 0x40, "QueryBuf_3b91d0 size");
 

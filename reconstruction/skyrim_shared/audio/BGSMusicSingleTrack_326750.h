@@ -43,6 +43,12 @@ class BGSMusicSingleTrack : public BGSMusicTrack
 public:
     void DoPause();
 
+    void FadeOut(std::uint16_t milliseconds)
+    {
+        trackHandle.FadeOutAndRelease(milliseconds);
+        finaleHandle.FadeOutAndRelease(milliseconds);
+    }
+
     std::uint8_t gap20[0x68 - 0x20];
     BSSoundHandle trackHandle;
     BSSoundHandle finaleHandle;

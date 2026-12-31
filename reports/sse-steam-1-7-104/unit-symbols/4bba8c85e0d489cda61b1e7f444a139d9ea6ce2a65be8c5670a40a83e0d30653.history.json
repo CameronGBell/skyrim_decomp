@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4bba8c85e0d489cda61b1e7f444a139d9ea6ce2a65be8c5670a40a83e0d30653.json",
+  "versions": [
+    {
+      "sha256": "4bba8c85e0d489cda61b1e7f444a139d9ea6ce2a65be8c5670a40a83e0d30653",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function9c2500@Obj9c2500@@QEBAIAEAUWriter9c2500@@@Z",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?g_skyrimVM@SkyrimScript@@3PEAVPersistenceVMLink@1@EA",
+        "??1?$BSTSmartPointer@VPersistenceVM@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -145,6 +145,8 @@ class AuditTests(unittest.TestCase):
             old_sha = symbol_map.sha256(symbol_map.serialize(old))
             current_sha = symbol_map.sha256(symbol_map.serialize(current))
             (repo / 'symbols.json').write_bytes(symbol_map.serialize(current))
+            (repo / 'tools/verifier/pinned').mkdir()
+            (repo / 'tools/verifier/pinned/19.00.23918.sha256').write_text('synthetic')
             (repo / 'symbols.history.json').write_text(json.dumps(dict(schema=1, map='symbols.json', versions=[
                 dict(sha256=old_sha, base=None, added=['synthetic']),
                 dict(sha256=current_sha, base=0, added=['unrelated'])])))
@@ -157,6 +159,22 @@ class AuditTests(unittest.TestCase):
             self.assertIsNone(unit2['preflight'])
             self.assertEqual(audit.digest(out2 / 'tree' / unit2['symbols']), old_sha)
             self.assertEqual(audit.digest(repo / 'symbols.json'), current_sha)
+            self.assertIn('tools/verifier/pinned/19.00.23918.sha256', unit2['files'])
+            # A map that only exists inside a record pack is not a missing file.
+            import record_store
+            name = f'unit-symbols/{current_sha}.json'
+            build = repo / 'reports/synthetic'
+            pack = record_store.pack_path(build, name)
+            pack.parent.mkdir(parents=True)
+            pack.write_bytes(record_store.encode({name: symbol_map.serialize(current).decode()}))
+            rec['symbol_map'] = dict(path=f'reports/synthetic/{name}', sha256=current_sha)
+            (repo / 'record.json').write_text(json.dumps(rec))
+            out3 = out.with_name('packed-export')
+            with patch.object(audit, 'git', side_effect=['commit', 'commit', '', '', 'commit']):
+                plan3 = audit.prepare(repo, out3, 'origin/main')
+            unit3 = plan3['units'][0]
+            self.assertIsNone(unit3['preflight'])
+            self.assertEqual(audit.digest(out3 / 'tree' / unit3['symbols']), current_sha)
 
     def test_resume_runs_only_pending_and_binds_plan_and_driver(self):
         from types import SimpleNamespace
@@ -196,6 +214,40 @@ class AuditTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     audit.run(args)
                 self.assertFalse((args.out / 'identity.json').exists())
+
+    def test_unit_for_another_compiler_waits_for_its_toolchain(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / '.local'
+            export = root / 'export'
+            pins = export / 'tree/tools/verifier/pinned'
+            pins.mkdir(parents=True)
+            (pins.parent / 'pinned.sha256').write_text('aa  cl.exe\n')
+            (pins / '19.00.23918.sha256').write_text('bb  cl.exe\n')
+            (export / 'tree/r.json').write_text(json.dumps({'compiler': {'binary_sha256': 'bb'}}))
+            image = root / 'image'
+            image.write_text('original synthetic target')
+            plan = dict(commit='a'*40, image_sha256=audit.digest(image), files={}, total=1,
+                        units=[dict(id='u0', recipe='r.json', functions=[{'rva': 16}])])
+            audit.json_write(export / 'plan.json', plan)
+            args = argparse.Namespace(export=export, out=root / 'out', msvc=root, image=image,
+                                      host='synthetic', loader='native', jobs=1, limit=None, toolchain=None)
+            checked, built = [], []
+            fake_builder = SimpleNamespace(clean_env=lambda env: env, native_settings=lambda p: {},
+                prepare_host=lambda *a, **k: (checked.append(k.get('pins_file')), ('checked', {}))[1],
+                host_facts=lambda *a: {})
+            def execute(exp, unit, arg):
+                built.append(unit['msvc'])
+                return dict(unit='u0', functions=[dict(rva=16, result='pass', cause=None,
+                                                       digest_drift=False, code_hash_drift=False)])
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/verifier'))
+            with patch.dict(audit.sys.modules, {'unit_build': fake_builder}), patch.object(audit, 'execute_unit', side_effect=execute):
+                self.assertEqual(audit.run(args), 2)
+                self.assertEqual(built, [])
+                args.toolchain = [f'19.00.23918={root / "other"}']
+                self.assertEqual(audit.run(args), 0)
+            self.assertEqual(built, [str((root / 'other').resolve())])
+            self.assertEqual(checked[-1], 'tools/verifier/pinned/19.00.23918.sha256')
 
     def test_prepare_refuses_dirty_or_wrong_revision_before_export(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSStream, NiStream, NiTMapBase: EXE_RTTI
+// BSStream, NiTMapBase: EXE_RTTI
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiTMapItem, NiTMapItem::next, NiTMapItem::first, NiTMapItem::second, NiTMapBase::_capacity, NiTMapBase::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStream::FindRegisteredEntry, NiTMapBase::BucketOf, NiTMapBase::SameKey, NiTMapBase::Lookup, NiTMapBase::unk18, RegistryKey, RegistryValue, g_streamRegistry331c500, unk0C: GUESS(low)
 // Adapted bodies: none
@@ -10,6 +11,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 template <class Key, class Value>
 struct NiTMapItem
@@ -59,12 +61,6 @@ using RegistryKey = const char*;
 using RegistryValue = void*;
 
 extern NiTMapBase<RegistryKey, RegistryValue>* g_streamRegistry331c500;
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-};
 
 class BSStream : public NiStream
 {

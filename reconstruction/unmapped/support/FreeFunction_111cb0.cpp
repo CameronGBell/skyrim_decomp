@@ -4,15 +4,14 @@
 // 0x111cb0 Function111cb0
 // Adapted bodies: none
 #include "FreeFunction_111cb0.h"
+#include <new>
 
-// Initialize a_out wrapper state with vtable and self-pointer when a_target is non-null.
+// Build the inline target when a non-null pointer is supplied.
 Wrapper111cb0* Function111cb0(Wrapper111cb0* a_out, void* a_target)
 {
     a_out->self38 = nullptr;
-    if (a_target != nullptr) {
-        a_out->target08 = a_target;
-        a_out->vtable00 = &g_vtable111cb0;
-        a_out->self38 = a_out;
+    if (a_target) {
+        a_out->self38 = new (a_out->storage) Target111cb0(a_target);
     }
     return a_out;
 }

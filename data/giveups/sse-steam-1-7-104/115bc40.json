@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x115bc40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read listing only; observed packed XMM shuffle/math and control flow"
+      ],
+      "still_differs": "not attempted; shape excluded as register-heavy SIMD or float-loop body",
+      "suspected_cause": "packed SSE shuffles and multiple XMM register values",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

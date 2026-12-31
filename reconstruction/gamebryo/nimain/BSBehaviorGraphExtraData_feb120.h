@@ -3,18 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BSBehaviorGraphExtraData, BSBehaviorGraphExtraData::SaveBinary, NiExtraData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiExtraData, NiStream, NiBinaryStream, BSFixedString, NiStream::oStr, NiBinaryStream::_writeFn, WriteFn, NiExtraData::name, BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData, NiStream, NiBinaryStream, NiStream::oStr, NiBinaryStream::_writeFn, WriteFn, NiExtraData::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteByte, absoluteCurrentPos, unk0C, unk10, writeFn, unk00, SaveFixedStringee4a50, behaviorGraphFile, unk20, unk08, elementBytes: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiBinaryStream
 {

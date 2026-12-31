@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/HandleReference.h"
+#include "bscore/ReferenceHolder_82b7c0.h"
 
 class MagicItemTraversalFunctor
 {
@@ -20,11 +20,11 @@ class CombatMagicItemData : public MagicItemTraversalFunctor
 {
 public:
     CombatMagicItemData();
-    virtual ~CombatMagicItemData() = default;
+    virtual ~CombatMagicItemData() = default;  // compared: 0x82b7c0
 
     std::uint8_t unk08[0x18];  // 08
-    HandleReference unk20;  // 20
-    HandleReference unk28;  // 28
+    ReferenceHolder_82b7c0 unk20;  // 20
+    ReferenceHolder_82b7c0 unk28;  // 28
     std::uint8_t unk30[0x20];  // 30
 };
 static_assert(sizeof(CombatMagicItemData) == 0x50, "the size the deleting destructor frees");

@@ -2,31 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf8a750 BSAnimNote::IsEqual
-// BSAnimNote, NiObject, NiRefObject: EXE_RTTI; BSAnimNote derives from NiObject and NiRefObject
+// BSAnimNote: EXE_RTTI; BSAnimNote derives from NiObject
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiObject::IsEqual, BSAnimNote::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSAnimNote::type, BSAnimNote::time, NiRefObject::refs, NiRefObject::unk0C, a_object: GUESS(low)
+// BSAnimNote::type, BSAnimNote::time, a_object: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    // 08
-    std::uint32_t refs;
-    // 0C
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    // Stream comparison of two objects of the same type; the slot index is not modelled here.
-    virtual bool IsEqual(NiObject* a_object);
-};
+#include "../nimain/NiObject.h"
 
 class BSAnimNote : public NiObject
 {

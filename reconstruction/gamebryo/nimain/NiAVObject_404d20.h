@@ -1,27 +1,22 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (F4 sibling via the included point header; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiAVObject, NiNode, bhkCollisionObject, bhkRigidBody, hkpRigidBody: EXE_RTTI
+// NiAVObject, NiNode, bhkCollisionObject, bhkRigidBody, hkpRigidBody: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // bhkCollisionObject::GetRigidBody, bhkRigidBody::SetLinearVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiTArray, NiPoint3, hkVector4, hkpMotion, MotionType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AsNode, GetCollisionObject, x, y, z, _ptr, children, _data, _capacity, _freeIdx, referencedObject, motion, type, linearVelocity, kFixed, operator+: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject::SetVelocityTree404d20, IsMovingMotion105a590, GetMotionType, GetLinearVelocity, zeroVector19ba670, xyzw, arrayVtable, Slot01, Slot02, gap00, gap08, gap10, gap11, gap14: GUESS(low)
+// NiTArray, hkVector4, hkpMotion, MotionType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// AsNode, GetCollisionObject, x, y, z, children, _data, _capacity, _freeIdx, referencedObject, motion, type, linearVelocity, kFixed, operator+: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::SetVelocityTree404d20, IsMovingMotion105a590, GetMotionType, GetLinearVelocity, zeroVector19ba670, xyzw, arrayVtable, gap00, gap10, gap11, gap14: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class NiNode;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-
-    T* _ptr;
-};
+#include "NiObject.h"
+#include "NiPoint3_f23b90.h"
+#include "NiPointer_194880.h"
 
 // An engine array; its used length is kept in _freeIdx.
 template <class T>
@@ -33,14 +28,6 @@ public:
     std::uint16_t _capacity;
     std::uint16_t _freeIdx;
     std::uint8_t  gap14[0x4];
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 class hkVector4
@@ -90,18 +77,6 @@ public:
 static_assert(0x230 == offsetof(hkpRigidBody, motion) + offsetof(hkpMotion, linearVelocity), "linear velocity sits at 0x230");
 
 bool IsMovingMotion105a590(const hkpMotion::MotionType& type);
-
-class NiObject
-{
-public:
-    virtual ~NiObject();              // 00
-    virtual void    Slot01();         // 01
-    virtual void    Slot02();         // 02
-    virtual NiNode* AsNode();         // 03
-
-    // 08
-    std::uint8_t gap08[0x8];
-};
 
 class bhkRigidBody : public NiObject
 {

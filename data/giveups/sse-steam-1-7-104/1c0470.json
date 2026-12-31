@@ -22,6 +22,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 35 forms: own helpers, wrappers, operator[], other loops"
+      ],
+      "still_differs": "the added element is tested for null first; about 6% of the instructions",
+      "suspected_cause": "placement new of the array",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

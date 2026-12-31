@@ -1,40 +1,23 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Control_12ebfa0, Dispose_12ebfa0, Destroy_12ebfa0, Text_12ebfa0, Dispatch_12ebfa0, Holder_12ebfa0, g_derived_12ebfa0, g_base_12ebfa0, Clear_12ebfa0, Reset_12ebfa0, Free_12ebfa0, Function12ebfa0, strong, weak, data, size, dispatch, unknown, control, first, second: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community and sibling declarations through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSPlatform::BSMarketplaceImage, BSPlatform::BSBNETImage, BSString: declared and labelled in the included header
+// Function12ea8a0, a_image: GUESS(low)
+// Adapted bodies: none.
 #pragma once
 
-#include <cstdint>
+#include "bssystem/BSMarketplaceImage_12ebc50.h"
 
-#include <intrin.h>
+namespace BSPlatform
+{
+    // guess: gives up what the image has loaded or asked for.
+    // noexcept: the function compared here (at 0x12ebfa0) has no exception data at all, although it makes this call
+    // while it still has a shared object to release; a call that may throw would need an entry for that release.
+    void Function12ea8a0(BSBNETImage* a_image) noexcept;  // callee at 0x12ea8a0
 
-struct Control_12ebfa0 {
-    virtual void Dispose_12ebfa0() = 0;
-    virtual void Destroy_12ebfa0() = 0;
-    long strong;
-    long weak;
-};
-
-struct Text_12ebfa0 {
-    char* data;
-    unsigned size;
-};
-
-struct Dispatch_12ebfa0;
-struct Holder_12ebfa0 {
-    const Dispatch_12ebfa0* dispatch;
-    std::uint8_t unknown[32];
-    Control_12ebfa0* control;
-    Text_12ebfa0 first;
-    Text_12ebfa0 second;
-};
-
-extern "C" {
-    extern const Dispatch_12ebfa0 g_derived_12ebfa0;
-    extern const Dispatch_12ebfa0 g_base_12ebfa0;
-    void Clear_12ebfa0(Text_12ebfa0*);
-    void Reset_12ebfa0(Holder_12ebfa0*);
-    void Free_12ebfa0(Holder_12ebfa0*, unsigned);
+    // Lets go of the picture; the shared object goes with the members.
+    inline BSBNETImage::~BSBNETImage()
+    {
+        Function12ea8a0(this);
+    }
 }
-
-Holder_12ebfa0* Function12ebfa0(Holder_12ebfa0* holder, unsigned flags);

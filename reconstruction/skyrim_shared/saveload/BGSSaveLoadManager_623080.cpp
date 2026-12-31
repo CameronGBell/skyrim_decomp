@@ -10,7 +10,7 @@
 bool BGSSaveLoadManager::Function623080()
 {
     // NOTE: original has no check that an entry was found.
-    const char* fileName = Function629e70(currentPlayerID)->lastQuicksave._data;
+    const char* fileName = Function629e70(currentPlayerID)->lastQuicksave.value;
     if (!fileName || !*fileName) {
         return false;
     }

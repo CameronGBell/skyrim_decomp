@@ -5,6 +5,7 @@
 // hkOstream: CRASHLOGGER_PDB(59818@2026.10.24); only named in a comment, the owner of 0xaaf000 there
 // Owneraaf030, Calleeaa5810, kFormataaf030, kFormataaf080, kFormataaf170, a_value, a_format, a_buffer, a_size, a_arguments, arguments: GUESS(low) STANDIN
 // Owneraaf030::WriteShort, Owneraaf030::WriteUnsignedShort, Owneraaf030::WriteFloat, Owneraaf030::WriteFormatted: GUESS(low); named for what the bodies do
+// Write_aaf340, a_text, a_length: GUESS(low)
 #pragma once
 
 #include <cstdarg>
@@ -28,5 +29,6 @@ public:
     Owneraaf030* WriteShort(std::int16_t a_value);           // compared: 0xaaf030
     Owneraaf030* WriteUnsignedShort(std::uint16_t a_value);  // compared: 0xaaf080
     Owneraaf030* WriteFloat(float a_value);                  // compared: 0xaaf170
+    void         Write_aaf340(const char* a_text, std::uint32_t a_length);  // callee at 0xaaf340
     void         WriteFormatted(const char* a_format, ...);  // compared: 0xaaf360
 };

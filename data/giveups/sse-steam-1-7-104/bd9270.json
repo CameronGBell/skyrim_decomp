@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd9270",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the implicit destructor with the capacity in a local: all instructions agree; about 20 forms of the array and of the element types"
+      ],
+      "still_differs": "only the exception data: three states",
+      "suspected_cause": "allocation functions of the three element classes, for which nothing else speaks",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the implicit destructor with typed members"
+      ],
+      "still_differs": "the code agrees, the exception data have other states",
+      "suspected_cause": "members whose destructors are marked as not throwing",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

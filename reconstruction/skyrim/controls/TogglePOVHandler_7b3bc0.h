@@ -1,10 +1,15 @@
 // Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// TogglePOVHandler, PlayerCharacter, Actor: EXE_RTTI
+// TogglePOVHandler: EXE_RTTI
 // TogglePOVHandler::ProcessButton, pressRegistered, ButtonEvent, value, heldDownSecs, PlayerControlsData, fovSlideMode: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function6af0d0, ButtonEvent::Active, ButtonEvent::JustPressed, g_player3230778, g_holdDelay20b8658, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low)
+// ButtonEvent::Active, ButtonEvent::JustPressed, g_holdDelay20b8658, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low)
+// Actor::Function6af0d0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "../../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstdint>
 
@@ -34,18 +39,6 @@ struct PlayerControlsData
     bool fovSlideMode;
     std::uint8_t unk28[0x8];
 };
-
-class Actor
-{
-public:
-    float Function6af0d0() const;
-};
-
-class PlayerCharacter : public Actor
-{
-};
-
-extern PlayerCharacter* g_player3230778;
 
 // How long the view button must be held before it slides the field of view (a settings value).
 extern float g_holdDelay20b8658;

@@ -1,24 +1,19 @@
-// Source exposure: mixed
+// Source exposure: mixed (2013 linker map, community declarations).
 // Code origin: declarations and layout reconstruction using the labelled sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AlchemyItem, Data, data, costOverride, flags, addictionItem, addictionChance, consumptionSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem, SpellItem, BGSSoundDescriptorForm, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SpellItem, BGSSoundDescriptorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Endian: SYMBOLS(tesv-2013-map)
-// unk00, unk1B, unk90: GUESS(low); unrecovered base and component storage
+// unk90: GUESS(low); unrecovered base and component storage
+// MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ActiveEffect_5bd8f0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim/magic/ActiveEffect_5bd8f0.h"
 
 class SpellItem;
 class BGSSoundDescriptorForm;
-class MagicItem
-{
-public:
-    unsigned char unk00[0x1A];
-    std::uint8_t formType; // 1A
-    unsigned char unk1B[0x75];
-};
 static_assert(sizeof(MagicItem) == 0x90, "magic item base extent");
 
 class AlchemyItem : public MagicItem

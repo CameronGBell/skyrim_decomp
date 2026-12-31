@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1307c90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a stored end pointer, swapped branches, another loop form, a local for the first element"
+      ],
+      "still_differs": "the order of the blocks; about 16% of the instructions",
+      "suspected_cause": "the form of the loop",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; the vector is the compiler's standard header template; a twin of 0x1382db0 (unmapped/support/HookAllocator1382db0.cpp, pull request 3682)
+// Code origin: reconstruction from the pinned image listing; the vector is the compiler's standard header template; a twin of 0x1382db0 (unmapped/support/HookAllocator1382db0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // OwningPointer142afd0, ptr, release, HooksAreSet142afd0, HookAllocator142afd0, destroy, deallocate, rebind, Object142afd0: GUESS(low) STANDIN; what the elements point to is unknown
+// allocate, a_count: GUESS(low)
+// Allocator3356368, g_allocator3356368, acquire: from unmapped/support/Allocator3356368.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -61,6 +63,12 @@ public:
         if (a_object) {
             a_object->~U();
         }
+    }
+
+    // Takes a block for the given number of elements from the global hook, which is not tested.
+    T* allocate(std::size_t a_count)
+    {
+        return static_cast<T*>(g_allocator3356368.acquire(a_count * sizeof(T)));
     }
 
     // Gives a block back when both hooks are set.

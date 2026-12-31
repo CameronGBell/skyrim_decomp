@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe1f390",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "an iterator class with begin, valid and next; unsigned counters"
+      ],
+      "still_differs": "the start of the function and the shared end of the step; about 50% of the instructions",
+      "suspected_cause": "the iterator class",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,23 +1,18 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0xd6aba0 Functiond6aba0
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xd6aba0 GASArrayObjectd6aba0::GASArrayObjectd6aba0
+// CI hash: 0xd6aba0 ??0GASArrayObjectd6aba0@@QEAA@PEAVGASStringContext@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_d6aba0.h"
 
-// Initialize both interfaces and attach the secondary one to the selected source.
-Objectd6aba0* Functiond6aba0(Objectd6aba0* object, Sourced6aba0* source)
+// Starts without elements and links the array to the built-in Array prototype.
+GASArrayObjectd6aba0::GASArrayObjectd6aba0(GASStringContext* a_context) :
+    GASObject(a_context),
+    logOwner(nullptr),
+    openCalls(0),
+    unk94(false)
 {
-    initialized6aba0(object);
-    object->primary = g_primaryd6aba0;
-    object->head = nullptr;
-    object->secondary = g_secondaryd6aba0;
-    object->slots[0] = nullptr;
-    object->slots[1] = nullptr;
-    object->slots[2] = nullptr;
-    initLinkd6aba0(&object->link);
-    object->count = 0;
-    object->active = false;
-    attachd6aba0(&object->secondary, source, selectd6aba0(source->owner, 2));
-    return object;
+    Set__proto__(a_context, FindPrototype(a_context->globalContext, GASGlobalContext::kArrayName));
 }

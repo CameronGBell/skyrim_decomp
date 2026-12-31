@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39b500",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a stand-in quest class with an array and a switch over the state"
+      ],
+      "still_differs": "two flags are tested one by one, the frame is larger, and the array is built another way; about 55% of the instructions",
+      "suspected_cause": "helpers that read the flags",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

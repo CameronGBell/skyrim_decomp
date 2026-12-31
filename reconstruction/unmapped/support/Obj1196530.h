@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; names from the 2013 linker map; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names from the 2013 linker map; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; the lookup is the template of the included merged header unmapped/support/BSTHashMapBase_bddec0.h, and the hash policy follows the one for BSFixedString there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_b_f4.cpp:46 resembles BSTScatterTableDefaultHashPolicy::Hash (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Obj1196530: GUESS(low) STANDIN; the original class is unknown
 // FixedString1196530: GUESS(low) STANDIN; FixedString_11965d0 in the merged ScatterTable_11965d0.h, a view of the same table, is the same class
 // FixedString1196530::Copy: CRASHLOGGER_PDB(59818@2026.10.24); its name for 0xeb1b70 is BSFixedString::Copy

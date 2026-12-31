@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xff3080",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "term and operand reorders, fpfast recipe, the inverse as an out parameter"
+      ],
+      "still_differs": "translate x and y land in swapped registers; the first product is scheduled differently and fewer vector registers are saved",
+      "suspected_cause": "transform inverse helper shape; BSMultiBoundNode, BSMultiBound and BSMultiBoundShape need models on the shared family",
+      "best_similarity": 69.7,
+      "similarity_basis": "521 of 748 bytes, same length",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

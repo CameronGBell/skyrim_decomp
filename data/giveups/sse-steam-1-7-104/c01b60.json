@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc01b60",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "both floating point settings"
+      ],
+      "still_differs": "with precise settings an absolute value goes through a wider number, with fast ones the products are reordered",
+      "suspected_cause": "the absolute value function of the library",
+      "best_similarity": 49.44,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

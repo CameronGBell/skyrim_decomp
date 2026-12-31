@@ -1,12 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the player class comes from the included merged header.
+// Code origin: original reconstruction from the pinned image listing; the player class comes from skyrim_shared/actors/PlayerCharacter_741580.h.
 // SPDX-License-Identifier: CC0-1.0
 // OnPlayerValueChanged6c6ef0, g_player3230778, g_actor31df300, a_actor, a_av, a_prevValue, a_delta: GUESS(low) STANDIN
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
 
 #include <cstdint>
 
-#include "PlayerCharacter_751810.h"
+#include "PlayerCharacter_741580.h"
 
 class Actor;
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15ad80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms: the early test as a named flag, both types read into locals, the body in a helper"
+      ],
+      "still_differs": "the register of the result of the first comparison and two moves of an index; about 18% of the instructions",
+      "suspected_cause": "a separate result local",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

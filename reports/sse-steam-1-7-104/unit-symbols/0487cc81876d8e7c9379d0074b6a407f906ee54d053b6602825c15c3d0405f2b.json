@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?Function1228eb0@MovementAgentPathFollowerFlight@@QEAAXAEBMAEAUFlightMovement@@@Z": {
+      "rva": 19041968,
+      "size": 580
+    },
+    "?Function11d5f80@ActorState@@QEAAXPEAX_N@Z": {
+      "rva": 18702208,
+      "size": null
+    },
+    "?QApproximateLength@BSBezierCurve@@QEBAMXZ": {
+      "rva": 22497536,
+      "size": null
+    },
+    "?UpdateCurve@MovementAgentPathFollowerFlight@@QEAAXAEBUNiPoint3@@0@Z": {
+      "rva": 19041152,
+      "size": null
+    },
+    "?GetDirection@BSBezierCurve@@QEBAXMAEAUNiPoint3@@@Z": {
+      "rva": 22497376,
+      "size": null
+    },
+    "?Function11d6a50@ActorState@@QEAAMM@Z": {
+      "rva": 18704976,
+      "size": null
+    },
+    "atan2f": {
+      "rva": 22714732,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1228eb0@MovementAgentPathFollowerFlight@@QEAAXAEBMAEAUFlightMovement@@@Z",
+        "rva": "0x1228eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11d5f80@ActorState@@QEAAXPEAX_N@Z",
+        "rva": "0x11d5f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QApproximateLength@BSBezierCurve@@QEBAMXZ",
+        "rva": "0x1574900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCurve@MovementAgentPathFollowerFlight@@QEAAXAEBUNiPoint3@@0@Z",
+        "rva": "0x1228b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDirection@BSBezierCurve@@QEBAXMAEAUNiPoint3@@@Z",
+        "rva": "0x1574860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11d6a50@ActorState@@QEAAMM@Z",
+        "rva": "0x11d6a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atan2f",
+        "rva": "0x15a996c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

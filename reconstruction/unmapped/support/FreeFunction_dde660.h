@@ -1,22 +1,29 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functiondde660, HelperDDD750, g_vtablePrimaryDde660, g_vtableSecondaryDde660, Objdde660, a_obj: GUESS(low)
+// Slot00, Functiondde660, Primarydde660, Secondarydde660, Deriveddde660, unk08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct Objdde660
+struct Primarydde660
 {
-    const void* vtable00;      // 00
-    std::uint8_t unk08[0x18];  // 08
-    const void* vtable20;      // 20
+    ~Primarydde660();
+    virtual void Slot00();
+    std::uint8_t unk08[0x18];
 };
-static_assert(offsetof(Objdde660, vtable20) == 0x20, "vtable20 offset");
+static_assert(sizeof(Primarydde660) == 0x20, "secondary base offset");
 
-extern const void* const g_vtablePrimaryDde660;
-extern const void* const g_vtableSecondaryDde660;
-void HelperDDD750(Objdde660* a_obj);
+struct Secondarydde660
+{
+    virtual void Slot00();
+};
 
-void Functiondde660(Objdde660* a_obj);  // compared: 0xdde660
+struct Deriveddde660 : Primarydde660, Secondarydde660
+{
+    ~Deriveddde660() {}
+    void Slot00() override;
+};
+
+void Functiondde660(Deriveddde660* a_object);

@@ -44,6 +44,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "5 more forms: the count in a struct, by pointer, by reference, in a visitor"
+      ],
+      "still_differs": "the original keeps the count on the stack over the lock; every form here folds it",
+      "suspected_cause": "a counter whose address leaves the function through the visitor",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

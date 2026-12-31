@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x984530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 8 forms: order of the result, the lock and the handle, a text destructor, globals in locals"
+      ],
+      "still_differs": "saved registers, and which value shares the register that holds zero; about 30% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

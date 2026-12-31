@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; it is shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp of the open pull request 4096 (commit 7d97c9fb04, same contributor, MIT)
+// Code origin: written from the pinned image listing; it is shaped like Journal_SystemTab::Function9a74a0 in skyrim/interface/Journal_SystemTab_9a74a0.cpp (merged with pull request 4096)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GFxValue::operator=, from Journal_SystemTab_9a74a0.h of the open pull request 4096 (commit 7d97c9fb04, same contributor, MIT) and shaped like the assignment in unmapped/support/DialogueMenu_92af00.h
+// Adapted bodies: GFxValue::operator=, from Journal_SystemTab_9a74a0.h (merged with pull request 4096) and shaped like the assignment in unmapped/support/DialogueMenu_92af00.h
 // CraftingSubMenus::AlchemyMenu: EXE_RTTI STANDIN; the compared function is registered as a script callback by the menu's virtual function 0x91dba0
 // CraftingSubMenus, CraftingSubMenus::AlchemyMenu::resultPotionEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, FxResponseArgs, FxResponseArgsBase, FxDelegateArgs, FxDelegateHandler, InventoryEntryData: from skyrim/interface/BarterMenu_9013c0.h, labelled there

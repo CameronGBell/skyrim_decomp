@@ -1,28 +1,25 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace: EXE_RTTI
-// TESForm::formID, TESObjectREFR::parentCell, TESObjectCELL::cellFlags, TESObjectCELL::IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name carries an address suffix, left out here
+// TESObjectCELL, TESWorldSpace: EXE_RTTI
+// TESObjectCELL::cellFlags, TESObjectCELL::IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); the merged cell unit declares it with two output integers
-// TESForm::unk00, TESForm::unk18, TESObjectREFR::unk20, TESObjectREFR::unk68, TESObjectCELL::unk20, TESObjectCELL::unk42: GUESS(low)
-// TESObjectREFR::SaveLocation29a430, ReferenceLocation29a430, ReferenceLocation29a430::referenceID, ReferenceLocation29a430::spaceID, ReferenceLocation29a430::cellCoordinates: GUESS(low)
+// TESObjectCELL::unk20, TESObjectCELL::unk42: GUESS(low)
+// ReferenceLocation29a430, ReferenceLocation29a430::referenceID, ReferenceLocation29a430::spaceID, ReferenceLocation29a430::cellCoordinates: GUESS(low)
 // ReferenceLocation29a430::kNoCellCoordinates, PackCellCoordinates, placed, record: GUESS(low)
+// TESForm: EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// TESObjectREFR::SaveLocation29a430: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-class TESForm
-{
-public:
-    // 00
-    std::uint8_t unk00[0x14];
-    // 14
-    std::uint32_t formID;
-    // 18
-    std::uint8_t unk18[0x8];
-};
 static_assert(sizeof(TESForm) == 0x20, "a form header is 0x20 bytes");
 
 class TESWorldSpace : public TESForm
@@ -63,18 +60,4 @@ inline std::uint32_t PackCellCoordinates(std::int16_t cellX, std::int16_t cellY)
     return (static_cast<std::int32_t>(cellX) << 16) | static_cast<std::uint16_t>(cellY);
 }
 
-class TESObjectREFR : public TESForm
-{
-public:
-    static void SaveLocation29a430(TESObjectREFR* placed, ReferenceLocation29a430* record);
-
-    TESWorldSpace* GetWorldSpace() const;
-
-    // 20
-    std::uint8_t unk20[0x40];
-    // 60
-    TESObjectCELL* parentCell;
-    // 68
-    std::uint8_t unk68[0x30];
-};
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "the parent cell sits at 0x60");

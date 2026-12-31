@@ -9,5 +9,6 @@
 // Stores a_value as item a_index of the array a_items.
 void Owner115e4b0::Function115e4b0(VectorPair115e4b0* a_items, std::int32_t a_index, const VectorPair115e4b0& a_value)
 {
-    a_items[a_index] = a_value;
+    auto& destination = a_items[a_index];
+    destination = a_value;
 }

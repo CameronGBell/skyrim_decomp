@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x195830",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a smart pointer wrapper for the task; a constructor declaration with two more parameters"
+      ],
+      "still_differs": "one argument register of the constructor call is not set, and the call has one more argument than the merged declaration; about 11% of the instructions",
+      "suspected_cause": "the constructor at 0xfc7900 has other parameters than its merged unit says",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

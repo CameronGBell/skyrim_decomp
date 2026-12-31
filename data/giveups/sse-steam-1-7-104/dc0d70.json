@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdc0d70",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a stand-in class beside the merged sender at 0xdc0fd0"
+      ],
+      "still_differs": "the address of a table entry is formed another way, and two registers are swapped; about 33% of the instructions",
+      "suspected_cause": "the type of the table that holds the pointer positions",
+      "best_similarity": 67.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

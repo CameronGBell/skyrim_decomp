@@ -4,9 +4,10 @@
 // 0x62c4f0 Obj62c4f0::operator++
 // CI hash: 0x62c4f0 ??EObj62c4f0@@QEAAAEAV0@XZ
 // Adapted bodies: none.
+// An increment advances the cursor to the preceding eight-byte record.
 #include "Obj62c4f0.h"
 Obj62c4f0& Obj62c4f0::operator++()
 {
-    unk00 += 0xFFFFFFFFFFFFFFF8;
+    cursor -= 8;
     return *this;
 }

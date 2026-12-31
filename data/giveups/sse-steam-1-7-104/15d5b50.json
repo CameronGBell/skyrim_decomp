@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d5b50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a constructor with a counted pointer, two numbers and a string assignment"
+      ],
+      "still_differs": "one more reference is taken and given up at the end; about 37% of the instructions",
+      "suspected_cause": "a smart pointer passed by value",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a counted pointer by value and by reference",
+        "member order"
+      ],
+      "still_differs": "the last release is tested in another way and two registers change; 251 of 256 bytes",
+      "suspected_cause": "a smart pointer passed by value",
+      "best_similarity": 56.25,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

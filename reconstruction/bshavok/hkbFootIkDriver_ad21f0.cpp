@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xad21f0 hkbFootIkDriver::hkbFootIkDriver
 // CI hash: 0xad21f0 ??0hkbFootIkDriver@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbFootIkDriver_ad21f0.h"
 
 // Sets a new object to its starting values.

@@ -1,24 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiTArray, NiTMallocInterface, NiPointer, NiAVObject: EXE_RTTI
+// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiTArray, NiTMallocInterface, NiAVObject: EXE_RTTI
 // NiFreeBlockfe1be0, data, freeIndex, growBy, unk08, emitterObjects: GUESS(low)
 // capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nivbset.cpp:447 resembles NiTArray::~NiTArray (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// ptr: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPointer.h"
 
 class NiAVObject;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* ptr;
-};
 
 template <class T>
 class NiTMallocInterface

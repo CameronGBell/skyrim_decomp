@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,30 +26,38 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dfde7b1abe4cecbf1386c8a5658614aff316f1e6536cd5db98e16d7326a96e5e",
+        "object_sha256": "ded2379620325becdc8a59c8c7d73eb0321373214a9e60fe2a527ba0f7695728",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-          "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.h"
+          "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52885960046,
     "rva": "0x524ee0",
     "schema": 2,
-    "source_sha256": "94d2ad78f2faadc5e6534e906707824bcf4cc4143c7709407fcdbce001dfa341",
+    "source_sha256": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba",
     "status": "pass",
     "symbols": [
       "??1BGSWaterUpdateI@BGSWaterCollisionManager@@UEAA@XZ"
@@ -94,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "641083f3c3b2767c4e2a83ccef545ab17e2352f2de8c0089e02b60e2ef5643af",
           "code_sections": 1,
-          "object_sha256": "dfde7b1abe4cecbf1386c8a5658614aff316f1e6536cd5db98e16d7326a96e5e"
+          "object_sha256": "ded2379620325becdc8a59c8c7d73eb0321373214a9e60fe2a527ba0f7695728"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-          "source_revision": "94d2ad78f2faadc5e6534e906707824bcf4cc4143c7709407fcdbce001dfa341"
+          "source_revision": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba"
         },
         "symbol_map_sha256": "4139b64afe32a0824a6d83866b6c18c226955de0e3a01639f653fabbd005e4c7",
         "target": {
@@ -193,13 +201,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-    "digest": "94d2ad78f2faadc5e6534e906707824bcf4cc4143c7709407fcdbce001dfa341",
+    "digest": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-      "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.h"
+      "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "unwit1",

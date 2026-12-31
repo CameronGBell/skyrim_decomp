@@ -25,6 +25,23 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/3fadb0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "world check with the scoped memory context inside the world branch (291 bytes)",
+        "memory context and array clear after the world check, world read into a local (275/276 bytes, 228/276 aligned)"
+      ],
+      "still_differs": "275/276 bytes; the world test folds to a memory compare and the clearing loop has a nop where the target stores a zero local",
+      "suspected_cause": "source form for the inline world accessor and one extra eight-byte local before the clearing loop",
+      "best_similarity": 82.61,
+      "similarity_basis": "aligned matching bytes of the last compare (228/276)",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11052b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the rotation product written as in bshavok/bhkRigidBodyT_1081520.h and bhkCharRigidBodyController_109bb50.h",
+        "explicit orders of the four lane shuffles in the cross product",
+        "vector objects against plain vectors"
+      ],
+      "still_differs": "the fourth lanes of both rotations are read before the cross product instead of after its first half; two shuffles of the first cross product are swapped",
+      "suspected_cause": "the cross product helper has another shape; the same helper is used for both parts",
+      "best_similarity": 81.19,
+      "similarity_basis": "instructions equal in place, own scorer",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/11052b0.cpp"
+      }
+    }
+  ]
+}

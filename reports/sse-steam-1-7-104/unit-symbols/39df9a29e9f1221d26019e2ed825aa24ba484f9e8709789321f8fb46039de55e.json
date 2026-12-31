@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Submit_12f0ba0@@YA?AVAsyncOperationProxy@bnet@@AEBUUpload12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@@Z": {
+      "rva": 19860384,
+      "size": 337
+    },
+    "?IsReady_12fce70@@YA_NXZ": {
+      "rva": 19910256,
+      "size": null
+    },
+    "?FailRequest_12db100@@YA?AVAsyncOperationProxy@bnet@@_K$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z": {
+      "rva": 19771648,
+      "size": null
+    },
+    "?BuildRequest_1342b60@@YA?AV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@_K0AEBVHeaderList12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@_N3@Z": {
+      "rva": 20196192,
+      "size": null
+    },
+    "?GetContext_12fc5f0@@YAPEAUOnlineContext@@XZ": {
+      "rva": 19908080,
+      "size": null
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?Callee1343350@@YAPEAUUploadOperation_12f0ba0@@PEAX$$QEAV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z": {
+      "rva": 20198224,
+      "size": null
+    },
+    "?ConditionalCallAt12d7080@@YAXPEAX@Z": {
+      "rva": 19755136,
+      "size": null
+    },
+    "?Function12fc810@@YAPEAUSettings_12fc810@@XZ": {
+      "rva": 19908624,
+      "size": null
+    },
+    "?Unk_0F@Settings_12fc810@@QEAAEXZ": {
+      "rva": 19915072,
+      "size": null
+    },
+    "?Start@OnlineClient@@QEAA?AVAsyncOperationProxy@bnet@@$$QEAUGuardB_12f0880@@@Z": {
+      "rva": 19851072,
+      "size": null
+    },
+    "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@XZ": {
+      "rva": 19777664,
+      "size": null
+    },
+    "??1?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@QEAA@XZ": {
+      "rva": 19778304,
+      "size": null
+    },
+    "??1GuardB_12f0880@@QEAA@XZ": {
+      "rva": 19778944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Submit_12f0ba0@@YA?AVAsyncOperationProxy@bnet@@AEBUUpload12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+        "rva": "0x12f0ba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsReady_12fce70@@YA_NXZ",
+        "rva": "0x12fce70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FailRequest_12db100@@YA?AVAsyncOperationProxy@bnet@@_K$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z",
+        "rva": "0x12db100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildRequest_1342b60@@YA?AV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@_K0AEBVHeaderList12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@_N3@Z",
+        "rva": "0x1342b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContext_12fc5f0@@YAPEAUOnlineContext@@XZ",
+        "rva": "0x12fc5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee1343350@@YAPEAUUploadOperation_12f0ba0@@PEAX$$QEAV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "rva": "0x1343350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConditionalCallAt12d7080@@YAXPEAX@Z",
+        "rva": "0x12d7080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12fc810@@YAPEAUSettings_12fc810@@XZ",
+        "rva": "0x12fc810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_0F@Settings_12fc810@@QEAAEXZ",
+        "rva": "0x12fe140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start@OnlineClient@@QEAA?AVAsyncOperationProxy@bnet@@$$QEAUGuardB_12f0880@@@Z",
+        "rva": "0x12ee740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@XZ",
+        "rva": "0x12dc880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@QEAA@XZ",
+        "rva": "0x12dcb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GuardB_12f0880@@QEAA@XZ",
+        "rva": "0x12dcd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

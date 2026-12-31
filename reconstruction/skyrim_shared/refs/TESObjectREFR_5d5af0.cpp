@@ -16,6 +16,7 @@ namespace
     };
 }
 
+// Visits every worn item with the visitor that preloads item enchantments.
 void TESObjectREFR::VisitWorn5d5af0()
 {
     PreloadWornItemEnchantsVisitor visitor;

@@ -2,15 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysModifier: EXE_RTTI
-// NiRefObject, NiObject, BSFixedString, ORDER, NiPSysModifier::name, order, target, active, _refCount, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, ORDER, NiPSysModifier::name, order, target, active, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysModifier::NiPSysModifier: CRASHLOGGER_PDB(59818@2026.10.24)
 // ORDER holds only the values this unit names; unk0C, NiParticleSystem: GUESS(low)
 // unk0C, unk1C: GUESS(low)
 // DeleteThis, kGeneral: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiParticleSystem;
 
@@ -28,18 +30,6 @@ class NiObject : public NiRefObject
 {
 public:
     NiObject();
-};
-
-// An interned string; the destructor and assignment live out of line.
-class BSFixedString
-{
-public:
-    BSFixedString() : _data(nullptr) {}
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& a_other);
-
-    const char* _data;  // 00
 };
 
 enum class ORDER : std::uint32_t

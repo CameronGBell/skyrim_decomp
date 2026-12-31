@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba1250",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried copy assignment, memcpy and word relocation, changed the iteration cursor and varied the index width in the target search."
+      ],
+      "still_differs": "The word relocation loop matches more of the tail. The property lookup misses branch around most of the loop instead of falling through.",
+      "suspected_cause": "The search and removal helpers may influence register pressure and branch layout together.",
+      "best_similarity": 34.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function73e7b0@@YAXPEAUTintState_73e7b0@@PEAUSaveBuffer_73e7b0@@PEAUActor_73e7b0@@@Z": {
+      "rva": 7595952,
+      "size": 785
+    },
+    "?GetActorBase@Actor_73e7b0@@QEBAPEAUNPC_73e7b0@@XZ": {
+      "rva": 6937808,
+      "size": null
+    },
+    "?SaveFormID@SaveBuffer_73e7b0@@QEAAXPEBXI@Z": {
+      "rva": 6527744,
+      "size": null
+    },
+    "?IsFemale@NPC_73e7b0@@QEBAIXZ": {
+      "rva": 3866288,
+      "size": null
+    },
+    "?SaveDataEndian@SaveBuffer_73e7b0@@QEAAXPEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    },
+    "?GetSex@Actor_73e7b0@@QEBAHXZ": {
+      "rva": 6773696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function73e7b0@@YAXPEAUTintState_73e7b0@@PEAUSaveBuffer_73e7b0@@PEAUActor_73e7b0@@@Z",
+        "rva": "0x73e7b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorBase@Actor_73e7b0@@QEBAPEAUNPC_73e7b0@@XZ",
+        "rva": "0x69dcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveFormID@SaveBuffer_73e7b0@@QEAAXPEBXI@Z",
+        "rva": "0x639b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsFemale@NPC_73e7b0@@QEBAIXZ",
+        "rva": "0x3afeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveDataEndian@SaveBuffer_73e7b0@@QEAAXPEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSex@Actor_73e7b0@@QEBAHXZ",
+        "rva": "0x675bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

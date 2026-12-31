@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1399470",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a copied operation, braced construction, an rvalue reference, a local peer and forwarding the counter."
+      ],
+      "still_differs": "Passing the request by reference avoids a copy but introduces local cleanup. The counter is wrapped before fetching the peer.",
+      "suspected_cause": "A noncopyable operation passed by value may let the callee take ownership without a separate temporary.",
+      "best_similarity": 79.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

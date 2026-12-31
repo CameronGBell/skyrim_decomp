@@ -1,10 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations here and through the included shared headers, plus sibling declarations for hkBool).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sharedaa2770, Sharedaa2770Holder, Sharedaa2770Holder::ptr, Partb710c0, Partb710c0::Clear, Partb710c0::unk00: GUESS(low) STANDIN
 // g_data20bce08, hkpPairCollisionFilter::unk48, hkpPairCollisionFilter::unk50, hkpPairCollisionFilter::unk58, hkpCollisionFilter::unk30: GUESS(low); offsets from the image, purposes unknown
 // hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpPairCollisionFilter: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // Sharedaa2770::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorldRayCastInput, hkpCollidable, IsCollisionEnabled, a_input, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in hkpCollisionFilterList_b3fda0.h with hkBool as the return type
+// hkBool: declared and labelled in hkBool.h
 #pragma once
 
 #include <cstddef>
@@ -63,10 +65,15 @@ public:
     virtual ~hkpRayShapeCollectionFilter() {}
 };
 
+struct hkBool;
+struct hkpWorldRayCastInput;
+class hkpCollidable;
+
 class hkpRayCollidableFilter
 {
 public:
-    virtual ~hkpRayCollidableFilter() {}
+    virtual ~hkpRayCollidableFilter() {}                                                                                 // 00
+    virtual hkBool IsCollisionEnabled(const hkpWorldRayCastInput& a_input, const hkpCollidable& a_collidable) const = 0;  // 01
 };
 
 class hkpCollisionFilter : public hkReferencedObjectInlineView, public hkpCollidableCollidableFilter, public hkpShapeCollectionFilter, public hkpRayShapeCollectionFilter, public hkpRayCollidableFilter

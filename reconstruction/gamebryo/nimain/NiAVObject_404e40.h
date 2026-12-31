@@ -2,16 +2,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; type names from community declarations
 // NiAVObject: EXE_RTTI
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Function404e40, Function0404d20, HavokVector404e40, kHavokScale, a_velocity, a_scaled, w: GUESS(low)
 #pragma once
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "NiPoint3_2dfa60.h"
 
 // A four float vector in the physics engine's layout.
 struct HavokVector404e40

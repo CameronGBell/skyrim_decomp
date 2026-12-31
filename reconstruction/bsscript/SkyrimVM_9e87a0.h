@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryContextScope, g_memoryContext_tls_0x768, saved, kScriptMemoryContext: GUESS(low)
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReleasePayload, ScriptType, Tag, tag, raw, Set, kNone, kObject, kString, kInteger, ScriptArgumentValue, SetString, EventArguments, Resize, data, text, TrackedStatArguments, Pack, name, value, type: GUESS(low)
+// ReleasePayload, ScriptType, Tag, tag, raw, Set, kNone, kObject, kString, kInteger, ScriptArgumentValue, SetString, EventArguments, Resize, data, TrackedStatArguments, Pack, name, value, type: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 // The file's class: kept only so the file name matches a declared class. The code below
 // belongs to a helper whose owner is not established.
@@ -36,16 +37,6 @@ private:
         std::uintptr_t raw;
         Tag tag;
     };
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString() noexcept;
-private:
-    const char* text;
 };
 
 class ScriptArgumentValue

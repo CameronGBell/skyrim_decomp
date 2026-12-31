@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc23750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form of the cross products and rotations with intrinsics, with both compilers"
+      ],
+      "still_differs": "the order of the instructions and the registers throughout; about 72% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 28.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

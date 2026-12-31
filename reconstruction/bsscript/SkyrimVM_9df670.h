@@ -1,32 +1,26 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
-// Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h and bscore/MemoryContextScope.h).
+// Code origin: original declaration view, except SkyrimVM::SendAndRelayEvent, which follows the community function named below; name sources are labelled below.
+// Adapted bodies: SkyrimVM::SendAndRelayEvent, from CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESSpellCastEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, TESForm, formType, BSFixedString, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM: EXE_RTTI
+// BSTEventSink, BSTEventSource, ProcessEvent, TESSpellCastEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, TESForm, formType, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellCastArguments: EXE_RTTI
 // EarlierVMSinks, ScriptEventName, ReportMissingEventName: GUESS(low); slot placeholders, padding and remaining stand-in declarations
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// a_args, a_arguments, a_event, a_filter, a_form, a_handle, a_name, a_source, a_type, a_vm, caster, event, eventName, handle, kScriptMemoryContext, memory, policy, type, vm, unk000, unk008, unk140: GUESS(low) STANDIN; placeholder names
 #pragma once
 
+#include "../bscore/BSFixedString.h"
+#include "../bscore/MemoryContextScope.h"
 #include <cstdint>
 
 using VMHandle = std::uint64_t;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    BSFixedString& operator=(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text.
 class ScriptEventName :
     public BSFixedString
 {
@@ -64,28 +58,7 @@ struct TESSpellCastEvent
     TESForm* caster;  // 00
 };
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-
 constexpr std::uint32_t kScriptMemoryContext = 20;
-
-class TESForm;
 
 class IObjectHandlePolicy
 {
@@ -189,6 +162,7 @@ public:
     std::uint32_t ProcessEvent(const TESSpellCastEvent* a_event, BSTEventSource<TESSpellCastEvent>* a_source) override;
     void RelayEvent(VMHandle a_handle, const BSFixedString* a_event, BSScript::IFunctionArguments* a_args, ISendEventFilter* a_filter);
 
+    // Sends the event to the scripts of the handle and relays it.
     void SendAndRelayEvent(VMHandle a_handle, const BSFixedString* a_event, BSScript::IFunctionArguments* a_args)
     {
         impl->SendEvent(a_handle, *a_event, a_args);

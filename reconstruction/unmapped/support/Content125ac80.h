@@ -7,6 +7,13 @@
 
 #include <cstdint>
 
+namespace BSPlatform
+{
+    struct TextPair;
+}
+
+class BSString;
+
 class String125ac80
 {
 public:
@@ -21,6 +28,7 @@ public:
     {
         Function10d710(a_text, 0);
     }
+    explicit String125ac80(const BSString& a_other);  // a copy of an engine string
     ~String125ac80();
 
     void Function10d710(const char* a_text, std::uint32_t a_length);
@@ -35,6 +43,7 @@ class Content125ac80
 public:
     Content125ac80();
     Content125ac80(const Content125ac80& a_other);
+    explicit Content125ac80(const BSPlatform::TextPair& a_other);  // the pair of a piece of user content
     ~Content125ac80();
     void Function125b7a0(int a_kind, std::uint32_t a_flags, const char* a_name);
 

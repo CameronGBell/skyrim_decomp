@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc85500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six drafts for a capsule and a triangle, with other sizes of the contact array"
+      ],
+      "still_differs": "the order of the shuffles in the point transform, and the registers of the loop counters; about 11% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helpers on the body, forms of the test"
+      ],
+      "still_differs": "one zero is kept at another place",
+      "suspected_cause": "the comparison of the vector class",
+      "best_similarity": 80.43,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,19 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, Actor, Character, PlayerCharacter, AIProcess: EXE_RTTI
-// NiPoint3, TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, Actor::currentProcess, AIProcess::cachedValues, CachedValues, CachedValues::cachedEyeLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, Actor::currentProcess, AIProcess::cachedValues, CachedValues, CachedValues::cachedEyeLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Character::UpdateCachedEyeLevel6a7bd0, Actor::GetPoseSlotC6, g_player6a7bd0, PlayerCharacter::eyeLevelScale908, CachedValues::dirtyFlags, kEyeLevelDirty, kStandingEyeFraction6a7bd0, SlotNN, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class CachedValues
 {

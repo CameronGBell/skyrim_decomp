@@ -39,9 +39,9 @@ SOFTWARE.
 */
 
 #include <cstdint>
-// Actor, MagicItem, TESObjectREFR, BaseFormComponent, TESFileContainer, TESFileArray, TESForm, array, sourceFiles, formFlags, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN
+#include "../../declarations/BaseFormComponent.h"
+// Actor, MagicItem, TESObjectREFR, TESFileContainer, TESFileArray, TESForm, array, sourceFiles, formFlags, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN
 class Actor; class MagicItem; class TESObjectREFR; class TESFileArray;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileContainer { public: TESFileArray* array; };
 class TESForm : public BaseFormComponent { public: TESFileContainer sourceFiles; std::uint32_t formFlags; std::uint32_t formID; };
 // MagicSystem, CannotCastReason: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x125ad40",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the shared search declarations",
+        "other bodies for the prefix call"
+      ],
+      "still_differs": "the code agrees; the prefix call adds one entry to the exception data",
+      "suspected_cause": "the callee cannot throw, but nothing in the exception data shows it",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

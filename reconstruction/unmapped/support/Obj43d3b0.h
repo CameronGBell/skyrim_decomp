@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obj43d3b0, MapCode: GUESS(low) STANDIN
+// a_code, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2fdd0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a switch over the kind of the field"
+      ],
+      "still_differs": "the target uses jump tables, whose data also lowers this figure; about 76% of the instructions",
+      "suspected_cause": "the form of the switch",
+      "best_similarity": 24.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

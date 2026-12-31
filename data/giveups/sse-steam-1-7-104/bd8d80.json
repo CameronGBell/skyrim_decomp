@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "30 forms: empty guard objects in 7 places, more base and middle layers, the array as a member"
+      ],
+      "still_differs": "the original has two states without an action around the one that ends the program",
+      "suspected_cause": "guess: more destructor layers that leave no code",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

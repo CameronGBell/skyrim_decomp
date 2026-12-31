@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8638889d8f2e190a4c2d3f1f5bdd00b448b706fd9b8d38feb92f1b95b3404c0.json",
+  "versions": [
+    {
+      "sha256": "c8638889d8f2e190a4c2d3f1f5bdd00b448b706fd9b8d38feb92f1b95b3404c0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function403f20@@YAIPEAUVisitor_403f20@@PEAUSceneNode_403f20@@@Z",
+        "?g_collisionObjectRTTI_403f20@@3URTTI_403f20@@B",
+        "?g_rigidBodyRTTI_403f20@@3URTTI_403f20@@B",
+        "?LockForWrite@WorldWrapper_403f20@@QEAAXXZ",
+        "?GetContactListeners@PhysicsEntity_403f20@@QEAAPEAU?$ListenerArray_403f20@UContactListenerBase_403f20@@@@XZ",
+        "?AddContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z",
+        "?AddEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z",
+        "?RemoveContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z",
+        "?RemoveEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z",
+        "?UnlockForWrite@WorldWrapper_403f20@@QEAAXXZ",
+        "??1WorldWriteLock_403f20@@QEAA@XZ"
+      ]
+    }
+  ]
+}

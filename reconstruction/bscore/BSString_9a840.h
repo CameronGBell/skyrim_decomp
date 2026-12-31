@@ -1,4 +1,5 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through MemoryManager.h, sibling symbol-file names).
+// Source exposure: mixed (community declarations; the pinned image listing; through MemoryManager.h, sibling symbol-file names). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b20000_3_f4.cpp:299 resembles BSString::~BSString (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSString, BSString::~BSString, data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

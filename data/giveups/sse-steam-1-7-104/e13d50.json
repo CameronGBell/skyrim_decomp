@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe13d50",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft on stand-in classes"
+      ],
+      "still_differs": "three allocations and two table pointers; about 84% of the instructions",
+      "suspected_cause": "the class",
+      "best_similarity": 16.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,29 +1,39 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function146f4f0, Elem_146f4f0, Range_146f4f0, Function1390cc0: GUESS(low)
+// bnet::impl::StdAllocator: EXE_RTTI; from StdAllocator.h, labelled there
+// Element146f4f0, Text146f4f0, heap, length, inlineText, unk00, text08, text38: GUESS(low) STANDIN; each text starts with the members the merged Buffer1390cc0 shows, and room for 0x10 characters fills the element exactly
+// DestroyBackout: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
+#include <vector>
 
-struct Elem_146f4f0
+#include "StdAllocator.h"
+
+// A short text that is kept in a heap block once it no longer fits in place.
+struct Text146f4f0
 {
-    std::uint8_t unk00[0x08];   // 00
-    std::uint8_t sub08[0x30];   // 08
-    std::uint8_t sub38[0x30];   // 38
-};
-static_assert(offsetof(Elem_146f4f0, sub08) == 0x08, "Elem_146f4f0::sub08 offset");
-static_assert(offsetof(Elem_146f4f0, sub38) == 0x38, "Elem_146f4f0::sub38 offset");
-static_assert(sizeof(Elem_146f4f0) == 0x68, "Elem_146f4f0 size");
+    ~Text146f4f0();  // callee at 0x1390cc0
 
-struct Range_146f4f0
+    std::vector<char, bnet::impl::StdAllocator<char>> heap;              // 00
+    std::size_t                                       length;            // 18
+    char                                              inlineText[0x10];  // 20
+};
+static_assert(sizeof(Text146f4f0) == 0x30, "Text146f4f0 size");
+
+// A value and two texts.
+struct Element146f4f0
 {
-    Elem_146f4f0* begin00;  // 00
-    Elem_146f4f0* end08;    // 08
+    std::uint64_t unk00;   // 00
+    Text146f4f0   text08;  // 08
+    Text146f4f0   text38;  // 38
 };
-static_assert(offsetof(Range_146f4f0, end08) == 0x08, "Range_146f4f0::end08 offset");
+static_assert(offsetof(Element146f4f0, text38) == 0x38, "Element146f4f0::text38 offset");
+static_assert(sizeof(Element146f4f0) == 0x68, "Element146f4f0 size");
 
-void Function1390cc0(void* a_sub);
+using ElementBackout = std::_Uninitialized_backout_al<Element146f4f0*, bnet::impl::StdAllocator<Element146f4f0>>;
 
-void Function146f4f0(Range_146f4f0* a_range);  // compared: 0x146f4f0
+void DestroyBackout(ElementBackout* a_backout);  // compared: 0x146f4f0

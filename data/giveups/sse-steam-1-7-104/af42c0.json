@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaf42c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about three forms: constructor inlined, a helper for the allocation, which scored lower"
+      ],
+      "still_differs": "a null test on the new block, and where the size is read; about 69% of the instructions",
+      "suspected_cause": "how the object is allocated",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

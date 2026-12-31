@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15a6d98",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft compared in a local checker"
+      ],
+      "still_differs": "about 43% of the instructions",
+      "suspected_cause": "the function was built with other options",
+      "best_similarity": 57.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read listing and identified shape"
+      ],
+      "still_differs": "target deleting destructor calls virtuals through guard dispatch; no available recipe emits it",
+      "suspected_cause": "target deleting destructor calls virtuals through guard dispatch; no available recipe emits it",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

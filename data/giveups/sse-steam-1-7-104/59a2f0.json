@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x59a2f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a method with a reset of the pointer; a free function that takes the pointer by value"
+      ],
+      "still_differs": "the release of a shared pointer is inlined in the first exit only; about 35% of the instructions",
+      "suspected_cause": "the order in which a temporary object is built",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "nested and switch forms, accessors, a helper for the body, other compilers"
+      ],
+      "still_differs": "the original writes the release out in the first exit only; 516 against 386 bytes",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 67.88,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd2440",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about twenty forms of the parameters, the loop, the path buffer and the helper"
+      ],
+      "still_differs": "the large text buffers are addressed in another way, the draft is a little too long",
+      "suspected_cause": "the last joins repeated in both branches, or a small class for the path",
+      "best_similarity": 54.0,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

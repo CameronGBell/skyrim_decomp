@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the Fallout New Vegas sibling; the Fallout 3 sibling, named by the origin check only; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community headers; the Fallout New Vegas sibling; the Fallout 3 sibling, named by the origin check only; the pinned image listing; the public Fallout 4 sibling, named by the origin check only, executable RTTI).
 // Code origin: original, from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectparticle.cpp:1101 (constructor and parameter meanings; no body adapted; CC0-1.0)
@@ -7,12 +7,13 @@
 // a_ptr: GUESS(low); parameter names
 // NiAVObject, NiNode, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the constructors use
 // BSTempEffectParticle: EXE_RTTI
-// BSTempEffectParticle, BSTempEffectParticle::~BSTempEffectParticle, BSTempEffectParticle::GetType, NiPoint3, BSSoundHandle, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _ptr, particleObject, cloneTask, modelName, dynamicCellNode, flags, spawnNode, spawnNodeTransform, impactData, sound1, sound2, unkE8, soundID, assumeSuccess, state, x, y, z, rotate, translate, scale, NiTransform::NiTransform, a_cell, a_lifetime, a_modelName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffectParticle, BSTempEffectParticle::~BSTempEffectParticle, BSTempEffectParticle::GetType, NiPoint3, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _ptr, particleObject, cloneTask, modelName, dynamicCellNode, flags, spawnNode, spawnNodeTransform, impactData, sound1, sound2, unkE8, x, y, z, rotate, translate, scale, NiTransform::NiTransform, a_cell, a_lifetime, a_modelName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle::BSTempEffectParticle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// kInvalidSound, NiTransform::MakeIdentity, g_pointOrigin331c458, a_spawnNode: GUESS(low)
+// NiTransform::MakeIdentity, g_pointOrigin331c458, a_spawnNode: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_5_f4.cpp:31 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e705d0.cpp:333 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 #pragma once
 
 #include <cstddef>
@@ -21,6 +22,7 @@
 
 #include "BSTempEffect.h"
 #include "../../bscore/BSTSmartPointer.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class NiAVObject : public NiObject
 {
@@ -67,19 +69,6 @@ struct NiPoint3
 
 // The position a transform starts from.
 extern const NiPoint3 g_pointOrigin331c458;
-
-// A handle to one playing sound.
-struct BSSoundHandle
-{
-    // Names no sound.
-    BSSoundHandle() : soundID(kInvalidSound), assumeSuccess(false), state(0) {}
-
-    static constexpr std::uint32_t kInvalidSound = 0xFFFFFFFF;
-
-    std::uint32_t soundID;        // 00
-    bool          assumeSuccess;  // 04
-    std::uint32_t state;          // 08
-};
 
 // A rotation, a position and a scale.
 struct NiTransform

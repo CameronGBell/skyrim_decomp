@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b60f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 60% of the instructions",
+      "suspected_cause": "the form of the loops and conditions is not found",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "iterator and accessor forms"
+      ],
+      "still_differs": "the original tests the entry of the iterator inside the loop, where it is never null",
+      "suspected_cause": "an accessor that asks for itself",
+      "best_similarity": 41.89,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

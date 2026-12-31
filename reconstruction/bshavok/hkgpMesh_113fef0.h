@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations, CrashLogger PDB names, sibling source and symbol names through the including units).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkgpMesh: EXE_RTTI
@@ -10,7 +10,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkReferencedObject_af3a50.h"
+// Include the Havok object, array and vector declarations first. Construction
+// uses the owning arrays, while tree queries use their read-only layout.
 
 // The elements of a mesh in one linked list.
 struct ElementList

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e2970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 26 forms of the map lookup, the same as for 0x15becb0"
+      ],
+      "still_differs": "two registers are swapped; about 17% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: written from the pinned image listing; the text was taken from Legal_12a5670 in unmapped/support of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0 with MIT declarations), which makes the same steps for another request
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_0_o2.cpp:351 resembles BSTArray::Clear (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bnet::Legal, bnet::Legal::ListLegalDocuments: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the owner of the compared function is the object it passes to ListLegalDocuments
 // BSTArray, BSTArrayHeapAllocator, BSPlatform::BSLegalDocument: STANDIN EXE_RTTI; from the type name of the std::function table at 0x1ad8660. The merged bscore/BSTArray.h has the array with one template argument

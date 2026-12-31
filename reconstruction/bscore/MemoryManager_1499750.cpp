@@ -1,22 +1,16 @@
-// Source exposure: mixed (sibling game-code body; the pinned image listing).
-// Code origin: adapted from the sibling body listed in the header; names and prototypes as labelled there
-// SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x1499750 operator delete
-// CI hash: 0x1499750 ??3@YAXPEAX@Z
-// Adapted bodies: operator delete from fo4-private@1b765c70 src/BSCore/MemoryManager.h:8
+// Source exposure: mixed (sibling source, community headers and Fallout 4 PDB names through the included BoundScript_14990b0.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413752b0.cpp:141 resembles BoundScript::operator delete (operatordelete in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x1499750 BSScript::BoundScript::operator delete
+// CI hash: 0x1499750 ??3BoundScript@BSScript@@SAXPEAXI@Z
+// Adapted bodies: none
 #include "MemoryManager_1499750.h"
 
-inline MemoryManager& MemoryManager::Instance()
+// Gives a script's memory back when its constructor throws; the number of settings is the one its operator new was given.
+// All callers in the image are clean-up code of the functions that create such scripts.
+void BSScript::BoundScript::operator delete(void* a_memory, std::uint32_t)
 {
-    static char cbuffer[sizeof(MemoryManager)];
-    static unsigned int uiinitFence;
-    if (uiinitFence != 2)
-        UpdateInitState(cbuffer, &uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(cbuffer);
-}
-
-void operator delete(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(a_memory, false);
 }

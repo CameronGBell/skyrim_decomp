@@ -2,22 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing, using the shared allocation-context guard from reconstruction/bscore/AutoMemContext.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSTextureModel, TESModel, BaseFormComponent: EXE_RTTI
-// BSFixedString, model, textures, InitializeDataComponent, ClearDataComponent, CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// model, textures, InitializeDataComponent, ClearDataComponent, CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetModel, SetModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot names as in the merged unit reconstruction/skyrim/camera/BGSCameraShot.h
 // Slot06, unk18, kTextureModelContext: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class BaseFormComponent
 {

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5504b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "which values use the home slots of the parameters",
+      "suspected_cause": "unknown",
+      "best_similarity": 0.94,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms"
+      ],
+      "still_differs": "the guard, the copied iterator and the erase result have other home slots; about 6% of the instructions",
+      "suspected_cause": "iterator class",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared animation array and write guard. Checked a local handle, a predicate and a named erase result."
+      ],
+      "still_differs": "Only the iterator argument to erase uses a different stack slot in the closest draft.",
+      "suspected_cause": "The temporary handle and the iterator copy may occupy disjoint scopes in the original.",
+      "best_similarity": 94.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

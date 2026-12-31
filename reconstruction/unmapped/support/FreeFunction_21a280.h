@@ -1,54 +1,21 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// FixedStr_21a280, OutArr_21a280, Grower_21a280, ptr00, data08, cap10, size18, vtbl00, arr08, g_growerVtbl_21a280, g_growerBaseVtbl_21a280, Query_21a280, GrowArr_21a280, CopyStr_21a280, Function21a280: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, and sibling sources through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SlotNames21a280, a_owner, Function21a280, Function21e4d0, kSlotCount, a_names, a_slot, a_name, found, name: GUESS(low)
+// BSScrapArray, BSFixedString: declared and labelled in the included header
+// Adapted bodies: none.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "../../skyrim_shared/actors/Character_3b98d0.h"
 
-struct FixedStr_21a280
-{
-    const char* ptr00;
+// The owner of the slots whose names are read. Its members are not known here.
+class SlotNames21a280;
 
-    // Initializes the string pointer to null.
-    inline FixedStr_21a280() : ptr00(nullptr) {}
+// Reads the name of one slot; returns whether it has one.
+bool Function21e4d0(SlotNames21a280* a_owner, std::uint32_t a_slot, BSFixedString& a_name);  // callee at 0x21e4d0
 
-    ~FixedStr_21a280();
-};
+// Collects the names of all slots that have one; returns whether there is any.
+bool Function21a280(SlotNames21a280* a_owner, BSScrapArray<BSFixedString>& a_names);  // compared: 0x21a280
 
-struct OutArr_21a280
-{
-    std::uint8_t unk00[0x08];
-    FixedStr_21a280* data08;
-    std::uint32_t cap10;
-    std::uint8_t unk14[0x04];
-    std::uint32_t size18;
-};
-
-static_assert(offsetof(OutArr_21a280, data08) == 0x08, "layout");
-static_assert(offsetof(OutArr_21a280, cap10) == 0x10, "layout");
-static_assert(offsetof(OutArr_21a280, size18) == 0x18, "layout");
-
-extern const void* g_growerVtbl_21a280[];
-extern const void* g_growerBaseVtbl_21a280[];
-
-struct Grower_21a280
-{
-    const void* vtbl00;
-    OutArr_21a280* arr08;
-
-    // Resets the temporary grower vtable pointer on destruction.
-    inline ~Grower_21a280()
-    {
-        vtbl00 = g_growerBaseVtbl_21a280;
-    }
-};
-
-static_assert(offsetof(Grower_21a280, arr08) == 0x08, "layout");
-
-bool Query_21a280(void* a_self, std::uint32_t a_index, FixedStr_21a280* a_out);
-std::uint32_t GrowArr_21a280(std::uint32_t* a_size, Grower_21a280* a_grower, std::uint32_t a_cap, std::uint32_t a_elemSize);
-void CopyStr_21a280(FixedStr_21a280* a_dst, const FixedStr_21a280* a_src);
-
-bool Function21a280(void* a_self, OutArr_21a280* a_out);
+// The number of slots.
+constexpr std::uint32_t kSlotCount = 42;

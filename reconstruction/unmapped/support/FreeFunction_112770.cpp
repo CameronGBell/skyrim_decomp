@@ -4,12 +4,10 @@
 // 0x112770 Function112770
 // Adapted bodies: none.
 #include "FreeFunction_112770.h"
+#include <new>
 
-// Initializes a_node with gVtable_112770, copies *a_source into value08, and sets self38 to a_node.
-// NOTE: original dereferences a_node and a_source without null checks.
+// Copy the source pointer into a target held in the node's own storage.
 void Function112770(Node_112770* a_node, void* const* a_source)
 {
-    a_node->vtable00 = gVtable_112770;
-    a_node->value08 = *a_source;
-    a_node->self38 = a_node;
+    a_node->self38 = new (a_node->storage) Target112770(*a_source);
 }

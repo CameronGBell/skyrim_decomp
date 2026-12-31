@@ -1,11 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (community headers; the pinned image listing; CommonLibSSE-NG declarations, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, Character, MovementControllerNPC: EXE_RTTI
+// Character, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, BSTSmartPointer::get, BSTSmartPointerIntrusiveRefCount, BSTSmartPointerIntrusiveRefCount::Acquire, BSTSmartPointerIntrusiveRefCount::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetMovementControllerRef6a51b0, Character::QueryMovementInterface7d7720, MovementControllerNPC::QueryInterface7d7720, MovementInterface7d7720, MovementInterfaceId7d7720, g_movementInterfaceId324f0b0, Slot01, Slot02: GUESS(low)
+// Character::QueryMovementInterface7d7720, MovementControllerNPC::QueryInterface7d7720, MovementInterface7d7720, MovementInterfaceId7d7720, g_movementInterfaceId324f0b0, Slot01, Slot02: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::QMovementControllerNPC: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstdint>
 #include <intrin.h>
@@ -81,12 +85,6 @@ public:
 
     // 00
     T* pointer;
-};
-
-class Actor
-{
-public:
-    const BSTSmartPointer<MovementControllerNPC>& GetMovementControllerRef6a51b0() const;
 };
 
 class Character : public Actor

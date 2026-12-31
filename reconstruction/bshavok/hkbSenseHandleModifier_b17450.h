@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbSenseHandleModifier: EXE_RTTI
+// Functionb18700, considerHandle, a_position, a_minDistance, a_maxDistance, a_context, a_character, a_collector: GUESS(low); as hkbSenseHandleModifier_b17b70.h declares them
 // Range, unk00, unk08, unk10, unk14, unk18, unk50, unk80, unk90, unkA0, unkA8, unkB0, unkB8, unkC0, unkC4, unkC8, unkCC, unkD0, unkD2, unkD4, unkD8, unkDC: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
@@ -9,6 +10,9 @@
 #include <cstdint>
 
 #include "bshavok/hkbClosestLocalFrameCollector_b279a0.h"
+
+class hkbCharacter;
+class hkbContext;
 
 class hkbSenseHandleModifier : public hkbModifier
 {
@@ -25,11 +29,16 @@ public:
 
     hkbSenseHandleModifier();
 
+    void Functionb18700(const hkVector4& a_position, float a_minDistance, float a_maxDistance, const hkbContext& a_context);  // compared: 0xb18700
+
+    // guess: the same search for a character that is not told by one of its bodies.
+    void considerHandle(const hkVector4& a_position, float a_maxDistance, hkbCharacter* a_character, hkbClosestLocalFrameCollector& a_collector);  // callee at 0xb18940
+
     hkbHandle                    unk50;  // 50
     hkVector4                    unk80;  // 80
     hkArray<Range>               unk90;  // 90
     hkRefPtr<hkReferencedObject> unkA0;  // A0
-    hkRefPtr<hkReferencedObject> unkA8;  // A8
+    hkRefPtr<hkbHandle>          unkA8;  // A8, guess: the frame that the search starts from
     hkStringPtr                  unkB0;  // B0
     hkStringPtr                  unkB8;  // B8
     float                        unkC0;  // C0

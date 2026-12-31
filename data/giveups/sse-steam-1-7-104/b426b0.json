@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb426b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms of the edge test: early returns, a flag, index types, the kind of place the map returns"
+      ],
+      "still_differs": "register names and one sign extension; about 24% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged map walk"
+      ],
+      "still_differs": "one swap of registers, and a 32-bit index where the target widens it",
+      "suspected_cause": "the iterator of the map",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

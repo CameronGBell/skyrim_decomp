@@ -1,15 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xde5270 Functionde5270
+// 0xde5270 ScriptObject2A::~ScriptObject2A
 // Adapted bodies: none
 #include "FreeFunction_de5270.h"
 
-// Installs both vtable pointers on a_obj and delegates teardown to FinishDdd750.
-// NOTE: assumes a_obj is non-null.
-void Functionde5270(ObjDe5270* a_obj)
-{
-    a_obj->vtable00 = &g_vtable1a3af00;
-    a_obj->vtable20 = &g_vtable1a3af48;
-    FinishDdd750(a_obj);
-}
+// The secondary deleting destructor at 0xde52b0 adjusts to the primary one at
+// address 0xde53e0. Both use the same base teardown and report the same object size.
+ScriptObject2A::~ScriptObject2A() = default;

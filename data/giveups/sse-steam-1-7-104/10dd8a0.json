@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10dd8a0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "an erase helper as a class with iterators; reading the end once was worse"
+      ],
+      "still_differs": "the start, one constant and how the end of the array is read; about 45% of the instructions",
+      "suspected_cause": "iterators of the array",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged array class"
+      ],
+      "still_differs": "the begin and end accessors stay calls in the draft",
+      "suspected_cause": "the array class of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

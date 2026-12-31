@@ -7,8 +7,8 @@
 
 bool PlayerCharacter::Function761660()
 {
-    if (unkF8 && gProcessQueryEnabled) {
-        return QueryProcess(unkF8);
+    if (currentProcess && gProcessQueryEnabled) {
+        return QueryProcess(currentProcess);
     }
     return false;
 }

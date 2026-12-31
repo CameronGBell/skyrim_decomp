@@ -2,21 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, ExtraList, ReadLockGuard, flags, extraList, lock, HasExtra, LockForRead, FlagIsSet: GUESS(low); stand-in members and classes
-// BSReadWriteLock, UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // Function6be200: CRASHLOGGER_PDB(59818@2026.10.24); the size is known, no name
 #pragma once
 
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t writerThread;
-    std::uint32_t lockValue;
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 // FlagIsSet: GUESS(low); a flag-word bit test by bit index, taking the word by value.
 inline bool FlagIsSet(std::uint32_t a_flags, std::uint32_t a_bit)

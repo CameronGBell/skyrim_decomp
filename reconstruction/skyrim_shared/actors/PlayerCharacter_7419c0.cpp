@@ -7,7 +7,7 @@
 
 void PlayerCharacter::SetHighFlag7419c0(bool value)
 {
-    if (flagByte.flag != value) {
-        flagByte.flag = value;
+    if (playerFlags.unk2_7 != value) {
+        playerFlags.unk2_7 = value;
     }
 }

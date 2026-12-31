@@ -1,0 +1,226 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "fc2b8c5fa95090f439bdeca2eae18164616915b80788a769767efc5f4edee7b7",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/ConcreteFormFactory_16030.h",
+          "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+          "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.h",
+          "reconstruction/skyrim_shared/forms/IFormFactory.h",
+          "reconstruction/unmapped/support/Unit1e2de0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "4076421b345f4a426a79f1242f18fc35ebb8c8d8",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "8e8d0b316e3bf90c2229f0d44ffc007e2d916384",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "dd4234aed873fdd3faf7ff2a63c8ea7c5c2a0147325d18fd77362a39d82f33b8",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "e0b9085da0ce5a474eadc42e8874326de1359605cf7e98e17a0b69fa36b070fc",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52903231785,
+    "rva": "0x8f460",
+    "schema": 2,
+    "source_sha256": "7878d5cd5974ebcb425a039634546c9c7c84f5934709e3230e79ff7380c8ce98",
+    "status": "pass",
+    "symbols": [
+      "??__Eg_BGSStoryManagerEventNodeFactory@@YAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "dd4234aed873fdd3faf7ff2a63c8ea7c5c2a0147325d18fd77362a39d82f33b8",
+      "normalized_sha256": "e0b9085da0ce5a474eadc42e8874326de1359605cf7e98e17a0b69fa36b070fc",
+      "rva": 586848,
+      "size": 58
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini",
+  "function_id": "sse-steam-1-7-104-0x8f460",
+  "match_record_schema": 3,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2de6847b25beb5af9186a7c962bff59e7fa47175a7ce3c0d2fb9cf6279574b59",
+          "code_sections": 2,
+          "object_sha256": "fc2b8c5fa95090f439bdeca2eae18164616915b80788a769767efc5f4edee7b7"
+        },
+        "comparator": {
+          "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
+          "version": "0.7.1-internal"
+        },
+        "contract_version": 3,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 34,
+          "code_bytes_total": 58,
+          "eh": {
+            "bytes": 72,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 8,
+            "ref_fields": 8,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 1,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 4,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23562320,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v3 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "internal_identity": {
+            "entry_offset": 0,
+            "identity_schema": 1,
+            "map_key": "local-343g232i-b62h726a-y5kidbd5-2jlcqgnn-x6gbqknm-cmp6mect-t3ga",
+            "object_sha256": "fc2b8c5fa95090f439bdeca2eae18164616915b80788a769767efc5f4edee7b7",
+            "section_name": ".text$di",
+            "section_number": 13,
+            "source_digest_method": "tu-sha256-v1",
+            "source_path": "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+            "source_revision": "7878d5cd5974ebcb425a039634546c9c7c84f5934709e3230e79ff7380c8ce98",
+            "storage_class": 3,
+            "symbol_type": 32
+          },
+          "rva": 586848,
+          "size": 58,
+          "symbol": "??__Eg_BGSStoryManagerEventNodeFactory@@YAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 2,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+          "source_revision": "7878d5cd5974ebcb425a039634546c9c7c84f5934709e3230e79ff7380c8ce98"
+        },
+        "symbol_map_sha256": "aae87cfbde567334a037ba1fc2ea3d1608afe6d7204b35ab793f97ecc5bbc17d",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8f460"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+    "digest": "7878d5cd5974ebcb425a039634546c9c7c84f5934709e3230e79ff7380c8ce98",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/forms/ConcreteFormFactory_16030.h",
+      "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.cpp",
+      "reconstruction/skyrim_shared/forms/ConcreteObjectFormFactory_8f460.h",
+      "reconstruction/skyrim_shared/forms/IFormFactory.h",
+      "reconstruction/unmapped/support/Unit1e2de0.h"
+    ]
+  },
+  "submitter": "donttouchmyhentai",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/aae87cfbde567334a037ba1fc2ea3d1608afe6d7204b35ab793f97ecc5bbc17d.json",
+    "sha256": "aae87cfbde567334a037ba1fc2ea3d1608afe6d7204b35ab793f97ecc5bbc17d"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

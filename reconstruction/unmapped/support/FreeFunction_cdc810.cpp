@@ -2,18 +2,16 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// 0xcdc810 Functioncdc810
+// 0xcdc810 Objcdc810::~Objcdc810
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 
 #include "FreeFunction_cdc810.h"
 
 #include <intrin.h>
 
-// Resets the object's vtable pointer and atomically releases its target10 reference count.
-void Functioncdc810(Objcdc810* a_obj)
+// Atomically releases its target10 reference count.
+inline void ReleaseTarget(RefTargetCdc810* target)
 {
-	a_obj->vtable00 = kVtableCdc810;
-	RefTargetCdc810* target = a_obj->target10;
 	if (!target) {
 		return;
 	}
@@ -30,4 +28,10 @@ void Functioncdc810(Objcdc810* a_obj)
 			return;
 		}
 	}
+}
+
+// Drop this owner's reference.
+Objcdc810::~Objcdc810()
+{
+    ReleaseTarget(target10);
 }

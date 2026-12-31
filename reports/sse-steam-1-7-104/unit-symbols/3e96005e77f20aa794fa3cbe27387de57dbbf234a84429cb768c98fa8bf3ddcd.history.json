@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e96005e77f20aa794fa3cbe27387de57dbbf234a84429cb768c98fa8bf3ddcd.json",
+  "versions": [
+    {
+      "sha256": "3e96005e77f20aa794fa3cbe27387de57dbbf234a84429cb768c98fa8bf3ddcd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SearchPlayerBundles_132dae0@@YA_KPEAURequestAgent@@AEBV?$BSTArray@VBSContentId@BSPlatform@@@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@std@@@Z",
+        "?Function1252f90@Obj1252f90@@QEAA_NXZ",
+        "??0BundleSearchParams@@QEAA@XZ",
+        "?SetDefaults_133d920@@YAXPEAUSearchParams@@@Z",
+        "?GetText@BSContentId@BSPlatform@@QEBAPEBDXZ",
+        "??$_Emplace_reallocate@PEBD@?$vector@PEBDV?$StdAllocator@PEBD@impl@bnet@@@std@@QEAAPEAPEBDQEAPEBD$$QEAPEBD@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_capacityExceeded_1acf9a0@@3QBDB",
+        "?g_fixedVectorWarning_1acf9f0@@3QBDB",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?_Reallocate_exactly@?$vector@PEBDV?$StdAllocator@PEBD@impl@bnet@@@std@@AEAAX_K@Z",
+        "??_7?$CopyableCallable@UHandler_1af00f0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VListBundlesResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?Destroy_133b860@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VListBundlesResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@V?$UniquePtr@VListBundlesResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
+        "?GetService@@YAPEAPEAVService_12e8b90@@XZ",
+        "?SendSearchPlayerBundles@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@AEBUBundleSearchParams@@AEBV?$Callback@V?$UniquePtr@VListBundlesResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSAsyncRequestBase@BSPlatform@@QEAA@AEBVAsyncOperationProxy@bnet@@@Z",
+        "??_7?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@std@@@BSPlatform@@6B@",
+        "?RegisterRequest@BSPlatform@@YAX_KPEAVBSAsyncRequestBase@1@@Z",
+        "?gRequestName_1aef6e8@@3QBDB",
+        "?NameRequest@BSPlatform@@YAX_KPEBD@Z",
+        "?Clear@AsyncOperationHandle@bnet@@QEAAXXZ",
+        "??1BundleSearchParams@@QEAA@XZ",
+        "?_Xlength@?$vector@PEBDV?$StdAllocator@PEBD@impl@bnet@@@std@@CAXXZ",
+        "??1?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@std@@QEAA@XZ",
+        "??1?$Callback@V?$UniquePtr@VListBundlesResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@UEAA@XZ",
+        "??1AsyncOperationProxy@bnet@@QEAA@XZ",
+        "??3?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@std@@@BSPlatform@@SAXPEAX_K@Z",
+        "??1BSAsyncRequestBase@BSPlatform@@UEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

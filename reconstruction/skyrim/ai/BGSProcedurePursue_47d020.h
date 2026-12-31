@@ -4,29 +4,20 @@
 // BGSProcedurePursue: EXE_RTTI; the compared function is slot 0C of the BGSProcedurePursue vftable
 // BGSProcedureFollowExecState, BGSProcedureFollowExecState::FollowWrapper: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name of the compared callee 0x46fbc0
 // BGSProcedurePursue::Function47d020, BGSProcedurePursue::Slot01 to BGSProcedurePursue::Slot08, BGSProcedurePursue::Slot09, BGSProcedurePursue::Slot0A, BGSProcedurePursue::Slot0B, BGSProcedurePursue::unk08, ProcedureContext47d020, ProcedureContext47d020::unk00, ProcedureContext47d020::execState, BGSProcedureFollowExecState::unk00, BGSProcedureFollowExecState::target, a_context, a_arg: GUESS(low); slot 09 is the procedure's own 0x47ccc0, which looks the same target up again
-// TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // RefPtr17ebe0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup copy at 0x17ebe0
-// HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// HandleManager17ebe0, BSPointerHandleSmartPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;

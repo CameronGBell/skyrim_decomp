@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraAliasInstanceArray, BSExtraData, BSTArray, BSTArrayHeapAllocator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayBase, BSReadWriteLock, BGSRefAliasInstanceData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase, BGSRefAliasInstanceData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // ExtraAliasInstanceArray::ExtraAliasInstanceArray: CRASHLOGGER_PDB(59818@2026.10.24); ExtraAliasInstanceArray::ctor
 // BSExtraData::next, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown00: GUESS(low)
@@ -10,6 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 struct BGSRefAliasInstanceData;
 
@@ -57,13 +59,6 @@ public:
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();  // external
-
-    std::uint8_t unknown00[0x08];  // 00
-};
 static_assert(sizeof(BSReadWriteLock) == 0x08, "BSReadWriteLock size");
 
 class ExtraAliasInstanceArray : public BSExtraData

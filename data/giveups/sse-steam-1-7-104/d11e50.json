@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd11e50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared value and counted array with indexed and reverse-cursor element destruction."
+      ],
+      "still_differs": "103/462 best. The compiler eliminates the initial shrink path and adds cleanup for partially constructed storage.",
+      "suspected_cause": "Shared array construction establishes an empty list before the inlined resize.",
+      "best_similarity": 22.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

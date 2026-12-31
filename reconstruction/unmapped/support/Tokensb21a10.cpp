@@ -10,8 +10,6 @@
 // Reports whether the token names a function. The kinds are known by number only.
 bool Tokensb21a10::IsFunctionb21a10(std::int32_t a_token) const
 {
-    // the last kinds are listed one by one: a range gives other code
-    return a_token == 1 || (a_token >= 5 && a_token <= 13) || (a_token >= 26 && a_token <= 31) ||
-           a_token == 33 || a_token == 34 || a_token == 35 || a_token == 36 || a_token == 37 || a_token == 38 ||
-           a_token == 39 || a_token == 40 || a_token == 41 || a_token == 42 || a_token == 43;
+    return a_token == 1 || (a_token >= 5 && a_token <= 13) ||
+           (a_token >= 26 && a_token <= 31) || (a_token >= 33 && a_token <= 43);
 }

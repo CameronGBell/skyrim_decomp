@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/010cf4919b686be1ea904b893ae53a1d56af3c524abe10350b43854add30ae30.json",
+  "versions": [
+    {
+      "sha256": "010cf4919b686be1ea904b893ae53a1d56af3c524abe10350b43854add30ae30",
+      "base": null,
+      "added": [
+        "?AddAt@FileForms@@QEAAXPEAVTESForm@@IIPEAXII@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?chainEnd@?$ScatterTable1f8e80@IPEAVWorldForms@@@@2U?$ScatterTableEntry@IPEAVWorldForms@@@@A",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?chainEnd@?$ScatterTable1f8e80@_KPEAX@@2U?$ScatterTableEntry@_KPEAX@@A",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$Traits1f8e80@IPEAVWorldForms@@@@@@QEAA_NAEBIAEBQEAVWorldForms@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?Add@WorldForms@@QEAAXPEAVTESForm@@IIPEAXII@Z"
+      ]
+    }
+  ]
+}

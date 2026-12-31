@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f41d795c67dd60ea9e269c6a7115968525e37774746fc734fabf9f550e49fc53.json",
+  "versions": [
+    {
+      "sha256": "f41d795c67dd60ea9e269c6a7115968525e37774746fc734fabf9f550e49fc53",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function52ac30@@YAXPEAURippleManager_52ac30@@@Z",
+        "?g_maxIdleTime_52ac30@@3MB",
+        "?g_clearChannel_52ac30@@3MB",
+        "?g_renderer_52ac30@@3URenderer_52ac30@@A",
+        "?SetClearColors@Renderer_52ac30@@QEAAXMMMM@Z",
+        "?g_cullMode_52ac30@@3IA",
+        "?g_dirtyFlags_52ac30@@3IA",
+        "?g_rtManager_52ac30@@3URenderTargetManager_52ac30@@A",
+        "?SetRenderTarget@RenderTargetManager_52ac30@@QEAAXIHI_N@Z",
+        "?UpdateViewPort@Renderer_52ac30@@QEAAXII_N@Z",
+        "?Clear@Renderer_52ac30@@QEAAXI@Z",
+        "?RestoreClearColor@Renderer_52ac30@@QEAAXXZ",
+        "?g_targetA_52ac30@@3IA",
+        "?g_targetB_52ac30@@3IA",
+        "?g_updating_52ac30@@3_NA",
+        "?g_clearColorVec_52ac30@@3T__m128@@B",
+        "?g_colorOut_52ac30@@3PAMA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?g_ripplePlus_52ac30@@3V?$BSTArray@UPoint2_52ac30@@VBSTArrayHeapAllocator@@@@A",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_ripplePts_52ac30@@3V?$BSTArray@UPoint2_52ac30@@VBSTArrayHeapAllocator@@@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?g_frameDelta_52ac30@@3MA",
+        "?g_imageSpace_52ac30@@3PEAUImageSpaceManager_52ac30@@EA",
+        "?RenderEffect@ImageSpaceManager_52ac30@@QEAAXIIIPEAX@Z",
+        "?g_active_52ac30@@3_NA",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

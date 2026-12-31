@@ -1,28 +1,23 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// INISettingCollection, INISettingCollection::~INISettingCollection, SettingCollectionList, Setting, name, subKey, handle, settings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// INISettingCollection, INISettingCollection::~INISettingCollection, SettingCollectionList, name, subKey, handle, settings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // INISettingCollection::FindSettingByName: CRASHLOGGER_PDB(59818@2026.10.24); INISettingCollection::FindSettingByName_1403104D0
-// Setting, SettingNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SettingNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _stricmp: GUESS(low); the call goes through an import slot and takes the setting name first
 // SettingCollection: EXE_RTTI
 // g_iniSettingCollection, GetSingleton, GetSetting, a_name, a_size: GUESS(low)
-// unknown00, SettingNode, item, next: GUESS(low)
+// SettingNode, item, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../bscore/MemoryManager.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* lhs, const char* rhs);
-
-class Setting
-{
-public:
-    std::uint8_t unknown00[0x10];  // 00
-    const char*  name;             // 10
-};
 
 struct SettingNode
 {

@@ -2,20 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; ExtraDataList comes from reconstruction/skyrim_shared/extradata/ExtraDataList_162410.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, object, extraLists, TESObjectREFR, TESObjectREFR::GetContainer, TESContainer, containerObjects, numContainerObjects, ContainerObject, obj, count: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESBoundObject, TESLevItem: EXE_RTTI STANDIN
+// TESLevItem: EXE_RTTI STANDIN
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // BSSimpleList233e80, item, next, Empty, InventoryChanges::Function233e80, InventoryChanges::GetContainer, a_levItem, unk00, result, container, index, total, objects, levItem, node, entry, extra, i: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "../extradata/ExtraDataList_162410.h"
-
-// The base of the objects a container holds; only its run-time type is used.
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-};
+#include "../forms/TESForm_6b3a20.h"
 
 class TESLevItem : public TESBoundObject
 {

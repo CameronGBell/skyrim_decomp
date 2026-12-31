@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x594b60",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "assignment with a known length",
+        "other allocation and storage helpers",
+        "other release helpers"
+      ],
+      "still_differs": "the exception cleanup of a string, and the order around the change of the capacity",
+      "suspected_cause": "not known",
+      "best_similarity": 95.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

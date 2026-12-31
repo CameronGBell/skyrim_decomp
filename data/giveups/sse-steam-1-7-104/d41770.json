@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd41770",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the focus event with the merged focus types"
+      ],
+      "still_differs": "the target ends with a jump to the release; about 43% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 57.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

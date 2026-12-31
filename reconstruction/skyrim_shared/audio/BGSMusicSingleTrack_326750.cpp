@@ -10,8 +10,7 @@ void BGSMusicSingleTrack::DoPause()
 {
     if (GetTrackKind() == 3) {
         trackStatus = 4;
-        trackHandle.FadeOutAndRelease(500);
-        finaleHandle.FadeOutAndRelease(500);
+        FadeOut(500);
     } else {
         trackStatus = 2;
         trackHandle.Pause();

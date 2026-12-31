@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54bcd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a copy of the whole value, a removal by index, the visitor directly, the key read first, a functor"
+      ],
+      "still_differs": "2 bytes too short; this and the index of the record sit in swapped registers, and the image reads the graph before the visitor",
+      "suspected_cause": "unknown",
+      "best_similarity": 58.73,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,14 +4,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-// BGSScene, TESForm, BaseFormComponent, TESFileContainer, TESFileArray, BSTArray, BGSScenePhase, BGSSceneAction, phases, actors, actorFlags, actorProgressionFlags, actions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "../../declarations/BaseFormComponent.h"
+// BGSScene, TESForm, TESFileContainer, TESFileArray, BSTArray, BGSScenePhase, BGSSceneAction, phases, actors, actorFlags, actorProgressionFlags, actions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // Function3a8980, SceneVisitor, Apply, scene, arg, value: GUESS(low)
 class TESFileArray; class BGSScenePhase; class BGSSceneAction;
 enum class SCENE_ACTOR_FLAG : std::uint32_t;
 enum class FormType : std::uint8_t;
 namespace stl { template<class E, class T> struct enumeration { T value; }; }
 struct TESFileContainer { TESFileArray* array; };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent {
 public:
  enum class InGameFormFlag : std::uint16_t;

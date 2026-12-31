@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c39f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a spin lock, then a loop that writes every message; two sections with the same result"
+      ],
+      "still_differs": "the stack places of the written values; about 18% of the instructions",
+      "suspected_cause": "lifetime or order of the locals",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

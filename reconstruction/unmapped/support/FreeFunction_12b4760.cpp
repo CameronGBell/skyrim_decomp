@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x12b4760 Function12b4760
+// CI hash: 0x12b4760 ?Function12b4760@@YA_NPEBUItemList12b4760@@@Z
 // Adapted bodies: none
 #include "FreeFunction_12b4760.h"
 

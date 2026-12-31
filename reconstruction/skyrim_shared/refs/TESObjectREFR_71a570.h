@@ -2,17 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundObject, TESObjectREFR, BSTArrayAllocatorFunctor: EXE_RTTI
-// TESForm::formFlags, TESForm::formType, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, DoorTeleportData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm::formFlags, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, DoorTeleportData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as the merged TESObjectREFR unit declares it
 // BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSScrapArrayAllocator, BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk00, TESForm::unk14, TESForm::unk1B, OBJ_REFR::unk08, TESObjectREFR::unk20, TESObjectREFR::kSkippedFlags, TESObjectREFR::kDoorFormType: GUESS(low)
+// TESForm::unk00, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::kSkippedFlags, TESObjectREFR::kDoorFormType: GUESS(low)
 // TESObjectREFR::CollectTeleportDoor71a570, BSTArrayBase::Functionce0a20, BSTArrayBase::count, BSScrapArrayAllocator::heap, BSScrapArrayAllocator::buffer, BSScrapArrayAllocator::bufferCapacity: GUESS(low)
 // BSTArrayAllocatorFunctor::owner, BSScrapArray::Append, placed, doors, itemCount, itemSize, wanted, front, shift, back, target: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "OBJ_REFR_2e1810.h"
 
 class BSTArrayBase
 {
@@ -90,14 +92,6 @@ static_assert(offsetof(TESForm, formType) == 0x1A, "the type byte sits at 0x1A")
 
 class TESBoundObject : public TESForm
 {
-};
-
-struct OBJ_REFR
-{
-    // 00
-    TESBoundObject* objectReference;
-    // 08
-    std::uint8_t unk08[0x28];
 };
 
 struct DoorTeleportData;

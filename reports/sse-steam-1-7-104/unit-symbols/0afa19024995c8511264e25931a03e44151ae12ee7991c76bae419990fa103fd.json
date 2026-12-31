@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?LoadGame@BGSProcedureShoutExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z": {
+      "rva": 4738608,
+      "size": 656
+    },
+    "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z": {
+      "rva": 6520432,
+      "size": null
+    },
+    "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z": {
+      "rva": 6519856,
+      "size": null
+    },
+    "?Get449860@LocationFactories@@SAPEAV1@XZ": {
+      "rva": 4495456,
+      "size": null
+    },
+    "?HashKeyce25f0@@YAXPEAIPEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ": {
+      "rva": 4566464,
+      "size": null
+    },
+    "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A": {
+      "rva": 52349304,
+      "size": null
+    },
+    "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z": {
+      "rva": 4575344,
+      "size": null
+    },
+    "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z": {
+      "rva": 6519472,
+      "size": null
+    },
+    "??_R0?AVTESShout@@@8": {
+      "rva": 34473368,
+      "size": null
+    },
+    "??_R0?AVTESForm@@@8": {
+      "rva": 34454008,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "??_R0?AVTESObjectREFR@@@8": {
+      "rva": 34464376,
+      "size": null
+    },
+    "?g_invalidHandle219e55c@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z": {
+      "rva": 1566272,
+      "size": null
+    },
+    "??_R0?AVActor@@@8": {
+      "rva": 34469416,
+      "size": null
+    },
+    "?CreateRefHandle17e4b0@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z": {
+      "rva": 1565872,
+      "size": null
+    },
+    "?LookupFormById@TESForm@@SAPEAV1@I@Z": {
+      "rva": 1988704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadGame@BGSProcedureShoutExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z",
+        "rva": "0x484e30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "rva": "0x637e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z",
+        "rva": "0x637c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get449860@LocationFactories@@SAPEAV1@XZ",
+        "rva": "0x449860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "rva": "0x45adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A",
+        "rva": "0x31ec978",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z",
+        "rva": "0x45d070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z",
+        "rva": "0x637ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESShout@@@8",
+        "rva": "0x20e0598",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESForm@@@8",
+        "rva": "0x20db9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESObjectREFR@@@8",
+        "rva": "0x20de278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidHandle219e55c@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVActor@@@8",
+        "rva": "0x20df628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle17e4b0@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z",
+        "rva": "0x17e4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupFormById@TESForm@@SAPEAV1@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a visitor walk that can stop, which keeps the pointer loop",
+        "plain loops, which become counted loops"
+      ],
+      "still_differs": "same length; register choice and the first two loads, 18 instructions",
+      "suspected_cause": "the original array iteration helper",
+      "best_similarity": 29.55,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

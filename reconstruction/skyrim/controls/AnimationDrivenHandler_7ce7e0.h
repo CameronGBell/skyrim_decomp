@@ -8,8 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-extern thread_local std::int32_t g_handlerTlsFlag;
+#include "HandlerTlsGuard_7ce770.h"
 
 class AnimationInterface
 {
@@ -18,23 +17,6 @@ public:
     virtual void Slot01();          // 01
     virtual void Slot02();          // 02
     virtual void EnableAnimation(); // 03 (offset 0x18)
-};
-
-class HandlerTlsGuard
-{
-public:
-    std::int32_t saved;
-
-    explicit HandlerTlsGuard(std::int32_t a_value) :
-        saved(g_handlerTlsFlag)
-    {
-        g_handlerTlsFlag = a_value;
-    }
-
-    ~HandlerTlsGuard()
-    {
-        g_handlerTlsFlag = saved;
-    }
 };
 
 class AnimationDrivenHandler

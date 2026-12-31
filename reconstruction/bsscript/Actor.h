@@ -1,12 +1,51 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; FO4 sibling source resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function676f60, ActorProcess676f60, ActorSub676f60, ActorExtra676f60, ActorFlags676f60, OnClear1, GetSub, ClearSub, GetExtra, ApplyExtra, SlotA7, flags, extra, process, unk00, unk08, unk70, unk100: GUESS(low)
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc3510.cpp:239 resembles ObjectRefSmartPointer::ObjectRefSmartPointer (not opened while drafting; nothing was adapted from it; CC0).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../skyrim/ai/BSPointerHandleManagerInterface.h"
+
+struct State31df408 {
+    std::uint8_t unk00[0xB1];
+    std::uint8_t flagB1;
+};
+
+extern State31df408* g_state31df408;
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    std::uint8_t unk08[0x18];
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    std::uint8_t unk30[0x10];
+    TESObjectREFR* unk40;
+    std::uint8_t unk48[0x98];
+    std::uint8_t unkE0;
+};
+
+bool Function17ed00(const ObjectRefHandle& a_handle, NiPointer<TESObjectREFR>& a_out);
+
+inline bool TestFlagBit74c380(std::uint32_t a_bits, std::uint32_t a_bit)
+{
+    return (a_bits >> a_bit) & 1;
+}
+
+class ObjectRefSmartPointer : public NiPointer<TESObjectREFR> {
+public:
+    explicit ObjectRefSmartPointer(const ObjectRefHandle& a_handle)
+    {
+        Function17ed00(a_handle, *this);
+    }
+};
 
 struct ActorSub676f60 {
     void ClearSub(std::uint32_t flag);
@@ -15,6 +54,7 @@ struct ActorSub676f60 {
 struct ActorProcess676f60 {
     void            OnClear1();
     ActorSub676f60* GetSub();
+    ObjectRefHandle Function725300() const;
 };
 
 struct ActorExtra676f60 {
@@ -197,15 +237,43 @@ struct Actor {
     virtual void SlotA5();
     virtual void SlotA6();
     virtual bool SlotA7();
+    virtual void SlotA8();
+    virtual void SlotA9();
+    virtual void SlotAA();
+    virtual void SlotAB();
+    virtual void SlotAC();
+    virtual void SlotAD();
+    virtual void SlotAE();
+    virtual void SlotAF();
+    virtual void SlotB0();
+    virtual void SlotB1();
+    virtual void SlotB2();
+    virtual void SlotB3();
+    virtual void SlotB4();
+    virtual void SlotB5();
+    virtual void SlotB6();
+    virtual void SlotB7();
+    virtual void SlotB8();
+    virtual void SlotB9();
+    virtual void SlotBA();
+    virtual void SlotBB();
+    virtual bool SlotBC();
+    virtual void SlotBD();
+    virtual bool SlotBE();
+    virtual void SlotBF();
 
-    // Clears actor process state, updates extra state, and clears the low flag bit.
+    bool Function74c380();
+    bool Function6abb10();
+    bool Function681d60() const;
     bool Function676f60();  // compared: 0x676f60
 
     ActorExtra676f60* GetExtra();
 
     std::uint8_t       unk08[0x60];
     ActorFlags676f60*  extra;
-    std::uint8_t       unk70[0x88];
+    std::uint8_t       unk70[0x78];
+    std::uint32_t      unkE8;
+    std::uint8_t       unkEC[0xC];
     ActorProcess676f60* process;
     std::uint8_t       unk100[0x1B0];
 };

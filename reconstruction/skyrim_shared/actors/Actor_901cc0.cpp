@@ -10,7 +10,7 @@
 void Actor::ShowBarterMenu()
 {
     if (!g_ui->IsMenuSystemBusy()) {
-        g_barterTargetRefHandle = CreateRefHandle().nativeHandle;
+        g_barterTargetRefHandle = CreateRefHandle().handle;
         g_uiMessageQueue->AddMessage(g_interfaceStrings->barterMenu, UIMessageType::kShow, nullptr);
     }
 }

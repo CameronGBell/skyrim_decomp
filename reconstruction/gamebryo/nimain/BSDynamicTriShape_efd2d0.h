@@ -1,36 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSDynamicTriShape, BSTriShape, NiStream, NiBinaryStream, LoadBinary, dynamicData, dataSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiMalloc, NiFree, ReadCallback, NiStreamLoadBinary, ResizeDynamicData, unknown08, unknown0C, unknown168, unknown174: GUESS(low) STANDIN
+// BSDynamicTriShape, BSTriShape, LoadBinary, dynamicData, dataSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// iStr, _absoluteCurrentPos, _readFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiMalloc, NiFree, NiStreamLoadBinary, ResizeDynamicData, unknown08, unknown168, unknown174: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
+#include "NiStream_f06bd0.h"
 
 void* NiMalloc(std::uint32_t a_size);
 void  NiFree(void* a_ptr);
-
-class NiBinaryStream
-{
-public:
-    using ReadCallback = std::uint32_t(NiBinaryStream* a_stream, void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-
-    virtual ~NiBinaryStream();
-
-    std::uint32_t _absoluteCurrentPos;  // 08
-    std::uint32_t unknown0C;            // 0C
-    ReadCallback* _readFn;              // 10
-};
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-
-    std::uint8_t    unknown08[0x290];  // 008
-    NiBinaryStream* iStr;              // 298
-};
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& a_stream, T* a_values, std::uint32_t a_count = 1)

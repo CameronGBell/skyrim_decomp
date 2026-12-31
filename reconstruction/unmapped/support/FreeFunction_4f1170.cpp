@@ -1,24 +1,14 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x4f1170 Function4f1170
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x4f1170 CreateNavMeshSearch4f1170
+// CI hash: 0x4f1170 ?CreateNavMeshSearch4f1170@@YAPEAVNavMeshSearchSLPoint@@PEAXPEAUSearchArea4f1170@@00@Z
 // Adapted bodies: none.
 #include "FreeFunction_4f1170.h"
 
-// Initialize the state and translate both bounds by their shared offset.
-State4f1170* Function4f1170(State4f1170* state, Bounds4f1170* bounds, void* second, void* first)
+// Makes a search in memory that the caller provides.
+NavMeshSearchSLPoint* CreateNavMeshSearch4f1170(void* a_memory, SearchArea4f1170* a_area, void* a_unk1E8, void* a_unk1E0)
 {
-    initialize4f1170(state);
-    state->dispatch = table4f1170;
-    state->values[0] = nullptr;
-    state->values[1] = nullptr;
-    state->values[2] = nullptr;
-    state->values[3] = nullptr;
-    state->count = 0;
-    state->bounds = bounds;
-    state->first = first;
-    state->second = second;
-    state->minimum = bounds->low + bounds->offset;
-    state->maximum = bounds->high + bounds->offset;
-    return state;
+    return new (a_memory) NavMeshSearchSLPoint(a_area, a_unk1E8, a_unk1E0);
 }

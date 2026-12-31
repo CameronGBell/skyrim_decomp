@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f2d70",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the table that holds the function was looked up"
+      ],
+      "still_differs": "not Havok code: it stands in the table of TESObjectREFR, slot 0x89",
+      "suspected_cause": "a method of the game class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

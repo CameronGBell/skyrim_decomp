@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSynchronizedAnimationInstance: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // BSTArrayConstIterator, BSTArrayConstIterator::operator!=, BSTArrayIterator, BSTArrayIterator::operator*, BSTArrayIterator::operator++, SyncedRecordList::Begin, SyncedRecordList::End, SyncedRecordList::QBuffer: SYMBOLS(tesv-2013-map)
-// BSTArrayConstIterator::ptr, BGSSynchronizedAnimationInstance::Unk00, ::Unk01, ::Unk02, ::Unk03, ::Function54e8c0, ::unk08, ::lock, ::unk18, ::records, SyncedObject, SyncedObject::unk000, SyncedObject::unk12A, SyncedRecord, SyncedRecord::unk00, SyncedRecord::object, SyncedRecord::unk10, SyncedRecordList, SyncedRecordList::capacity, SyncedRecordList::unk04, SyncedRecordList::heap, SyncedRecordList::local, SyncedRecordList::size, kInlineRecords: GUESS(low) STANDIN
+// BSTArrayConstIterator::ptr, BGSSynchronizedAnimationInstance::Unk00, ::Unk01, ::Unk02, ::Unk03, ::Function54e8c0, ::Function54e0d0, ::unk08, ::lock, ::unk18, ::records, SyncedObject, SyncedObject::unk000, SyncedObject::unk12A, SyncedRecord, SyncedRecord::unk00, SyncedRecord::object, SyncedRecord::unk10, SyncedRecordList, SyncedRecordList::capacity, SyncedRecordList::unk04, SyncedRecordList::heap, SyncedRecordList::local, SyncedRecordList::size, kInlineRecords: GUESS(low) STANDIN
 // a_item, a_other, count, guard, allSet: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -116,6 +116,8 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual bool Function54e8c0();  // compared: 0x54e8c0
+
+    void Function54e0d0();  // compared: 0x54e0d0
 
     std::uint8_t unk08[8];     // 08
     BSReadWriteLock lock;      // 10

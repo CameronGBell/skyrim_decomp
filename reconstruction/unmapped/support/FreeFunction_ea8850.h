@@ -2,7 +2,8 @@
 // Code origin: the declarations follow the pinned image listing; the meaning of the path comes from the cited sibling.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b30000_b_gs.cpp:13
-// FindDeviceea8850, DeviceEntryea8850, g_devicesea8850, kMaxDevices, path, unk08, unk28, unk29: GUESS(low) STANDIN
+// FindDeviceea8850, DeviceEntryea8850, g_devicesea8850, kMaxDevices, path, unk0C, unk24, unk28, unk29: GUESS(low) STANDIN
+// deviceId, productId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's names, its class has another name
 #pragma once
 
 #include <cstddef>
@@ -12,7 +13,10 @@
 struct DeviceEntryea8850
 {
     const wchar_t* path;          // 000
-    std::uint8_t   unk08[0x20];   // 008
+    std::int32_t   deviceId;      // 008
+    std::uint8_t   unk0C[0x16];   // 00C
+    std::uint16_t  productId;     // 022
+    std::uint8_t   unk24[4];      // 024
     std::uint8_t   unk28;         // 028; the sibling calls it connected, which its use does not confirm
     std::uint8_t   unk29[0x1BF];  // 029
 };

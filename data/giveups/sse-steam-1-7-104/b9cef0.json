@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb9cef0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 60 orders and helper forms, a method that empties the arrays"
+      ],
+      "still_differs": "it matches only with a reference to one array that is used once",
+      "suspected_cause": "the way the original empties its arrays",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

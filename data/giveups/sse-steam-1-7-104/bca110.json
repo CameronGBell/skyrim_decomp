@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbca110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the merged animation handle, a locked slot and move helpers. Tried a widened index, a saved file pointer and a local character reference."
+      ],
+      "still_differs": "The graph pointer and input binding are saved differently. Most of the update and the deferred release use other registers.",
+      "suspected_cause": "Lifetimes of the widened key and slot owner overlap with the compare-exchange loop and affect spilling.",
+      "best_similarity": 33.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

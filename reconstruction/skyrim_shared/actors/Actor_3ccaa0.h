@@ -5,38 +5,16 @@
 // ActorState::DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24); its parameter type follows the merged ActorState unit
 // Actor::IsAMount, Actor::boolFlags, BOOL_FLAGS, kIsAMount, ExtraDataType, kInteraction, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraDataList::HasExtraData_Unsafe_140107650: CRASHLOGGER_PDB(59818@2026.10.24); called through the ExtraDataList stand-in
-// ExtraDataList, ExtraDataList::HasType, BaseExtraList, _extraData, _lock, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraDataList::HasType, BaseExtraList, _extraData, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function3ccaa0, kMoveBit200, kMoveBit400, BaseExtraList::unk10, BSReadWriteLock::writerThread, BSReadWriteLock::lockCount, BSReadLockGuard::lock, unk*: GUESS(low)
+// Actor::Function3ccaa0, kMoveBit200, kMoveBit400, BaseExtraList::unk10, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t writerThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* lock;
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 struct BaseExtraList
 {

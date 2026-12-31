@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkSimpleShapePhantom: EXE_RTTI
-// NiMatrix3, NiTransform, NiUpdateData, NiAVObject, NiCollisionObject, a_object, Update, a_data, Unk_27, Unk_28, Unk_29, sceneObject, bhkNiCollisionObject, Unk_2A, bhkPCollisionObject, bhkSPCollisionObject, entry, time, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform, NiUpdateData, NiAVObject, NiCollisionObject, a_object, Update, a_data, Unk_27, Unk_28, Unk_29, sceneObject, bhkNiCollisionObject, Unk_2A, bhkPCollisionObject, bhkSPCollisionObject, entry, time, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // RecalculateWorldTransform: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSceneObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // sub_140DE09A0: CRASHLOGGER_PDB(59818@2026.10.24); a placeholder name there
@@ -13,11 +14,8 @@
 
 #include "bshavok/bhkRigidBody.h"
 #include "gamebryo/nimain/NiQuatTransform.h"
+#include "../gamebryo/nimain/NiMatrix3_ede280.h"
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 class NiTransform

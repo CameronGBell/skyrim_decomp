@@ -18,6 +18,7 @@
 // bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_30, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signatures as in the merged bhkRigidBody.h
 // bhkCinfo: STANDIN GUESS(low); the base of the settings records the merged bhkRigidBody.h calls Cinfo
 // cinfo: GUESS(low)
+// CopyMembers, CopyEntities, a_clone, a_cloning: GUESS(low)
 // NiBinaryStream, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the save functions use
 // NiStream::Load1, NiStream::Load2, NiStream::Load3, NiStream::Save1, NiStream::Save2, NiStream::Save3, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::GetLinkIDFromObject, NiStream::SaveLinkID, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::Slot07: GUESS(low); a virtual slot whose name is unknown
@@ -150,6 +151,8 @@ public:
     virtual void Unk_30();                             // 30
     virtual void Unk_31(bhkCinfo* a_cinfo);            // 31
 
+    void CopyMembers(bhkSerializable* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1082860
+
     bhkCinfo* cinfo;  // 18
 };
 static_assert(offsetof(bhkSerializable, cinfo) == 0x18, "bhkSerializable cinfo offset");
@@ -192,6 +195,8 @@ static_assert(sizeof(bhkAction) == 0x20, "bhkAction size");
 class bhkBinaryAction : public bhkAction
 {
 public:
+    void CopyEntities(bhkSerializable* a_clone, NiCloningProcess& a_cloning);
+
     void LinkObject(NiStream& a_stream) override;            // 19, compared: 0x10ed890
     bool RegisterStreamables(NiStream& a_stream) override;   // 1A, compared: 0x10ed920
     void SaveBinary(NiStream& a_stream) override;            // 1B, not compared: 0x10ed970

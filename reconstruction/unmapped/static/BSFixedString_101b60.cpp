@@ -6,6 +6,10 @@
 // CI hash: 0x101b60 ??__Eg_names3435f78@@YAXXZ
 // 0x101bc0 g_names3435f90 (initializer)
 // CI hash: 0x101bc0 ??__Eg_names3435f90@@YAXXZ
+// 0x17c2300 g_names3435f78 (teardown)
+// CI hash: 0x17c2300 ??__Fg_names3435f78@@YAXXZ
+// 0x17c2320 g_names3435f90 (teardown)
+// CI hash: 0x17c2320 ??__Fg_names3435f90@@YAXXZ
 // Adapted bodies: none.
 #include "BSFixedString_101b60.h"
 

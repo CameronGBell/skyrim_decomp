@@ -6,6 +6,7 @@
 // NiOBBox, ComputeNormal, TestIntersection, NiOBBRoot, NiAbs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Transform: GUESS(low) STANDIN
+// FindIntersection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged unmapped/support/NiOBBox_f4bc20.h
 // NiTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -21,6 +22,7 @@ public:
     void ComputeNormal(const NiPoint3& a_point, NiPoint3& a_normal) const;
     int  TestIntersection(const NiPoint3& a_origin, const NiPoint3& a_direction);
     int  TestIntersection(const NiOBBox& a_other);  // callee at 0xf4a850
+    int  FindIntersection(const NiOBBox& a_other, float& a_time, NiPoint3& a_point) const;  // callee at 0xf4bc20
 
     // Derives the world box from the model box.
     void Transform(const NiTransform& a_world);  // callee at 0xf4a610

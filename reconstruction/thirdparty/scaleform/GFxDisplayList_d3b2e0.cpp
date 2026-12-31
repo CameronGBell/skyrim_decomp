@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing; locations in the Fallout 4 sibling named in the included GString_cff530.h, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xd3b2e0 GFxDisplayList::RemoveCharacter
@@ -26,6 +26,7 @@ bool GFxDisplayList::RemoveCharacter(GFxCharacter* a_character)
             character = *place;
         }
     }
+    // NOTE: a quirk of the original. The index is tested again, although no character is found when it is too large.
     if (index < count && character == a_character) {
         RemoveAt(index);
         unk18 = nullptr;

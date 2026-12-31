@@ -1,11 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies: SetFlagRecursive.
+// SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00c80000_o2.cpp:1176
 // 0x1052750 SetFlagRecursive
 // CI hash: 0x1052750 ?SetFlagRecursive@@YAX_NPEAUWalkNode_cls@@@Z
-// CI hash: 0x1052750 ?bhkUtilFunctions_SetCOUseVel@@YAX_NPEAUWalkNode_cls@@@Z
 #include "Globals_1052750.h"
 
+// Sets or clears one flag bit of the node's object and of every object below it.
 void SetFlagRecursive(bool abSet, WalkNode_cls* node)
 {
     FlaggedObj_cls* f = node->m_1c;

@@ -6,6 +6,7 @@
 // GASObjectInterface::~GASObjectInterface, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::Set__proto__, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GRefCountBaseGC::refCount, GASStringContext::globalContext, GASStringContext::version, GASEnvironment::sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GNewOverrideBase, GRefCountBaseGC, GASRefCountBase, GFxSprite, GASGlobalContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASEnvironment::~GASEnvironment: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObject::Walk1Children, a_collector: GUESS(low)
 // GASObjectInterface::GetObjectType, GASObjectInterface::ToASCharacter, GASObjectInterface::ObjectType, GASObjectInterface::kObject_ASCharacter,GASEnvironment::stringContext, GASValue, a_env, a_name, a_value: GUESS(low)
 #pragma once
@@ -37,6 +38,8 @@ static_assert(sizeof(GASStringContext) == 0x30, "GASStringContext size");
 class GASEnvironment
 {
 public:
+    ~GASEnvironment();  // external: 0xd5ab70
+
     std::uint8_t unk000[0xE8];  // 000
     GFxSprite* sprite;  // 0E8
     GASStringContext stringContext;  // 0F0

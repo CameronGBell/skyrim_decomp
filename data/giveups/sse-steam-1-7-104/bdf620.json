@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbdf620",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "the original calls a text comparison and drops its result, which the project does not accept as source",
+      "suspected_cause": "a check that was left out of the release build",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

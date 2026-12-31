@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations, CrashLogger PDB names and the contributor-owned pack).
 // Code origin: original; the listing, community declarations and CrashLogger PDB names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LoadStorageWrapper, BSMemStorage, BSStorage, BSIntrusiveRefCounted, BSFile, _refCount, swapBytes, buffer, bWriteToBuffer, file, startingPosition, auxTrueFilePos, trueFilePos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadStorageWrapper, BSMemStorage, BSStorage, BSFile, swapBytes, buffer, bWriteToBuffer, file, startingPosition, auxTrueFilePos, trueFilePos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
 // LoadStorageWrapper::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk0D, unk0E, unk19, unk2C, unknown00, unknown5C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 
 class BSFile
 {
@@ -19,15 +21,6 @@ public:
 };
 static_assert(offsetof(BSFile, auxTrueFilePos) == 0x58, "BSFile::auxTrueFilePos offset");
 static_assert(offsetof(BSFile, trueFilePos) == 0x170, "BSFile::trueFilePos offset");
-
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted()
-        : _refCount(0)
-    {}
-
-    volatile std::uint32_t _refCount;  // 00
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {

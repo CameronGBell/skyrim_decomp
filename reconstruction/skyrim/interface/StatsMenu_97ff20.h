@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code, through the merged array declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code, through the merged array declarations; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: BSTArray::push_back is adapted from the merged bscore/BSTArray_7c00f0; StatsMenu::Function97ff20 is written from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140410000_d_f4_mbsscraparray-bstarray.cpp:48 resembles BSTArray::push_back (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StatsMenu: EXE_RTTI STANDIN; declared again because the merged views (skyrim/interface/Console_909ad0.h, unmapped/support/StatsMenu_97a0d0.h, unmapped/support/StatsMenu_97d860.h) do not name the array at 0x50
 // StatsMenu::Function97ff20, unk30: GUESS(low); unk30 is the storage of the second base and two more members, not the community member of that name

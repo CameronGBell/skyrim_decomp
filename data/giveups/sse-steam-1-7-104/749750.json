@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x749750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Inline smart-pointer destructor ordering",
+        "Adjust local handle lifetime around fallback branch",
+        "Reorder failure notification calls"
+      ],
+      "still_differs": "One scratch register choice differs inside the shared pointer handle release path near the end of the function.",
+      "suspected_cause": "Register allocation difference inside the shared BSPointerHandleLookup handle-release helper.",
+      "best_similarity": 98.93,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Matched control flow, package flag update, marker lookup and pointer lifetime.",
+        "Tested direct temporary handle, local smart pointer and extracted raw pointer."
+      ],
+      "still_differs": "The shared pointer release path reloads the pointer once and picks a different temporary for the final call.",
+      "suspected_cause": "Pointer lifetime and register allocation around the shared handle-release helper.",
+      "best_similarity": 93.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

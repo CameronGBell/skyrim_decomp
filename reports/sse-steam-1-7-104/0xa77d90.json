@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3eb740325e3330ef652bd188429336d53f93809874e6060522d4bd2a83489ccd",
+        "object_sha256": "4c2222b0615c83f5d3a864b344bb0263e5def980b487e2b44f7d171ade469740",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3d6961c05c11693b02c2cfc8fb11ebf17aee717b",
+    "base_sha": "3502b614c0d191326eb47eda5e0d06f8b2caa80a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b7ef13d8453ab3eb2d2244fa93f22bd0612741a1",
+    "head_sha": "0fb0914fe82d350ad61a2dd262340a3d1be92e15",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51782424142,
+    "run_id": 52932059852,
     "rva": "0xa77d90",
     "schema": 2,
-    "source_sha256": "db028dd926133026de4e31764f0295369d8a57abbe295e34e05566ea04461892",
+    "source_sha256": "c6694696b21ebc931bcc0e0db0f8060d0afe4911f631afdf9974c55a3bf512c2",
     "status": "pass",
     "symbols": [
       "?AddUnique@NamedList@@QEAAXPEBD0@Z"
@@ -96,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "360adf08fac15e17c5e9064e97945afc5d0afc140d14a8e8ea90369237073338",
           "code_sections": 5,
-          "object_sha256": "3eb740325e3330ef652bd188429336d53f93809874e6060522d4bd2a83489ccd"
+          "object_sha256": "4c2222b0615c83f5d3a864b344bb0263e5def980b487e2b44f7d171ade469740"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/NamedList_a77d90.cpp",
-          "source_revision": "db028dd926133026de4e31764f0295369d8a57abbe295e34e05566ea04461892"
+          "source_revision": "c6694696b21ebc931bcc0e0db0f8060d0afe4911f631afdf9974c55a3bf512c2"
         },
         "symbol_map_sha256": "7cb668b7d896b5d47b3e1cef32e0e49066e04692221846d91c7aabec701f8b89",
         "target": {
@@ -207,7 +207,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/NamedList_a77d90.cpp",
-    "digest": "db028dd926133026de4e31764f0295369d8a57abbe295e34e05566ea04461892",
+    "digest": "c6694696b21ebc931bcc0e0db0f8060d0afe4911f631afdf9974c55a3bf512c2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

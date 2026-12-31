@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13a9b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form: the string buffer's overflow of the standard library, instantiated with the game's allocator, two settings"
+      ],
+      "still_differs": "only the choice of registers; about 45% of the instructions",
+      "suspected_cause": "allocator or inline order in the standard library",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

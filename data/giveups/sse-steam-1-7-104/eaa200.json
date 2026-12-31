@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeaa200",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a bounded first scan and a signed slot loop with typed identifier comparisons."
+      ],
+      "still_differs": "The initial index uses a different register, unwind information differs and the device array reference is unresolved.",
+      "suspected_cause": "The register choice for the first index shifts the initial save locations.",
+      "best_similarity": 85.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

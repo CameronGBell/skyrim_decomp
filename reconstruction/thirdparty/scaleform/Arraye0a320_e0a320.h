@@ -4,8 +4,8 @@
 // Adapted bodies: Arraye0a320::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); the GMemory and GArrayDefaultPolicy helpers it calls are the ones in Arrayd36de0_d36de0.h, which follow src/RE/G/GMemory.cpp:47 to 74 and include/RE/G/GArrayDefaultPolicy.h:16 to 21 there (MIT).
 // GArrayDataBase::Reserve, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy, GArrayDataBase::a_heapAddr, GArrayDataBase::a_newCapacity, gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same method, members and parameters of Arraye0a320
 // Arraye0a320: STANDIN GUESS(low)
-// Elemente0a320::unk00, kStatId: GUESS(low)
-// Elemente0a320: STANDIN GUESS(low); placeholder layout holding only what Reserve touches
+// kElementSize, kStatId: GUESS(low)
+// Elemente0a320: STANDIN GUESS(low); only the element stride is known
 #pragma once
 
 #include <cstddef>
@@ -13,10 +13,7 @@
 
 #include "Arrayd36de0_d36de0.h"
 
-struct Elemente0a320
-{
-    std::uint8_t unk00[0x10];  // 00
-};
+struct Elemente0a320;
 
 // A growable Scaleform array whose element type is not known; only its reserve is compared.
 struct Arraye0a320
@@ -27,4 +24,3 @@ struct Arraye0a320
     UPInt size;                  // 08
     GArrayDefaultPolicy policy;  // 10
 };
-static_assert(sizeof(Elemente0a320) == 0x10, "element size");

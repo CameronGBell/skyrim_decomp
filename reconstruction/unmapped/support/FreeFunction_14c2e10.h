@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: binary-analysis (pinned image listing only). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_e_o2.cpp:399 resembles Iterator::Advance (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: CC0-1.0
 // Function14c2e10, MapEntry_14c2e10, MapTable_14c2e10, MapOwner_14c2e10: GUESS(low)
 // ClearMapTable_14c2e10, InsertMapEntry_14c2e10, DefaultCallback_14c2e10: GUESS(low)

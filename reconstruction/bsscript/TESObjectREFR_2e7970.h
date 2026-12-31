@@ -1,20 +1,22 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; CrashLogger PDB names; executable RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, NiLight, ShadowSceneNode: EXE_RTTI
 // ExtraDataList::GetMagicLightData, ExtraDataList::GetLight: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger places both under BSExtraDataList
-// ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base list fields follow the merged reconstruction/skyrim_shared/actors/Actor_6bdf20.h
+// ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList, BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base list fields follow the merged reconstruction/skyrim_shared/actors/Actor_6bdf20.h
 // TESObjectREFR::extraList, ExtraDataList, REFR_LIGHT, REFR_LIGHT::light, REFR_LIGHT::wantDimmer, NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShadowSceneNode::RemoveLightByNode: GUESS(low); named as the merged ShadowSceneNode unit names this callee
-// TESObjectREFR::Function2e7970, TESObjectREFR::unk00, ExtraDataList::Function16e7c0, ExtraDataList::Function16e7b0, BaseExtraList::unk10, BSReadWriteLock::writerThread, BSReadWriteLock::lockCount, NiRefObject::refCount, NiRefObject::unk0C, NiPointer::ptr, REFR_LIGHT::unk0C: GUESS(low)
+// TESObjectREFR::Function2e7970, TESObjectREFR::unk00, ExtraDataList::Function16e7c0, ExtraDataList::Function16e7b0, BaseExtraList::unk10, NiRefObject::refCount, NiRefObject::unk0C, NiPointer::ptr, REFR_LIGHT::unk0C: GUESS(low)
 // g_shadowSceneNode20d68b0, magicLight, lightData, released, replacement: GUESS(low)
 // Adapted bodies: none known. The header's DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (MIT); that body was not opened. The origin check reports NiPointer::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:52 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:52 (NiPointer::operator= resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSReadWriteLock.h"
 
 class NiRefObject
 {
@@ -92,14 +94,6 @@ struct BaseExtraList
     void* presence;
     // 10
     void* unk10;
-};
-
-struct BSReadWriteLock
-{
-    // 00
-    std::uint32_t writerThread;
-    // 04
-    std::uint32_t lockCount;
 };
 
 class ExtraDataList

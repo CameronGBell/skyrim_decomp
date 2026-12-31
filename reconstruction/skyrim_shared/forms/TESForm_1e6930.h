@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; 2013 map name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, BaseFormComponent: EXE_RTTI
-// BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESForm::SetAltered, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// BaseFormComponent::CopyComponent, TESForm::SetAltered, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::CopyComponent: SYMBOLS(tesv-2013-map)
 // TESForm::Slot04 to TESForm::Slot23, TESForm::unk08, TESForm::unk1B, TESForm::unk1C, TESForm::GetAlteredBit, TESForm::kKeepOnCopyFlag, source: GUESS(low)
 #pragma once
@@ -10,15 +11,7 @@
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void CopyComponent(BaseFormComponent* source);
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESForm : public BaseFormComponent
 {

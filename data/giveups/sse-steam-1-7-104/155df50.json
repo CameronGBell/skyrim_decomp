@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x155df50",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "several globals and classes are not identified, among them a list with a lock",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

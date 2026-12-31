@@ -1,15 +1,9 @@
-// Origin: original partial declarations from target listing and sibling type/name hints.
-// Source exposure: mixed (pinned target listing and sibling hints).
-// PlayerCharacter, PlayerCharacter::HasBeenAttacked, PlayerCharacter::IsPowerAttackCoolingDown, PlayerCharacter::SetBeenAttacked: GUESS(low)
-// PlayerCharacter fields: STANDIN GUESS(low)
+// Origin: original reconstruction from the target listing with sibling type/name hints; the player declaration comes from skyrim_shared/actors/PlayerCharacter_741580.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (pinned target listing and sibling hints, community declarations).
+// PlayerCharacter::IsPowerAttackCoolingDown: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// powerAttackTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
-#include <cstdint>
-// Package, Process: STANDIN GUESS(low)
-struct Package { std::uint8_t pad[0x24]; std::uint8_t type; };
-struct Process { std::uint8_t pad[0x20]; Package* package; };
-class PlayerCharacter {
-public:
-    bool HasBeenAttacked(); bool IsPowerAttackCoolingDown() const; void SetBeenAttacked(bool value); bool GetCannibal(); bool GetVampireFeed();
-private:
-    std::uint8_t pad[0xf8]; Process* process; std::uint8_t gap100[0x814]; float timer; std::uint8_t gap[0x2d1]; std::uint8_t flags; std::uint8_t moreFlags;
-};
+
+#include "PlayerCharacter_741580.h"

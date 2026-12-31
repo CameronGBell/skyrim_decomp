@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd5e10",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft with a stand-in class for the static object"
+      ],
+      "still_differs": "the whole initialisation of the members",
+      "suspected_cause": "a constructor with arrays of elements",
+      "best_similarity": 24.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

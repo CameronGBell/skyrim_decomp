@@ -1,25 +1,22 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; community declarations through bscore/BSFixedString.h, CrashLogger PDB names, RTTI).
 // Code origin: original declaration view.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTEventSink_TESActiveEffectApplyRemoveEvent_::Handle, SkyrimVM::Handle, ActiveEffectEventArguments, ArgumentList, MakeActiveEffectHandle, BindActiveEffect, UnbindActiveEffect, ClearEventRegistrations, activeEffectStartEvent, activeEffectFinishEvent, padding: GUESS(low)
+// BSTEventSink_TESActiveEffectApplyRemoveEvent_::Handle, SkyrimVM::Handle, ActiveEffectEventArguments, ArgumentList, MakeActiveEffectHandle, BindActiveEffect, UnbindActiveEffect, ClearEventRegistrations, activeEffectStartEvent, activeEffectFinishEvent: GUESS(low)
 // SkyrimVM::impl and SkyrimVM::handlePolicy offsets: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, BSFixedString, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActiveEffectApplyRemoveEvent and its fields: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::formType and TESObjectREFR::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::formType, TESForm::formID, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
 #pragma once
 
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
+
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk000[0x14];
-    std::uint32_t formID;       // 14
-    std::uint8_t unk018[2];
-    std::uint8_t formType;     // 1A
-};
 
 struct TESActiveEffectApplyRemoveEvent
 {
@@ -27,13 +24,6 @@ struct TESActiveEffectApplyRemoveEvent
     TESObjectREFR* target;               // 08
     std::uint16_t activeEffectUniqueID;   // 10
     bool isApplied;                      // 12
-};
-
-class BSFixedString
-{
-public:
-private:
-    const char* text;  // 00
 };
 
 namespace BSScript

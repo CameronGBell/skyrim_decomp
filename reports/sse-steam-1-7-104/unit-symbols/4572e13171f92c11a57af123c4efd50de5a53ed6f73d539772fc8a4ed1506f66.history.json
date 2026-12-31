@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4572e13171f92c11a57af123c4efd50de5a53ed6f73d539772fc8a4ed1506f66.json",
+  "versions": [
+    {
+      "sha256": "4572e13171f92c11a57af123c4efd50de5a53ed6f73d539772fc8a4ed1506f66",
+      "base": null,
+      "added": [
+        "Visit223cb0",
+        "?g_excludedCollisionType@@3VNiRTTI@@B",
+        "?g_rtti_4aa630@@3URtti_4aa630@@B",
+        "??_C@_05OLOIDPAB@Arrow@"
+      ]
+    }
+  ]
+}

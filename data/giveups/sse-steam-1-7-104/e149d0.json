@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe149d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft"
+      ],
+      "still_differs": "the steps that remove an entry from a table; about 65% of the instructions",
+      "suspected_cause": "the table type",
+      "best_similarity": 35.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

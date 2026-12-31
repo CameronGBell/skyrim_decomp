@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89d4dc68f63e390c89e4678f18304e2a626f638314857c87831466ba8cb1e21d.json",
+  "versions": [
+    {
+      "sha256": "89d4dc68f63e390c89e4678f18304e2a626f638314857c87831466ba8cb1e21d",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?GetParticleAttachExtent@WeaponEnchantmentController@@UEAAMXZ",
+        "?Functionee0930@NiAVObject@@QEAAXPEAUNiUpdateData@@@Z",
+        "?GetCurrentWeapon@AIProcess@@QEAAPEAVInventoryEntryData@@_N@Z"
+      ]
+    }
+  ]
+}

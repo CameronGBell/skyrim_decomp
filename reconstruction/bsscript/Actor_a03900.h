@@ -1,17 +1,22 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectCELL, TESObjectREFR, IVirtualMachine: EXE_RTTI
+// TESObjectCELL, IVirtualMachine: EXE_RTTI
 // WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL::cellFlags, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Functiona03900, Actor::Function672610, TESObjectCELL::Function2c2e60, Function6e6530, TESObjectREFR::unk00, TESObjectCELL::unk00, kText1995ee0: GUESS(low)
+// TESObjectCELL::cellFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::Function2c2e60, Function6e6530, TESObjectCELL::unk00, kText1995ee0: GUESS(low)
+// TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::Functiona03900: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::sub_1405CF640: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
-
-class Actor;
 
 namespace BSScript
 {
@@ -32,23 +37,7 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 
-class TESObjectREFR
-{
-public:
-    std::uint8_t   unk00[0x60];
-    TESObjectCELL* parentCell;
-};
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
-
-class Actor : public TESObjectREFR
-{
-public:
-    // Returns the actor position reference used for cell iteration.
-    void* Function672610();
-
-    // Papyrus native: unlocks owned doors in this actor's interior parent cell.
-    static void Functiona03900(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self);
-};
 
 // Writes a script log line for the actor.
 void WritePapyrusLog(Actor* a_actor, const char* a_text, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, std::uint32_t a_severity);

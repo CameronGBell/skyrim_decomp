@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, RTTI, the pinned image and sibling comparisons).
 // Code origin: written from the pinned image listing; the handle array and the loop follow the merged unit skyrim/ai/ProcessLists_7866d0.h and .cpp (MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_1_f4.cpp:350 resembles BSTArray::data (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArray::data, BSTArray::operator[], BSTArrayHeapAllocator::data and BSTArrayBase::size, from skyrim/ai/ProcessLists_7866d0.h (MIT)
 // ProcessLists, ProcessLists::highActorHandles: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); highActorHandles at 0x30 as in RE/P/ProcessLists.h; ProcessLists is declared again because no merged header has Function77eeb0
@@ -8,46 +10,35 @@
 // BSTArrayHeapAllocator::unk0C: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 resembles BSTArray::data (found by the origin check after drafting; the accessor shape follows CommonLibSSE-NG as labelled above, the body was not copied; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (found by the origin check after drafting; the accessor shape follows CommonLibSSE-NG as labelled above, the body was not copied; MIT)
-// TESForm, TESObjectREFR, Actor, ActorHandle, Actor::currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the loop needs is declared; the three classes are declared again because the merged headers with currentProcess type it as another class or bring functions of their own units
-// TESForm::unk08, Actor::unk030, ActorRefPtr: GUESS(low)
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorRefPtr: GUESS(low)
 // TESPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, TESPackage::packData, PACKAGE_PROCEDURE_TYPE, kInGameDialogue, kNone: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h; TESPackage and PACKAGE_DATA are declared again with the package type only; TESPackage_497580.h has the location too
-// ActorPackage, ActorPackage::package, AIProcess::currentPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/A/ActorPackage.h and RE/A/AIProcess.h; ActorPackage is declared again with the package pointer only
-// TESPackage::unk00, ActorPackage::unk00, ActorProcess::unk00: GUESS(low)
-// ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the class CommonLibSSE-NG calls AIProcess; declared again because no merged header has both callees
-// ActorProcess::GetCurrentPackage, ActorProcess::GetCurrentPackageType, running: GUESS(low)
-// ActorProcess::Function6f6ba0, ActorProcess::Function6f6bd0, a_index, a_value: GUESS(low); the merged units unmapped/support/FreeFunction_6f6ba0.h and FreeFunction_6f6bd0.h have both as free functions on placeholder records, the compared code passes an actor process and sound handles
+// ActorPackage, ActorPackage::package, currentPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/A/ActorPackage.h and RE/A/AIProcess.h; ActorPackage is declared again with the package pointer only
+// TESPackage::unk00, ActorPackage::unk00, unk00: GUESS(low)
+// GetCurrentPackage, GetCurrentPackageType, running: GUESS(low)
+// Function6f6ba0, Function6f6bd0, a_index, a_value: GUESS(low); the merged units unmapped/support/FreeFunction_6f6ba0.h and FreeFunction_6f6bd0.h have both as free functions on placeholder records, the compared code passes an actor process and sound handles
 // gDefaultSoundHandle: GUESS(low); the name in the merged unit skyrim_shared/extradata/ExtraSayToTopicInfo_186e70.h
 // actor, playing, wantedID: GUESS(low)
-// BSSoundHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSPointerHandle, BSHandleRefObject: from bsaudio/BSSoundHandle_cc9730.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here under the name used in skyrim_shared/actors/Actor_6d32c0.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSSoundHandle: GUESS(low); through bsaudio/BSSoundHandle_cc9730.h
+// BSPointerHandleManagerInterface, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bsaudio/BSSoundHandle_cc9730.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class ActorProcess;
+class AIProcess;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    std::uint8_t  unk030[0xC8];    // 030
-    ActorProcess* currentProcess;  // 0F8
-};
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 using ActorHandle = BSPointerHandle<Actor>;
@@ -81,7 +72,7 @@ struct ActorPackage
 };
 static_assert(offsetof(ActorPackage, package) == 0x08, "ActorPackage::package offset");
 
-class ActorProcess
+class AIProcess
 {
 public:
     const BSSoundHandle* Function6f6ba0(std::int32_t a_index) const;           // callee at 0x6f6ba0
@@ -100,7 +91,7 @@ public:
     std::uint8_t unk00[0x18];     // 00
     ActorPackage currentPackage;  // 18
 };
-static_assert(offsetof(ActorProcess, currentPackage) == 0x18, "ActorProcess::currentPackage offset");
+static_assert(offsetof(AIProcess, currentPackage) == 0x18, "AIProcess::currentPackage offset");
 
 extern BSSoundHandle gDefaultSoundHandle;  // global: 0x20cc2f0
 

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f18dc857639201a2a77ce405f322ade73198863ad4ca3b290ed97c3ebfa63fad.json",
+  "versions": [
+    {
+      "sha256": "f18dc857639201a2a77ce405f322ade73198863ad4ca3b290ed97c3ebfa63fad",
+      "base": null,
+      "added": [
+        "?Function4ae130@@YQ?AUXMMATRIX@DirectX@@PEAT__m128@@U12@@Z",
+        "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
+      ]
+    }
+  ]
+}

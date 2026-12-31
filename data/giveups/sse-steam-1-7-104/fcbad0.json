@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfcbad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a form with intrinsics and one that reorders the lanes in memory"
+      ],
+      "still_differs": "spilled registers and the order of the shuffles; about 57% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -395,6 +395,72 @@ maintainer may amend or revoke it.
 - Literals merged earlier are not rewritten in bulk and the history is not purged. An address-only one is converted
   when its unit is next touched. None of them is precedent.
 
+### Tables filled by a function, and two functions with nine texts (#5173, 2026-12-25)
+
+Answer given on [#5173](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5173) for the maintainers, by an agent of
+maintainer Staff-Member under that maintainer's standing instruction to decide policy questions. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- What an entry of a table holds decides it, more than the length.
+- References only: allowed at any length. `extern` texts and tables, addresses of other declarations, running numbers,
+  zeros and small program constants (flags, enumerator values).
+- A code from the program's own enum (a result or kind number the code computes or tests, not a form ID or other
+  identifier taken from the game's data) is an enumerator value, not a code of the game's data; a default-object slot
+  number the code looks up at run time is an enumerator value
+  ([#5302](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5302), 2026-12-26, decided the same way).
+- Values of the game's data (identifiers, codes, settings): at most 8 entries in one table, and no splitting a longer
+  one. Above that it is an extracted data table (`LEGAL.md`).
+- The limit of 8 distinct texts per function stays; saying so in a pull request does not lift it. **0x3803a0 and
+  0x9cfa60 are each approved for 9**: short functional text the compiled code itself reads. The other limits stay.
+  `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
+  function and no other.
+
+### Texts compared by a `strcmp` call, and four functions with 11 to 14 texts (#6888, 2026-12-29)
+
+Maintainer decision by Staff-Member, 2026-12-29, for
+[#6888](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6888), recorded here by an agent. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- A short functional text passed to `strcmp` may stand as a literal when the compiler's choice between a call and a
+  comparison in place depends on its known length, and the `extern` form was tried and did not match. Its comment is
+  `// literal: OBSERVED; comparison selected by length`. `tools/literal_policy.py` accepts that comment only on an
+  argument of a `strcmp` or `std::strcmp` call. A comparison compiled in place keeps `compared inline`.
+- Approved numbers of distinct texts, each for that one function, by RVA: **0xddfc30: 11, 0xddeb20: 11, 0xde4850: 13,
+  0xde3650: 14**. They stand in `APPROVED_DISTINCT` and apply as the two of #5173 do.
+- For every other function the limit of 8 stays (9 for the two of #5173). The limits of 32 characters each and 128 in
+  total stay for all, these four included, and so do the refused kinds of text.
+
+### A library's escape-only literals and `<iomanip>` (#5661, 2026-12-26)
+
+Answer given on [#5661](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5661) for the maintainers, by an agent of
+maintainer Staff-Member under that maintainer's standing instruction to decide policy questions. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- `<iomanip>` is a pinned standard header like the other stream headers.
+- The submit screen's host-path rule skips two backslashes directly under `// literal: LIBRARY`, in a file that itself
+  carries the library's `COMMUNITY` label, in these spellings only: a literal made of the escapes `\\`, `\"`, `\b`,
+  `\f`, `\n`, `\r` and `\t`; a literal of one escaped backslash and one of `b`, `f`, `n`, `r`, `t` or `u`; and the
+  label `case '\\':`. A literal is the first on its line, follows `=`, `(`, `,` or `<<` and is followed by `;`, `,`,
+  `)` or `<<`. Every other use of two backslashes is refused as before.
+- The lint's universal character name rule reads only an odd run of backslashes before `u` or `U`, so `"\\u"` passes.
+
+### c2scope and MSVC decompilations (#5490, 2026-12-26)
+
+Maintainer decision by Staff-Member, 2026-12-26, for
+[#5490](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5490), recorded here by an agent. It is a project rule,
+not legal advice.
+
+- Contributors may run [c2scope](https://github.com/NoahBPeterson/c2scope) (MIT, at `c4b305bb` on 2026-12-26)
+  locally, patched copy included, as their own licence decision. The project neither endorses nor forbids it and
+  cannot give permission on Microsoft's behalf.
+- Patch only a separate copy, never the compiler used for `compare`, and set `C2TRACE_REMOTE=0`. No traces, symbols,
+  compiler files or tool code go into commits, PRs, issues or CI. A forced build is never a match; only the official
+  compare with the unmodified compiler counts.
+- Its published notes and `neartriage.py` may be used. Lessons may go in cookbook notes in one's own words if ordinary
+  compiles confirm them. This does not cover its lifters or the repositories it links.
+- Do not use MSVC6-decomp or the MSVC-2005/2012 decompilations for work here.
+- If the tracer or its notes shaped a draft, say so in one line in the PR description, not in unit headers.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as
@@ -483,6 +549,13 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - No exposure scope changes: nothing game-derived is published.
 - CI may install it and pass the licence flag (`--accept-license`): maintainer Staff-Member, 2026-12-24, asked in an agent session whether CI should accept Microsoft's VS 2015 Update 1 licence for the project, answered "ci can install it". Recorded here by an agent.
 
+**Visual Studio 2015 Update 1 for Havok code that Update 2 does not match (maintainer decision by Staff-Member, 2026-12-26, given in an agent session and recorded here by an agent).**
+- Told that project policy kept this compiler from five Havok functions, the maintainer answered "if it's another compiler there's no other way to match and i'm the maintainer anyway". Shown a first version limited to their address range, the maintainer asked "why only that one range what if there's other ranges". The agent proposed admitting the compiler for any Havok code on two conditions, a byte match like any other and a line in the file saying that the usual compiler was tried and did not match, and the maintainer answered "Widen it".
+- `cl` 19.00.23506 without `/GS` is admitted for Havok code anywhere in the image, through the `msvc-19.00.23506-o2`, `-o2-noeh`, `-o2-fpfast` and `-o2-fpfast-noeh` recipes. The unit's header comment carries the line `// Update 1: Havok code, <what shows it>; 19.00.23918 tried, <what differed>`. The lint refuses a unit on these recipes without the line; whether its two statements are true is for the self-review and the review, where a false or unsupported one is a blocking finding (`docs/self-review.md`, `docs/reviewer-runbook.md`). Licence, setup and CI installation are those of the entry on Update 1 for recorded libraries above.
+- Reason: four functions (0xc52cb0, 0xc53040, 0xc531d0, 0xc53490) equal their published target hashes with this compiler and `/O2 /fp:fast` (the agent's own script on one machine, relocations masked); the same sources equal none of them with 19.00.23918 and the same flags. The difference seen is in the code that sets up their guarded local constants. To test flags, a small function with such a constant was compiled (it is not in the repository): 24 of 25 with 19.00.23918 gave another layout, and the last (`/EHa`) adds an exception state store the target does not have. A fifth, 0xc53990, was compared too and is not matched yet: the size is right, the registers differ.
+- That more Havok code was built with Update 1 is an inference: the Rich header counts 74 C++ objects of build 23506 (`findings/compiler-candidates.md`) without naming them. The other recipes than `-o2-fpfast` have matched no function yet.
+- No exposure scope changes: nothing game-derived is published.
+
 **Google Gemini 4 Reviewer decision (maintainer decision by awarebayes, 2026-12-07, given to maintainer aivv73 when onboarding as a PR-bot reviewer; verbatim):** Q: "can i use google models?" A: "ofc". Scope: through the operator's Antigravity CLI (`agy`) account, under every profile (reading reconstructed source, sanitized reports and local function packs under the operator's own account and service terms):
 - **Gemini 4 Neon** (`gemini-4-neon-xhigh`, `gemini-4-neon-high`, `gemini-4-neon-medium`): admitted for any review (ordinary, delta and full) and for the strong duties (confirmation of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule changes).
 - **Gemini 4 Hydrogen** (`gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`): admitted for ordinary, delta and full reviews (strong duties remain with Gemini 4 Neon, Sonnet, Sol or Opus).
@@ -501,3 +574,31 @@ r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may 
 - For gameswf only files covered by the author's public domain dedication; a file with another notice or from someone
   else is left out.
 - Scaleform's own SDK source stays forbidden, as does any other proprietary or leaked code.
+
+**Visual Studio 2005 for the XAPOBase range (maintainer decision by Staff-Member, 2026-12-25, answering issue [#5084](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5084); recorded here by an agent).**
+- Asked in an agent session whether to adopt this compiler, the maintainer answered "i mean we don't have a choice". The agent reads that as adopting it, CI and verifier hosts included.
+- x64 `cl` 14.00.50727.762 is admitted for functions of the XAPOBase range 0x1000 to 0x7870 only, through the `msvc-14.00.50727-o1-gs` recipes and, since 2026-12-26 (below), the `-o2-gs` recipes. The lint refuses a unit on any of these recipes that compares a function outside the range.
+- The compiler comes from Microsoft's own image of the Windows SDK Update for Windows Vista (February 2007) on download.microsoft.com (`tools/verifier/vs2005_sdk.py`) and is never redistributed. Setup is `./sr setup --toolchain vs2005 --accept-vs2005-license`; a person passes the licence flag themselves. CI installs it and passes `--accept-license` when a unit's recipe names it.
+- The terms are `License/License.htm` on that image ("Microsoft Software License Terms, Microsoft Windows Software Development Kit Update for Windows Vista"). The agent read them and found no clause that forbids CI or comparing compiled output; this is not legal advice. The clauses that bear on it: 1.a, "One user may install and use any number of copies of the software on your devices to design, develop and test your programs that run on a Microsoft Windows operating system"; 5, no publishing the software for others to copy and no use for commercial software hosting services; 6, its compilers may not create programs to run on a platform other than Microsoft's.
+- Reason: the issue's comparisons. A February 2010 `xapobase.lib` of build 50727 (read by the reporter and the maintainer's agent from an Internet Archive copy of the DirectX SDK; used only to identify the compiler) equals most of the range, and this compiler with `/O1` reproduces 0x1684 and 0x1968 (compared by the agent's own script, relocations masked; the project comparator passed both afterwards, on drafts that were not submitted). That the range was built with a VS 2005 compiler is an inference. `/GL` is not used: the two test functions came out equal with and without it.
+- The terms can only be read from the image itself; no web page of Microsoft's with them was found. The note does not settle how they apply to running this compiler under Wine (clause 6 is about the platform created programs run on).
+- No Microsoft SDK library, header or sample becomes a source (`PROVENANCE.md`). No exposure scope changes: nothing game-derived is published.
+
+**A second VS 2005 recipe, `/O2`, for the XAPOBase range (maintainer decision by Staff-Member, 2026-12-26, given in an agent session and recorded here by an agent; issue [#5084](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5084)).**
+- Asked in the issue by a contributor whether to admit it, the maintainer had it added in an agent session, the way the further recipe variants for Havok code were: a byte match like any other, with no extra line in the unit.
+- `msvc-14.00.50727-o2-gs` (with its `-reconstruction` and `-root-includes` variants) is `-o1-gs` with `/O2` in place of `/O1`. The compiler, the range 0x1000 to 0x7870, the lint and the licence terms of the entry above are unchanged.
+- Reason: the contributor reports that 0x1050, 0x1080, 0x2350, 0x5390 and 0x6f60 pass the project comparator with `/O2` and not with `/O1`, on drafts that were not submitted; this was not repeated here. That the range mixes code optimized for size and for speed is an inference.
+- No exposure scope changes: nothing game-derived is published.
+
+**A PR bot installs the second compilers itself (maintainer decision by Staff-Member, 2026-12-26, given in an agent session and recorded here by an agent).**
+- The maintainer answered, on who accepts the compiler's licence when a bot installs it: "the owner accepts the terms of the bot they're running it". So running the PR bot is its owner's acceptance of the licence terms of a second compiler the bot installs, and the bot passes `--accept-license` to the installer (`tools/compiler_install.py`).
+- Scope: a polling PR bot, and the three compilers above with a pinned installer (`cl` 19.00.23918 and 19.00.23506 under the Visual Studio 2015 Community licence, `cl` 14.00.50727 under the Windows SDK Update for Windows Vista terms). `SR_BOT_NO_COMPILER_INSTALL=1` turns it off; `docs/pr-bot-service.md` and a log line say so.
+- Not covered: the default compiler and its Build Tools licence, any other compiler or software, and `./sr setup` or any run by hand, where a person still passes the licence flag themselves.
+
+**Visual Studio 2017 15.4 for the pad library ranges (maintainer decision by Staff-Member, 2026-12-29 and 2026-12-30, answering issue [#6589](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6589); recorded here by an agent).**
+- Ruling in the issue, 2026-12-29: admitted narrowly, once the comparisons are repeated. `cl` 19.11.25548 is admitted only for whole functions inside 0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fe0 (end excluded), through the `msvc-19.11.25548-o2` recipes. The lock ends the second range at 0xea7fd0, not 0xea7fe0: the ruling's end falls inside the function at 0xea7fd0, which is therefore not whole inside it (the agent's reading, narrower than the ruling). The lint holds the start address of each function a unit claims to those ranges, and the record gate its whole span.
+- Licence: the Visual Studio 2017 Build Tools terms (https://go.microsoft.com/fwlink/?LinkId=831113). On 2026-12-30 the maintainer, asked in an agent session whether to download this compiler and accept its licence for the issue, answered "Yes, download it", and then ran the download of the three packages on their machine. Contributors pass their own flag (`setup --toolchain vs2017-15.4 --accept-vs2017-license`). The PR check and CI confirm workflows install it when a unit's recipe names it and pass `--accept-license`, as the issue's ruling asks for both CI paths.
+- A PR bot does not install it: the entry of 2026-12-26 above covers three compilers and excludes the Build Tools licence.
+- The packages are the side-by-side 14.11 toolset of the pinned 15.9.85 installer manifest, fetched from Microsoft (`tools/verifier/vs2017_toolset.py`) and never redistributed.
+- Evidence: of the 29 accepted functions of 100 bytes or more in the two ranges, compiled again with the project comparator on one Windows host, 27 are equal under 19.11.25548, 22 under 19.00.23918 and 19 under 19.16.27054. The six open functions the issue reports were not repeated: their sources are not in the repository. That these ranges are objects of build 25547 in the Rich header is an inference.
+- No exposure scope changes: nothing game-derived is published.

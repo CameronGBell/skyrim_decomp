@@ -2,7 +2,9 @@
 // Code origin: adapted; the locked body follows the merged unit skyrim_shared/actors/PlayerCharacter_75b510, names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x54a560 BGSFootIkRaycastInterfaceDB::Function54a560
+// CI hash: 0x54a560 ?Function54a560@BGSFootIkRaycastInterfaceDB@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x54a860 BGSFootIkRaycastInterfaceDB::Function54a860
+// CI hash: 0x54a860 ?Function54a860@BGSFootIkRaycastInterfaceDB@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: both functions follow the shape of the merged unit skyrim_shared/actors/PlayerCharacter_75b510.cpp (PlayerCharacter::Function75b510); bscore/BSSpinLockGuard_54a2a0.h and the header it uses disclose the lock bodies.
 #include "BGSFootIkRaycastInterfaceDB_54a560.h"
 

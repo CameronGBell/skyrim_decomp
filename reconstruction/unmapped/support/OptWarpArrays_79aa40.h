@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // OptWarpArrays_79aa40::ConstructScrapItems, OptWarpArrays_79aa40::ConstructHeapItems, OptWarpArrays_79aa40, OptWarpToMessage_79aa40, ScrapItemArray_79aa40, HeapItemArray_79aa40: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// pathingLocation, angle, messageCount, x, y, z, allocator, buffer, data, a_array, a_start, a_count: GUESS(low); default-constructs a run of warp messages in two kinds of array
+// pathingLocation, angle, messageCount, x, y, z, allocator, buffer, data, a_other, a_array, a_start, a_count: GUESS(low); default-constructs a run of warp messages in two kinds of array
 #pragma once
 
 #include <cstdint>
@@ -15,6 +15,14 @@
 struct Angle_79aa40
 {
     Angle_79aa40() : x(gDefaultX11d6f00), y(gDefaultY11d6f00), z(gDefaultZ11d6f00) {}
+
+    Angle_79aa40& operator=(const Angle_79aa40& a_other)
+    {
+        x = a_other.x;
+        y = a_other.y;
+        z = a_other.z;
+        return *this;
+    }
 
     float x;  // 00
     float y;  // 04

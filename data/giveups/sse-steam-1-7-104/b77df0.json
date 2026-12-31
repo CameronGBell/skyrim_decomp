@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb77df0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the length and the inverse"
+      ],
+      "still_differs": "two vectors change places",
+      "suspected_cause": "the length method of the vector class",
+      "best_similarity": 83.35,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

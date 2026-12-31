@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through the included headers; the pinned image listing). See CellReferenceTable_2ceac0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the table walk is that of skyrim_shared/world/CellReferenceTable_2ceac0.h, which is included, and the lock follows the merged header bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLock::Unlock from reconstruction/bscore/BSSpinLock.h, adapted there from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); through CellReferenceTable_2ceac0.h, the bodies named there

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12eacb0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "the merged callback class has no constructor from a function object",
+      "suspected_cause": "one complete callback class in place of the merged views",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

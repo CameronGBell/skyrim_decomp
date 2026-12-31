@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9136a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one draft from the merged handler of the inventory menu"
+      ],
+      "still_differs": "a branch for items that are not books is missing in the draft; about 62% of the instructions",
+      "suspected_cause": "the draft has only a part of the function",
+      "best_similarity": 38.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

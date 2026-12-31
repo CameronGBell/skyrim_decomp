@@ -4,6 +4,8 @@
 // BSTimer, smoothingBuffer, qpcBaseline, clamp, clampRemainder, delta, realTimeDelta, smoothedRunTimeMS, runTimeMS, runTimeMSBaseline, pauseCount, useGlobalTimeMultiplierTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueryPerformanceFrequency, QueryPerformanceCounter: OBSERVED
 // gTicksPerMS, gTicksPerUS, InitTimer, ReadPerformanceCounter: GUESS(low)
+// BSTimer::Update: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTimer::Functionce8430, a_tick: GUESS(low); the merged unmapped/support/Timerce8430.h compares it on a class of its own
 #pragma once
 
 #include <cstddef>
@@ -19,6 +21,8 @@ class BSTimer
 {
 public:
     void InitTimer(std::uint32_t a_runTimeMS);  // compared: 0xce8350
+    void Update(std::uint32_t a_tick);          // callee at 0xce36b0
+    std::int64_t Functionce8430() const;        // callee at 0xce8430; guess: reads the counter
 
     float* smoothingBuffer;                    // 00
     std::int64_t qpcBaseline;                  // 08

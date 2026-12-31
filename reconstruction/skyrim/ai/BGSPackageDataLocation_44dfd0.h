@@ -6,29 +6,19 @@
 // PackageLocation::Function4a3480, PackageLocation::Function4a3630: GUESS(low); the merged units skyrim/ai/PackageLocation_4a3480.h and skyrim/ai/PackageLocation_4a3630.h use the same names
 // BGSPackageDataLocation::Unk06, BGSPackageDataLocation::unk10, BGSPackageDataLocation::location, IPackageData::Unk06, IPackageData::Unk01 to IPackageData::Unk05, PackageLocation::Function4a3490, kLocationType0A, kResetValue, a_unused, a_index, a_handle, a_value, a_refr: GUESS(low); the slot has no parameters in RE/I/IPackageData.h, the ones here follow the compared code
 // RefPtr17ebe0: STANDIN GUESS(low); a local name for the shared smart pointer
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
-// TESForm::unk08: GUESS(low)
-// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// HandleManager17ebe0, BSPointerHandleSmartPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 

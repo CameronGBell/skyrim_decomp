@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12543a0 BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync
-// CI hash: 0x12543a0 ?DownloadBinaryDataAsync@BSBethesdaPlatform_12543a0@@QEAA_KPEBD_K10_KV?$function@$$A6AXW4BNetResult_12543a0@@_KPEBD@Z@std@@@Z
+// CI hash: 0x12543a0 ?DownloadBinaryDataAsync@BSBethesdaPlatform_12543a0@@QEAA_KPEBD_K101V?$function@$$A6AXW4BNetResult_12543a0@@_KPEBD@Z@std@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142570000_6_o2.cpp:230
 // Adapted bodies: BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync, from src/f4staging/f4blk_142570000_6_o2.cpp (0x142576490) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSBethesdaPlatform_12543a0.h"

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xaffcf0 hkbCharacterSetup::hkbCharacterSetup
 // CI hash: 0xaffcf0 ??0hkbCharacterSetup@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbCharacterSetup_affcf0.h"
 
 // Sets a new object to its starting values.

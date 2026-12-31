@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc4bb00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an own temporary array type (52 percent) and a sized constructor on the merged hkTempArray (81 percent)",
+        "spellings of the flag choice, the capacity type, the null case and the byte count",
+        "allocation through separate helpers, other compiler settings",
+        "not tried: the container types of other merged headers"
+      ],
+      "still_differs": "How each of the four temporary arrays gets its capacity and the flag that it must not be freed",
+      "suspected_cause": "Unknown; the form that scored best is probably not how the source was written",
+      "best_similarity": 86.3,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

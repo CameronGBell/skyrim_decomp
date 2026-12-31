@@ -2,7 +2,8 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingCell, BSPathingCell: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views that declare only the destructor slot
-// BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
 // unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathingCellInfo, worldSpaceID, cellID, pathingCellInfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // a_size: GUESS(low)
@@ -15,15 +16,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 
-// The reference count of a shared object.
-struct BSIntrusiveRefCounted
-{
-    // Starts without holders.
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
-    std::uint32_t _refCount;  // 00
-};
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
 // The cell a pathing location belongs to.

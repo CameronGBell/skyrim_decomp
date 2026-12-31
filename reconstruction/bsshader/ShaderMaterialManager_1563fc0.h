@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; the table and its removal come from skyrim_shared/actors/PlayerCharacter_75c430.h of this change, the names of the manager from the merged bsshader/BSShaderProperty.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderMaterial: EXE_RTTI
-// BSIntrusiveRefCounted, _refCount, texCoordOffset, texCoordScale, hashKey, unk30, unk34, NiPoint2, x, y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _refCount, texCoordOffset, texCoordScale, hashKey, unk30, unk34, NiPoint2, x, y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // ShaderMaterialManager, ShaderMaterialManager::ReleaseMaterial: STANDIN GUESS(low); the names the merged bsshader/BSShaderProperty.h gives the class and this function
 // g_unk1563ce0_0: GUESS(low); the name of the merged unmapped/support/Obj1563ce0.h, whose function clears it when the manager goes away
 // g_lock3698a70, materials, unk00, a_material, lock: GUESS(low)
@@ -14,6 +15,7 @@
 #include <cstdint>
 
 #include "../skyrim_shared/actors/PlayerCharacter_75c430.h"
+#include "../bscore/BSScrapArray.h"
 
 // Declared again: apart from the generated type lists, the merged headers that define it are those of other classes.
 class NiPoint2
@@ -21,14 +23,6 @@ class NiPoint2
 public:
     float x;  // 00
     float y;  // 04
-};
-
-// A reference count that is changed atomically. Declared again: the merged bscore/BSIntrusiveRefCounted.h has an unsigned count, and the
-// atomic step takes a long.
-class BSIntrusiveRefCounted
-{
-public:
-    long _refCount;  // 00
 };
 
 // Declared again: the merged headers that have the count and the hash key keep the count as an unsigned member, and the atomic step takes a long.

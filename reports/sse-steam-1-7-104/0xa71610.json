@@ -1,0 +1,772 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "69ca1fc2a0aa3ee3cb188b1e1ee6bc69e16e5bd752fc04cae130f0c43e6fc034",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString_eb1040.h",
+          "reconstruction/bscore/BSStringT_10d660.h",
+          "reconstruction/bscore/BSString_10d710.h",
+          "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/bscore/BSUserContent_584ba0.h",
+          "reconstruction/std/FileSortRecord_a71610.cpp",
+          "reconstruction/std/FileSortRecord_a71610.h",
+          "reconstruction/std/FileSortRecord_a73e60.h",
+          "reconstruction/unmapped/support/FileSortRecord_a6f1c0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "073e09e36d8fc3e2a618242d0e76a5c31c951e30",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "2485560c666e2c19486edfe64d2e25bcdabc9bf4",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2e41c9e09e2c9e17fa9d305045f8b52910e7b0d9a3abe0ee3b6abcaa5f54511e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b6e4d3d99963982455d672158f89157f7f397754575f948b527339042dad9f42",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52919016478,
+    "rva": "0xa71610",
+    "schema": 2,
+    "source_sha256": "089160652875303b42c37f3743af3393059e6286fe7652beaa539eda3ae69671",
+    "status": "pass",
+    "symbols": [
+      "??$_Partition_by_median_guess_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YA?AU?$pair@PEAUFileSortRecord@@PEAU1@@0@PEAUFileSortRecord@@0USortByFile_a73e60@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2e41c9e09e2c9e17fa9d305045f8b52910e7b0d9a3abe0ee3b6abcaa5f54511e",
+      "normalized_sha256": "b6e4d3d99963982455d672158f89157f7f397754575f948b527339042dad9f42",
+      "rva": 10950160,
+      "size": 7808
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/std/FileSortRecord_a71610.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xa71610",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "fbc1a865f4fcf1f757fc03222b365fe17a83bd744d8bbc1a9807b1c0cfacb235",
+          "code_sections": 137,
+          "object_sha256": "69ca1fc2a0aa3ee3cb188b1e1ee6bc69e16e5bd752fc04cae130f0c43e6fc034"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 1292,
+          "code_bytes_exact": 6516,
+          "code_bytes_total": 7808,
+          "eh": {
+            "bytes": 2444,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 302,
+            "ref_fields": 302,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 159,
+              "unwind_map_entry": 137
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 544,
+          "funclet_bytes_exact": 1280,
+          "funclet_bytes_total": 1824,
+          "funclet_end_evidence": {
+            "compared-code": 48,
+            "int3-padding": 88
+          },
+          "funclet_ranges": [
+            [
+              23963504,
+              12
+            ],
+            [
+              23963520,
+              16
+            ],
+            [
+              23963536,
+              16
+            ],
+            [
+              23963552,
+              12
+            ],
+            [
+              23963568,
+              16
+            ],
+            [
+              23963584,
+              12
+            ],
+            [
+              23963600,
+              12
+            ],
+            [
+              23963376,
+              12
+            ],
+            [
+              23963616,
+              12
+            ],
+            [
+              23963632,
+              16
+            ],
+            [
+              23963648,
+              16
+            ],
+            [
+              23963664,
+              12
+            ],
+            [
+              23963680,
+              16
+            ],
+            [
+              23963696,
+              12
+            ],
+            [
+              23963712,
+              12
+            ],
+            [
+              23963728,
+              12
+            ],
+            [
+              23963744,
+              12
+            ],
+            [
+              23963760,
+              12
+            ],
+            [
+              23963776,
+              16
+            ],
+            [
+              23963792,
+              16
+            ],
+            [
+              23963808,
+              12
+            ],
+            [
+              23963824,
+              16
+            ],
+            [
+              23963840,
+              12
+            ],
+            [
+              23963856,
+              12
+            ],
+            [
+              23963392,
+              12
+            ],
+            [
+              23963872,
+              12
+            ],
+            [
+              23963888,
+              16
+            ],
+            [
+              23963904,
+              16
+            ],
+            [
+              23963920,
+              12
+            ],
+            [
+              23963936,
+              16
+            ],
+            [
+              23963952,
+              12
+            ],
+            [
+              23963968,
+              12
+            ],
+            [
+              23963984,
+              12
+            ],
+            [
+              23964000,
+              12
+            ],
+            [
+              23964016,
+              12
+            ],
+            [
+              23964032,
+              16
+            ],
+            [
+              23964048,
+              16
+            ],
+            [
+              23964064,
+              12
+            ],
+            [
+              23964080,
+              16
+            ],
+            [
+              23964096,
+              12
+            ],
+            [
+              23964112,
+              12
+            ],
+            [
+              23963408,
+              12
+            ],
+            [
+              23964128,
+              12
+            ],
+            [
+              23964144,
+              16
+            ],
+            [
+              23964160,
+              16
+            ],
+            [
+              23964176,
+              12
+            ],
+            [
+              23964192,
+              16
+            ],
+            [
+              23964208,
+              12
+            ],
+            [
+              23964224,
+              12
+            ],
+            [
+              23964240,
+              12
+            ],
+            [
+              23964256,
+              12
+            ],
+            [
+              23964272,
+              12
+            ],
+            [
+              23964288,
+              16
+            ],
+            [
+              23964304,
+              16
+            ],
+            [
+              23964320,
+              12
+            ],
+            [
+              23964336,
+              16
+            ],
+            [
+              23964352,
+              12
+            ],
+            [
+              23964368,
+              12
+            ],
+            [
+              23963424,
+              12
+            ],
+            [
+              23964384,
+              12
+            ],
+            [
+              23964400,
+              16
+            ],
+            [
+              23964416,
+              16
+            ],
+            [
+              23964432,
+              12
+            ],
+            [
+              23964448,
+              16
+            ],
+            [
+              23964464,
+              12
+            ],
+            [
+              23964480,
+              12
+            ],
+            [
+              23964496,
+              12
+            ],
+            [
+              23964512,
+              12
+            ],
+            [
+              23964528,
+              12
+            ],
+            [
+              23964544,
+              16
+            ],
+            [
+              23964560,
+              16
+            ],
+            [
+              23964576,
+              12
+            ],
+            [
+              23964592,
+              16
+            ],
+            [
+              23964608,
+              12
+            ],
+            [
+              23964624,
+              12
+            ],
+            [
+              23963440,
+              12
+            ],
+            [
+              23964640,
+              12
+            ],
+            [
+              23964656,
+              16
+            ],
+            [
+              23964672,
+              16
+            ],
+            [
+              23964688,
+              12
+            ],
+            [
+              23964704,
+              16
+            ],
+            [
+              23964720,
+              12
+            ],
+            [
+              23964736,
+              12
+            ],
+            [
+              23964752,
+              12
+            ],
+            [
+              23964768,
+              12
+            ],
+            [
+              23964784,
+              12
+            ],
+            [
+              23964800,
+              16
+            ],
+            [
+              23964816,
+              16
+            ],
+            [
+              23964832,
+              12
+            ],
+            [
+              23964848,
+              16
+            ],
+            [
+              23964864,
+              12
+            ],
+            [
+              23964880,
+              12
+            ],
+            [
+              23963456,
+              12
+            ],
+            [
+              23964896,
+              12
+            ],
+            [
+              23964912,
+              16
+            ],
+            [
+              23964928,
+              16
+            ],
+            [
+              23964944,
+              12
+            ],
+            [
+              23964960,
+              16
+            ],
+            [
+              23964976,
+              12
+            ],
+            [
+              23964992,
+              12
+            ],
+            [
+              23965008,
+              12
+            ],
+            [
+              23965024,
+              12
+            ],
+            [
+              23965040,
+              12
+            ],
+            [
+              23965056,
+              16
+            ],
+            [
+              23965072,
+              16
+            ],
+            [
+              23965088,
+              12
+            ],
+            [
+              23965104,
+              16
+            ],
+            [
+              23965120,
+              12
+            ],
+            [
+              23965136,
+              12
+            ],
+            [
+              23963472,
+              12
+            ],
+            [
+              23965152,
+              12
+            ],
+            [
+              23965168,
+              16
+            ],
+            [
+              23965184,
+              16
+            ],
+            [
+              23965200,
+              12
+            ],
+            [
+              23965216,
+              16
+            ],
+            [
+              23965232,
+              12
+            ],
+            [
+              23965248,
+              12
+            ],
+            [
+              23965264,
+              12
+            ],
+            [
+              23965280,
+              12
+            ],
+            [
+              23965296,
+              12
+            ],
+            [
+              23965312,
+              16
+            ],
+            [
+              23965328,
+              16
+            ],
+            [
+              23965344,
+              12
+            ],
+            [
+              23965360,
+              16
+            ],
+            [
+              23965376,
+              12
+            ],
+            [
+              23965392,
+              12
+            ],
+            [
+              23963488,
+              12
+            ],
+            [
+              23965408,
+              12
+            ],
+            [
+              23965424,
+              16
+            ],
+            [
+              23965440,
+              16
+            ],
+            [
+              23965456,
+              12
+            ],
+            [
+              23965472,
+              16
+            ],
+            [
+              23965488,
+              12
+            ],
+            [
+              23965504,
+              12
+            ],
+            [
+              23965520,
+              12
+            ],
+            [
+              23965536,
+              12
+            ]
+          ],
+          "funclet_sections": 136,
+          "relocations_by_type": {
+            "REL32": 459
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10950160,
+          "size": 7808,
+          "symbol": "??$_Partition_by_median_guess_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YA?AU?$pair@PEAUFileSortRecord@@PEAU1@@0@PEAUFileSortRecord@@0USortByFile_a73e60@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/std/FileSortRecord_a71610.cpp",
+          "source_revision": "089160652875303b42c37f3743af3393059e6286fe7652beaa539eda3ae69671"
+        },
+        "symbol_map_sha256": "8ef350b5ac9db00783dc613ebe69b7471d78e26de7f9d6bc12367a2e44a9da01",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xa71610"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/std/FileSortRecord_a71610.cpp",
+    "digest": "089160652875303b42c37f3743af3393059e6286fe7652beaa539eda3ae69671",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString_eb1040.h",
+      "reconstruction/bscore/BSStringT_10d660.h",
+      "reconstruction/bscore/BSString_10d710.h",
+      "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/bscore/BSUserContent_584ba0.h",
+      "reconstruction/std/FileSortRecord_a71610.cpp",
+      "reconstruction/std/FileSortRecord_a71610.h",
+      "reconstruction/std/FileSortRecord_a73e60.h",
+      "reconstruction/unmapped/support/FileSortRecord_a6f1c0.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8ef350b5ac9db00783dc613ebe69b7471d78e26de7f9d6bc12367a2e44a9da01.json",
+    "sha256": "8ef350b5ac9db00783dc613ebe69b7471d78e26de7f9d6bc12367a2e44a9da01"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

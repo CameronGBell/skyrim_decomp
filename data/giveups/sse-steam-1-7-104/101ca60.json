@@ -23,6 +23,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "6 loop forms with an element pointer, an index and a range"
+      ],
+      "still_differs": "the original keeps a pointer to 0x280 inside the element and compares the advanced pointer",
+      "suspected_cause": "an iterator class whose position lies inside the element",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

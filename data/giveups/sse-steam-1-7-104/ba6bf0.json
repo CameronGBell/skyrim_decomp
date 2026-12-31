@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba6bf0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two forms: plain new, then a class on the shared counted base with a sized allocation"
+      ],
+      "still_differs": "another stack frame; about 56% of the instructions",
+      "suspected_cause": "the cast collector and the hit are not known",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb8750 BSLimbIKModifier::BSLimbIKModifier
 // CI hash: 0xbb8750 ??0BSLimbIKModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSLimbIKModifier_bb8750.h"
 
 // Sets a new object to its starting values.

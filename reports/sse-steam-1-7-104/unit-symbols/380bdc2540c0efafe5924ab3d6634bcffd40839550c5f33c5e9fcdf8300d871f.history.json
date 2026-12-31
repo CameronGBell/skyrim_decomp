@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/380bdc2540c0efafe5924ab3d6634bcffd40839550c5f33c5e9fcdf8300d871f.json",
+  "versions": [
+    {
+      "sha256": "380bdc2540c0efafe5924ab3d6634bcffd40839550c5f33c5e9fcdf8300d871f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function3af760@CreatureSounds@@QEAAPEAVTESSound@@AEBVBSFixedString@@@Z",
+        "_Init_thread_epoch",
+        "?g_unk31e0410@Obj174b860@@2VBSFixedString@@A",
+        "?g_unk31e0418@Obj174b830@@2VBSFixedString@@A",
+        "?g_unk31e0420@Obj174b810@@2VBSFixedString@@A",
+        "?g_unk31e0428@Obj174b850@@2VBSFixedString@@A",
+        "?g_unk31e0430@Obj174b840@@2VBSFixedString@@A",
+        "?g_unk31e0438@Obj174b880@@2VBSFixedString@@A",
+        "?g_unk31e0440@Obj174b870@@2VBSFixedString@@A",
+        "?g_unk31e0448@Obj174b820@@2VBSFixedString@@A",
+        "?$TSS0@?1??GetSharedGenerator@@YAAEAVGenerator_ce4400@@XZ@4HA",
+        "?generator@?1??GetSharedGenerator@@YAAEAVGenerator_ce4400@@XZ@4V2@A",
+        "?Functionce44e0@Generator_ce4400@@QEAAII@Z",
+        "_Init_thread_header",
+        "??0Generator_ce4400@@QEAA@XZ",
+        "??__Fgenerator@?1??GetSharedGenerator@@YAAEAVGenerator_ce4400@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

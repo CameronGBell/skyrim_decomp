@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf5ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other forms of the curve"
+      ],
+      "still_differs": "the target keeps one more value",
+      "suspected_cause": "the curve helper",
+      "best_similarity": 57.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

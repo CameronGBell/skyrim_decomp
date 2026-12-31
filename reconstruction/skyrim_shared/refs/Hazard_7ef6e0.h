@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the class split follows the CrashLogger PDB type of Hazard and the vtable stores the listing shows.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Hazard, Hazard::dtor_deleting, TESObjectREFR, TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: CRASHLOGGER_PDB(59818@2026.10.24) OBSERVED; subobject offsets 0x20, 0x30 and 0x38 read from the listing
+// BSHandleRefObject, BSTEventSink: CRASHLOGGER_PDB(59818@2026.10.24) OBSERVED; subobject offsets 0x20, 0x30 and 0x38 read from the listing
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // NiPointer, NiRefObject, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // memberA0, ptrC8: GUESS(low) OBSERVED; member offsets 0xa0 and 0xc8 and the 0xe0 allocation size read from the listing
 // unk40, unk58, unkA8, unkD0, gap0C: GUESS(low)
@@ -10,6 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 // Partial stand-in, open R1 work: this unit declares only what the destructor touches; other units declare other parts.
 class TESForm
@@ -40,12 +42,6 @@ public:
 };
 static_assert(sizeof(BSTEventSink) == 0x8, "sink base size");
 
-// Partial stand-in, open R1 work: the animation graph holder at 0x38 of the object.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8, "holder base size");
 
 // Partial stand-in, open R1 work: the counted object the pointer at 0xc8 owns.

@@ -1,8 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// BSLight, Function1577940: GUESS(low)
-// TargetList, EntryView, HolderView, ItemView, vtable, count, items, holder, unknown70,
-// unknown18, unknown38: GUESS(low); offsets read from the listing.
+// BSLight, Function1577940, sub_1568260, sub_1568CC0, a_list, a_target, a_owner, a_field, a_entry, a_arg, TargetListVTable, leadingSlots, ItemViewVTable, HolderView, unknown00, unknown70, EntryView, holder, TargetList, vtable, unknown08, items, unknown120, count, ItemView, unknown38, unknown18: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,9 +11,8 @@ class TargetList;
 class EntryView;
 class ItemView;
 
-// The two vtable slots this function calls: 0x38 on the list and 0x18 on an entry. Stand-in
-// tables read from the listing; only the slot offsets, the argument registers and the return
-// types matter.
+// Stand-in tables for the one virtual call made on a list and the one made on an item of the list; the
+// other slots are not declared.
 class TargetListVTable
 {
 public:
@@ -63,6 +60,10 @@ class ItemView
 public:
     const ItemViewVTable* vtable;  // 00
 };
+
+// Functions this unit calls and does not define.
+void sub_1568260(void* a_target, BSLight* a_owner);
+void sub_1568CC0(void* a_field, EntryView* a_entry, void* a_arg);
 
 class BSLight
 {

@@ -7,6 +7,7 @@
 // a_crc, a_data: GUESS(low)
 // CombatCreatorTableBase855090, CombatCreatorTable855090, CombatCreators855090, CreatorEntry, key, value, next, unk00, capacity, freeCount, freeCursor, sentinel, storage, entries, table, singleton, GetSingleton, Find, Create, a_key, a_type, hash, entry, creator, object, kEntryCount, g_sentinel20b96b0: STANDIN GUESS(low); the run-time type information calls the manager of these creators BSTCreateFactoryManager with 256 entries, see bssystem/AutoRegisterFactory.h
 // SavedCombatObjects855090, SavedCombatObjects855090::Get, SavedCombatObjects855090::Find, SavedCombatObjects855090::Add, a_id, a_object, g_savedCombatObjects_tls_0x698, kFirstTimeBit, id, type: STANDIN GUESS(low)
+// SavedCombatObjectTable855450, ObjectEntry, CombatObjectPtr855450, objects, object, a_other, added, old, unk18: STANDIN GUESS(low); the shared NiPointer assigns in another order
 #pragma once
 
 #include <cstddef>
@@ -117,6 +118,84 @@ static_assert(sizeof(CombatCreators855090) == 0x1828, "CombatCreators855090 size
 
 class SavedCombatObjects855090;
 
+// Keeps a combat object alive.
+class CombatObjectPtr855450
+{
+public:
+    // Holds nothing.
+    CombatObjectPtr855450() : object(nullptr) {}
+
+    // Gives back the object.
+    ~CombatObjectPtr855450()
+    {
+        if (object) {
+            object->DecRefCount();
+        }
+    }
+
+    // Shares the object another pointer holds, then gives back the one held before.
+    CombatObjectPtr855450& operator=(const CombatObjectPtr855450& a_other)
+    {
+        if (object != a_other.object) {
+            CombatObject* const added = a_other.object;
+            if (added) {
+                added->IncRefCount();
+            }
+            CombatObject* const old = object;
+            object = added;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    CombatObject* object;  // 00
+};
+
+// The combat objects by the number the save gives them: a chained table like that of the creators, whose entries keep the objects alive.
+class SavedCombatObjectTable855450
+{
+public:
+    // An entry in use has a next entry; the last one of a chain points at the sentinel.
+    struct ObjectEntry
+    {
+        std::uint32_t           key;    // 00
+        CombatObjectPtr855450   value;  // 08
+        ObjectEntry*            next;   // 10
+    };
+    static_assert(sizeof(ObjectEntry) == 0x18, "ObjectEntry size");
+
+    // Finds the object of a number; false and a_object unchanged when there is none.
+    bool Find(const std::uint32_t& a_key, CombatObjectPtr855450& a_object) const
+    {
+        std::uint32_t hash;
+        CRC32Calculator::SizeOf32(hash, a_key);
+        if (entries) {
+            const ObjectEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry->next) {
+                do {
+                    if (entry->key == a_key) {
+                        a_object = entry->value;
+                        return true;
+                    }
+                    entry = entry->next;
+                } while (entry != sentinel);
+            }
+        }
+        return false;
+    }
+
+    std::uint32_t      unk00;       // 00
+    std::uint32_t      capacity;    // 04
+    std::uint32_t      freeCount;   // 08
+    std::uint32_t      freeCursor;  // 0C
+    const ObjectEntry* sentinel;    // 10
+    std::uint64_t      unk18;       // 18
+    ObjectEntry*       entries;     // 20
+};
+static_assert(offsetof(SavedCombatObjectTable855450, entries) == 0x20, "SavedCombatObjectTable855450::entries offset");
+
 // The objects of the save that this thread works on.
 extern __declspec(thread) SavedCombatObjects855090* g_savedCombatObjects_tls_0x698;
 
@@ -127,9 +206,13 @@ public:
     // The objects of the running thread.
     static SavedCombatObjects855090* Get() { return g_savedCombatObjects_tls_0x698; }
 
-    CombatObject* Find(std::uint32_t a_id);                         // compared callee: 0x855450
+    CombatObject* Find(std::uint32_t a_id);                         // compared: 0x855450
     void          Add(std::uint32_t a_id, CombatObject* a_object);  // compared callee: 0x855790
+
+    std::uint64_t                unk00;    // 00
+    SavedCombatObjectTable855450 objects;  // 08
 };
+static_assert(offsetof(SavedCombatObjects855090, objects) == 0x8, "SavedCombatObjects855090::objects offset");
 
 // Set in the number of an object whose class and contents follow.
 constexpr std::uint32_t kFirstTimeBit = 1;

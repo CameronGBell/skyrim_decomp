@@ -12,13 +12,7 @@ std::int32_t Function443200(std::int32_t a_target)
     const Table_443200* const tbl = g_table_443200;
     std::int32_t found = -1;
     for (std::uint32_t i = 0u; i < 0xA4u && found == -1; ++i) {
-        std::int32_t val = -1;
-        if (i <= 0xA3u) {
-            const Entry_443200* const entry = tbl->entries_08[static_cast<std::int32_t>(i)];
-            if (entry != nullptr) {
-                val = entry->value_110;
-            }
-        }
+        const auto val = tbl->ValueAt(i);
         if (val == a_target) {
             found = static_cast<std::int32_t>(i);
         }

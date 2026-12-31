@@ -6,6 +6,7 @@
 // 0x10df200 bhkCharacterRigidBody::Unk_2F
 // CI hash: 0x10df200 ?Unk_2F@bhkCharacterRigidBody@@UEAAPEAUbhkCinfo@@AEA_N@Z
 // kCharacterMemoryContext, kScrapAlignment, context, missing, storage, info: GUESS(low)
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "bhkCharacterRigidBody_10df200.h"
 
 #include "../bscore/AutoMemContext.h"

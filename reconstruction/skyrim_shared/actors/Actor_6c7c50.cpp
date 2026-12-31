@@ -13,7 +13,7 @@ void Actor::SetNoBleedoutRecovery(bool noRecovery)
     } else {
         boolFlags &= ~0x20u;
     }
-    if (wasSet && !noRecovery && !Function6c7c50Check()) {
+    if (wasSet && !noRecovery && !IsInCombat()) {
         Function6d1f40();
     }
 }

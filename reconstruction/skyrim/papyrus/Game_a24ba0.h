@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Game::GetGameSettingInt, GameSettingCollection, GameSettingCollection::GetSingleton, GameSettingCollection::GetSetting, Setting::DataType: CRASHLOGGER_PDB(59818@2026.10.24); GetSetting is the name the merged unit bsmain/GameSettingCollection_36d960.h uses
 // Setting, Setting::Type, Setting::Type::kSignedInteger, Setting::Data, Setting::Data::i, Setting::data, Setting::name, a_name, Severity, Severity::kError, StaticFunctionTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the stored pointer is declared
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // Function118990: GUESS(low); the free-function name most merged units use for this formatter
 // VM::Slot00, VM::Slot01, kFormat19a19d0, kFormat19a19f0, kText1843680, a_vm, a_stackId, a_tag, a_str, a_stackID, a_severity, a_buffer, a_size, a_format, a_setting, settingName, setting, result, text: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 struct StaticFunctionTag;
 
@@ -27,11 +28,6 @@ public:
     virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
 };
 
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class Setting

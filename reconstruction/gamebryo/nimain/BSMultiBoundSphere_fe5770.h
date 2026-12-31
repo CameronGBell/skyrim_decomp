@@ -1,20 +1,14 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, NiPlane, NiFrustumPlanes, BSMultiBoundSphere: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, BSMultiBoundSphere::WithinFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPlane, NiFrustumPlanes, BSMultiBoundSphere: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundSphere::WithinFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPlane::normal, NiPlane::constant, NiFrustumPlanes::planes, NiFrustumPlanes::activePlanes, BSMultiBoundSphere::unk00, BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "NiPoint3_2dfa60.h"
 
 struct NiPlane
 {

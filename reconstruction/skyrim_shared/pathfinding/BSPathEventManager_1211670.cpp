@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers). See BSPathEventManager_1211670.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1211670 BSPathEventManager::BSPathEventManager

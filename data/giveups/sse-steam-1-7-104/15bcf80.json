@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15bcf80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "std::strcmp with the text as a literal matches, but the code uses the text only by its address, so the literal policy does not allow it",
+        "declared arrays with and without a size, a declared pointer, swapped arguments, a small inline helper",
+        "a declared comparison function; the string is read again after the call"
+      ],
+      "still_differs": "with a declared text, the inlined comparison loop in place of the call",
+      "suspected_cause": "the compiler calls strcmp when it sees the text and writes the loop when the text is only declared",
+      "best_similarity": 100.0,
+      "similarity_basis": "official compare with the literal; about 70 with a declared text",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

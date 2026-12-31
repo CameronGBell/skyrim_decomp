@@ -4,6 +4,8 @@
 // Journal_QuestsTab, JournalTab: EXE_RTTI
 // JournalTab::view, Journal_QuestsTab::unk18, Journal_QuestsTab::unk30, Journal_QuestsTab::Accept, CallbackProcessor, a_cbReg: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function99a1a0: GUESS(low)
+// FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Journal_QuestsTab::RequestQuestsData, Journal_QuestsTab::RequestObjectivesData, Journal_QuestsTab::ToggleQuestActiveStatus, Journal_QuestsTab::ShowTargetOnMap, Journal_QuestsTab::ToggleShowMiscObjectives: GUESS(low); named after the text each callback is registered under
 #pragma once
 
 #include <cstddef>
@@ -25,6 +27,8 @@ static_assert(sizeof(JournalTab) == 0x18, "JournalTab size");
 // guess: tells whether a gamepad is in use.
 bool Function99a1a0();  // callee at 0x99a1a0, declared only
 
+class FxDelegateArgs;
+
 // The journal page that lists the quests.
 class Journal_QuestsTab : public JournalTab
 {
@@ -32,7 +36,13 @@ public:
     Journal_QuestsTab();  // compared: 0x9a1450
     ~Journal_QuestsTab() override;
 
-    void Accept(CallbackProcessor* a_cbReg) override;  // 01
+    void Accept(CallbackProcessor* a_cbReg) override;  // 01, compared: 0x9a1540
+
+    static void RequestQuestsData(const FxDelegateArgs& a_params);  // callee at 0x9a16f0
+    static void RequestObjectivesData(const FxDelegateArgs& a_params);  // callee at 0x9a1e00
+    static void ToggleQuestActiveStatus(const FxDelegateArgs& a_params);  // callee at 0x9a2760
+    static void ShowTargetOnMap(const FxDelegateArgs& a_params);  // callee at 0x9a2d60
+    static void ToggleShowMiscObjectives(const FxDelegateArgs& a_params);  // callee at 0x9a2910
 
     GFxValue unk18;  // 18
     bool unk30;      // 30

@@ -8,46 +8,7 @@
 #pragma once
 
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    // 00
-    const char* poolEntry;
-};
-
-class InputEvent
-{
-public:
-    // Empty, so only the vtable store of this class remains once it is inlined.
-    virtual ~InputEvent() {}
-
-    // 08
-    std::uint32_t unk08;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    InputEvent* unk10;
-};
-static_assert(0x18 == sizeof(InputEvent), "the input event base spans 0x18 bytes");
-
-// The event classes declare no destructor: the generated one destroys the strings and then
-// runs the base cleanup, without a vtable store of its own.
-class IDEvent : public InputEvent
-{
-public:
-    IDEvent();
-
-    // 18
-    BSFixedString userEvent;
-    // 20
-    std::uint32_t unk20;
-    // 24
-    std::uint32_t unk24;
-};
-static_assert(0x28 == sizeof(IDEvent), "an id event spans 0x28 bytes");
+#include "IDEvent_7b1a90.h"
 
 class MotionGestureEvent : public IDEvent
 {

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa676d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "plain fixed strings and the event name class without its guard: 596 bytes",
+        "the event name class of the merged script units with its guard for a missing text: equal bytes, but the guard can never hold here"
+      ],
+      "still_differs": "three single-byte places, one right after each of the three static strings, where an exception state ends",
+      "suspected_cause": "a call that can throw follows the string inside the constructor of the event name; the form in the merged units has a guard that can never hold",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

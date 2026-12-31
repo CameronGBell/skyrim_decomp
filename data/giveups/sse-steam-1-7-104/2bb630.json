@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2bb630",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the first owner lookup as a call and the second one inlined",
+        "both through one inline helper"
+      ],
+      "still_differs": "the target calls the lookup of the owner once and has it inlined the second time; the draft is 8 bytes longer",
+      "suspected_cause": "the inlining limit of the function, reached at another point",
+      "best_similarity": 39.76,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a distinct actor local, reusing the reference owner, and falling back to the base actor after the owner check."
+      ],
+      "still_differs": "The two owner queries have the right call boundaries. The actor and owner pointers and the boolean result still use different registers.",
+      "suspected_cause": "Keep the reference owner when it is an NPC. Otherwise check the non-null owner against the cell owner before falling back to the base actor.",
+      "best_similarity": 75.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

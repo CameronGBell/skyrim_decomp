@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Str_1c55b0, Elem_1c55b0, Arr_1c55b0, Visitor_1c55b0, Mgr_1c55b0, g_mgr21a36f8, Check1_1cc700, Check2_1cc6b0, IsEmpty_159a260, CheckMgr_a69260, Function1c55b0, unk00, name58, data00, unk08, count10, found00: GUESS(low)
+// length08: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,7 +12,8 @@ struct Mgr_1c55b0;
 
 struct Str_1c55b0
 {
-    std::uint8_t unk00[0x8];
+    const char* data00;
+    std::uint16_t length08;
 };
 
 struct Elem_1c55b0

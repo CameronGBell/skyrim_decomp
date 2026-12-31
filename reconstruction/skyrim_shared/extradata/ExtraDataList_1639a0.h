@@ -2,32 +2,15 @@
 // Code origin: original reconstruction; reduced declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList, _extraData, _lock, BaseExtraList, PresenceBitfield, bits, data, presence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, LockForRead, UnlockForRead, _writerThread: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // HasAlias: SYMBOLS(tesv-2013-map); candidate name for the FromAlias presence query
-// table, lock: GUESS(low); minimal layout and scoped lock handle
+// table: GUESS(low); minimal layout
 // 0x1639a0 ExtraDataList::HasAlias
 #pragma once
 #include <cstdint>
 #include <cstddef>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-    std::uint32_t _writerThread;
-    std::uint32_t _lock;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& value) : lock(&value) { lock->LockForRead(); }
-    ~BSReadLockGuard() { if (lock) lock->UnlockForRead(); }
-private:
-    BSReadWriteLock* lock;
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 class BaseExtraList
 {

@@ -8,7 +8,9 @@
 // Script3860e0, SCRIPT_FUNCTION3860e0, SCRIPT_OUTPUT, SCRIPT_OUTPUT::Reference, ScriptRunner::m_hasError, dataSize, name, unk00, unk20, unk2C: GUESS(low) STANDIN
 // Script3860e0::IsCompiled, Script3860e0::ReadShort, kCompiledBit, g_currentLine31e0154, g_text1844e20, g_text1844e70: GUESS(low) STANDIN
 // a_script, a_index, a_locals, a_opcode, a_format, a_expression, a_owner, a_lineSize, a_offset, a_skipLines, a_currentLine, a_endian, a_actionInit: GUESS(low) STANDIN
+// ScriptRunner::GetNextLine: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESObjectREFR: declared in the included header
+// ScriptRunner::EndianNextLine: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in bsscript/ScriptRunner_386c70.cpp
 #pragma once
 
 #include <cstddef>
@@ -97,6 +99,12 @@ public:
     // An unknown object or a line that cannot be evaluated ends the walk and leaves the script without data.
     void Endian(Script3860e0* a_script);
 
+    // Reads the head of the next line: its code, the object it is called on and the size of the data that follow.
+    bool GetNextLine(Script3860e0* a_script, SCRIPT_OUTPUT& a_expression, std::uint32_t& a_offset, std::int32_t& a_lineSize,
+                     TESObjectREFR** a_owner, bool a_skip);  // compared: 0x386af0
+    // As GetNextLine for a script whose byte order is being changed: the object is always looked up.
+    bool EndianNextLine(Script3860e0* a_script, SCRIPT_OUTPUT& a_expression, std::uint32_t& a_offset, std::int32_t& a_lineSize,
+                        TESObjectREFR** a_owner);  // compared: 0x386c70
     void ScriptError(Script3860e0* a_script, const char* a_format, ...);  // callee at 0x386df0
     bool EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expression, TESObjectREFR* a_owner, std::int32_t& a_lineSize,
                       std::uint32_t a_offset, std::uint32_t& a_skipLines, std::uint32_t a_currentLine, bool a_endian,

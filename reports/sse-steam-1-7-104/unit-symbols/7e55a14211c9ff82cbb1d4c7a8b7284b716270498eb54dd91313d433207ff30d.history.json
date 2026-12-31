@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e55a14211c9ff82cbb1d4c7a8b7284b716270498eb54dd91313d433207ff30d.json",
+  "versions": [
+    {
+      "sha256": "7e55a14211c9ff82cbb1d4c7a8b7284b716270498eb54dd91313d433207ff30d",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functionadb300@Objadb300@@QEAAXPEAVhkbCharacter@@AEBVhkbEventQueue@@_N@Z",
+        "??0?$hkQueue@VhkbEvent@@@@QEAA@XZ",
+        "?Functionafdba0@hkbEventQueue@@QEAAXAEBV1@@Z",
+        "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z",
+        "??1?$hkQueue@VhkbEvent@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

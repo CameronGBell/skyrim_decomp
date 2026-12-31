@@ -1,11 +1,14 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; bscore/BSTSmartPointer.h, bssystem/UIntMap12035d0_12035d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex.
+// Code origin: adapted from the sibling decompilation; adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1202e40 BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex
 // CI hash: 0x1202e40 ?GetNavMeshAndTriangleForIndex@BSPathingLOSMap_1202e40@@QEBA_NIAEAV?$BSTSmartPointer@VBSNavmesh_1202e40@@@@AEAG@Z
+// 0x1202f50 BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle
+// CI hash: 0x1202f50 ?GetUnseenNavMeshAndTriangle@BSPathingLOSMap_1202e40@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh_1202e40@@@@AEAG@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:633
-// Adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, from src/f4staging/f4blk_142510000_f_o2.cpp (0x14251fb30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:873
+// Adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle, from src/f4staging/f4blk_142510000_f_o2.cpp (0x14251fb30 and 0x14251fc60) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSPathingLOSMap_1202e40.h"
 
 // Finds the navmesh and triangle that the running index falls in; false when there are no navmeshes or one has no offset.
@@ -43,4 +46,19 @@ bool BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex(std::uint32_t uiInde
         }
     }
     return true;
+}
+
+// Finds the navmesh and triangle of the first unseen running index that has one; false when there is none.
+bool BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh_1202e40>& spNavmesh, std::uint16_t& rusTri) const
+{
+    // Without navmeshes no index has a triangle, so the walk over all of them is saved.
+    if (navmeshCount == 0) {
+        return false;
+    }
+    for (std::uint32_t uiIndex = 0; uiIndex < visibilityCount; ++uiIndex) {
+        if (visibility[uiIndex] <= 0 && GetNavMeshAndTriangleForIndex(uiIndex, spNavmesh, rusTri)) {
+            return true;
+        }
+    }
+    return false;
 }

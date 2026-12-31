@@ -17,6 +17,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Checked the lookup result before converting it to an actor and retaining it for the controller visit. This gave the best alignment at 208 bytes.",
+        "An explicit actor type test and cast produced the expected 196 bytes but only 105 aligned bytes. A visitor lambda shortened the function to 180 bytes."
+      ],
+      "still_differs": "The controller and the address used to count its references still occupy different registers even in the equal-length version.",
+      "suspected_cause": "The ownership boundary between form lookup and the controller callback may change the lifetimes of the two pointers.",
+      "best_similarity": 56.12,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/787fd0.cpp"
+      }
     }
   ]
 }

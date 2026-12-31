@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee1d60",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "11 forms of the shared pointer",
+        "6 more of the release",
+        "8 spellings of the loop",
+        "one merged header"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The smart pointer destructor must write its release out by hand although the class has a helper for it",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "ternary, if/else, reused loop variable and reversed test for the index-or-invalid select"
+      ],
+      "still_differs": "the image keeps a branchy select before the invalid-index test ahead of the virtual call; ours folds it; one register in the index copy",
+      "suspected_cause": "the original select shape; also needs the NiPointer and child array changes of 0xee1f20",
+      "best_similarity": 94.4,
+      "similarity_basis": "335 of 355 bytes",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

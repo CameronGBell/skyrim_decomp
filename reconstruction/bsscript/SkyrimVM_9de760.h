@@ -3,28 +3,18 @@
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESResetEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, TESForm, formType, BSFixedString, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1, ResetAllBoundObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESResetEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, TESForm, formType, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1, ResetAllBoundObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ZeroFunctionArguments: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations: GUESS(low)
 // ScriptEventName, ReportMissingEventName: GUESS(low)
 // TESForm::SkipsReset: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    BSFixedString& operator=(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
 
 void ReportMissingEventName();
 

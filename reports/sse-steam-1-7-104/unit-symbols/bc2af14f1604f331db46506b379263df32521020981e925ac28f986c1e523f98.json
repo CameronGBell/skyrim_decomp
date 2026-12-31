@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?QueryMovementInterface7d7720@Character@@QEAAPEAVMovementInterface7d7720@@XZ": {
+      "rva": 8222496,
+      "size": 134
+    },
+    "?g_movementInterfaceId324f0b0@@3UMovementInterfaceId7d7720@@A": {
+      "rva": 52752560,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VMovementControllerNPC@@@@QEAA@XZ": {
+      "rva": 3685184,
+      "size": null
+    },
+    "?QMovementControllerNPC@Actor@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@@@XZ": {
+      "rva": 6967728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryMovementInterface7d7720@Character@@QEAAPEAVMovementInterface7d7720@@XZ",
+        "rva": "0x7d7720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movementInterfaceId324f0b0@@3UMovementInterfaceId7d7720@@A",
+        "rva": "0x324f0b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VMovementControllerNPC@@@@QEAA@XZ",
+        "rva": "0x383b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QMovementControllerNPC@Actor@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@@@XZ",
+        "rva": "0x6a51b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

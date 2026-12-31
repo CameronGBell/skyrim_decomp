@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1376e60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Specialized the constructor and callback for the second request using the same loop as the first."
+      ],
+      "still_differs": "The loop tests are duplicated as in the related request.",
+      "suspected_cause": "The two request specializations appear to share the same loop structure.",
+      "best_similarity": 71.4,
+      "similarity_basis": "312 of 437 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "index loops, accessors, a member pointer helper, size options"
+      ],
+      "still_differs": "the four loops test only at their head in the original; 535 against 437 bytes",
+      "suspected_cause": "the loop form",
+      "best_similarity": 39.13,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

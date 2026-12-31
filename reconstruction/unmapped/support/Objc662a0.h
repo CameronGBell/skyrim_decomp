@@ -1,10 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objc662a0, Functionc662a0: GUESS(low) STANDIN; original owner is unknown
+// Objc662a0, DoNothing: GUESS(low) STANDIN; original owner is unknown
 #pragma once
 class Objc662a0
 {
 public:
-    void Functionc662a0();
+    void DoNothing();
 };

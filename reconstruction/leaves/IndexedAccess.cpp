@@ -53,7 +53,7 @@
 // CI hash: 0xb403b0 ?ReadObject_b403b0@IndexedAccess@@SAPEAXPEBU?$Storage@UItem@IndexData@@$0BA@@IndexData@@H@Z
 // CI hash: 0xbfc670 ?FollowingSlot_bfc670@IndexedAccess@@SAPEAUSlot@IndexData@@PEBU?$Storage@USlot@IndexData@@$0DA@@3@H@Z
 // CI hash: 0xbfcec0 ?ReadShort_bfcec0@IndexedAccess@@SAHPEBU?$Storage@F$0CA@@IndexData@@H@Z
-// CI hash: 0xc25a90 ?InlineRecord_c25a90@IndexedAccess@@SAPEAU?$Element@$0DA@@IndexData@@PEAU?$InlineStorage@U?$Element@$0DA@@IndexData@@$0CA@@3@H@Z
+// CI hash: 0xc25a90 ?InlineRecord_c25a90@IndexedAccess@@SAPEAY0DA@EPEAU?$InlineStorage@$$BY0DA@E$0CA@@IndexData@@H@Z
 // CI hash: 0xc5f7d0 ?ReadByte_c5f7d0@IndexedAccess@@SAIPEBU?$Storage@E$0BA@@IndexData@@H@Z
 // CI hash: 0xc5fba0 ?RowAt_c5fba0@IndexedAccess@@SAPEAIPEBURows@IndexData@@H@Z
 // CI hash: 0xc60e20 ?ReadLinked_c60e20@IndexedAccess@@SAPEAXPEBUCollection@IndexData@@H@Z
@@ -71,15 +71,15 @@
 // CI hash: 0x1084770 ?ReadKeyValue_1084770@IndexedAccess@@SAIPEBU?$Storage@USlot@IndexData@@$0JA@@IndexData@@I@Z
 // CI hash: 0x10f3b80 ?ReadInlinePointer_10f3b80@IndexedAccess@@SAPEAXPEBXPEBU?$InlineStorage@PEAX$0BA@@IndexData@@H@Z
 // CI hash: 0x1128360 ?WriteTag_1128360@IndexedAccess@@SAXPEAU?$Storage@USlot@IndexData@@$0EA@@IndexData@@HG@Z
-// CI hash: 0x1135e20 ?RecordAt_1135e20@IndexedAccess@@SAPEAU?$Element@$0CA@@IndexData@@PEBU?$Array@U?$Element@$0CA@@IndexData@@@3@G@Z
-// CI hash: 0x1135e40 ?RecordAt_1135e40@IndexedAccess@@SAPEAU?$Element@$0CA@@IndexData@@PEBU?$Array@U?$Element@$0CA@@IndexData@@@3@H@Z
-// CI hash: 0x1135e60 ?RecordAt_1135e60@IndexedAccess@@SAPEAU?$Element@$0DA@@IndexData@@PEBU?$Array@U?$Element@$0DA@@IndexData@@@3@G@Z
-// CI hash: 0x1135e80 ?RecordAt_1135e80@IndexedAccess@@SAPEAU?$Element@$0DA@@IndexData@@PEBU?$Array@U?$Element@$0DA@@IndexData@@@3@H@Z
+// CI hash: 0x1135e20 ?RecordAt_1135e20@IndexedAccess@@SAPEAY0CA@EPEBU?$Array@$$BY0CA@E@IndexData@@G@Z
+// CI hash: 0x1135e40 ?RecordAt_1135e40@IndexedAccess@@SAPEAY0CA@EPEBU?$Array@$$BY0CA@E@IndexData@@H@Z
+// CI hash: 0x1135e60 ?RecordAt_1135e60@IndexedAccess@@SAPEAY0DA@EPEBU?$Array@$$BY0DA@E@IndexData@@G@Z
+// CI hash: 0x1135e80 ?RecordAt_1135e80@IndexedAccess@@SAPEAY0DA@EPEBU?$Array@$$BY0DA@E@IndexData@@H@Z
 // CI hash: 0x1160e90 ?ReadIndirect_1160e90@IndexOwner@@QEBAPEAXH@Z
 // CI hash: 0x1178c60 ?Accumulate_1178c60@IndexedAccess@@SAXPEAUCounters@IndexData@@HH@Z
 // CI hash: 0x1178f90 ?ReadCounter_1178f90@IndexedAccess@@SAHPEBUCounters@IndexData@@H@Z
 // CI hash: 0x117a110 ?WriteCounter_117a110@IndexedAccess@@SAXPEAUCounters@IndexData@@HH@Z
-// CI hash: 0x1384da0 ?LargeRecordAt_1384da0@IndexedAccess@@SAPEAU?$Element@$0EEI@@IndexData@@PEAU23@H@Z
+// CI hash: 0x1384da0 ?LargeRecordAt_1384da0@IndexedAccess@@SAPEAY0EEI@EPEAY0EEI@EH@Z
 #include "IndexedAccess.h"
 
 using namespace IndexData;

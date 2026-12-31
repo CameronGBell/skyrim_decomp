@@ -3,20 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, bhkCollisionObject, bhkRigidBody, bhkShape, hkpRigidBody, hkpShape, hkpCapsuleShape: EXE_RTTI
 // NiAVObject::LookupBoneNodeByName, bhkCollisionObject::GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, NiPoint3, hkVector4, hkTransform, hkpCdBody, hkpCollidable, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCollisionObject, GetTransform, GetShape, referencedObject, collidable, shape, userData, type, radius, vertexA, vertexB, rotation, translation, x, y, z, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, hkVector4, hkTransform, hkpCdBody, hkpCollidable, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCollisionObject, GetTransform, GetShape, referencedObject, collidable, shape, userData, type, radius, vertexA, vertexB, rotation, translation, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneCapsule6bd990, SetTransformedPositionaa71c0, GetCollidable, GetX, GetY, GetZ, kCapsuleShapeType, kHavokToSkyrim, xyzw, Slot01..Slot39, gap00, gap08, gap10, gap1C, gap24, searchChildren: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class BSFixedString
-{
-public:
-    const char* _data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiPoint3
 {

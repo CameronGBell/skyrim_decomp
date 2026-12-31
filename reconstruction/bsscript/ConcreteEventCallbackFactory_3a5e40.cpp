@@ -1,9 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3a5e40 REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::Slot01
+// CI hash: 0x3a5e40 ?Slot01@?$ConcreteEventCallbackFactory@VSceneResultsCallBack@@@REFREventCallbacks@@UEAAXAEAV?$BSTSmartPointer@VIEventCallback@REFREventCallbacks@@@@@Z
 // 0x3acca0 REFREventCallbacks::ConcreteEventCallbackFactory<SceneActionResultsCallBack>::Slot01
+// CI hash: 0x3acca0 ?Slot01@?$ConcreteEventCallbackFactory@VSceneActionResultsCallBack@@@REFREventCallbacks@@UEAAXAEAV?$BSTSmartPointer@VIEventCallback@REFREventCallbacks@@@@@Z
 // 0x3ad9a0 REFREventCallbacks::ConcreteEventCallbackFactory<ScenePhaseResultsCallBack>::Slot01
+// CI hash: 0x3ad9a0 ?Slot01@?$ConcreteEventCallbackFactory@VScenePhaseResultsCallBack@@@REFREventCallbacks@@UEAAXAEAV?$BSTSmartPointer@VIEventCallback@REFREventCallbacks@@@@@Z
 // Adapted bodies: none
 #include "ConcreteEventCallbackFactory_3a5e40.h"
 

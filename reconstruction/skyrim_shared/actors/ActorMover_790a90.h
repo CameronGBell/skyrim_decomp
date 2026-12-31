@@ -3,10 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h, for MovementControllerNPC::Release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// ActorMover, Actor, MovementControllerNPC: EXE_RTTI
+// ActorMover, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorMover::Function790a90, Actor::CurrentMovementController, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementValueSource3350908, MovementValueSource3350908::Query01, MovementInterfaceKey, g_movementInterfaceKey3350908, controller, UnkNN, unk*: GUESS(low)
+// ActorMover::Function790a90, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementValueSource3350908, MovementValueSource3350908::Query01, MovementInterfaceKey, g_movementInterfaceKey3350908, controller, UnkNN, unk*: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::QMovementControllerNPC: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstdint>
 #include <intrin.h>
@@ -71,12 +75,6 @@ public:
 
     // 00
     T* _ptr;
-};
-
-class Actor
-{
-public:
-    const BSTSmartPointer<MovementControllerNPC>& CurrentMovementController() const;
 };
 
 class ActorMover

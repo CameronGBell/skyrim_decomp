@@ -2,16 +2,17 @@
 // Code origin: written from the pinned image listing; the statement structure follows the merged unit of 0x1622d0 (reconstruction/skyrim_shared/extradata/ExtraDataList_1622d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraSayToTopicInfo: EXE_RTTI
-// TESTopic, BGSDialogueBranch, DialogueItem, BSSoundHandle, soundID, assumeSuccess, state, ExtraSayToTopicInfo::topic, ExtraSayToTopicInfo::voicePaused, ExtraSayToTopicInfo::subtitleSpeechDelay, ExtraSayToTopicInfo::exclusiveBranch, ExtraSayToTopicInfo::sound, ExtraSayToTopicInfo::item, kSayTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTopic, BGSDialogueBranch, DialogueItem, ExtraSayToTopicInfo::topic, ExtraSayToTopicInfo::voicePaused, ExtraSayToTopicInfo::subtitleSpeechDelay, ExtraSayToTopicInfo::exclusiveBranch, ExtraSayToTopicInfo::sound, ExtraSayToTopicInfo::item, kSayTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // ExtraSayToTopicInfo::SetTopic: SYMBOLS(tesv-2013-map)
 // Function16df80, Function16df10, ExtraSayToTopicInfo::ExtraSayToTopicInfo, a_topic: GUESS(low)
 // ExtraDataList_16df80: GUESS(low) STANDIN; a view of the merged ExtraDataList
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
 #include "ExtraDataList_1693e0.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 // The kind the list files this record under.
 constexpr ExtraDataType kSayTopicInfo = static_cast<ExtraDataType>(0x71);
@@ -19,13 +20,6 @@ constexpr ExtraDataType kSayTopicInfo = static_cast<ExtraDataType>(0x71);
 class TESTopic;
 class BGSDialogueBranch;
 class DialogueItem;
-
-struct BSSoundHandle
-{
-    std::uint32_t soundID;        // 00
-    bool          assumeSuccess;  // 04
-    std::uint32_t state;          // 08
-};
 
 // The topic a reference was told to say.
 class ExtraSayToTopicInfo : public BSExtraData

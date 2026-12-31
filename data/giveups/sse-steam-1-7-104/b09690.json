@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb09690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the time stored in both paths, a second read of the member"
+      ],
+      "still_differs": "one value more is kept and the paths end apart",
+      "suspected_cause": "the helper for the blend",
+      "best_similarity": 52.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

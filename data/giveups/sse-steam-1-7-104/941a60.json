@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x941a60",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 56% of the instructions",
+      "suspected_cause": "the type that a callee takes is not known",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the loop over 32 slots with the table pointer inside it"
+      ],
+      "still_differs": "two registers are swapped and the new item is loaded late; 488 against 479 bytes, 13 lines",
+      "suspected_cause": "the append of the array",
+      "best_similarity": 62.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

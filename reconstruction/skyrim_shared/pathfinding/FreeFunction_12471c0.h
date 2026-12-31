@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_3_f2.cpp:51
 // Adapted bodies: the point access follows the cited sibling.
 // IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0, a_polygon, a_location: GUESS(low) STANDIN
-// PolygonPoints12471c0, a_index, Items, capacity, heap, local, unk00, points, count: GUESS(low) STANDIN
+// PolygonPoints12471c0, a_index, Items, capacity, heap, local, points, count: GUESS(low) STANDIN
+// boundsMin, boundsMax: GUESS(low); the corner points BoundsMin and BoundsMax of the merged skyrim_shared/pathfinding/ObstaclePolygon_12477d0.h
 #pragma once
 
 #include "skyrim_shared/pathfinding/BSNavmeshMath_11f89b0.h"
@@ -33,9 +34,10 @@ struct PolygonPoints12471c0
 
 struct NavmeshPolygon12471c0
 {
-    unsigned char        unk00[0x18];  // 00
-    PolygonPoints12471c0 points;       // 18
-    unsigned int         count;        // 98
+    NiPoint3             boundsMin;  // 00
+    NiPoint3             boundsMax;  // 0C
+    PolygonPoints12471c0 points;     // 18
+    unsigned int         count;      // 98
 };
 
 bool IsLeftOfClosestEdge12471c0(NavmeshPolygon12471c0* a_polygon, const NiPoint3& a_location);

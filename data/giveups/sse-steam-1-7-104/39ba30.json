@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39ba30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the append and of the branch, a visible body of 0x17ed00"
+      ],
+      "still_differs": "same length; one saved register, one order of two instructions, one more exception state around the release of the reference",
+      "suspected_cause": "a temporary reference that lives longer",
+      "best_similarity": 87.09,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

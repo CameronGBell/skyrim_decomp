@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10f0bb0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "four forms of the failure flag and the unused output vector"
+      ],
+      "still_differs": "the stack frame and the failure flag; about 19% of the instructions",
+      "suspected_cause": "real parameters or type of an unused output",
+      "best_similarity": 81.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

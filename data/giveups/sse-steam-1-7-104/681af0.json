@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x681af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other forms of the radius",
+        "process accessors and handle comparisons",
+        "helpers with other scopes"
+      ],
+      "still_differs": "same flow; the character and the allocation context are kept in other places",
+      "suspected_cause": "not known; the destination parameter also differs from the older symbol hint",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

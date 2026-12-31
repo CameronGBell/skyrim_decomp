@@ -36,7 +36,7 @@ inline bool StoreBlock( std::uint8_t* rows, const Image& image, std::size_t rowP
         && _StoreScanline( rows + rowPitch*3, rowPitch, format, &block[12], BLOCK_LEN );
 }
 
-// Decompresses a picture block by block and converts each block to the format of result.
+// Decompresses a block-compressed picture 4x4 pixels at a time into result, in result's format.
 HRESULT _DecompressBC( const Image& cImage, const Image& result )
 {
     if ( !cImage.pixels || !result.pixels )

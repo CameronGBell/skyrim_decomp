@@ -6,6 +6,7 @@
 // TESIdleForm::RemoveChildAtIndex, TESIdleForm::childIdles, TESIdleForm::parentIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm::previousIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm::GetChild, GetChildIndex, InsertChild, unknown20, index, result, a_index, a_after, a_child: GUESS(low)
+// TESIdleForm::CreateChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -25,6 +26,8 @@ public:
         }
         return result;
     }
+
+    NiFormArray* CreateChildArray();  // compared: 0x3b8240
 
     void RemoveChildAtIndex(std::uint32_t a_index);  // compared: 0x3b7e00
 

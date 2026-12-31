@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared package data list, swapped UID references and varied the index widths and return flow."
+      ],
+      "still_differs": "Wider indices put the search in the expected registers but change the entry and the swap.",
+      "suspected_cause": "The bounds helper may use different widths for the two indices.",
+      "best_similarity": 40.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

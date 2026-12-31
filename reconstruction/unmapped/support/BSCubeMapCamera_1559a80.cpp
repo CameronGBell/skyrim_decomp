@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "BSCubeMapCamera_1559a80.h"
 
-// Orient the camera toward the selected cube face and refresh its transform.
+// Orient the camera toward the selected cube face and refresh its transform. A face outside 0 to 5 gives the
+// identity rotation.
 void BSCubeMapCamera::SetFace(int face)
 {
     const auto& x = g_BSCubeMapCameraX;

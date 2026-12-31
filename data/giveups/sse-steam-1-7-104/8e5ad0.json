@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e5ad0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the size read directly and through a helper that tests the address"
+      ],
+      "still_differs": "the size of the array is read in another way",
+      "suspected_cause": "the size comes from a base class of the array by a cast that tests for null",
+      "best_similarity": 0.9,
+      "similarity_basis": "aligned instruction sequence similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "array accessors by reference and by pointer",
+        "size from a base class"
+      ],
+      "still_differs": "the form that fits needs a null test on the address of a member, which can never matter",
+      "suspected_cause": "a generic helper over an array pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "an array writer that accepts a missing array",
+        "the count read through the base class"
+      ],
+      "still_differs": "how the goals are counted and written",
+      "suspected_cause": "not known",
+      "best_similarity": 77.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

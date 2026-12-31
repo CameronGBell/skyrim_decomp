@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1398790",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form with the merged job function written out"
+      ],
+      "still_differs": "the copies of the callback and of the weak pointer, and the frame; about 63% of the instructions",
+      "suspected_cause": "a second copy of the weak pointer",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

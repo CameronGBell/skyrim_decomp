@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd769c5948905449a9cfa09ebe2af83f3577ba42246017b07b050d153c679891.json",
+  "versions": [
+    {
+      "sha256": "fd769c5948905449a9cfa09ebe2af83f3577ba42246017b07b050d153c679891",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateLow@Controller_5609e0@@QEAAXXZ",
+        "?CanUpdate@Controller_5609e0@@QEAA_NXZ",
+        "?Init@Controller_5609e0@@QEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_5609e0@@@@SA_NAEBV?$BSPointerHandle@UActor_5609e0@@@@AEAV?$NiPointer@UActor_5609e0@@@@@Z",
+        "?g_curTime_5609e0@@3MA",
+        "?g_zoneCheckEnabled_5609e0@@3_NA",
+        "?GetEncounterZone@Actor_5609e0@@QEBAPEAXXZ",
+        "?AreZonesCompatible_5609e0@@YA_NPEBX0@Z",
+        "?StopCombat@Controller_5609e0@@QEAAX_N@Z",
+        "?UpdateLow@State_5609e0@@QEAAXXZ",
+        "?UpdateCombat@Controller_5609e0@@QEAAXXZ",
+        "?Update@Behavior_5609e0@@QEAAXXZ",
+        "?IsPathing@Actor_5609e0@@QEBA_NXZ",
+        "?ClearUpdateFlag@ExtraList_5609e0@@QEAAXXZ",
+        "??1ActorLock_5609e0@@QEAA@XZ",
+        "??1?$NiPointer@UActor_5609e0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

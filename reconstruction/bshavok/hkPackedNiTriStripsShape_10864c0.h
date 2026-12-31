@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpShapeContainer, hkpShapeCollection, hkPackedNiTriStripsShape: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // hkPackedNiTriStripsShape::unk30, hkPackedNiTriStripsShape::unk98, hkPackedNiTriStripsShape::unkA0, hkpShape::unk10, hkpShapeCollection::unk28: GUESS(low); offsets from the image, purposes unknown
+// a_ptr, a_size: GUESS(low); pointer and size passed to the class allocator
+// DeallocateTagged: declared and labelled in bshavok/hkReferencedObjectInlineView.h
 #pragma once
 
 #include <cstddef>
@@ -36,6 +38,9 @@ public:
 class hkPackedNiTriStripsShape : public hkpShapeCollection
 {
 public:
+    hkPackedNiTriStripsShape();
+    // The shape shares the allocator that reads the size tag.
+    static void operator delete(void* a_ptr, std::size_t a_size) { DeallocateTagged(a_ptr, a_size); }
     virtual ~hkPackedNiTriStripsShape();
 
     std::uint8_t unk30[0x68];  // 30

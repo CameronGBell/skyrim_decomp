@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1459340",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft with the stack check on"
+      ],
+      "still_differs": "which parts of the text class are inline; about 64% of the instructions",
+      "suspected_cause": "the text class",
+      "best_similarity": 36.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged HookedText"
+      ],
+      "still_differs": "the first and the last entry come from two paths of one test in the original; about 37 instructions",
+      "suspected_cause": "the accessors of the text class",
+      "best_similarity": 49.87,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

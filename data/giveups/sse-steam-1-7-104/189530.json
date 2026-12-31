@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x189530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a copy constructor and one with two arguments",
+        "a swap and an exchange",
+        "other orders of the members"
+      ],
+      "still_differs": "two stores come in the other order",
+      "suspected_cause": "the move of the array class",
+      "best_similarity": 97.14,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: orders of the locals, four ways to copy the old array"
+      ],
+      "still_differs": "this, the new block and the copy count have other registers; about 37% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

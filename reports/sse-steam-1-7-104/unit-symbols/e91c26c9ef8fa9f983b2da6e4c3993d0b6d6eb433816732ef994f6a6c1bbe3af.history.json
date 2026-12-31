@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e91c26c9ef8fa9f983b2da6e4c3993d0b6d6eb433816732ef994f6a6c1bbe3af.json",
+  "versions": [
+    {
+      "sha256": "e91c26c9ef8fa9f983b2da6e4c3993d0b6d6eb433816732ef994f6a6c1bbe3af",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CastSpell@MagicCaster@@QEAA_NPEAVMagicItem@@PEAVTESObjectREFR@@_N@Z",
+        "_Init_thread_epoch",
+        "?CalculateCost@MagicItem@@QEBAMPEAVActor@@@Z",
+        "?GetIsDualCasting@Actor@@QEBA_NXZ",
+        "?CalcDualCastCost_4221c0@@YAMPEBVActorValueOwner@@M@Z",
+        "?Function151330@MagicItem@@QEBA_NXZ",
+        "??RCastPermanentMagicFunctor@@QEAA_NPEAVMagicItem@@@Z",
+        "?SetCurrentSpell@MagicCaster@@QEAAXPEAVMagicItem@@@Z",
+        "?SetDesiredTarget_5cd270@MagicCaster@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IsInActiveCombat@Actor@@QEBA_NXZ",
+        "??0BGSCastMagicEvent@@QEAA@PEAVActor@@PEAVTESObjectREFR@@PEAVBGSLocation@@PEAVMagicItem@@@Z",
+        "?$TSS0@?1??GetSingleton@BGSStoryEventManager@@SAAEAV2@XZ@4HA",
+        "?g_castMagicEventIndex_20b3ad4@@3IA",
+        "?singleton@?1??GetSingleton@BGSStoryEventManager@@SAAEAV2@XZ@4V2@A",
+        "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z",
+        "_Init_thread_header",
+        "??0BGSStoryEventManager@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@BGSStoryEventManager@@SAAEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "?GetCurrentLocation@TESObjectREFR@@QEBAPEAVBGSLocation@@XZ"
+      ]
+    }
+  ]
+}

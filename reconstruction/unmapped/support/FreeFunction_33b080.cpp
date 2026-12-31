@@ -10,7 +10,7 @@ bool IsFurnitureAnimType(TESObjectREFR* ref, std::int64_t animType, void*, doubl
 {
     *result = 0.0;
     if (ref) {
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
             if (actor->Function69ff50() == static_cast<std::int32_t>(animType)) {
                 *result = 1.0;

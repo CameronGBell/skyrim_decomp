@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function1555260, Owner_1555260, Entry_1555260, SlotState_1555260, gState_1555260: GUESS(low) STANDIN
 // gEntries_1555260, gFlag_1555260: GUESS(low) STANDIN
+// index, ptr, flags0, dirtyBits, slots, unk00, unk08, a_owner, a_slot, idx, current: GUESS(low)
 #pragma once
 
 #include <cstddef>

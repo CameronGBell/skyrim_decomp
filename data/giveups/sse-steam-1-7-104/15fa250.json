@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15fa250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms: a copy of the structure, a copy by member, locals first"
+      ],
+      "still_differs": "values that are stored already are stored again in each branch; about 47% of the instructions",
+      "suspected_cause": "the order of the stores",
+      "best_similarity": 53.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: minimal layout declarations for the locally observed function, with community names and signatures.
 // FurnitureCameraState, FurnitureCameraState::Update: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// TESCameraState, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::camera, BSTSmartPointer, TESCamera, PlayerCamera, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiNode, NiAVObject, NiAVObject::local, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCameraState, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::camera, BSTSmartPointer, TESCamera, PlayerCamera, NiQuaternion, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiNode, NiAVObject, NiAVObject::local, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiRefObject::~NiRefObject, NiPointer::~NiPointer, TESCameraState::~TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // T (template parameters), a_nextState (Update parameters), a_rotation, a_translation (TESCameraState slot parameters): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -14,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiMatrix3_ede280.h"
 
 template <class T> class BSTSmartPointer;
 
@@ -23,12 +25,6 @@ public:
     float x{ 0.0F };
     float y{ 0.0F };
     float z{ 0.0F };
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][3];
 };
 
 class NiQuaternion

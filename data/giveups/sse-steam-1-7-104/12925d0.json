@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12925d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the body of the merged 0x1292260; a constructor with initialisers and one with stores"
+      ],
+      "still_differs": "the register that holds zero while a record is cleared; about 12% of the instructions",
+      "suspected_cause": "the way the record is cleared",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 TESBoundObject* BGSPackageDataRefOLD::Function44dc70(void* a_unused) const
 {
     TESBoundObject* base = nullptr;
-    const ObjectRefHandle handle(value);
+    const ObjectRefHandle handle{ value };
     ObjectRefHandlePtr refr(handle);
     if (refr) {
         base = refr->data.objectReference;

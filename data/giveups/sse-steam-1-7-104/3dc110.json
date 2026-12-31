@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dc110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared array iterators with a locked visitor, nested resume tests, and an end iterator on failure."
+      ],
+      "still_differs": "The owner spills and group index calculations differ around the lock.",
+      "suspected_cause": "The original visitor may get its entry from a separate group accessor.",
+      "best_similarity": 60.85,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x462e00 BGSProcedureDialogueActivateExecState::BGSProcedureDialogueActivateExecState
 // CI hash: 0x462e00 ??0BGSProcedureDialogueActivateExecState@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BGSProcedureDialogueActivateExecState_462e00.h"
 
 // Sets a new object to its starting values.

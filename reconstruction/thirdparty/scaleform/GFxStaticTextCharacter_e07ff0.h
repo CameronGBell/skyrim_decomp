@@ -139,7 +139,9 @@ struct TextCharacterBase_e07ff0 : PrimaryBase_e07ff0, SecondaryBase_e07ff0
 // Partial view of the static text character.
 struct GFxStaticTextCharacter_e07ff0 : TextCharacterBase_e07ff0
 {
-    ~GFxStaticTextCharacter_e07ff0() override;  // compared: 0xe07ff0
+    ~GFxStaticTextCharacter_e07ff0() override;  // compared: 0xe07ff0, and 0xe081c0 as the scalar deleting destructor
+
+    static void operator delete(void* a_block) { g_globalHeap_3275ae0->Free(a_block); }
 
     MemberA0_e07ff0     unkA0;   // A0
     CountedCore_e07ff0  unk1b0;  // 1B0
@@ -150,3 +152,4 @@ struct GFxStaticTextCharacter_e07ff0 : TextCharacterBase_e07ff0
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unkA0) == 0xA0, "unkA0 offset");
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unk1b0) == 0x1B0, "unk1b0 offset");
 static_assert(offsetof(GFxStaticTextCharacter_e07ff0, unk1e0) == 0x1E0, "unk1e0 offset");
+static_assert(sizeof(GFxStaticTextCharacter_e07ff0) == 0x1F0, "GFxStaticTextCharacter_e07ff0 size");

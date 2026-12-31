@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: binary-analysis (pinned image listing only). See FreeFunction_14c2e10.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c24f42873f68bf8c3cb7f9f6bfa0c98f73d8239607be70cffbd79ff8abb3d508.json",
+  "versions": [
+    {
+      "sha256": "c24f42873f68bf8c3cb7f9f6bfa0c98f73d8239607be70cffbd79ff8abb3d508",
+      "base": null,
+      "added": [
+        "??1?$GHashSetBase@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@@@@@QEAA@XZ",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

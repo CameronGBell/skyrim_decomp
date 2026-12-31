@@ -1,6 +1,7 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: original reconstruction with names and declarations labelled in the header.
 // 0x9e0ca0 SkyrimVM::ProcessEvent
+// CI hash: 0x9e0ca0 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUStatsEvent@BSScript@@PEAV?$BSTEventSource@UStatsEvent@BSScript@@@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e0ca0.h"
 
@@ -35,6 +36,7 @@ inline void SkyrimVM::DumpOverstressedStacks()
     }
 }
 
+// Tracks an overstressed script machine and dumps its running stacks when the state lasts.
 BSEventNotifyControl SkyrimVM::ProcessEvent(const BSScript::StatsEvent* a_event,
     BSTEventSource<BSScript::StatsEvent>*)
 {

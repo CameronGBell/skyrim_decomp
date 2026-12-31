@@ -1,22 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESModelTextureSwap, TESModel, BaseFormComponent, BGSTextureSet: EXE_RTTI
+// TESModelTextureSwap, TESModel: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // InitializeDataComponent, ClearDataComponent, CopyComponent, GetModel, SetModel, GetAsModelTextureSwap, model, textures, addons, numTextures, numAddons, pad24, AlternateTexture, alternateTextures, numAlternateTextures, pad34, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::TESModel, TESModelTextureSwap::TESModelTextureSwap: EXE_RTTI; a constructor takes its class name
 #pragma once
 
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void CopyComponent(BaseFormComponent* a_rhs);
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESModelTextureSwap;
 

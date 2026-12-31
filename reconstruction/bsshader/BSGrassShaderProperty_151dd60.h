@@ -3,33 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGrassShaderProperty: EXE_RTTI
 // BSGrassShaderProperty::~BSGrassShaderProperty, BSShaderProperty::RenderPassArray::Clear: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSShaderProperty, BSShaderProperty::~BSShaderProperty, BSShaderProperty::RenderPassArray, BSLightingShaderProperty, BSLightingShaderProperty::~BSLightingShaderProperty, BSFixedString, BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderProperty, BSShaderProperty::~BSShaderProperty, BSShaderProperty::RenderPassArray, BSLightingShaderProperty, BSLightingShaderProperty::~BSLightingShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::pad0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::pad04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
-// BSShaderProperty::unk08, BSLightingShaderProperty::unk88, BSFixedString::data, RenderPassArray::~RenderPassArray, RenderPassArray::passList, BSGrassShaderProperty::unk160, BSGrassShaderProperty::unk178, BSGrassShaderProperty::unk180, BSGrassShaderProperty::unk198, BSGrassShaderProperty::unk1B0, BSGrassShaderProperty::unk1C0, BSGrassShaderProperty::unk1C8: GUESS(low)
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unknown0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::unknown04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// BSShaderProperty::unk08, BSLightingShaderProperty::unk88, RenderPassArray::~RenderPassArray, RenderPassArray::passList, BSGrassShaderProperty::unk160, BSGrassShaderProperty::unk178, BSGrassShaderProperty::unk180, BSGrassShaderProperty::unk198, BSGrassShaderProperty::unk1B0, BSGrassShaderProperty::unk1C0, BSGrassShaderProperty::unk1C8: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
+#include "BSTArrayHeapAllocator_17cdf0.h"
+#include "../bscore/BSFixedString.h"
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -43,14 +28,6 @@ struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
     }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // out of line
-
-    const char* data;  // 00
-};
 
 class BSShaderProperty
 {

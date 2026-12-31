@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x762c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct handle lookups and shared handle-owner construction with a cached movement flag byte."
+      ],
+      "still_differs": "386/640. The frame and lifetimes of the two handles differ, along with the movement predicate.",
+      "suspected_cause": "The pick object and smart pointer ownership scopes change how locals are stored.",
+      "best_similarity": 60.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

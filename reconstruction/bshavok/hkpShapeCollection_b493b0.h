@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "bshavok/hkpWorld_b5a190.h"
+#include "hkpWorld_b5a190.h"
 
 class hkpShapeContainer;
 struct hkpShapeRayCastInput;

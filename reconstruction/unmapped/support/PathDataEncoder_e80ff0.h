@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: PathDataEncoder_e80ff0::WriteVLine.
 // PathDataEncoder_e80ff0, WriteVLine, y: GUESS(low); names chosen here for a writer of a vertical line
 // PagedBytes_e80ff0, AcquireDataPtr, kPageShift, kPageMask: GUESS(low); after the paged array in the same code, on the layout of FreeFunction_e81170.h
-// kVLineShort, kVLineLong: GUESS(low)
+// WriteHLine, x: GUESS(low); after WriteVLine, whose commands have the next two numbers
+// kHLineShort, kHLineLong, kVLineShort, kVLineLong: GUESS(low)
 // Functione81170, PagedArray_e81170: from unmapped/support/FreeFunction_e81170.h, labelled there
 // Data, PushBack, value, page: GUESS(low); as in the adapted body
 #pragma once
@@ -42,9 +43,12 @@ class PathDataEncoder_e80ff0
 {
 public:
     // The command stands in the low four bits of the first byte, the distance in the bits after it.
+    static constexpr int kHLineShort = 0;  // a distance of twelve bits
+    static constexpr int kHLineLong = 1;   // a distance of twenty bits
     static constexpr int kVLineShort = 2;  // a distance of twelve bits
     static constexpr int kVLineLong = 3;   // a distance of twenty bits
 
+    std::uint32_t WriteHLine(int x);  // compared: 0xe7f5b0
     std::uint32_t WriteVLine(int y);
 
     PagedBytes_e80ff0* Data;  // 00

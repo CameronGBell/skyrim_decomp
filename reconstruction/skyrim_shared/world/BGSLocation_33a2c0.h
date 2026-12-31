@@ -15,8 +15,11 @@
 // BGSLocation, BGSLocation::KEYWORD_DATA, ::parentLoc, ::unreportedCrimeFaction, ::musicType, ::worldLocMarker, ::worldLocRadius, ::horseLocMarker, ::pad6C, ::specialRefs, ::uniqueNPCs, ::overrideData, ::promoteRefsTask, ::promotedRefs, ::loadedCount, ::fileOffset, ::keywordData, ::lastChecked, ::cleared, ::everCleared, ::padEE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocation::promoteRefsTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer, a raw pointer here
 // BGSLocation::worldLocMarker, ::horseLocMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares ObjectRefHandle, a 32-bit integer here
+// BGSLocation::KEYWORD_DATA::keyword, BGSLocation::KEYWORD_DATA::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocation::Function29a6f0: GUESS(low); name and signature from skyrim_shared/conditions/ConditionFunctions_33ad90.h
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 class BGSKeyword;
@@ -144,11 +147,16 @@ class BGSLocation :
     public BGSKeywordForm  // 30
 {
 public:
+    // Look up the value associated with a location keyword.
+    float Function29a6f0(BGSKeyword*);  // compared: 0x29a6f0
+
     struct KEYWORD_DATA {
         BGSKeyword*   keyword;  // 00
         float         data;     // 08
         std::uint32_t pad0C;    // 0C
     };
+    static_assert(offsetof(KEYWORD_DATA, keyword) == 0x00, "keyword offset");
+    static_assert(offsetof(KEYWORD_DATA, data) == 0x08, "keyword value offset");
     static_assert(sizeof(KEYWORD_DATA) == 0x10, "layout");
 
     // members
@@ -172,4 +180,5 @@ public:
     bool                                  everCleared;             // ED
     std::uint16_t                         padEE;                   // EE
 };
+static_assert(offsetof(BGSLocation, keywordData) == 0xD0, "location keyword array offset");
 static_assert(sizeof(BGSLocation) == 0xF0, "layout");

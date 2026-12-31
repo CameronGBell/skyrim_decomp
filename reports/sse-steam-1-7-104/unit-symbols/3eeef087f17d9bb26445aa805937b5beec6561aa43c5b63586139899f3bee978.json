@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Press@UI_Button3@@QEAAXXZ": {
+      "rva": 23010720,
+      "size": 197
+    },
+    "?kFocusSound@@3QBDB": {
+      "rva": 28676000,
+      "size": null
+    },
+    "?kCancelSound@@3QBDB": {
+      "rva": 28675968,
+      "size": null
+    },
+    "?kAcceptSound@@3QBDB": {
+      "rva": 28675984,
+      "size": null
+    },
+    "?SendHostEvent@@YAXIUHostValue@@@Z": {
+      "rva": 22813888,
+      "size": null
+    },
+    "__imp_BadCall1609bc0": {
+      "rva": 24937848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Press@UI_Button3@@QEAAXXZ",
+        "rva": "0x15f1da0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFocusSound@@3QBDB",
+        "rva": "0x1b58fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCancelSound@@3QBDB",
+        "rva": "0x1b58f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAcceptSound@@3QBDB",
+        "rva": "0x1b58f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendHostEvent@@YAXIUHostValue@@@Z",
+        "rva": "0x15c1cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_BadCall1609bc0",
+        "rva": "0x17c8578",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

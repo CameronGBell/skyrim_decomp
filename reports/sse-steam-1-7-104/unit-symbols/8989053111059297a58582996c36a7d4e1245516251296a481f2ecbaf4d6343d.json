@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ForEach512120@TerrainTable@@QEAAXAEAUChunkCuller512120@@@Z": {
+      "rva": 5316896,
+      "size": 526
+    },
+    "?g_tombstone20b3360@@3IA": {
+      "rva": 34288480,
+      "size": null
+    },
+    "?CheckNodeIntersectsViewFrustum2D@BGSTerrainNode_519970@@QEAA_NXZ": {
+      "rva": 5347696,
+      "size": null
+    },
+    "?g_shadowSceneNode@@3PEAVShadowSceneNode@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@PEBXPEAUPortalCullContext@@@Z": {
+      "rva": 22088848,
+      "size": null
+    },
+    "?g_queuedTaskManager31fd0e8@@3PEAVQueuedTaskManager51c340@@EA": {
+      "rva": 52416744,
+      "size": null
+    },
+    "?Function514ca0@QueuedTaskQueue51c340@@QEAAXPEAVQueuedTaskEntry51c340@@H@Z": {
+      "rva": 5328032,
+      "size": null
+    },
+    "??1TerrainHandle511fd0@@QEAA@XZ": {
+      "rva": 5318720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForEach512120@TerrainTable@@QEAAXAEAUChunkCuller512120@@@Z",
+        "rva": "0x512120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tombstone20b3360@@3IA",
+        "rva": "0x20b3360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckNodeIntersectsViewFrustum2D@BGSTerrainNode_519970@@QEAA_NXZ",
+        "rva": "0x519970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode@@3PEAVShadowSceneNode@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@PEBXPEAUPortalCullContext@@@Z",
+        "rva": "0x1510c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queuedTaskManager31fd0e8@@3PEAVQueuedTaskManager51c340@@EA",
+        "rva": "0x31fd0e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function514ca0@QueuedTaskQueue51c340@@QEAAXPEAVQueuedTaskEntry51c340@@H@Z",
+        "rva": "0x514ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TerrainHandle511fd0@@QEAA@XZ",
+        "rva": "0x512840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

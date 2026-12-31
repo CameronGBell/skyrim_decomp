@@ -10,7 +10,8 @@
 #include <cstdint>
 #include <cstddef>
 
-void Helper_1303e10(void* a_data, void* a_end, void* a_self);
+// noexcept: the caller's exception data leaves this call out; guess: destroying the elements cannot fail
+void Helper_1303e10(void* a_data, void* a_end, void* a_self) noexcept;
 
 extern std::uint64_t g_3356368;
 extern void (*g_3356370)(void*);

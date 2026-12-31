@@ -1,9 +1,14 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// Actor: GUESS(low); the class is the placeholder owner
-// SetProcessValue692620, ProcessValues, ActorProcess, process, values, flags: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ProcessValues, values, flags: GUESS(low)
+// AIProcess: defined here. The name follows the forward declaration in skyrim_shared/actors/Actor_6d32c0.h.
+// Actor: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// SetProcessValue692620: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 struct ProcessValues
 {
@@ -14,17 +19,9 @@ struct ProcessValues
     unsigned int flags;
 };
 
-struct ActorProcess
-{
-    char unk00[0x50];
-    ProcessValues* values;
-};
-
-class Actor
+class AIProcess
 {
 public:
-    void SetProcessValue692620(float newValue);
-
-    char unk00[0xF8];
-    ActorProcess* process;
+    char unk00[0x50];
+    ProcessValues* values;
 };

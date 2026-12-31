@@ -3,31 +3,32 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1294270 Function1294270
 // Adapted bodies: none
-// Function1294270, Buf_1294270, Object_1294270, Helper_12940b0, Helper_1293ef0, Helper_12716a0: GUESS(low) STANDIN
+// Function1294270, InlineString_1294270, Record_1294270, Function12940b0, Function1293ef0, Function12716a0: GUESS(low) STANDIN
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Buf_1294270
+struct InlineString_1294270
 {
-    void* ptr_00;
-    void* ptr_08;
-    void* sentinel_10;
-    std::uint64_t len_18;
-    std::uint8_t inline_20[0x800];
+	char* begin;
+	char* end;
+	char* capacityPtr;
+	std::size_t size;
+	char inlineBuf[0x800];
 };
 
-struct Object_1294270
+struct Record_1294270
 {
-    std::uint8_t base_00[0x60];
-    std::uint8_t sub_60[0x48];
-    Buf_1294270 buf_a8;
-    std::uint64_t unk_8c8;
-    std::uint64_t unk_8d0;
+	std::uint8_t unk00[0x60];
+	std::uint8_t sub60[0x48];
+	InlineString_1294270 text;
+	std::uint64_t field8C8;
+	std::uint64_t field8D0;
 };
 
-extern void Helper_12940b0(Object_1294270* dst, const Object_1294270* src);
-extern void Helper_1293ef0(void* dst, const void* src);
-extern void Helper_12716a0(Buf_1294270* dst, const void* data, std::uint64_t len);
+extern "C" void Function12940b0(Record_1294270* a_dst, const Record_1294270* a_src);
+extern "C" void Function1293ef0(void* a_dst, const void* a_src);
+extern "C" void Function12716a0(InlineString_1294270* a_dst, const char* a_data, std::size_t a_size);
 
-Object_1294270* Function1294270(Object_1294270* self, const Object_1294270* other);
+Record_1294270* Function1294270(Record_1294270* a_dst, const Record_1294270* a_src);

@@ -2,18 +2,12 @@
 // Code origin: original; the listing only
 // FirstPersonState, FirstPersonState::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, g_defaultPosition, unk08, unk10, unk18, unk20, unk28, unk30, unk3C, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk89, unk8A: GUESS(low)
+// g_defaultPosition, unk08, unk10, unk18, unk20, unk28, unk30, unk3C, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk89, unk8A: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BGSLoadFormBuffer;
 

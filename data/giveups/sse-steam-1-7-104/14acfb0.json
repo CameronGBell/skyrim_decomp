@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14acfb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "both type representations that main has",
+        "other expressions for the switch"
+      ],
+      "still_differs": "how the type is classified before the dispatch",
+      "suspected_cause": "not known",
+      "best_similarity": 9.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

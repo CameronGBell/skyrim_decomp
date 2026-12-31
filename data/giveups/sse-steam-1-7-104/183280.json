@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x183280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "size sum in both orders"
+      ],
+      "still_differs": "registers of the two arrays and the thread context differ",
+      "suspected_cause": "how the wanted size is computed",
+      "best_distance": 1.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

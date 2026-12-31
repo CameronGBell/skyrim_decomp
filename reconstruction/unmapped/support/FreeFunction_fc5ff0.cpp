@@ -20,7 +20,7 @@ inline LockGuard_fc5ff0::~LockGuard_fc5ff0()
     Lock_fc5ff0* lock = lock00;
     if (lock)
     {
-        // Order thread ID read after null check.
+        // Keep the guard pointer load ahead of the lock ownership check.
         _mm_lfence();
         if (lock->owner00 == GetCurrentThreadId())
         {

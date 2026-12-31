@@ -1,28 +1,24 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community headers).
+// Source exposure: mixed (the pinned image, community headers, CrashLogger PDB names, FNV and public Fallout 4 siblings).
 // Code origin: original reconstruction from the pinned image listing; community names and declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none. NiRefObject::ctor and NiPointer::operator= follow existing matched units in reconstruction/. The origin check reports NiRefObject::DecRefCount and NiPointer::~NiPointer as similar to the sibling files cited below; ours are short forms written from the pinned image listing.
+// Adapted bodies: The NiRefObject constructor follows existing units. Its DecRefCount and the former NiPointer destructor resembled the cited sibling bodies. gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1509
-// TESWaterDisplacement, TESWaterForm, NiAVObject, NiRefObject, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::DeleteThis, NiPointer, NiPointer::_ptr, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, PlayerCharacter, waterType, waterHeight, unk1C, flags, displacementGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWaterDisplacement, TESWaterForm, NiAVObject, NiRefObject, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::DeleteThis, NiPoint3::x, NiPoint3::y, NiPoint3::z, PlayerCharacter, waterType, waterHeight, unk1C, flags, displacementGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWaterDisplacement::ctor, TESWaterSystem: CRASHLOGGER_PDB(59818@2026.10.24)
 // PDB note: CrashLogger PDB prototype for 0x528900 lists NiBoneMatrixSetterI_cb2536df*(NiBoneMatrixSetterI_cb2536df*), which disagrees with this constructor's (float, TESWaterForm*) signature.
 // ms_totalObjects, g_waterSystem, CloneWaterDisplacementGeometry, PlayerCharacter::singleton, posX, posY, unrecovered00, unk0C, refCount: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 class TESWaterForm;
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    float x;
-    float y;
-    float z;
-};
 
 class NiRefObject
 {
@@ -58,39 +54,6 @@ public:
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiAVObject : public NiRefObject {};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : _ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (_ptr)
-        {
-            _ptr->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        T* old = _ptr;
-        if (old != a_object)
-        {
-            if (a_object)
-            {
-                a_object->IncRefCount();
-            }
-            _ptr = a_object;
-            if (old)
-            {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 class PlayerCharacter
 {

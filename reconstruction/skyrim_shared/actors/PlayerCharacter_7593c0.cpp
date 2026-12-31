@@ -11,7 +11,7 @@ std::uint32_t PlayerCharacter::Function7593c0(const TESFaction* creditor) const
 {
     std::uint32_t result = 0;
     if (creditor) {
-        CrimeGold7593c0 gold;
+        CrimeGold759270 gold;
         gold.unk08 = 0;
         gold.unk0C = 0;
         crimeGoldMap.Lookup(creditor, gold);

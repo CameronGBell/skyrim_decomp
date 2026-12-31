@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "0e3c8541b3dbb289427416da9bc3a845272f06b3ee2870958698eee2afe71ecd",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSSimpleList_3f31b0.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim/interface/Filter914af0_914af0.cpp",
+          "reconstruction/skyrim/interface/Filter914af0_914af0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2dfa60.h",
+          "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "723f0a96a700b2c7df8e5c10630191afa294893a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "d66201a460b3ef41044f3a6956a3e0b5ca924a10",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "76e99bac28994fad61945bbea2ef771936196eba5420fb11f9138ee1769d8803",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "6b99ed0656413eb3704255022faa6fb48887711b3fe4be4fabfcdc6cc58eaba4",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52941208360,
+    "rva": "0x914af0",
+    "schema": 2,
+    "source_sha256": "c651dc584aa103b13d47923f7ee2067a806fbb5d31d90e6adecb562934ca736b",
+    "status": "pass",
+    "symbols": [
+      "?Function914af0@Filter914af0@@QEAA_NPEAVInventoryEntryData@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "76e99bac28994fad61945bbea2ef771936196eba5420fb11f9138ee1769d8803",
+      "normalized_sha256": "6b99ed0656413eb3704255022faa6fb48887711b3fe4be4fabfcdc6cc58eaba4",
+      "rva": 9521904,
+      "size": 856
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/Filter914af0_914af0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x914af0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "30b38ad4a05645427f87e8978f63c5cbd0c82bff1fd2d440ef68bac4a918c51f",
+          "code_sections": 1,
+          "object_sha256": "0e3c8541b3dbb289427416da9bc3a845272f06b3ee2870958698eee2afe71ecd"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 88,
+          "code_bytes_exact": 768,
+          "code_bytes_total": 856,
+          "eh": {
+            "bytes": 100,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 22
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 52,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9521904,
+          "size": 856,
+          "symbol": "?Function914af0@Filter914af0@@QEAA_NPEAVInventoryEntryData@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/Filter914af0_914af0.cpp",
+          "source_revision": "c651dc584aa103b13d47923f7ee2067a806fbb5d31d90e6adecb562934ca736b"
+        },
+        "symbol_map_sha256": "96b256ebf5e810e632b1df8b77c4140cd7ec74a305a892e75c3d14dc635383c9",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x914af0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/Filter914af0_914af0.cpp",
+    "digest": "c651dc584aa103b13d47923f7ee2067a806fbb5d31d90e6adecb562934ca736b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSSimpleList_3f31b0.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim/interface/Filter914af0_914af0.cpp",
+      "reconstruction/skyrim/interface/Filter914af0_914af0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2dfa60.h",
+      "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/96b256ebf5e810e632b1df8b77c4140cd7ec74a305a892e75c3d14dc635383c9.json",
+    "sha256": "96b256ebf5e810e632b1df8b77c4140cd7ec74a305a892e75c3d14dc635383c9"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

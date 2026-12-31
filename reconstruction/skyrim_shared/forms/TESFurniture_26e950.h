@@ -1,39 +1,17 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; layout from community declarations
-// TESFurniture, BGSKeywordForm, HasKeyword, BGSDefaultObjectManager, kKeywordFurnitureForces1stPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFurniture, HasKeyword, BGSDefaultObjectManager, kKeywordFurnitureForces1stPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSKeywordForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// Function26e950, unk00, TESFurniturePrefix, Slot1, Slot2, Slot3: GUESS(low)
-// BGSKeyword, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSKeywordForm::keywords, BGSKeywordForm::numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function26e950, TESFurniturePrefix: GUESS(low)
+// BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
-
-class BGSKeyword : public TESForm
-{
-};
-
-class BGSKeywordForm
-{
-public:
-    virtual ~BGSKeywordForm();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool HasKeyword(const BGSKeyword* a_keyword) const;  // 04
-
-    void*         keywords;     // 08
-    std::uint32_t numKeywords;  // 10
-    std::uint32_t unk14;
-};
+#include "TESForm_6b3a20.h"
 
 class BGSDefaultObjectManager
 {

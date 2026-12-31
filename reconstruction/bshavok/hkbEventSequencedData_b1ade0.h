@@ -8,13 +8,6 @@
 
 #include "hkbEventSequencedData_adf770.h"
 
-struct hkbEvent
-{
-    std::int32_t     id;       // 00
-    hkbEventPayload* payload;  // 08
-    hkbNode*         sender;   // 10
-};
-
 // A ring of events that wait to be handled.
 struct hkbEventQueue
 {

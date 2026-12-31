@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcdceb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the dispatcher and the helper behind it as two functions; each agrees by itself"
+      ],
+      "still_differs": "the boundary holds two functions, one body cannot give both",
+      "suspected_cause": "the function table joins a function and the helper behind it",
+      "best_similarity": 77.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

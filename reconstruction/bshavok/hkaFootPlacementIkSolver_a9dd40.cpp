@@ -7,11 +7,11 @@
 // Adapted bodies: none
 #include "hkaFootPlacementIkSolver_a9dd40.h"
 
-// Keeps the setup, starts from the setup's fourth vector and clears the rest of the state.
+// Keeps the setup, starts from the up direction of the world and clears the rest of the state.
 hkaFootPlacementIkSolver::hkaFootPlacementIkSolver(const Setup& a_setup) :
     setup(a_setup),
     unk90(nullptr),
-    unkA0(a_setup.unk30),
+    unkA0(a_setup.worldUpDirectionWS),
     unkB0(0.0f),
     unkB4(false),
     unkC0(g_vector19ba670),

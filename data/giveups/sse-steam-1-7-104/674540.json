@@ -26,6 +26,41 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/674540.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct layout helpers with TestBit and a result variable",
+        "TestBit helper returning ((flags >> bit) & 1)",
+        "nested and combined watcher conditions",
+        "local compiler shape checks"
+      ],
+      "still_differs": "candidate 249/247 B; prologue saves RBX at [rsp+8] not [rsp+0x10]; watcher test uses TEST/JE and final active test uses CMOVE not NOT/AND/JNE and a branch",
+      "suspected_cause": "register schedule and prologue shape under the pinned compiler; active-test branch choice differs",
+      "best_similarity": 83.4,
+      "model": "deepseek-v4.1-flash",
+      "harness": "contrib.py compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the shared draft, from a fresh compare"
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried bit helpers, separate override cases, an inverted package check and early returns on command tests."
+      ],
+      "still_differs": "The first saved register occupies a different slot. The command override becomes a conditional move.",
+      "suspected_cause": "Combining the two flag paths and keeping a shared Boolean result affects return merging.",
+      "best_similarity": 83.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

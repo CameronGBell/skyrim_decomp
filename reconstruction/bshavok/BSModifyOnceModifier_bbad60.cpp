@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbbad60 BSModifyOnceModifier::BSModifyOnceModifier
 // CI hash: 0xbbad60 ??0BSModifyOnceModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSModifyOnceModifier_bbad60.h"
 
 // Sets a new object to its starting values.

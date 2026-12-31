@@ -1,16 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysHavokUpdateModifier, Functionf9d8e0, Functionfa1510: GUESS(low)
-// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiObject, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiObject, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot02 to Slot18, linkedObject50, unk10, unk0C: GUESS(low)
 // Adapted bodies: none
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (NiRefObject::IncRefCount resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (NiRefObject::IncRefCount resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../nimain/NiPointer_194880.h"
 
 class NiRefObject
 {
@@ -45,13 +47,6 @@ public:
     virtual void Slot14(); virtual void Slot15(); virtual void Slot16();
     virtual NiObject* Slot17(void* arg3);
     virtual void Slot18();
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* _ptr;
 };
 
 class NiPSysMeshUpdateModifier : public NiObject

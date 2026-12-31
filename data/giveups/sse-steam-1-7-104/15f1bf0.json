@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f1bf0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the rectangle by reference and by value"
+      ],
+      "still_differs": "the target has the known body inline beside the virtual call; about 71% of the instructions",
+      "suspected_cause": "a call resolved with profile data",
+      "best_similarity": 29.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

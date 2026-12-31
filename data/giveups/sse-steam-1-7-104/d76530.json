@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd76530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 measured drafts"
+      ],
+      "still_differs": "the index and its wider copy sit in each other's register, and the arguments of the move come in another order",
+      "suspected_cause": "the insert function of the shared array",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the Fallout 4 text with the types of this game",
+        "an array base class for the removal, which fixes the freeing path but breaks the search loop"
+      ],
+      "still_differs": "The path that frees the list when its last entry goes",
+      "suspected_cause": "The array helpers have one more level than ours",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

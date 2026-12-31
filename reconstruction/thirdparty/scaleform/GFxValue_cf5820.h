@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
 // GFxValue::ObjectInterface::GetElement: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::kUndefined, GFxValue::SetUndefined, GFxValue::IsManagedValue, GASObjectInterface, GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASRefCountBase, GASRefCountBase::unk08, GASRefCountBase::refCount, GASRefCountBase::unk18, a_result, a_data, a_idx, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxSprite_cf45a0.h"
 
 class GASEnvironment;
 class GFxValue;
@@ -23,40 +25,6 @@ class GASValue
 {
 public:
     std::uint8_t unk00[0x20];  // 00
-};
-
-class GFxSprite
-{
-public:
-    virtual ~GFxSprite();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
 };
 
 class GFxMovieRoot

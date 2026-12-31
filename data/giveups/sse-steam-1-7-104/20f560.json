@@ -25,6 +25,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/20f560/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "one draft"
+      ],
+      "still_differs": "the inner search and the update of the path; 380 against 382 bytes",
+      "suspected_cause": "the search helper used in each node",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

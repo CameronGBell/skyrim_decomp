@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x765490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other exits of the iterator",
+        "lifetimes of the handles",
+        "comparison helpers and insertion forms"
+      ],
+      "still_differs": "the end of the table and the door reference change places",
+      "suspected_cause": "not known",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, NiBound, AsNode, AsGeometry, worldBound, flags, children, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, AsNode, AsGeometry, worldBound, flags, children, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLight::AttachCulledChildren, BSLight::AttachGeometry: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TestBit, CanAttachObject, TestBound, childrenSize, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_02, NiAVObject::Unk_04, NiAVObject::Unk_05, NiAVObject::Unk_06, BSCullingProcess::Unk_00, BSCullingProcess::Unk_01, BSCullingProcess::Unk_02, BSCullingProcess::Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, unknown00, unknown08, unknown10, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TestBit, CanAttachObject, TestBound, childrenSize, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_02, NiAVObject::Unk_04, NiAVObject::Unk_05, NiAVObject::Unk_06, BSCullingProcess::Unk_00, BSCullingProcess::Unk_01, BSCullingProcess::Unk_02, BSCullingProcess::Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, unknown08, unknown10, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 #pragma once
 
 #include <cstdint>
 #include "declarations/NiRefObject.h"
+#include "../gamebryo/nimain/NiPoint3_331c458.h"
 
 class BSGeometry;
 class NiLight;
@@ -19,11 +21,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-struct NiBound
-{
-    std::uint8_t unknown00[0x10];            // 00
-};
 
 class BSCullingProcess
 {

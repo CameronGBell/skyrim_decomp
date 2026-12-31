@@ -3,19 +3,15 @@
 // Code origin: original; the listing, community declarations and CrashLogger PDB names only
 // ActorProcess, NiAVObject, NiNode, BSFadeNode: EXE_RTTI
 // NiAVObject::LookupBoneNodeByName, BSFadeNode::FindScabbardNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// MiddleHighProcessData, FixedStrings, BSFixedString, unk148: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::RefreshWeaponNode721370, NodeTree721370, NodeOwner721370, NodeOwner721370::node3D, FixedStrings::Instance1544f0, weaponNodeName, FindNamedNode, Slot00 to Slot24, gap000, gap00, owner, root, tree, strings, searchAll, text: GUESS(low)
+// MiddleHighProcessData, FixedStrings, unk148: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess::RefreshWeaponNode721370, NodeTree721370, NodeOwner721370, NodeOwner721370::node3D, FixedStrings::Instance1544f0, weaponNodeName, FindNamedNode, Slot00 to Slot24, gap000, gap00, owner, root, tree, strings, searchAll: GUESS(low)
 // middleHigh: GUESS(low); the community header declares a member of this name and offset in AIProcess, the community name of this class
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* text;
-};
+#include "../../bscore/BSFixedString.h"
 
 class FixedStrings
 {

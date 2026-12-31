@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "ce8925453e9e90b0d8d20b6fc2d41831a56a98e918231d6d977a4f1abc196772",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.cpp",
+          "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.h",
+          "reconstruction/gamebryo/niparticle/NiPSysModifier.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2c09d368205e75e96048d3a5e9e296c2a3b7799a3b73008546f811fb56a2df1c",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "9ff099e8fa6d1053e97dae266663f80e2587f962090698278d777bf1e68a2b6d",
+    "os": "windows",
+    "recipe_sha256": "5983c1358bf627a59e29c52c007a1c99444ba1d36e7e728c2019a0497f65386d",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894404806,
+    "rva": "0xfd8cb0",
+    "schema": 2,
+    "source_sha256": "fc8b823d5d162f4e4e568b9b0894b290490f66afee87d0d277d6ff56d7f740bb",
+    "status": "pass",
+    "symbols": [
+      "?IsEqual@BSWindModifier@@UEAA_NPEAVNiObject@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2c09d368205e75e96048d3a5e9e296c2a3b7799a3b73008546f811fb56a2df1c",
+      "normalized_sha256": "9ff099e8fa6d1053e97dae266663f80e2587f962090698278d777bf1e68a2b6d",
+      "rva": 16616624,
+      "size": 62
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-5",
+  "function_id": "sse-steam-1-7-104-0xfd8cb0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-fpfast.json",
+    "sha256": "5983c1358bf627a59e29c52c007a1c99444ba1d36e7e728c2019a0497f65386d"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "032f23c0dbc85f6249708a3628ae71826098ddc085c7ace5deb0b9d747470fb2",
+          "code_sections": 1,
+          "object_sha256": "ce8925453e9e90b0d8d20b6fc2d41831a56a98e918231d6d977a4f1abc196772"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 58,
+          "code_bytes_total": 62,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16616624,
+          "size": 62,
+          "symbol": "?IsEqual@BSWindModifier@@UEAA_NPEAVNiObject@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "5983c1358bf627a59e29c52c007a1c99444ba1d36e7e728c2019a0497f65386d"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.cpp",
+          "source_revision": "fc8b823d5d162f4e4e568b9b0894b290490f66afee87d0d277d6ff56d7f740bb"
+        },
+        "symbol_map_sha256": "92ffa1c8f2c97e4db05c04fc0c00982c5fc66078db9070ed04d10d670a25d64d",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xfd8cb0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.cpp",
+    "digest": "fc8b823d5d162f4e4e568b9b0894b290490f66afee87d0d277d6ff56d7f740bb",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.cpp",
+      "reconstruction/gamebryo/nianimation/BSWindModifier_0fd8cb0.h",
+      "reconstruction/gamebryo/niparticle/NiPSysModifier.h"
+    ]
+  },
+  "submitter": "johnnyboyy",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/92ffa1c8f2c97e4db05c04fc0c00982c5fc66078db9070ed04d10d670a25d64d.json",
+    "sha256": "92ffa1c8f2c97e4db05c04fc0c00982c5fc66078db9070ed04d10d670a25d64d"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

@@ -1,21 +1,17 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: mixed (Fallout 3 sibling; community declarations; pinned-image observations, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // Adapted bodies: none known. The origin check reports NiNode::GetAt as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166
-// NiAVObject, NiNode, worldBound, flags, SetAlwaysDrawRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiBound, centerX, centerY, centerZ, radius, AsNode, GetAt, children, childrenCapacity, childrenSize, BSVisitControl, kContinue, kStop, TraverseScenegraphObjects, AlwaysDrawVisitor, Unk_01, Unk_02, unknown008, unknown0F8: GUESS(low) STANDIN
+// NiAVObject, NiNode, worldBound, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// radius, AsNode, GetAt, children, childrenCapacity, childrenSize, BSVisitControl, kContinue, kStop, TraverseScenegraphObjects, AlwaysDrawVisitor, Unk_01, Unk_02, unknown008, unknown0F8: GUESS(low) STANDIN
+// NiBound: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// SetAlwaysDrawRecursive: CRASHLOGGER_PDB(59818@2026.10.24); alternate name for the traversal in this unit
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_331c458.h"
 
-struct NiBound
-{
-    float centerX;  // 00
-    float centerY;  // 04
-    float centerZ;  // 08
-    float radius;   // 0C
-};
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 class NiNode;

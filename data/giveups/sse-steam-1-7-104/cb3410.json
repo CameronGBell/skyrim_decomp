@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb3410",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two drafts"
+      ],
+      "still_differs": "the frame is laid out in another way from the start",
+      "suspected_cause": "the class of the temporary arrays",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

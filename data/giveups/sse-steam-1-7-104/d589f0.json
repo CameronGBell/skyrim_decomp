@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd589f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "three forms of the fill with a matrix and the flags for repeat and smooth"
+      ],
+      "still_differs": "the order of the reference counts around the object; about 44% of the instructions",
+      "suspected_cause": "a scoped smart pointer",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

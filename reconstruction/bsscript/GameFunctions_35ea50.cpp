@@ -11,9 +11,9 @@ bool GameFunctions::ResetFallDamageTimer(const SCRIPT_PARAMETER*, ScriptData*, T
                                          ScriptLocals*, double&, std::uint32_t&)
 {
     Actor* const actor = dynamic_cast<Actor*>(a_thisObj);
-    if (actor && actor->Function675310()) {
+    if (actor && actor->GetCharController()) {
         // NOTE: original asks for the controller a second time instead of keeping the first result
-        bhkCharacterController* const controller = actor->Function675310();
+        bhkCharacterController* const controller = actor->GetCharController();
         if (Script_tls_0x600) {
             g_31dfb70->Function90f1b0(g_format183e608, controller->fallTimer);
         }

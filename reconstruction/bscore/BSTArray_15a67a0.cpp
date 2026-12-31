@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; one F4 sibling body named by the origin check only, not opened).
 // Code origin: the array template and Resize follow BSTArray_10f390.h and .cpp of the open PR #4082 at 94f73a4b0a (same contributor, MIT), whose Resize follows the merged bsscript/SkyrimVM_9d5630.cpp (0x9d5630); the elements are from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4_mbsscraparray-bstarray.cpp:79 resembles BSTArray::DestroyElements (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // 0x15a67a0 BSTArray<ArrayItem_15a67a0, BSTArrayHeapAllocator>::Resize
 // CI hash: 0x15a67a0 ?Resize@?$BSTArray@UArrayItem_15a67a0@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z
 // 0x15a68d0 BSTArray<ArrayItem_15a68d0, BSTArrayHeapAllocator>::Resize

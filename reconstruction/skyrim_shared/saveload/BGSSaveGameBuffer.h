@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names; the 2013 map of this game).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the class and its four virtual slots are declared as in the community headers
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -13,6 +13,7 @@
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
 // SaveValue: GUESS(low)
+// SaveFormID: SYMBOLS(tesv-2013-map); as in the merged BGSSaveGameBuffer_639a80.h
 // SaveEntryArray, SaveEntryMap, gSaveEntryMap, SaveTailSingleton, GetSaveTailSingleton, SaveElement, SaveMap, SaveList, SourceValue, SourceInner, SaveSource, HasSomething, SaveArrayGlobal, gSaveArrayA, gSaveArrayB, gSaveArrayC, SaveRecordEntry, SaveRecord: GUESS(low) STANDIN; partial views with invented names
 // SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
@@ -41,8 +42,8 @@ struct Block16
 };
 static_assert(sizeof(Block16) == 0x10, "Block16 size");
 
-// Producer of the block value; the target calls it with only the destination.
-extern void ProduceBlock16(Block16* a_block);
+// Makes the block, a quaternion, out of a rotation matrix; the function at 0xef9250.
+extern void ProduceBlock16(Block16* a_block, const void* a_rotation);
 
 // Save manager singleton read for its payload-suppression flag.
 struct SaveManager639f80
@@ -204,7 +205,8 @@ public:
     virtual Actor* GetActor();  // compared: 0x63a2e0
 
     // 0x639f80 BGSSaveGameBuffer::SaveBlock16
-    void SaveBlock16();
+    // Saves a rotation matrix as a quaternion; the callers also hand over the size of the matrix and the flags, which are not used.
+    void SaveBlock16(const void* a_rotation, std::uint32_t a_size, std::uint32_t a_flags);
     // callee at 0x63a070
     void ExpandBuffer(std::uint32_t a_size);
     // 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
@@ -217,6 +219,7 @@ public:
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);
     void SaveData(const void* a_data);
     void SaveForm(TESForm* a_form, std::uint32_t a_flags);  // callee at 0x639b00
+    void SaveFormID(std::uint32_t a_formID, std::uint32_t a_unusedMetaDataArg);  // callee at 0x639a80
 
     // Writes one plain value in the save's byte order.
     template <class T>

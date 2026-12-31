@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb62260 hkpSimpleShapePhantom::hkpSimpleShapePhantom
 // CI hash: 0xb62260 ??0hkpSimpleShapePhantom@@QEAA@PEAX0I@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpSimpleShapePhantom_b62260.h"
 
 // Builds the object from its arguments.

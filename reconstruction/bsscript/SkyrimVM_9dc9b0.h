@@ -4,48 +4,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // impl, TESFurnitureEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSmartPointer, BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, actor, targetFurniture, type, FurnitureEventType and its values, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy, BSHandleRefObject, IncRefCount, DecRefCount, DeleteThis, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, local event-name identifiers, argument fields, HeldReference, refCount, handleRefObject, ScriptEventName, ReportMissingEventName, HeldReference copy local: GUESS(low)
+// BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, actor, targetFurniture, type, FurnitureEventType and its values, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, local event-name identifiers, argument fields, HeldReference, handleRefObject, ScriptEventName, ReportMissingEventName, HeldReference copy local: GUESS(low)
 // SingleObjectRefrHandleArgument: EXE_RTTI
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
-
-enum class BSEventNotifyControl : std::uint32_t { kContinue };
+#include "../bscore/BSTEventSink.h"
+#include "../skyrim_shared/refs/BSHandleRefObject.h"
 
 template <class Event> class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event*, BSTEventSource<Event>*) = 0;
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // Acquire the shared reference atomically.
-    void IncRefCount() noexcept { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        // The atomic release updates the shared count.
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    static constexpr long kRefCountMask = 0x3ff;
-    // volatile: the count is changed only through interlocked operations.
-    volatile long refCount;  // 008
-};
 
 class TESObjectREFR
 {

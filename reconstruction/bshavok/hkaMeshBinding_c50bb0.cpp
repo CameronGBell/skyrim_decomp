@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc50bb0 hkaMeshBinding::hkaMeshBinding
 // CI hash: 0xc50bb0 ??0hkaMeshBinding@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkaMeshBinding_c50bb0.h"
 
 // Sets a new object to its starting values.

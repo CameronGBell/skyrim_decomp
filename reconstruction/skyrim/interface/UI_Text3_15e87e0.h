@@ -8,35 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class UI_Text3;
-
-struct UI_Text3Point
-{
-    float x;  // 0
-    float y;  // 4
-};
-
-struct UI_Text3HitResult
-{
-    UI_Text3*     element;        // 00
-    std::uint8_t  unknown08[0xC];  // 08
-    std::uint32_t hitValue;       // 14
-};
-static_assert(offsetof(UI_Text3HitResult, hitValue) == 0x14, "UI_Text3HitResult::hitValue offset");
-
-// The placement shared by interface elements: bounds relative to the parent element.
-struct UI_Text3Frame
-{
-    std::uint8_t   unknown00[12];   // 00
-    float          left;             // 0C
-    float          top;              // 10
-    float          right;            // 14
-    float          bottom;           // 18
-    std::uint8_t   unknown1c[0x14];  // 1C
-    UI_Text3Frame* parent;           // 30
-};
-static_assert(offsetof(UI_Text3Frame, parent) == 0x30, "UI_Text3Frame::parent offset");
+#include "UI_Text3Frame_15e87e0.h"
 
 class UI_Text3
 {

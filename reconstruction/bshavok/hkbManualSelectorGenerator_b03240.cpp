@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb03240 hkbManualSelectorGenerator::hkbManualSelectorGenerator
 // CI hash: 0xb03240 ??0hkbManualSelectorGenerator@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbManualSelectorGenerator_b03240.h"
 
 // Sets a new object to its starting values.

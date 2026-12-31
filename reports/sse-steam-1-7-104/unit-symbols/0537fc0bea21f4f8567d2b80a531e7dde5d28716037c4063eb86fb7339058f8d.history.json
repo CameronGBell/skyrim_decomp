@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0537fc0bea21f4f8567d2b80a531e7dde5d28716037c4063eb86fb7339058f8d.json",
+  "versions": [
+    {
+      "sha256": "0537fc0bea21f4f8567d2b80a531e7dde5d28716037c4063eb86fb7339058f8d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function389910@@YAXPEAURecordData_389910@@PEAVTESFile@@@Z",
+        "??0ChunkReader@@QEAA@PEAVTESFile@@@Z",
+        "?ReadPoint@ChunkReader@@QEAAXAEAVNiPoint3@@@Z",
+        "??1ChunkReader@@QEAA@XZ"
+      ]
+    }
+  ]
+}

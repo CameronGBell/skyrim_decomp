@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
-// Code origin: original clean-room reconstruction.
+// Code origin: original reconstruction from analysis of the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // RaceSexMenu, RaceSexMenu::ApplyHeadPartVariant, PlayerCharacter, TESNPC, BGSHeadPart: CRASHLOGGER_PDB(59818@2026.10.24)
 // HeadPartArray, RaceSliderData, RaceEntry, RaceEntryArray, g_playerSingleton, GetPlayerBaseNPC, SetHeadPart, RemoveHeadPart, headParts, races, raceIndex, sexIndex, sliders, partType, currentVal, data, size: GUESS(low) STANDIN

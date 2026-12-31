@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcef0f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft"
+      ],
+      "still_differs": "48 bytes too short; the image tests a record size for zero and then again in the loop condition, a test that cannot matter",
+      "suspected_cause": "an inlined read helper with a test of its own",
+      "best_similarity": 30.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

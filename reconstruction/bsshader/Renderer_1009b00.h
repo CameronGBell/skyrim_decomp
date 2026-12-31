@@ -9,13 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-struct D3D11Guid
-{
-    std::uint32_t data1;
-    std::uint16_t data2;
-    std::uint16_t data3;
-    std::uint8_t  data4[8];
-};
+#include "D3D11Guid_10085a0.h"
 
 struct Win32Rect
 {

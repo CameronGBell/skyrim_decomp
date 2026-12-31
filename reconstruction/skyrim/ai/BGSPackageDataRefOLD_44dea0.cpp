@@ -1,24 +1,21 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (community declarations and the New Vegas sibling source through the included shared headers; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form is that of the matched twin 0x44eb40 (reconstruction/unmapped/support/Owner44eb40.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x44dea0 BGSPackageDataRefOLD::Function44dea0
-// Adapted bodies: none
+// Adapted bodies: BGSPackageDataRefOLD::Function44dea0, from its twin 0x44eb40 (reconstruction/unmapped/support/Owner44eb40.cpp)
 #include "BGSPackageDataRefOLD_44dea0.h"
 
-#include <intrin.h>
-
-void BGSPackageDataRefOLD::Function44dea0(TESFile* a_file)
+// Reads its number when the chunk is the one for it, and then goes on to the next chunk.
+void BGSPackageDataRefOLD::Function44dea0(TESFile& a_file)
 {
-    // 'CNAM' as a little-endian dword: the bytes C, N, A, M.
-    if (a_file->GetTESChunkID() != 0x4D414E43) {
-        return;
+    if (a_file.GetCurrentSubRecordType() == kTagCNAM) {
+        std::uint32_t id = 0;
+        a_file.ReadData(&id, sizeof(id));
+        a_file.SeekNextSubrecord();
+        if (a_file.SwapsBytes()) {
+            ByteOrder::Swap(id);
+        }
+        unk18 = id;
     }
-    std::uint32_t data = 0;
-    a_file->ReadData(&data, sizeof(data));
-    a_file->SeekNextSubrecord();
-    if (a_file->unk2E9) {
-        // Convert the 32-bit word from big-endian to host byte order.
-        data = _byteswap_ulong(data);
-    }
-    unk18 = data;
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd79430",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form: the merged stream reader with a growing buffer written by hand"
+      ],
+      "still_differs": "size and capacity of the buffer stay in registers, and the cleanup; about 73% of the instructions",
+      "suspected_cause": "the buffer type",
+      "best_similarity": 27.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

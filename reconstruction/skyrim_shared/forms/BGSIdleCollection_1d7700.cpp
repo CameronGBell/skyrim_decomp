@@ -4,6 +4,7 @@
 // Adapted bodies: BGSIdleCollection::ClearDataComponent from the cited CC0 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14013fed0.cpp:35
 // BGSIdleCollection::ClearDataComponent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CI hash: 0x1d7700 ?ClearDataComponent@BGSIdleCollection@@UEAAXXZ
 // 0x1d7700 BGSIdleCollection::ClearDataComponent
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BGSIdleCollection_1d7700.h"

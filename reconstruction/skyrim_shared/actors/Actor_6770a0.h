@@ -1,13 +1,16 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, AIProcess, bhkCharacterController, NiAVObject, NiTransform, NiPoint3: EXE_RTTI
+// Actor, TESObjectREFR, AIProcess, bhkCharacterController, NiAVObject: EXE_RTTI
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // Actor::SetPosition, TESObjectREFR::Get3D2, Actor::currentProcess, AIProcess::GetCharController, NiAVObject::local, NiTransform::translate, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetPositionBase, bhkCharacterController::SetPosition, g_tlsMemCtx, ScopedCtx_147420, prev, kData19ba670, Slot00 to Slot6F, flags218, unk240: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 extern __declspec(thread) std::uint32_t g_tlsMemCtx;
 
@@ -21,19 +24,8 @@ struct ScopedCtx_147420
     std::uint32_t prev;  // 00
 };
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct NiTransform
-{
-    std::uint8_t unk00[36];  // 00
-    NiPoint3     translate;    // 24
-};
 static_assert(offsetof(NiTransform, translate) == 0x24, "NiTransform::translate offset");
 
 class NiAVObject

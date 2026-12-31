@@ -2,10 +2,12 @@
 // Code origin: the bodies are original reconstructions from the pinned image listing; the class outline (hkpMoppAssembler and its base) repeats hkpMoppDefaultAssembler_112dae0.h of the open pull request 4239 at a95a2c4e37 (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpMoppAssembler, hkpMoppDefaultAssembler: STANDIN EXE_RTTI; the two functions work on the object that 0x112db10 passes on, a member function of this class
-// MoppState112df50: STANDIN GUESS(low); the numbers handed down from node to node, only two of them are read
+// MoppState112df50: STANDIN GUESS(low); the numbers handed down from node to node, only the fields in use are named
 // Function112e540, Function112df50, unk10, unk20, a_index, a_value, a_node, a_outer, a_current: GUESS(low)
-// MoppState112df50::unk00, MoppState112df50::unk40, MoppState112df50::unk44, Callee112ecf0, Callee112ea80: GUESS(low)
+// MoppState112df50::unk00, MoppState112df50::unk34, MoppState112df50::unk38: GUESS(low)
+// MoppState112df50::unk40, MoppState112df50::unk44, Callee112ecf0, Callee112ea80: GUESS(low)
 // hkReferencedObject, DataA112d510, Callee112ebf0: from bshavok/hkReferencedObject.h, unmapped/support/Obj112d510.h and unmapped/support/Obj112e350.h, labelled there
+// AxisRange, lower, upper, ranges, shift, offsets: GUESS(low); per-axis limits and their relative encoding
 #pragma once
 
 #include <cstddef>
@@ -18,12 +20,24 @@
 void Callee112ecf0(void*, std::uint32_t, std::uint32_t);  // callee at 0x112ecf0, declared only
 void Callee112ea80(void*, std::uint32_t, std::uint32_t);  // callee at 0x112ea80, declared only
 
+struct AxisRange
+{
+    std::int32_t lower;
+    std::int32_t upper;
+};
+
 struct MoppState112df50
 {
-    std::uint8_t unk00[0x40];  // 00
+    std::uint8_t unk00[0xC];    // 00
+    AxisRange    ranges[3];     // 0C
+    std::int32_t shift;         // 24
+    std::int32_t offsets[3];    // 28
+    std::int32_t unk34;        // 34
+    std::uint8_t unk38[8];     // 38
     std::int32_t unk40;        // 40
     std::int32_t unk44;        // 44
 };
+static_assert(offsetof(MoppState112df50, unk34) == 0x34, "MoppState112df50::unk34 offset");
 static_assert(offsetof(MoppState112df50, unk40) == 0x40, "MoppState112df50::unk40 offset");
 static_assert(offsetof(MoppState112df50, unk44) == 0x44, "MoppState112df50::unk44 offset");
 

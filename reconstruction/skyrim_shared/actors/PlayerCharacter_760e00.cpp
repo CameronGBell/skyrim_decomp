@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x760e00 PlayerCharacter::Unk_15
-// Adapted bodies: none in this file; the header discloses Actor::IsTrespassing, adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: Actor::IsTrespassing follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). The handle constructor and equality test come from skyrim/ai/BSPointerHandleManagerInterface.h.
 #include "PlayerCharacter_760e00.h"
 
 // When the player is the camera target or rides, tells the camera whether the weapon is sheathed; then resets the value and lets the actor change its weapon state.

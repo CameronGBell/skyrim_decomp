@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 hand-written forms in local probes, compared by their normalised lines"
+      ],
+      "still_differs": "A few lines differ.",
+      "suspected_cause": "not known",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 17.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

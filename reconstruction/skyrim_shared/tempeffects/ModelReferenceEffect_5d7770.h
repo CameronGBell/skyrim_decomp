@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
 // ModelReferenceEffect, ModelReferenceEffect::ProcessEvent, ModelReferenceEffect::flags, ReferenceEffect, ReferenceEffect::controller, ReferenceEffectController, ReferenceEffectController::HandleEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::operator==, BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSTEventSink, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSTEventSource, SimpleAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSFixedString::operator==, BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSTEventSource, SimpleAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // AnimationEventStrings, AnimationEventStrings::unk000, AnimationEventStrings::stopEvent, GetAnimationEventStrings, ModelReferenceEffect::kStopRequested, unknown38, unknown68: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "skyrim_shared/tempeffects/BSTempEffect.h"
+#include "../../declarations/BSTEventSink.h"
 
 class ReferenceEffectController;
 
@@ -37,14 +39,6 @@ enum class BSEventNotifyControl
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() = default;                                                                          // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 class ReferenceEffectController
 {

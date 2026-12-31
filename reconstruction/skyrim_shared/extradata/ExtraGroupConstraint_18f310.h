@@ -2,13 +2,14 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraGroupConstraint: EXE_RTTI
-// BSExtraData, BSExtraData::next, BSExtraData::GetType, BSExtraData::IsNotEqual, BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared out of line because this function calls it as a separate routine (observed)
+// BSExtraData, BSExtraData::next, BSExtraData::GetType, BSExtraData::IsNotEqual: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraGroupConstraint::unk10, ExtraGroupConstraint::first, ExtraGroupConstraint::second, ExtraGroupConstraint::unk28: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class BSExtraData
 {
@@ -18,14 +19,6 @@ public:
     virtual bool IsNotEqual(const BSExtraData* a_other) const;
 
     BSExtraData* next;  // 08
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* _data{ nullptr };  // 00
 };
 
 class ExtraGroupConstraint : public BSExtraData

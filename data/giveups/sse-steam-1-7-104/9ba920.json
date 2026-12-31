@@ -21,6 +21,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/9ba920.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "BSStorage::ReadValue, which settles the reads and the byte order"
+      ],
+      "still_differs": "two slots are swapped and the original joins the form number in each branch; 285 against 307 bytes",
+      "suspected_cause": "the helper that joins the handle",
+      "best_similarity": 38.76,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

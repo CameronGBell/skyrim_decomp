@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function69d1f0@Actor_69d1f0@@QEAAX_NH@Z": {
+      "rva": 6935024,
+      "size": 317
+    },
+    "??0ArraySize@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?GetFactionChanges@ExtraDataList@@QEBAPEAVExtraFactionChanges@@XZ": {
+      "rva": 1511680,
+      "size": null
+    },
+    "?CollectWithChanges@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@0@Z": {
+      "rva": 1950096,
+      "size": null
+    },
+    "?Collect@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@@Z": {
+      "rva": 1950688,
+      "size": null
+    },
+    "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?AddOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z": {
+      "rva": 7712448,
+      "size": null
+    },
+    "?RemoveOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z": {
+      "rva": 7712640,
+      "size": null
+    },
+    "?Release@FactionList@@QEAAXXZ": {
+      "rva": 13510912,
+      "size": null
+    },
+    "??1ArraySize@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1FactionList@@QEAA@XZ": {
+      "rva": 3593472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function69d1f0@Actor_69d1f0@@QEAAX_NH@Z",
+        "rva": "0x69d1f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArraySize@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFactionChanges@ExtraDataList@@QEBAPEAVExtraFactionChanges@@XZ",
+        "rva": "0x171100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectWithChanges@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@0@Z",
+        "rva": "0x1dc190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Collect@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@@Z",
+        "rva": "0x1dc3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z",
+        "rva": "0x75aec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z",
+        "rva": "0x75af80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@FactionList@@QEAAXXZ",
+        "rva": "0xce2900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArraySize@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FactionList@@QEAA@XZ",
+        "rva": "0x36d500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

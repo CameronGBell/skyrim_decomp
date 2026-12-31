@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29b390",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the two paths for insert and remove on the merged table types"
+      ],
+      "still_differs": "the second parameter is stored in its home slot, and the temporaries lie elsewhere; about 21% of the instructions",
+      "suspected_cause": "the type of the second parameter",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

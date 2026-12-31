@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb18d10 hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier
 // CI hash: 0xb18d10 ??0hkbSetWorldFromModelModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbSetWorldFromModelModifier_b18d10.h"
 
 // Sets a new object to its starting values.

@@ -8,4 +8,4 @@
 #include "BSCoreMessage_17b1020.h"
 
 // Destroys the object when the program ends.
-Object17b1020 g_object20ccac0;
+BSCoreMessage g_object20ccac0;

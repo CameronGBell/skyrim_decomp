@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f89880af10a587a701a37f4b699f1b129933df709c7b9a97f8dc4bcbf0145093.json",
+  "versions": [
+    {
+      "sha256": "f89880af10a587a701a37f4b699f1b129933df709c7b9a97f8dc4bcbf0145093",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function97eef0@@YAXPEAUStatsMenu_97eef0@@@Z",
+        "?g_useSpecialSkills_97eef0@@3_NA",
+        "?GetSkillInfo_97eef0@@YAPEAUSkillInfo_97eef0@@H@Z",
+        "?FindRoot@StatsMenu_97eef0@@QEAAPEAXH@Z",
+        "??0PerkTreeVisitor_97eef0@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Unitize@Vec3_97eef0@@QEAAXXZ",
+        "?Visit@PerkTree_97eef0@@QEAAXAEAVPerkBuilder_97eef0@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1NodeArray_97eef0@@QEAA@XZ",
+        "??1ScrapSet_97eef0@@QEAA@XZ",
+        "??1PerkBuilder_97eef0@@QEAA@XZ",
+        "??1PerkTreeVisitor_97eef0@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

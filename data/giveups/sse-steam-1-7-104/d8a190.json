@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd8a190",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other orders of the declarations; the forms tried at 0xd89f20"
+      ],
+      "still_differs": "the position of one 16-byte store of zero before a call; about 2% of the instructions",
+      "suspected_cause": "the same as at 0xd89f20",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

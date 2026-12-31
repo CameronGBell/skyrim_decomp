@@ -1,39 +1,31 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x60fa80 Function60fa80
+// CI hash: 0x60fa80 ?Function60fa80@@YAXI@Z
 // Adapted bodies: none.
 #include "FreeFunction_60fa80.h"
 
-// Register the request callback and return its handle.
- static inline long long Schedule_60fa80()
- {
-     Callback_60fa80 callback;
-     callback.methods = Methods_60fa80;
-     callback.invoke = Invoke_60fa80;
-     callback.target = &callback;
-     return Register_60fa80(Instance_60fa80, &callback);
- }
- 
- // Store the request and, when enabled, complete it immediately or register a callback.
-void Function60fa80(int request)
+// Keeps the argument. When the system allows it, prepares the platform and sends a request, unless Function1274e20 says
+// that none is needed; Function60f8d0 learns at once when there is nothing to wait for.
+void Function60fa80(std::uint32_t a_unk3220b18)
 {
-    Request_60fa80 = request;
-    if (!SettingsInstance_60fa80()->enabled)
-        return;
-
-    if (!Instance_60fa80->active)
-        Start_60fa80(0);
-    else
-        Resume_60fa80();
-
-    Handle_60fa80 = -1;
-    if (!Ready_60fa80()) {
-         Handle_60fa80 = Schedule_60fa80();
-         if (Handle_60fa80 == -1)
-             Complete_60fa80(30);
-     } else {
-         Complete_60fa80(0);
-     }
- }
- 
+    g_unk3220b18 = a_unk3220b18;
+    if (Fn1598ef0()->flag11F) {
+        if (!g_platform31e0138->bEnablePlatform) {
+            Function600210(0);
+        } else {
+            Function600300();
+        }
+        g_request20b5240 = kNoRequest;
+        if (!Function1274e20()) {
+            g_request20b5240 = Function1253100(g_platform31e0138, &Function60f9f0);
+            if (g_request20b5240 == kNoRequest) {
+                Function60f8d0(kRequestFailed);
+            }
+        } else {
+            Function60f8d0(kDone);
+        }
+    }
+}

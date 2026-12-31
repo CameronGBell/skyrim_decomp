@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc7d920 hkpBvTreeAgent::hkpBvTreeAgent
 // CI hash: 0xc7d920 ??0hkpBvTreeAgent@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpBvTreeAgent_c7d920.h"
 
 // Builds the object from its arguments.

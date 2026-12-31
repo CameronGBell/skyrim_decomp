@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb43930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several forms of the perpendicular and cross helpers (best: 68 percent)",
+        "fast floating point flags: no change"
+      ],
+      "still_differs": "the all-ones constant is loaded at the very start in the original, and the shuffles come in another order",
+      "suspected_cause": "a comparison mask helper of the vector class",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

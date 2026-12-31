@@ -2,27 +2,28 @@
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_2_f4.cpp:165
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dbd2f0.cpp:105 resembles NiAVObject::SetFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2278 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:42 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::FilteredAddObject, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_2_f4.cpp (CC0-1.0).
-// TESObjectREFR, TESBoundObject, TESObjectLIGH, BSHandleRefObject, NiPointer, NiAVObject, NiCollisionObject, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESObjectREFR, TESBoundObject, TESObjectLIGH, NiPointer, NiAVObject, NiCollisionObject, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::FindReferenceFor3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::FilteredAddObject, FilteredAddObject, TESObjectLIGH::CanCarry, CanCarry, IncRefCount, DecRefCount, GetFormType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DeleteThis, sceneObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sceneObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddWorldObject_104d800, CanContainerHoldType_1e0bf0, AddObjectData, recurse, SetFlag, SetRigidUpdate, objectReference, kLight: GUESS(low)
 // g_preventHavokAddAll207bc80, g_preventHavokAddClutter207bc68: GUESS(low); two settings of the Havok section
-// refCount, unk00, unk08, unk0C, unk30, object, lightFlags: GUESS(low)
+// unk00, unk08, unk30, object, lightFlags: GUESS(low)
 // kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateRigid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "BSHandleRefObject.h"
 
 enum class FormType : std::uint8_t
 {
@@ -97,32 +98,6 @@ public:
     std::uint32_t lightFlags;  // EC
 };
 static_assert(offsetof(TESObjectLIGH, lightFlags) == 0xEC, "lightFlags offset");
-
-// The count of a handle object shares its word with the handle bits above it.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // References are taken and released on several threads.
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // References are taken and released on several threads.
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the count is only changed by interlocked operations, from several threads
-    volatile long refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class TESForm
 {

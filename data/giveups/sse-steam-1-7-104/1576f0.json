@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1576f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 34 forms: bit helpers, unlinking helpers, the order of lock and context, early declarations, cases that continue"
+      ],
+      "still_differs": "the registers of the object and of the previous record are swapped; about 19% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 81.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

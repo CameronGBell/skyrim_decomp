@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116aa10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one round of loop forms"
+      ],
+      "still_differs": "the second loop of the image tests the size of the array before it makes the end iterator in each pass",
+      "suspected_cause": "an iterator helper with a test of its own",
+      "best_similarity": 24.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

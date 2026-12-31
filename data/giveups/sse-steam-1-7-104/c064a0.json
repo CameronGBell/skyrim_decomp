@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc064a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms, starting from the merged neighbour 0xc05c10; the second adds the paths of two more kinds"
+      ],
+      "still_differs": "the stack frame is larger by 0x40 bytes; about 27% of the instructions",
+      "suspected_cause": "the layout of the job record",
+      "best_similarity": 73.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

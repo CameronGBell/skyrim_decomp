@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10ee090 hkOrientHingedBodyAction::hkOrientHingedBodyAction
 // CI hash: 0x10ee090 ??0hkOrientHingedBodyAction@@QEAA@PEAXAEBUhkVector4@@1MM0@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkOrientHingedBodyAction_10ee090.h"
 
 // Builds the object from its arguments.

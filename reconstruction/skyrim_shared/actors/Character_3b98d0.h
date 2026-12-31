@@ -2,30 +2,26 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; the array classes follow the merged unit skyrim_shared/actors/Character_3b9a20, and their Add the merged unit bscore/BSTArray_3aa130 (adapted from the sibling cited below).
 // Character, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, BSScrapArrayAllocator: EXE_RTTI
-// BSTArrayBase, BSTArrayBase::BSTArrayBase, ::~BSTArrayBase, BSTArray, BSScrapArray, BSFixedString, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase, BSTArrayBase::BSTArrayBase, ::~BSTArrayBase, BSTArray, BSScrapArray, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray::Add, BSTArrayBase::AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
-// Character::Function3b98d0, Character::Function547910, NameHolder3b98d0, NameHolder3b98d0::unk00, NameHolder3b98d0::name, BSFixedString::text, BSTArrayBase::used: GUESS(low)
+// Character::Function3b98d0, Character::Function547910, NameHolder3b98d0, NameHolder3b98d0::unk00, NameHolder3b98d0::name, BSTArrayBase::used: GUESS(low)
 // IAllocatorFunctor::Grow, ::Regrow, ::Release, BSTArrayAllocatorFunctor::owner, BSScrapArrayAllocator::Allocate, ::Reallocate, ::heap, ::block, ::room, ::unk14, BSTArray::Items, ::DestroyItems: GUESS(low)
-// a_holder, a_passed3, a_passed4, a_text, a_names, a_allocator, a_allocSize, a_itemSize, a_itemCount, a_newCount, a_oldCount, a_from, a_moved, a_owner, a_item, a_first, functor, items, item, index, left, names, Element, Allocator: GUESS(low)
+// a_holder, a_passed3, a_passed4, a_names, a_allocator, a_allocSize, a_itemSize, a_itemCount, a_newCount, a_oldCount, a_from, a_moved, a_owner, a_item, a_first, functor, items, item, index, left, names, Element, Allocator: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_b_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:196 resembles BSTArray::BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_b_f4.cpp:86 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407858f0.cpp:54 resembles BSTArray::Add (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_8_f4.cpp:288 resembles BSTArray::DestroyItems (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
+#include "../../bscore/BSFixedString.h"
 
 class ScrapHeap;
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_text);  // callee at 0xeb1040
-    ~BSFixedString();                            // callee at 0xeb1100
-
-    // 00
-    const char* text;
-};
 
 class BSTArrayBase
 {
@@ -44,6 +40,9 @@ public:
     ~BSTArrayBase();
 
     bool InitialReserve(IAllocatorFunctor& a_allocator, std::uint32_t a_itemCount, std::uint32_t a_itemSize);
+
+    // Makes room for a number of items in an array that has room for a_allocSize now (callee at 0xce0c10).
+    bool ReserveItems(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize, std::uint32_t a_itemCount);
 
     // Makes room for one more item; returns its index, or 0xFFFFFFFF when there is none (callee at 0xce0a20).
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);
@@ -95,11 +94,19 @@ template <class Element, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
+    // Starts empty.
+    BSTArray() {}
     // Starts empty, with room for a_itemCount items.
     explicit BSTArray(std::uint32_t a_itemCount)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
         InitialReserve(functor, a_itemCount, sizeof(Element));
+    }
+
+    // Makes room for at least a_itemCount items.
+    void Reserve(std::uint32_t a_itemCount)
+    {
+        ReserveItems(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::room, sizeof(Element), a_itemCount);
     }
 
     // Destroys the items and gives the storage back.

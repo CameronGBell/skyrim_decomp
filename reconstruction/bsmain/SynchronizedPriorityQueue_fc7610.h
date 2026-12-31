@@ -1,5 +1,7 @@
-// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the queue and its Reset are taken from unmapped/support/SynchronizedQueue_19e1a0.h (pull request 4603 at b1d25081d4, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140510000_6_o2.cpp:408 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_e_f4.cpp:675 resembles NiPointer::operator= (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: SynchronizedQueue::Reset, ThreadSpecificInterfaceManager, LockFreeQueueInterface, LockFreeQueueNode and NiPointer (unmapped/support/SynchronizedQueue_19e1a0.h, pull request 4603 at b1d25081d4, same contributor, MIT), whose destructors follow the merged HazardTable_19b200::~HazardTable_19b200 (unmapped/support/HazardTable_19b200.cpp, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SynchronizedPriorityQueue: EXE_RTTI STANDIN

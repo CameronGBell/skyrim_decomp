@@ -4,19 +4,14 @@
 // NiPoint3Interpolator: EXE_RTTI
 // IsPoint3ValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiKeyBasedInterpolator, NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the database name list carries NiPoint3Interpolator::IsEqual_*, and the body calls NiObject::IsEqual on the key data
 // pose, data, cachedKeyIndex: GUESS(low); members named for the measured accesses: point at 0x18, key data at 0x28, cached index at 0x30
 #pragma once
 #include <cstdint>
 #include "NiKeyBasedInterpolator.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "point size");
 
 // IsEqualInterpolatorBase: GUESS(low); the base IsEqual body the interpolator calls with itself and the compared object; declared here because the base header is outside this unit's edit scope

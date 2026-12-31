@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12ce990",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft of a check of the member names against a chain of rules"
+      ],
+      "still_differs": "everything beyond the overall shape; about 79% of the instructions",
+      "suspected_cause": "the nodes of the rule chain",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

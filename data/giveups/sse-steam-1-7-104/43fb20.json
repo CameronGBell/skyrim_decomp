@@ -26,6 +26,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/43fb20/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "switch, table and helper forms"
+      ],
+      "still_differs": "a second copy of the value and a multiply by one that the draft folds; 235 of 246 bytes",
+      "suspected_cause": "the container type and its iteration form",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -2,37 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMovementQueryPathFollowing, MovementAgentPathFollowerStandard, MovementAgent: GUESS(low); the function's this is the interface subobject at +0x28 of the agent, read from the listing
-// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // lock, unkF0, unkF4, unkF8, unk100, unk128, flags, nodeCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t unk00;
-    std::uint32_t unk04;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* lock;
-};
+#include "../../../bscore/BSReadWriteLock.h"
 
 // The first 0x28 bytes of the agent: the bases before the query interface.
 class MovementAgent

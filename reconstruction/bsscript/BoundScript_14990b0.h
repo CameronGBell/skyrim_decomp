@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; community headers through the included headers; the pinned image listing; the public Fallout 4 sibling decompilation; Fallout 4 PDB names through the included headers).
+// Source exposure: mixed (sibling source; community headers through the included headers; the pinned image listing; the public Fallout 4 sibling decompilation; Fallout 4 PDB names through the included headers; the included bscore/BSTArray.h, bscore/MemoryManager.h, labelled there).
 // Code origin: adapted from the cited sibling body; layouts and calls checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
@@ -7,6 +7,9 @@
 // a_result, a_type, a_diffType, a_values, a_object, a_size, a_settingCount, a_memory, a_settings: GUESS(low) STANDIN
 // BSScrapArrayAllocator, BSTArrayBase, MemoryManager, ScopedCtx_147420: declared and labelled in the included headers
 // Adapted bodies: operator new (operatornew) is treated as adapted; the source above has a body of the same shape.
+// count: GUESS(low) STANDIN; placeholder name
+// BSScrapArrayAllocator, BSTArrayBase, data, size: from bscore/BSTArray.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -36,6 +39,7 @@ public:
         return *this;
     }
 
+    // Counts a new holder of the script.
     static void Acquire(T* a_object)
     {
         // Counts are updated atomically across the engine's threads.
@@ -72,7 +76,8 @@ namespace BSScript
         };
         static_assert(sizeof(PropertySetting) == 0x20, "PropertySetting size");
 
-        // Makes a script holding a copy of the values.
+        // Makes the script while the thread has a memory tag of its own set, and hands it to the result. Without values
+        // the script gets no data pointer.
         static void Create(ScriptPointer14990b0<BoundScript>& a_result, const BSFixedString& a_type, DiffType a_diffType,
             SettingArray14990b0<PropertySetting>& a_values);  // compared: 0x14990b0
 

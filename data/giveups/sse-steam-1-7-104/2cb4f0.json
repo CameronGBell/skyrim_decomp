@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cb4f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "typed the grass data, the instanced shape and the property scales",
+        "wrote the set or append step as a small array helper",
+        "tried forms that give the target block order",
+        "ran all recipes"
+      ],
+      "still_differs": "The target puts the append block first and hoists the array address and zero store above the size test. Forms with the right order sink those two instructions.",
+      "suspected_cause": "Block layout of the set or append helper.",
+      "best_similarity": 95.85,
+      "similarity_basis": "aligned matching bytes of the best compare 370/386 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2cb4f0.cpp"
+      }
+    }
+  ]
+}

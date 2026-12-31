@@ -22,6 +22,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/85b6e0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared scrap array, corrected object ID offset, predicate, increment in the lookup and two ways of remembering the match."
+      ],
+      "still_differs": "The index and entry address stay in other registers, and an extra register is saved on entry.",
+      "suspected_cause": "How the lookup and the output copy are inlined together.",
+      "best_similarity": 30.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e4c3bbd091c0d90ddb9840f9156f8725bca2c4cb2512f59ed63fa5684bb27ee.json",
+  "versions": [
+    {
+      "sha256": "0e4c3bbd091c0d90ddb9840f9156f8725bca2c4cb2512f59ed63fa5684bb27ee",
+      "base": null,
+      "added": [
+        "__imp_GetTickCount",
+        "?Function7514f0@PlayerCharacter@@QEAAXXZ",
+        "?GetWeapon@Actor@@QEBAPEAVTESObjectWEAP@@_N@Z"
+      ]
+    }
+  ]
+}

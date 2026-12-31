@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc67630",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms: the patch copied by value, the object copied to a local"
+      ],
+      "still_differs": "the key and a copy of the object are kept on the stack; about 63% of the instructions",
+      "suspected_cause": "local copies in the original",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the copy"
+      ],
+      "still_differs": "the copy goes through one place more in the draft",
+      "suspected_cause": "the copy of the patch class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

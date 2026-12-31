@@ -2,6 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1d9eb0 BGSOpenCloseForm::SetOpenState
+// CI hash: 0x1d9eb0 ?SetOpenState@BGSOpenCloseForm@@SA_NPEAUBGSOpenCloseFormRef@@_N1@Z
 // Adapted bodies: none.
 #include "BGSOpenCloseForm_1d9eb0.h"
 
@@ -17,6 +18,7 @@ static inline bool BGSOpenCloseFormIsGraph(BGSOpenCloseFormGraph* graph)
 }
 
 // Queue or play an open or close transition and optionally notify the door manager.
+// The CrashLogger PDB lists this without parameters and returning nothing; this declaration follows what the body reads and returns.
 bool BGSOpenCloseForm::SetOpenState(BGSOpenCloseFormRef* ref, bool open, bool notify)
 {
     bool played = false;

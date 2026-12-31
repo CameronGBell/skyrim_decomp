@@ -9,6 +9,7 @@
 // CI hash: 0x668d10 ?Function668d10@Owner668d10@@QEAAXMAEBVNiPoint3@@@Z
 #include "Owner668d10.h"
 #include <intrin.h>
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // PackedTaskData, BSPackedTask, data, integer, real, pointer, byte, boolean: STANDIN GUESS(low)
 union PackedTaskData
@@ -25,15 +26,7 @@ struct BSPackedTask
     PackedTaskData data[16];
 };
 
-// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // guess: a near twin of matched code; its role here is not established.
 void Owner668d10::Function668d10(float a_scale, const NiPoint3& a_position)
 {

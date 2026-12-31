@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96b256ebf5e810e632b1df8b77c4140cd7ec74a305a892e75c3d14dc635383c9.json",
+  "versions": [
+    {
+      "sha256": "96b256ebf5e810e632b1df8b77c4140cd7ec74a305a892e75c3d14dc635383c9",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Function914af0@Filter914af0@@QEAA_NPEAVInventoryEntryData@@@Z",
+        "?Function940d00@@YA_NPEAVInventoryEntryData@@@Z",
+        "?IsWorn@InventoryEntryData@@QEBA_NXZ",
+        "?IsGold@@YA_NPEAVTESBoundObject@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?HandleEntryPoint38cff0@@YAXW4ENTRY_POINT@@PEAVActor@@PEAVTESForm@@PEAVTESBoundObject@@PEAM@Z",
+        "?GetActorBase@Actor@@QEAAPEAVTESNPC@@XZ",
+        "?FindOutfitExtra@@YAPEAUOutfitExtra@@PEAVExtraDataList@@@Z",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z",
+        "?GetCountDelta@InventoryEntryData@@QEBAHXZ",
+        "?SetCountDelta@InventoryEntryData@@QEAAXH@Z",
+        "?GetOwner@ExtraDataList@@QEAAPEAVTESForm@@XZ",
+        "?Function229900@InventoryEntryData@@QEBA_NPEAVPlayerCharacter@@PEAVTESForm@@_N@Z"
+      ]
+    }
+  ]
+}

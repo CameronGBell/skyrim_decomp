@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15a89e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the canonical cookie and upper-16-bits test under the default recipe and the /GS recipe"
+      ],
+      "still_differs": "the candidate adds a frame, tests the upper bits with a movabs compare, and calls the reporter with a trailing trap; the target has no frame, uses rol/test, repne branch hints and a tail jump",
+      "suspected_cause": "this is the compiler's own out-of-line security-check sequence; the branch-prediction prefixes and canned shape come from the compiler recognizing the CRT function, which a per-unit hand-written definition does not trigger",
+      "best_similarity": 21.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "opencode-go/qwen4-max",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

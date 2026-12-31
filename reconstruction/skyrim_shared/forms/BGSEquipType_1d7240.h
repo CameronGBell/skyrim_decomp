@@ -1,20 +1,16 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSEquipType, BaseFormComponent, equipSlot, TESForm, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::formType, BGSEquipSlot, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSEquipType, equipSlot, TESForm, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::formType, BGSEquipSlot, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // ResolveEquipSlot1d7240, equipSlotFormID, unk00, kEquipSlot: GUESS(low); the method is a non-virtual helper that swaps a stored form id for the form it names
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class BGSEquipSlot;
 class TESFile;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm
 {

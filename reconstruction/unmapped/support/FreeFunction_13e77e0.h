@@ -36,4 +36,5 @@ struct Alloc_13e77e0 {
 
 extern "C" Alloc_13e77e0* GetAlloc_13e77e0(PairVec_13e77e0* vec);
 
-void Function13e77e0(PairVec_13e77e0* vec, std::size_t newCap);
+template <class Vector>
+void Function13e77e0(Vector* vec, std::size_t newCap);

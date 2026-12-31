@@ -1,57 +1,67 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing.
-// g_memContext98dd00, MemContextGuard98dd00, saved, FaderNode98dd00, FaderPool98dd00, Alloc98dd00, g_faderPool98dd00, Function98dd00, unk00, val1C, val20, flag24, flag25, flag26, Submit, allocator08, Acquire: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// InterfaceStrings, InterfaceStrings::faderData, IUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, as in skyrim/interface/UIMessageQueue.h
+// MessageDataFactoryManager, FaderData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// MessageDataFactoryManager::Create, FaderData::sub_1408D7790: named as in skyrim/interface/UIMessageQueue.h and unmapped/support/FaderData_98ee00.h
+// g_interfaceStrings21a05c8, kMessageMemoryContext, Function98dd00, a_name, unk00, unk08, unk0A, unk10, unk14, unk18, val1C, val20, flag24, flag25, flag26, a_invertFlag, a_flagB, a_valB, a_flagC, a_valA: GUESS(low)
+// BSFixedString, ScopedCtx_147420: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-extern __declspec(thread) std::uint32_t g_memContext98dd00;
+#include "../../bscore/BSFixedString.h"
+#include "../../leaves/ScopedCtx_147420.h"
 
-struct MemContextGuard98dd00
+// The names the interface looks up payloads by; only the one used here.
+class InterfaceStrings
 {
-    std::uint32_t saved;
+public:
+    std::uint64_t unk00;      // 00
+    BSFixedString faderData;  // 08
+};
+static_assert(offsetof(InterfaceStrings, faderData) == 0x08, "InterfaceStrings::faderData offset");
 
-    explicit MemContextGuard98dd00(std::uint32_t a_context) :
-        saved(g_memContext98dd00)
-    {
-        g_memContext98dd00 = a_context;
-    }
+// The base of the payloads.
+class IUIMessageData
+{
+public:
+    virtual ~IUIMessageData();
 
-    ~MemContextGuard98dd00()
-    {
-        g_memContext98dd00 = saved;
-    }
+    std::uint16_t unk08;     // 08
+    std::uint8_t  unk0A[6];  // 0A
+};
+static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData size");
+
+// Tells the fader menu how to fade.
+class FaderData : public IUIMessageData
+{
+public:
+    void sub_1408D7790();  // callee at 0x98ee00
+
+    std::uint32_t unk10;   // 10
+    std::uint32_t unk14;   // 14
+    std::uint32_t unk18;   // 18
+    float         val1C;   // 1C
+    float         val20;   // 20
+    bool          flag24;  // 24
+    bool          flag25;  // 25
+    bool          flag26;  // 26
+};
+static_assert(offsetof(FaderData, val1C) == 0x1C, "FaderData::val1C offset");
+static_assert(offsetof(FaderData, flag26) == 0x26, "FaderData::flag26 offset");
+
+// Makes payloads by name on the heap.
+class MessageDataFactoryManager
+{
+public:
+    static IUIMessageData* Create(const BSFixedString& a_name);  // callee at 0x62e6a0
 };
 
-struct FaderNode98dd00
-{
-    std::uint8_t unk00[0x1C];
-    float        val1C;
-    float        val20;
-    bool         flag24;
-    bool         flag25;
-    bool         flag26;
+extern const InterfaceStrings* g_interfaceStrings21a05c8;
 
-    void Submit();  // callee: 0x98ee00
-};
-static_assert(offsetof(FaderNode98dd00, val1C) == 0x1C, "FaderNode98dd00::val1C");
-static_assert(offsetof(FaderNode98dd00, val20) == 0x20, "FaderNode98dd00::val20");
-static_assert(offsetof(FaderNode98dd00, flag24) == 0x24, "FaderNode98dd00::flag24");
-static_assert(offsetof(FaderNode98dd00, flag25) == 0x25, "FaderNode98dd00::flag25");
-static_assert(offsetof(FaderNode98dd00, flag26) == 0x26, "FaderNode98dd00::flag26");
-
-struct FaderPool98dd00
-{
-    std::uint8_t unk00[0x8];
-    struct Alloc98dd00
-    {
-        FaderNode98dd00* Acquire();  // callee: 0x62e6a0
-    } allocator08;
-};
-static_assert(offsetof(FaderPool98dd00, allocator08) == 0x8, "FaderPool98dd00::allocator08");
-
-extern FaderPool98dd00* g_faderPool98dd00;
+// The allocation context interface messages are made under.
+constexpr std::uint32_t kMessageMemoryContext = 0x46;
 
 void Function98dd00(bool a_invertFlag, bool a_flagB, float a_valB, bool a_flagC, float a_valA);  // compared: 0x98dd00

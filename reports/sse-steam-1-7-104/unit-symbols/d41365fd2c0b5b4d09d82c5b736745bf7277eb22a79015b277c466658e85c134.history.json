@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d41365fd2c0b5b4d09d82c5b736745bf7277eb22a79015b277c466658e85c134.json",
+  "versions": [
+    {
+      "sha256": "d41365fd2c0b5b4d09d82c5b736745bf7277eb22a79015b277c466658e85c134",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function130e940@@YAIPEAUOwner_130e940@@PEBUHolder1305700@@@Z",
+        "__security_cookie",
+        "?GetContext_130e940@@YAPEAUTelemetryContext_130e940@@XZ",
+        "??_7?$CopyableCallable@UHandlerA_130e940@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?DestroyA_130e940@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@6B@",
+        "?SendFirst_130e940@@YA?AUOperationProxy_130e940@@PEBUHolder1305700@@_JAEBV?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?IsValid@OperationProxy_130e940@@QEBA_NXZ",
+        "??_7?$CopyableCallable@UHandlerB_130e940@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?DestroyB_130e940@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z@detail@bnet_std@@@Z",
+        "?SendSecond_130e940@@YA?AUOperationProxy_130e940@@PEBUHolder1305700@@AEBV?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z",
+        "??1OperationProxy_130e940@@QEAA@XZ",
+        "__security_check_cookie",
+        "??1?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

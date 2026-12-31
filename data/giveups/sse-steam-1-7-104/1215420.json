@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1215420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "A sentinel inside the search loop scored 77 of 200. Conditional selection in a shared helper scored 114.",
+        "Testing the sentinel in the loop condition scored 131 of 200. Copying the index before incrementing scored 80.",
+        "A guarded do-while scored 116 with the index declared inside the guard and 82 with it declared outside."
+      ],
+      "still_differs": "The best-scoring search keeps a separate running offset. Removing it in a guarded loop changed the initialization order and register choices.",
+      "suspected_cause": "The location of the index initialization appears to affect whether the compiler keeps a separate array offset.",
+      "best_similarity": 65.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1215420-movement-controller-array-search.md"
+      }
+    }
+  ]
+}

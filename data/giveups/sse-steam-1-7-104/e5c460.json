@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5c460",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms of merging two string arrays; a resize that stays a call gained most"
+      ],
+      "still_differs": "the registers in the comparison of the smallest and largest values; about 69% of the instructions",
+      "suspected_cause": "the order of the operands",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

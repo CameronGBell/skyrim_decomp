@@ -9,26 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-// Installs a memory context for its scope and puts the previous one back afterwards.
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
+#include "AutoMemContext_9e3870.h"
 
 class NiCullingProcess;
 

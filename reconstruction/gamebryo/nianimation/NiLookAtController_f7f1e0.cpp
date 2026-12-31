@@ -21,7 +21,7 @@ NiObject* NiLookAtController::CreateClone(NiCloningProcess& a_cloning)
     // The id selects a memory context; what this value stands for is not known.
     AutoMemContext context(0x3F);
     NiLookAtController* clone = new NiLookAtController;
-    CopyMembers(clone, a_cloning);
+    NiTimeController::CopyMembers(clone, a_cloning);
     // The raw field is copied first and then each setting through its accessors; the sibling does the same.
     clone->lookAtFlags = lookAtFlags;
     clone->SetFlip(GetFlip());

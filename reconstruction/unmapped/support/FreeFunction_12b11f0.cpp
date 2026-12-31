@@ -2,6 +2,7 @@
 // Code origin: the resize body follows the merged ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp) and ResizeOwningArray (pull request 4108 at 37670cbba4, unmapped/support/FreeFunction_932450.cpp, same contributor, CC0-1.0); the array is a stand-in written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x12b11f0 Function12b11f0
+// CI hash: 0x12b11f0 ?Function12b11f0@@YA_NPEAUArray12b11f0@@I@Z
 // Adapted bodies: ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp) and ResizeOwningArray (pull request 4108 at 37670cbba4, unmapped/support/FreeFunction_932450.cpp, same contributor, CC0-1.0)
 // entry, count, i, ok: GUESS(low)
 #include "FreeFunction_12b11f0.h"

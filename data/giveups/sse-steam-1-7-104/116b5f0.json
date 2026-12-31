@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116b5f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Inline and separate bit checks, one or two construction sites for event dispatch after a flag change."
+      ],
+      "still_differs": "The update and dispatch paths still differ in register allocation.",
+      "suspected_cause": "A pointer may be reloaded across event dispatch.",
+      "best_similarity": 36.96,
+      "similarity_basis": "85 of 230 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkThreadMemorySource, bhkThreadMemorySource::Allocate, bhkThreadMemorySource::Deallocate, lock, a_size, a_alignment, a_pointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryAllocator, IMemoryHeap, MemoryStats, a_stats, a_block: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IMemoryHeap lists the methods of its own bases too
 // IMemoryHeap::Size, ::GetMemoryStats, ::ContainsBlockImpl, ::AllocateAlignImpl, ::DeallocateAlignImpl, ::TryAllocateImpl, ::GetName, ::Allocate, ::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkThreadMemorySource::sub_140E39380, bhkThreadMemorySource::sub_140E389B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function10e31d0, a_usedSize, unk38, MemoryBlock10e4220, header, kPageAlign, kHeaderSize, kSizeMask, kDecommittedFlag, kMemDecommit: GUESS(low)
+// Function10e31d0, a_usedSize, unk38, region, unk78, MemoryBlock10e4220, header, kPageAlign, kHeaderSize, kSizeMask, kDecommittedFlag, kMemDecommit: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -47,6 +47,7 @@ static_assert(offsetof(MemoryBlock10e4220, header) == 0x00, "MemoryBlock10e4220:
 class bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap
 {
 public:
+    ~bhkThreadMemorySource() override;
     void* Allocate(std::size_t a_size, std::uint32_t a_alignment) override;  // 08; compared: 0x10e2560
     void Deallocate(void* a_pointer, std::uint32_t a_alignment) override;    // 09; compared: 0x10e25d0
 
@@ -57,7 +58,9 @@ public:
     void sub_140E39380(MemoryBlock10e4220* a_block);  // compared: 0x10e4220
 
     BSCriticalSection lock;    // 10
-    std::uint8_t unk38[0xA0];  // 38
+    std::uint8_t unk38[0x38];  // 38
+    void* region;              // 70
+    std::uint8_t unk78[0x60];  // 78
 };
 static_assert(offsetof(bhkThreadMemorySource, lock) == 0x10, "bhkThreadMemorySource::lock offset");
 static_assert(sizeof(bhkThreadMemorySource) == 0xD8, "bhkThreadMemorySource size");

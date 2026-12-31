@@ -7,13 +7,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct MiddleHighProcessData
 {

@@ -27,8 +27,14 @@ public:
     virtual void InitItemImpl() ;  // 13
     virtual bool SetFormEditorID(const char* a_str) ;  // 33
     virtual std::uint32_t GetDescriptorType();  // 3B
-    void Function559ad0(std::uint64_t a_value);  // compared: 0x559ad0
+    static void Function559ad0(BGSSoundDescriptorForm* a_form, std::uint64_t a_value);  // compared: 0x559ad0
 
     std::uint8_t unknown20[0x10];  // 20
 };
 static_assert(sizeof(BGSSoundDescriptorForm) == 0x30, "BGSSoundDescriptorForm size");
+
+// Function0ce2240: GUESS(low); helper, writes a 32-bit value through its first argument
+void Function0ce2240(std::uint32_t* a_out, std::uint64_t a_value, std::uint32_t a_seed);
+
+// g_table1e73b0: GUESS(low); global hash table object at the referenced address
+extern HashTable1e73b0 g_table1e73b0;

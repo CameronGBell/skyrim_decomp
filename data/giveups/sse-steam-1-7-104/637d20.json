@@ -26,6 +26,36 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/637d20.cpp"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 35 forms after the merged 0x637c30: named local, temporary, helpers by value, guards"
+      ],
+      "still_differs": "the target has 4 states, the draft 2",
+      "suspected_cause": "a guess: one more live object in the target, before the memory context",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "reading straight into the buffer of the caller, with a plain and with a case-sensitive string; it has the score below"
+      ],
+      "still_differs": "the whole function agrees only with the full body of the merged 0x637b30 expanded into it, whose tests for a missing buffer can never matter here",
+      "suspected_cause": "the original expands 0x637b30; one shared inline definition for both would show that",
+      "best_similarity": 51.3,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

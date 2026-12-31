@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1244d70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged twin 0x1244e70 with its own types; other orders of the key copy; two shapes of the switch"
+      ],
+      "still_differs": "the place of one store to the stack, and one register; about 9% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 forms of the switch and the key on an earlier draft"
+      ],
+      "still_differs": "the key is stored before the call argument is set, not after; about 9% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

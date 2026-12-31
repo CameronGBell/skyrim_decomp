@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b04b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "initialised the land coords as a pointer and four bools",
+        "started the result from the first vertex height",
+        "computed the X slope before the Y slope",
+        "swapped a declaration order in a lab"
+      ],
+      "still_differs": "The second and third vertex heights swap vector registers, and the final store comes before a register restore in the target. The first compared candidate was 456 bytes against 453.",
+      "suspected_cause": "Register allocation only.",
+      "best_similarity": 82.12,
+      "similarity_basis": "similar bytes of the best align 372/453",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2b04b0.cpp"
+      }
+    }
+  ]
+}

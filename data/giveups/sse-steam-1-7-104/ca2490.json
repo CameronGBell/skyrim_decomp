@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xca2490",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a writer of a name and a value with quotes, both compilers"
+      ],
+      "still_differs": "two argument registers are kept over a call; about 74% of the instructions",
+      "suspected_cause": "whole-program optimization of the callee at 0xca2a70",
+      "best_similarity": 26.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

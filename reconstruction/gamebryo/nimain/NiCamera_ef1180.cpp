@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiPoint3, WorldPtToScreenPt3: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCamera, WorldPtToScreenPt3: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xef1180 NiCamera::WorldPtToScreenPt3
@@ -28,8 +29,8 @@ bool NiCamera::WorldPtToScreenPt3(
         xOut *= invW;
         yOut *= invW;
 
-        xOut *= (port.right - port.left) * 0.5f;
-        yOut *= (port.top - port.bottom) * 0.5f;
+        xOut *= port.HalfWidth();
+        yOut *= port.HalfHeight();
         xOut += (port.left + port.right) * 0.5f;
         yOut += (port.bottom + port.top) * 0.5f;
 

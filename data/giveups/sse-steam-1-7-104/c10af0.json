@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc10af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Pointer difference return type, local declaration order, explicit last index, a reference and 113 private variants."
+      ],
+      "still_differs": "The setup after resizing is scheduled differently.",
+      "suspected_cause": "The order and lifetime of the index and resized storage pointer may affect scheduling.",
+      "best_similarity": 97.77,
+      "similarity_basis": "351 of 359 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms: growth by hand, first step peeled, capacity and last index"
+      ],
+      "still_differs": "the count of new points is kept in 64 bits, not in 32; about 6% of the instructions",
+      "suspected_cause": "type of the count",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

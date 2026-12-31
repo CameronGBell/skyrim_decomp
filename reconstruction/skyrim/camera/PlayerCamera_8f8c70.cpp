@@ -87,7 +87,7 @@ void PlayerCamera::Function8f90e0()
 
 Point2* PlayerCamera::Function8f9100()
 {
-    auto state = cameraActor->Function6abb10() ? CameraStates::kDragon : CameraStates::kMount;
+    auto state = cameraActor->IsOnFlyingMount() ? CameraStates::kDragon : CameraStates::kMount;
     return &static_cast<ThirdPersonState*>(cameraStates[state])->freeRotation;
 }
 

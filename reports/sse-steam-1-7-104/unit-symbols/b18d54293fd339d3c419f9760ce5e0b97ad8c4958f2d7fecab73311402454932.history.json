@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b18d54293fd339d3c419f9760ce5e0b97ad8c4958f2d7fecab73311402454932.json",
+  "versions": [
+    {
+      "sha256": "b18d54293fd339d3c419f9760ce5e0b97ad8c4958f2d7fecab73311402454932",
+      "base": null,
+      "added": [
+        "??RCalculateActorScenePackageFunctor@@QEAAIPEAVBGSSceneAction@@@Z",
+        "?GetAliasHandle@TESQuest@@QEAA?AUObjectRefHandle@@I@Z",
+        "?ApplyToActor@BGSSceneAction@@QEAAXPEAVBGSScene@@PEAVActor@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ"
+      ]
+    }
+  ]
+}

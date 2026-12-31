@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb08f90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "both floating point settings, other helper forms"
+      ],
+      "still_differs": "the clipping branches in the target and one pointer is read in every case",
+      "suspected_cause": "the clipping helper",
+      "best_similarity": 25.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

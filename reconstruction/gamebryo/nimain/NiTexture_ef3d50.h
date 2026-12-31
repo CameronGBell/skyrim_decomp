@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, NiObject, NiTexture, BSFixedString, name, data, prev, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiTexture, name, prev, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTexture::~NiTexture: CRASHLOGGER_PDB(59818@2026.10.24)
 // CriticalSection, EnterCriticalSection, LeaveCriticalSection, g_textureListLock, g_textureListHead, g_textureListTail, ms_totalObjects, refCount, unknown0C, unknown10, unknown28, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low) STANDIN
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 struct CriticalSection
 {
@@ -46,14 +48,6 @@ public:
     ~NiObject() override = default;
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 
 class NiTexture : public NiObject
 {

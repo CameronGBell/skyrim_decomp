@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiFormArray_317e20.h and bsshader/ShadowSceneNode_1539b10.h; CrashLogger PDB names; names and the RemoveAt body from momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 through repository unit 0x317e20).
+// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiFormArray_317e20.h and bsshader/ShadowSceneNode_1539b10.h; CrashLogger PDB names; sibling names and the RemoveAt body from momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 through repository unit 0x317e20).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from repository unit 0x317e20 (the body of NiTLargeArray::RemoveAt), here with counted elements.
 // Owneree9eb0, Elementee9eb0, T, TAlloc, uiIndex, element: GUESS(low); the unit instantiates a member of the array template
@@ -7,6 +7,9 @@
 // RemoveAt: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the adapted body only
 // NiTLargeArray::RemoveAt, NiTNewInterface: CRASHLOGGER_PDB(59818@2026.10.24); NiTNewInterface is only named here, as the allocator of the array
 // Adapted bodies: NiTLargeArray::RemoveAt, from repository unit 0x317e20.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitlargearray.inl:7 resembles NiTLargeArray::RemoveAt (found by the origin check; the body came here through repository unit 0x317e20, and the file was not opened for this unit; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitlargearray.inl:6 resembles NiTLargeArray::RemoveAt (found by the origin check; the body came here through repository unit 0x317e20, and the file was not opened for this unit; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_9_f4.cpp:337 resembles NiTLargeArray::RemoveAt (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "bsshader/ShadowSceneNode_1539b10.h"

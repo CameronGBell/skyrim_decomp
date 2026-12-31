@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd7b170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of the constructor with stand-in types, and more by a second look"
+      ],
+      "still_differs": "the order of the first three stores, and the register of one pointer; about 25% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

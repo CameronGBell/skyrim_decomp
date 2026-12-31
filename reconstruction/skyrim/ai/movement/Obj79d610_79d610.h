@@ -1,5 +1,9 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code through the merged type-name accessors; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code through the merged type-name accessors; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the stand-ins and the shape of the constructor follow Obj79e930_79e930 of pull request 4634 at 25741b858b, same contributor, MIT; checked against the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_c_f4.cpp:53 resembles BSTSmallArrayHeapAllocator::GetData (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140be0000_5_o2.cpp:982 resembles BSTSmallArrayHeapAllocator::GetData (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:125 resembles BSTSmallArray::operator[] (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_7_o2.cpp:453 resembles BSTSingletonExplicit::BSTSingletonExplicit (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Obj79fbf0::Obj79fbf0 with its inline helpers, from Obj79e930_79e930 (pull request 4634 at 25741b858b, same contributor, MIT), which follows Obj79db30_79db30 and Obj79b960_79b960 (pull request 4603 at b1d25081d4, same contributor, MIT); there BSTSmallArrayHeapAllocator::GetData follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), and BSTSmallArray::~BSTSmallArray the merged bscore/BSTSmallArray_19aa30.h.
 // BSFixedString, Obj17b63c0, g_unk3350a10: from the included headers, labelled there

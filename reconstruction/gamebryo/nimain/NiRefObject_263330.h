@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; CommonLibSSE-NG declarations; locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, NiObject, IncRefCount, DecRefCount, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the constructors of a new object touch
@@ -6,6 +6,8 @@
 // The inline constructors at the root of the counted classes: the count starts at zero and the object joins the
 // program-wide total.
 // Adapted bodies: NiRefObject::NiRefObject, NiRefObject::IncRefCount are similar to CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

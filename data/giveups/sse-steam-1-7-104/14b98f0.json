@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b98f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the queued message as a temporary and as a named local, for the queue and for the overflow list; helpers for both pushes"
+      ],
+      "still_differs": "how the queue entry is built and destroyed around the two pushes",
+      "suspected_cause": "the entry's copy steps are not known",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 97.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the form of the merged suspend function; about 12 forms of the items"
+      ],
+      "still_differs": "the two slots and the register of the object",
+      "suspected_cause": "another inline helper that makes the item",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included leaves/ScopedEffectFactory.h, labelled there; names from leaves/ScopedCtx_147420.h, which ScopedEffectFactory.h includes, labelled there).
+// Source exposure: mixed (the pinned image listing; through skyrim/magic/ValueModifierEffect_5e6dd0.h, community declarations and CrashLogger PDB names; through skyrim/magic/EffectAllocation.h, community declarations and sibling symbol-file names; names from leaves/ScopedCtx_147420.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x5c51c0 Owner5c51c0::Function5c51c0

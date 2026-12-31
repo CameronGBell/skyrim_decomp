@@ -9,7 +9,10 @@
 // Passes the argument on to the persistent cell, when there is both an argument and such a cell.
 void Function310d50(TESWorldSpace* a_world, void* a_argument)
 {
-    if (a_argument && a_world->persistentCell) {
-        Function2c2f70(a_world->persistentCell, a_argument);
+    if (!a_argument) {
+        return;
+    }
+    if (auto* cell = a_world->persistentCell) {
+        Function2c2f70(cell, a_argument);
     }
 }

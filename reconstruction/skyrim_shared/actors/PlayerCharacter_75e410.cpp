@@ -9,10 +9,10 @@
 void PlayerCharacter::CreateMovementController_1406B6690()
 {
     Actor::CreateMovementController();
-    if (Function6a51b0()) {
-        Function6a51b0()->unk128.unk01();
-        Function6a51b0()->unk0D();
-        Gate75e410* gate = Function6a51b0()->unk03(kMovementKey75e410);
+    if (QMovementControllerNPC().ptr) {
+        QMovementControllerNPC().ptr->unk128.unk01();
+        QMovementControllerNPC().ptr->unk0D();
+        Gate75e410* gate = QMovementControllerNPC().ptr->unk03(kMovementKey75e410);
         if (gate) {
             gate->unk01(0.25f);
         }

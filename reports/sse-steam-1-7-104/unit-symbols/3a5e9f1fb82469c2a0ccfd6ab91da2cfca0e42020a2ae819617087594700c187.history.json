@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a5e9f1fb82469c2a0ccfd6ab91da2cfca0e42020a2ae819617087594700c187.json",
+  "versions": [
+    {
+      "sha256": "3a5e9f1fb82469c2a0ccfd6ab91da2cfca0e42020a2ae819617087594700c187",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?TestHavokLayer@BGSDebris@@QEAAXXZ",
+        "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$NiPointer@VNiNode@@@@AEBUArgsType@DBTraits@1@@Z",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ",
+        "?Function25f2b0@@YA_NPEAVNiAVObject@@@Z"
+      ]
+    }
+  ]
+}

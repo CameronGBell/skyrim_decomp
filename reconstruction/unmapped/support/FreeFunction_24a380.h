@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Str_24a380, StrWrap_24a380, Row_24a380, Event_24a380, Source_24a380, Holder_24a380, data00, str00, key00, val10, name00, id08, sourceF20, g_enabled_24a380, g_rows_24a380, g_count_24a380, GetHolder_24a380, Dispatch_24a380, Function24a380: GUESS(low)
+// SinkList_24a380, sinks, count, active, added, removed, dispatching: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -49,10 +50,23 @@ struct Event_24a380
 
 static_assert(offsetof(Event_24a380, id08) == 0x08, "layout");
 
+struct SinkList_24a380
+{
+    void** sinks;
+    std::uint64_t unk08;
+    std::uint32_t count;
+};
+static_assert(sizeof(SinkList_24a380) == 0x18, "sink list stride");
+
 struct Source_24a380
 {
-    std::uint8_t unk00[0x08];
+    SinkList_24a380 active;
+    SinkList_24a380 added;
+    SinkList_24a380 removed;
+    std::uint64_t unk48;
+    bool dispatching;
 };
+static_assert(offsetof(Source_24a380, dispatching) == 0x50, "dispatch flag");
 
 struct Holder_24a380
 {

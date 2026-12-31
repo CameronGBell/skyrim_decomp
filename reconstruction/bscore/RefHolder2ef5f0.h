@@ -1,11 +1,23 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through ScatterTable_383a40.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptFoundCallback, MovementParameters, BSSystemUtilitiesStrings: EXE_RTTI; partial views with only what the shared instance needs
 // RefHolder2ef5f0, Owner386ea0, EventSource992740, Object0xd76010, StreamUtility159de50: GUESS(low) STANDIN; the classes are not known, except that the type information of StreamUtility159de50 is BSStreamSystemUtility, which BSStreamSystemUtility.h declares without the destructor
+// ArchiveFoundStreamCB: EXE_RTTI; the image has it as BSResource::ArchiveFoundStreamCB
+// Found, a_unk1, a_unk2, a_unk3, lock, unk10, names: GUESS(low); named as in the merged ScriptFoundCallback_9eee20.h
+// g_sentinel_207e580: GUESS(low); named as in the merged FreeFunction_37ba00.h
+// ScatterTable_383a40: from ScatterTable_383a40.h, labelled there
 // object, unk00, unk08: GUESS(low)
 // GetSingleton: GUESS(low); CrashLogger lists 0x2ef5f0 as a slot of hkbBindable, but the function only returns a shared object
 #pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "../unmapped/support/ScatterTable_383a40.h"
+
+// Ends every chain of the scatter tables.
+extern BSTScatterTableEntry_383a40 g_sentinel_207e580;  // rva: 0x207e580
 
 // Holds a reference to a counted object.
 class RefHolder2ef5f0
@@ -48,15 +60,31 @@ public:
     void* unk08;  // 08
 };
 
-class ScriptFoundCallback
+// Is told about each file that a search of the archives finds.
+class ArchiveFoundStreamCB
 {
 public:
-    constexpr ScriptFoundCallback() {}
-    virtual ~ScriptFoundCallback();
+    constexpr ArchiveFoundStreamCB() {}
+    virtual ~ArchiveFoundStreamCB() {}                                 // 00
+    virtual void Found(void* a_unk1, const char* a_unk2, void* a_unk3) = 0;  // 01
+};
+
+// Collects the names of the script files that a search finds.
+class ScriptFoundCallback : public ArchiveFoundStreamCB
+{
+public:
+    constexpr ScriptFoundCallback() : lock(0), unk10(0), names{ 0, 0, 0, 0, &g_sentinel_207e580, 0, nullptr } {}
+    ~ScriptFoundCallback() override {}                                  // 00
+    void Found(void* a_unk1, const char* a_unk2, void* a_unk3) override;  // 01, callee at 0x9eee20
 
     // Returns the one object the whole program shares; it is made on first use.
     static ScriptFoundCallback* GetSingleton();
+
+    std::uint64_t       lock;   // 08
+    std::uint64_t       unk10;  // 10
+    ScatterTable_383a40 names;  // 18
 };
+static_assert(offsetof(ScriptFoundCallback, names) == 0x18, "ScriptFoundCallback::names offset");
 
 class Object0xd76010
 {

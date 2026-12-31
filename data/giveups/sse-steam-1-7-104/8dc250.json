@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8dc250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a reference to the entry, an iterator loop, helpers, goals by value and by reference"
+      ],
+      "still_differs": "5 bytes too short; only the saved registers differ, exception states equal",
+      "suspected_cause": "unknown",
+      "best_similarity": 62.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

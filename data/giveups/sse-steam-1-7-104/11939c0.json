@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11939c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms, with a block class for the ring and another order of the unlinking"
+      ],
+      "still_differs": "an offset of the allocator, the start of the function and the registers; about 50% of the instructions",
+      "suspected_cause": "the layout of the allocator",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

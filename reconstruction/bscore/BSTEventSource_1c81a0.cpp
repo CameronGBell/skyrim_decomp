@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, 2013 map names, Fallout 4 PDB names and executable RTTI through the included merged headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers, 2013 map names, Fallout 4 PDB names and executable RTTI through the included merged headers; CrashLogger PDB names; the pinned image listing). See BSTEventSource_1c81a0.h for F4 sibling comparisons of included definitions.
 // Code origin: the event source and its SendEvent come from the merged leaves/BSTEventSource.h; the append step follows BSTArray::push_back in the merged skyrim_shared/quest/TESQuest_3d0220.h, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1c81a0 BSTEventSource<Event_1c81a0>::SendEvent

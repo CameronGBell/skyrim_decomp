@@ -1,27 +1,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing
-// NiBSplineData, NiBSplineBasisData, NiPoint3, NiQuaternion, NiQuatTransform, NiBSplineInterpolator, NiBSplineTransformInterpolator, NiBSplineTransformInterpolator::NiBSplineTransformInterpolator, kInvalidPoint3, kInvalidQuaternion, kInvalidFloat, m_kTranslate, m_kRotate, m_fScale, m_kTransformValue, m_kTransCPHandle, m_kRotCPHandle, m_kScaleCPHandle, pad08: GUESS(low)
+// NiBSplineData, NiBSplineBasisData, NiQuaternion, NiQuatTransform, NiBSplineInterpolator, NiBSplineTransformInterpolator, NiBSplineTransformInterpolator::NiBSplineTransformInterpolator, kInvalidPoint3, kInvalidQuaternion, kInvalidFloat, m_kTranslate, m_kRotate, m_fScale, m_kTransformValue, m_kTransCPHandle, m_kRotCPHandle, m_kScaleCPHandle, pad08: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiBSplineData;
 class NiBSplineBasisData;
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other)
-        : x(other.x)
-        , y(other.y)
-        , z(other.z)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct NiQuaternion
 {

@@ -25,7 +25,7 @@ inline std::uint32_t GetEntrySlotMask(const InventoryEntryData* a_entry)
     if (BGSBipedObjectForm* biped = GetBipedObjectForm(a_entry->object)) {
         mask = biped->bipedModelData.bipedObjectSlots;
     } else if (TESBoundObject* object = a_entry->object) {
-        switch (std::uint32_t{ object->formType }) {
+        switch (static_cast<std::uint32_t>(object->formType)) {
         case kLightForm:
             mask = 0;
             break;
@@ -47,7 +47,7 @@ inline std::uint32_t GetEntrySlotMask(const InventoryEntryData* a_entry)
 std::uint32_t InventoryUtils::GetWornMaskVisitor::Visit(InventoryEntryData* a_entry)
 {
     const TESBoundObject* object = a_entry->object;
-    if (object && object->formType != kLightForm && object->formType != kWeaponForm && object->formType != kAmmoForm) {
+    if (object && object->formType != FormType::Light && object->formType != FormType::Weapon && object->formType != FormType::Ammo) {
         slotMask |= GetEntrySlotMask(a_entry);
     }
     return 1;

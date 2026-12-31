@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2b3c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a cast helper that fails for other classes, in 16 forms",
+        "the same without a null test"
+      ],
+      "still_differs": "it matches only with a null test on a pointer that was used before",
+      "suspected_cause": "the cast that the original uses for described classes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

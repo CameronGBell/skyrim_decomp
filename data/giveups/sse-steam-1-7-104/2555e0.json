@@ -19,6 +19,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the merged search of 0x255680 in the same steps, which matches",
+        "eleven forms without the test for a missing name, 136 bytes or less"
+      ],
+      "still_differs": "the form that matches tests a name that no caller leaves out, which the project does not accept",
+      "suspected_cause": "the original expanded its shared search function, which has that test",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

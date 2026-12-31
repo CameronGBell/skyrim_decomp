@@ -4,7 +4,7 @@
 // BSCacheDriveSystemUtility: EXE_RTTI
 // unk08, unk10, unk18, unk19: GUESS(low)
 // BSSpinLock, owningThread, lockCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the member at 10 is one is a guess
-// The shared bscore/BSSpinLock.h is not used: it leaves out the constructor and the volatile of the community class, and this constructor needs both.
+// The shared bscore/BSSpinLock.h is not used: it leaves out the volatile of the community class, and this constructor needs it.
 // Adapted bodies: BSSpinLock::BSSpinLock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:20 (MIT).
 #pragma once
 

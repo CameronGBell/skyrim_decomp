@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac6ce0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the existing scoped buffers",
+        "direct allocation and release on the stack",
+        "explicit sizes and other size types"
+      ],
+      "still_differs": "alignment, allocation and cleanup of the temporary pose buffer",
+      "suspected_cause": "another expansion of the allocator, or another compiler version",
+      "best_similarity": 57.6,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

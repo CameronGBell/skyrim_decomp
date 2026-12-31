@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20ca20",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "a pool of messages, a queue for each priority and a message with a text",
+      "suspected_cause": "the queue classes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x51d2a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct heap placement, nullable placement and a common allocation base, plus a cached stream for open and close."
+      ],
+      "still_differs": "297/615. The bit count is calculated after allocation and the stream state uses fewer saved registers.",
+      "suspected_cause": "Allocation cleanup and the time when the byte count becomes a constructor argument.",
+      "best_similarity": 48.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

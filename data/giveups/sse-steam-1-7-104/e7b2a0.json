@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the checks one by one and together",
+        "a switch",
+        "lookup helpers"
+      ],
+      "still_differs": "the return for a wrong argument stands at another place",
+      "suspected_cause": "the neighbours were built with an older compiler",
+      "best_similarity": 69.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

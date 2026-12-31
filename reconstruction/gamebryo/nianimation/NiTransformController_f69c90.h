@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations; Fallout 4 symbol-file names through MemoryManager.h).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations; Fallout 4 symbol-file names through MemoryManager.h). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the class views follow the merged NiColorExtraDataController_f7c300.h (gamebryo/nianimation, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_9_f4.cpp:410 resembles NiRefObject::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTransformController, NiBlendAccumTransformInterpolator, NiBlendTransformInterpolator, NiBlendInterpolator: EXE_RTTI STANDIN; partial views, the classes between them and NiRefObject are left out
 // NiTransformController::CreateBlendInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)

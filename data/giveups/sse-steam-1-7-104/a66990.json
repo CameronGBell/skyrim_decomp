@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa66990",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "singleton as first and as second base, sink destructor inline, defaulted and declared only"
+      ],
+      "still_differs": "both vtable stores before the instance is cleared",
+      "suspected_cause": "the compiler drops stores that the original kept in the destructor with its two bases",
+      "best_similarity": 69.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "places of the empty bases, forms of the destructor of the sink"
+      ],
+      "still_differs": "the target sets the tables of the class first, the draft leaves that out",
+      "suspected_cause": "the destructors of the bases",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb4d4a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about two fifths of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a helper by value and by reference",
+        "offsets and corners moved in place",
+        "the size computed last"
+      ],
+      "still_differs": "every step agrees; the corners stand in other registers",
+      "suspected_cause": "the vector methods",
+      "best_similarity": 46.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

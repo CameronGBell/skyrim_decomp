@@ -1,18 +1,16 @@
 // Source exposure: mixed (local binary analysis and community declarations).
 // Code origin: original; declarations reduced from pinned community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AutoMoveHandler, CanProcess, InputEvent, HasIDCode, QUserEvent, BSFixedString, UserEvents, autoMove, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InputEvent, BSFixedString, UserEvents: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// reserved, userEvents: GUESS(low); minimal string storage, unused span and singleton binding.
+// AutoMoveHandler, CanProcess, InputEvent, HasIDCode, QUserEvent, UserEvents, autoMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InputEvent, UserEvents: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// reserved, userEvents: GUESS(low); unused span and singleton binding.
 // 0x7b4ee0 AutoMoveHandler::CanProcess
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-struct BSFixedString
-{
-    const char* data;
-};
 class InputEvent
 {
 public:

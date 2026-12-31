@@ -1,10 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0xc47350 Objc47350::Functionc47350
-// CI hash: 0xc47350 ?Functionc47350@Objc47350@@QEAAXXZ
+// 0xc47350 Objc47350::DoNothing
+// CI hash: 0xc47350 ?DoNothing@Objc47350@@QEAAXXZ
 // Adapted bodies: none.
+// The refreshed inventory identifies a complete no-op entry.
+// No known caller or virtual slot establishes its signature. The member form is provisional.
 #include "Objc47350.h"
-void Objc47350::Functionc47350()
+
+// Leaves the object unchanged.
+void Objc47350::DoNothing()
 {
 }

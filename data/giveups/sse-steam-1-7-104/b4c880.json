@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb4c880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the half floats, the shape as a local, an accessor, an inline helper"
+      ],
+      "still_differs": "one member is read a step too early",
+      "suspected_cause": "the half float class",
+      "best_similarity": 99.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

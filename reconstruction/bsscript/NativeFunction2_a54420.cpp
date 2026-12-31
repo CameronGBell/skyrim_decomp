@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xa54420 BSScript::NativeFunction2<TESObjectREFR, bool, std::uint32_t, bool>::NativeFunction2
 // CI hash: 0xa54420 ??0?$NativeFunction2@VTESObjectREFR@@_NI_N@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "NativeFunction2_a54420.h"
 
 // The constructor of one signature, made from the template.

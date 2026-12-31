@@ -6,6 +6,8 @@
 // hkpCollisionAgent, hkpIterativeLinearCastAgent: EXE_RTTI
 // hkpGskCache, vertices, dimA, dimB, bitField_A, gskFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // initTriangle, init, setMulInverseMul, getRoot, root, relative, shapeA, shapeB, depthA, depthB, a_bodyA, a_bodyB, unk10, unk18, unk24, unk28, unk30, a_contactMgr, a_shapeA, a_shapeB, a_transform: GUESS(low); members are named by their offset, which with the size is from the listing
+// CollisionInput, hkpCdPointCollector: declared and labelled in CollisionInput.h and hkpCdPoint.h
+// CollectPoint, a_input, a_collector: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,12 +103,16 @@ public:
     hkpIterativeLinearCastAgent(void* a_contactMgr) : hkpCollisionAgent(a_contactMgr) {}
 };
 
+struct CollisionInput;
+class hkpCdPointCollector;
+
 // The base of the agents for two convex shapes.
 class hkpGskBaseAgent : public hkpIterativeLinearCastAgent
 {
 public:
     hkpGskBaseAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, void* a_contactMgr);
     ~hkpGskBaseAgent() override;
+    void CollectPoint(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const CollisionInput& a_input, hkpCdPointCollector& a_collector);
 
     hkpGskCache unk18;  // 18
     float       unk24;  // 24

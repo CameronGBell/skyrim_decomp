@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xde70a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other constructor forms",
+        "named iterators",
+        "other counter updates"
+      ],
+      "still_differs": "which values are saved and the order of the first writes",
+      "suspected_cause": "not known",
+      "best_similarity": 64.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

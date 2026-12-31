@@ -2,19 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ArrowProjectile, MagicItem::SetCostliestEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// spell, avEffect, EffectSetting, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// spell, avEffect, EffectSetting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ActiveEffect_5bd8f0.h
 // Function7fe1a0, unk00, unk168: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim/magic/ActiveEffect_5bd8f0.h"
 
 class EffectSetting;
-
-class MagicItem {
-public:
-    EffectSetting* SetCostliestEffect();
-};
 
 class ArrowProjectile {
 public:

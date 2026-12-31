@@ -1,17 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// ActorProcess, HighProcessData, locationOffsetByWaterPoint, TESObjectREFR, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess, HighProcessData, locationOffsetByWaterPoint, TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function6f6420, high, location, ComputeLocationOffsetByWaterPoint: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct HighProcessData {
     std::uint64_t unk00[0x4C];

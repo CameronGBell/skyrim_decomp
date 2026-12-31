@@ -5,9 +5,12 @@
 // CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET::GetRTTI, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary, ::IsEqual, ::ProcessClone, ::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetRTTI, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary, ::IsEqual, ::ProcessClone, ::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject::parent, ::local, ::world, ::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::parent, ::local, ::world, ::flags, ::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::UpdateControllers, ::PerformOp, ::AttachProperty, ::SetMaterialNeedsUpdate, ::SetDefaultMaterialNeedsUpdateFlag, ::GetObjectByName, ::SetSelectiveUpdateFlags, ::UpdateDownwardPass, ::UpdateSelectedDownwardPass, ::UpdateRigidDownwardPass, ::UpdateWorldBound, ::UpdateWorldData, ::UpdateTransformAndBounds, ::PreAttachUpdate, ::PostAttachUpdate, ::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, NiAlphaProperty, NiCullingProcess, NiUpdateData, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named here only
+// NiAVObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject_edc850.h
 // NiMalloc: SYMBOLS(tesv-2013-map)
-// NiCloningProcess::GetClone, CloneNode, cloneMapCapacity, cloneMapEnd, cloneMapEntries, unk10, unk38, unkB0, flags109, unknown00, unknown10, unknown20, key, value, next: GUESS(low)
+// NiCloningProcess::GetClone, CloneNode, cloneMapCapacity, cloneMapEnd, cloneMapEntries, unk10, unk38, unkB0, unkF8, flags109, unknown00, unknown10, unknown20, key, value, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -85,6 +88,12 @@ public:
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
+class BSFixedString;
+class NiAlphaProperty;
+class NiCullingProcess;
+class NiUpdateData;
+class PerformOpFunc;
+
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -99,15 +108,37 @@ public:
 	void ProcessClone(NiCloningProcess& a_cloning) override;  // 1D
 	void PostLinkObject(NiStream& a_stream) override;  // 1E
 
+	virtual void UpdateControllers(NiUpdateData& a_data);  // 25
+	virtual void PerformOp(PerformOpFunc& a_func);  // 26
+	virtual void AttachProperty(NiAlphaProperty* a_property);  // 27
+	virtual void SetMaterialNeedsUpdate(bool a_needsUpdate);  // 28
+	virtual void SetDefaultMaterialNeedsUpdateFlag(bool a_flag);  // 29
+	virtual NiAVObject* GetObjectByName(const BSFixedString& a_name);  // 2A
+	virtual void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);  // 2B
+	virtual void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // 2C
+	virtual void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // 2D
+	virtual void UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // 2E
+	virtual void UpdateWorldBound();  // 2F
+	virtual void UpdateWorldData(NiUpdateData* a_data);  // 30
+	virtual void UpdateTransformAndBounds(NiUpdateData& a_data);  // 31
+	virtual void PreAttachUpdate(NiNode* a_parent, NiUpdateData& a_data);  // 32
+	virtual void PostAttachUpdate();  // 33
+	virtual void OnVisible(NiCullingProcess& a_process);  // 34
+
+	NiAVObject* Clone();  // callee at 0xedc850
+
 	NiAVObject*  parent;       // 30
 	std::uint8_t unk38[0x10];  // 38
 	NiTransform  local;        // 48
 	NiTransform  world;        // 7C
-	std::uint8_t unkB0[0x59];  // B0
+	std::uint8_t unkB0[0x44];  // B0
+	std::uint32_t flags;       // F4
+	std::uint8_t unkF8[0x11];  // F8
 	std::uint8_t flags109;     // 109
 	std::uint8_t unk10A[0x06]; // 10A
 };
 static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset");
 static_assert(offsetof(NiAVObject, local) == 0x48, "NiAVObject::local offset");
 static_assert(offsetof(NiAVObject, world) == 0x7C, "NiAVObject::world offset");
+static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject::flags offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");

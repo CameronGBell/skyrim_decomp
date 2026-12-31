@@ -2,27 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingRequestFlyAction, PathingRequestFlyAction::PathingRequestFlyAction: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // PathingRequestFlyBase, VFunc00, g_zeroPoint: GUESS(low)
-// unk08, field128, point130, pad13C, field140, field148, field150, field158, pad159, field15C, x, y, z: GUESS(low)
+// unk08, field128, point130, pad13C, field140, field148, field150, field158, pad159, field15C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x),
-        y(a_other.y),
-        z(a_other.z)
-    {
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint;  // external

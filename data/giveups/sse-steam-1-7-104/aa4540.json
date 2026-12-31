@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaa4540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a copied transform",
+        "rows in locals",
+        "aligned float rows"
+      ],
+      "still_differs": "the order and the registers of the four copied rows",
+      "suspected_cause": "the copy operator of the transform",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "47+ clean spellings swept across MSVC 19.16.27054, VS2015 Update 2 (19.00.23918), and VS2015 Update 1 (19.00.23506)",
+        "Recipes tested: O2 with and without EHsc, fp:precise and fp:fast, GS- and GS, plus O1",
+        "Copy initialization, assignment operator, and aggregate initialization of four 16-byte vectors (basis plus translation)",
+        "Passing the copied transform by value to the callee or through an inline forwarding helper",
+        "Explicit four-vector local copies in both forward and reverse load/store orders and via SIMD load/store intrinsics",
+        "User-defined copy constructors and assignment operators on vector, rotation, and transform structs",
+        "Layouts tried: three-column rotation plus translation, array of four vectors, union with floats, aligned float/double/uint64/char arrays",
+        "Helper methods taking four vectors by value, pointer-taking copy helper, reference-bound local members, and explicit memcpy",
+        "Defining the callee in the same translation unit (triggers inlining to 119 bytes)"
+      ],
+      "still_differs": "Exact 57-byte size, stack frame, and callee match, but every clean spelling across all three MSVC compilers interleaves two vector registers across load/store pairs instead of loading all four vectors into four registers before storing them.",
+      "suspected_cause": "Compiler register-allocation and instruction-scheduling difference for a 64-byte aligned struct copy; no clean source spelling without forbidden byte-steering hacks changes the interleaved two-register schedule.",
+      "best_similarity": 66.67,
+      "similarity_basis": "aligned matching bytes against pinned binary",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/aa4540.cpp"
+      }
+    }
+  ]
+}

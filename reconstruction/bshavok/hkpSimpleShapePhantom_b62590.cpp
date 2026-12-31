@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, hkpCollisionDispatcher_b62590.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations through hkpCollisionDispatcher_b62590.h and hkpCdBody_b3fce0.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb62590 hkpSimpleShapePhantom::GetClosestPoints
 // CI hash: 0xb62590 ?GetClosestPoints@hkpSimpleShapePhantom@@UEAAXAEAVhkpCdPointCollector@@PEBUhkpCollisionInput@@@Z

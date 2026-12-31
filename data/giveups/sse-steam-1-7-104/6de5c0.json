@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6de5c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an array, outer and const locals for the hands, order of the tests of the process and the hand, recipes"
+      ],
+      "still_differs": "3 bytes too long; registers and the stack slots of the items in the two hands, the frame is smaller in the image",
+      "suspected_cause": "unknown",
+      "best_similarity": 60.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

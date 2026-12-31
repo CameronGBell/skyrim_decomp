@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaa24b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "15 orders of a quaternion product written with intrinsics"
+      ],
+      "still_differs": "the target needs fewer registers; about 69% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 2000 forms of the cross product, the dot product and the order of the reads"
+      ],
+      "still_differs": "two copies of the inputs are missing",
+      "suspected_cause": "the multiply method of the quaternion class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

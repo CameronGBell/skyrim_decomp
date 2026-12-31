@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x385e90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 59% of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the script loop of the sibling",
+        "the shared line reader",
+        "other forms of the skip state"
+      ],
+      "still_differs": "Node_387170::Populate returns nothing on main, the typed runner here returns bool",
+      "suspected_cause": "the merged declaration of Populate is provisional and its result is wrong",
+      "best_similarity": 44.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

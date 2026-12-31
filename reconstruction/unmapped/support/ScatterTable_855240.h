@@ -5,6 +5,7 @@
 // BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
 // SetAtImpl, NoOpPreviousValueFunctor, GenerateCRC, CRC: SYMBOLS(fo4-pdb) STANDIN
 // ScatterTable_855240, ScatterTableTraits_855240, Entry_855240, NoOpPreviousValueFunctor_855240, GenerateCRC_855240, CRC_855240, RefObject_855240, SmartPointer_855240, Grow, pSentinel, unk18, pTable, Key, pNext, uiRefCount, pObject, Assign, Value, DeleteThis: GUESS(low)
+// SavedObjects855790, Add, auiNumber, apObject, unk00, objects: GUESS(low) STANDIN
 #pragma once
 
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
@@ -33,6 +34,22 @@ struct SmartPointer_855240
             _InterlockedIncrement(&apObject->uiRefCount);
         }
         pObject = apObject;
+    }
+
+    explicit SmartPointer_855240(RefObject_855240* apObject) : pObject(apObject)
+    {
+        if (apObject) {
+            // atomic reference count update, locked in the compared code
+            _InterlockedIncrement(&apObject->uiRefCount);
+        }
+    }
+
+    ~SmartPointer_855240()
+    {
+        // atomic reference count update, locked in the compared code
+        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0) {
+            pObject->DeleteThis();
+        }
     }
 
     SmartPointer_855240(const SmartPointer_855240& arOther) : pObject(arOther.pObject)
@@ -98,3 +115,13 @@ struct ScatterTable_855240 : public BSTScatterTableKernel<ScatterTableTraits_855
     std::uint64_t unk18;
     Entry_855240* pTable;
 };
+
+// The objects a saved combat state refers to, by number. The merged BGSLoadGameBuffer_855090.h names it SavedCombatObjects855090.
+struct SavedObjects855790
+{
+    void Add(std::uint32_t auiNumber, RefObject_855240* apObject);  // compared: 0x855790
+
+    std::uint64_t       unk00;    // 00
+    ScatterTable_855240 objects;  // 08
+};
+static_assert(offsetof(SavedObjects855790, objects) == 0x08, "SavedObjects855790::objects offset");

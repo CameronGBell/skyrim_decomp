@@ -11,7 +11,7 @@ std::uint32_t CalculateActorScenePackageFunctor::operator()(BGSSceneAction* a_ac
 {
     if (a_action && (a_action->flags & 1) != 0) {
         ObjectRefHandle aliasHandle = scene->parentQuest->GetAliasHandle(a_action->actorId);
-        if (aliasHandle.nativeHandle == actor->GetRefHandle().nativeHandle && a_action->GetType() == 1) {
+        if (aliasHandle.nativeHandle == actor->CreateRefHandle().handle && a_action->GetType() == 1) {
             a_action->ApplyToActor(scene, actor);
             return 0;
         }

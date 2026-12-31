@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb9dbf0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "five forms: a copy constructor for the first members, the collector declared first, a block scope, both compilers"
+      ],
+      "still_differs": "the target uses a frame pointer with an offset, the drafts only the stack pointer; about 32% of the instructions",
+      "suspected_cause": "not known",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; repo declarations, with sibling decompilation names through the BGSWorldLocation header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; Fallout 4 sibling names; repo declarations, with sibling decompilation names through the BGSWorldLocation header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // CombatGroup, searchState, gridMap, searchUpdateTimer, searchAreaUpdateTimer, searchStartedTimeStamp, searchTargetLoc, searchRadius, searchLocations, searchDoors, lock: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h
 // BSPathingLOSGridMap, refCount: CRASHLOGGER_PDB(59818@2026.10.24); the count's offset is from the pinned image listing
 // Function81dac0, Function81e910, Function81eb60, CombatSearchLocation, location, timer, CombatSearchTimer, startTime, duration, GetTimeLeft, unk000, unk0DC, unk0FC, unknown11C, unknown150, unk08, a_index, a_location: STANDIN GUESS(low)
+// FindSearchLocation, a_actor, a_priority, a_time: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names as in the merged skyrim/ai/combat/CombatController.h
+// Actor: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 #pragma once
 
 #include <cstddef>
@@ -42,12 +44,15 @@ public:
 };
 static_assert(offsetof(BSPathingLOSGridMap, refCount) == 0x80, "BSPathingLOSGridMap::refCount offset");
 
+class Actor;
+
 class CombatGroup
 {
 public:
     void Function81dac0();                                        // compared: 0x81dac0
     void Function81e910();                                        // compared: 0x81e910
     void Function81eb60(const BGSWorldLocation& a_location);      // compared: 0x81eb60
+    CombatSearchLocation* FindSearchLocation(Actor* a_actor, std::uint32_t a_priority, float a_time);  // compared: 0x81ea50
 
     std::uint8_t                      unk000[0xD8];            // 000
     std::uint32_t                     searchState;             // 0D8

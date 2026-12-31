@@ -1,10 +1,13 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; a name from the 2013 symbol map of this game; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, TESObjectCELL: EXE_RTTI
 // exteriorBuffer, interiorCell, interiorBuffer, GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // currentGridX, currentGridY, currentQueuedX, currentQueuedY: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::PromoteBufferedCellsNearQueuedGrid, g_exteriorBufferSize2077768, g_gridsToLoad2079eb0, cellX, cellY, slot, half, insertAt, cell, offsetX, offsetY, unk000: GUESS(low)
+// cellState, kAttached, a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kAttaching, IsVisible, unk00: GUESS(low)
+// TES::AddToExteriorBuffer: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +23,15 @@ class TESObjectCELL
 {
 public:
     void GetCoordinates(std::int32_t& cellX, std::int32_t& cellY);
+
+    // guess: whether the cell belongs to the shown world, or is about to.
+    bool IsVisible() const { return cellState == kAttaching || cellState == kAttached; }
+
+    static constexpr std::uint8_t kAttaching = 6;
+    static constexpr std::uint8_t kAttached = 7;
+
+    std::uint8_t unk00[0x44];  // 00
+    std::uint8_t cellState;    // 44
 };
 
 class TES
@@ -29,6 +41,8 @@ public:
     // after the loaded grid and moves a cell within half the loaded grid of the queued centre one slot
     // forward, past the cell before it.
     void PromoteBufferedCellsNearQueuedGrid();
+
+    void AddToExteriorBuffer(TESObjectCELL* a_cell);  // compared: 0x1ab750
 
     std::uint8_t    unk000[0xB0];
     // B0

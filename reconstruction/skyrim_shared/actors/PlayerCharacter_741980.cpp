@@ -7,8 +7,8 @@
 
 // Updates bit 6 of the flags byte at 0xBEA and resets 3D when the bit changes.
 void PlayerCharacter::SetFlagBit6(bool a_value) {
-    if (flags.unk06 != a_value) {
-        flags.unk06 = a_value;
+    if (playerFlags.unk2_6 != a_value) {
+        playerFlags.unk2_6 = a_value;
         DoReset3D(false);
     }
 }

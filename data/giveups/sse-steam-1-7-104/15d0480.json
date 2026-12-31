@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d0480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "five forms of the search by name without regard to case"
+      ],
+      "still_differs": "a pointer stays in a register for the last release, and a null test of the comparison stays; about 55% of the instructions",
+      "suspected_cause": "a comparison helper",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

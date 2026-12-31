@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSPathBuilder, BSPathBuilder::FindVirtualNodeExitPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathBuilderNode, BSPathBuilderList, BSPathBuilderPoint, BSPathBuilderLog, BSPathBuilderTrace, BSPathBuilderFirstMessage, BSPathBuilderPairMessage, BSPathBuilderLastMessage, BSPathBuilderTryExit, BSPathBuilderTryPair, BSPathBuilderIndex, BSPathBuilderFind, prefix, flags, tail, capacity, storage, local, heap, count, nodes: GUESS(low)
+// BSPathBuilder::FindVirtualNodeEntryPoint, entry: GUESS(low); named after FindVirtualNodeExitPoint
 #pragma once
 
 struct BSPathBuilderNode
@@ -28,6 +29,7 @@ struct BSPathBuilderPoint;
 class BSPathBuilder
 {
 public:
+    bool FindVirtualNodeEntryPoint(BSPathBuilderNode* to, BSPathBuilderNode* from, BSPathBuilderPoint* entry);
     bool FindVirtualNodeExitPoint(BSPathBuilderNode* from, BSPathBuilderNode* to, BSPathBuilderPoint* exit);
 
     unsigned char prefix[0x10];

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf000000": {
+      "rva": 28688536,
+      "size": null
+    },
+    "?Function6a1540@PlayerCharacter@@QEAAXXZ": {
+      "rva": 6952256,
+      "size": 117
+    },
+    "?Function2f0c30@@YAXPEAVPlayerCharacter@@@Z": {
+      "rva": 3083312,
+      "size": null
+    },
+    "?Function15a8050@@YA?AT__m128@@M@Z": {
+      "rva": 22708304,
+      "size": null
+    },
+    "?Function1066290@@YAXPEAVController6a1540@@PEAULocal6a1540@@@Z": {
+      "rva": 17195664,
+      "size": null
+    },
+    "?Function722110@AIProcess@@QEAAPEAVController6a1540@@XZ": {
+      "rva": 7479568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf000000",
+        "rva": "0x1b5c098",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a1540@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x6a1540",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2f0c30@@YAXPEAVPlayerCharacter@@@Z",
+        "rva": "0x2f0c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15a8050@@YA?AT__m128@@M@Z",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1066290@@YAXPEAVController6a1540@@PEAULocal6a1540@@@Z",
+        "rva": "0x1066290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function722110@AIProcess@@QEAAPEAVController6a1540@@XZ",
+        "rva": "0x722110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

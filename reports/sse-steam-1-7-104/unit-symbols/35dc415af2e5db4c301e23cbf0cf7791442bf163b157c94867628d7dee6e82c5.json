@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddValue@SharedObjectLoaderdcd230@@UEAAXAEBVGString@@0H@Z": {
+      "rva": 14471728,
+      "size": 478
+    },
+    "?Functiond0a130@@YAPEAUGASStringNode@@PEAVGASStringManager@@PEBD_K@Z": {
+      "rva": 13672752,
+      "size": null
+    },
+    "?DropRefsd0cd70@StoredValuedcd230@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "atof": {
+      "rva": 22714660,
+      "size": null
+    },
+    "?kTrueTextdcd230@@3QBDB": {
+      "rva": 25390264,
+      "size": null
+    },
+    "strncmp": {
+      "rva": 22714594,
+      "size": null
+    },
+    "?PushBackd6cd40@LoadedObjectdcdb40@@QEAAXAEBVGASValue@@@Z": {
+      "rva": 14077248,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddValue@SharedObjectLoaderdcd230@@UEAAXAEBVGString@@0H@Z",
+        "rva": "0xdcd230",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond0a130@@YAPEAUGASStringNode@@PEAVGASStringManager@@PEBD_K@Z",
+        "rva": "0xd0a130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefsd0cd70@StoredValuedcd230@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atof",
+        "rva": "0x15a9924",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTrueTextdcd230@@3QBDB",
+        "rva": "0x1836cb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "strncmp",
+        "rva": "0x15a98e2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushBackd6cd40@LoadedObjectdcdb40@@QEAAXAEBVGASValue@@@Z",
+        "rva": "0xd6cd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through MemoryManager.h, the sources that header names).
 // Code origin: original reconstruction from the pinned image listing.
 // NiPSysSphericalCollider: CRASHLOGGER_PDB(59818@2026.10.24)
 // SphereColliderVec3, SphereColliderMat3, SphereColliderBase, g_sphereColliderZeroVec, g_sphereColliderIdentityMat, SphereColliderRawVec3, x, y, z, m, unk08, colliderObj40, radius48, flags4C, scaledRadius50, lastPos54, worldRot60, worldPos84, worldScale90, invWorldRot94, invWorldPosB8, invWorldScaleC4, a_bounce, a_spawnOnCollide, a_dieOnCollide, a_spawnModifier, a_colliderObj, a_radius, a_rhs: GUESS(low)
@@ -7,6 +7,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/MemoryManager.h"
 
 // A point that starts as the global zero vector.
 struct SphereColliderVec3
@@ -90,6 +92,15 @@ public:
         void* a_spawnModifier,
         void* a_colliderObj,
         float a_radius);
+
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    static NiPSysSphericalCollider* CreateDefault();  // compared: 0xfba400
+    static NiPSysSphericalCollider* CreateObject();   // compared: 0xfbae50
 };
 
 static_assert(offsetof(NiPSysSphericalCollider, colliderObj40) == 0x40, "layout");

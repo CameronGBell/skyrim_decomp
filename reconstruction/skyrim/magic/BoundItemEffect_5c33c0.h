@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; ActiveEffect with its three-argument constructor is that of ValueModifierEffect_5e6dd0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BoundItemEffect, BSTEventSink, ActorInventoryEvent: EXE_RTTI
-// BSTEventSink::ProcessEvent, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, a_target, a_spell, a_effect, a_event, a_source: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink::ProcessEvent, a_target, a_spell, a_effect, a_event, a_source: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // ItemData5c33c0, unk00, unk98, unkB0, unkB1, unkB2: GUESS(low); members named by offset
 #pragma once
 
@@ -10,6 +11,7 @@
 #include <cstdint>
 
 #include "ValueModifierEffect_5e6dd0.h"
+#include "../../bscore/BSScrapArray.h"
 
 struct ActorInventoryEvent;
 
@@ -21,30 +23,6 @@ public:
     virtual std::int32_t ProcessEvent(const Event* a_event, void* a_source) = 0;  // 01
 };
 
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();   // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();  // declared only
-
-    std::uint64_t unk00[2];  // 00
-};
-
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // declared only
-
-    std::uint64_t unk00;  // 00
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray();  // declared only
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // Holds the array of the effect; its constructor runs the array's inside itself.

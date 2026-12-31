@@ -5,16 +5,8 @@
 // 0x14c7ca0 operator delete
 // CI hash: 0x14c7ca0 ??3@YAXPEAX@Z
 // Adapted bodies: operator delete from fo4-private@1b765c70 src/BSCore/MemoryManager.h:8
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:51 resembles operatordelete (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "MemoryManager_14c7ca0.h"
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    static char cbuffer[sizeof(MemoryManager)];
-    static unsigned int uiinitFence;
-    if (uiinitFence != 2)
-        UpdateInitState(cbuffer, &uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(cbuffer);
-}
 
 void operator delete(void* memory)
 {

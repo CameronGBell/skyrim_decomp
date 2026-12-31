@@ -7,5 +7,6 @@
 // Adapted bodies: TraverseScenegraphObjects, the template in gamebryo/nimain/NiAVObject_6b8cb0.h, which names its sources
 #include "NiAVObject_106b870.h"
 
-// Flags the collision objects in a subtree for a reset.
+// Flags the collision objects in a subtree for a reset: that of the object itself, then those of its children one by one,
+// until the visitor says stop.
 template BSVisitControl TraverseScenegraphObjects<ResetCollisionVisitor>(NiAVObject* a_object, ResetCollisionVisitor& a_visitor);

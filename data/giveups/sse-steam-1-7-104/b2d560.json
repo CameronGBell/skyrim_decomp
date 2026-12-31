@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2d560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other pointer forms"
+      ],
+      "still_differs": "the arrays are laid out in another way",
+      "suspected_cause": "the assignment of the counted pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,8 +3,9 @@
 // Adapted bodies: BSTArray::InsertSorted, BSTArray::FindInsertIndex, BSTArrayAllocatorFunctor::BSTArrayAllocatorFunctor, from the header for 0xfffbf0 named above.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneLODExtraData, BSTArray, BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: EXE_RTTI
-// Allocate, Reallocate, Deallocate, NiExtraData, name, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddBoneLOD, BoneLODEntry, key, lodName, InsertSorted, FindInsertIndex, InsertSlotce0ab0, count, unk04, block, room, unk0C, owner, lods, unk08, grower, found, total, low, high, middle, above, entry: GUESS(low)
+// Allocate, Reallocate, Deallocate, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
+// AddBoneLOD, BoneLODEntry, key, lodName, InsertSorted, FindInsertIndex, InsertSlotce0ab0, count, unk04, block, room, unk0C, owner, lods, grower, found, total, low, high, middle, above, entry: GUESS(low)
 // a_key, a_name, a_item and the functor parameters: GUESS(low)
 #pragma once
 
@@ -13,6 +14,7 @@
 #include <new>
 
 #include "bscore/BSFixedString.h"
+#include "NiObject_eeae90.h"
 
 // One element of the sorted array: a 32 bit key and a string.
 struct BoneLODEntry
@@ -123,14 +125,6 @@ public:
     }
 };
 
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-
-    std::uint64_t unk08;  // 08
-    BSFixedString name;   // 10
-};
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
 class BSBoneLODExtraData : public NiExtraData

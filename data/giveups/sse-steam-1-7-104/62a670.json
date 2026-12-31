@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "CopyTo of the merged BSTArray with Add declared as an outside instantiation, forms of the element"
+      ],
+      "still_differs": "the two are swapped; every call agrees",
+      "suspected_cause": "the element class",
+      "best_similarity": 83.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

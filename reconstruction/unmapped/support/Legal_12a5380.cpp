@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing). See Legal_12a5380.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the text was taken from Legal_12a5670 in unmapped/support of open pull request 4108 (commit 37670cbba4, same contributor, CC0-1.0 with MIT declarations), which makes the same steps for another request
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12a5380 bnet::Legal::Function12a5380

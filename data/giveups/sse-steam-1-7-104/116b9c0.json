@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116b9c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged MenuManager types with plain tests, a helper pointer class and a loop",
+        "assigning an empty pointer"
+      ],
+      "still_differs": "the pointer is loaded before the test, and two registers are swapped",
+      "suspected_cause": "The menu pointer class tests its pointer in memory",
+      "best_similarity": 73.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Single and repeated null checks, a named reference and a reset helper while retaining the creator."
+      ],
+      "still_differs": "Registers and the null check during release differ.",
+      "suspected_cause": "The lifetime of the old instance and the ownership helper may affect release.",
+      "best_similarity": 60.26,
+      "similarity_basis": "91 of 151 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

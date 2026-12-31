@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17b8780",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Inline cleanup, then a nonthrowing release helper with both exception specifications for clear."
+      ],
+      "still_differs": "One state too few or an extra unwind action in the first state.",
+      "suspected_cause": "Lifetime of the object that owns the tree.",
+      "best_similarity": 0.0,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

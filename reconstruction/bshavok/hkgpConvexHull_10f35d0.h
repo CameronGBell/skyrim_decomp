@@ -4,14 +4,17 @@
 // hkgpConvexHull: EXE_RTTI STANDIN; CrashLogger names 0x10f35d0 as its member, and 0x10f4350 reads the same working data
 // hkgpConvexHull::Function10f35d0, hkgpConvexHull::Function10f4350, hkgpConvexHull::impl, a_index, a_matrix, a_vector: GUESS(low)
 // hkgpConvexHullImpl: EXE_RTTI STANDIN; that the hull points to this type is a guess
-// hkgpConvexHullImpl::unk000, hkgpConvexHullImpl::unk060, hkgpConvexHullImpl::unk068, hkgpConvexHullImpl::unk130, hkgpConvexHullImpl::unk170, hkgpConvexHullImpl::unk180, hkgpConvexHullImpl::unk1C0, hkgpConvexHullImpl::unk1C4, hkgpConvexHullImpl::unk1C5, hkgpConvexHullImpl::unk1C6: GUESS(low)
+// hkgpConvexHullImpl::unk000, hkgpConvexHullImpl::unk060, hkgpConvexHullImpl::unk068, unk06C, unk0F0, unk100, dimensions, unk1BC, FindSmallestBox10ff6a0, FitRectangle10ff8d0, GetRange10fff20, Rotation10ff6a0, Transform10ff6a0, a_halfExtents, a_transform, a_direction, a_low, a_high, hkgpConvexHullImpl::unk130, hkgpConvexHullImpl::unk170, hkgpConvexHullImpl::unk180, hkgpConvexHullImpl::unk1C0, hkgpConvexHullImpl::unk1C4, hkgpConvexHullImpl::unk1C5, hkgpConvexHullImpl::unk1C6: GUESS(low)
 // Vector10f35d0, Vector10f35d0::quad, a_from, Matrix10f35d0, Matrix10f35d0::columns: STANDIN GUESS(low); the image copies the four floats as one value, unlike the float array in bshavok/hkVector4.h
 // hkOstream, hkOstream::operator<<, hkErrStream, hkErrStream::hkErrStream: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkOstream::operator<<(float): GUESS(low)
 // hkOstream::~hkOstream, hkOstream::Functionaaf120, hkOstream::unk00, a_text, a_value, a_buffer, a_size: GUESS(low); the callee at 0xaaeed0 ends the stream object, so it is presumably its destructor
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial form of the declaration in bshavok/bhkRigidBody.h, which brings the whole rigid body family with it
 // hkError::Message, g_hkError, a_message, a_id, a_description, a_file, a_line: GUESS(low); as in bshavok/bhkRigidBody.h
 // g_text1a97698, g_text1a976b0, g_text1a97700, g_text1a97790, g_text1a977b0: GUESS(low)
+// hkgpConvexHull::Function10f34f0, hkgpConvexHull::Function10f51a0, ReserveFor10f51a0, ExpandBy10f51a0, a_vectors, a_array, a_size, a_count: GUESS(low); 0x10f34f0 is compared in bshavok/hkgpConvexHull_10f34f0.cpp
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
+// hkArray, hkArrayUtil, hkContainerHeapAllocator: from the bshavok headers of those names, labelled there
 #pragma once
 
 #include <cstddef>
@@ -19,6 +22,9 @@
 
 #include <intrin.h>
 
+#include "hkArray.h"
+#include "hkArrayUtil.h"
+#include "hkContainerHeapAllocator.h"
 #include "hkReferencedObject.h"
 
 // A text stream; only what the functions call is declared.
@@ -28,6 +34,7 @@ public:
     ~hkOstream();                                      // callee at 0xaaeed0
     hkOstream& operator<<(const char* a_text);         // callee at 0xaaf000
     hkOstream& Functionaaf120(std::uint32_t a_value);  // callee at 0xaaf120, presumably writes the number
+    hkOstream& operator<<(float a_value);              // callee at 0xaaf170, writes the number
 
     std::uint8_t unk00[0x20];  // 00
 };
@@ -81,15 +88,53 @@ struct Matrix10f35d0
 };
 static_assert(sizeof(Matrix10f35d0) == 0x40, "Matrix10f35d0 size");
 
+// Makes room for a number of elements; an array that grows gets at least twice the room it had.
+template <class T>
+inline void ReserveFor10f51a0(hkArray<T>& a_array, std::int32_t a_size)
+{
+    const std::int32_t capacity = a_array._capacityAndFlags & hkArrayUtil::kCapacityMask;
+    if (capacity < a_size) {
+        const std::int32_t doubled = 2 * capacity;
+        hkArrayUtil::_reserve(hkContainerHeapAllocator::getAllocator(), &a_array, a_size < doubled ? doubled : a_size, sizeof(T));
+    }
+}
+
+// Adds elements at the end, without giving them a value, and returns the first of them.
+template <class T>
+inline T* ExpandBy10f51a0(hkArray<T>& a_array, std::int32_t a_count)
+{
+    const std::int32_t oldSize = a_array._size;
+    ReserveFor10f51a0(a_array, a_array._size + a_count);
+    a_array._size += a_count;
+    return a_array._data + oldSize;
+}
+
+struct Transform10ff6a0;
+
 // The working data of the hull; only the members the functions read are named.
 struct hkgpConvexHullImpl
 {
+    // Finds a small box around the hull that lies flat on one of its faces. The volume is only measured for faces that give a smaller
+    // width than the best box so far.
+    void FindSmallestBox10ff6a0(Vector10f35d0& a_halfExtents, Transform10ff6a0& a_transform) const;  // compared: 0x10ff6a0
+
+    // Fits a rectangle around the hull as it is seen along a direction and returns its area.
+    float FitRectangle10ff8d0(const Vector10f35d0& a_direction, Vector10f35d0& a_halfExtents, Transform10ff6a0& a_transform) const;  // callee at 0x10ff8d0
+
+    // Finds where the hull begins and ends along a direction and returns its width.
+    float GetRange10fff20(const Vector10f35d0& a_direction, float& a_low, float& a_high) const;  // callee at 0x10fff20
+
     std::uint8_t   unk000[0x60];  // 000
     Vector10f35d0* unk060;        // 060
-    std::uint8_t   unk068[0xC8];  // 068
+    std::int32_t   unk068;        // 068, the number of vectors at unk060
+    std::uint8_t   unk06C[0x84];  // 06C
+    Vector10f35d0  unk0F0;        // 0F0, a direction; the one a hull without a volume is measured along
+    std::uint8_t   unk100[0x30];  // 100
     Matrix10f35d0  unk130;        // 130
     Vector10f35d0  unk170;        // 170
-    std::uint8_t   unk180[0x40];  // 180
+    std::uint8_t   unk180[0x38];  // 180
+    std::int32_t   dimensions;    // 1B8, guess: 3 for a hull that has a volume
+    std::uint32_t  unk1BC;        // 1BC
     std::uint32_t  unk1C0;        // 1C0
     bool           unk1C4;        // 1C4
     std::uint8_t   unk1C5;        // 1C5
@@ -105,8 +150,10 @@ static_assert(offsetof(hkgpConvexHullImpl, unk1C6) == 0x1C6, "hkgpConvexHullImpl
 class hkgpConvexHull : public hkReferencedObject
 {
 public:
+    std::int32_t Function10f34f0() const;                                        // callee at 0x10f34f0, the number of vectors
     const Vector10f35d0& Function10f35d0(std::int32_t a_index) const;           // compared: 0x10f35d0
     void Function10f4350(Matrix10f35d0& a_matrix, Vector10f35d0& a_vector) const;  // compared: 0x10f4350
+    void Function10f51a0(hkArray<Vector10f35d0>& a_vectors) const;                 // compared: 0x10f51a0
 
     hkgpConvexHullImpl* impl;  // 10
 };

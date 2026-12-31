@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/902f20bf82d3e55e39339bb1fe1b76da0a7f3c09d2058cf1471d210743922118.json",
+  "versions": [
+    {
+      "sha256": "902f20bf82d3e55e39339bb1fe1b76da0a7f3c09d2058cf1471d210743922118",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__CxxFrameHandler3",
+        "?Functioneb4ba0@@YAPEAVArchive_eb4ba0@@PEBDG_N@Z",
+        "?g_flag20ce981@@3_NA",
+        "?g_fileFinder33016a0@@3PEAXEA",
+        "?Functioneb3a20@@YAIPEAXPEBDPEADIH@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Archive_eb4ba0@@QEAA@PEBDI_N1@Z",
+        "?g_archiveArray33016c8@@3PEAVArchiveArray_eb4ba0@@EA",
+        "?AllocArchiveArray_10b9f0@@YAPEAX_K@Z",
+        "??0BSTArrayHeapAllocator_eb4ba0@@QEAA@XZ",
+        "??0BSTArrayBase_eb4ba0@@QEAA@XZ",
+        "??_7AllocatorFunctor_eb4ba0@@6B@",
+        "?AddUninitialized@BSTArrayBase_eb4ba0@@QEAAIAEBVIAllocatorFunctor_eb4ba0@@II@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator_eb4ba0@@QEAA@XZ",
+        "??1AllocatorFunctor_eb4ba0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

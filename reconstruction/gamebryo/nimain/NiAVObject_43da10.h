@@ -3,14 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TraverseScenegraphGeometries, after gamebryo/nimain/NiAVObject_21e870.h and PR #4040 gamebryo/nimain/NiAVObject_43d930.h; HasAnyFlag, after gamebryo/nimain/NiAVObject_1519b70.h. NiNode::ChildAt only resembles the sibling body cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166 (similar body: NiNode::GetAt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_6_o2.cpp:723 resembles TraverseScenegraphGeometries (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray, NiNode, NiRTTI, NiColor, NiColorA, NiProperty, BSShaderMaterial, BSLightingShaderMaterialBase, BSLightingShaderMaterialFacegenTint, BSLightingShaderMaterialHairTint, BSShaderProperty, BSLightingShaderProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPoint2, x, y, _refCount, texCoordOffset, texCoordScale, hashKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderMaterial is declared here, because the merged headers of the class lack the two features that the visitors compare with.
 // children, _data, _capacity, _freeIdx, name, baseRTTI, red, green, blue, alpha, material, flags, tintColor, unk80, emissiveColor, projectedUVParams, projectedUVColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, a_other, Feature, kFaceGenRGBTint, kHairTint, EShaderPropertyFlag, kExternalEmittance, NiRTTI_BSLightingShaderProperty, NiRTTI_BSGrassShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGeometry, BSTriShape, NiPointer, AsNode, AsGeometry, AsTriShape, GetRTTI, properties, vertexCount, triangleCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included headers, labelled there
 // UpdateModelSkin, UpdateModelHair: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the names of the walks at 0x43da10 and 0x43db20, used here for their visitors
 // UpdateEmissiveColorVisitor, CountShapesVisitor, UpdateProjectedColorVisitor, UpdateProjectedParamsVisitor, ShapeTotals: STANDIN GUESS(low); the merged caller in unmapped/support/Obj14ebfa0.h declares the walk at 0x14ecf30 as Callee14ecf30 on unidentified types
-// kEffectProperty, ShaderPropertyOf, IsLightingProperty, IsLightingOrGrassProperty, HasAnyFlag, ChildAt, a_index, a_mask, a_object, a_visitor, a_property, geometry, node, childCount, visitResult, property, lighting, tintMaterial, shape, newColor, newParams, totals, vertexTotal, triangleTotal, shapeTotal, arrayVtable, unk00, unk08, unk14, unk30, unk38, unk40, unk88, unkF8: GUESS(low)
+// kEffectProperty, ShaderPropertyOf, IsLightingProperty, IsLightingOrGrassProperty, HasAnyFlag, ChildAt, a_index, a_mask, a_object, a_visitor, a_property, geometry, node, childCount, visitResult, property, lighting, tintMaterial, shape, newColor, newParams, totals, vertexTotal, triangleTotal, shapeTotal, arrayVtable, unk00, unk14, unk30, unk34, unk38, unk40, unk88, unkF8: GUESS(low)
 #pragma once
 
 #include "declarations/NiAVObject.h"
@@ -68,6 +71,13 @@ public:
 };
 static_assert(sizeof(NiColorA) == 0x10, "NiColorA size");
 
+// A pair of texture coordinates.
+struct NiPoint2
+{
+    float x;  // 00
+    float y;  // 04
+};
+
 class BSShaderMaterial
 {
 public:
@@ -85,8 +95,15 @@ public:
     virtual BSShaderMaterial* GetDefault();                 // 05
     virtual Feature GetFeature() const;                     // 06
 
-    std::uint8_t unk08[0x30];  // 08
+    std::uint32_t _refCount;          // 08
+    NiPoint2      texCoordOffset[2];  // 0C
+    NiPoint2      texCoordScale[2];   // 1C
+    std::uint32_t hashKey;            // 2C
+    std::uint32_t unk30;              // 30
+    std::uint32_t unk34;              // 34
 };
+static_assert(offsetof(BSShaderMaterial, texCoordOffset) == 0x0C, "BSShaderMaterial::texCoordOffset offset");
+static_assert(offsetof(BSShaderMaterial, hashKey) == 0x2C, "BSShaderMaterial::hashKey offset");
 static_assert(sizeof(BSShaderMaterial) == 0x38, "BSShaderMaterial size");
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial

@@ -1,0 +1,4242 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+  "stubs": [
+    {
+      "rva": "0xa9dc24",
+      "size": 6,
+      "iat_slot": "0x17c93e0",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_GetHSteamUser"
+    },
+    {
+      "rva": "0xa9dc2a",
+      "size": 6,
+      "iat_slot": "0x17c93d0",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamInternal_ContextInit"
+    },
+    {
+      "rva": "0xa9dc30",
+      "size": 6,
+      "iat_slot": "0x17c93d8",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamInternal_FindOrCreateUserInterface"
+    },
+    {
+      "rva": "0xbbfdcf",
+      "size": 6,
+      "iat_slot": "0x17c8448",
+      "dll": "kernel32.dll",
+      "symbol": "Sleep"
+    },
+    {
+      "rva": "0xbbfdd5",
+      "size": 6,
+      "iat_slot": "0x17c8440",
+      "dll": "kernel32.dll",
+      "symbol": "GetCurrentThreadId"
+    },
+    {
+      "rva": "0xbbfddb",
+      "size": 6,
+      "iat_slot": "0x17c8438",
+      "dll": "kernel32.dll",
+      "symbol": "GetTickCount"
+    },
+    {
+      "rva": "0xbbfde1",
+      "size": 6,
+      "iat_slot": "0x17c8430",
+      "dll": "kernel32.dll",
+      "symbol": "ReleaseSemaphore"
+    },
+    {
+      "rva": "0xbbfde7",
+      "size": 6,
+      "iat_slot": "0x17c8428",
+      "dll": "kernel32.dll",
+      "symbol": "WaitForSingleObject"
+    },
+    {
+      "rva": "0xbbfded",
+      "size": 6,
+      "iat_slot": "0x17c8420",
+      "dll": "kernel32.dll",
+      "symbol": "TlsAlloc"
+    },
+    {
+      "rva": "0xbbfdf3",
+      "size": 6,
+      "iat_slot": "0x17c8418",
+      "dll": "kernel32.dll",
+      "symbol": "TlsGetValue"
+    },
+    {
+      "rva": "0xbbfdf9",
+      "size": 6,
+      "iat_slot": "0x17c8410",
+      "dll": "kernel32.dll",
+      "symbol": "TlsSetValue"
+    },
+    {
+      "rva": "0xbbfdff",
+      "size": 6,
+      "iat_slot": "0x17c8328",
+      "dll": "kernel32.dll",
+      "symbol": "TlsFree"
+    },
+    {
+      "rva": "0xbbfe05",
+      "size": 6,
+      "iat_slot": "0x17c8310",
+      "dll": "kernel32.dll",
+      "symbol": "CompareFileTime"
+    },
+    {
+      "rva": "0xbbfe0b",
+      "size": 6,
+      "iat_slot": "0x17c82c8",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileAttributesA"
+    },
+    {
+      "rva": "0xbbfe11",
+      "size": 6,
+      "iat_slot": "0x17c82c0",
+      "dll": "kernel32.dll",
+      "symbol": "SetFileAttributesA"
+    },
+    {
+      "rva": "0xbbfe17",
+      "size": 6,
+      "iat_slot": "0x17c82b8",
+      "dll": "kernel32.dll",
+      "symbol": "FileTimeToLocalFileTime"
+    },
+    {
+      "rva": "0xbbfe1d",
+      "size": 6,
+      "iat_slot": "0x17c82b0",
+      "dll": "kernel32.dll",
+      "symbol": "FindClose"
+    },
+    {
+      "rva": "0xbbfe23",
+      "size": 6,
+      "iat_slot": "0x17c8298",
+      "dll": "kernel32.dll",
+      "symbol": "FindFirstFileA"
+    },
+    {
+      "rva": "0xbbfe29",
+      "size": 6,
+      "iat_slot": "0x17c8290",
+      "dll": "kernel32.dll",
+      "symbol": "GetLastError"
+    },
+    {
+      "rva": "0xbbfe2f",
+      "size": 6,
+      "iat_slot": "0x17c8288",
+      "dll": "kernel32.dll",
+      "symbol": "LocalFree"
+    },
+    {
+      "rva": "0xbbfe35",
+      "size": 6,
+      "iat_slot": "0x17c8280",
+      "dll": "kernel32.dll",
+      "symbol": "FormatMessageA"
+    },
+    {
+      "rva": "0xbbfe3b",
+      "size": 6,
+      "iat_slot": "0x17c8278",
+      "dll": "kernel32.dll",
+      "symbol": "FileTimeToSystemTime"
+    },
+    {
+      "rva": "0xbbfe41",
+      "size": 6,
+      "iat_slot": "0x17c8270",
+      "dll": "kernel32.dll",
+      "symbol": "CloseHandle"
+    },
+    {
+      "rva": "0xbbfe47",
+      "size": 6,
+      "iat_slot": "0x17c8268",
+      "dll": "kernel32.dll",
+      "symbol": "CreateSemaphoreA"
+    },
+    {
+      "rva": "0xbbfe4d",
+      "size": 6,
+      "iat_slot": "0x17c8260",
+      "dll": "kernel32.dll",
+      "symbol": "InitializeCriticalSection"
+    },
+    {
+      "rva": "0xbbfe53",
+      "size": 6,
+      "iat_slot": "0x17c8258",
+      "dll": "kernel32.dll",
+      "symbol": "EnterCriticalSection"
+    },
+    {
+      "rva": "0xbbfe59",
+      "size": 6,
+      "iat_slot": "0x17c8250",
+      "dll": "kernel32.dll",
+      "symbol": "LeaveCriticalSection"
+    },
+    {
+      "rva": "0xbbfe5f",
+      "size": 6,
+      "iat_slot": "0x17c8248",
+      "dll": "kernel32.dll",
+      "symbol": "DeleteCriticalSection"
+    },
+    {
+      "rva": "0xbbfe65",
+      "size": 6,
+      "iat_slot": "0x17c82a0",
+      "dll": "kernel32.dll",
+      "symbol": "GlobalAlloc"
+    },
+    {
+      "rva": "0xbbfe6b",
+      "size": 6,
+      "iat_slot": "0x17c80f0",
+      "dll": "kernel32.dll",
+      "symbol": "GlobalUnlock"
+    },
+    {
+      "rva": "0xbbfe71",
+      "size": 6,
+      "iat_slot": "0x17c80f8",
+      "dll": "kernel32.dll",
+      "symbol": "GlobalLock"
+    },
+    {
+      "rva": "0xbbfe77",
+      "size": 6,
+      "iat_slot": "0x17c8100",
+      "dll": "kernel32.dll",
+      "symbol": "GetCurrentDirectoryA"
+    },
+    {
+      "rva": "0xbbfe7d",
+      "size": 6,
+      "iat_slot": "0x17c8108",
+      "dll": "kernel32.dll",
+      "symbol": "IsDebuggerPresent"
+    },
+    {
+      "rva": "0xbbfe83",
+      "size": 6,
+      "iat_slot": "0x17c8110",
+      "dll": "kernel32.dll",
+      "symbol": "DebugBreak"
+    },
+    {
+      "rva": "0xbbfe89",
+      "size": 6,
+      "iat_slot": "0x17c8118",
+      "dll": "kernel32.dll",
+      "symbol": "WideCharToMultiByte"
+    },
+    {
+      "rva": "0xbbfe8f",
+      "size": 6,
+      "iat_slot": "0x17c8120",
+      "dll": "kernel32.dll",
+      "symbol": "GetDiskFreeSpaceExA"
+    },
+    {
+      "rva": "0xbbfe95",
+      "size": 6,
+      "iat_slot": "0x17c8128",
+      "dll": "kernel32.dll",
+      "symbol": "SetEvent"
+    },
+    {
+      "rva": "0xbbfe9b",
+      "size": 6,
+      "iat_slot": "0x17c8130",
+      "dll": "kernel32.dll",
+      "symbol": "ResetEvent"
+    },
+    {
+      "rva": "0xbbfea1",
+      "size": 6,
+      "iat_slot": "0x17c8138",
+      "dll": "kernel32.dll",
+      "symbol": "WaitForSingleObjectEx"
+    },
+    {
+      "rva": "0xbbfea7",
+      "size": 6,
+      "iat_slot": "0x17c8140",
+      "dll": "kernel32.dll",
+      "symbol": "CreateEventA"
+    },
+    {
+      "rva": "0xbbfead",
+      "size": 6,
+      "iat_slot": "0x17c8148",
+      "dll": "kernel32.dll",
+      "symbol": "LocalFileTimeToFileTime"
+    },
+    {
+      "rva": "0xbbfeb3",
+      "size": 6,
+      "iat_slot": "0x17c8150",
+      "dll": "kernel32.dll",
+      "symbol": "GetLocalTime"
+    },
+    {
+      "rva": "0xbbfeb9",
+      "size": 6,
+      "iat_slot": "0x17c8158",
+      "dll": "kernel32.dll",
+      "symbol": "SystemTimeToFileTime"
+    },
+    {
+      "rva": "0xbbfebf",
+      "size": 6,
+      "iat_slot": "0x17c8160",
+      "dll": "kernel32.dll",
+      "symbol": "DeleteFileA"
+    },
+    {
+      "rva": "0xbbfec5",
+      "size": 6,
+      "iat_slot": "0x17c8168",
+      "dll": "kernel32.dll",
+      "symbol": "CreateDirectoryA"
+    },
+    {
+      "rva": "0xbbfecb",
+      "size": 6,
+      "iat_slot": "0x17c8170",
+      "dll": "kernel32.dll",
+      "symbol": "GetDriveTypeA"
+    },
+    {
+      "rva": "0xbbfed1",
+      "size": 6,
+      "iat_slot": "0x17c8178",
+      "dll": "kernel32.dll",
+      "symbol": "SetUnhandledExceptionFilter"
+    },
+    {
+      "rva": "0xbbfed7",
+      "size": 6,
+      "iat_slot": "0x17c8180",
+      "dll": "kernel32.dll",
+      "symbol": "MulDiv"
+    },
+    {
+      "rva": "0xbbfedd",
+      "size": 6,
+      "iat_slot": "0x17c8188",
+      "dll": "kernel32.dll",
+      "symbol": "GetLogicalDriveStringsA"
+    },
+    {
+      "rva": "0xbbfee3",
+      "size": 6,
+      "iat_slot": "0x17c8190",
+      "dll": "kernel32.dll",
+      "symbol": "CopyFileA"
+    },
+    {
+      "rva": "0xbbfee9",
+      "size": 6,
+      "iat_slot": "0x17c8198",
+      "dll": "kernel32.dll",
+      "symbol": "TryEnterCriticalSection"
+    },
+    {
+      "rva": "0xbbfeef",
+      "size": 6,
+      "iat_slot": "0x17c81a0",
+      "dll": "kernel32.dll",
+      "symbol": "QueryPerformanceFrequency"
+    },
+    {
+      "rva": "0xbbfef5",
+      "size": 6,
+      "iat_slot": "0x17c81a8",
+      "dll": "kernel32.dll",
+      "symbol": "InitializeCriticalSectionAndSpinCount"
+    },
+    {
+      "rva": "0xbbfefb",
+      "size": 6,
+      "iat_slot": "0x17c81b0",
+      "dll": "kernel32.dll",
+      "symbol": "FindNextFileA"
+    },
+    {
+      "rva": "0xbbff01",
+      "size": 6,
+      "iat_slot": "0x17c81b8",
+      "dll": "kernel32.dll",
+      "symbol": "GetFullPathNameA"
+    },
+    {
+      "rva": "0xbbff07",
+      "size": 6,
+      "iat_slot": "0x17c81c0",
+      "dll": "kernel32.dll",
+      "symbol": "OutputDebugStringW"
+    },
+    {
+      "rva": "0xbbff0d",
+      "size": 6,
+      "iat_slot": "0x17c81c8",
+      "dll": "kernel32.dll",
+      "symbol": "GetCurrentProcess"
+    },
+    {
+      "rva": "0xbbff13",
+      "size": 6,
+      "iat_slot": "0x17c81d0",
+      "dll": "kernel32.dll",
+      "symbol": "FreeLibrary"
+    },
+    {
+      "rva": "0xbbff19",
+      "size": 6,
+      "iat_slot": "0x17c81d8",
+      "dll": "kernel32.dll",
+      "symbol": "GetModuleFileNameW"
+    },
+    {
+      "rva": "0xbbff1f",
+      "size": 6,
+      "iat_slot": "0x17c81e0",
+      "dll": "kernel32.dll",
+      "symbol": "GetProcAddress"
+    },
+    {
+      "rva": "0xbbff25",
+      "size": 6,
+      "iat_slot": "0x17c81e8",
+      "dll": "kernel32.dll",
+      "symbol": "LoadLibraryW"
+    },
+    {
+      "rva": "0xbbff2b",
+      "size": 6,
+      "iat_slot": "0x17c81f0",
+      "dll": "kernel32.dll",
+      "symbol": "RaiseException"
+    },
+    {
+      "rva": "0xbbff31",
+      "size": 6,
+      "iat_slot": "0x17c81f8",
+      "dll": "kernel32.dll",
+      "symbol": "CreateThread"
+    },
+    {
+      "rva": "0xbbff37",
+      "size": 6,
+      "iat_slot": "0x17c8200",
+      "dll": "kernel32.dll",
+      "symbol": "GetExitCodeThread"
+    },
+    {
+      "rva": "0xbbff3d",
+      "size": 6,
+      "iat_slot": "0x17c8208",
+      "dll": "kernel32.dll",
+      "symbol": "GetSystemInfo"
+    },
+    {
+      "rva": "0xbbff43",
+      "size": 6,
+      "iat_slot": "0x17c8920",
+      "dll": "user32.dll",
+      "symbol": "SetWindowTextA"
+    },
+    {
+      "rva": "0xbbff49",
+      "size": 6,
+      "iat_slot": "0x17c8928",
+      "dll": "user32.dll",
+      "symbol": "OpenClipboard"
+    },
+    {
+      "rva": "0xbbff4f",
+      "size": 6,
+      "iat_slot": "0x17c8930",
+      "dll": "user32.dll",
+      "symbol": "CloseClipboard"
+    },
+    {
+      "rva": "0xbbff55",
+      "size": 6,
+      "iat_slot": "0x17c89a8",
+      "dll": "user32.dll",
+      "symbol": "SetClipboardData"
+    },
+    {
+      "rva": "0xbbff5b",
+      "size": 6,
+      "iat_slot": "0x17c89a0",
+      "dll": "user32.dll",
+      "symbol": "EmptyClipboard"
+    },
+    {
+      "rva": "0xbbff61",
+      "size": 6,
+      "iat_slot": "0x17c8998",
+      "dll": "user32.dll",
+      "symbol": "TranslateMessage"
+    },
+    {
+      "rva": "0xbbff67",
+      "size": 6,
+      "iat_slot": "0x17c8990",
+      "dll": "user32.dll",
+      "symbol": "DispatchMessageA"
+    },
+    {
+      "rva": "0xbbff6d",
+      "size": 6,
+      "iat_slot": "0x17c8988",
+      "dll": "user32.dll",
+      "symbol": "PeekMessageA"
+    },
+    {
+      "rva": "0xbbff73",
+      "size": 6,
+      "iat_slot": "0x17c8980",
+      "dll": "user32.dll",
+      "symbol": "DefWindowProcA"
+    },
+    {
+      "rva": "0xbbff79",
+      "size": 6,
+      "iat_slot": "0x17c8978",
+      "dll": "user32.dll",
+      "symbol": "SetWindowPos"
+    },
+    {
+      "rva": "0xbbff7f",
+      "size": 6,
+      "iat_slot": "0x17c8970",
+      "dll": "user32.dll",
+      "symbol": "GetActiveWindow"
+    },
+    {
+      "rva": "0xbbff85",
+      "size": 6,
+      "iat_slot": "0x17c8968",
+      "dll": "user32.dll",
+      "symbol": "GetAsyncKeyState"
+    },
+    {
+      "rva": "0xbbff8b",
+      "size": 6,
+      "iat_slot": "0x17c8960",
+      "dll": "user32.dll",
+      "symbol": "GetSystemMetrics"
+    },
+    {
+      "rva": "0xbbff91",
+      "size": 6,
+      "iat_slot": "0x17c8958",
+      "dll": "user32.dll",
+      "symbol": "SetForegroundWindow"
+    },
+    {
+      "rva": "0xbbff97",
+      "size": 6,
+      "iat_slot": "0x17c8950",
+      "dll": "user32.dll",
+      "symbol": "MessageBoxA"
+    },
+    {
+      "rva": "0xbbff9d",
+      "size": 6,
+      "iat_slot": "0x17c8948",
+      "dll": "user32.dll",
+      "symbol": "FindWindowA"
+    },
+    {
+      "rva": "0xbbffa3",
+      "size": 6,
+      "iat_slot": "0x17c8940",
+      "dll": "user32.dll",
+      "symbol": "GetClipboardData"
+    },
+    {
+      "rva": "0xbbffa9",
+      "size": 6,
+      "iat_slot": "0x17c8938",
+      "dll": "user32.dll",
+      "symbol": "IsClipboardFormatAvailable"
+    },
+    {
+      "rva": "0xbbffaf",
+      "size": 6,
+      "iat_slot": "0x17c8018",
+      "dll": "advapi32.dll",
+      "symbol": "GetUserNameA"
+    },
+    {
+      "rva": "0xbbffb5",
+      "size": 6,
+      "iat_slot": "0x17c8840",
+      "dll": "shell32.dll",
+      "symbol": "ShellExecuteA"
+    },
+    {
+      "rva": "0xbbffbb",
+      "size": 6,
+      "iat_slot": "0x17c8848",
+      "dll": "shell32.dll",
+      "symbol": "SHGetFolderPathA"
+    },
+    {
+      "rva": "0xbbffc1",
+      "size": 6,
+      "iat_slot": "0x17c9350",
+      "dll": "ole32.dll",
+      "symbol": "CoUninitialize"
+    },
+    {
+      "rva": "0xbbffc7",
+      "size": 6,
+      "iat_slot": "0x17c9388",
+      "dll": "ole32.dll",
+      "symbol": "CoInitialize"
+    },
+    {
+      "rva": "0xcd8b81",
+      "size": 6,
+      "iat_slot": "0x17c8c30",
+      "dll": "x3daudio1_7.dll",
+      "symbol": "X3DAudioInitialize"
+    },
+    {
+      "rva": "0xcdb50e",
+      "size": 6,
+      "iat_slot": "0x17c8c28",
+      "dll": "x3daudio1_7.dll",
+      "symbol": "X3DAudioCalculate"
+    },
+    {
+      "rva": "0xd0403b",
+      "size": 6,
+      "iat_slot": "0x17c8c40",
+      "dll": "xinput1_3.dll",
+      "symbol": "ord#3"
+    },
+    {
+      "rva": "0xd6ee18",
+      "size": 6,
+      "iat_slot": "0x17c8070",
+      "dll": "dinput8.dll",
+      "symbol": "DirectInput8Create"
+    },
+    {
+      "rva": "0xe7ad4b",
+      "size": 6,
+      "iat_slot": "0x17c8c50",
+      "dll": "xinput1_3.dll",
+      "symbol": "ord#4"
+    },
+    {
+      "rva": "0xea30e0",
+      "size": 6,
+      "iat_slot": "0x17c8c48",
+      "dll": "xinput1_3.dll",
+      "symbol": "ord#2"
+    },
+    {
+      "rva": "0xeac712",
+      "size": 6,
+      "iat_slot": "0x17c8b88",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#151"
+    },
+    {
+      "rva": "0xeac718",
+      "size": 6,
+      "iat_slot": "0x17c8b48",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#1"
+    },
+    {
+      "rva": "0xeac71e",
+      "size": 6,
+      "iat_slot": "0x17c8b20",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#2"
+    },
+    {
+      "rva": "0xeac724",
+      "size": 6,
+      "iat_slot": "0x17c8b28",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#3"
+    },
+    {
+      "rva": "0xeac72a",
+      "size": 6,
+      "iat_slot": "0x17c8b30",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#4"
+    },
+    {
+      "rva": "0xeac730",
+      "size": 6,
+      "iat_slot": "0x17c8b38",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#10"
+    },
+    {
+      "rva": "0xeac736",
+      "size": 6,
+      "iat_slot": "0x17c8b40",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#9"
+    },
+    {
+      "rva": "0xeac73c",
+      "size": 6,
+      "iat_slot": "0x17c8b98",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#11"
+    },
+    {
+      "rva": "0xeac742",
+      "size": 6,
+      "iat_slot": "0x17c8b50",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#12"
+    },
+    {
+      "rva": "0xeac748",
+      "size": 6,
+      "iat_slot": "0x17c8b70",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#13"
+    },
+    {
+      "rva": "0xeac74e",
+      "size": 6,
+      "iat_slot": "0x17c8b90",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#15"
+    },
+    {
+      "rva": "0xeac754",
+      "size": 6,
+      "iat_slot": "0x17c8ba0",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#16"
+    },
+    {
+      "rva": "0xeac75a",
+      "size": 6,
+      "iat_slot": "0x17c8ba8",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#18"
+    },
+    {
+      "rva": "0xeac760",
+      "size": 6,
+      "iat_slot": "0x17c8bb0",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#19"
+    },
+    {
+      "rva": "0xeac766",
+      "size": 6,
+      "iat_slot": "0x17c8bf0",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#21"
+    },
+    {
+      "rva": "0xeac76c",
+      "size": 6,
+      "iat_slot": "0x17c8c00",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#23"
+    },
+    {
+      "rva": "0xeac772",
+      "size": 6,
+      "iat_slot": "0x17c8c10",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#52"
+    },
+    {
+      "rva": "0xeac778",
+      "size": 6,
+      "iat_slot": "0x17c8c08",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#57"
+    },
+    {
+      "rva": "0xeac77e",
+      "size": 6,
+      "iat_slot": "0x17c8bf8",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#115"
+    },
+    {
+      "rva": "0xeac784",
+      "size": 6,
+      "iat_slot": "0x17c8be0",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#111"
+    },
+    {
+      "rva": "0xeac78a",
+      "size": 6,
+      "iat_slot": "0x17c8bc8",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#101"
+    },
+    {
+      "rva": "0x11b452c",
+      "size": 6,
+      "iat_slot": "0x17c92c8",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkOpen"
+    },
+    {
+      "rva": "0x11b4532",
+      "size": 6,
+      "iat_slot": "0x17c92c0",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkDoFrame"
+    },
+    {
+      "rva": "0x11b4538",
+      "size": 6,
+      "iat_slot": "0x17c92b8",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkNextFrame"
+    },
+    {
+      "rva": "0x11b453e",
+      "size": 6,
+      "iat_slot": "0x17c92b0",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkWait"
+    },
+    {
+      "rva": "0x11b4544",
+      "size": 6,
+      "iat_slot": "0x17c92a8",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkClose"
+    },
+    {
+      "rva": "0x11b454a",
+      "size": 6,
+      "iat_slot": "0x17c92a0",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkCopyToBufferRect"
+    },
+    {
+      "rva": "0x11b4550",
+      "size": 6,
+      "iat_slot": "0x17c9298",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkSetSoundSystem"
+    },
+    {
+      "rva": "0x11b4556",
+      "size": 6,
+      "iat_slot": "0x17c92d0",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkOpenDirectSound"
+    },
+    {
+      "rva": "0x11b455c",
+      "size": 6,
+      "iat_slot": "0x17c9290",
+      "dll": "bink2w64.dll",
+      "symbol": "BinkPause"
+    },
+    {
+      "rva": "0x1388b7b",
+      "size": 6,
+      "iat_slot": "0x17c8060",
+      "dll": "crypt32.dll",
+      "symbol": "CertCloseStore"
+    },
+    {
+      "rva": "0x1388b81",
+      "size": 6,
+      "iat_slot": "0x17c8058",
+      "dll": "crypt32.dll",
+      "symbol": "CertFindCertificateInStore"
+    },
+    {
+      "rva": "0x1388b87",
+      "size": 6,
+      "iat_slot": "0x17c8038",
+      "dll": "crypt32.dll",
+      "symbol": "CertFreeCertificateContext"
+    },
+    {
+      "rva": "0x1388b8d",
+      "size": 6,
+      "iat_slot": "0x17c8040",
+      "dll": "crypt32.dll",
+      "symbol": "CertOpenSystemStoreA"
+    },
+    {
+      "rva": "0x1388b93",
+      "size": 6,
+      "iat_slot": "0x17c8048",
+      "dll": "crypt32.dll",
+      "symbol": "PFXImportCertStore"
+    },
+    {
+      "rva": "0x1388b99",
+      "size": 6,
+      "iat_slot": "0x17c8050",
+      "dll": "crypt32.dll",
+      "symbol": "PFXIsPFXBlob"
+    },
+    {
+      "rva": "0x13ddbfb",
+      "size": 6,
+      "iat_slot": "0x17c8ad8",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpCloseHandle"
+    },
+    {
+      "rva": "0x13ddc01",
+      "size": 6,
+      "iat_slot": "0x17c8ad0",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpReadData"
+    },
+    {
+      "rva": "0x13ddc07",
+      "size": 6,
+      "iat_slot": "0x17c8ac8",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpWriteData"
+    },
+    {
+      "rva": "0x13ddc0d",
+      "size": 6,
+      "iat_slot": "0x17c8ac0",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpQueryDataAvailable"
+    },
+    {
+      "rva": "0x13ddc13",
+      "size": 6,
+      "iat_slot": "0x17c8a80",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpSendRequest"
+    },
+    {
+      "rva": "0x13ddc19",
+      "size": 6,
+      "iat_slot": "0x17c8ae8",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpReceiveResponse"
+    },
+    {
+      "rva": "0x13e5728",
+      "size": 6,
+      "iat_slot": "0x17c8b78",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#116"
+    },
+    {
+      "rva": "0x143c310",
+      "size": 6,
+      "iat_slot": "0x17c8ae0",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpOpen"
+    },
+    {
+      "rva": "0x143c316",
+      "size": 6,
+      "iat_slot": "0x17c8a88",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpConnect"
+    },
+    {
+      "rva": "0x143c31c",
+      "size": 6,
+      "iat_slot": "0x17c8a90",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpSetOption"
+    },
+    {
+      "rva": "0x14463f6",
+      "size": 6,
+      "iat_slot": "0x17c8a98",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpSetStatusCallback"
+    },
+    {
+      "rva": "0x14463fc",
+      "size": 6,
+      "iat_slot": "0x17c8aa0",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpSetTimeouts"
+    },
+    {
+      "rva": "0x1446402",
+      "size": 6,
+      "iat_slot": "0x17c8aa8",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpOpenRequest"
+    },
+    {
+      "rva": "0x1446408",
+      "size": 6,
+      "iat_slot": "0x17c8ab0",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpAddRequestHeaders"
+    },
+    {
+      "rva": "0x144640e",
+      "size": 6,
+      "iat_slot": "0x17c8ab8",
+      "dll": "winhttp.dll",
+      "symbol": "WinHttpQueryHeaders"
+    },
+    {
+      "rva": "0x148792b",
+      "size": 6,
+      "iat_slot": "0x17c8bd0",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#8"
+    },
+    {
+      "rva": "0x1487931",
+      "size": 6,
+      "iat_slot": "0x17c8bd8",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#14"
+    },
+    {
+      "rva": "0x14881de",
+      "size": 6,
+      "iat_slot": "0x17c8c18",
+      "dll": "ws2_32.dll",
+      "symbol": "ord#22"
+    },
+    {
+      "rva": "0x14881e4",
+      "size": 6,
+      "iat_slot": "0x17c8bc0",
+      "dll": "ws2_32.dll",
+      "symbol": "WSACloseEvent"
+    },
+    {
+      "rva": "0x14881ea",
+      "size": 6,
+      "iat_slot": "0x17c8be8",
+      "dll": "ws2_32.dll",
+      "symbol": "WSACreateEvent"
+    },
+    {
+      "rva": "0x14881f0",
+      "size": 6,
+      "iat_slot": "0x17c8b80",
+      "dll": "ws2_32.dll",
+      "symbol": "WSAEnumNetworkEvents"
+    },
+    {
+      "rva": "0x14881f6",
+      "size": 6,
+      "iat_slot": "0x17c8b68",
+      "dll": "ws2_32.dll",
+      "symbol": "WSAEventSelect"
+    },
+    {
+      "rva": "0x14881fc",
+      "size": 6,
+      "iat_slot": "0x17c8b60",
+      "dll": "ws2_32.dll",
+      "symbol": "WSAWaitForMultipleEvents"
+    },
+    {
+      "rva": "0x1488202",
+      "size": 6,
+      "iat_slot": "0x17c8b58",
+      "dll": "ws2_32.dll",
+      "symbol": "GetAddrInfoW"
+    },
+    {
+      "rva": "0x1488208",
+      "size": 6,
+      "iat_slot": "0x17c8bb8",
+      "dll": "ws2_32.dll",
+      "symbol": "FreeAddrInfoW"
+    },
+    {
+      "rva": "0x159e2f3",
+      "size": 6,
+      "iat_slot": "0x17c93c8",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_UnregisterCallback"
+    },
+    {
+      "rva": "0x159e2f9",
+      "size": 6,
+      "iat_slot": "0x17c93c0",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_UnregisterCallResult"
+    },
+    {
+      "rva": "0x159f4b3",
+      "size": 6,
+      "iat_slot": "0x17c93b8",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_RunCallbacks"
+    },
+    {
+      "rva": "0x159f4b9",
+      "size": 6,
+      "iat_slot": "0x17c93b0",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamInternal_CreateInterface"
+    },
+    {
+      "rva": "0x159f4bf",
+      "size": 6,
+      "iat_slot": "0x17c9398",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_RegisterCallback"
+    },
+    {
+      "rva": "0x159f4c5",
+      "size": 6,
+      "iat_slot": "0x17c93a0",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_RegisterCallResult"
+    },
+    {
+      "rva": "0x159f4cb",
+      "size": 6,
+      "iat_slot": "0x17c93a8",
+      "dll": "steam_api64.dll",
+      "symbol": "SteamAPI_Init"
+    },
+    {
+      "rva": "0x15a6bb3",
+      "size": 6,
+      "iat_slot": "0x17c8578",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Xbad_function_call@std@@YAXXZ"
+    },
+    {
+      "rva": "0x15a6bb9",
+      "size": 6,
+      "iat_slot": "0x17c8580",
+      "dll": "msvcp140.dll",
+      "symbol": "?good@ios_base@std@@QEBA_NXZ"
+    },
+    {
+      "rva": "0x15a6bbf",
+      "size": 6,
+      "iat_slot": "0x17c8588",
+      "dll": "msvcp140.dll",
+      "symbol": "?eof@ios_base@std@@QEBA_NXZ"
+    },
+    {
+      "rva": "0x15a6bc5",
+      "size": 6,
+      "iat_slot": "0x17c8590",
+      "dll": "msvcp140.dll",
+      "symbol": "?flags@ios_base@std@@QEBAHXZ"
+    },
+    {
+      "rva": "0x15a6bcb",
+      "size": 6,
+      "iat_slot": "0x17c8598",
+      "dll": "msvcp140.dll",
+      "symbol": "?width@ios_base@std@@QEBA_JXZ"
+    },
+    {
+      "rva": "0x15a6bd1",
+      "size": 6,
+      "iat_slot": "0x17c85a0",
+      "dll": "msvcp140.dll",
+      "symbol": "?width@ios_base@std@@QEAA_J_J@Z"
+    },
+    {
+      "rva": "0x15a6bd7",
+      "size": 6,
+      "iat_slot": "0x17c85a8",
+      "dll": "msvcp140.dll",
+      "symbol": "??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ"
+    },
+    {
+      "rva": "0x15a6bdd",
+      "size": 6,
+      "iat_slot": "0x17c85b0",
+      "dll": "msvcp140.dll",
+      "symbol": "??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+    },
+    {
+      "rva": "0x15a6be3",
+      "size": 6,
+      "iat_slot": "0x17c85b8",
+      "dll": "msvcp140.dll",
+      "symbol": "?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ"
+    },
+    {
+      "rva": "0x15a6be9",
+      "size": 6,
+      "iat_slot": "0x17c85c0",
+      "dll": "msvcp140.dll",
+      "symbol": "?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z"
+    },
+    {
+      "rva": "0x15a6bef",
+      "size": 6,
+      "iat_slot": "0x17c85c8",
+      "dll": "msvcp140.dll",
+      "symbol": "?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z"
+    },
+    {
+      "rva": "0x15a6bf5",
+      "size": 6,
+      "iat_slot": "0x17c85d0",
+      "dll": "msvcp140.dll",
+      "symbol": "?eback@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6bfb",
+      "size": 6,
+      "iat_slot": "0x17c85d8",
+      "dll": "msvcp140.dll",
+      "symbol": "?gptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6c01",
+      "size": 6,
+      "iat_slot": "0x17c85e0",
+      "dll": "msvcp140.dll",
+      "symbol": "?pptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6c07",
+      "size": 6,
+      "iat_slot": "0x17c85e8",
+      "dll": "msvcp140.dll",
+      "symbol": "?egptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6c0d",
+      "size": 6,
+      "iat_slot": "0x17c85f0",
+      "dll": "msvcp140.dll",
+      "symbol": "?gbump@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXH@Z"
+    },
+    {
+      "rva": "0x15a6c13",
+      "size": 6,
+      "iat_slot": "0x17c85f8",
+      "dll": "msvcp140.dll",
+      "symbol": "?setg@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXPEAD00@Z"
+    },
+    {
+      "rva": "0x15a6c19",
+      "size": 6,
+      "iat_slot": "0x17c8600",
+      "dll": "msvcp140.dll",
+      "symbol": "?epptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6c1f",
+      "size": 6,
+      "iat_slot": "0x17c8608",
+      "dll": "msvcp140.dll",
+      "symbol": "?setp@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXPEAD0@Z"
+    },
+    {
+      "rva": "0x15a6c25",
+      "size": 6,
+      "iat_slot": "0x17c8610",
+      "dll": "msvcp140.dll",
+      "symbol": "?setp@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXPEAD00@Z"
+    },
+    {
+      "rva": "0x15a6c2b",
+      "size": 6,
+      "iat_slot": "0x17c8618",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAPEADXZ"
+    },
+    {
+      "rva": "0x15a6c31",
+      "size": 6,
+      "iat_slot": "0x17c8620",
+      "dll": "msvcp140.dll",
+      "symbol": "??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+    },
+    {
+      "rva": "0x15a6c37",
+      "size": 6,
+      "iat_slot": "0x17c8628",
+      "dll": "msvcp140.dll",
+      "symbol": "?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z"
+    },
+    {
+      "rva": "0x15a6c3d",
+      "size": 6,
+      "iat_slot": "0x17c8630",
+      "dll": "msvcp140.dll",
+      "symbol": "?tie@?$basic_ios@DU?$char_traits@D@std@@@std@@QEBAPEAV?$basic_ostream@DU?$char_traits@D@std@@@2@XZ"
+    },
+    {
+      "rva": "0x15a6c43",
+      "size": 6,
+      "iat_slot": "0x17c8638",
+      "dll": "msvcp140.dll",
+      "symbol": "?rdbuf@?$basic_ios@DU?$char_traits@D@std@@@std@@QEBAPEAV?$basic_streambuf@DU?$char_traits@D@std@@@2@XZ"
+    },
+    {
+      "rva": "0x15a6c49",
+      "size": 6,
+      "iat_slot": "0x17c8640",
+      "dll": "msvcp140.dll",
+      "symbol": "??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ"
+    },
+    {
+      "rva": "0x15a6c4f",
+      "size": 6,
+      "iat_slot": "0x17c8648",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ"
+    },
+    {
+      "rva": "0x15a6c55",
+      "size": 6,
+      "iat_slot": "0x17c8650",
+      "dll": "msvcp140.dll",
+      "symbol": "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ"
+    },
+    {
+      "rva": "0x15a6c5b",
+      "size": 6,
+      "iat_slot": "0x17c8658",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Ipfx@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA_N_N@Z"
+    },
+    {
+      "rva": "0x15a6c61",
+      "size": 6,
+      "iat_slot": "0x17c8660",
+      "dll": "msvcp140.dll",
+      "symbol": "??5?$basic_istream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@AEAM@Z"
+    },
+    {
+      "rva": "0x15a6c67",
+      "size": 6,
+      "iat_slot": "0x17c8668",
+      "dll": "msvcp140.dll",
+      "symbol": "??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z"
+    },
+    {
+      "rva": "0x15a6c6d",
+      "size": 6,
+      "iat_slot": "0x17c8670",
+      "dll": "msvcp140.dll",
+      "symbol": "??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+    },
+    {
+      "rva": "0x15a6c73",
+      "size": 6,
+      "iat_slot": "0x17c8678",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ"
+    },
+    {
+      "rva": "0x15a6c79",
+      "size": 6,
+      "iat_slot": "0x17c8680",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ"
+    },
+    {
+      "rva": "0x15a6c7f",
+      "size": 6,
+      "iat_slot": "0x17c8688",
+      "dll": "msvcp140.dll",
+      "symbol": "?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z"
+    },
+    {
+      "rva": "0x15a6c85",
+      "size": 6,
+      "iat_slot": "0x17c8690",
+      "dll": "msvcp140.dll",
+      "symbol": "?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z"
+    },
+    {
+      "rva": "0x15a6c8b",
+      "size": 6,
+      "iat_slot": "0x17c8698",
+      "dll": "msvcp140.dll",
+      "symbol": "?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ"
+    },
+    {
+      "rva": "0x15a6c91",
+      "size": 6,
+      "iat_slot": "0x17c86a0",
+      "dll": "msvcp140.dll",
+      "symbol": "?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ"
+    },
+    {
+      "rva": "0x15a6c97",
+      "size": 6,
+      "iat_slot": "0x17c86a8",
+      "dll": "msvcp140.dll",
+      "symbol": "?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ"
+    },
+    {
+      "rva": "0x15a6c9d",
+      "size": 6,
+      "iat_slot": "0x17c86b0",
+      "dll": "msvcp140.dll",
+      "symbol": "?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z"
+    },
+    {
+      "rva": "0x15a6ca3",
+      "size": 6,
+      "iat_slot": "0x17c86b8",
+      "dll": "msvcp140.dll",
+      "symbol": "?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z"
+    },
+    {
+      "rva": "0x15a6ca9",
+      "size": 6,
+      "iat_slot": "0x17c86c0",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Xlength_error@std@@YAXPEBD@Z"
+    },
+    {
+      "rva": "0x15a6caf",
+      "size": 6,
+      "iat_slot": "0x17c86c8",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Xbad_alloc@std@@YAXXZ"
+    },
+    {
+      "rva": "0x15a6cb5",
+      "size": 6,
+      "iat_slot": "0x17c86d0",
+      "dll": "msvcp140.dll",
+      "symbol": "_Mbrtowc"
+    },
+    {
+      "rva": "0x15a6cbb",
+      "size": 6,
+      "iat_slot": "0x17c86d8",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Getcvt@_Locinfo@std@@QEBA?AU_Cvtvec@@XZ"
+    },
+    {
+      "rva": "0x15a6cc1",
+      "size": 6,
+      "iat_slot": "0x17c86e0",
+      "dll": "msvcp140.dll",
+      "symbol": "?_W_Getdays@_Locinfo@std@@QEBAPEBGXZ"
+    },
+    {
+      "rva": "0x15a6cc7",
+      "size": 6,
+      "iat_slot": "0x17c86e8",
+      "dll": "msvcp140.dll",
+      "symbol": "?_W_Getmonths@_Locinfo@std@@QEBAPEBGXZ"
+    },
+    {
+      "rva": "0x15a6ccd",
+      "size": 6,
+      "iat_slot": "0x17c86f0",
+      "dll": "msvcp140.dll",
+      "symbol": "??0_Lockit@std@@QEAA@H@Z"
+    },
+    {
+      "rva": "0x15a6cd3",
+      "size": 6,
+      "iat_slot": "0x17c86f8",
+      "dll": "msvcp140.dll",
+      "symbol": "??1_Lockit@std@@QEAA@XZ"
+    },
+    {
+      "rva": "0x15a6cd9",
+      "size": 6,
+      "iat_slot": "0x17c8700",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Xout_of_range@std@@YAXPEBD@Z"
+    },
+    {
+      "rva": "0x15a6e3c",
+      "size": 6,
+      "iat_slot": "0x17c8708",
+      "dll": "msvcp140.dll",
+      "symbol": "??Bid@locale@std@@QEAA_KXZ"
+    },
+    {
+      "rva": "0x15a6e42",
+      "size": 6,
+      "iat_slot": "0x17c8710",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ"
+    },
+    {
+      "rva": "0x15a6e48",
+      "size": 6,
+      "iat_slot": "0x17c8718",
+      "dll": "msvcp140.dll",
+      "symbol": "?always_noconv@codecvt_base@std@@QEBA_NXZ"
+    },
+    {
+      "rva": "0x15a6e4e",
+      "size": 6,
+      "iat_slot": "0x17c8720",
+      "dll": "msvcp140.dll",
+      "symbol": "?in@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEAD3AEAPEAD@Z"
+    },
+    {
+      "rva": "0x15a6e54",
+      "size": 6,
+      "iat_slot": "0x17c8728",
+      "dll": "msvcp140.dll",
+      "symbol": "?out@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEAD3AEAPEAD@Z"
+    },
+    {
+      "rva": "0x15a6e5a",
+      "size": 6,
+      "iat_slot": "0x17c8730",
+      "dll": "msvcp140.dll",
+      "symbol": "?unshift@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEAD1AEAPEAD@Z"
+    },
+    {
+      "rva": "0x15a6e60",
+      "size": 6,
+      "iat_slot": "0x17c8738",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Getcat@?$codecvt@DDU_Mbstatet@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z"
+    },
+    {
+      "rva": "0x15a6e66",
+      "size": 6,
+      "iat_slot": "0x17c8740",
+      "dll": "msvcp140.dll",
+      "symbol": "?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEBA?AVlocale@2@XZ"
+    },
+    {
+      "rva": "0x15a6e6c",
+      "size": 6,
+      "iat_slot": "0x17c8748",
+      "dll": "msvcp140.dll",
+      "symbol": "?pbase@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBAPEADXZ"
+    },
+    {
+      "rva": "0x15a6e72",
+      "size": 6,
+      "iat_slot": "0x17c8750",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Gninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAPEADXZ"
+    },
+    {
+      "rva": "0x15a6e78",
+      "size": 6,
+      "iat_slot": "0x17c8758",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Gnavail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBA_JXZ"
+    },
+    {
+      "rva": "0x15a6e7e",
+      "size": 6,
+      "iat_slot": "0x17c8760",
+      "dll": "msvcp140.dll",
+      "symbol": "?pbump@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXH@Z"
+    },
+    {
+      "rva": "0x15a6e84",
+      "size": 6,
+      "iat_slot": "0x17c8768",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Pnavail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEBA_JXZ"
+    },
+    {
+      "rva": "0x15a6e8a",
+      "size": 6,
+      "iat_slot": "0x17c8770",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXXZ"
+    },
+    {
+      "rva": "0x15a6e90",
+      "size": 6,
+      "iat_slot": "0x17c8778",
+      "dll": "msvcp140.dll",
+      "symbol": "??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z"
+    },
+    {
+      "rva": "0x15a6e96",
+      "size": 6,
+      "iat_slot": "0x17c8780",
+      "dll": "msvcp140.dll",
+      "symbol": "??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+    },
+    {
+      "rva": "0x15a6e9c",
+      "size": 6,
+      "iat_slot": "0x17c8788",
+      "dll": "msvcp140.dll",
+      "symbol": "??0?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z"
+    },
+    {
+      "rva": "0x15a6ea2",
+      "size": 6,
+      "iat_slot": "0x17c8790",
+      "dll": "msvcp140.dll",
+      "symbol": "??1?$basic_istream@DU?$char_traits@D@std@@@std@@UEAA@XZ"
+    },
+    {
+      "rva": "0x15a6ea8",
+      "size": 6,
+      "iat_slot": "0x17c8798",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Fiopen@std@@YAPEAU_iobuf@@PEBDHH@Z"
+    },
+    {
+      "rva": "0x15a6eae",
+      "size": 6,
+      "iat_slot": "0x17c87a8",
+      "dll": "msvcp140.dll",
+      "symbol": "?uncaught_exception@std@@YA_NXZ"
+    },
+    {
+      "rva": "0x15a6eb4",
+      "size": 6,
+      "iat_slot": "0x17c87b0",
+      "dll": "msvcp140.dll",
+      "symbol": "?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ"
+    },
+    {
+      "rva": "0x15a6eba",
+      "size": 6,
+      "iat_slot": "0x17c87b8",
+      "dll": "msvcp140.dll",
+      "symbol": "?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ"
+    },
+    {
+      "rva": "0x15a6ec0",
+      "size": 6,
+      "iat_slot": "0x17c87c0",
+      "dll": "msvcp140.dll",
+      "symbol": "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAVios_base@1@AEAV21@@Z@Z"
+    },
+    {
+      "rva": "0x15a6ec6",
+      "size": 6,
+      "iat_slot": "0x17c87c8",
+      "dll": "msvcp140.dll",
+      "symbol": "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z"
+    },
+    {
+      "rva": "0x15a6ecc",
+      "size": 6,
+      "iat_slot": "0x17c87d0",
+      "dll": "msvcp140.dll",
+      "symbol": "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z"
+    },
+    {
+      "rva": "0x15a6ed2",
+      "size": 6,
+      "iat_slot": "0x17c8550",
+      "dll": "msvcp140.dll",
+      "symbol": "?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z"
+    },
+    {
+      "rva": "0x15a6ed8",
+      "size": 6,
+      "iat_slot": "0x17c87e0",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Xinvalid_argument@std@@YAXPEBD@Z"
+    },
+    {
+      "rva": "0x15a6ede",
+      "size": 6,
+      "iat_slot": "0x17c87e8",
+      "dll": "msvcp140.dll",
+      "symbol": "_Xtime_get_ticks"
+    },
+    {
+      "rva": "0x15a6ee4",
+      "size": 6,
+      "iat_slot": "0x17c87f0",
+      "dll": "msvcp140.dll",
+      "symbol": "_Query_perf_counter"
+    },
+    {
+      "rva": "0x15a6eea",
+      "size": 6,
+      "iat_slot": "0x17c87f8",
+      "dll": "msvcp140.dll",
+      "symbol": "_Query_perf_frequency"
+    },
+    {
+      "rva": "0x15a6ef0",
+      "size": 6,
+      "iat_slot": "0x17c8800",
+      "dll": "msvcp140.dll",
+      "symbol": "_Thrd_sleep"
+    },
+    {
+      "rva": "0x15a6ef6",
+      "size": 6,
+      "iat_slot": "0x17c8808",
+      "dll": "msvcp140.dll",
+      "symbol": "_Lock_shared_ptr_spin_lock"
+    },
+    {
+      "rva": "0x15a6efc",
+      "size": 6,
+      "iat_slot": "0x17c87d8",
+      "dll": "msvcp140.dll",
+      "symbol": "_Unlock_shared_ptr_spin_lock"
+    },
+    {
+      "rva": "0x15a6f02",
+      "size": 6,
+      "iat_slot": "0x17c8570",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Random_device@std@@YAIXZ"
+    },
+    {
+      "rva": "0x15a6f08",
+      "size": 6,
+      "iat_slot": "0x17c8568",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Getmonths@_Locinfo@std@@QEBAPEBDXZ"
+    },
+    {
+      "rva": "0x15a6f0e",
+      "size": 6,
+      "iat_slot": "0x17c8560",
+      "dll": "msvcp140.dll",
+      "symbol": "?_Getdays@_Locinfo@std@@QEBAPEBDXZ"
+    },
+    {
+      "rva": "0x15a73f1",
+      "size": 6,
+      "iat_slot": "0x17c8558",
+      "dll": "msvcp140.dll",
+      "symbol": "?fail@ios_base@std@@QEBA_NXZ"
+    },
+    {
+      "rva": "0x15a73f7",
+      "size": 6,
+      "iat_slot": "0x17c8540",
+      "dll": "msvcp140.dll",
+      "symbol": "?rdstate@ios_base@std@@QEBAHXZ"
+    },
+    {
+      "rva": "0x15a73fd",
+      "size": 6,
+      "iat_slot": "0x17c8548",
+      "dll": "msvcp140.dll",
+      "symbol": "??Bios_base@std@@QEBA_NXZ"
+    },
+    {
+      "rva": "0x15a97b0",
+      "size": 6,
+      "iat_slot": "0x17c8830",
+      "dll": "setupapi.dll",
+      "symbol": "SetupDiDestroyDeviceInfoList"
+    },
+    {
+      "rva": "0x15a97b6",
+      "size": 6,
+      "iat_slot": "0x17c8828",
+      "dll": "setupapi.dll",
+      "symbol": "SetupDiEnumDeviceInterfaces"
+    },
+    {
+      "rva": "0x15a97bc",
+      "size": 6,
+      "iat_slot": "0x17c8818",
+      "dll": "setupapi.dll",
+      "symbol": "SetupDiGetDeviceInterfaceDetailW"
+    },
+    {
+      "rva": "0x15a97c2",
+      "size": 6,
+      "iat_slot": "0x17c8820",
+      "dll": "setupapi.dll",
+      "symbol": "SetupDiGetClassDevsW"
+    },
+    {
+      "rva": "0x15a97c8",
+      "size": 6,
+      "iat_slot": "0x17c8a68",
+      "dll": "vcruntime140.dll",
+      "symbol": "_purecall"
+    },
+    {
+      "rva": "0x15a97ce",
+      "size": 6,
+      "iat_slot": "0x17c8a60",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_terminate"
+    },
+    {
+      "rva": "0x15a97d4",
+      "size": 6,
+      "iat_slot": "0x17c8a58",
+      "dll": "vcruntime140.dll",
+      "symbol": "__CxxFrameHandler3"
+    },
+    {
+      "rva": "0x15a97da",
+      "size": 6,
+      "iat_slot": "0x17c8a50",
+      "dll": "vcruntime140.dll",
+      "symbol": "__RTDynamicCast"
+    },
+    {
+      "rva": "0x15a97e0",
+      "size": 6,
+      "iat_slot": "0x17c8a48",
+      "dll": "vcruntime140.dll",
+      "symbol": "strchr"
+    },
+    {
+      "rva": "0x15a97e6",
+      "size": 6,
+      "iat_slot": "0x17c8a40",
+      "dll": "vcruntime140.dll",
+      "symbol": "strstr"
+    },
+    {
+      "rva": "0x15a97ec",
+      "size": 6,
+      "iat_slot": "0x17c8a38",
+      "dll": "vcruntime140.dll",
+      "symbol": "memcpy"
+    },
+    {
+      "rva": "0x15a97f2",
+      "size": 6,
+      "iat_slot": "0x17c8a30",
+      "dll": "vcruntime140.dll",
+      "symbol": "memmove"
+    },
+    {
+      "rva": "0x15a97f8",
+      "size": 6,
+      "iat_slot": "0x17c8a28",
+      "dll": "vcruntime140.dll",
+      "symbol": "memset"
+    },
+    {
+      "rva": "0x15a97fe",
+      "size": 6,
+      "iat_slot": "0x17c8a20",
+      "dll": "vcruntime140.dll",
+      "symbol": "strrchr"
+    },
+    {
+      "rva": "0x15a9804",
+      "size": 6,
+      "iat_slot": "0x17c8a18",
+      "dll": "vcruntime140.dll",
+      "symbol": "memcmp"
+    },
+    {
+      "rva": "0x15a980a",
+      "size": 6,
+      "iat_slot": "0x17c8a70",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_type_info_compare"
+    },
+    {
+      "rva": "0x15a9810",
+      "size": 6,
+      "iat_slot": "0x17c8a08",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_type_info_name"
+    },
+    {
+      "rva": "0x15a9816",
+      "size": 6,
+      "iat_slot": "0x17c8a00",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_exception_destroy"
+    },
+    {
+      "rva": "0x15a981c",
+      "size": 6,
+      "iat_slot": "0x17c89f8",
+      "dll": "vcruntime140.dll",
+      "symbol": "_CxxThrowException"
+    },
+    {
+      "rva": "0x15a9822",
+      "size": 6,
+      "iat_slot": "0x17c89f0",
+      "dll": "vcruntime140.dll",
+      "symbol": "__C_specific_handler"
+    },
+    {
+      "rva": "0x15a9828",
+      "size": 6,
+      "iat_slot": "0x17c89e8",
+      "dll": "vcruntime140.dll",
+      "symbol": "memchr"
+    },
+    {
+      "rva": "0x15a982e",
+      "size": 6,
+      "iat_slot": "0x17c89e0",
+      "dll": "vcruntime140.dll",
+      "symbol": "longjmp"
+    },
+    {
+      "rva": "0x15a9834",
+      "size": 6,
+      "iat_slot": "0x17c89d8",
+      "dll": "vcruntime140.dll",
+      "symbol": "wcschr"
+    },
+    {
+      "rva": "0x15a983a",
+      "size": 6,
+      "iat_slot": "0x17c89d0",
+      "dll": "vcruntime140.dll",
+      "symbol": "wcsrchr"
+    },
+    {
+      "rva": "0x15a9840",
+      "size": 6,
+      "iat_slot": "0x17c89c8",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_exception_copy"
+    },
+    {
+      "rva": "0x15a9846",
+      "size": 6,
+      "iat_slot": "0x17c89c0",
+      "dll": "vcruntime140.dll",
+      "symbol": "__std_type_info_destroy_list"
+    },
+    {
+      "rva": "0x15a984c",
+      "size": 6,
+      "iat_slot": "0x17c8a10",
+      "dll": "vcruntime140.dll",
+      "symbol": "__intrinsic_setjmp"
+    },
+    {
+      "rva": "0x15a9852",
+      "size": 6,
+      "iat_slot": "0x17c8fb0",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_invalid_parameter_noinfo"
+    },
+    {
+      "rva": "0x15a9858",
+      "size": 6,
+      "iat_slot": "0x17c9208",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isupper"
+    },
+    {
+      "rva": "0x15a985e",
+      "size": 6,
+      "iat_slot": "0x17c9200",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "toupper"
+    },
+    {
+      "rva": "0x15a9864",
+      "size": 6,
+      "iat_slot": "0x17c91f8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "tolower"
+    },
+    {
+      "rva": "0x15a986a",
+      "size": 6,
+      "iat_slot": "0x17c8fa0",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_errno"
+    },
+    {
+      "rva": "0x15a9870",
+      "size": 6,
+      "iat_slot": "0x17c91f0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strcpy_s"
+    },
+    {
+      "rva": "0x15a9876",
+      "size": 6,
+      "iat_slot": "0x17c91e8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_stricmp"
+    },
+    {
+      "rva": "0x15a987c",
+      "size": 6,
+      "iat_slot": "0x17c8fe0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsprintf"
+    },
+    {
+      "rva": "0x15a9882",
+      "size": 6,
+      "iat_slot": "0x17c91e0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strncpy_s"
+    },
+    {
+      "rva": "0x15a9888",
+      "size": 6,
+      "iat_slot": "0x17c8ff0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsprintf_s"
+    },
+    {
+      "rva": "0x15a988e",
+      "size": 6,
+      "iat_slot": "0x17c8e58",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "fmodf"
+    },
+    {
+      "rva": "0x15a9894",
+      "size": 6,
+      "iat_slot": "0x17c8e68",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "_finite"
+    },
+    {
+      "rva": "0x15a989a",
+      "size": 6,
+      "iat_slot": "0x17c8e70",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "_isnan"
+    },
+    {
+      "rva": "0x15a98a0",
+      "size": 6,
+      "iat_slot": "0x17c91d8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strcat_s"
+    },
+    {
+      "rva": "0x15a98a6",
+      "size": 6,
+      "iat_slot": "0x17c91a8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_strupr_s"
+    },
+    {
+      "rva": "0x15a98ac",
+      "size": 6,
+      "iat_slot": "0x17c9008",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fopen_s"
+    },
+    {
+      "rva": "0x15a98b2",
+      "size": 6,
+      "iat_slot": "0x17c9010",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fclose"
+    },
+    {
+      "rva": "0x15a98b8",
+      "size": 6,
+      "iat_slot": "0x17c9070",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fgets"
+    },
+    {
+      "rva": "0x15a98be",
+      "size": 6,
+      "iat_slot": "0x17c8cc8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "atoi"
+    },
+    {
+      "rva": "0x15a98c4",
+      "size": 6,
+      "iat_slot": "0x17c8d10",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "rename"
+    },
+    {
+      "rva": "0x15a98ca",
+      "size": 6,
+      "iat_slot": "0x17c8e88",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "powf"
+    },
+    {
+      "rva": "0x15a98d0",
+      "size": 6,
+      "iat_slot": "0x17c9180",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isalpha"
+    },
+    {
+      "rva": "0x15a98d6",
+      "size": 6,
+      "iat_slot": "0x17c9170",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_strnicmp"
+    },
+    {
+      "rva": "0x15a98dc",
+      "size": 6,
+      "iat_slot": "0x17c9168",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strtok_s"
+    },
+    {
+      "rva": "0x15a98e2",
+      "size": 6,
+      "iat_slot": "0x17c9120",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strncmp"
+    },
+    {
+      "rva": "0x15a98e8",
+      "size": 6,
+      "iat_slot": "0x17c8eb0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "cosf"
+    },
+    {
+      "rva": "0x15a98ee",
+      "size": 6,
+      "iat_slot": "0x17c8ec0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "sinf"
+    },
+    {
+      "rva": "0x15a98f4",
+      "size": 6,
+      "iat_slot": "0x17c8ca0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "strtoul"
+    },
+    {
+      "rva": "0x15a98fa",
+      "size": 6,
+      "iat_slot": "0x17c8de8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "acosf"
+    },
+    {
+      "rva": "0x15a9900",
+      "size": 6,
+      "iat_slot": "0x17c8da8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "asinf"
+    },
+    {
+      "rva": "0x15a9906",
+      "size": 6,
+      "iat_slot": "0x17c9030",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsscanf"
+    },
+    {
+      "rva": "0x15a990c",
+      "size": 6,
+      "iat_slot": "0x17c9198",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strcmp"
+    },
+    {
+      "rva": "0x15a9912",
+      "size": 6,
+      "iat_slot": "0x17c9040",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__acrt_iob_func"
+    },
+    {
+      "rva": "0x15a9918",
+      "size": 6,
+      "iat_slot": "0x17c9048",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfprintf"
+    },
+    {
+      "rva": "0x15a991e",
+      "size": 6,
+      "iat_slot": "0x17c9190",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isdigit"
+    },
+    {
+      "rva": "0x15a9924",
+      "size": 6,
+      "iat_slot": "0x17c8cd8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "atof"
+    },
+    {
+      "rva": "0x15a992a",
+      "size": 6,
+      "iat_slot": "0x17c8ce8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "atol"
+    },
+    {
+      "rva": "0x15a9930",
+      "size": 6,
+      "iat_slot": "0x17c91c0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isalnum"
+    },
+    {
+      "rva": "0x15a9936",
+      "size": 6,
+      "iat_slot": "0x17c8e50",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "atanf"
+    },
+    {
+      "rva": "0x15a993c",
+      "size": 6,
+      "iat_slot": "0x17c8e78",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "logf"
+    },
+    {
+      "rva": "0x15a9942",
+      "size": 6,
+      "iat_slot": "0x17c8e40",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "tanf"
+    },
+    {
+      "rva": "0x15a9948",
+      "size": 6,
+      "iat_slot": "0x17c8ed8",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_invalid_parameter_noinfo_noreturn"
+    },
+    {
+      "rva": "0x15a994e",
+      "size": 6,
+      "iat_slot": "0x17c91c8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_strlwr_s"
+    },
+    {
+      "rva": "0x15a9954",
+      "size": 6,
+      "iat_slot": "0x17c9270",
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "symbol": "srand"
+    },
+    {
+      "rva": "0x15a995a",
+      "size": 6,
+      "iat_slot": "0x17c9280",
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "symbol": "rand"
+    },
+    {
+      "rva": "0x15a9960",
+      "size": 6,
+      "iat_slot": "0x17c9220",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_time64"
+    },
+    {
+      "rva": "0x15a9966",
+      "size": 6,
+      "iat_slot": "0x17c8d18",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_splitpath_s"
+    },
+    {
+      "rva": "0x15a996c",
+      "size": 6,
+      "iat_slot": "0x17c8e38",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "atan2f"
+    },
+    {
+      "rva": "0x15a9972",
+      "size": 6,
+      "iat_slot": "0x17c8e30",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "expf"
+    },
+    {
+      "rva": "0x15a9978",
+      "size": 6,
+      "iat_slot": "0x17c9268",
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "symbol": "qsort"
+    },
+    {
+      "rva": "0x15a997e",
+      "size": 6,
+      "iat_slot": "0x17c8c78",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "mbstowcs_s"
+    },
+    {
+      "rva": "0x15a9984",
+      "size": 6,
+      "iat_slot": "0x17c8d28",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_makepath_s"
+    },
+    {
+      "rva": "0x15a998a",
+      "size": 6,
+      "iat_slot": "0x17c8c68",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "strtol"
+    },
+    {
+      "rva": "0x15a9990",
+      "size": 6,
+      "iat_slot": "0x17c8d08",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_access"
+    },
+    {
+      "rva": "0x15a9996",
+      "size": 6,
+      "iat_slot": "0x17c8d50",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "calloc"
+    },
+    {
+      "rva": "0x15a999c",
+      "size": 6,
+      "iat_slot": "0x17c91b8",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strncat_s"
+    },
+    {
+      "rva": "0x15a99a2",
+      "size": 6,
+      "iat_slot": "0x17c91b0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strpbrk"
+    },
+    {
+      "rva": "0x15a99a8",
+      "size": 6,
+      "iat_slot": "0x17c9000",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fflush"
+    },
+    {
+      "rva": "0x15a99ae",
+      "size": 6,
+      "iat_slot": "0x17c9020",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "_get_stream_buffer_pointers"
+    },
+    {
+      "rva": "0x15a99b4",
+      "size": 6,
+      "iat_slot": "0x17c9038",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fgetc"
+    },
+    {
+      "rva": "0x15a99ba",
+      "size": 6,
+      "iat_slot": "0x17c9050",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fgetpos"
+    },
+    {
+      "rva": "0x15a99c0",
+      "size": 6,
+      "iat_slot": "0x17c9058",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fputc"
+    },
+    {
+      "rva": "0x15a99c6",
+      "size": 6,
+      "iat_slot": "0x17c9088",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fread"
+    },
+    {
+      "rva": "0x15a99cc",
+      "size": 6,
+      "iat_slot": "0x17c9090",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fsetpos"
+    },
+    {
+      "rva": "0x15a99d2",
+      "size": 6,
+      "iat_slot": "0x17c9098",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "_fseeki64"
+    },
+    {
+      "rva": "0x15a99d8",
+      "size": 6,
+      "iat_slot": "0x17c90a0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fwrite"
+    },
+    {
+      "rva": "0x15a99de",
+      "size": 6,
+      "iat_slot": "0x17c90a8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "setvbuf"
+    },
+    {
+      "rva": "0x15a99e4",
+      "size": 6,
+      "iat_slot": "0x17c90b0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "ungetc"
+    },
+    {
+      "rva": "0x15a99ea",
+      "size": 6,
+      "iat_slot": "0x17c8d40",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_lock_file"
+    },
+    {
+      "rva": "0x15a99f0",
+      "size": 6,
+      "iat_slot": "0x17c8d38",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_unlock_file"
+    },
+    {
+      "rva": "0x15a99f6",
+      "size": 6,
+      "iat_slot": "0x17c8d30",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_stat64i32"
+    },
+    {
+      "rva": "0x15a99fc",
+      "size": 6,
+      "iat_slot": "0x17c8ee0",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "abort"
+    },
+    {
+      "rva": "0x15a9a02",
+      "size": 6,
+      "iat_slot": "0x17c8d58",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "free"
+    },
+    {
+      "rva": "0x15a9a08",
+      "size": 6,
+      "iat_slot": "0x17c8d60",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "malloc"
+    },
+    {
+      "rva": "0x15a9a0e",
+      "size": 6,
+      "iat_slot": "0x17c8dd0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "modf"
+    },
+    {
+      "rva": "0x15a9a14",
+      "size": 6,
+      "iat_slot": "0x17c8ee8",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_wassert"
+    },
+    {
+      "rva": "0x15a9a1a",
+      "size": 6,
+      "iat_slot": "0x17c8c90",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "strtod"
+    },
+    {
+      "rva": "0x15a9a20",
+      "size": 6,
+      "iat_slot": "0x17c9140",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strncpy"
+    },
+    {
+      "rva": "0x15a9a26",
+      "size": 6,
+      "iat_slot": "0x17c90f8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fopen"
+    },
+    {
+      "rva": "0x15a9a2c",
+      "size": 6,
+      "iat_slot": "0x17c9100",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "fseek"
+    },
+    {
+      "rva": "0x15a9a32",
+      "size": 6,
+      "iat_slot": "0x17c9108",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "ftell"
+    },
+    {
+      "rva": "0x15a9a38",
+      "size": 6,
+      "iat_slot": "0x17c8c70",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "wcstombs_s"
+    },
+    {
+      "rva": "0x15a9a3e",
+      "size": 6,
+      "iat_slot": "0x17c8dc8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "log10f"
+    },
+    {
+      "rva": "0x15a9a44",
+      "size": 6,
+      "iat_slot": "0x17c8dc0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "cos"
+    },
+    {
+      "rva": "0x15a9a4a",
+      "size": 6,
+      "iat_slot": "0x17c8db8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "sin"
+    },
+    {
+      "rva": "0x15a9a50",
+      "size": 6,
+      "iat_slot": "0x17c8db0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "floorf"
+    },
+    {
+      "rva": "0x15a9a56",
+      "size": 6,
+      "iat_slot": "0x17c8d68",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "_msize"
+    },
+    {
+      "rva": "0x15a9a5c",
+      "size": 6,
+      "iat_slot": "0x17c8d70",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "_aligned_free"
+    },
+    {
+      "rva": "0x15a9a62",
+      "size": 6,
+      "iat_slot": "0x17c8d78",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "_aligned_malloc"
+    },
+    {
+      "rva": "0x15a9a68",
+      "size": 6,
+      "iat_slot": "0x17c8ef0",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "exit"
+    },
+    {
+      "rva": "0x15a9a6e",
+      "size": 6,
+      "iat_slot": "0x17c8e98",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "floor"
+    },
+    {
+      "rva": "0x15a9a74",
+      "size": 6,
+      "iat_slot": "0x17c8ea8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "fmod"
+    },
+    {
+      "rva": "0x15a9a7a",
+      "size": 6,
+      "iat_slot": "0x17c8e10",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "sqrtf"
+    },
+    {
+      "rva": "0x15a9a80",
+      "size": 6,
+      "iat_slot": "0x17c9118",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "wcscat_s"
+    },
+    {
+      "rva": "0x15a9a86",
+      "size": 6,
+      "iat_slot": "0x17c91d0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "wcscpy_s"
+    },
+    {
+      "rva": "0x15a9a8c",
+      "size": 6,
+      "iat_slot": "0x17c9128",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "wcsncpy_s"
+    },
+    {
+      "rva": "0x15a9a92",
+      "size": 6,
+      "iat_slot": "0x17c9130",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_wcsicmp"
+    },
+    {
+      "rva": "0x15a9a98",
+      "size": 6,
+      "iat_slot": "0x17c8d98",
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "symbol": "localeconv"
+    },
+    {
+      "rva": "0x15a9a9e",
+      "size": 6,
+      "iat_slot": "0x17c8dd8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "sqrt"
+    },
+    {
+      "rva": "0x15a9aa4",
+      "size": 6,
+      "iat_slot": "0x17c8df0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "atan2"
+    },
+    {
+      "rva": "0x15a9aaa",
+      "size": 6,
+      "iat_slot": "0x17c9138",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "wcscoll"
+    },
+    {
+      "rva": "0x15a9ab0",
+      "size": 6,
+      "iat_slot": "0x17c9148",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "_wcsicoll"
+    },
+    {
+      "rva": "0x15a9ab6",
+      "size": 6,
+      "iat_slot": "0x17c90c0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsnprintf_s"
+    },
+    {
+      "rva": "0x15a9abc",
+      "size": 6,
+      "iat_slot": "0x17c9150",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strcspn"
+    },
+    {
+      "rva": "0x15a9ac2",
+      "size": 6,
+      "iat_slot": "0x17c9158",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strspn"
+    },
+    {
+      "rva": "0x15a9ac8",
+      "size": 6,
+      "iat_slot": "0x17c8c80",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "_strtoui64"
+    },
+    {
+      "rva": "0x15a9ace",
+      "size": 6,
+      "iat_slot": "0x17c9160",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isspace"
+    },
+    {
+      "rva": "0x15a9ad4",
+      "size": 6,
+      "iat_slot": "0x17c8e00",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "ceilf"
+    },
+    {
+      "rva": "0x15a9ada",
+      "size": 6,
+      "iat_slot": "0x17c8e08",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "acos"
+    },
+    {
+      "rva": "0x15a9ae0",
+      "size": 6,
+      "iat_slot": "0x17c8ec8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "asin"
+    },
+    {
+      "rva": "0x15a9ae6",
+      "size": 6,
+      "iat_slot": "0x17c8e18",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "atan"
+    },
+    {
+      "rva": "0x15a9aec",
+      "size": 6,
+      "iat_slot": "0x17c8e20",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "ceil"
+    },
+    {
+      "rva": "0x15a9af2",
+      "size": 6,
+      "iat_slot": "0x17c8e28",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "exp"
+    },
+    {
+      "rva": "0x15a9af8",
+      "size": 6,
+      "iat_slot": "0x17c8e48",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "log"
+    },
+    {
+      "rva": "0x15a9afe",
+      "size": 6,
+      "iat_slot": "0x17c8e80",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "pow"
+    },
+    {
+      "rva": "0x15a9b04",
+      "size": 6,
+      "iat_slot": "0x17c8eb8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "tan"
+    },
+    {
+      "rva": "0x15a9b0a",
+      "size": 6,
+      "iat_slot": "0x17c9230",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_ftime64"
+    },
+    {
+      "rva": "0x15a9b10",
+      "size": 6,
+      "iat_slot": "0x17c8ce0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "_itoa_s"
+    },
+    {
+      "rva": "0x15a9b16",
+      "size": 6,
+      "iat_slot": "0x17c8f08",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_beginthreadex"
+    },
+    {
+      "rva": "0x15a9b1c",
+      "size": 6,
+      "iat_slot": "0x17c8f10",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_endthreadex"
+    },
+    {
+      "rva": "0x15a9b22",
+      "size": 6,
+      "iat_slot": "0x17c9178",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "isxdigit"
+    },
+    {
+      "rva": "0x15a9b28",
+      "size": 6,
+      "iat_slot": "0x17c8f18",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_beginthread"
+    },
+    {
+      "rva": "0x15a9b2e",
+      "size": 6,
+      "iat_slot": "0x17c8f20",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_endthread"
+    },
+    {
+      "rva": "0x15a9b34",
+      "size": 6,
+      "iat_slot": "0x17c9078",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "_wfopen_s"
+    },
+    {
+      "rva": "0x15a9b3a",
+      "size": 6,
+      "iat_slot": "0x17c90e0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "rewind"
+    },
+    {
+      "rva": "0x15a9b40",
+      "size": 6,
+      "iat_slot": "0x17c8d20",
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "symbol": "_wstat64"
+    },
+    {
+      "rva": "0x15a9b46",
+      "size": 6,
+      "iat_slot": "0x17c9068",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "_getcwd"
+    },
+    {
+      "rva": "0x15a9b4c",
+      "size": 6,
+      "iat_slot": "0x17c9060",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "feof"
+    },
+    {
+      "rva": "0x15a9b52",
+      "size": 6,
+      "iat_slot": "0x17c9188",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "towlower"
+    },
+    {
+      "rva": "0x15a9b58",
+      "size": 6,
+      "iat_slot": "0x17c8ea0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "_fdtest"
+    },
+    {
+      "rva": "0x15a9b5e",
+      "size": 6,
+      "iat_slot": "0x17c9260",
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "symbol": "bsearch"
+    },
+    {
+      "rva": "0x15a9b64",
+      "size": 6,
+      "iat_slot": "0x17c9240",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_localtime64_s"
+    },
+    {
+      "rva": "0x15a9b6a",
+      "size": 6,
+      "iat_slot": "0x17c9248",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "strftime"
+    },
+    {
+      "rva": "0x15a9b70",
+      "size": 6,
+      "iat_slot": "0x17c8c88",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "mbstowcs"
+    },
+    {
+      "rva": "0x15a9b76",
+      "size": 6,
+      "iat_slot": "0x17c9278",
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "symbol": "bsearch_s"
+    },
+    {
+      "rva": "0x15a9b7c",
+      "size": 6,
+      "iat_slot": "0x17c8e90",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "modff"
+    },
+    {
+      "rva": "0x15a9b82",
+      "size": 6,
+      "iat_slot": "0x17c9218",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_gmtime64"
+    },
+    {
+      "rva": "0x15a9b88",
+      "size": 6,
+      "iat_slot": "0x17c8cf0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "strtoull"
+    },
+    {
+      "rva": "0x15a9b8e",
+      "size": 6,
+      "iat_slot": "0x17c8cd0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "mbsrtowcs_s"
+    },
+    {
+      "rva": "0x15a9b94",
+      "size": 6,
+      "iat_slot": "0x17c8cb8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "wcsrtombs_s"
+    },
+    {
+      "rva": "0x15a9b9a",
+      "size": 6,
+      "iat_slot": "0x17c9250",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_localtime64"
+    },
+    {
+      "rva": "0x15a9ba0",
+      "size": 6,
+      "iat_slot": "0x17c9028",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vswprintf"
+    },
+    {
+      "rva": "0x15a9ba6",
+      "size": 6,
+      "iat_slot": "0x17c91a0",
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "symbol": "strnlen"
+    },
+    {
+      "rva": "0x15a9bac",
+      "size": 6,
+      "iat_slot": "0x17c8cb0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "wcstoll"
+    },
+    {
+      "rva": "0x15a9bb2",
+      "size": 6,
+      "iat_slot": "0x17c8ca8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "wcstoul"
+    },
+    {
+      "rva": "0x15a9bb8",
+      "size": 6,
+      "iat_slot": "0x17c8c60",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "wcstoull"
+    },
+    {
+      "rva": "0x15a9bbe",
+      "size": 6,
+      "iat_slot": "0x17c8cc0",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "_wtoi"
+    },
+    {
+      "rva": "0x15a9bc4",
+      "size": 6,
+      "iat_slot": "0x17c8c98",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "_strtoi64"
+    },
+    {
+      "rva": "0x15a9bca",
+      "size": 6,
+      "iat_slot": "0x17c9018",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vswscanf"
+    },
+    {
+      "rva": "0x15a9bd0",
+      "size": 6,
+      "iat_slot": "0x17c8de0",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "log2"
+    },
+    {
+      "rva": "0x15a9bd6",
+      "size": 6,
+      "iat_slot": "0x17c9238",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_gmtime64_s"
+    },
+    {
+      "rva": "0x15a9bdc",
+      "size": 6,
+      "iat_slot": "0x17c9228",
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "symbol": "_mkgmtime64"
+    },
+    {
+      "rva": "0x15a9be2",
+      "size": 6,
+      "iat_slot": "0x17c8df8",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "fminf"
+    },
+    {
+      "rva": "0x15a9be8",
+      "size": 6,
+      "iat_slot": "0x17c8f40",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_seh_filter_dll"
+    },
+    {
+      "rva": "0x15a9bee",
+      "size": 6,
+      "iat_slot": "0x17c8f48",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_configure_narrow_argv"
+    },
+    {
+      "rva": "0x15a9bf4",
+      "size": 6,
+      "iat_slot": "0x17c8f50",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_initialize_narrow_environment"
+    },
+    {
+      "rva": "0x15a9bfa",
+      "size": 6,
+      "iat_slot": "0x17c8f58",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_initialize_onexit_table"
+    },
+    {
+      "rva": "0x15a9c00",
+      "size": 6,
+      "iat_slot": "0x17c8f78",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_register_onexit_function"
+    },
+    {
+      "rva": "0x15a9c06",
+      "size": 6,
+      "iat_slot": "0x17c8f80",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_execute_onexit_table"
+    },
+    {
+      "rva": "0x15a9c0c",
+      "size": 6,
+      "iat_slot": "0x17c8f88",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_crt_atexit"
+    },
+    {
+      "rva": "0x15a9c12",
+      "size": 6,
+      "iat_slot": "0x17c8f90",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_crt_at_quick_exit"
+    },
+    {
+      "rva": "0x15a9c18",
+      "size": 6,
+      "iat_slot": "0x17c8f38",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_cexit"
+    },
+    {
+      "rva": "0x15a9c1e",
+      "size": 6,
+      "iat_slot": "0x17c8f98",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "terminate"
+    },
+    {
+      "rva": "0x15a9c24",
+      "size": 6,
+      "iat_slot": "0x17c8fa8",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_seh_filter_exe"
+    },
+    {
+      "rva": "0x15a9c2a",
+      "size": 6,
+      "iat_slot": "0x17c8f70",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_set_app_type"
+    },
+    {
+      "rva": "0x15a9c30",
+      "size": 6,
+      "iat_slot": "0x17c8e60",
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "symbol": "__setusermatherr"
+    },
+    {
+      "rva": "0x15a9c36",
+      "size": 6,
+      "iat_slot": "0x17c8f68",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_get_narrow_winmain_command_line"
+    },
+    {
+      "rva": "0x15a9c3c",
+      "size": 6,
+      "iat_slot": "0x17c8f60",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_initterm"
+    },
+    {
+      "rva": "0x15a9c42",
+      "size": 6,
+      "iat_slot": "0x17c8f30",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_initterm_e"
+    },
+    {
+      "rva": "0x15a9c48",
+      "size": 6,
+      "iat_slot": "0x17c8f28",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_exit"
+    },
+    {
+      "rva": "0x15a9c4e",
+      "size": 6,
+      "iat_slot": "0x17c9080",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "_set_fmode"
+    },
+    {
+      "rva": "0x15a9c54",
+      "size": 6,
+      "iat_slot": "0x17c8f00",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_c_exit"
+    },
+    {
+      "rva": "0x15a9c5a",
+      "size": 6,
+      "iat_slot": "0x17c8ef8",
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "symbol": "_register_thread_local_exe_atexit_callback"
+    },
+    {
+      "rva": "0x15a9c60",
+      "size": 6,
+      "iat_slot": "0x17c8d90",
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "symbol": "_configthreadlocale"
+    },
+    {
+      "rva": "0x15a9c66",
+      "size": 6,
+      "iat_slot": "0x17c8d80",
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "symbol": "_set_new_mode"
+    },
+    {
+      "rva": "0x15a9c6c",
+      "size": 6,
+      "iat_slot": "0x17c90f0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__p__commode"
+    },
+    {
+      "rva": "0x15a9c72",
+      "size": 6,
+      "iat_slot": "0x17c92f0",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXMatrixInverse"
+    },
+    {
+      "rva": "0x15a9c78",
+      "size": 6,
+      "iat_slot": "0x17c9330",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXMatrixTranspose"
+    },
+    {
+      "rva": "0x15a9c7e",
+      "size": 6,
+      "iat_slot": "0x17c9328",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXMatrixMultiply"
+    },
+    {
+      "rva": "0x15a9c84",
+      "size": 6,
+      "iat_slot": "0x17c9320",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXPlaneNormalize"
+    },
+    {
+      "rva": "0x15a9c8a",
+      "size": 6,
+      "iat_slot": "0x17c9318",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXPlaneTransform"
+    },
+    {
+      "rva": "0x15a9c90",
+      "size": 6,
+      "iat_slot": "0x17c9310",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXVec3Normalize"
+    },
+    {
+      "rva": "0x15a9c96",
+      "size": 6,
+      "iat_slot": "0x17c9308",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXVec3TransformNormal"
+    },
+    {
+      "rva": "0x15a9c9c",
+      "size": 6,
+      "iat_slot": "0x17c9300",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXMatrixMultiplyTranspose"
+    },
+    {
+      "rva": "0x15a9ca2",
+      "size": 6,
+      "iat_slot": "0x17c92f8",
+      "dll": "d3dx9_42.dll",
+      "symbol": "D3DXVec3TransformCoord"
+    },
+    {
+      "rva": "0x15b9412",
+      "size": 6,
+      "iat_slot": "0x17c92e0",
+      "dll": "d3d11.dll",
+      "symbol": "D3D11CreateDeviceAndSwapChain"
+    },
+    {
+      "rva": "0x15b9418",
+      "size": 6,
+      "iat_slot": "0x17c80e0",
+      "dll": "hid.dll",
+      "symbol": "HidP_GetCaps"
+    },
+    {
+      "rva": "0x15b941e",
+      "size": 6,
+      "iat_slot": "0x17c80d8",
+      "dll": "hid.dll",
+      "symbol": "HidP_GetValueCaps"
+    },
+    {
+      "rva": "0x15b9424",
+      "size": 6,
+      "iat_slot": "0x17c80d0",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetAttributes"
+    },
+    {
+      "rva": "0x15b942a",
+      "size": 6,
+      "iat_slot": "0x17c80c8",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetHidGuid"
+    },
+    {
+      "rva": "0x15b9430",
+      "size": 6,
+      "iat_slot": "0x17c80c0",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetPreparsedData"
+    },
+    {
+      "rva": "0x15b9436",
+      "size": 6,
+      "iat_slot": "0x17c80b8",
+      "dll": "hid.dll",
+      "symbol": "HidD_FreePreparsedData"
+    },
+    {
+      "rva": "0x15b943c",
+      "size": 6,
+      "iat_slot": "0x17c80b0",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetFeature"
+    },
+    {
+      "rva": "0x15b9442",
+      "size": 6,
+      "iat_slot": "0x17c80a8",
+      "dll": "hid.dll",
+      "symbol": "HidD_SetFeature"
+    },
+    {
+      "rva": "0x15b9448",
+      "size": 6,
+      "iat_slot": "0x17c80a0",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetManufacturerString"
+    },
+    {
+      "rva": "0x15b944e",
+      "size": 6,
+      "iat_slot": "0x17c8098",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetProductString"
+    },
+    {
+      "rva": "0x15b9454",
+      "size": 6,
+      "iat_slot": "0x17c8090",
+      "dll": "hid.dll",
+      "symbol": "HidD_GetSerialNumberString"
+    },
+    {
+      "rva": "0x15b945a",
+      "size": 6,
+      "iat_slot": "0x17c8b10",
+      "dll": "winmm.dll",
+      "symbol": "timeGetDevCaps"
+    },
+    {
+      "rva": "0x15b9460",
+      "size": 6,
+      "iat_slot": "0x17c8af8",
+      "dll": "winmm.dll",
+      "symbol": "timeGetTime"
+    },
+    {
+      "rva": "0x15b9466",
+      "size": 6,
+      "iat_slot": "0x17c8b00",
+      "dll": "winmm.dll",
+      "symbol": "timeBeginPeriod"
+    },
+    {
+      "rva": "0x15b946c",
+      "size": 6,
+      "iat_slot": "0x17c8b08",
+      "dll": "winmm.dll",
+      "symbol": "timeEndPeriod"
+    },
+    {
+      "rva": "0x15b9472",
+      "size": 6,
+      "iat_slot": "0x17c9340",
+      "dll": "dxgi.dll",
+      "symbol": "CreateDXGIFactory"
+    },
+    {
+      "rva": "0x15b9478",
+      "size": 6,
+      "iat_slot": "0x17c8530",
+      "dll": "kernel32.dll",
+      "symbol": "CreateSemaphoreW"
+    },
+    {
+      "rva": "0x15b947e",
+      "size": 6,
+      "iat_slot": "0x17c8528",
+      "dll": "kernel32.dll",
+      "symbol": "LoadLibraryA"
+    },
+    {
+      "rva": "0x15b9484",
+      "size": 6,
+      "iat_slot": "0x17c8520",
+      "dll": "kernel32.dll",
+      "symbol": "HeapAlloc"
+    },
+    {
+      "rva": "0x15b948a",
+      "size": 6,
+      "iat_slot": "0x17c8518",
+      "dll": "kernel32.dll",
+      "symbol": "HeapFree"
+    },
+    {
+      "rva": "0x15b9490",
+      "size": 6,
+      "iat_slot": "0x17c8510",
+      "dll": "kernel32.dll",
+      "symbol": "GetProcessHeap"
+    },
+    {
+      "rva": "0x15b9496",
+      "size": 6,
+      "iat_slot": "0x17c8508",
+      "dll": "kernel32.dll",
+      "symbol": "GlobalMemoryStatusEx"
+    },
+    {
+      "rva": "0x15b949c",
+      "size": 6,
+      "iat_slot": "0x17c8500",
+      "dll": "kernel32.dll",
+      "symbol": "VirtualAlloc"
+    },
+    {
+      "rva": "0x15b94a2",
+      "size": 6,
+      "iat_slot": "0x17c84f8",
+      "dll": "kernel32.dll",
+      "symbol": "VirtualFree"
+    },
+    {
+      "rva": "0x15b94a8",
+      "size": 6,
+      "iat_slot": "0x17c84f0",
+      "dll": "kernel32.dll",
+      "symbol": "GetCurrentThread"
+    },
+    {
+      "rva": "0x15b94ae",
+      "size": 6,
+      "iat_slot": "0x17c84e8",
+      "dll": "kernel32.dll",
+      "symbol": "SetThreadPriority"
+    },
+    {
+      "rva": "0x15b94b4",
+      "size": 6,
+      "iat_slot": "0x17c84d8",
+      "dll": "kernel32.dll",
+      "symbol": "ExitThread"
+    },
+    {
+      "rva": "0x15b94ba",
+      "size": 6,
+      "iat_slot": "0x17c84d0",
+      "dll": "kernel32.dll",
+      "symbol": "ResumeThread"
+    },
+    {
+      "rva": "0x15b94c0",
+      "size": 6,
+      "iat_slot": "0x17c84c8",
+      "dll": "kernel32.dll",
+      "symbol": "QueryPerformanceCounter"
+    },
+    {
+      "rva": "0x15b94c6",
+      "size": 6,
+      "iat_slot": "0x17c84c0",
+      "dll": "kernel32.dll",
+      "symbol": "GetTimeZoneInformation"
+    },
+    {
+      "rva": "0x15b94cc",
+      "size": 6,
+      "iat_slot": "0x17c84b8",
+      "dll": "kernel32.dll",
+      "symbol": "GetTickCount64"
+    },
+    {
+      "rva": "0x15b94d2",
+      "size": 6,
+      "iat_slot": "0x17c84b0",
+      "dll": "kernel32.dll",
+      "symbol": "ReleaseMutex"
+    },
+    {
+      "rva": "0x15b94d8",
+      "size": 6,
+      "iat_slot": "0x17c84a8",
+      "dll": "kernel32.dll",
+      "symbol": "CreateMutexW"
+    },
+    {
+      "rva": "0x15b94de",
+      "size": 6,
+      "iat_slot": "0x17c84a0",
+      "dll": "kernel32.dll",
+      "symbol": "CreateEventW"
+    },
+    {
+      "rva": "0x15b94e4",
+      "size": 6,
+      "iat_slot": "0x17c8498",
+      "dll": "kernel32.dll",
+      "symbol": "SuspendThread"
+    },
+    {
+      "rva": "0x15b94ea",
+      "size": 6,
+      "iat_slot": "0x17c8490",
+      "dll": "kernel32.dll",
+      "symbol": "SetThreadAffinityMask"
+    },
+    {
+      "rva": "0x15b94f0",
+      "size": 6,
+      "iat_slot": "0x17c8488",
+      "dll": "kernel32.dll",
+      "symbol": "OutputDebugStringA"
+    },
+    {
+      "rva": "0x15b94f6",
+      "size": 6,
+      "iat_slot": "0x17c8480",
+      "dll": "kernel32.dll",
+      "symbol": "CreateFileW"
+    },
+    {
+      "rva": "0x15b94fc",
+      "size": 6,
+      "iat_slot": "0x17c8478",
+      "dll": "kernel32.dll",
+      "symbol": "ReadFile"
+    },
+    {
+      "rva": "0x15b9502",
+      "size": 6,
+      "iat_slot": "0x17c8470",
+      "dll": "kernel32.dll",
+      "symbol": "WriteFile"
+    },
+    {
+      "rva": "0x15b9508",
+      "size": 6,
+      "iat_slot": "0x17c8468",
+      "dll": "kernel32.dll",
+      "symbol": "TerminateThread"
+    },
+    {
+      "rva": "0x15b950e",
+      "size": 6,
+      "iat_slot": "0x17c8408",
+      "dll": "kernel32.dll",
+      "symbol": "GetCommandLineA"
+    },
+    {
+      "rva": "0x15b9514",
+      "size": 6,
+      "iat_slot": "0x17c8400",
+      "dll": "kernel32.dll",
+      "symbol": "GetComputerNameA"
+    },
+    {
+      "rva": "0x15b951a",
+      "size": 6,
+      "iat_slot": "0x17c83f8",
+      "dll": "kernel32.dll",
+      "symbol": "GetModuleFileNameA"
+    },
+    {
+      "rva": "0x15b9520",
+      "size": 6,
+      "iat_slot": "0x17c83f0",
+      "dll": "kernel32.dll",
+      "symbol": "GetModuleHandleA"
+    },
+    {
+      "rva": "0x15b9526",
+      "size": 6,
+      "iat_slot": "0x17c83e8",
+      "dll": "kernel32.dll",
+      "symbol": "SwitchToThread"
+    },
+    {
+      "rva": "0x15b952c",
+      "size": 6,
+      "iat_slot": "0x17c83e0",
+      "dll": "kernel32.dll",
+      "symbol": "SystemTimeToTzSpecificLocalTime"
+    },
+    {
+      "rva": "0x15b9532",
+      "size": 6,
+      "iat_slot": "0x17c83d8",
+      "dll": "kernel32.dll",
+      "symbol": "CreateFileA"
+    },
+    {
+      "rva": "0x15b9538",
+      "size": 6,
+      "iat_slot": "0x17c83d0",
+      "dll": "kernel32.dll",
+      "symbol": "FlushFileBuffers"
+    },
+    {
+      "rva": "0x15b953e",
+      "size": 6,
+      "iat_slot": "0x17c83c8",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileSizeEx"
+    },
+    {
+      "rva": "0x15b9544",
+      "size": 6,
+      "iat_slot": "0x17c83c0",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileTime"
+    },
+    {
+      "rva": "0x15b954a",
+      "size": 6,
+      "iat_slot": "0x17c83b8",
+      "dll": "kernel32.dll",
+      "symbol": "ReadFileEx"
+    },
+    {
+      "rva": "0x15b9550",
+      "size": 6,
+      "iat_slot": "0x17c83b0",
+      "dll": "kernel32.dll",
+      "symbol": "SetEndOfFile"
+    },
+    {
+      "rva": "0x15b9556",
+      "size": 6,
+      "iat_slot": "0x17c83a8",
+      "dll": "kernel32.dll",
+      "symbol": "SetFilePointerEx"
+    },
+    {
+      "rva": "0x15b955c",
+      "size": 6,
+      "iat_slot": "0x17c83a0",
+      "dll": "kernel32.dll",
+      "symbol": "SetFileTime"
+    },
+    {
+      "rva": "0x15b9562",
+      "size": 6,
+      "iat_slot": "0x17c8398",
+      "dll": "kernel32.dll",
+      "symbol": "WriteFileEx"
+    },
+    {
+      "rva": "0x15b9568",
+      "size": 6,
+      "iat_slot": "0x17c8390",
+      "dll": "kernel32.dll",
+      "symbol": "SleepEx"
+    },
+    {
+      "rva": "0x15b956e",
+      "size": 6,
+      "iat_slot": "0x17c8388",
+      "dll": "kernel32.dll",
+      "symbol": "MoveFileA"
+    },
+    {
+      "rva": "0x15b9574",
+      "size": 6,
+      "iat_slot": "0x17c8380",
+      "dll": "kernel32.dll",
+      "symbol": "WaitForMultipleObjects"
+    },
+    {
+      "rva": "0x15b957a",
+      "size": 6,
+      "iat_slot": "0x17c8378",
+      "dll": "kernel32.dll",
+      "symbol": "CreateMutexA"
+    },
+    {
+      "rva": "0x15b9580",
+      "size": 6,
+      "iat_slot": "0x17c8370",
+      "dll": "kernel32.dll",
+      "symbol": "OpenEventA"
+    },
+    {
+      "rva": "0x15b9586",
+      "size": 6,
+      "iat_slot": "0x17c8368",
+      "dll": "kernel32.dll",
+      "symbol": "OpenMutexA"
+    },
+    {
+      "rva": "0x15b958c",
+      "size": 6,
+      "iat_slot": "0x17c8360",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileAttributesExA"
+    },
+    {
+      "rva": "0x15b9592",
+      "size": 6,
+      "iat_slot": "0x17c8358",
+      "dll": "kernel32.dll",
+      "symbol": "GetPrivateProfileIntA"
+    },
+    {
+      "rva": "0x15b9598",
+      "size": 6,
+      "iat_slot": "0x17c8350",
+      "dll": "kernel32.dll",
+      "symbol": "GetPrivateProfileStringA"
+    },
+    {
+      "rva": "0x15b959e",
+      "size": 6,
+      "iat_slot": "0x17c8348",
+      "dll": "kernel32.dll",
+      "symbol": "WritePrivateProfileStringA"
+    },
+    {
+      "rva": "0x15b95a4",
+      "size": 6,
+      "iat_slot": "0x17c8340",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileInformationByHandle"
+    },
+    {
+      "rva": "0x15b95aa",
+      "size": 6,
+      "iat_slot": "0x17c8338",
+      "dll": "kernel32.dll",
+      "symbol": "GetFileInformationByHandleEx"
+    },
+    {
+      "rva": "0x15b95b0",
+      "size": 6,
+      "iat_slot": "0x17c8330",
+      "dll": "kernel32.dll",
+      "symbol": "SetThreadIdealProcessor"
+    },
+    {
+      "rva": "0x15b95b6",
+      "size": 6,
+      "iat_slot": "0x17c8320",
+      "dll": "kernel32.dll",
+      "symbol": "GetGeoInfoW"
+    },
+    {
+      "rva": "0x15b95bc",
+      "size": 6,
+      "iat_slot": "0x17c8318",
+      "dll": "kernel32.dll",
+      "symbol": "GetUserGeoID"
+    },
+    {
+      "rva": "0x15b95c2",
+      "size": 6,
+      "iat_slot": "0x17c8308",
+      "dll": "kernel32.dll",
+      "symbol": "InitializeSRWLock"
+    },
+    {
+      "rva": "0x15b95c8",
+      "size": 6,
+      "iat_slot": "0x17c8300",
+      "dll": "kernel32.dll",
+      "symbol": "ReleaseSRWLockExclusive"
+    },
+    {
+      "rva": "0x15b95ce",
+      "size": 6,
+      "iat_slot": "0x17c82f8",
+      "dll": "kernel32.dll",
+      "symbol": "ReleaseSRWLockShared"
+    },
+    {
+      "rva": "0x15b95d4",
+      "size": 6,
+      "iat_slot": "0x17c82f0",
+      "dll": "kernel32.dll",
+      "symbol": "AcquireSRWLockExclusive"
+    },
+    {
+      "rva": "0x15b95da",
+      "size": 6,
+      "iat_slot": "0x17c82e8",
+      "dll": "kernel32.dll",
+      "symbol": "AcquireSRWLockShared"
+    },
+    {
+      "rva": "0x15b95e0",
+      "size": 6,
+      "iat_slot": "0x17c82e0",
+      "dll": "kernel32.dll",
+      "symbol": "TryAcquireSRWLockExclusive"
+    },
+    {
+      "rva": "0x15b95e6",
+      "size": 6,
+      "iat_slot": "0x17c82d8",
+      "dll": "kernel32.dll",
+      "symbol": "TryAcquireSRWLockShared"
+    },
+    {
+      "rva": "0x15b95ec",
+      "size": 6,
+      "iat_slot": "0x17c8450",
+      "dll": "kernel32.dll",
+      "symbol": "GetThreadId"
+    },
+    {
+      "rva": "0x15b95f2",
+      "size": 6,
+      "iat_slot": "0x17c8458",
+      "dll": "kernel32.dll",
+      "symbol": "RtlCaptureStackBackTrace"
+    },
+    {
+      "rva": "0x15b95f8",
+      "size": 6,
+      "iat_slot": "0x17c8460",
+      "dll": "kernel32.dll",
+      "symbol": "GetModuleHandleW"
+    },
+    {
+      "rva": "0x15b95fe",
+      "size": 6,
+      "iat_slot": "0x17c84e0",
+      "dll": "kernel32.dll",
+      "symbol": "InitializeSListHead"
+    },
+    {
+      "rva": "0x15b9604",
+      "size": 6,
+      "iat_slot": "0x17c82d0",
+      "dll": "kernel32.dll",
+      "symbol": "RtlCaptureContext"
+    },
+    {
+      "rva": "0x15b960a",
+      "size": 6,
+      "iat_slot": "0x17c82a8",
+      "dll": "kernel32.dll",
+      "symbol": "RtlLookupFunctionEntry"
+    },
+    {
+      "rva": "0x15b9610",
+      "size": 6,
+      "iat_slot": "0x17c8240",
+      "dll": "kernel32.dll",
+      "symbol": "RtlVirtualUnwind"
+    },
+    {
+      "rva": "0x15b9616",
+      "size": 6,
+      "iat_slot": "0x17c8238",
+      "dll": "kernel32.dll",
+      "symbol": "UnhandledExceptionFilter"
+    },
+    {
+      "rva": "0x15b961c",
+      "size": 6,
+      "iat_slot": "0x17c8230",
+      "dll": "kernel32.dll",
+      "symbol": "TerminateProcess"
+    },
+    {
+      "rva": "0x15b9622",
+      "size": 6,
+      "iat_slot": "0x17c8228",
+      "dll": "kernel32.dll",
+      "symbol": "IsProcessorFeaturePresent"
+    },
+    {
+      "rva": "0x15b9628",
+      "size": 6,
+      "iat_slot": "0x17c8220",
+      "dll": "kernel32.dll",
+      "symbol": "GetStartupInfoW"
+    },
+    {
+      "rva": "0x15b962e",
+      "size": 6,
+      "iat_slot": "0x17c8218",
+      "dll": "kernel32.dll",
+      "symbol": "GetCurrentProcessId"
+    },
+    {
+      "rva": "0x15b9634",
+      "size": 6,
+      "iat_slot": "0x17c8210",
+      "dll": "kernel32.dll",
+      "symbol": "GetSystemTimeAsFileTime"
+    },
+    {
+      "rva": "0x15b963a",
+      "size": 6,
+      "iat_slot": "0x17c8910",
+      "dll": "user32.dll",
+      "symbol": "GetKeyboardLayout"
+    },
+    {
+      "rva": "0x15b9640",
+      "size": 6,
+      "iat_slot": "0x17c8908",
+      "dll": "user32.dll",
+      "symbol": "GetKeyState"
+    },
+    {
+      "rva": "0x15b9646",
+      "size": 6,
+      "iat_slot": "0x17c8900",
+      "dll": "user32.dll",
+      "symbol": "ToUnicode"
+    },
+    {
+      "rva": "0x15b964c",
+      "size": 6,
+      "iat_slot": "0x17c88f8",
+      "dll": "user32.dll",
+      "symbol": "MapVirtualKeyA"
+    },
+    {
+      "rva": "0x15b9652",
+      "size": 6,
+      "iat_slot": "0x17c88f0",
+      "dll": "user32.dll",
+      "symbol": "GetClientRect"
+    },
+    {
+      "rva": "0x15b9658",
+      "size": 6,
+      "iat_slot": "0x17c88e8",
+      "dll": "user32.dll",
+      "symbol": "GetDlgItem"
+    },
+    {
+      "rva": "0x15b965e",
+      "size": 6,
+      "iat_slot": "0x17c88e0",
+      "dll": "user32.dll",
+      "symbol": "GetWindowTextA"
+    },
+    {
+      "rva": "0x15b9664",
+      "size": 6,
+      "iat_slot": "0x17c88d8",
+      "dll": "user32.dll",
+      "symbol": "EnumChildWindows"
+    },
+    {
+      "rva": "0x15b966a",
+      "size": 6,
+      "iat_slot": "0x17c88d0",
+      "dll": "user32.dll",
+      "symbol": "GetClassNameA"
+    },
+    {
+      "rva": "0x15b9670",
+      "size": 6,
+      "iat_slot": "0x17c88c8",
+      "dll": "user32.dll",
+      "symbol": "SetWindowsHookExA"
+    },
+    {
+      "rva": "0x15b9676",
+      "size": 6,
+      "iat_slot": "0x17c88c0",
+      "dll": "user32.dll",
+      "symbol": "UnhookWindowsHookEx"
+    },
+    {
+      "rva": "0x15b967c",
+      "size": 6,
+      "iat_slot": "0x17c88b8",
+      "dll": "user32.dll",
+      "symbol": "CallNextHookEx"
+    },
+    {
+      "rva": "0x15b9682",
+      "size": 6,
+      "iat_slot": "0x17c88b0",
+      "dll": "user32.dll",
+      "symbol": "RegisterClassA"
+    },
+    {
+      "rva": "0x15b9688",
+      "size": 6,
+      "iat_slot": "0x17c88a8",
+      "dll": "user32.dll",
+      "symbol": "UnregisterClassA"
+    },
+    {
+      "rva": "0x15b968e",
+      "size": 6,
+      "iat_slot": "0x17c88a0",
+      "dll": "user32.dll",
+      "symbol": "CreateWindowExA"
+    },
+    {
+      "rva": "0x15b9694",
+      "size": 6,
+      "iat_slot": "0x17c8898",
+      "dll": "user32.dll",
+      "symbol": "DestroyWindow"
+    },
+    {
+      "rva": "0x15b969a",
+      "size": 6,
+      "iat_slot": "0x17c8890",
+      "dll": "user32.dll",
+      "symbol": "ShowWindow"
+    },
+    {
+      "rva": "0x15b96a0",
+      "size": 6,
+      "iat_slot": "0x17c8888",
+      "dll": "user32.dll",
+      "symbol": "IsIconic"
+    },
+    {
+      "rva": "0x15b96a6",
+      "size": 6,
+      "iat_slot": "0x17c8880",
+      "dll": "user32.dll",
+      "symbol": "SetFocus"
+    },
+    {
+      "rva": "0x15b96ac",
+      "size": 6,
+      "iat_slot": "0x17c8878",
+      "dll": "user32.dll",
+      "symbol": "GetForegroundWindow"
+    },
+    {
+      "rva": "0x15b96b2",
+      "size": 6,
+      "iat_slot": "0x17c89b0",
+      "dll": "user32.dll",
+      "symbol": "GetWindowRect"
+    },
+    {
+      "rva": "0x15b96b8",
+      "size": 6,
+      "iat_slot": "0x17c8858",
+      "dll": "user32.dll",
+      "symbol": "AdjustWindowRect"
+    },
+    {
+      "rva": "0x15b96be",
+      "size": 6,
+      "iat_slot": "0x17c8860",
+      "dll": "user32.dll",
+      "symbol": "SetRect"
+    },
+    {
+      "rva": "0x15b96c4",
+      "size": 6,
+      "iat_slot": "0x17c8868",
+      "dll": "user32.dll",
+      "symbol": "ShowCursor"
+    },
+    {
+      "rva": "0x15b96ca",
+      "size": 6,
+      "iat_slot": "0x17c8870",
+      "dll": "user32.dll",
+      "symbol": "GetCursorPos"
+    },
+    {
+      "rva": "0x15b96d0",
+      "size": 6,
+      "iat_slot": "0x17c8918",
+      "dll": "user32.dll",
+      "symbol": "GetWindowInfo"
+    },
+    {
+      "rva": "0x15b96d6",
+      "size": 6,
+      "iat_slot": "0x17c8080",
+      "dll": "gdi32.dll",
+      "symbol": "GetStockObject"
+    },
+    {
+      "rva": "0x15b96dc",
+      "size": 6,
+      "iat_slot": "0x17c8028",
+      "dll": "advapi32.dll",
+      "symbol": "RegCloseKey"
+    },
+    {
+      "rva": "0x15b96e2",
+      "size": 6,
+      "iat_slot": "0x17c8020",
+      "dll": "advapi32.dll",
+      "symbol": "RegCreateKeyExA"
+    },
+    {
+      "rva": "0x15b96e8",
+      "size": 6,
+      "iat_slot": "0x17c8000",
+      "dll": "advapi32.dll",
+      "symbol": "RegOpenKeyExA"
+    },
+    {
+      "rva": "0x15b96ee",
+      "size": 6,
+      "iat_slot": "0x17c8010",
+      "dll": "advapi32.dll",
+      "symbol": "RegQueryValueExA"
+    },
+    {
+      "rva": "0x15b96f4",
+      "size": 6,
+      "iat_slot": "0x17c8008",
+      "dll": "advapi32.dll",
+      "symbol": "RegSetValueExA"
+    },
+    {
+      "rva": "0x15b96fa",
+      "size": 6,
+      "iat_slot": "0x17c9360",
+      "dll": "ole32.dll",
+      "symbol": "CoInitializeEx"
+    },
+    {
+      "rva": "0x15b9700",
+      "size": 6,
+      "iat_slot": "0x17c9368",
+      "dll": "ole32.dll",
+      "symbol": "CoCreateInstance"
+    },
+    {
+      "rva": "0x15b9706",
+      "size": 6,
+      "iat_slot": "0x17c9370",
+      "dll": "ole32.dll",
+      "symbol": "CoTaskMemFree"
+    },
+    {
+      "rva": "0x15b970c",
+      "size": 6,
+      "iat_slot": "0x17c9378",
+      "dll": "ole32.dll",
+      "symbol": "CoTaskMemAlloc"
+    },
+    {
+      "rva": "0x15b9712",
+      "size": 6,
+      "iat_slot": "0x17c9380",
+      "dll": "ole32.dll",
+      "symbol": "CreateStreamOnHGlobal"
+    },
+    {
+      "rva": "0x15b9718",
+      "size": 6,
+      "iat_slot": "0x17c9358",
+      "dll": "ole32.dll",
+      "symbol": "CoCreateGuid"
+    },
+    {
+      "rva": "0x15b9d36",
+      "size": 6,
+      "iat_slot": "0x17c90c8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfwprintf"
+    },
+    {
+      "rva": "0x15b9d3c",
+      "size": 6,
+      "iat_slot": "0x17c90d0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfwprintf_s"
+    },
+    {
+      "rva": "0x15b9d42",
+      "size": 6,
+      "iat_slot": "0x17c90d8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfwprintf_p"
+    },
+    {
+      "rva": "0x15b9d48",
+      "size": 6,
+      "iat_slot": "0x17c90b8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfwscanf"
+    },
+    {
+      "rva": "0x15b9d4e",
+      "size": 6,
+      "iat_slot": "0x17c90e8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vswprintf_s"
+    },
+    {
+      "rva": "0x15b9d54",
+      "size": 6,
+      "iat_slot": "0x17c8ff8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsnwprintf_s"
+    },
+    {
+      "rva": "0x15b9d5a",
+      "size": 6,
+      "iat_slot": "0x17c8fe8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vswprintf_p"
+    },
+    {
+      "rva": "0x15b9d60",
+      "size": 6,
+      "iat_slot": "0x17c8fd8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfprintf_s"
+    },
+    {
+      "rva": "0x15b9d66",
+      "size": 6,
+      "iat_slot": "0x17c8fd0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfprintf_p"
+    },
+    {
+      "rva": "0x15b9d6c",
+      "size": 6,
+      "iat_slot": "0x17c8fc8",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vfscanf"
+    },
+    {
+      "rva": "0x15b9d72",
+      "size": 6,
+      "iat_slot": "0x17c8fc0",
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "symbol": "__stdio_common_vsprintf_p"
+    },
+    {
+      "rva": "0x15b9d78",
+      "size": 6,
+      "iat_slot": "0x17c8cf8",
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "symbol": "_itow_s"
+    }
+  ]
+}

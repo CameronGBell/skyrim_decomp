@@ -4,11 +4,15 @@
 // bhkRagdollController1074980: EXE_RTTI STANDIN; a partial view of bhkRagdollController, the address ends the name
 // bhkRagdollShareData1074980: EXE_RTTI STANDIN; a partial view of bhkRagdollShareData, the address ends the name
 // hkaSkeleton1074980: EXE_RTTI STANDIN; a partial view of hkaSkeleton, the address ends the name
-// GetFirstBoneCount, GetSecondBoneCount, shareData, firstSkeleton, secondSkeleton, name, parents, parentCount, parentRoom, bones, boneCount, boneRoom, vftable, unk00, unk08, unk09, unk50, unk58, unk350: GUESS(low)
+// GetFirstBoneCount, GetSecondBoneCount, shareData, firstSkeleton, secondSkeleton, name, parents, parentCount, parentRoom, bones, boneCount, boneRoom, vftable, unk00, unk08, unk09, unk58, unk350: GUESS(low)
+// hkaRagdollInstance: EXE_RTTI
+// ragdoll, SetMotorLimits, a_max, a_min: GUESS(low); controller field and method inferred from constraint access
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+class hkaRagdollInstance;
 
 // The part of a skeleton that tells how many bones it has. The merged views of hkaSkeleton stop before it.
 struct hkaSkeleton1074980
@@ -40,13 +44,14 @@ static_assert(offsetof(bhkRagdollShareData1074980, secondSkeleton) == 0x18, "bhk
 class bhkRagdollController1074980
 {
 public:
+    void SetMotorLimits(float a_max, float a_min);
     std::int32_t GetFirstBoneCount() const;   // compared: 0x1074980
     std::int32_t GetSecondBoneCount() const;  // 0x10749b0, compared in bhkRagdollController1074980_10749b0.cpp
 
     void*                       vftable;       // 000
     bool                        unk08;         // 008
     std::uint8_t                unk09[0x47];   // 009
-    void*                       unk50;         // 050
+    hkaRagdollInstance*          ragdoll;         // 050
     std::uint8_t                unk58[0x2F8];  // 058
     void*                       unk350;        // 350
     bhkRagdollShareData1074980* shareData;     // 358, a counted pointer

@@ -1,10 +1,13 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESCameraState, BSIntrusiveRefCounted: EXE_RTTI
+// TESCameraState: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSIntrusiveRefCounted.h
 // TransitionState: EXE_RTTI
 // zoomDestination: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESCameraState::GetRotation, TESCameraState::GetTranslation, Begin, End, Update, BSTSmartPointer, _refCount, _ptr, NiQuaternion, NiPoint3, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCameraState::GetRotation, TESCameraState::GetTranslation, Begin, End, Update, BSTSmartPointer, _ptr, NiQuaternion, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TransitionState::SetTargetState, targetState, targetRotation, blendTime, stateBody, gap20, gap40, gap58, gap60, gap78, nextState, blendSeconds, refs: GUESS(low)
 // Adapted bodies: none
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:113, for the smart pointer assignment (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -13,13 +16,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct NiQuaternion
 {
@@ -27,12 +25,6 @@ struct NiQuaternion
     float x;
     float y;
     float z;
-};
-
-struct BSIntrusiveRefCounted
-{
-    // volatile: updated with interlocked operations in this unit
-    volatile std::uint32_t _refCount;
 };
 
 class TESCameraState

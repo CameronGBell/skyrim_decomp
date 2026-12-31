@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the registry of the actor that main has",
+        "the search of the table in a helper of its own"
+      ],
+      "still_differs": "how the slot of the table is computed",
+      "suspected_cause": "the queue is declared with a counted wrapper on main, the dispatcher needs the message with its virtual functions",
+      "best_similarity": 75.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

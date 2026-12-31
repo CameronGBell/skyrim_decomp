@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_1_o2.cpp:643
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_c_o2.cpp:72 (BSTTuple::operator=)
 // BGSLocation: EXE_RTTI
-// BGSLocation::SaveGameStaticData, apSaveGameBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocation::SaveGameStaticData, apSaveGameBuffer, BGSLocation::LoadGameStaticData, apLoadGameBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveGameBuffer, BGSLoadGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveFormID: SYMBOLS(tesv-2013-map); as in the merged saveload/BGSSaveGameBuffer_639a80.h
 // a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,7 +14,7 @@
 // BSTTuple, first, second, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the copy assignment without a self-assignment test is that of the cited sibling BSTTuple
 // BSReadLockGuard: from bscore/BSReadWriteLock.h; g_lock31a5738: from bscore/BSReadWriteLock_ef20.h; labelled there
 // g_table207b720: GUESS(low); as in the merged bsscript/BSTScatterTableBase_197a0.h, here with the fields of key and value
-// SavedValue29b540, SavedValueTable29b540, kValueSwapSize: GUESS(low)
+// SavedValue29b540, SavedValueTable29b540, kValueSwapSize, RevertStaticData, a_buffer: GUESS(low)
 // Adapted bodies: BSTTuple::operator= follows the cited sibling (CC0-1.0)
 // BSTScatterTable: from bscore/BSTHashMap_3dad50.h; labelled there
 #pragma once
@@ -63,9 +63,13 @@ public:
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);  // callee at 0x639f00
 };
 
+class BGSLoadGameBuffer;
+
 // Partial view: the base classes TESForm, TESFullName and BGSKeywordForm are left out.
 class BGSLocation
 {
 public:
     static void SaveGameStaticData(BGSSaveGameBuffer* apSaveGameBuffer);  // compared: 0x29b540
+    static void LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer);  // compared: 0x29b690
+    static void RevertStaticData(BGSLoadGameBuffer* a_buffer);             // compared: 0x29b780
 };

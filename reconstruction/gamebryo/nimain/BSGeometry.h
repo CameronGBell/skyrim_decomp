@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::LoadBinary, BSGeometry::UpdateWorldBound, BSGeometry::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// alphaFlags, alpha, lastRenderPassState, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // modelBound, alphaProperty, shaderProperty, skinInstance: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinInstance, NiProperty, NiShadeProperty, NiAlphaProperty, BSShaderProperty, kSelectiveUpdate, kSelectiveUpdateTransforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,9 +19,19 @@
 
 class NiSkinInstance : public NiObject {};
 class NiProperty : public NiObjectNET {};
-class NiAlphaProperty : public NiProperty {};
+class NiAlphaProperty : public NiProperty
+{
+public:
+    std::uint16_t alphaFlags;  // 30
+};
 class NiShadeProperty : public NiProperty {};
-class BSShaderProperty : public NiShadeProperty {};
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    float         alpha;                // 30
+    std::int32_t  lastRenderPassState;  // 34
+    std::uint64_t flags;                // 38
+};
 class NiStream;
 class NiCloningProcess;
 

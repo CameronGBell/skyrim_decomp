@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10fd5b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the sibling hull seed and face fan with the local mesh helpers.",
+        "Reused the scalar projection idiom and tested placement construction in aligned pool slots."
+      ],
+      "still_differs": "The best candidate is 41 bytes longer. Vertex copies, edge traversal and pending cleanup still differ.",
+      "suspected_cause": "The inline vertex assignment and edge access types may change temporary lifetimes and register allocation.",
+      "best_similarity": 78.6,
+      "similarity_basis": "aligned matching bytes over the target size for the saved draft (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/10fd5b0.cpp"
+      }
+    }
+  ]
+}

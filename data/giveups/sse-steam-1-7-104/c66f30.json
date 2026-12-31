@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc66f30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "No-exception recipe, array reference, separate append helper, common return and a bounded permutation run."
+      ],
+      "still_differs": "Argument setup for the reserve call differs in register order.",
+      "suspected_cause": "The reserve helper boundary or argument lifetimes are uncertain.",
+      "best_similarity": 91.94,
+      "similarity_basis": "114 of 124 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the arguments, a constructor of the element"
+      ],
+      "still_differs": "two arguments of the growth call are set in another order",
+      "suspected_cause": "the growth helper of the map",
+      "best_similarity": 91.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

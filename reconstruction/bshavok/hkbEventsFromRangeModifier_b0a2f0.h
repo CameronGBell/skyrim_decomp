@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB name; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbEventRangeDataArray, hkbEventsFromRangeModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // text, hkbEventRangeData, upperBound, unk04, eventData, IsValid, unk10, lowerBound, eventRanges, g_firstRangeText, g_rangeOrderText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbEventsFromRangeModifier (hkbModifier, hkbNode, hkbBindable)
+// Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09, wasActiveInPreviousFrame: GUESS(low)
+// Func4_140A2E090: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -39,9 +41,19 @@ public:
 class hkbEventsFromRangeModifier : public hkReferencedObject
 {
 public:
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Func4_140A2E090();  // 04, compared: 0xb0a030
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
     virtual bool IsValid(hkStringPtr& a_error) const;
 
     std::uint8_t                  unk10[0x44];  // 10
     float                         lowerBound;   // 54
     const hkbEventRangeDataArray* eventRanges;  // 58
+    hkArray<hkBool>               wasActiveInPreviousFrame;  // 60
 };

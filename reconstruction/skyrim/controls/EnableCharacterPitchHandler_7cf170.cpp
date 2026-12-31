@@ -11,7 +11,7 @@
 // returns, when it returns one, and returns true.
 bool EnableCharacterPitchHandler::executeHandler(Actor* a_actor)
 {
-    PitchFlagHolder* holder = a_actor->Function675310();
+    bhkCharacterController* holder = a_actor->GetCharController();
     if (holder) {
         holder->unk218 |= 0x2000000;
     }

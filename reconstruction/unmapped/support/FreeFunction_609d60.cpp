@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x609d60 Function609d60
+// CI hash: 0x609d60 ?Function609d60@@YAHPEAX000@Z
 // Adapted bodies: none.
 #include "FreeFunction_609d60.h"
 

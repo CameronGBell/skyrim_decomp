@@ -1,9 +1,13 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: adapted; the body and the stand-ins follow skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560 and _54a2a0 of open pull request 4108 (commit 37670cbba4, same contributor, MIT); names as labelled below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24); the class of the functions next to this one, which use the same lock and the same two members
 // TESObjectREFR: EXE_RTTI
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSTEventSink, BSAnimationGraphEvent, BSIntrusiveRefCounted, BSFixedString, a_eventName, a_out, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BGSFootIkRaycastInterfaceDB::Function54a9f0, BSAnimationGraphManager::Function54b940, ReadRaycast54a9f0, ReadRaycastRef54a9f0, GraphMap54a2a0, GraphArray54a420, ReferenceBase54a2a0, g_lock32047d8: STANDIN GUESS(low)
 // graphMap, graphArray, unk2F, unk30, unk31, visitor, visitorRef, a_visitor, a_refr, a_unk2F, a_unk30, a_unk31, manager, held, lock, unk00, unk08: GUESS(low); unk2F, unk30 and unk31 are the names of skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54aba0.h for the bytes that 0x54b940 copies out
 // BSSpinLock: from bscore/ZeroOverheadHeap.h, labelled there; BSSpinLockGuard: from bscore/BSSpinLockGuard_441af0.h, labelled there
@@ -14,13 +18,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
 
-class BSFixedString;
 class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
 
-// A reference count that is changed atomically. Declared again, as are the event sink, the smart pointer, the holder, the
-// reference and the graph manager below: the merged bsscript/ConsoleFunctions_3663b0.h has them too, but with a reference on form classes of its own and a manager without the method called here.
+// A reference count that is changed atomically. Declared again, as are the smart pointer, the reference and the graph
+// manager below: the merged bsscript/ConsoleFunctions_3663b0.h has them too, but with a reference on form classes of its own and a manager without the method called here.
 class BSIntrusiveRefCounted
 {
 public:
@@ -32,13 +37,6 @@ public:
     }
 
     mutable long _refCount;  // 00
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
 };
 
 // Owns one reference to a T.
@@ -74,14 +72,6 @@ struct GraphMap54a2a0
 struct GraphArray54a420
 {
     std::uint64_t unk00[3];  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();                                                               // 00
-    virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);                                   // 01
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const = 0;  // 02
 };
 
 // The primary base of a reference, declared for its size only.

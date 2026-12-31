@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 100 forms: orders of sum and store, return types, value and pointer helpers, four recipes"
+      ],
+      "still_differs": "the order in which the two corners of the first sum are read; the width of the false result",
+      "suspected_cause": "guess: the averaged point comes from an operator that is not known",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

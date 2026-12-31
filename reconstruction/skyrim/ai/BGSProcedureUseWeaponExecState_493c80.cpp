@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged headers; the image's run-time type information; the pinned image listing). See BGSProcedureDialogueActivateExecState_4634d0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the class layout follows skyrim/ai/BGSProcedureUseWeaponExecState_493a70.h (open pull request 4546 at commit ec0ebcb349, same contributor, MIT); the load steps follow skyrim/ai/BGSProcedureShoutExecState_484e30 (open pull request 4634 at commit 25741b858b, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x493c80 BGSProcedureUseWeaponExecState::LoadGame

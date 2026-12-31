@@ -8,16 +8,19 @@
 // MagicSystem, MagicSystem::CannotCastReason, MagicSystem::SoundID, MagicSystem::CastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings, singleton: GUESS(low); the constructor at 0x224be0 and the destructor at 0x153a00 of the shared string table, and its instance
 // FixedStrings, FixedStrings::GetSingleton, FixedStrings::projectileNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); projectileNode at 0x208; the getter is written inline over a function-local static, as the listing builds the shared instance in place, and the merged unit skyrim_shared/actors/Actor_673bb0.h binds its out-of-line copy at 0x1544f0 under a placeholder name
-// BSFixedString, BSFixedString::data, TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiAVObject::AsNode, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Get3D2 is the virtual slot 0x70, AsNode the virtual slot 0x03
+// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiAVObject::AsNode, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Get3D2 is the virtual slot 0x70, AsNode the virtual slot 0x03
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name and signature the merged header gamebryo/nimain/NiAVObject.h gives the callee at RVA 0xfddac0
 // a_name, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, NiNode, MagicItem, BGSSaveGameBuffer, BGSLoadGameBuffer, ActiveEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot00 to TESObjectREFR::Slot6F, NiAVObject::Slot00 to NiAVObject::Slot02: GUESS(low); virtual slots whose names are not needed here
 // MagicCaster::unknown08, FixedStrings::unk000, FixedStrings::unk210, ActorHandle::handle, a_root, strings, root, bone: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "TESObjectREFR_5cd6b0.h"
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class NiNode;
@@ -32,12 +35,6 @@ namespace MagicSystem
     enum class SoundID;
     enum class CastingSource;
 }
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 class FixedStrings
 {
@@ -68,124 +65,6 @@ public:
     virtual NiNode* AsNode();  // 03
 
     static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // external: 0xfddac0
-};
-
-class TESObjectREFR
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
-    virtual void Slot3C();
-    virtual void Slot3D();
-    virtual void Slot3E();
-    virtual void Slot3F();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot4A();
-    virtual void Slot4B();
-    virtual void Slot4C();
-    virtual void Slot4D();
-    virtual void Slot4E();
-    virtual void Slot4F();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot5A();
-    virtual void Slot5B();
-    virtual void Slot5C();
-    virtual void Slot5D();
-    virtual void Slot5E();
-    virtual void Slot5F();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
-    virtual void Slot68();
-    virtual void Slot69();
-    virtual void Slot6A();
-    virtual void Slot6B();
-    virtual void Slot6C();
-    virtual void Slot6D();
-    virtual void Slot6E();
-    virtual void Slot6F();
-    virtual NiAVObject* Get3D2() const;  // 70
 };
 
 struct ActorHandle

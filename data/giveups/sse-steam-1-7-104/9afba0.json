@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9afba0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several forms of the loop and of the guard"
+      ],
+      "still_differs": "the registers of the thread data, the zero and the count",
+      "suspected_cause": "unknown; the steps look the same",
+      "best_similarity": 38.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the counted pointers and callback tables that main has",
+        "other iterators and release forms",
+        "other scopes of the lock"
+      ],
+      "still_differs": "which values are saved, and the exits that the original has twice",
+      "suspected_cause": "the layout of the owner is empty on main",
+      "best_similarity": 45.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

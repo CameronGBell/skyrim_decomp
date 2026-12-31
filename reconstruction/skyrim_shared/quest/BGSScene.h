@@ -8,7 +8,10 @@
 // phases, actors, actorFlags, actorProgressionFlags, actions, parentQuest, isPlaying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function3a93c0, Function3a92b0, Function3a7630, Function3a9f60, unknownA0, unkB1, unkBC, unknownC0: GUESS(low); placeholders named by address or offset
 // BGSScene::Revert: GUESS(low); the override of TESForm::Revert, which CrashLogger records with an address suffix
+// a_ref: GUESS(low); the argument to the alias lookup in BGSScene_3a9f60.h
 #pragma once
+
+class TESObjectREFR;
 
 #include <cstdint>
 #include "../forms/TESForm.h"
@@ -97,8 +100,8 @@ public:
 
     void Function3a93c0(bool a_flag);    // compared: 0x3a93c0
     void Function3a92b0();               // compared: 0x3a92b0
-    bool Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit);  // compared: 0x3a7630
-    std::uint32_t Function3a9f60();      // callee at 0x3a9f60
+    bool Function3a7630(const TESObjectREFR* a_ref, std::uint32_t a_bit);  // compared: 0x3a7630
+    std::uint32_t Function3a9f60(const TESObjectREFR* a_ref) const;      // callee at 0x3a9f60
 
     SceneArray<BGSScenePhase3ae110*> phases;               // 20
     SceneArray<std::uint32_t>      actors;                 // 38

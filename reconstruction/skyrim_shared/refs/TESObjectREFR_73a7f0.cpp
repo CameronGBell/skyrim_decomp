@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
 // Code origin: original
+// Adapted bodies: none
 // 0x73a7f0 TESObjectREFR::Function73a7f0
+// CI hash: 0x73a7f0 ?Function73a7f0@TESObjectREFR@@QEAAMXZ
 #include "TESObjectREFR_73a7f0.h"
 
 // Visits worn inventory items with a local accumulator and returns the capped total.

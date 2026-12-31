@@ -1,56 +1,31 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp; the pinned image listing, RTTI, Fallout 4 sibling declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetAngle: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESObjectREFR, OBJ_REFR, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members up to the angle the compared code reads are declared
-// TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 with objectReference at 0x00 and angle at 0x08 (RE/T/TESObjectREFR.h), x, y and z in that order (RE/N/NiPoint3.h)
-// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
-// TESObjectREFR::unk08, g_format1836db0, kDegreesPerRadian, a_thisObj, a_param1, a_result, a_point, axis, rotation: GUESS(low)
-// ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// g_format1836db0, kDegreesPerRadian, a_thisObj, a_param1, a_result, axis, rotation: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from gamebryo/nimain/NiPoint3_f23b90.h.
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// TESObjectREFR::data, OBJ_REFR::angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h
+// OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "Script.h"
 
-class NiPoint3
-{
-public:
-    // Copies the point coordinate by coordinate.
-    NiPoint3& operator=(const NiPoint3& a_point)
-    {
-        x = a_point.x;
-        y = a_point.y;
-        z = a_point.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-class TESBoundObject;
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-};
 static_assert(offsetof(OBJ_REFR, angle) == 0x08, "OBJ_REFR::angle offset");
 
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();  // 00
-
-    std::uint8_t unk08[0x38];  // 08
-    OBJ_REFR     data;         // 40
-};
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 
 // Degrees in one radian, as a float.

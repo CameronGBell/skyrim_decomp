@@ -10,7 +10,7 @@ void ModManager::Function5b36f0(GFxValue& a_entry)
 {
     BSFixedString name;
     GetStringMember_6476e0(a_entry, g_modNameKey_20b4760, name);
-    if (UninstallMod_5b3840(name.data)) {
+    if (UninstallMod_5b3840(name.value)) {
         const GFxValue noValue;
         a_entry.SetMember("uninstallQueued", noValue);
         a_entry.SetMember("installQueued", GFxValue(true));

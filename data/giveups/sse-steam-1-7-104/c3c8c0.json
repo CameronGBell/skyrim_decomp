@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc3c8c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Section pointer loop, cached count, alternate conditional, default compiler and wider index."
+      ],
+      "still_differs": "The initial section selection and order of accumulation differ.",
+      "suspected_cause": "The type of the index and the form of the section selection may affect the loop.",
+      "best_similarity": 45.74,
+      "similarity_basis": "59 of 129 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "100 forms of the counts and the sum"
+      ],
+      "still_differs": "one increment stands one step early",
+      "suspected_cause": "how the sections are reached",
+      "best_similarity": 77.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

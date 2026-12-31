@@ -6,7 +6,8 @@
 // CI hash: 0x4f88d0 ?ResizeArray_4f88d0@@YA_NPEAUArray_4f88d0@@I@Z
 #include "FreeFunction_4f88d0.h"
 
-// Gives the array a_newSize elements: it gets storage when it needs more, and new elements are default-constructed.
+// Gives the array a_newSize elements and reports success: it gets storage when it needs more, and new elements are
+// default-constructed.
 bool ResizeArray_4f88d0(Array_4f88d0* a_array, std::uint32_t a_newSize)
 {
     // The merged declarations of the two storage functions name a type of their own for the same array.

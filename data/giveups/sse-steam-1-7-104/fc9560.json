@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfc9560",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the insertion only declared, with noexcept"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the insertion is declared noexcept, and the exception data does not show enough evidence for it",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

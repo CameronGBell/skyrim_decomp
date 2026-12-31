@@ -8,16 +8,10 @@
 #pragma once
 
 #include "NiKeyBasedInterpolator.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
-// NiPoint3, NiPoint3::x, ::y, ::z, NiQuaternion, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPoint3::x, NiPoint3::y, NiPoint3::z, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class NiQuaternion
 {
 public:

@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "OptionalReference_9c00a0.h"
 
-// Destroys the value if there is one.
+// Destroys the value if there is one: both texts, then the reference to the object.
 OptionalReference_9c00a0::~OptionalReference_9c00a0()
 {
     if (kind == kHoldsReference) {

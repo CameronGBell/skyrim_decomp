@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd4cb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Selected the primary setup first, tested reference exchange and joint lookup helpers, narrow and wide indexes, and lock transfer forms."
+      ],
+      "still_differs": "Reference changes align, but the joint index test, saved loop registers and temporary lock clearing differ.",
+      "suspected_cause": "A separate lock move operation may change lifetime of the temporary during destruction.",
+      "best_similarity": 71.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

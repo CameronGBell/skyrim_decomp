@@ -1,31 +1,17 @@
 // Source exposure: mixed (local pinned-image analysis and labelled declarations).
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiPoint3, WorldPtToScrPt, worldToCam, port, left, right, top, bottom: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCamera, WorldPtToScrPt, worldToCam, port: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // unrecovered000, unrecovered150, unrecovered184: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #pragma once
 
+#include "NiRect.h"
+
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-template <class T>
-struct NiRect
-{
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
-static_assert(sizeof(NiRect<float>) == 0x10, "NiRect size");
+#include "NiPoint3_2dfa60.h"
 
 class NiCamera
 {

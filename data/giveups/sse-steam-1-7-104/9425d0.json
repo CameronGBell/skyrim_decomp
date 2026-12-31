@@ -16,6 +16,40 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "visitors and iterators",
+        "another order of the conditions",
+        "the standard search"
+      ],
+      "still_differs": "the position and the state of the search are kept the other way round",
+      "suspected_cause": "not known",
+      "best_similarity": 47.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared script input and array, a predicate on the search and a visitor with a separate key comparison."
+      ],
+      "still_differs": "The current entry stays in the argument register during the key comparisons.",
+      "suspected_cause": "The inlined key comparison may have a different signature.",
+      "best_similarity": 75.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

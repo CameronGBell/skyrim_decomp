@@ -6,8 +6,10 @@ comparator with them: if the exporter sized the function or named its handler an
 wrongly, the comparator fails.
 """
 from pathlib import Path
+import struct
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -63,6 +65,20 @@ class ExportV2Tests(unittest.TestCase):
         self.assertEqual(self.comparator_with_exporter_map(fx.chain_unit(), fx.CHAIN_FUNCTION, fact, image)['result'],
                          'pass')
 
+    def test_tail_jump_to_a_leaf_merged_into_the_body_is_a_reference(self):
+        # #6437: the analysis counted the leaf as a second chunk of the function, so nothing could bind the call.
+        unit = fx.chain_unit()
+        leaf = min(fx.HANDLER_THUNKS.values())
+        _, image, rva, size = self.facts(unit, fx.CHAIN_FUNCTION)
+        img = ep.ImageFacts(Path(self.tmp.name) / 'image.bin')
+        img.handler_names = {at: name for name, at in fx.HANDLER_THUNKS.items()}
+        meta = dict(gmeta(rva, size), ranges=[(rva, rva + size), (leaf, leaf + 3)])
+        jump = {'offset': 0, 'target': leaf, 'target_entry': rva, 'ref_type': 'UNCONDITIONAL_JUMP',
+                'mnemonic': 'JMP', 'ghidra_names': ''}
+        listed = [r['target_rva'] for r in ep.classify(img, ADDRLIB, [], rva, meta, [jump])['references']
+                  if r['kind'] == 'jump']
+        self.assertEqual(listed, [leaf])
+
     def test_switch_function_sized_over_its_table(self):
         code_end = fx.SWITCH_TABLE - 3
         fact, image, rva, size = self.facts(fx.switch_unit(), fx.SWITCH_FUNCTION, analysed_size=code_end,
@@ -81,6 +97,31 @@ class ExportV2Tests(unittest.TestCase):
         self.assertEqual((fact['size'], fact['switch_table_entries']), (size, 3))
         self.assertNotIn('jump-table', fact['reasons'])
         self.assertEqual(self.comparator_with_exporter_map(unit, fx.SWITCH_FUNCTION, fact, image)['result'], 'pass')
+
+    def test_several_switch_tables_behind_the_code_all_belong_to_the_function(self):
+        # #5326: dword table, byte table, padding, dword table, byte table; only referenced tables are followed.
+        entry = struct.pack('<I', 0x1000)
+
+        def sized(body, referenced):
+            data = b'\x90' * 16 + body + b'\xcc' * 32
+            img = types.SimpleNamespace(pdata_begins=[], read=lambda at, n: data[at - 0x1000:at - 0x1000 + n])
+            return ep.switch_tables(img, 0x1000, 0x1010, referenced, following=True)
+
+        padded = entry * 2 + b'\x00\x01' + b'\xcc' * 2 + entry * 3 + b'\x02\x00\x01'
+        self.assertEqual(sized(padded, {0x1018, 0x101c, 0x1028}), (0x102b, 5))
+        self.assertEqual(sized(padded, {0x1018}), (0x101a, 2))
+        # By default only the first table is read, as tools/analysis/imagemodel.py relies on.
+        data = b'\x90' * 16 + padded + b'\xcc' * 32
+        img = types.SimpleNamespace(pdata_begins=[], read=lambda at, n: data[at - 0x1000:at - 0x1000 + n])
+        self.assertEqual(ep.switch_tables(img, 0x1000, 0x1010, {0x1018, 0x101c, 0x1028}), (0x101a, 2))
+        # A byte table ends where the next referenced table starts, though that table's first byte is below the count.
+        self.assertEqual(sized(entry * 2 + b'\x00\x01\x00\x01' + entry * 2, {0x1018, 0x101c}), (0x1024, 4))
+
+    def test_classify_takes_the_later_switch_tables_into_the_size(self):
+        with mock.patch.object(ep, 'switch_tables', wraps=ep.switch_tables) as spy:
+            self.facts(fx.switch_unit(), fx.SWITCH_FUNCTION, analysed_size=0x31, computed_jumps=1,
+                       computed_targets=3)
+        self.assertEqual([call.kwargs for call in spy.call_args_list], [{'following': True}])
 
     def test_switch_table_inside_the_pdata_range(self):
         # The .pdata entry already covers the table, so nothing follows the range; the table read

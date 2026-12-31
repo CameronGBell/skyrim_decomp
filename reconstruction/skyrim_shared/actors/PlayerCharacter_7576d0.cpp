@@ -8,7 +8,7 @@
 bool PlayerCharacter::Function7576d0(void* item)
 {
     if (item) {
-        for (Node* node = &unk4B0; node; node = node->next) {
+        for (ListNode757470* node = &unk4B0; node; node = node->next) {
             if (node->item == item) {
                 return true;
             }

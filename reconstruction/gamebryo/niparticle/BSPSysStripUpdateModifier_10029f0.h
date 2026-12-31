@@ -1,31 +1,19 @@
-// Source exposure: mixed
+// Source exposure: mixed (FO4 PDB, community declarations, executable RTTI).
 // Code origin: declarations and layout reconstruction using the labelled sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysStripUpdateModifier: EXE_RTTI
-// NiPSysModifier, NiStream, NiBinaryStream, SaveBinary, oStr, _absoluteCurrentPos, _writeFn, WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysModifier, SaveBinary, oStr, _absoluteCurrentPos, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fUpdateDeltaTime: SYMBOLS(fo4-pdb)
-// NiPSysModifier, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only accessed fields are represented.
-// unknown00, unknownVtable, unknown0C, unknown10: GUESS(low); unrepresented storage.
+// NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only accessed fields are represented.
+// unknown00: GUESS(low); unrepresented storage.
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiStream_f06bd0.h"
 
-class NiBinaryStream
-{
-public:
-    using WriteFn = std::uint32_t(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-    void* unknownVtable;
-    std::uint32_t _absoluteCurrentPos;
-    std::uint32_t unknown0C;
-    void* unknown10;
-    WriteFn* _writeFn;
-};
-class NiStream
-{
-public:
-    unsigned char unknown00[0x2A0];
-    NiBinaryStream* oStr;
-};
 class NiPSysModifier
 {
 public:

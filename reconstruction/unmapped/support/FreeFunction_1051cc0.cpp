@@ -8,9 +8,9 @@
 // Resolves the active node, checks its inner kind tag, and adjusts the returned interface pointer.
 void* Function1051cc0(Node1051cc0* self)
 {
-    Node1051cc0* node = self->alt == nullptr ? self : self->alt;
-    if (node != nullptr) {
-        Inner1051cc0* inner = node->inner;
+    Node1051cc0* target = self->alt == nullptr ? self : self->alt;
+    if (target != nullptr) {
+        Inner1051cc0* inner = target->inner;
         if (inner->kind == 8 || inner->kind == 10) {
             void* sub = inner->GetSub();
             if (sub != nullptr) {

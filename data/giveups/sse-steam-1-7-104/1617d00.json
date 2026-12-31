@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1617d00",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "The spelling tried for 0x1604d90: the helper 0x16049c0 with a first parameter that it reassigns at once, and an unset local in the caller"
+      ],
+      "still_differs": "One extra load for the first argument",
+      "suspected_cause": "The compiler saw that the helper never reads the incoming value of that parameter, so both were compiled together",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

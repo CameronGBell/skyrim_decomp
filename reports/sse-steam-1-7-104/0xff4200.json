@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "689c7a43c12304c1bc72063a30ad61e26b93dbb6b834d52ae6af0d33c9f8984d",
+        "object_sha256": "a0cf51875afaf9f430123423c4ee9360cc015c7e05f3e1ec204a2e963a27fac6",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bssystem/NiStream_19e930.h",
           "reconstruction/gamebryo/nianimation/NiInterpolator.h",
           "reconstruction/gamebryo/nimain/NiStreamValue.h",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "ac3eaa19ba87aee8f4931f7e270fcb378f5b6818",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "69356eb68c91818ca2ed9a2c968636f052ca3a7a",
+    "head_sha": "a7955830697dfb1e802abf24b0a5bce2e71f8e6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851655197,
+    "run_id": 52865680246,
     "rva": "0xff4200",
     "schema": 2,
-    "source_sha256": "63a6c30d49bc0cb500ed00e936b4638e6c247b89602282440244566babe0fe6e",
+    "source_sha256": "fbc904a948f89a57374a0f15dd2a18e16619b58e0467cfe43e69efeb1d89ad8b",
     "status": "pass",
     "symbols": [
       "?SaveBinary@PointAndWordff4200@@QEAAXAEAVNiStream@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4d5a485344ecfbb6e554ea52ef9c14506419f8dc5e8ab8864c82952d89237d6e",
           "code_sections": 1,
-          "object_sha256": "689c7a43c12304c1bc72063a30ad61e26b93dbb6b834d52ae6af0d33c9f8984d"
+          "object_sha256": "a0cf51875afaf9f430123423c4ee9360cc015c7e05f3e1ec204a2e963a27fac6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,9 +168,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/PointAndWordff4200_ff4200.cpp",
-          "source_revision": "63a6c30d49bc0cb500ed00e936b4638e6c247b89602282440244566babe0fe6e"
+          "source_revision": "fbc904a948f89a57374a0f15dd2a18e16619b58e0467cfe43e69efeb1d89ad8b"
         },
-        "symbol_map_sha256": "a3abfc8b929d2513fd4c36ae5b14590e3b23fdbbc7cd24699e259bdda4c956fc",
+        "symbol_map_sha256": "ee109aeb4260a53bc969cc044c05d2919419f3ae74ad4e94b14396e5de8bb080",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -180,9 +181,10 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/PointAndWordff4200_ff4200.cpp",
-    "digest": "63a6c30d49bc0cb500ed00e936b4638e6c247b89602282440244566babe0fe6e",
+    "digest": "fbc904a948f89a57374a0f15dd2a18e16619b58e0467cfe43e69efeb1d89ad8b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bssystem/NiStream_19e930.h",
       "reconstruction/gamebryo/nianimation/NiInterpolator.h",
       "reconstruction/gamebryo/nimain/NiStreamValue.h",
@@ -192,8 +194,8 @@
   },
   "submitter": "nathanhikarov",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/a3abfc8b929d2513fd4c36ae5b14590e3b23fdbbc7cd24699e259bdda4c956fc.json",
-    "sha256": "a3abfc8b929d2513fd4c36ae5b14590e3b23fdbbc7cd24699e259bdda4c956fc"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ee109aeb4260a53bc969cc044c05d2919419f3ae74ad4e94b14396e5de8bb080.json",
+    "sha256": "ee109aeb4260a53bc969cc044c05d2919419f3ae74ad4e94b14396e5de8bb080"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

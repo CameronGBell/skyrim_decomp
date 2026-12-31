@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
-// Code origin: twin of 0x12a5670 (unmapped/support/Legal_12a5670.cpp): same body for another list, checked against the pinned image listing
+// Code origin: written after its twin, the merged 0x12a5670 (unmapped/support/Legal_12a5670.cpp), which does the same for another list, and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12a5bf0 bnet::Entitlements::Function12a5bf0
 // CI hash: 0x12a5bf0 ?Function12a5bf0@Entitlements@bnet@@QEAA?AW4BNetResult@BSPlatform@@AEAV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z

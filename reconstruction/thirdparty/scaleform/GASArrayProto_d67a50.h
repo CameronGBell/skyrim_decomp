@@ -6,6 +6,7 @@
 // GASArrayProto::concat, GASArrayProto::join, GASArrayProto::pop, GASArrayProto::reverse, GASArrayProto::shift, GASArrayProto::toString, GASArrayProto::unshift, GASArrayProto::valueOf: OBSERVED; the names of native functions in the tables of the image
 // Text_17fca00, Text_1a2ca80, ScriptLog::LogScriptError_d0a640, ScriptLogOwner::log, SetVectorSize_d6d620, GASArrayObject::Append_d6ba50, GASArrayObject::InsertEmpty_d6c840, GASArrayObject::Join_d6c910, GASArrayObject::Remove_d6d290, GASArrayObject::Push_d6cd40, GASArrayObject::Resize_d6d6a0, GASArrayObject::SetElement_d6d860, GASArrayObject::GetElement, GASArrayObject::GetCount, GASArrayObject::kMaxOpenCalls, GASArrayObject::RemoveLast, GASArrayObject::RemoveFirst, GASArrayObject::logOwner, GASArrayObject::elements, GASArrayObject::elementCount, GASArrayObject::openCalls, ArrayOpenCall::array: GUESS(low)
 // ScriptLog, ScriptLogOwner, GASArrayObject, ArrayOpenCall: GUESS(low) STANDIN
+// a_environment: GUESS(low); the accepted unmapped/support/FreeFunction_d6aaf0.h has the constructor that takes it, 0xd6aaf0, as a free function on a view of this object
 // Adapted bodies: none.
 #pragma once
 
@@ -47,6 +48,7 @@ public:
     void SetElement_d6d860(std::int32_t a_place, const GASValue& a_value);
 
     explicit GASArrayObject(GASStringContext* a_context);  // callee at 0xd6aba0
+    explicit GASArrayObject(GASEnvironment* a_environment);  // callee at 0xd6aaf0
 
     GASValue* GetElement(std::int32_t a_index) const { return elements[a_index]; }
     std::int32_t GetCount() const { return static_cast<std::int32_t>(elementCount); }

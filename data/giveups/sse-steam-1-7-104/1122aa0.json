@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1122aa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Selected the maximum projection across packed groups and returned the vertex with an index tag."
+      ],
+      "still_differs": "Compiled output differs in the packed reduction and final vertex selection.",
+      "suspected_cause": "The compiler may spill the two score vectors differently.",
+      "best_similarity": 64.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

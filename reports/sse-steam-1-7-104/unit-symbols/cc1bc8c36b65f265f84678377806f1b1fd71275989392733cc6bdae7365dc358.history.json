@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc1bc8c36b65f265f84678377806f1b1fd71275989392733cc6bdae7365dc358.json",
+  "versions": [
+    {
+      "sha256": "cc1bc8c36b65f265f84678377806f1b1fd71275989392733cc6bdae7365dc358",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetLaunchVelocity7fe600@Projectile@@QEAAXXZ",
+        "__libm_sse2_sincosf_",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

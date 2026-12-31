@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,37 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "249a7e770aa343ff0a921d005fe95c6b4272559a79fa1f8d367d918b99a095c3",
+        "object_sha256": "68f71324df41fd23302fa704fb0dd38d5096e2535abe4af2c25ffe7ed0a62cfb",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.cpp",
           "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52885960046,
     "rva": "0x3a9c70",
     "schema": 2,
-    "source_sha256": "6eee3ee32499b6cda25a475785d3cf21f1ce7cc7d196048185ea167f2ec99e27",
+    "source_sha256": "32c0db197669ea942ac6b6a4ab1d584211790f2220b09cd152dedab4a5304bad",
     "status": "pass",
     "symbols": [
       "?Function3a9c70@SceneActionEmotion3a9c70@@QEAA?AW4ForEachResult@BSContainer@@PEAVBGSSceneAction@@@Z"
@@ -93,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8e615df16fd0be99df52e485eda81b5e1eb410e0bebb3c3a319a7f4d691d5c10",
           "code_sections": 3,
-          "object_sha256": "249a7e770aa343ff0a921d005fe95c6b4272559a79fa1f8d367d918b99a095c3"
+          "object_sha256": "68f71324df41fd23302fa704fb0dd38d5096e2535abe4af2c25ffe7ed0a62cfb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.cpp",
-          "source_revision": "6eee3ee32499b6cda25a475785d3cf21f1ce7cc7d196048185ea167f2ec99e27"
+          "source_revision": "32c0db197669ea942ac6b6a4ab1d584211790f2220b09cd152dedab4a5304bad"
         },
         "symbol_map_sha256": "c0aef492e5618fd318090762faa7a2a21ae4ed728cbc61a90a5a43650a589014",
         "target": {
@@ -204,12 +212,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.cpp",
-    "digest": "6eee3ee32499b6cda25a475785d3cf21f1ce7cc7d196048185ea167f2ec99e27",
+    "digest": "32c0db197669ea942ac6b6a4ab1d584211790f2220b09cd152dedab4a5304bad",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.cpp",
       "reconstruction/skyrim_shared/quest/SceneActionEmotion3a9c70_3a9c70.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",

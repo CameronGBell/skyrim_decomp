@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2dafa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the handle lookup by value, inline, with an out parameter and inverted",
+        "a helper that takes the count by reference"
+      ],
+      "still_differs": "one byte short; the target computes the address of the reference count before the null test",
+      "suspected_cause": "the form of the smart pointer to the reference; the draft needs counting by hand around the set",
+      "best_similarity": 87.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared insertion helpers, a scoped holder, static handle creation, a Boolean insertion result, and an adopted reference after lookup."
+      ],
+      "still_differs": "The Boolean result aligns the first stack slots. Cleanup after insertion reloads the held pointer and checks for null.",
+      "suspected_cause": "Passing the address of the temporary to insertion can invalidate the saved pointer.",
+      "best_similarity": 76.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

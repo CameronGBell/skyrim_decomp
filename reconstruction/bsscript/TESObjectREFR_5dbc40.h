@@ -1,41 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting; nothing was adapted from it.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator= resembles it, found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: gamebryo/nimain/NiPoint3_331c458.h supplies the memberwise NiPoint3 assignment. It cites similar sibling bodies.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (the former NiPoint3::operator= resembles it, found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, Actor, NiAVObject: EXE_RTTI
-// TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::location, OBJ_REFR::angle, OBJ_REFR::objectReference, TESObjectREFR::formType, NiBound::radius, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiBound, NiBound::center, NiAVObject::worldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::location, OBJ_REFR::angle, OBJ_REFR::objectReference, TESObjectREFR::formType, NiPoint3::z, NiBound::center, NiAVObject::worldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Function5dbc40, TESObjectREFR::Slot99, TESObjectREFR::Slot01 to TESObjectREFR::Slot98, TESObjectREFR::unk08, TESObjectREFR::unk1B, NiAVObject::unk00, Actor::Function685a30, kActorFormType, refr, out, actor, node: GUESS(low)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
-
-struct NiBound
-{
-    // 00
-    NiPoint3 center;
-    // 0C
-    float radius;
-};
+#include "../gamebryo/nimain/NiPoint3_331c458.h"
 
 class NiAVObject
 {

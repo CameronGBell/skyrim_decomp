@@ -1,18 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; one method name of the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the declarations follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkThreadMemorySource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a fuller view of the class that bshavok/bhkThreadMemorySource.h declares with one opaque block, so the two headers cannot be used together
 // bhkThreadMemorySource::FreeBlock, FreeBlock::next, bhkThreadMemorySource::BlockPage, BlockPage::left, BlockPage::right, BlockPage::blocks, BlockPage::totalElem, BlockPage::freeElem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkThreadMemorySource::Row, Row::pageList, Row::currAlloc, Row::totalFreeBlocks, Row::totalAllocatedBlocks, Row::totalBytes, Row::elemSize, bhkThreadMemorySource::totalAllocated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BlockPage::unk1C, bhkThreadMemorySource::unk08, bhkThreadMemorySource::unkC8: GUESS(low); the first is a padding word in CommonLibSSE-NG, the other two cover its base at 0x08 and the members not used here
+// bhkThreadMemorySource::rows, ::smallRowIndexes, ::largeRowIndexes, ::lists, ::largeFreeTrees, ::allocBase, ::blockStart, ::allocEnd, ::usedRows: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkThreadMemorySource::ConstructTables: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BlockPage::unk1C, bhkThreadMemorySource::unk08, bhkThreadMemorySource::unk60, bhkThreadMemorySource::unk90, bhkThreadMemorySource::unkC8: GUESS(low); the first is a padding word in CommonLibSSE-NG, the others cover its base at 0x08 and the members not used here
 // BlockPage::Function10e28a0, Row::Function10e29f0, bhkThreadMemorySource::Function10e31a0, a_freed, a_page, a_heapBlock, a_sizeOut: GUESS(low); the owners follow from the offsets the functions use
-// HeapBlock, hkMemoryAllocator: from generated/crashlogger_pdb/types, labelled there
+// HeapBlock, HeapBlockFreeHead, hkMemoryAllocator: from generated/crashlogger_pdb/types, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "generated/crashlogger_pdb/types/HeapBlock.h"
+#include "generated/crashlogger_pdb/types/HeapBlockFreeHead.h"
 #include "generated/crashlogger_pdb/types/hkMemoryAllocator.h"
 
 // The heap that serves the memory requests of Havok; only what the compared code uses is named.
@@ -63,9 +66,26 @@ public:
     // Marks a heap block as used (a guess from the flag it clears), reports its size and returns its memory.
     void* Function10e31a0(HeapBlock* a_heapBlock, std::int32_t& a_sizeOut);  // compared: 0x10e31a0
 
-    std::uint8_t unk08[0xBC];     // 08
-    std::int32_t totalAllocated;  // C4
-    std::uint8_t unkC8[0x10];     // C8
+    // Lays out the index tables, the rows, the block lists and the free trees in the memory of the heap.
+    void ConstructTables();  // compared: 0x10e2ac0
+
+    std::uint8_t unk08[0x30];            // 08
+    Row* rows;                           // 38
+    std::uint16_t* smallRowIndexes;      // 40; the row for each small size, in steps of 16 bytes
+    std::uint16_t* largeRowIndexes;      // 48; the row for each large size, in steps of 1 KB
+    HeapBlock** lists;                   // 50
+    HeapBlockFreeHead** largeFreeTrees;  // 58
+    std::uint8_t unk60[0x18];            // 60
+    char* allocBase;                     // 78
+    char* blockStart;                    // 80
+    char* allocEnd;                      // 88
+    std::uint8_t unk90[0x30];            // 90
+    std::uint32_t usedRows;              // C0
+    std::int32_t totalAllocated;         // C4
+    std::uint8_t unkC8[0x10];            // C8
 };
+static_assert(offsetof(bhkThreadMemorySource, rows) == 0x38, "bhkThreadMemorySource::rows offset");
+static_assert(offsetof(bhkThreadMemorySource, allocBase) == 0x78, "bhkThreadMemorySource::allocBase offset");
+static_assert(offsetof(bhkThreadMemorySource, usedRows) == 0xC0, "bhkThreadMemorySource::usedRows offset");
 static_assert(offsetof(bhkThreadMemorySource, totalAllocated) == 0xC4, "bhkThreadMemorySource::totalAllocated offset");
 static_assert(sizeof(bhkThreadMemorySource) == 0xD8, "bhkThreadMemorySource size");

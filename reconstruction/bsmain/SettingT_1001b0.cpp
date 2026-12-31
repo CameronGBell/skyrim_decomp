@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x9a4e0 (bsmain/SettingT_9a4e0, same change), with this setting's own name, value and address.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x9a4e0 (bsmain/SettingT_9a4e0), with this setting's own name, value and address.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // fLightLODStartFade_20d6ab8: GUESS(low); named after the text of the setting's name
 // 0x1001b0 fLightLODStartFade_20d6ab8 (initialiser)

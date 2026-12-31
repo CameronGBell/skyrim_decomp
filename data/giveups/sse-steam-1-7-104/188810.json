@@ -18,6 +18,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "By-value bit-index helper returning bool; IsBitClear helper; byte bitfield member; direct mask test; while with negated found; inline CheckEntry callback helper"
+      ],
+      "still_differs": "Exact 153/153 byte size with value-context assignment, but the flag bit stays inverted in the result register instead of testing a temporary and jumping to set found true.",
+      "suspected_cause": "A slightly different helper or loop spelling keeps the bit test in a scratch register while leaving the result register cleared until the break.",
+      "best_similarity": 81.05,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "claude-sonnet-5.5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 16 forms: flag helpers by value, bit fields, shifts, four loops"
+      ],
+      "still_differs": "the flag byte is loaded and shifted in the target, the draft tests it in memory; an earlier record has a closer draft that this one did not start from; about 26% of the instructions",
+      "suspected_cause": "flag helper",
+      "best_similarity": 74.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

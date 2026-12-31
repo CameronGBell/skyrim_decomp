@@ -1,5 +1,6 @@
-// Source exposure: mixed (community headers, 2013 map names, Fallout 4 PDB names and executable RTTI through the included merged headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers, 2013 map names, Fallout 4 PDB names and executable RTTI through the included merged headers; CrashLogger PDB names; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: the event source and its SendEvent come from the merged leaves/BSTEventSource.h; the append step follows BSTArray::push_back in the merged skyrim_shared/quest/TESQuest_3d0220.h, checked against the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:212 resembles BSTArray::Add (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArray::Add from BSTArray::push_back in skyrim_shared/quest/TESQuest_3d0220.h; ConstructItems from ConstructRange in leaves/EventSourceSendInl_01.h; the BSAutoLock constructor from GuardInl in leaves/EventSourceSendInl_01.h
 // BSTEventSource, event_source_send, BSAutoLock, pLock, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSSpinLock: from leaves/BSTEventSource.h, skyrim_shared/quest/TESQuest_3d0220.h and bscore/BSSpinLock.h, labelled there

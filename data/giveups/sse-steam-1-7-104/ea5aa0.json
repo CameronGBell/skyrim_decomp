@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea5aa0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "both compilers; five forms of the text's destructor; the instructions are all the same"
+      ],
+      "still_differs": "only the exception table: the older compiler gives the right boundaries but a small function of its own for the terminate state, the newer one gives other boundaries. No instruction differs",
+      "suspected_cause": "a compiler version between the two",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

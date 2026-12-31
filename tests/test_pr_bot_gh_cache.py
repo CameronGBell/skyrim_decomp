@@ -8,6 +8,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot  # noqa: E402
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 
 class TestPrBotGhCache(unittest.TestCase):
@@ -115,6 +116,7 @@ class TestPrBotGhCache(unittest.TestCase):
                         created_at='2026-12-24T00:00:00Z', updated_at='2026-12-24T00:00:00Z')
         bot.gh_json, bot.maintainers = gh_json, frozenset()
         bot.inherited_functions, bot.progress_inventory = lambda _pr: set(), lambda _root: {'functions': []}
+        bot.main_matched = lambda _build: set()
         pr = dict(number=999999, headRefOid='a' * 40, author={'login': 'alice'})
         self.assertIn('0x2000', bot.claim_first_problems(pr, functions=[0x1000, 0x2000])[0])
         claimed.append('0x2000')

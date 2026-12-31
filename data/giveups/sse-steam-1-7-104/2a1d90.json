@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2a1d90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the table routine at 0x2a2a20 only declared; it has the score below"
+      ],
+      "still_differs": "the whole function agrees only when the body of the table routine that it calls (0x2a2a20) is visible to the compiler; a second copy of that body here holds a search that can never find anything after the test of the caller",
+      "suspected_cause": "the routine is a template of the table class in the original; one shared definition for both functions would give that",
+      "best_similarity": 40.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1193770",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "seven forms; the large path in an inline helper gave the jump at the end"
+      ],
+      "still_differs": "how the free lists are addressed, and the order of the maximum; about 40% of the instructions",
+      "suspected_cause": "layout of the list heads",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

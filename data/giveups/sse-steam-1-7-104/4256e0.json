@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4256e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "an inline helper that returns true"
+      ],
+      "still_differs": "it matches only when the flag is set to true a second time",
+      "suspected_cause": "an inline helper of another form",
+      "best_similarity": 90.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

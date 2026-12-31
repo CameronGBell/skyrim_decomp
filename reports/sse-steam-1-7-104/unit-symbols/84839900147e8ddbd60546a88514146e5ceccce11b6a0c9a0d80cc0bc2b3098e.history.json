@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84839900147e8ddbd60546a88514146e5ceccce11b6a0c9a0d80cc0bc2b3098e.json",
+  "versions": [
+    {
+      "sha256": "84839900147e8ddbd60546a88514146e5ceccce11b6a0c9a0d80cc0bc2b3098e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function547a50@BSAnimationGraphManager@@QEAA_NHAEAV?$BSScrapArray@VBSFixedString@@@@AEAV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "?SendToGraph@BSAnimationGraphManager@@QEAA_NAEBV?$BSScrapArray@VBSFixedString@@@@HAEAVBSFixedString@@AEAV?$BSScrapArray@UClipEntry547a50@@@@@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_clipData31e09f0@@3PEAVClipDataSingleton547a50@@EA",
+        "?GetClipData@ClipDataSingleton547a50@@QEAA_NAEBVBSFixedString@@AEBUClipEntry547a50@@AEAUClipPair547a50@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@UClipEntry547a50@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

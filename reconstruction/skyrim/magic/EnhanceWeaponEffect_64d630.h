@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; the shape follows the merged unit unmapped/support/ValueAndConditionsEffect_5e6b60.h, which creates another effect the same way
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: EnhanceWeaponEffect::EnhanceWeaponEffect and EnhanceWeaponEffect::operator new, after ValueAndConditionsEffect in unmapped/support/ValueAndConditionsEffect_5e6b60.h
-// EnhanceWeaponEffect, DualValueModifierEffect, BSTEventSink, ActorInventoryEvent: EXE_RTTI STANDIN; the bases and their offsets as the image's type descriptors give them; only the virtual functions the class needs are declared
+// EnhanceWeaponEffect, DualValueModifierEffect, ActorInventoryEvent: EXE_RTTI STANDIN; the bases and their offsets as the image's type descriptors give them; only the virtual functions the class needs are declared
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // DualValueModifierEffect::DualValueModifierEffect: CRASHLOGGER_PDB(59818@2026.10.24); it passes three arguments on, which the merged unit skyrim/magic/DualValueModifierEffect_5c6820.h leaves out
 // EnhanceWeaponEffect::secondaryActorValue, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicItem, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types of the members CommonLibSSE-NG gives ActiveEffect; that the arguments are these is a guess
@@ -15,6 +16,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "../../declarations/BSTEventSink.h"
 
 class Actor;
 class ActorInventoryEvent;
@@ -25,15 +27,6 @@ template <class Event>
 class BSTEventSource;
 
 enum class BSEventNotifyControl : std::int32_t;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    // Lets a sink be destroyed through this base.
-    virtual ~BSTEventSink();  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 class DualValueModifierEffect
 {

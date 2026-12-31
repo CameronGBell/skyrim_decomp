@@ -5,12 +5,14 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // NiFloatsExtraDataPoint3Controller: EXE_RTTI
 // Update, NiFloatsExtraData, SetValue, NiTimeController, NiInterpolator, NiObjectNET, NiObject, NiRefObject, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, Update3, AlwaysUpdate, ComputeScaledTime, DeleteThis, time, flags, lastTime, scaledTime, target, a_time, a_interpTarget, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Update3, AlwaysUpdate, ComputeScaledTime, DeleteThis, time, flags, lastTime, scaledTime, target, a_time, a_interpTarget, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ShouldSkipUpdate, HasFlagBit, g_invalidTime, Slot02..Slot36, refCount, unk0C, unk12, unk2C, unk34, unk40, interpolator, unk50, extraData, floatsExtraDataIndex, a_update, a_flags, a_bit, a_index, currentFlags, computed, value, floats: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 extern const float g_invalidTime;
 
@@ -77,16 +79,6 @@ class NiObjectNET : public NiObject
 {
 };
 
-class NiPoint3
-{
-public:
-    // The origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class NiFloatsExtraData : public NiObject

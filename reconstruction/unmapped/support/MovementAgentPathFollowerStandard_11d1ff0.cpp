@@ -31,8 +31,8 @@ bool MovementAgentPathFollowerStandard_11d1ff0::GetCurrentGoalFaceTarget(BSPathi
             }
         }
     }
-    if (spRequest && (spRequest->ucGoalFlags & 0xc)) {
-        Function11cb3c0(reinterpret_cast<const Source_11cb3c0*>(spRequest->Goal), reinterpret_cast<Result_11cb3c0*>(&arOutFaceTarget));
+    if (spRequest && (spRequest->Goal.flags & 0xc)) {
+        Function11cb3c0(&spRequest->Goal, reinterpret_cast<Result_11cb3c0*>(&arOutFaceTarget));
         return true;
     }
     return false;

@@ -23,6 +23,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1620ce0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "width/center locals in both orders; direct fields; cached edges"
+      ],
+      "still_differs": "candidate 148-171/188 B; target saves four float registers and loads all four edges before the math; ours schedules differently",
+      "suspected_cause": "source expression and local structure for the rectangle shift not found",
+      "best_similarity": 4.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

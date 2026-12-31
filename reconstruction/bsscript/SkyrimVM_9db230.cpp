@@ -9,7 +9,7 @@ std::uint32_t SkyrimVM::Handle(const TESActiveEffectApplyRemoveEvent* event)
 {
     auto* target = event->target;
     if (target && event->activeEffectUniqueID) {
-        auto* actor = target->formType == actorFormType ? target : nullptr;
+        auto* actor = target->formType == FormType::ActorCharacter ? target : nullptr;
         if (actor) {
             const auto handle = MakeActiveEffectHandle(event->activeEffectUniqueID, actor->formID);
             if (event->isApplied) {

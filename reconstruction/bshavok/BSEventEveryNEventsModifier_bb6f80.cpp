@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb6f80 BSEventEveryNEventsModifier::BSEventEveryNEventsModifier
 // CI hash: 0xbb6f80 ??0BSEventEveryNEventsModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSEventEveryNEventsModifier_bb6f80.h"
 
 // Sets a new object to its starting values.

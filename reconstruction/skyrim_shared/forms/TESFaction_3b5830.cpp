@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling).
+// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling). See TESFaction_3b5830.h for F4 sibling comparisons of included definitions.
 // Code origin: from the pinned image listing; the function and the list template follow the merged skyrim_shared/quest/TESQuestStage_3e1820.h, the sibling bodies are cited below.
 // Adapted bodies: BSSimpleList::RemoveHead, BSSimpleList::IsEmpty and BSSimpleList::~BSSimpleList follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl (CC0-1.0); TESFaction::Function3b5830 and BSSimpleList::Remove follow the merged TESQuestStage_3e1820.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty, and ~BSSimpleList at :75 and RemoveHead at :97; adapted; CC0-1.0)

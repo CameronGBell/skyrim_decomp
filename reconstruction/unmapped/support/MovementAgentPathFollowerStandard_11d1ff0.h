@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: MovementAgentPathFollowerStandard_11d1ff0::GetCurrentGoalFaceTarget.
 // FACE_TARGET_NONE, FACE_TARGET_ANGLE, pNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// MovementAgentPathFollowerStandard_11d1ff0::GetCurrentGoalFaceTarget, BSPathingFaceTarget_11d1ff0, BSPathingDoorData_11d1ff0, IPathingDoorHeading_11d1ff0, FACE_TARGET_TYPE, GetLastNode, GetDoorHeading, eState, eType, Point, fAngle, fAngleToleranceCW, uiSegmentCount, uiCurrentSegment, pNodes, uiNodeCount, pDoorData, Direction, pDoor, Goal, ucGoalFlags, arOutFaceTarget, arHeading: GUESS(low)
+// MovementAgentPathFollowerStandard_11d1ff0::GetCurrentGoalFaceTarget, BSPathingFaceTarget_11d1ff0, BSPathingDoorData_11d1ff0, IPathingDoorHeading_11d1ff0, FACE_TARGET_TYPE, GetLastNode, GetDoorHeading, eState, eType, Point, fAngle, fAngleToleranceCW, uiSegmentCount, uiCurrentSegment, pNodes, uiNodeCount, pDoorData, Direction, pDoor, Goal, arOutFaceTarget, arHeading: GUESS(low)
 // MovementAgentPathFollowerStandard_11d1ff0: STANDIN GUESS(low); partial view of MovementAgentPathFollowerStandard (skyrim/ai/movement/MovementAgentPathFollowerStandard_11cfff0.h), which declares this function with other parameters; only what the code uses is declared
 // BSPathingSolution_11d1ff0: STANDIN GUESS(low); partial view of BSPathingSolution (skyrim_shared/pathfinding/BSPathBuilder_1204600.h), only what the code uses is declared
 // BSPathingNode_11d1ff0: STANDIN GUESS(low); partial view of BSPathingNode (bscore/BSTArray_11dca30.h), only what the code uses is declared
@@ -12,7 +12,7 @@
 // NiPoint3, x, y, z, g_pointOrigin331c458: from gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h, labelled there
 // Function1204080, Holder_1204080: from unmapped/support/FreeFunction_1204080.h, labelled there
 // Unk120e4a0, Function120e4a0: from unmapped/leaves/Unk120e4a0_120e4a0.h, labelled there
-// Function11cb3c0, Source_11cb3c0, Result_11cb3c0: from unmapped/support/FreeFunction_11cb3c0.h, labelled there
+// Function11cb3c0, Source_11cb3c0, Result_11cb3c0, flags: from unmapped/support/FreeFunction_11cb3c0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -102,8 +102,7 @@ struct BSPathingSolution_11d1ff0
 struct BSPathingRequest_11d1ff0
 {
     std::uint64_t unk00[9];     // 00
-    std::uint8_t  Goal[0x3B];   // 48
-    std::uint8_t  ucGoalFlags;  // 83
+    Source_11cb3c0 Goal;      // 48, the goal; its last byte holds the flags that say which kind of facing it asks for
 };
 
 // The path follower: its state number, request and path; the unknown members only keep the places.

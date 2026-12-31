@@ -7,17 +7,19 @@
 // TESAmmo::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::InitItemImpl, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::formFlags, TESFile, TESWeightForm::weight, AMMO_DATA::projectile, a_idx, a_id, a_file, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESModelTextureSwap::AlternateTexture, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, BGSDestructibleObjectForm::data, BGSPickupPutdownSounds::pickupSound, BGSPickupPutdownSounds::putdownSound, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESModelTextureSwap::AlternateTexture, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, BGSDestructibleObjectForm::data, BGSPickupPutdownSounds::pickupSound, BGSPickupPutdownSounds::putdownSound, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DestructibleObjectData, BGSSoundDescriptorForm, BGSKeyword, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // TESAmmo::data: GUESS(low); CommonLibSSE-NG has the same member, declared through a macro
 // TESForm::SetInitialized, TESModelTextureSwap::Function1ed110, BGSDestructibleObjectForm::Function1d2dc0, BGSPickupPutdownSounds::Function1db770, BGSKeywordForm::Function1d89d0: GUESS(low); callees named by address, SetInitialized as the merged unit unmapped/support/TESObjectLIGH_273fb0.h names it
 // Slot01 to Slot12, unk08, unk14, unk20, TestBit, g_ammoWeightFloor207a980, kInitializedBit, a_owner, a_done, a_word, a_bit, projectileID: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it; found by the similarity scan; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class BGSKeyword;
 class BGSSoundDescriptorForm;
@@ -28,12 +30,6 @@ namespace BSResource
 {
     struct ID;
 }
-
-// A shared string of the game; only its pointer is declared.
-struct BSFixedString
-{
-    const char* _data;  // 00
-};
 
 // The lowest weight an ammunition form may have.
 extern float g_ammoWeightFloor207a980;

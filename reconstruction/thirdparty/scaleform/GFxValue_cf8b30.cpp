@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing, except GFxValue::~GFxValue in the header, which follows CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcf8b30 GFxValue::ObjectInterface::Functioncf8b30
+// CI hash: 0xcf8b30 ?Functioncf8b30@ObjectInterface@GFxValue@@QEBAXPEAXPEAVArrVisitor@12@IH@Z
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "GFxValue_cf8b30.h"

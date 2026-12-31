@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10e6220",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "about a fifth of the instructions; the cause was not narrowed down",
+      "suspected_cause": "unknown",
+      "best_similarity": 0.8,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "about 10 forms: inlined box step, order of the two, helper members, place of the tolerance"
+      ],
+      "still_differs": "the target loads both corners twice and the mask first; an earlier record has a closer draft that this one did not start from; about 33% of the instructions",
+      "suspected_cause": "vector helpers of the half extents and the center",
+      "best_similarity": 67.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

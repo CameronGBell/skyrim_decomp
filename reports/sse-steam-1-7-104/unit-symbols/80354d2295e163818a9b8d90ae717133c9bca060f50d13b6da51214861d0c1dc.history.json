@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80354d2295e163818a9b8d90ae717133c9bca060f50d13b6da51214861d0c1dc.json",
+  "versions": [
+    {
+      "sha256": "80354d2295e163818a9b8d90ae717133c9bca060f50d13b6da51214861d0c1dc",
+      "base": null,
+      "added": [
+        "?FindLatestMessage_127d2a0@@YAXAEBU?$Span_127d2a0@UMessageGroup_127d2a0@@@@AEAULatestMessage_ce7e10@@@Z",
+        "?Function12b4de0@@YA_N_J@Z",
+        "?Set@LatestMessage_ce7e10@@QEAAX_JPEBD@Z"
+      ]
+    }
+  ]
+}

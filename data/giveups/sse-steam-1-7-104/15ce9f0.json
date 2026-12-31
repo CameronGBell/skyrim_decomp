@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15ce9f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged request lookup with a stand-in string and an insertion"
+      ],
+      "still_differs": "a register that holds zero over the calls, and the string is not destroyed; about 36% of the instructions",
+      "suspected_cause": "the lookup at 0x15e2cc0 takes the string over",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

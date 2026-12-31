@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/4a39f0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "15 forms: member or free function, helpers, references, signed kind"
+      ],
+      "still_differs": "the original copies both parameters first and compares the kind with registers",
+      "suspected_cause": "helpers that take the kind by value",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

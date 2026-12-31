@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ed150",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the body of the merged neighbour 0x7ed000, with the handle computed inside the loop"
+      ],
+      "still_differs": "the target indexes the array, the draft walks a pointer; about 41% of the instructions",
+      "suspected_cause": "the form of the loop",
+      "best_similarity": 59.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "handle helpers, a find template, the merged array and handle"
+      ],
+      "still_differs": "the original indexes the array and reads its storage again, the draft walks an offset; 308 against 323 bytes",
+      "suspected_cause": "the form of the loop",
+      "best_similarity": 48.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

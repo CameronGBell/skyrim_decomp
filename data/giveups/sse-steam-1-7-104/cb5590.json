@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb5590",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one draft with variants"
+      ],
+      "still_differs": "the blocks of the set-up stand in another order",
+      "suspected_cause": "the constructor of the array",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

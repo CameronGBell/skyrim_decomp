@@ -2,6 +2,7 @@
 // Code origin: written from the pinned image listing; the shape and motion stand-ins and the loop are adapted from bshavok/hkpMultiSphereAgent_c8e8f0, the collector view from bshavok/hkpBvTreeAgent_c7c550.h (both in pull request 4687 at bab1302e4c, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: hkVector4::operator= follows CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:6 (MIT); SetSum, Accumulate, SetScaled, Broadcast, SetRotated and the copy constructor of the transform come from bshavok/hkpMultiSphereAgent_c8e8f0.h in pull request 4687 at bab1302e4c (same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp (similar body: hkVector4::operator=; not opened, this body follows CommonLibSSE-NG; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 (similar body: hkVector4::operator=; not opened, this body follows CommonLibSSE-NG; CC0-1.0)
 // hkpMultiSphereAgent: STANDIN EXE_RTTI; declared again because the merged bshavok/hkpSymmetricAgentLinearCast_c7bc10.h keeps the child agents as untyped words and has its own hkpCollisionInput, which cannot stand beside bshavok/hkpWorld_b5a190.h
 // KeyAgentPair, KeyAgentPair::key, agent, childAgents, storage: GUESS(low)

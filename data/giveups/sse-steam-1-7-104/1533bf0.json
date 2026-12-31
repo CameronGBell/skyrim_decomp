@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1533bf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain ifs",
+        "std min and max",
+        "64-bit vertex-size division",
+        "named byte sizes"
+      ],
+      "still_differs": "one temporary register choice in the two clamp computations; sizes equal",
+      "suspected_cause": "register allocation of a clamp constant shared by two minimums",
+      "best_similarity": 87.77,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "adapted the accepted 0x1533cc0 body and tested an entry call with an incorrect no-argument stand-in",
+        "reversed both minimum argument orders",
+        "changed the shared limit from constexpr to const",
+        "read the emitter count through an inline accessor",
+        "forwarded the accepted two-argument base UpdateDownwardPass prototype"
+      ],
+      "still_differs": "One volatile register-renaming class remains in the shared clamp value",
+      "suspected_cause": "Unknown; invisible IL priority or creation order may affect the register assignment",
+      "best_distance": 0.5,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1533bf0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Inline geometry update, positive count guard, named capacity, explicit upper bound and 113 private variants."
+      ],
+      "still_differs": "The shared clamp value uses a different register.",
+      "suspected_cause": "The lifetime of the capacity and clamped count may affect scheduling.",
+      "best_similarity": 87.77,
+      "similarity_basis": "165 of 188 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

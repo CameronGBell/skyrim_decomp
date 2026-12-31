@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; sibling sources through AutoMemContext.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, NiObject, BSTextureSet, BSShaderTextureSet, BSShaderTextureSet::textures, BSFixedString, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, BSTextureSet, BSShaderTextureSet, BSShaderTextureSet::textures, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // BSShaderTextureSet::textures as BSFixedString: OBSERVED; the nine entries are built and destroyed by the fixed string's own functions
 // MemoryManager: from bscore/MemoryManager.h, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Create, _data, refCount, unk0C: GUESS(low)
+// Create, _data: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +13,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "../declarations/NiRefObject.h"
 
 class BSFixedString
 {
@@ -22,16 +24,6 @@ public:
     const char* _data;  // 00
 };
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class NiObject : public NiRefObject
 {

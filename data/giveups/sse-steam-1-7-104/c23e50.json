@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc23e50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared separate and shared normal permutations, both FP recipes and scalar extraction through a store. Reordered weights and basis terms."
+      ],
+      "still_differs": "Extracting the sum with a scalar store restores the target size. Angular terms are scheduled separately for the two bodies.",
+      "suspected_cause": "The two cross products may share more temporaries before the basis transforms are applied.",
+      "best_similarity": 49.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

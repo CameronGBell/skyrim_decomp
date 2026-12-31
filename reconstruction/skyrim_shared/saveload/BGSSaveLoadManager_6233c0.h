@@ -1,28 +1,19 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BGSSaveLoadManager, Setting: EXE_RTTI
+// BGSSaveLoadManager: EXE_RTTI
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // tickCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetTickCount: OBSERVED; the Windows API function the image imports
 // fAutosaveEveryXMins: OBSERVED; the global is the setting of that name
-// IsAutosaveDue, GetFloat, kMillisecondsPerMinute, value, name, pad08: GUESS(low)
+// IsAutosaveDue, GetFloat, kMillisecondsPerMinute: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim/ai/combat/Setting.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return value; }
-
-    float       value;  // 08
-    const char* name;   // 10
-};
 
 extern Setting fAutosaveEveryXMins;
 

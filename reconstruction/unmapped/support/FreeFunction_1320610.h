@@ -11,7 +11,7 @@
 // IsReady_12fce70, GetContext_12fc5f0, FindSession_13050d0, FailRequest_131f0b0, g_noSession_3358f98, Session, ServiceRequestBase: GUESS(low)
 // kNotReady, kNoSession: GUESS(low)
 // GetClientQueues, FailWithoutSession, CloneForService, MakeUnique, memory, clone, proxy: GUESS(low)
-// Login1431f40, unk148, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that it is a login is a guess from the callback's type
+// Login1431f40, HandleReply_1434090, a_unk1B1, unk190, unk148, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that it is a login is a guess from the callback's type
 // a_service, a_callback, a_result, a_session, a_client, a_queues, a_operation, a_request, a_release, a_args: GUESS(low)
 // VoidCallback: GUESS(low); a short name for the callback type, whose template arguments are the image's
 // bnet_std::void_t: from the included header Callback.h, labelled there
@@ -33,6 +33,7 @@
 #include "Callback.h"
 #include "FreeFunction_14261c0.h"
 #include "Object130a390.h"
+#include "SourcedOperation13af5d0.h"
 
 class ServiceRequestBase;
 class Session;
@@ -207,15 +208,18 @@ bnet::UniquePtr<T> MakeUnique(void (*a_release)(T*), Args&&... a_args)
     return bnet::UniquePtr<T>(new (memory) T(std::forward<Args>(a_args)...), a_release);
 }
 
-// What the logins have in common, those of FreeFunction_13199c0.h included. Its constructor, at 0x1431f40, takes the last three arguments of theirs.
-class Login1431f40 : public BufferedComposite130a390, public Node130a390
+// What the logins have in common, those of FreeFunction_13199c0.h included. Its constructor takes one of their sessions, their last three arguments and a flag.
+class Login1431f40 : public SourcedOperation13af5d0
 {
 public:
+    // guess: a_unk1B1 adds one to the steps that the progress is counted in.
+    Login1431f40(std::shared_ptr<Session> a_session, ClientBase08* a_client, const CallbackQueues& a_queues, bnet::UniquePtr<AuthCallback>&& a_callback, bool a_unk1B1);  // callee at 0x1431f40
     ~Login1431f40() override;
+    void HandleReply_1434090(LoginReplyCallback::Params a_params);  // callee at 0x1434090
     void AsyncSlot00() override;   // for the base at 0x120
     float AsyncSlot01() override;  // for the base at 0x120
 
-    std::uint8_t                  unk148[0x50];  // 148
+    std::uint8_t                  unk190[0x08];  // 190
     bnet::UniquePtr<AuthCallback> callback;      // 198
     CallbackQueues                queues;        // 1A8
     bool                          unk1B0;        // 1B0

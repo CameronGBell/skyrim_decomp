@@ -5,7 +5,7 @@
 // NiInterpolator, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MorphTarget, m_aTargetVerts, m_fLegacyWeight, m_spLegacyInterpolator, m_kName, m_uiNumTargets, m_uiNumVertsPerTarget, m_aMorphTargets, m_bRelativeTargets: SYMBOLS(fo4-pdb)
 // a_size, a_numVerts, operator new[]: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_f_f4.cpp:166
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_f_f4.cpp:136
 // Adapted bodies: NiMorphData::MorphTarget::MorphTarget
 #pragma once
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1491b00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "3 forms: the text or the array first, the array built in place or assigned"
+      ],
+      "still_differs": "the thread-local base is kept in a register, and the type is loaded in another width; about 43% of the instructions",
+      "suspected_cause": "form of the array accessor",
+      "best_similarity": 57.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

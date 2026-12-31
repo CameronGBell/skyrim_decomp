@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?SetApparelWorn9711f0@RaceSexMenu@@QEAAX_N@Z": {
+      "rva": 9900528,
+      "size": 269
+    },
+    "?g_playerCharacter@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_actorEquipManager@@3PEAVActorEquipManager@@EA": {
+      "rva": 52052728,
+      "size": null
+    },
+    "?EquipObject@ActorEquipManager_9711f0@@QEAAXPEAVPlayerCharacter@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z": {
+      "rva": 7193360,
+      "size": null
+    },
+    "?CastPermanentMagic@PlayerCharacter@@QEAAX_N000@Z": {
+      "rva": 7168032,
+      "size": null
+    },
+    "?GetInventoryChanges@PlayerCharacter@@QEAAPEAVInventoryChangesOwner@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "??_7ApparelUnequipper@@6B@": {
+      "rva": 26734680,
+      "size": null
+    },
+    "?VisitWornItems@InventoryChangesOwner@@QEAAXAEAVIItemChangeVisitor@InventoryChanges@@@Z": {
+      "rva": 2323200,
+      "size": null
+    },
+    "?DoReset3D@PlayerCharacter@@QEAAX_N@Z": {
+      "rva": 7576128,
+      "size": null
+    },
+    "??1ApparelUnequipper@@UEAA@XZ": {
+      "rva": 9906352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetApparelWorn9711f0@RaceSexMenu@@QEAAX_N@Z",
+        "rva": "0x9711f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerCharacter@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actorEquipManager@@3PEAVActorEquipManager@@EA",
+        "rva": "0x31a42f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipObject@ActorEquipManager_9711f0@@QEAAXPEAVPlayerCharacter@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z",
+        "rva": "0x6dc310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastPermanentMagic@PlayerCharacter@@QEAAX_N000@Z",
+        "rva": "0x6d6020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@PlayerCharacter@@QEAAPEAVInventoryChangesOwner@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ApparelUnequipper@@6B@",
+        "rva": "0x197f058",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitWornItems@InventoryChangesOwner@@QEAAXAEAVIItemChangeVisitor@InventoryChanges@@@Z",
+        "rva": "0x237300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoReset3D@PlayerCharacter@@QEAAX_N@Z",
+        "rva": "0x739a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ApparelUnequipper@@UEAA@XZ",
+        "rva": "0x9728b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

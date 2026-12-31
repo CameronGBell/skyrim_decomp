@@ -9,7 +9,7 @@
 // Stores the value in the high process data, if there is any.
 void ActorProcess_701590::Function701590(const std::uint32_t& a_value)
 {
-    if (High_10) {
-        High_10->unk36C = a_value;
+    if (auto* high = High_10) {
+        high->unk36C = a_value;
     }
 }

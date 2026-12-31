@@ -1,31 +1,17 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (FO4 PDB; community headers; compared functions from the pinned image, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSOrderedNode, NiNode, NiBound, NiPoint3, NiCloningProcess, orderedBound, useStaticBound, center, radius, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSOrderedNode, NiNode, NiCloningProcess, orderedBound, useStaticBound, center, radius, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "NiPoint3_331c458.h"
 
 class NiCloningProcess;
-
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiBound
-{
-public:
-    NiPoint3 center;  // 00
-    float    radius;  // 0C
-};
 
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its size and the copy routine the image calls first
 class NiNode

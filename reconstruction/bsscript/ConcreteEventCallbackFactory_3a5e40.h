@@ -1,16 +1,25 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; public symbol names through the included allocator header; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_d_o2.cpp:286 resembles IEventCallback::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory, ConcreteEventCallbackFactory: EXE_RTTI
 // SceneResultsCallBack, SceneActionResultsCallBack, ScenePhaseResultsCallBack: EXE_RTTI; in the image each sits in an unnamed namespace of its own source file
-// Slot01, Slot02, Slot03, Slot04, a_out: GUESS(low); virtual slots whose names are unknown
+// Slot01, Slot02, Slot03, Slot04, a_out, a_storage: GUESS(low); virtual slots whose names are unknown
 // BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because bscore/BSTSmartPointer.h has an 8-byte count and neither the constructor nor the assignment used here
 // BSIntrusiveRefCounted::BSIntrusiveRefCounted: GUESS(low)
 // BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SceneResultsCallBack::SceneResultsCallBack, a_sceneID: GUESS(low); the constructor with a number, as skyrim_shared/quest/BGSScene_3a8320.cpp uses it
 // BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, ptr, incoming, held, a_size: GUESS(low)
-// unk10, unk14: GUESS(low); the saved scene number and a second number, purposes unproven
+// SceneResultsCallBack::unk10: GUESS(low); purpose unproven
+// sceneId, actionId, phaseIndex: GUESS(low); named as in the merged SceneActionResultsCallBack_3aca50.h and ScenePhaseResultsCallBack_3ad770.h, where the first number finds the scene and the second one its action or its phase
 // MemoryManager: from the merged header bscore/MemoryManager.h, labelled there
+// BSStorage: from bscore/BSStorage.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -19,6 +28,8 @@
 #include <intrin.h>
 
 #include "../bscore/MemoryManager.h"
+
+class BSStorage;
 
 // The reference count that shared engine objects carry as a base class.
 class BSIntrusiveRefCounted
@@ -39,7 +50,7 @@ public:
         return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));  // the count is shared across threads
     }
 
-    volatile long refCount;  // volatile: changed only through the interlocked intrinsics
+    long refCount;
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
@@ -50,6 +61,14 @@ class BSTSmartPointer
 public:
     // Starts holding the object.
     explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
+    {
+        if (ptr) {
+            ptr->IncRef();
+        }
+    }
+
+    // Shares the object of the other pointer.
+    BSTSmartPointer(const BSTSmartPointer& a_rhs) : ptr(a_rhs.ptr)
     {
         if (ptr) {
             ptr->IncRef();
@@ -93,7 +112,7 @@ namespace REFREventCallbacks
     public:
         virtual ~IEventCallback();  // 00
         virtual void Slot01();      // 01
-        virtual void Slot02();      // 02
+        virtual bool Slot02(BSStorage* a_storage);  // 02; 0x2fe870, writes the callback
         virtual void Slot03();      // 03
         virtual void Slot04();      // 04
 
@@ -127,10 +146,12 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback
 public:
     // Starts empty.
     SceneResultsCallBack() : unk10(0) {}
+    // Belongs to the scene with this number.
+    explicit SceneResultsCallBack(std::uint32_t a_sceneID) : unk10(a_sceneID) {}
 
     virtual ~SceneResultsCallBack();  // 00
     virtual void Slot01() override;   // 01; 0x3a5ce0
-    virtual void Slot02() override;   // 02; 0x3a5d10
+    virtual bool Slot02(BSStorage* a_storage) override;   // 02; 0x3a5d10
     virtual void Slot03() override;   // 03; 0x3a5d90
     virtual void Slot04() override;   // 04; 0x3a5da0
 
@@ -143,16 +164,16 @@ class SceneActionResultsCallBack : public REFREventCallbacks::IEventCallback
 {
 public:
     // Starts empty.
-    SceneActionResultsCallBack() : unk10(0), unk14(0) {}
+    SceneActionResultsCallBack() : sceneId(0), actionId(0) {}
 
     virtual ~SceneActionResultsCallBack();  // 00
     virtual void Slot01() override;         // 01; 0x3aca50
-    virtual void Slot02() override;         // 02; 0x3acab0
+    virtual bool Slot02(BSStorage* a_storage) override;         // 02; 0x3acab0
     virtual void Slot03() override;         // 03; 0x3acba0
     virtual void Slot04() override;         // 04; 0x3acbb0
 
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
+    std::uint32_t sceneId;   // 10
+    std::uint32_t actionId;  // 14
 };
 static_assert(sizeof(SceneActionResultsCallBack) == 0x18, "SceneActionResultsCallBack size");
 
@@ -161,15 +182,15 @@ class ScenePhaseResultsCallBack : public REFREventCallbacks::IEventCallback
 {
 public:
     // Starts empty.
-    ScenePhaseResultsCallBack() : unk10(0), unk14(0) {}
+    ScenePhaseResultsCallBack() : sceneId(0), phaseIndex(0) {}
 
     virtual ~ScenePhaseResultsCallBack();  // 00
     virtual void Slot01() override;        // 01; 0x3ad770
-    virtual void Slot02() override;        // 02; 0x3ad7b0
+    virtual bool Slot02(BSStorage* a_storage) override;        // 02; 0x3ad7b0
     virtual void Slot03() override;        // 03; 0x3ad8a0
     virtual void Slot04() override;        // 04; 0x3ad8b0
 
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
+    std::uint32_t sceneId;     // 10
+    std::uint32_t phaseIndex;  // 14
 };
 static_assert(sizeof(ScenePhaseResultsCallBack) == 0x18, "ScenePhaseResultsCallBack size");

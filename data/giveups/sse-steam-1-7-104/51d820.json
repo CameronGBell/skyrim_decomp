@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x51d820",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the existing database templates",
+        "a direct cache lookup and acquisition helpers",
+        "other lifetimes of the path"
+      ],
+      "still_differs": "the exception handling",
+      "suspected_cause": "a temporary whose destructor does nothing",
+      "best_similarity": 35.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

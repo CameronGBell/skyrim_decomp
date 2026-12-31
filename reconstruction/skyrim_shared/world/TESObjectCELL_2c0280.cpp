@@ -12,7 +12,7 @@ bool TESObjectCELL::Function2c0280()
 {
     bool result = !IsInteriorCell();
     if (result) {
-        // NOTE: original reads the exterior data without a null check
+        // An exterior cell is expected to have a coordinate record.
         result = GetCoordinates()->maxHeightData != nullptr;
     }
     return result;

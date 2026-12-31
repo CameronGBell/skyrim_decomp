@@ -5,6 +5,7 @@
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h, for MovementControllerNPC::Release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ActorMover, Actor, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMover::Function7919f0: GUESS(low)
 // ActorMover::Function7918b0, Request3350988, Request3350988::Release, Request3350988::references, MovementStateQuery3350988::Query01, MovementStateQuery3350988::Query03, MovementStateQuery3350988::Query04, a_request, a_outFlag, object: GUESS(low)
 // ActorMover::Function791b50, Actor::CurrentMovementController, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementStateQuery3350988, MovementStateQuery3350988::Query0D, MovementInterfaceKey, g_movementInterfaceKey3350988, controller, UnkNN, unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -128,6 +129,8 @@ public:
     // Asks the controller two questions about its current request; returns the first answer and stores the second if a_outFlag
     // is given. Both are true without a controller or interface, and false when a_request is not the current request.
     bool Function7918b0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag);  // compared: 0x7918b0
+    // The same question; a request that is not the current one is handed to the controller as its goal.
+    bool Function7919f0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag);  // compared: 0x7919f0
 
     // 08
     Actor* actor;

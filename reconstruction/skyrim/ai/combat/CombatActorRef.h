@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB declarations; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the handle checks follow the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h, which declares GetSmartPointer without a body
@@ -6,11 +6,20 @@
 // TESForm, TESObjectREFR, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kBlock, ActorState, ActorState::ActorState2, ActorState::actorState1, ActorState::actorState2, ActorState2::staggered, ActorState2::unk14, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; base offsets are those CommonLibSSE-NG gives for builds after 1.6.629
 // Actor::IsBlocking: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsInAttackState: GUESS(low); the merged unit skyrim_shared/actors/Character_6cb940.h declares 0x6cb940 under this name on Character
+// Actor::CanMeleeAttack: as labelled in the merged skyrim/ai/combat/CombatController.h, which declares 0x6cbab0 under this name
 // Actor::Function6cba10: GUESS(low); it tests the attack state bits of actorState1
 // CombatController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB types the cached actors as NiPointer<Actor>, read here as plain pointers because the compared code takes no reference
-// CombatController::unk00, CombatController::unk30, CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState2::unk00: STANDIN GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// CombatGroup, CombatController::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatState: EXE_RTTI; as in the merged skyrim/ai/combat/CombatController.h
+// CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/combat/CombatController.h
+// CombatController::unk10, CombatController::GetState, CombatController::unk30, CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState2::unk00: STANDIN GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -202,6 +211,7 @@ public:
     bool IsInAttackState() const;  // compared callee: 0x6cb940
     bool Function6cba10() const;   // compared callee: 0x6cba10
     bool IsBlocking() const;       // compared callee: 0x6aef60
+    bool CanMeleeAttack() const;   // compared callee: 0x6cbab0
 };
 static_assert(offsetof(Actor, actorState2) == 0xCC, "Actor::actorState2 offset");
 
@@ -231,6 +241,10 @@ struct CombatActorLock
     NiPointer<Actor> hold;   // 00
     Actor*           actor;  // 08
 };
+
+class CombatGroup;
+
+class CombatState;
 
 class CombatController
 {
@@ -270,7 +284,12 @@ public:
         return ref;
     }
 
-    std::uint8_t  unk00[0x28];     // 00
+    // guess: that the state is read through a helper.
+    CombatState* GetState() const { return state; }
+
+    CombatGroup*  combatGroup;     // 00
+    CombatState*  state;           // 08
+    std::uint8_t  unk10[0x18];     // 10
     ActorHandle   attackerHandle;  // 28
     ActorHandle   targetHandle;    // 2C
     std::uint8_t  unk30[0x98];     // 30

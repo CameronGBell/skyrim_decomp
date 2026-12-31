@@ -1,20 +1,14 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x36ca70 Function36ca70
-// CI hash: 0x36ca70 ?Function36ca70@@YAIPEAUPool36ca70@@PEAXMI@Z
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x36ca70 AddEffect36ca70
+// CI hash: 0x36ca70 ?AddEffect36ca70@@YAIPEAV?$BSTArray@VEffect@@VBSTArrayHeapAllocator@@@@PEAVEffectSetting@@MI@Z
 // Adapted bodies: none.
 #include "FreeFunction_36ca70.h"
 
-// Reserve a pool slot and initialize the entry if allocation succeeds.
-unsigned Function36ca70(Pool36ca70* pool, void* source, float weight, unsigned flags)
+// Appends an effect without an area.
+std::uint32_t AddEffect36ca70(EffectArrayBase36ca70* a_effects, EffectSetting* a_base, float a_magnitude, std::uint32_t a_duration)
 {
-    unsigned slot;
-    {
-        Adapter36ca70 adapter(pool);
-        slot = reserve36ca70(&pool->allocator, &adapter, pool->count, sizeof(Entry36ca70));
-    }
-    if (slot != ~0u)
-        initialize36ca70(&pool->entries[slot], source, weight, flags, 0);
-    return slot;
+    return AppendEffect(*a_effects, a_base, a_magnitude, a_duration);
 }

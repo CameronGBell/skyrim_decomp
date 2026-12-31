@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x703070",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared lock and water filter, cached location queries, final result flag, reversed comparisons and fast floating point."
+      ],
+      "still_differs": "Best result differs only in the order of the pointer comparison operands.",
+      "suspected_cause": "An inline mesh accessor may create a separate temporary before the comparison.",
+      "best_similarity": 98.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

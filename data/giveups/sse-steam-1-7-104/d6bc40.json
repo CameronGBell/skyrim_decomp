@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6bc40",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a draft compared in a local checker"
+      ],
+      "still_differs": "about 21% of the instructions",
+      "suspected_cause": "members of the types used here have other sizes or helpers",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

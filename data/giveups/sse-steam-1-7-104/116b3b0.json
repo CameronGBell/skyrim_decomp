@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116b3b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms: plain loops and a small iterator class, which was worse"
+      ],
+      "still_differs": "more saved registers, and a loop that skips by a flag; about 40% of the instructions",
+      "suspected_cause": "an inline iterator over a hash map",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

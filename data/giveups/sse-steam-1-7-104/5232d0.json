@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5232d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "pointer and iterator loops",
+        "other flags"
+      ],
+      "still_differs": "the target compares the pointer with the end, the draft counts",
+      "suspected_cause": "the iterator of the small array",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

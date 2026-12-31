@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5bb120",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point recipe",
+        "handle passed as a copy into the smart pointer lookup",
+        "sign as an if on a magnitude snapshot",
+        "three operand orders for the duration multiply"
+      ],
+      "still_differs": "The duration multiply loads the other operand first compared with the target.",
+      "suspected_cause": "Canonical ordering of commutative operands that source spelling does not change.",
+      "best_similarity": 96.14,
+      "similarity_basis": "similar bytes of the best align 473/492",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/5bb120.cpp"
+      }
+    }
+  ]
+}

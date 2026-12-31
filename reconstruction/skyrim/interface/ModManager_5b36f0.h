@@ -4,7 +4,7 @@
 // Adapted bodies: ModManager::Function5b36f0 (the two list-entry marks) from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::SetMember, GFxValue::ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, GFxValue, GFxValue::ObjectInterface, GFxValue::ValueType, GFxValue::ValueUnion, GFxValue::IsDisplayObject, GFxValue::SetMember, GFxValue::Invoke: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// GFxValue, GFxValue::ObjectInterface, GFxValue::ValueType, GFxValue::ValueUnion, GFxValue::IsDisplayObject, GFxValue::SetMember, GFxValue::Invoke: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // GFxValue::type, GFxValue::value, GFxValue::objectInterface: GUESS(low); CommonLibSSE-NG has the same members with a leading underscore
 // ModManager, ModManager::Function5b36f0, GFxValue::IsManaged, g_modNameKey_20b4760, g_modMenu_32111b0, GetStringMember_6476e0, UninstallMod_5b3840: GUESS(low); names after what the code does, the owner is not established
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:485 resembles GFxValue::GFxValue (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
@@ -13,19 +13,13 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:824 resembles GFxValue::SetMember (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_c_f4.cpp:34 resembles GFxValue::SetMember (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:830 resembles GFxValue::Invoke (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();  // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class GFxValue

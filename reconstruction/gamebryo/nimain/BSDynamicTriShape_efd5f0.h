@@ -1,23 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSDynamicTriShape, BSTriShape, BSSpinLock, dynamicData, lock, dataSize, frameCount, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSDynamicTriShape, BSTriShape, dynamicData, lock, dataSize, frameCount, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSDynamicTriShape::BSDynamicTriShape, BSTriShape::BSTriShape: CRASHLOGGER_PDB(59818@2026.10.24)
-// owningThread, lockCount, unknown08, unknown151, unknown178, unknown17C: GUESS(low)
+// unknown08, unknown151, unknown178, unknown17C: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-struct BSSpinLock
-{
-    BSSpinLock() :
-        owningThread(0),
-        lockCount(0)
-    {}
-
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
+#include "../../bscore/BSSpinLock.h"
 
 class BSTriShape
 {

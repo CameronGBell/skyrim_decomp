@@ -20,6 +20,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "8 hand-written forms in local probes, compared by their normalised lines"
+      ],
+      "still_differs": "The block of the last test sits in another place.",
+      "suspected_cause": "the last test is written in another way",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 28.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Delegated process and current package lookups. Tried a local result, null guard, package predicate, switch and combined condition."
+      ],
+      "still_differs": "A package null guard fixes the shared success return, but the kind comparison uses a different register.",
+      "suspected_cause": "Reusing the package pointer for the kind appears to change allocation.",
+      "best_similarity": 84.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

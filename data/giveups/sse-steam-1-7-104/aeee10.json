@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaeee10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Blended translation and scale with a sign corrected quaternion and a refined reciprocal square root."
+      ],
+      "still_differs": "Compiled output differs in the sign test and rotation normalization.",
+      "suspected_cause": "The compiler may eliminate scalar temporaries and reuse the squared length.",
+      "best_similarity": 31.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

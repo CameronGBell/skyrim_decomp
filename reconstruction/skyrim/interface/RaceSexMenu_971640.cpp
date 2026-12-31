@@ -10,8 +10,8 @@
 // the third, so later blends take the short way round.
 void RaceSexMenu_971640::ResetCameraPoses()
 {
-    g_poseB_3258520.Place_9739b0(0.5f, 0.4f, -10.0f, -4.0f, 100.0f);
-    g_poseA_3258500.Place_9739b0(0.5f, 0.5f, -10.0f, -20.0f, 175.0f);
+    g_poseB_3258520.Place_9739b0(0.5f, 0.4f, -10.0f, -4.0f, g_poseBValue20bb800);
+    g_poseA_3258500.Place_9739b0(0.5f, 0.5f, -10.0f, -20.0f, g_poseAValue20bb7e8);
     if (g_poseC_3258560.rotation.Dot(g_poseB_3258520.rotation) >= 0.0f) {
         return;
     }

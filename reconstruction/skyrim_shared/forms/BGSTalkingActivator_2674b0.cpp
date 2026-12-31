@@ -1,21 +1,19 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, CrashLogger PDB names, RTTI).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2674b0 BGSTalkingActivator::ReadFromSaveGame_140212DC0
 // BGSLoadGameBuffer::ReadFormID: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR: EXE_RTTI
 // LoadGameBufferView, LookupByID, unk40: GUESS(low)
 // Adapted bodies: none
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+#include "../refs/TESObjectREFR_2e6f30.h"
 #include "BGSTalkingActivator_2674b0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 // Exact scoped name so the cast type descriptor binds to the target descriptor by name.
-class TESObjectREFR : public TESForm
-{
-};
 
 namespace ResearchLayouts
 {

@@ -25,7 +25,8 @@ public:
 class Queuebeb180
 {
 public:
-    void Functionbc8620(Entrybeb180* a_entry, std::int32_t a_order);
+    // noexcept: the compared exception data opens no unwind state around this call
+    void Functionbc8620(Entrybeb180* a_entry, std::int32_t a_order) noexcept;  // callee at 0xbc8620
 
     // queues an entry behind everything already counted
     void Enqueue(Entrybeb180* a_entry) { Functionbc8620(a_entry, count + 1); }

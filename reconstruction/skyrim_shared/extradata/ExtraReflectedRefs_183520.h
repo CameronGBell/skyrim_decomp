@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_b_f4.cpp:182
-// AddReference, GetHandle: GUESS(medium); the cited sibling uses these names in its class ExtraReflectorRefs, which has the same shape
+// AddReference, GetHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from its class ExtraReflectorRefs, which has the same shape
 // RefList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ExtraReflectedRefs: EXE_RTTI; the owner is taken from the neighbouring functions, one of which is in the virtual table of this class
 // ReflectedReference183520, Find, kNotFound, kReflectionMemoryContext, index, a_reference, a_handle, count, unk00: GUESS(low) STANDIN
@@ -48,3 +48,4 @@ public:
     BSTArray<Element18fc50, BSTArrayHeapAllocator> RefList;      // 10
 };
 static_assert(offsetof(ExtraReflectedRefs, RefList) == 0x10, "RefList offset");
+static_assert(sizeof(ExtraReflectedRefs) == 0x28, "ExtraReflectedRefs size");

@@ -4,12 +4,18 @@
 // Actor, TESObjectREFR, TESForm, ActorValueOwner: EXE_RTTI
 // Actor::HandleHealthDamage, Actor::Kill_impl2: CRASHLOGGER_PDB(59818@2026.10.24); only the names, the parameters follow the listing
 // TESObjectREFR::IsDead, ActorValueOwner::GetActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6cef50, kHealth6cc3d0, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, TESObjectREFR::unk90, BSHandleRefObject, BSHandleRefObject::refCount08, BSHandleRefObject::unk0C, ExtraDataList::head, ExtraDataList::presenceMask, ExtraDataList, ExtraDataList::unk10, ExtraDataList::writerThread, ExtraDataList::lockCount, Actor::unk98, Actor::actorValueOwner, SlotNN: GUESS(low)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor::Function6cef50, kHealth6cc3d0, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, TESObjectREFR::unk90, Actor::unk98, Actor::actorValueOwner, SlotNN: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "../skyrim_shared/extradata/ExtraDataList_2ff700.h"
+#include "../skyrim_shared/refs/BSHandleRefObject.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class ActorValueOwner
 {
@@ -64,53 +70,8 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm has a vtable and 0x18 bytes of data");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // 08
-    std::int32_t refCount08;
-    // 0C
-    std::uint32_t unk0C;
-};
-
-struct NiPoint3
-{
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
-
-struct OBJ_REFR
-{
-    // 00
-    void* objectReference;
-    // 08
-    NiPoint3 angle;
-    // 14
-    NiPoint3 location;
-    // 20
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "reference data size");
 
-struct ExtraDataList
-{
-    // 00
-    void* head;
-    // 08
-    void* presenceMask;
-    // 10
-    void* unk10;
-    // 18
-    std::uint32_t writerThread;
-    // 1C
-    std::uint32_t lockCount;
-};
 static_assert(0x20 == sizeof(ExtraDataList), "the list and its lock fill 0x20 bytes");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

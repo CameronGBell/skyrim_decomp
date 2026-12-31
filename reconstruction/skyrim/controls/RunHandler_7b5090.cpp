@@ -9,5 +9,5 @@
 bool RunHandler::CanProcess(InputEvent* event)
 {
     UserEvents* events = g_userEvents;
-    return event->QUserEvent()._data == events->run._data;
+    return event->QUserEvent().value == events->run.value;
 }

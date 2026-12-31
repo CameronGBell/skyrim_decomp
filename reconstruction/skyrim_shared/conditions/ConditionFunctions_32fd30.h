@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetIsUsedItemEquipType: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESForm, TESBoundObject, BGSEquipSlot, TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESBoundObject, BGSEquipSlot, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); vtable slot 0x32 (RE/T/TESForm.h)
 // TESObjectREFR::data, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 (RE/T/TESObjectREFR.h)
 // TESForm::Function1d7470: GUESS(low); CrashLogger gives this address only a placeholder name on TESForm; presumably returns the equip slot of the form
@@ -15,6 +16,7 @@
 #include <cstdint>
 
 #include "Script.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class BGSEquipSlot;
 
@@ -87,11 +89,6 @@ public:
 class BGSEquipSlot : public TESForm
 {
 public:
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
 };
 
 class TESObjectREFR : public TESForm

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15a7318",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read listing only; observed AVX/SSE/byte copy loops"
+      ],
+      "still_differs": "not attempted; shape excluded as SIMD memmove loop",
+      "suspected_cause": "memmove vectorized implementation",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x213f10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried explicit array insertion, a temporary allocator, and both shared array insertion helpers with a copied or indexed row."
+      ],
+      "still_differs": "398/607. The compiler hoists the row offset across iterations and changes the row copy and model type check.",
+      "suspected_cause": "Lifetime of the new row through the insert and the indexed use after loading the model.",
+      "best_similarity": 65.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

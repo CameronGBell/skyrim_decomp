@@ -1,38 +1,33 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxStaticTextCharacter::GetSubString: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::GFx::StaticTextSnapshotData::GetSubString
 // GFxStaticTextCharacter: STANDIN GUESS(low)
-// GFxStaticTextCharacter::GetSubString, GFxStaticTextString, GFxStaticTextData, unk00, unk0C, unk18, data: GUESS(low)
+// GFxStaticTextCharacter::GetText, GFxStaticTextDecodeUtf8, GFxStaticTextStringAppend, kHeapTypeMask, unk00, text, start, end, includeNewlines: GUESS(low)
+// GString: from GString.h, labelled there; its destructor is not declared there and is not reached here
 // Adapted bodies: none
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "GString.h"
 
-struct GFxStaticTextString {
-    std::uint8_t unk00[0x8];
-};
-
-struct GFxStaticTextData {
-    std::uint8_t unk00[0xC];
-    std::uint8_t data[1];
-};
-static_assert(offsetof(GFxStaticTextData, data) == 0xC, "data sits at 0xC");
-
-void GFxStaticTextStringInit(GFxStaticTextString* out);
-std::uint32_t GFxStaticTextDecodeUtf8(const std::uint8_t** cursor);
-void GFxStaticTextStringAppend(GFxStaticTextString* out, std::uint32_t codePoint);
+// Reads the next character and moves the cursor behind it; 0 at the end of the text.
+std::uint32_t GFxStaticTextDecodeUtf8(const char** cursor);
+void GFxStaticTextStringAppend(GString* out, std::uint32_t codePoint);
 
 class GFxStaticTextCharacter {
 public:
-    // Copies decoded characters from [start, end) into out, optionally preserving newlines.
-    GFxStaticTextString* GetSubString(
-        GFxStaticTextString* out,
-        std::size_t start,
-        std::size_t end,
-        bool includeNewlines);  // compared: 0xe095a0
+    // The two low bits of a string's pointer say which heap its text comes from.
+    static constexpr std::uintptr_t kHeapTypeMask = 3;
 
-    std::uint8_t unk00[0x18];
-    std::uintptr_t unk18;
+    GString GetSubString(std::size_t start, std::size_t end, bool includeNewlines) const;  // compared: 0xe095a0
+
+    const char* GetText() const
+    {
+        const std::uintptr_t tagged = reinterpret_cast<std::uintptr_t>(text.pData);
+        return reinterpret_cast<const GString::DataDesc*>(tagged & ~kHeapTypeMask)->data;
+    }
+
+    std::uint8_t unk00[0x18];  // 00
+    GString      text;         // 18
 };
-static_assert(offsetof(GFxStaticTextCharacter, unk18) == 0x18, "unk18 sits at 0x18");
+static_assert(offsetof(GFxStaticTextCharacter, text) == 0x18, "text sits at 0x18");

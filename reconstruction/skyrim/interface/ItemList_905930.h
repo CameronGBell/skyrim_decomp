@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; sibling source f4_decomp, only named by the origin check).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ItemList, ItemList::Update_Impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ItemList::Update_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown08, needsUpdate, g_allocContext_tls_0x768: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141390000_7_f4.cpp:1102 resembles AllocContextScope::AllocContextScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

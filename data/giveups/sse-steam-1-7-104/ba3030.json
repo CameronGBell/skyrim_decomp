@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba3030",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the rotation"
+      ],
+      "still_differs": "the draft shares steps between the two",
+      "suspected_cause": "the rotation method of the vector class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

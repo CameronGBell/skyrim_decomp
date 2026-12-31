@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; community declarations; list helper bodies read from the fnv_decomp sibling; through MemoryContextScope.h, a sibling source cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; community declarations; list helper bodies read from the fnv_decomp sibling; through MemoryContextScope.h, a sibling source cited for a resemblance only). The F4 sibling resemblance was identified by the origin check.
 // Code origin: adapted: the list template and the shape of the compared body follow the merged skyrim_shared/quest/TESQuestStage_3e1820.h and .cpp; layouts, callees and constants from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_2_f4.cpp:61 resembles BSSimpleList::Remove (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSSimpleList::RemoveHead with its step TakeOverNext, BSSimpleList::IsEmpty, BSSimpleList::Remove, BSSimpleList::~BSSimpleList and TESDataHandler::Function1bd7e0, from the merged TESQuestStage_3e1820 unit; the first two and the destructor follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; adapted; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:75 (~BSSimpleList; adapted; CC0-1.0)

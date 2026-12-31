@@ -7,6 +7,8 @@
 // 0x7f4e10 MissileProjectile::FinishLoadGame
 // 0x7f4d70 MissileProjectile::SaveGame
 #include "MissileProjectile.h"
+#include "../forms/BGSLoadFormBuffer_1e5770.h"
+#include "../forms/BGSSaveFormBuffer_1e5700.h"
 
 // RVA 0x7f4d40, 11 bytes, MissileProjectile::GetKillOnCollision.
 bool MissileProjectile::GetKillOnCollision()

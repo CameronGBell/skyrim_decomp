@@ -2,8 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the class follows the merged ImageSpaceShaderParam_152ae10.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x152aeb0 ImageSpaceShaderParam_152b590::~ImageSpaceShaderParam_152b590
 // 0x152b590 ImageSpaceShaderParam_152b590::`scalar deleting destructor'
 // CI hash: 0x152b590 ??_GImageSpaceShaderParam_152b590@@UEAAPEAXI@Z
+// CI hash: 0x152aeb0 ??1ImageSpaceShaderParam_152b590@@UEAA@XZ
 // Adapted bodies: none.
 #include "ImageSpaceShaderParam_152b590.h"
 

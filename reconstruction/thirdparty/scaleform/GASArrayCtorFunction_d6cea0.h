@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included header).
-// Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h; the named numbers follow thirdparty/scaleform/GASImeCtorFunction_dd3160.h and GASPointProto_daeb20.h of the open pull request 4577 at 5a0fb00bf7 (same contributor, CC0-1.0 and MIT). No Scaleform SDK source was used.
+// Code origin: written from the pinned image listing, except the bodies adapted as named below, on top of the merged thirdparty/scaleform/ScriptClassSetup.h; the named numbers follow thirdparty/scaleform/GASImeCtorFunction_dd3160.h and GASPointProto_daeb20.h of the open pull request 4577 at 5a0fb00bf7 (same contributor, CC0-1.0 and MIT). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASArrayCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASNumberCtorFunction, which the CrashLogger PDB names
 // GASArrayObject: GUESS(low) STANDIN; declared again because the merged views, such as thirdparty/scaleform/GFxValue_cf5820.h, build on other views of GASObject, which clash with ScriptClassSetup.h, and have neither a constructor nor the members after the element count
@@ -9,6 +9,7 @@
 // Adapted bodies: ElementListd6cea0::ElementListd6cea0, from the default constructor of GArrayDataBase in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:16 (MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "GString.h"

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcd03e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the new sound passed by value and by reference to the insert"
+      ],
+      "still_differs": "3 bytes and about 25 lines; the image keeps the new sound in a register and on the stack",
+      "suspected_cause": "unknown",
+      "best_similarity": 33.55,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

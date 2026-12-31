@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x310060",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "defined the array index search inline",
+        "hashed before the null test of the table",
+        "used a do while chain walk",
+        "used a remove helper on the mobile path only",
+        "made the grid lookup a world space member"
+      ],
+      "still_differs": "Two saved registers swap for this and the reference, and the mobile list address is taken before the search instead of before the call. The candidate is 459 bytes and the target is 457.",
+      "suspected_cause": "A register allocation tie and the point where an address is taken.",
+      "best_similarity": 84.46,
+      "similarity_basis": "similar bytes of the best align 386/457",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/310060.cpp"
+      }
+    }
+  ]
+}

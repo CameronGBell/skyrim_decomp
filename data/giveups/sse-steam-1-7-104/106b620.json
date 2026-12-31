@@ -34,6 +34,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The outer root guard helped. A named string and the direct conversion tied at 109 aligned bytes. A helper taking the string by value added a copy.",
+        "Borrowing the string did not improve the direct call. One bounded search exhausted its pool without a gain."
+      ],
+      "still_differs": "The candidate uses 119 bytes instead of 116. The lookup takes the address of the temporary again instead of using the construction result.",
+      "suspected_cause": "The form of the conversion at the virtual call may change how long the compiler keeps the result.",
+      "best_similarity": 93.97,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/106b620.cpp"
+      }
     }
   ]
 }

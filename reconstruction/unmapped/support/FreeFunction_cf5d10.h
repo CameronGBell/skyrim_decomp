@@ -1,35 +1,57 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// 0xcf5d10 Functioncf5d10
-// Adapted bodies: none
-// Functioncf5d10, Inner_cf5d10, Node_cf5d10, Resolved_cf5d10, KeyHolder_cf5d10, value_08, inner_08, node_98, key_00, Resolve_d37030: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// GFxMovieRoot, GFxCharacter, GFxASCharacter, GASObjectInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24); GFxValue::ObjectInterface::ResolveCharacter, with the parameters of the merged GFxValue_cf4dd0.h
+// ObjectInterface_cf5d10, Functioncf5d10, Holder_cf5d10, holder, value, character, object, unk00, unk08: GUESS(low) STANDIN; ObjectInterface_cf5d10 stands for GFxValue::ObjectInterface
+// movieRoot, a_payload, a_displayObject: GUESS(low); local field and parameter names
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Inner_cf5d10
+class GFxMovieRoot;
+
+// A small object that keeps a pointer for a script object.
+struct Holder_cf5d10
 {
-    std::uint8_t unk_00[0x08];
-    void* value_08;
+    std::uint64_t unk00;  // 00
+    void*         value;  // 08
 };
 
-struct Node_cf5d10
+// The part of a script object that is common to display characters and plain objects.
+class GASObjectInterface
 {
-    std::uint8_t unk_00[0x08];
-    Inner_cf5d10* inner_08;
+public:
+    virtual ~GASObjectInterface();  // 00
+
+    Holder_cf5d10* holder;  // 08
+};
+static_assert(offsetof(GASObjectInterface, holder) == 0x08, "GASObjectInterface::holder offset");
+
+// The part of a display character that comes before its object part.
+class GFxCharacter
+{
+public:
+    virtual ~GFxCharacter();  // 00
+
+    std::uint64_t unk08[0x12];  // 08
+};
+static_assert(sizeof(GFxCharacter) == 0x98, "the object part sits at 0x98");
+
+// A display character.
+class GFxASCharacter : public GFxCharacter, public GASObjectInterface
+{
 };
 
-struct Resolved_cf5d10
+class ObjectInterface_cf5d10
 {
-    std::uint8_t unk_00[0x98];
-    Node_cf5d10 node_98;
+public:
+    void* Functioncf5d10(void* a_payload, bool a_displayObject) const;  // compared: 0xcf5d10
+
+
+
+    GFxMovieRoot* movieRoot;  // 00
 };
 
-struct KeyHolder_cf5d10
-{
-    void* key_00;
-};
-
-Resolved_cf5d10* Resolve_d37030(Node_cf5d10* a_node, void* a_key);
-void* Functioncf5d10(const KeyHolder_cf5d10* a_holder, Node_cf5d10* a_node, bool a_resolve);
+GFxASCharacter* ResolveCharacter(void* a_payload, GFxMovieRoot* a_movieRoot);  // callee at 0xd37030

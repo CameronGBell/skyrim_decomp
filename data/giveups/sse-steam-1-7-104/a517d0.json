@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a named result local, which leaves 4 lines"
+      ],
+      "still_differs": "only the state of the returned object in the exception data; 17 lines in the kept draft",
+      "suspected_cause": "how the result is returned",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

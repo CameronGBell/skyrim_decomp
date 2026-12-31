@@ -7,21 +7,17 @@
 // BSTSmartPointer, BSTSmartPointer::_ptr, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references: from ActorMover_790a90.h, labelled there
 // Actor::Function6a51b0: STANDIN GUESS(low); the name bsscript/ConsoleFunctions_37b150.h gives it
 // Function790b40, MovementTarget790b40, MovementInterface790b40, Slot02, unk00, unk04, unk10, unk14, g_noPoint20ced88, g_maxFloat17ed6a8, g_unk3350900, a_name, a_interface, a_target, other: GUESS(low); guess: the target without a position clears what the movement interface holds
-// NiPoint3, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_5_f4.cpp:44 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct NiPoint3
 {

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac1920",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms: a 32-bit length gained a little, a 64-bit value taken out of the loop lost it"
+      ],
+      "still_differs": "the flag stays in its home slot and is read again in the loop; about 45% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the locals"
+      ],
+      "still_differs": "the target keeps the flag on the stack and the value in a register, the draft the other way round",
+      "suspected_cause": "the insert method of the set",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

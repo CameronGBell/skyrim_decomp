@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (binary-analysis; community declarations through the included header)
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectLAND: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Function2ac140: GUESS(low); provisional member name
@@ -15,7 +16,7 @@ bool TESObjectLAND::Function2ac140(unsigned char quadrant, float threshold)
     if (quadrant < 4) {
         for (unsigned short layer = 0; layer < 5; ++layer) {
             if (ReadWeight(quadrant, layer) < threshold) {
-                ClearWeight2ac140(quadrant, layer, data);
+                ClearWeight2ac140(quadrant, layer, loadedData);
                 Refresh();
                 changed = true;
             }

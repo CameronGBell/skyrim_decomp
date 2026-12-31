@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb1b6b0 hkbBlendingTransitionEffect::hkbBlendingTransitionEffect
 // CI hash: 0xb1b6b0 ??0hkbBlendingTransitionEffect@@QEAA@MGI@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbBlendingTransitionEffect_b1b6b0.h"
 
 // Builds the object from its arguments.

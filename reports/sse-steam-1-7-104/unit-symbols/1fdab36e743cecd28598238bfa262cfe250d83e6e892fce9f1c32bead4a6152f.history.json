@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1fdab36e743cecd28598238bfa262cfe250d83e6e892fce9f1c32bead4a6152f.json",
+  "versions": [
+    {
+      "sha256": "1fdab36e743cecd28598238bfa262cfe250d83e6e892fce9f1c32bead4a6152f",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3f800000",
+        "?CameraShake@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?ShakeCamera@@YAXMAEBVNiPoint3@@M@Z"
+      ]
+    }
+  ]
+}

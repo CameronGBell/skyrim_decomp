@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList: EXE_RTTI
@@ -8,6 +8,7 @@
 // unk00, head, lockWord, GetCached: GUESS(low)
 // ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_extraCacheGeneration1571c0, t_cacheGeneration_tls_0x10, t_cacheOwner_tls_0x18, t_cacheSlots_tls_0x20: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_6_o2.cpp:684 resembles PresenceBitfield::HasType (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

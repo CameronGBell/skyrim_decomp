@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x758480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "if (!a_shout) return true vs if (a_shout) wrapper",
+        "switch on spell type",
+        "inline helper around entry-point call and float local",
+        "reordering knownCount and allowedCount declarations",
+        "splitting final return condition"
+      ],
+      "still_differs": "Exact 387/387 bytes and all 106 instructions match in shape, but the float out-parameter and one saved register swap stack home slots and epilogue restore order.",
+      "suspected_cause": "Declaration order or helper boundary controlling home-slot assignment of the float out-parameter.",
+      "best_similarity": 90.7,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "implemented wrapper plus direct indexed shout loop",
+        "tested reference loop variable",
+        "tested unsigned loop index",
+        "tested early return form"
+      ],
+      "still_differs": "Full code size matched, but two target unwind entries had no candidate counterpart and the value and frame-pointer home slots were swapped",
+      "suspected_cause": "The source shape gives a different schedule and unwind layout around the shout-level loop.",
+      "best_similarity": 83.98,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

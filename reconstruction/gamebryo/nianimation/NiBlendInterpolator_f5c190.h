@@ -2,48 +2,15 @@
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB and CommonLibSSE-NG as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator, NiBlendInterpolator::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject, NiObject::IsEqual, NiInterpolator, NiInterpolator::IsEqual: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObject::Slot00 to NiObject::Slot1B, NiObject::unk08, NiInterpolator::unk10, InterpArrayItem, InterpArrayItem::IsEqual, InterpArrayItem::interpolator, InterpArrayItem::weight, InterpArrayItem::normalizedWeight, InterpArrayItem::priority, InterpArrayItem::easeSpinner, InterpArrayItem::unk18, NiBlendInterpolator::flags, NiBlendInterpolator::arraySize, NiBlendInterpolator::interpCount, NiBlendInterpolator::singleIdx, NiBlendInterpolator::highPriority, NiBlendInterpolator::nextHighPriority, NiBlendInterpolator::interpArray, NiBlendInterpolator::singleInterp, NiBlendInterpolator::weightThreshold, NiBlendInterpolator::singleTime, NiBlendInterpolator::unk38, a_object, a_other: GUESS(low)
+// NiObject::IsEqual, NiInterpolator, NiInterpolator::IsEqual: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiInterpolator::unk10, InterpArrayItem, InterpArrayItem::IsEqual, InterpArrayItem::interpolator, InterpArrayItem::weight, InterpArrayItem::normalizedWeight, InterpArrayItem::priority, InterpArrayItem::easeSpinner, InterpArrayItem::unk18, NiBlendInterpolator::flags, NiBlendInterpolator::arraySize, NiBlendInterpolator::interpCount, NiBlendInterpolator::singleIdx, NiBlendInterpolator::highPriority, NiBlendInterpolator::nextHighPriority, NiBlendInterpolator::interpArray, NiBlendInterpolator::singleInterp, NiBlendInterpolator::weightThreshold, NiBlendInterpolator::singleTime, NiBlendInterpolator::unk38, a_object, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiObject.h"
 
-class NiObject
-{
-public:
-    virtual void Slot00();                  // 00
-    virtual void Slot01();                  // 01
-    virtual void Slot02();                  // 02
-    virtual void Slot03();                  // 03
-    virtual void Slot04();                  // 04
-    virtual void Slot05();                  // 05
-    virtual void Slot06();                  // 06
-    virtual void Slot07();                  // 07
-    virtual void Slot08();                  // 08
-    virtual void Slot09();                  // 09
-    virtual void Slot0A();                  // 0A
-    virtual void Slot0B();                  // 0B
-    virtual void Slot0C();                  // 0C
-    virtual void Slot0D();                  // 0D
-    virtual void Slot0E();                  // 0E
-    virtual void Slot0F();                  // 0F
-    virtual void Slot10();                  // 10
-    virtual void Slot11();                  // 11
-    virtual void Slot12();                  // 12
-    virtual void Slot13();                  // 13
-    virtual void Slot14();                  // 14
-    virtual void Slot15();                  // 15
-    virtual void Slot16();                  // 16
-    virtual void Slot17();                  // 17
-    virtual void Slot18();                  // 18
-    virtual void Slot19();                  // 19
-    virtual void Slot1A();                  // 1A
-    virtual void Slot1B();                  // 1B
-    virtual bool IsEqual(NiObject* a_object);  // 1C (0xE0)
-
-    std::uint8_t unk08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiInterpolator : public NiObject

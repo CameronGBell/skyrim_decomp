@@ -7,8 +7,11 @@ body:
     attributes:
       value: >-
         A claim may cover one function, several classes or half-open RVA ranges. Claims lapse
-        after 24 hours without an issue update, comment or linked pull request. The older claim
-        wins an overlap. To release one member, edit the scope; close the issue to release all.
+        after 24 hours without an issue update, comment or linked pull request. From January 2,
+        2027 they lapse 24 hours after they are opened, nothing renews them, the same functions
+        cannot be claimed again by you for 24 hours after that, and one account holds at most
+        1,000 unmatched functions. The older claim wins an overlap. To release one member, edit
+        the scope; close the issue to release all.
         Paste only public metadata, never game files, bytes, listings or private paths.
   - type: textarea
     id: body

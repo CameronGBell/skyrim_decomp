@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17b8960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "vectors of two element types; plain structures; aligned wrappers"
+      ],
+      "still_differs": "how the freed pointers are set to zero, and an exception state; about 46% of the instructions",
+      "suspected_cause": "a destructor of a container type that is not known",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 // TESModel::unk24, TESModelTextureSwap::unk34: GUESS(low); the community header treats both as padding
 // ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType: STANDIN GUESS(low); the merged name for 0x17eed0, although it hands out the shared empty string
 // NonNullString27b620, value, a_text: STANDIN GUESS(low); a pooled string that swaps a null text for the empty string, kept apart from Unk20d030, whose constructor is a call in every user
+// TESModel::LoadSubrecord, a_file: GUESS(low); as the merged unit unmapped/support/TESModel_1eade0.cpp declares it
+// TESModelTextureSwap::LoadTextureSwaps, a_data, a_size, a_version: GUESS(low); as in skyrim_shared/forms/TESObjectBOOK_280760.h
 #pragma once
 
 #include "BGSMenuIcon_3230f0.h"
@@ -25,6 +27,8 @@ public:
     virtual const char* GetModel() const;                   // 04
     virtual void SetModel(const char* a_model);             // 05
     virtual TESModelTextureSwap* GetAsModelTextureSwap();   // 06
+
+    static void LoadSubrecord(TESModel* a_model, TESFile* a_file);  // callee at 0x1eade0
 
     BSFixedString model;        // 08
     void* textures;             // 10
@@ -46,6 +50,8 @@ public:
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     TESModelTextureSwap* GetAsModelTextureSwap() override;  // 06
+
+    static void LoadTextureSwaps(TESModelTextureSwap* a_model, void* a_data, std::uint32_t a_size, std::uint32_t a_version);  // callee at 0x1ecdc0
 
     AlternateTexture* alternateTextures;  // 28
     std::uint32_t numAlternateTextures;   // 30
@@ -95,6 +101,7 @@ class TESObjectANIO : public TESForm, public TESModelTextureSwap
 public:
     TESObjectANIO();  // compared: 0x27b620
     ~TESObjectANIO() override;
+    bool Load(TESFile* a_mod) override;  // 06, compared: 0x27b750
 
     BSFixedString formEditorID;           // 58
     NonNullString27b620 unloadEventName;  // 60

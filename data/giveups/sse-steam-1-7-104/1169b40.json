@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1169b40",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "two forms of the walk back through the menu stack under a spin lock"
+      ],
+      "still_differs": "a flag bit, and the priority is read without its sign; about 55% of the instructions",
+      "suspected_cause": "the type of the priority in the shared header",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an iterator with a copy constructor and a destructor",
+        "the priority without its sign"
+      ],
+      "still_differs": "the registers of the found pointer and of the menu; 461 against 463 bytes",
+      "suspected_cause": "the iterator of the menu stack",
+      "best_similarity": 80.56,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

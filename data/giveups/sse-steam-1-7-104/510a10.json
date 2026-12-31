@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x510a10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a request helper with the arguments as a temporary, which came closest",
+        "a helper by reference, shapes of the loop, one helper for each branch"
+      ],
+      "still_differs": "74 bytes too short; the image writes the state of the entry to the stack after each read, although nothing reads it from there",
+      "suspected_cause": "a volatile local or one whose address was taken",
+      "best_similarity": 54.34,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

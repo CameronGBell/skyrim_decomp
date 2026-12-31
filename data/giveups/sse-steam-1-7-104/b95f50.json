@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb95f50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared MOPP and box types, scale and origin locals, named hit flag, word and doubleword state arrays."
+      ],
+      "still_differs": "At matching size, three state stores and loading the command pointer are scheduled earlier.",
+      "suspected_cause": "Register pressure when building coarse bounds.",
+      "best_similarity": 95.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

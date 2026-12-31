@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6faa93f8bc3f61f8ebb85ffe3d8de2afc325a21c6e8db6b6f18d6756ab2c1cda.json",
+  "versions": [
+    {
+      "sha256": "6faa93f8bc3f61f8ebb85ffe3d8de2afc325a21c6e8db6b6f18d6756ab2c1cda",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SendRequest_12e0d30@@YA?AUProxy_12e0d30@@AEBUParams_12e0d30@@AEBVCallback_12e0d30@@@Z",
+        "?IsReady_12e0d30@@YA_NXZ",
+        "?FailRequest_12e0d30@@YA?AUProxy_12e0d30@@_K$$QEAUCallbackPtr_12e0d30@@@Z",
+        "?BuildRequest_13748a0@@YA?AV?$UniquePtr@VDownloadRequest_12ef760@@@bnet@@PEBXAEBUPayload_12e0d30@@AEBVCallback_12e0d30@@@Z",
+        "?kDefaultOption_12ef760@@3QEBXEB",
+        "?GetContext_12fc5f0@@YAPEAUOnlineContext@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?Callee1374ea0@@YAPEAUDownloadOperation_12ef760@@PEAX$$QEAV?$UniquePtr@VDownloadRequest_12ef760@@@bnet@@PEBX22AEBVCallbackQueues@@@Z",
+        "?ConditionalCallAt12eded0@@YAXPEAVOperation_1423a40@@@Z",
+        "?Function12fc810@@YAPEAUSettings_12fc810@@XZ",
+        "?Unk_0F@Settings_12fc810@@QEAAEXZ",
+        "?Start@OnlineClient@@QEAA?AUProxy_12e0d30@@$$QEAUScopedValB_12ef440@@@Z",
+        "??1CallbackPtr_12e0d30@@QEAA@XZ",
+        "??1?$UniquePtr@VDownloadRequest_12ef760@@@bnet@@QEAA@XZ",
+        "??1ScopedValB_12ef440@@QEAA@XZ"
+      ]
+    }
+  ]
+}

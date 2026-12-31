@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9a00a0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two forms, one with the two locals in a shared union"
+      ],
+      "still_differs": "the locals are in the home area of the caller, so the frame is smaller; about 35% of the instructions",
+      "suspected_cause": "layout of the locals",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -64,6 +64,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Integer zero, boolean false, null cell pointer and wide unsigned zero."
+      ],
+      "still_differs": "The target retains a frame that all four constant returns omit.",
+      "suspected_cause": "An inlined operation may have been eliminated after frame layout.",
+      "best_similarity": 27.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/2c1210-tesobjectcell-function2c1210.md"
+      }
     }
   ]
 }

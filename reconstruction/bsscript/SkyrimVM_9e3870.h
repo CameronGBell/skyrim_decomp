@@ -1,19 +1,29 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; 2013 map names; CrashLogger PDB names; sibling symbol-file names).
+// Source exposure: mixed (the pinned image, community declarations, RTTI, CrashLogger PDB names, the 2013 symbol map and sibling sources).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
-// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Adapted bodies: The AutoMemContext constructor and destructor come from gamebryo/nimain/AutoMemContext_9e3870.h. It credits the Fallout 3 sibling for both.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
-// SkyrimVM, impl, handlePolicy, queuedLOSEventChecks, currentLOSEventCheckIndex, TESForm::LookupFormById, GameScript::DetectionLOSToTarget, LOSEventArguments: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, impl, handlePolicy, queuedLOSEventChecks, currentLOSEventCheckIndex, GameScript::DetectionLOSToTarget, LOSEventArguments: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); BSTArray::MoveItems and their parameter lists
-// TESForm, Actor, TESObjectREFR, formType, FormType, VMHandle, FormID, BSFixedString, BSScript::IFunctionArguments, IVirtualMachine, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); LOSDataEvent and event fields
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IVirtualMachine and HandlePolicy virtual slot names
-// AutoMemContext: SYMBOLS(tesv-2013-map)
+// VMHandle, FormID, BSFixedString, BSScript::IFunctionArguments, IVirtualMachine, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); LOSDataEvent and event fields
 // ProcessQueuedLOSChecks, FreeLOSDataEvent, g_memoryContext_tls_0x768, kScriptMemoryContext, LOSEventArguments::Pack, ScriptEventName, ReportMissingEventName, viewer, target, vm, GetData, data, capacity, size: GUESS(low); LOSCheckPtr and its members, the members of AutoMemContext, BSTArray helper bodies
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c52520.cpp:61 resembles BSTArray::operator[] (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:181 resembles BSTArray::RemoveFast (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_f_f4_mbsscraparray-bstarray.cpp:237 resembles BSTArray::DestructItems (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// formType, FormType, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// AutoMemContext: SYMBOLS(tesv-2013-map); through gamebryo/nimain/AutoMemContext_9e3870.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../gamebryo/nimain/AutoMemContext_9e3870.h"
 
 using VMHandle= std::uint64_t;
 using FormID = std::uint32_t;
@@ -162,89 +172,6 @@ namespace BSScript
         virtual void SendEvent(VMHandle a_handle, const BSFixedString& a_event, LOSEventArguments* a_args) = 0; // 24
     };
 }
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-
-
-class TESObjectREFR;
-
-enum class FormType : std::uint8_t { ActorCharacter = 0x3E };
-
-class TESForm
-{
-public:
-    static TESForm* LookupFormById(FormID a_id);
-
-    virtual ~TESForm(); // 00
-    virtual void InitializeDataComponent(); // 01
-    virtual void ClearDataComponent(); // 02
-    virtual void CopyComponent(const void* a_source); // 03
-    virtual void InitializeData(); // 04
-    virtual void ClearData(); // 05
-    virtual void Load(); // 06
-    virtual void LoadPartial(); // 07
-    virtual void LoadEdit(); // 08
-    virtual void CreateDuplicateForm(); // 09
-    virtual void AddChange(); // 0A
-    virtual void RemoveChange(); // 0B
-    virtual void FindInFileFast(); // 0C
-    virtual void CheckSaveGame(); // 0D
-    virtual void SaveGame(); // 0E
-    virtual void LoadGame(); // 0F
-    virtual void InitLoadGame(); // 10
-    virtual void FinishLoadGame(); // 11
-    virtual void Revert(); // 12
-    virtual void InitItemImpl(); // 13
-    virtual void GetDescriptionOwnerFile(); // 14
-    virtual void GetSavedFormType(); // 15
-    virtual void GetFormDetailedString(); // 16
-    virtual void GetKnown(); // 17
-    virtual void GetRandomAnim(); // 18
-    virtual void GetPlayable(); // 19
-    virtual void IsHeadingMarker(); // 1A
-    virtual void GetDangerous(); // 1B
-    virtual void QHasCurrents(); // 1C
-    virtual void GetObstacle(); // 1D
-    virtual void QIsLODLandObject(); // 1E
-    virtual void GetOnLocalMap(); // 1F
-    virtual void GetMustUpdate(); // 20
-    virtual void SetOnLocalMap(); // 21
-    virtual void GetIgnoredBySandbox(); // 22
-    virtual void SetDelete(); // 23
-    virtual void SetAltered(); // 24
-    virtual void SaveObjectBound(); // 25
-    virtual void LoadObjectBound(); // 26
-    virtual void IsBoundObject(); // 27
-    virtual void IsObject(); // 28
-    virtual void IsMagicItem(); // 29
-    virtual void IsWater(); // 2A
-    virtual void AsReference1(); // 2B
-    virtual const TESObjectREFR* AsReference2() const; // 2C
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint16_t unk18;  // 18
-    FormType formType;       // 1A
-};
-
-class Actor : public TESForm {};
 
 namespace GameScript
 {

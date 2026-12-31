@@ -4,13 +4,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // impl, TESHitEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, target, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, argument fields, ScriptEventName, ReportMissingEventName: GUESS(low)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, target, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, argument fields, ScriptEventName, ReportMissingEventName: GUESS(low)
 // HitArguments: EXE_RTTI
 // SendAndRelayEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 enum class BSEventNotifyControl : std::uint32_t { kContinue };
 
@@ -34,16 +36,6 @@ public:
 struct TESHitEvent
 {
     TESObjectREFR* target;  // 000
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
 };
 
 void ReportMissingEventName();

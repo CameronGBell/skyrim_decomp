@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; the pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to
@@ -8,19 +8,20 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ExtraPatrolRefInUseData, user: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESObjectREFR, BSHandleRefObject, NiPointer, formFlags, formID, formType, refCount, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESObjectREFR, NiPointer, formFlags, formID, formType, refCount, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsDead, GetObjectReference: CRASHLOGGER_PDB(59818@2026.10.24); vtable entry names at byte offsets 0x4c8 and 0x160
 // actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the word at 0xc8 whose bits 21-24 hold the life state
 // ExtraPatrolRefInUseData: GUESS(low); placeholders that keep GetObjectReference and IsDead at their vtable slots; Unk_01..Unk_2C, Unk_2D..Unk_98
 // GetFormID: GUESS(low); inline accessor for formID, added so the compared read materialises in a register as the listing shows
 // a_form, a_ptr, a_notEssential, kRefCountMask: GUESS(low); parameter names and the handle bits of the count
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include <intrin.h>
 
 #include "skyrim_shared/extradata/BSExtraData.h"
+#include "../refs/BSHandleRefObject.h"
 
 class TESForm;
 
@@ -111,30 +112,6 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 constexpr long kRefCountMask = 0x3FF;
 
-// BSHandleRefObject: stand-in for the reference-count subobject at 0x20 of a TESObjectREFR.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        // the count is shared between threads, so it changes atomically
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the low bits of the count are handle references, not object references
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;  // 08
-    long pad0C;              // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x8, "refCount offset");
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 

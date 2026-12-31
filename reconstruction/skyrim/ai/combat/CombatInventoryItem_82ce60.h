@@ -39,13 +39,14 @@ SOFTWARE.
 
 */
 #include <cstdint>
-// NiRefObject, NiRefObject::DeleteThis, CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "../../../declarations/NiRefObject.h"
+#include "Setting.h"
+// CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // CombatInventoryItem, CombatInventoryItem::GetMinRange, CombatInventoryItem::GetMaxRange, CombatInventoryItem::GetOptimalRange, CombatInventoryItem::GetEquipRange, CombatInventoryItem::GetType, CombatInventoryItem::GetEquipType, CombatInventoryItem::GetCategory, CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, CombatInventoryItem::CheckShouldEquip, CombatInventoryItem::GetResource, CombatInventoryItem::Equip, CombatInventoryItem::Unequip, CombatInventoryItem::IsValid, CombatInventoryItem::GetDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// Setting, Setting::data, Setting::name, Setting::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); through skyrim/ai/combat/Setting.h
 // CombatInventoryItem::Function82ce60, combatSettings: GUESS(low) STANDIN
-// Setting: GUESS(low) STANDIN
 class BGSSaveGameBuffer; class BGSLoadGameBuffer; class CombatController; class TESForm; class BGSEquipSlot; class CombatInventoryItemResource;
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile std::uint32_t _refCount; std::uint32_t _pad0C; };
 class CombatObject : public NiRefObject { public: ~CombatObject() override; virtual std::uint32_t GetObjectType() = 0; virtual void SaveGame(BGSSaveGameBuffer*); virtual void LoadGame(BGSLoadGameBuffer*); };
 class CombatInventoryItemSlot { public: BGSEquipSlot* equipSlot; std::uint32_t slot; };
 class CombatInventoryItem : public CombatObject {
@@ -65,11 +66,9 @@ public:
     TESForm* item; float itemScore; std::uint32_t unk1C; CombatInventoryItemSlot itemSlot;
 };
 struct Color { std::uint8_t red, green, blue, alpha; };
-class Setting { public: union Data { bool b; float f; std::int32_t i; Color r; char* s; std::uint32_t u; }; virtual ~Setting(); virtual bool Unk_01(); Data data; char* name; };
 extern Setting* combatSettings[];
 
-// NiRefObject::_refCount, NiRefObject::_pad0C, CombatInventoryItemSlot, CombatInventoryItemSlot::equipSlot, CombatInventoryItemSlot::slot, CombatInventoryItem::item, CombatInventoryItem::itemScore, CombatInventoryItem::unk1C, CombatInventoryItem::itemSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// Color, Color::red, Color::green, Color::blue, Color::alpha, Setting::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// CombatInventoryItemSlot, CombatInventoryItemSlot::equipSlot, CombatInventoryItemSlot::slot, CombatInventoryItem::item, CombatInventoryItem::itemScore, CombatInventoryItem::unk1C, CombatInventoryItem::itemSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// Color, Color::red, Color::green, Color::blue, Color::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BGSSaveGameBuffer, BGSLoadGameBuffer, CombatController, TESForm, BGSEquipSlot, CombatInventoryItemResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // CombatInventoryItem::TYPE, CombatInventoryItem::CATEGORY, CombatInventoryItem::TYPE::kNone, CombatInventoryItem::TYPE::kMelee, CombatInventoryItem::TYPE::kRanged, CombatInventoryItem::TYPE::kShield, CombatInventoryItem::TYPE::kOneHandedBlock, CombatInventoryItem::TYPE::kMagic, CombatInventoryItem::TYPE::kShout, CombatInventoryItem::TYPE::kStaff, CombatInventoryItem::TYPE::kPotion, CombatInventoryItem::TYPE::kScroll, CombatInventoryItem::TYPE::kTorch, CombatInventoryItem::CATEGORY::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// Setting::Data::b, Setting::Data::f, Setting::Data::i, Setting::Data::r, Setting::Data::s, Setting::Data::u: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

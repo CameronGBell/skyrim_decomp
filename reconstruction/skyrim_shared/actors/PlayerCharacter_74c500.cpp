@@ -10,7 +10,7 @@
 // above the flag store, while the listing keeps the flag store first.
 void PlayerCharacter::SetIsAMurderer()
 {
-    std::uint32_t& counter = unk968;
-    unkB10 = 1;
+    std::uint32_t& counter = crimeCounts[4];
+    murder = 1;
     ++counter;
 }

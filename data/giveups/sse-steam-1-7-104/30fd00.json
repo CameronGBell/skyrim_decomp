@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/30fd00/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 forms: key class by value, position helpers, while and do-while loops"
+      ],
+      "still_differs": "the map is held in another register for the first search, and the frame is 8 bytes larger in the target; about 16% of the instructions",
+      "suspected_cause": "iterator of the map",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

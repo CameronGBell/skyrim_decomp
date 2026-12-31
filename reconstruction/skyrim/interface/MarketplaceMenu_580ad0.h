@@ -2,21 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MarketplaceMenu, MarketplaceMenu::InputHandler: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the installed table names the class and its bases
-// MenuEventHandler, BSIntrusiveRefCounted, _refCount, registered, unk0D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIntrusiveRefCounted::BSIntrusiveRefCounted, menu, unk18, entries, a_menu: GUESS(low); entries as in the merged unmapped/support/MarketplaceMenu_582370.h
+// MenuEventHandler, registered, unk0D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
+// menu, unk18, entries, a_menu: GUESS(low); entries as in the merged unmapped/support/MarketplaceMenu_582370.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <vector>
-
-struct BSIntrusiveRefCounted
-{
-    // Starts without a reference.
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
-    std::uint32_t _refCount;  // 00
-};
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 
 // Reduced to its destructor and flags. The merged CursorMenu_92a280.h has the two flags as one unknown word.
 class MenuEventHandler : public BSIntrusiveRefCounted

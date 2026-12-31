@@ -9,17 +9,17 @@ void PlayerCharacter::Function755640(bool a_wanted)
 {
     std::uint8_t bit;
     if (a_wanted) {
-        if (unkBEB & 4) {
+        if (playerFlags.viewFlags & 4) {
             return;
         }
         bit = 4;
     } else {
-        if (unkBEB & 8) {
+        if (playerFlags.viewFlags & 8) {
             return;
         }
         bit = 8;
     }
-    unkBEB |= bit;
+    playerFlags.viewFlags |= bit;
     ShowNotification(GetCannotCastString(5), nullptr, true);
     Function987240(0x102);
 }

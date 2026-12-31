@@ -2,15 +2,15 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1256c80 Function1256c80
+// CI hash: 0x1256c80 ?Function1256c80@@YA_NPEBUObj_1256c80@@PEBD@Z
 // Adapted bodies: none
 #include "FreeFunction_1256c80.h"
 
-// Forwards sub48 to Function12b83c0 when non-null, or returns true otherwise.
-bool Function1256c80(const Obj_1256c80* a_obj)
+// Guess: says if a name is in the object's list; without a list every name is.
+bool Function1256c80(const Obj_1256c80* a_obj, const char* a_name)
 {
-    void* sub = a_obj->sub48;
-    if (sub) {
-        return Function12b83c0(sub);
+    if (a_obj->names) {
+        return a_obj->names->Contains12b83c0(a_name);
     }
     return true;
 }

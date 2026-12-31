@@ -2,18 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::GetHeading_1405D0740: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::angle, Actor::race, RaceData::flags, NiPoint3: GUESS(low)
+// Actor::angle, Actor::race, RaceData::flags: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct RaceData
 {

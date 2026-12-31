@@ -8,6 +8,7 @@
 // 0x51ada0 BGSQueuedTerrainInitialLoad::Function51ada0
 // 0x51c750 BGSQueuedTerrainInitialLoad::Slot5
 // 0x51c570 BGSQueuedTerrainInitialLoad::Function51c570
+// 0x51c670 BGSQueuedTerrainInitialLoad::Func3_1404B8340
 #include "BGSQueuedTerrainInitialLoad.h"
 // Unknown5111E0: GUESS(low); callee at 0x5111e0, declared only, given the node's field 0x28.
 void Unknown5111E0(void* a_value);
@@ -50,4 +51,21 @@ void BGSQueuedTerrainInitialLoad::Function51c570()
         target = nullptr;
         ReleaseQueuedTerrain(prev);
     }
+}
+
+bool BGSQueuedTerrainInitialLoad::Func3_1404B8340()
+{
+    bool ready = true;
+    if (TestBit(unknown08->unknown38->flags, 2)) {
+        ready = false;
+    } else {
+        for (unsigned i = 0; i < 4; ++i) {
+            QueuedLoadSlot* slot = GetQueuedLoadSlot(unknown08, i);
+            if (slot != nullptr && !TestBit(slot->flags, 1)) {
+                ready = false;
+                break;
+            }
+        }
+    }
+    return ready;
 }

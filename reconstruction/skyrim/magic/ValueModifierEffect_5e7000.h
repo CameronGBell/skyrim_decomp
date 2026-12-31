@@ -1,18 +1,20 @@
-// Source exposure: mixed
+// Source exposure: mixed (sibling sources and community declarations)
 // Origin: authorized sibling and community declarations
 // ValueModifierEffect::IsCausingHealthDamage: SIBLING(fo4-private@1b765c70, author-permission); adapted using target evidence
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/ValueModifierEffect.cpp:71
 // ActiveEffect, ValueModifierEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); adapted from include/RE/A/ActiveEffect.h and include/RE/V/ValueModifierEffect.h, include/RE/A/ActorValues.h, include/RE/A/ActiveEffectReferenceEffectController.h, include/RE/B/BSSoundHandle.h
 // names: GUESS(low); signatures remain provisional
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 #include <cstdint>
-class Actor; class MagicTarget; class TESObjectREFR; class NiPoint3; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class BSFixedString; class NiNode;
+#include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+class Actor; class MagicTarget; class TESObjectREFR; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class BSFixedString; class NiNode;
 class ActiveEffect;
-struct NiPoint3 { float x, y, z; };
 class ReferenceEffectController { public: virtual ~ReferenceEffectController(); };
 struct ActiveEffectReferenceEffectController : ReferenceEffectController { ActiveEffect* effect; std::uint32_t target; NiPoint3 windPoint; };
-struct BSSoundHandle { std::uint32_t soundID; bool assumeSuccess; std::uint32_t state; };
 class EffectSetting; class Effect; class MagicItem; class TESBoundObject; class ReferenceEffect;
 class ActiveEffect {
 public:

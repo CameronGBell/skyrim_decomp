@@ -2,23 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, ActorValueInfo, ActorValueOwner, IVirtualMachine: EXE_RTTI
-// ActorValueList, ActorValueList::unk00, ActorValueList::actorValues, ActorValueInfo::flags, ActorValueOwner::ModActorValue, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueList, ActorValueList::unk00, ActorValueList::actorValues, ActorValueInfo::flags, ActorValueOwner::ModActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Functiona01320, Actor::actorValueOwner, Actor::unk00, ActorValueInfo::unk00, ActorValueOwner::Slot01 to ActorValueOwner::Slot05, Function443320, Functiona0e650, TestFlagBit, g_actorValueList, kActorValueNotFound, kText19952c0, kText19952d0: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 namespace BSScript
 {
     class IVirtualMachine;
 }
-
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 class ActorValueInfo
 {

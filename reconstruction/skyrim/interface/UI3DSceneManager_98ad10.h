@@ -4,6 +4,7 @@
 // UI3DSceneManager_98ad10, UI3DSceneManager_98ad10::ActivateLightScheme, UI3DSceneManager_98ad10::PrepareLightScheme_98be80, unk00, a_scheme, menuObject: STANDIN GUESS(low); a partial view of the manager
 // UI3DSceneManager, MenuLight, menuObjects, menuLights, currentLightScheme, lightSchemes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first name is the class name there, which spells the fourth member currentlightScheme
 // MenuObject_98ad10, MenuObject_98ad10::unk00, MenuObject_98ad10::offset, Offset_98ad10, Offset_98ad10::x, Offset_98ad10::y, Offset_98ad10::z, g_unk_331c458: STANDIN GUESS(low)
+// CreateMenuLights: GUESS(low)
 // BSTArray, BSTArray::Add, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h, labelled there
 #pragma once
 
@@ -32,6 +33,7 @@ static_assert(offsetof(MenuObject_98ad10, offset) == 0x6C, "MenuObject_98ad10::o
 
 struct UI3DSceneManager_98ad10
 {
+    void CreateMenuLights();                                // compared: 0x98b520
     void ActivateLightScheme(std::int32_t a_scheme);        // compared: 0x98ad10
     void PrepareLightScheme_98be80(std::int32_t a_scheme);  // callee: 0x98be80
 

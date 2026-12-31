@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb1dd30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "loop spellings, five spellings of the copy construction, declaration and statement order"
+      ],
+      "still_differs": "The form of the copy of the flag bytes, then the order of operands in the copy of the delayed transitions",
+      "suspected_cause": "The same copy of plain bytes as in 0xb1e0b0",
+      "best_similarity": 91.2,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

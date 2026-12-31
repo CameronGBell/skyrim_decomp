@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1ddaf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "3 forms: the flag as a named local, room added first and stored by index"
+      ],
+      "still_differs": "registers of the object and the buffer, a second copy of the memory context, the flag test; about 46% of the instructions",
+      "suspected_cause": "form of the memory context holder",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

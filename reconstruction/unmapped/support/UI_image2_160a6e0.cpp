@@ -1,36 +1,30 @@
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
-// UI_image2, UI_image2::UI_image2: CRASHLOGGER_PDB(59818@2026.10.24)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x160a6e0 UI_image2::UI_image2
+// Adapted bodies: none
 #include "UI_image2_160a6e0.h"
 
-// Constructs a UI_image2 widget with default layout bounds, UV rectangles, ranges, and tint color.
-UI_image2::UI_image2() :
-    UIImageElementBase(),
-    insetBottom88(0.1f),
-    uvRect8C(0.0f)
+// Starts without a texture: all of the texture, in white, over the whole screen.
+UI_image2::UI_image2()
 {
-    widgetType = 6;
-    textureB0 = nullptr;
-    visible58 = true;
-    enabled59 = false;
-    uvRect5C.x = 0.0f;
-    uvRect5C.y = 0.0f;
-    uvRect5C.w = 1.0f;
-    uvRect5C.h = 1.0f;
-    marginBottom78 = 0.1f;
-    marginRight74 = 100.0f;
-    marginTop70 = 0.1f;
-    marginLeft6C = 100.0f;
-    insetRight84 = 100.0f;
-    insetTop80 = 0.1f;
-    insetLeft7C = 100.0f;
-    tintColor9C.r = 1.0f;
-    tintColor9C.g = 1.0f;
-    tintColor9C.b = 1.0f;
-    tintColor9C.a = 1.0f;
-    uvRect8C.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    kind = kImageKind;
+    texture = nullptr;
+    drawn = true;
+    unk59 = false;
+    unk5C.Set(0.0f, 0.0f, 1.0f, 1.0f);
+    corners[1].y = 0.1f;
+    corners[1].x = 100.0f;
+    corners[0].y = 0.1f;
+    corners[0].x = 100.0f;
+    corners[3].y = 0.1f;
+    corners[3].x = 100.0f;
+    corners[2].y = 0.1f;
+    corners[2].x = 100.0f;
+    colour.red = 1.0f;
+    colour.green = 1.0f;
+    colour.blue = 1.0f;
+    colour.alpha = 1.0f;
+    textureBounds.Set(0.0f, 0.0f, 1.0f, 1.0f);
 }

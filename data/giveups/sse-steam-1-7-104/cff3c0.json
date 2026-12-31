@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcff3c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the rounding of the size without the test of its result"
+      ],
+      "still_differs": "agrees only with a test of the rounded size that can never decide anything",
+      "suspected_cause": "the public Oculus source has the same line in StringBuffer::SetGrowSize (OVR_String.cpp)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

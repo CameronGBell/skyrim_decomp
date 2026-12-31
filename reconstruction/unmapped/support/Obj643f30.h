@@ -1,10 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj643f30, Function643f30: GUESS(low) STANDIN; original owner is unknown
+// Obj643f30, DoNothing: GUESS(low) STANDIN; original owner is unknown
 #pragma once
 class Obj643f30
 {
 public:
-    void Function643f30();
+    void DoNothing();
 };

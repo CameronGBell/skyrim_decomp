@@ -18,7 +18,7 @@ float WeaponEnchantmentController::GetParticleAttachExtent()
     if (process)
     {
         InventoryEntryData* weaponEntry = process->GetCurrentWeapon(source == 0);
-        if (weaponEntry && weaponEntry->object && weaponEntry->object->formType == 0x29)
+        if (weaponEntry && weaponEntry->object && weaponEntry->object->formType == FormType::Weapon)
         {
             NiAVObject* attachRoot = GetAttachRoot();
             if (attachRoot)

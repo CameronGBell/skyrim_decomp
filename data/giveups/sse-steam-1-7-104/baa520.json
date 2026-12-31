@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbaa520",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared agent dispatcher, explicit status cases, grouped header kinds, pointer and index forms, common child walk."
+      ],
+      "still_differs": "The first dispatch covers a different range and fewer output writes survive optimization.",
+      "suspected_cause": "Shared return blocks and redundant output elimination.",
+      "best_similarity": 17.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

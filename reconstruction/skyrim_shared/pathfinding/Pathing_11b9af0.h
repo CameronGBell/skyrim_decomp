@@ -2,15 +2,14 @@
 // Code origin: drafted from the pinned image listing, except the types of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSFastNavmeshTriHandle::operator= is that of the sibling source below; the included headers name their own
+// Adapted bodies: none here. The included headers name their own
 // FindClosestOpenEdgeFunctor, FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor: EXE_RTTI; in an unnamed namespace in the image
-// BSFastNavmeshTriHandle, BSFastNavmeshTriHandle::operator=, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFastNavmeshTriHandle, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFastNavmeshEdgeHandle: EXE_RTTI; the name only, its layout is that of the sibling source below
 // navMesh, triangle, edge, BSNavmeshEdgeLocation::location, bestEdge: GUESS(low); after the sibling's names, in the spelling of this file
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:35 (these types and the member names of the functor)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (found by the origin check; not opened for this file; CC0-1.0)
 // TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
-// visitor, found, a_rhs, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
+// BSNavmeshEdgeLocation::operator=, other, visitor, found, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -22,14 +21,6 @@
 // A triangle of a navmesh; the gap after its number is only padding.
 struct BSFastNavmeshTriHandle
 {
-    // Copies member by member.
-    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& a_rhs)
-    {
-        navMesh = a_rhs.navMesh;
-        triangle = a_rhs.triangle;
-        return *this;
-    }
-
     BSNavmesh*    navMesh;   // 00
     std::uint16_t triangle;  // 08
 };
@@ -46,6 +37,15 @@ static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "BSFastNavmeshEdgeHandle 
 // A point on an edge.
 struct BSNavmeshEdgeLocation
 {
+    BSNavmeshEdgeLocation& operator=(const BSNavmeshEdgeLocation& other)
+    {
+        edge.triangle.navMesh = other.edge.triangle.navMesh;
+        edge.triangle.triangle = other.edge.triangle.triangle;
+        edge.edge = other.edge.edge;
+        location = other.location;
+        return *this;
+    }
+
     BSFastNavmeshEdgeHandle edge;      // 00
     NiPoint3                location;  // 18
 };

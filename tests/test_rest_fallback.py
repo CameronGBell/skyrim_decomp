@@ -180,10 +180,12 @@ class ClaimActivityTests(unittest.TestCase):
         link = dict(__typename='CrossReferencedEvent', createdAt=LATER)
         self.assertEqual(self.activity([dict(link, source=dict(__typename='Issue'))]), WHEN)
         self.assertEqual(self.activity([dict(__typename='IssueComment', body='on it', createdAt=LATER,
-                                             updatedAt=LATER)]), LATER)
+                                             updatedAt=LATER, author=user())]), LATER)
         source = dict(__typename='PullRequest', number=2, state='CLOSED', body='', updatedAt='2026-01-09T00:00:00Z',
                       author=user())
-        self.assertEqual(self.activity([dict(link, source=source)]), '2026-01-09T00:00:00Z')
+        self.assertEqual(self.activity([dict(link, source=source)]), WHEN)
+        merged = dict(source, mergedAt='2026-01-07T00:00:00Z')
+        self.assertEqual(self.activity([dict(link, source=merged)]), '2026-01-07T00:00:00Z')
         held = self.activity([dict(link, source=dict(source, state='OPEN', body='Claim: #1'))])
         self.assertGreater(held, '2026-01-09T00:00:00Z', 'the claim of an open PR counts as active now')
 
@@ -256,7 +258,7 @@ class ContributorToolTests(unittest.TestCase):
             text = argv[3]
             if 'timelineItems' in text:
                 number = next(int(a.split('=')[1]) for a in argv if a.startswith('number='))
-                comment = dict(__typename='IssueComment', body='', createdAt=LATER, updatedAt=LATER)
+                comment = dict(__typename='IssueComment', body='', createdAt=LATER, updatedAt=LATER, author=user())
                 value = dict(it=dict(timelineItems=page([None, comment] if number == 2 else [])))
             else:
                 value = dict(issues=page(nodes)) if ' issues(' in text else dict(pullRequests=page([]))

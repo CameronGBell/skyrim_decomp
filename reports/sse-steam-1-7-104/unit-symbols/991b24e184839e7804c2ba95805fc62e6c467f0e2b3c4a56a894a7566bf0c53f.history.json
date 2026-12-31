@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/991b24e184839e7804c2ba95805fc62e6c467f0e2b3c4a56a894a7566bf0c53f.json",
+  "versions": [
+    {
+      "sha256": "991b24e184839e7804c2ba95805fc62e6c467f0e2b3c4a56a894a7566bf0c53f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function76a7a0@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_activateChoices3244cd8@@3V?$BSTArray@PEAVBGSEntryPointFunctionDataActivateChoice@@VBSTArrayHeapAllocator@@@@A",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?HandleEntryPoint38cff0@@YAXIPEAVPlayerCharacter@@PEAVTESObjectREFR@@PEAV?$BSTArray@PEAVBGSEntryPointFunctionDataActivateChoice@@VBSTArrayHeapAllocator@@@@1PEAM@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?data@BSFixedString@@QEBAPEBDXZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "?g_activateText20aed68@@3PEBDEB",
+        "??_C@_00CNPNBAHC@@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_choiceTitle20af7e8@@3PEBDEB",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7ActivateChoiceMenuCallbackFunctor@@6B@",
+        "?MessageBoxMenu_Create@@YAXAEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@AEBV?$BSTSmartPointer@VIMessageBoxCallback@@UBSTSmartPointerIntrusiveRefCount@@@@IIIPEBV?$BSTArray@VLabel76a7a0@@VBSTArrayHeapAllocator@@@@@Z",
+        "??1Label76a7a0@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1ButtonTexts76a7a0@@QEAA@XZ",
+        "??1Text76a7a0@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VIMessageBoxCallback@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,28 +1,20 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the members and the NiPoint3 constructor follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNavmeshGrid, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshGrid: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData, x: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshGrid::BSNavmeshGrid: GUESS(low); the constructor, seen from the values it stores
 // BSNavmeshGridCell: GUESS(low); named after the merged BSNavmesh.h
-// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::NiPoint3 (include/RE/N/NiPoint3.h:13, MIT)
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct BSNavmeshGridCell;
 
-class NiPoint3
-{
-public:
-    // Starts at the origin, like the constructor in CommonLibSSE-NG.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // Declared again: the merged BSNavmesh.h names only two of the members, BSNavmesh_11e22c0.h stops before the last one, and

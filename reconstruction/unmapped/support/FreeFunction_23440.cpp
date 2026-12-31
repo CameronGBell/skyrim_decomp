@@ -4,10 +4,11 @@
 // 0x23440 Function23440
 // Adapted bodies: none
 #include "FreeFunction_23440.h"
+#include <new>
 
-// Installs g_vtable23440 into g_instance23440 and registers Helper174dc40 via Helper15a7930.
+// Construct the global instance and register its exit handler.
 void Function23440()
 {
-    g_instance23440 = &g_vtable23440;
+    new (&g_instance23440) Singleton23440;
     Helper15a7930(&Helper174dc40);
 }

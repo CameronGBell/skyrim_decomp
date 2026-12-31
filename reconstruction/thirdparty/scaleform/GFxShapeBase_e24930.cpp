@@ -10,5 +10,6 @@
 GFxShapeBase::GFxShapeBase() : refCount(1), unk20(0), unk28(0), unk30(0)
 {
     edgeBounds.Clear();
-    unk38 = 0;
+    flags = 0;
+    unk39 = 0;
 }

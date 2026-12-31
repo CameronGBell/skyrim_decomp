@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; a name from the public Fallout 4 sibling decompilation; permitted sibling game code, through the included headers; the pinned image listing).
 // Code origin: written from the pinned image listing; the table walk is that of skyrim_shared/world/CellReferenceTable_2ceac0.h, which is included, and the lock follows the merged header bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLock::Unlock from reconstruction/bscore/BSSpinLock.h, adapted there from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); through CellReferenceTable_2ceac0.h, the bodies named there
@@ -11,6 +11,7 @@
 // GetCurrentThreadId: OBSERVED; the kernel32 import
 // g_actor31df300: GUESS(low); declared as most merged units do; presumably the player
 // AutoMemContext, CellReferenceTable, TESObjectREFR, NiPointer, BSContainer::ForEachResult: from bscore/AutoMemContext.h and CellReferenceTable_2ceac0.h, labelled there
+// TESObjectCELL::GetDestructibleObjectList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -133,6 +134,8 @@ class TESObjectCELL
 public:
     void Function2bfb10();  // compared: 0x2bfb10
     void Function2c8400();  // compared: 0x2c8400
+
+    BSSimpleList<TESObjectREFR*>* GetDestructibleObjectList();  // compared: 0x2c1100
 
     std::uint8_t       unk000[0x90];  // 000
     CellReferenceTable references;    // 090

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101b9e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "eight forms: the conversion written out, as a helper, as a member and as a lambda, and a 32-bit loop index"
+      ],
+      "still_differs": "the frame is larger by 0x10 bytes, and the place of the second argument; about 12% of the instructions",
+      "suspected_cause": "a hidden temporary",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

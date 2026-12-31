@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x72dbf0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the Fallout 4 text with fast float: every instruction and every state of the unwind map agree",
+        "about fifteen rounds of natural forms: early returns, breaks, arguments by value, helpers, scopes, other destructors; they give two more states or none"
+      ],
+      "still_differs": "Only the number of unwind states: 16 against 17; the missing one has no action and lies between the avoid array pointer and the special path parameters",
+      "suspected_cause": "A scope with a second exit that the optimizer removed; an object in a branch that never runs gives the number, but it is no source to offer",
+      "best_similarity": 99.9,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

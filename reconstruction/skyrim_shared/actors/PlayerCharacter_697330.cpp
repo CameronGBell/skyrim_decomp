@@ -12,7 +12,7 @@ bool PlayerCharacter::Function697330(NiAVObject* object, void* context)
             NiNode* node = object->AsNode();
             if (node && !object->AsFadeNode()) {
                 for (std::uint32_t i = 0; i < node->childCount; ++i) {
-                    if (Function697330(node->childList[i], context)) {
+                    if (Function697330(node->childList[i].get(), context)) {
                         return true;
                     }
                 }

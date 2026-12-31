@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed a 16-byte vector copy loop with packed integer additions in local cl.exe",
+        "tested the sentinel comparison and loop variable shapes locally; stopped at the 25-minute cap before a compare"
+      ],
+      "still_differs": "Local candidate kept the loop index and remaining count in different temporaries, placed the output pointer in a different register, and added an unordered check on the sentinel comparison",
+      "suspected_cause": "Local declaration order and floating-point comparison shape affect register allocation and scheduling",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

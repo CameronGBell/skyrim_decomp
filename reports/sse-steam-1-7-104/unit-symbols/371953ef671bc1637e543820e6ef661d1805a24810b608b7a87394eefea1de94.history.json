@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/371953ef671bc1637e543820e6ef661d1805a24810b608b7a87394eefea1de94.json",
+  "versions": [
+    {
+      "sha256": "371953ef671bc1637e543820e6ef661d1805a24810b608b7a87394eefea1de94",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetLoadDoorInfo9350b0@@YAX_NPEBD@Z",
+        "?ShowLocationDiscovery936680@@YAXPEBDI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?CreateUIMessageData@UIMessageQueue@@QEAAPEAVIUIMessageData@@AEBVBSFixedString@@@Z",
+        "?GetLanguageState_159dfc0@@YAPEAVLanguageState_159e110@@XZ",
+        "?ResolveLanguage@LanguageState_159e110@@QEAAIXZ",
+        "?kFormat1817260@@3QBDB",
+        "?sTo@@3PEBDEB",
+        "?Function118990@@YAHPEAD_KPEBDZZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function10c1d0@@YAHPEAX_KPEBX1@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_emptyText1b58020@@3QBDB",
+        "?SetText10d710@@YA_NPEAVBSString@@PEBDI@Z",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "?sDiscoveredText@@3PEBDEB"
+      ]
+    }
+  ]
+}

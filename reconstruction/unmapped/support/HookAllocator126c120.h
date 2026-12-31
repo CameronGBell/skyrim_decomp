@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // HookAllocator126c120, HookedVector126c120, Item126c120, Item14583e0, Item13cea00: GUESS(low) STANDIN; the program's own names are unknown
 // rebind, allocate, construct: GUESS(low); the names std::vector asks its allocator for
-// unk00, unk000: GUESS(low)
 // T, U, Args, a_count, a_place, a_args, a_other: GUESS(low)
 // HookAllocator1382db0: from HookAllocator1382db0.h, labelled there
 // g_allocator3356368: from Allocator3356368.h, labelled there
 // ItemC0: from HookedVector_12735a0.h, labelled there
+// begin00, end08, capacity10, length18, local20, context40, release48, unk00, unk04, unk08, unk0C, unk10, begin18, end20, capacity28, unk30, begin558, end560, capacity568, length570, local578, unk5A0, begin5A8, end5B0, capacity5B8, unk5C0, unk5F0, begin5F8, end600, capacity608, unk610, unk640, unk648, unk758: GUESS(low); names and scalar types inferred from field use
 #pragma once
 
 #include <cstddef>
@@ -47,33 +47,72 @@ public:
 template <class T>
 using HookedVector126c120 = std::vector<T, HookAllocator126c120<T>>;
 
-// An item of 0xA0 bytes; only its size shows here.
+// An item of 0xA0 bytes; with a partial layout.
 struct Item126c120
 {
     Item126c120(const Item126c120& a_other);  // part of the range copy at 0x1268950, declared only
     ~Item126c120();                           // declared only
 
-    std::uint64_t unk00[0x14];  // 00
+    // Partial layout from the range copy at 0x1268950 and text append at 0x1271510.
+    char*           begin00;               // 00
+    char*           end08;                 // 08
+    char*           capacity10;            // 10
+    std::size_t     length18;              // 18
+    char            local20[0x80];         // 20
 };
 static_assert(sizeof(Item126c120) == 0xA0, "Item126c120 size");
 
-// An item of 0x50 bytes; only its size shows here.
+// An item of 0x50 bytes; with a partial layout.
 struct Item14583e0
 {
     Item14583e0(const Item14583e0& a_other);  // part of the range copy at 0x14581e0, declared only
     ~Item14583e0();                           // callee at 0x1458850, declared only
 
-    std::uint64_t unk00[0xA];  // 00
+    // Partial layout from the copy at 0x14581e0 and destructor at 0x1458850.
+    char*           begin00;               // 00
+    char*           end08;                 // 08
+    char*           capacity10;            // 10
+    std::size_t     length18;              // 18
+    char            local20[0x20];         // 20
+    void*           context40;             // 40
+    void (*release48)(void*);              // 48
 };
 static_assert(sizeof(Item14583e0) == 0x50, "Item14583e0 size");
 
-// An item of 0x760 bytes; only its size shows here.
+// An item of 0x760 bytes; with a partial layout.
 struct Item13cea00
 {
     // Not declared noexcept: the exception data of 0x13cea00 has the moves inside its try block.
     Item13cea00(Item13cea00&& a_other);  // part of the function at 0x13cec10, declared only
     ~Item13cea00();                      // callee at 0x13cf970, declared only
 
-    std::uint64_t unk000[0xEC];  // 000
+    // Partial layout from construction at 0x13cec10 and destruction at 0x13cf970.
+    std::uint32_t   unk00;                 // 00
+    std::uint8_t    unk04[0x4];            // 04
+    std::uint32_t   unk08;                 // 08
+    std::uint8_t    unk0C[0x4];            // 0C
+    std::uint64_t   unk10;                 // 10
+    void*           begin18;               // 18
+    void*           end20;                 // 20
+    void*           capacity28;            // 28
+    std::uint8_t    unk30[0x528];          // 30
+    char*           begin558;              // 558
+    char*           end560;                // 560
+    char*           capacity568;           // 568
+    std::size_t     length570;             // 570
+    char            local578[0x28];        // 578
+    std::uint64_t   unk5A0;                // 5A0
+    void*           begin5A8;              // 5A8
+    void*           end5B0;                // 5B0
+    void*           capacity5B8;           // 5B8
+    std::uint8_t    unk5C0[0x30];          // 5C0
+    std::uint64_t   unk5F0;                // 5F0
+    void*           begin5F8;              // 5F8
+    void*           end600;                // 600
+    void*           capacity608;           // 608
+    std::uint8_t    unk610[0x30];          // 610
+    std::uint64_t   unk640;                // 640
+    std::uint8_t    unk648[0x110];         // 648
+    std::uint64_t   unk758;                // 758
 };
 static_assert(sizeof(Item13cea00) == 0x760, "Item13cea00 size");

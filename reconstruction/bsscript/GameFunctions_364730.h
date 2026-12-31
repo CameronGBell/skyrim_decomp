@@ -6,7 +6,8 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESForm, TESBoundObject, TESNPC, TESObjectREFR, OBJ_REFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESBoundObject, TESNPC, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::GetBaseObject, TESNPC::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, data at 0x40 with objectReference at 0x00, race at 0x158 of TESNPC (RE/T/TESForm.h, RE/T/TESObjectREFR.h, RE/T/TESNPC.h, RE/T/TESRaceForm.h)
 // TESRace, a_updateWeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the race form and the parameter name of Actor::DoReset3D (RE/A/Actor.h)
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
@@ -18,6 +19,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -52,11 +54,6 @@ public:
     TESRace*     race;          // 158
 };
 static_assert(offsetof(TESNPC, race) == 0x158, "TESNPC::race offset");
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-};
 
 class Actor;
 

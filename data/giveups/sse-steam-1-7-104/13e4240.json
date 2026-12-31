@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13e4240",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one form with the clean-up step inlined"
+      ],
+      "still_differs": "the unique pointer is moved in another way; other saved registers; about 41% of the instructions",
+      "suspected_cause": "class and members are guesses",
+      "best_similarity": 59.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

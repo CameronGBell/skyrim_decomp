@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e56b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "only the listing was read"
+      ],
+      "still_differs": "the target compares the table or the slot with a known one before the virtual call and has the known body inline; not drafted",
+      "suspected_cause": "a call resolved with profile data",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

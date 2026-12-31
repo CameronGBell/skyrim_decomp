@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15937e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the fast floating point recipe",
+        "several forms of the call",
+        "the next index as 16 and 32 bits",
+        "the centre index as 16 and 32 bits"
+      ],
+      "still_differs": "shorter than the target; the next index stays live over the loop there",
+      "suspected_cause": "the shape of the index loop",
+      "best_similarity": 74.85,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

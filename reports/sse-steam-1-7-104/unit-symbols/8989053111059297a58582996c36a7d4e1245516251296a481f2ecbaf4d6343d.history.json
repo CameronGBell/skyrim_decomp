@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8989053111059297a58582996c36a7d4e1245516251296a481f2ecbaf4d6343d.json",
+  "versions": [
+    {
+      "sha256": "8989053111059297a58582996c36a7d4e1245516251296a481f2ecbaf4d6343d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForEach512120@TerrainTable@@QEAAXAEAUChunkCuller512120@@@Z",
+        "?g_tombstone20b3360@@3IA",
+        "?CheckNodeIntersectsViewFrustum2D@BGSTerrainNode_519970@@QEAA_NXZ",
+        "?g_shadowSceneNode@@3PEAVShadowSceneNode@@EA",
+        "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@PEBXPEAUPortalCullContext@@@Z",
+        "?g_queuedTaskManager31fd0e8@@3PEAVQueuedTaskManager51c340@@EA",
+        "?Function514ca0@QueuedTaskQueue51c340@@QEAAXPEAVQueuedTaskEntry51c340@@H@Z",
+        "??1TerrainHandle511fd0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

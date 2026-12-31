@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ad6fe7afa708862f2d6201f05c590d12f127f8974ac39197f491021802c810f.json",
+  "versions": [
+    {
+      "sha256": "5ad6fe7afa708862f2d6201f05c590d12f127f8974ac39197f491021802c810f",
+      "base": null,
+      "added": [
+        "?Functiond09580@@YAXPEAUBlockPool_d09580@@@Z"
+      ]
+    }
+  ]
+}

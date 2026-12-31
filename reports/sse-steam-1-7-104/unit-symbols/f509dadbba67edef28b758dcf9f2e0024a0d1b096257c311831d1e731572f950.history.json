@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f509dadbba67edef28b758dcf9f2e0024a0d1b096257c311831d1e731572f950.json",
+  "versions": [
+    {
+      "sha256": "f509dadbba67edef28b758dcf9f2e0024a0d1b096257c311831d1e731572f950",
+      "base": null,
+      "added": [
+        "?BindLandscapeTextures@@YAXPEBVBSLightingShaderMaterialLandscape@@@Z",
+        "?g_shadowState@@3URendererShadowState@@A"
+      ]
+    }
+  ]
+}

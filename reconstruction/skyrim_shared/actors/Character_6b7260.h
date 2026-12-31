@@ -4,7 +4,8 @@
 // Character: EXE_RTTI
 // Character::Function6b7260: GUESS(low)
 // ExtraDataList: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BSReadWriteLock, BSWriteLockGuard, LockForWrite, UnlockForWrite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // RemoveExtraDataByTypeUnsafe: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // lock: STANDIN GUESS(low)
 // extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,36 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockForWrite();
-
-	std::uint32_t unk00[2];  // 00
-};
-
-// Holds the list's lock for the length of a scope.
-class BSWriteLockGuard
-{
-public:
-	explicit BSWriteLockGuard(BSReadWriteLock& a_lock) :
-		lock(&a_lock)
-	{
-		lock->LockForWrite();
-	}
-
-	~BSWriteLockGuard()
-	{
-		if (lock) {
-			lock->UnlockForWrite();
-		}
-	}
-
-private:
-	BSReadWriteLock* lock;
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 class ExtraDataList
 {

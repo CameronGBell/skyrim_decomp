@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe25ab0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the straight-line sibling 0xe260f0 adapted to a curve",
+        "each delta doubled with a zero test first: matches in full, but the test cannot change a result",
+        "the same without the zero tests: far off"
+      ],
+      "still_differs": "only a source with a zero test on each delta matches, and that test never changes the result (#5164)",
+      "suspected_cause": "guess: a shared bit count macro or helper of the library whose real form is not known",
+      "best_similarity": 16.0,
+      "similarity_basis": "aligned matching bytes, without the zero tests",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

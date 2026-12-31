@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ef9e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reorder assignment operations",
+        "Adjust temporary lifetimes",
+        "Check branch fallthrough"
+      ],
+      "still_differs": "Candidate is four bytes longer with a two-register swap and assignment ordering difference.",
+      "suspected_cause": "Smart-pointer assignment ordering and register allocation.",
+      "best_similarity": 76.48,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a thread-local cache view with separate owner and node lookups, then reversed the owner comparison."
+      ],
+      "still_differs": "Item lifetime and reference release ordering differ around the two biped selections.",
+      "suspected_cause": "The retained item and old biped likely have different live ranges during smart pointer assignment.",
+      "best_similarity": 77.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

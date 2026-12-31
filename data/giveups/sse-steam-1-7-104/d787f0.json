@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd787f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 70 forms of the byte read"
+      ],
+      "still_differs": "the order of the two address registers in two loads",
+      "suspected_cause": "the byte is read through another inline accessor",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

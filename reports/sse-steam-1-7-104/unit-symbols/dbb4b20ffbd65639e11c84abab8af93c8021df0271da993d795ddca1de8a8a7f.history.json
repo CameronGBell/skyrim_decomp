@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbb4b20ffbd65639e11c84abab8af93c8021df0271da993d795ddca1de8a8a7f.json",
+  "versions": [
+    {
+      "sha256": "dbb4b20ffbd65639e11c84abab8af93c8021df0271da993d795ddca1de8a8a7f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?StopAgents1216450@MovementControllerAI@@QEAA_NP6AII@ZAEBUAgentTargets_1214580@@AEAV?$BSTArray@IVBSScrapArrayAllocator@@@@@Z",
+        "?GetIndex@@YAIAEBUSetChange_1214580@@@Z",
+        "??1?$BSTSmartPointer@VMovementAgent@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

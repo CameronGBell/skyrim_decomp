@@ -8,8 +8,8 @@
 void Actor::Function6c2ce0(bool a_set)
 {
     if (a_set) {
-        flagsE8 |= 0x20;
+        boolBits |= 0x20;
     } else {
-        flagsE8 &= ~0x20u;
+        boolBits &= ~0x20u;
     }
 }

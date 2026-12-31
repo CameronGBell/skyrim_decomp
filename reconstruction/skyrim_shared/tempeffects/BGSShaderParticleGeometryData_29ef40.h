@@ -1,15 +1,20 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; another repository unit; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; another repository unit; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; the settings loop, its message string and the array resize follow the merged unit unmapped/support/BGSShaderParticleGeometryData_29f370.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESTexture, BGSShaderParticleGeometryData: EXE_RTTI
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// TESForm, TESTexture, BGSShaderParticleGeometryData: EXE_RTTI; the component base of the first two is left out
+// sourceFiles, formFlags, formID, inGameFormFlags, TESTexture::textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the recorded CrashLogger layouts have the same members
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // TESForm::formType, FormType, FormType::ShaderParticleGeometryData, BSTArray, BSTArrayBase, BGSShaderParticleGeometryData::data, BGSShaderParticleGeometryData::particleTexture, SETTING_VALUE, SETTING_VALUE::f, SETTING_VALUE::i, DataID, DataID::kBoxSize, DataID::kTotal: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // ParticleMemMgr, ParticleStrBuf, ParticleErrStr, ParticleErrStr::buf00, ParticleErrStr::len08, g_particleMemMgr, g_particleMemState, g_particleErrFmt, InitParticleMemMgr, FreeParticleMem, FormatParticleErr, GetParticleSettingKind: STANDIN GUESS(low); names as in the merged unit
-// BSTArrayHeapAllocator::AllocBuf, BSTArrayHeapAllocator::ReallocBuf, BSTArray::Resize, items, room, used, unk0C, unk04, TESForm::unk08, TESForm::unk1B, TESTexture::unk08, kParticleBoxDefault, a_cap, a_newCap, a_elemSize, a_oldCount, a_a3, a_a4, a_length, a_mgr, a_state, a_ptr, a_aligned, a_str, a_fmt, a_index, ok, err, index, Element: GUESS(low)
+// BSTArrayHeapAllocator::AllocBuf, BSTArrayHeapAllocator::ReallocBuf, BSTArray::Resize, items, room, used, unk0C, unk04, TESForm::unk1B, TESForm::unk1C, kParticleBoxDefault, a_cap, a_newCap, a_elemSize, a_oldCount, a_a3, a_a4, a_length, a_mgr, a_state, a_ptr, a_aligned, a_str, a_fmt, a_index, ok, err, index, Element: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bscore/BSFixedString.h"
 
 struct ParticleMemMgr;
 extern ParticleMemMgr g_particleMemMgr;
@@ -127,9 +132,13 @@ public:
     TESForm();           // callee at 0x1e3020
     virtual ~TESForm();  // callee at 0x1e3350
 
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    FormType      formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -140,8 +149,9 @@ public:
     TESTexture();           // callee at 0x1f2950
     virtual ~TESTexture();  // callee at 0x1f2a20
 
-    std::uint8_t unk08[0x8];  // 08
+    BSFixedString textureName;  // 08
 };
+static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 
 // Which kind of value a setting holds; 3 for a number that is no setting.
 inline int GetParticleSettingKind(std::int32_t a_index)

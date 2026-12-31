@@ -9,6 +9,8 @@
 // 0x27ff40 TESObjectBOOK::GetSpell
 // Adapted bodies: none
 #include "TESObjectBOOK.h"
+#include "BGSLoadFormBuffer_1e5770.h"
+#include "BGSSaveFormBuffer_1e5700.h"
 
 // Not compared: defined so that the compiler emits the vftable (cookbook rule 14).
 TESObjectBOOK::TESObjectBOOK()

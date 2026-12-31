@@ -9,7 +9,7 @@
 // setting is missing or holds another type.
 std::int32_t papyrus::Game::GetGameSettingInt(VM* a_vm, std::uint32_t a_stackId, StaticFunctionTag*, const BSFixedString& a_setting)
 {
-    const char* const settingName = a_setting._data;
+    const char* const settingName = a_setting.value;
     Setting* const    setting = GameSettingCollection::GetSingleton()->GetSetting(settingName);
     std::int32_t      result = 0;
     if (setting) {

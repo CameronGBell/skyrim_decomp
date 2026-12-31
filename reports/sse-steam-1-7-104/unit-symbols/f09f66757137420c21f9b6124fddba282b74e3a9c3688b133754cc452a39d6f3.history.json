@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f09f66757137420c21f9b6124fddba282b74e3a9c3688b133754cc452a39d6f3.json",
+  "versions": [
+    {
+      "sha256": "f09f66757137420c21f9b6124fddba282b74e3a9c3688b133754cc452a39d6f3",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@41a00000",
+        "?GetProperty@GFxSprite@@QEAA_NW4SpriteProperty_d62090@@PEAVGASValue@@@Z",
+        "?BaseProperty@GFxSprite@@QEAA_NW4SpriteProperty_d62090@@PEAVGASValue@@@Z",
+        "?SetInteger_d2e0d0@@YAXPEAVGASValue@@I@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?SetCharacterHandle_d0d620@@YAXPEAVGASValue@@PEAUCharacterHandle_d62090@@@Z",
+        "??0ScriptRectangle_dd8690@@QEAA@PEAVGASEnvironment@@@Z",
+        "?SetNumbers_da9780@ScriptRectangle_dd8690@@QEAAXPEAVGASEnvironment@@AEBUPixelEdges_dd8690@@@Z",
+        "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASObject@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x27fcc0 TESObjectBOOK::InitItemImpl
+// CI hash: 0x27fcc0 ?InitItemImpl@TESObjectBOOK@@UEAAXXZ
 // Adapted bodies: none taken over; the order of steps is like that of the merged TESSound_3887e0, and TestBit is the flag test helper of docs/matching-cookbook.md (rule 16).
 #include "TESObjectBOOK_27fcc0.h"
 

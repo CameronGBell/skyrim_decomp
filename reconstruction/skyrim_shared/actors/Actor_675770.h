@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::SetIsGhost, SetIsGhost: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESActorBaseData, TESNPC, BSReadWriteLock, ExtraDataList, AIProcess, IsGhost, LockForWrite, UnlockForWrite, RemoveByType, AddChange, extraList, currentProcess, actorData, cachedValues, unk00, unk48: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, TESActorBaseData, TESNPC, ExtraDataList, AIProcess, IsGhost, LockForWrite, UnlockForWrite, RemoveByType, AddChange, extraList, currentProcess, actorData, cachedValues, unk00, unk48: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // WriteGuard_675770, CachedValues_675770, RemoveImpl, SetGhostExtra, SetGhostFlag, ClearGhostFlag, lock, flags, baseObject, unk08, unk90, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESActorBaseData
 {
@@ -28,14 +30,6 @@ public:
 };
 static_assert(offsetof(TESNPC, actorData) == 0x30, "actorData offset mismatch");
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    std::uint8_t unk00[0x08];  // 00
-};
 static_assert(sizeof(BSReadWriteLock) == 0x08, "BSReadWriteLock size mismatch");
 
 struct WriteGuard_675770

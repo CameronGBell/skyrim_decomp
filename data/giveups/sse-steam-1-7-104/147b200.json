@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x147b200",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the job starts the connection in one step, or in two with the reply or the operation handed over; a step that only forwards is equal"
+      ],
+      "still_differs": "one state flag of the exception data",
+      "suspected_cause": "one inline layer more that returns the proxy by value",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

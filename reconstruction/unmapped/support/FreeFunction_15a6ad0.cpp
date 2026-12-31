@@ -6,7 +6,8 @@
 // CI hash: 0x15a6ad0 ?ResizeArray_15a6ad0@@YA_NPEAUArray_15a6ad0@@I@Z
 #include "FreeFunction_15a6ad0.h"
 
-// Gives the array a_newSize elements: it gets storage when it needs more, and new elements are default-constructed.
+// Gives the array a_newSize elements and reports success: it gets storage when it needs more, and new elements are
+// default-constructed.
 bool ResizeArray_15a6ad0(Array_15a6ad0* a_array, std::uint32_t a_newSize)
 {
     bool ok = true;

@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: original reconstruction from the pinned image listing; singleton and event source shapes from community declarations.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathEventManager: EXE_RTTI
 // BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSTSingletonSDMBase, Allocator, BSTSingletonSDM, BSTEventSource, BSTEventSink, BSTEventSource::BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

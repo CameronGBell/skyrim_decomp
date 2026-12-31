@@ -95,6 +95,7 @@ public:
     BSPathingLocation();                                            // callee at 0x11b65c0
     BSPathingLocation(const BSPathingLocation& a_other);            // callee at 0x11b6600
     BSPathingLocation(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell);  // callee at 0x11b6810
+    BSPathingLocation(const NiPoint3& a_location, const BSPathingLocation& a_other);  // callee at 0x11b6950
     ~BSPathingLocation();                                           // callee at 0x11b6ab0
     BSPathingLocation& operator=(const BSPathingLocation& a_other);  // callee at 0x11b6ae0
 
@@ -125,7 +126,9 @@ public:
 class BSPathingNode
 {
 public:
+    BSPathingNode(const BSPathingLocation& a_location, const NiPoint3& a_tangent);  // callee at 0x1203cd0
     BSPathingNode(const BSPathingNode& a_other);  // callee at 0x1203c80
+    ~BSPathingNode();                             // callee at 0x1203e30
 
     // Hands out the action of the node; fails when it has none.
     bool GetActionAtNode(BSTSmartPointer<MovementMessage>& a_action) const;  // callee at 0x12041b0

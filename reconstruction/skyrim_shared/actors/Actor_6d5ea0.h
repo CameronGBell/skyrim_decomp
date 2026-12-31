@@ -1,27 +1,18 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, Actor::UpdateWeaponAbility, ActorValueOwner, ActorValueOwner::SetActorValue, BSReadWriteLock, ExtraDataList, MagicItem, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
+// Actor, Actor::UpdateWeaponAbility, ActorValueOwner, ActorValueOwner::SetActorValue, ExtraDataList, MagicItem, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // Actor::UpdateWeaponAbility, ExtraDataList::GetCharge, MagicItem::GetCostActorValue, TESForm::GetEnchantment, TESForm::GetMaxCharge: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function6c5680, Actor::Function6d9fa0, PlayerCharacter::Function755620, BSReadLockGuard_6d5ea0, g_player, g_playerSingleton3230778: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESForm;
 class PlayerCharacter;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t _writerThread;
-    // volatile: reader-writer lock word updated concurrently across threads.
-    volatile std::uint32_t _lock;
-};
 
 class BSReadLockGuard_6d5ea0
 {

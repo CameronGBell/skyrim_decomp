@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_6_o2.cpp:345 (a similar body of a later game)
 // NiGeometry, NiGeometryData, NiSkinInstance, NiAlphaProperty: EXE_RTTI
-// NiGeometry::LinkObject, NiStream, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiGeometry::LinkObject, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // spSkinInstance, spModelData, unk130, NiStream::GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsPointOk, a_point: GUESS(low) STANDIN
 // spProperties, unk10: GUESS(low)
@@ -15,13 +16,7 @@
 #include <cstdint>
 
 #include "gamebryo/nimain/NiNode_ee1330.h"
-
-class NiStream
-{
-public:
-    // The object behind the next stored link, or null.
-    NiObject* GetObjectFromLinkID();  // callee at 0xee5390
-};
+#include "NiStream_f06bd0.h"
 
 // Whether every coordinate is an ordinary number. It is probably a member of NiPoint3 in the game (a guess); it is a free
 // function here because the shared NiPoint3 declaration does not have it.

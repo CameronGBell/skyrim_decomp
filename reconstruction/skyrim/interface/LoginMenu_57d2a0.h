@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources through the included AutoMemContext.h; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources through the included AutoMemContext.h; the executable's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; BSWin32SystemUtility and Function57d680 follow skyrim/interface/ContentMenu_573e80.h and .cpp of pull request 4687 at bab1302e4c (same contributor, MIT); names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: LoginMenu::Function57d680, after ContentMenu::Function573e80 in skyrim/interface/ContentMenu_573e80.cpp of pull request 4687 at bab1302e4c (same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LoginMenu: EXE_RTTI STANDIN; the owner is a guess, the functions use the script value of this menu; no merged header declares the class

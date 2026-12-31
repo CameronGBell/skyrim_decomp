@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb1e0b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the shared array assignment",
+        "a named helper for the copy, in four forms, which is not inlined",
+        "both copies written out in the body"
+      ],
+      "still_differs": "How the two arrays of flag bytes are copied: the loop reads the size of the destination",
+      "suspected_cause": "The library may have its own copy for arrays of plain bytes; the function is exact with a specialised assignment operator for one element type, which we do not offer",
+      "best_similarity": 92.6,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

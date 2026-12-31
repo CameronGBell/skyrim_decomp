@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/866e110e5affe814b6f907814d60d9f5b4cb0a07c04dcba4530f2ccfd00113cd.json",
+  "versions": [
+    {
+      "sha256": "866e110e5affe814b6f907814d60d9f5b4cb0a07c04dcba4530f2ccfd00113cd",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindNearestAvoidRef@BGSProcedureFleeExecState@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@V2@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_nullHandle219e55c@@3IB",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

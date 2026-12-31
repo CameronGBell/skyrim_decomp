@@ -20,7 +20,7 @@ void CommandEffect::ClearTargetImpl()
     }
     if (commanded && commanded.get() != casterActor.get()) {
         BGSDynamicPersistenceManager* const persistence = g_dynamicPersistence219e5b8;
-        persistence->DemoteReference(commanded.get(), TESForm::LookupByID(0x294), nullptr);
+        persistence->DemoteReference(commanded.get(), TESForm::LookupFormById(0x294), nullptr);
     }
     ActiveEffect::ClearTargetImpl();
 }

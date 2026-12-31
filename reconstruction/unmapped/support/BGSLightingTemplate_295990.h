@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // BGSLightingTemplate::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLightingTemplate, BGSLightingTemplateFile, BGSLightingTemplateOps, BGSLightingTemplateBuffer, ~BGSLightingTemplateBuffer, BGSLightingTemplateScope, ~BGSLightingTemplateScope, BGSLightingTemplateContext_tls_0x768, BGSLightingTemplateData, BGSLightingTemplateAmbient, prefix, size, gap, adjust, type, record, next, read, reserved, bounds, unused, setName, data, previous, color, other, fallback, tail, convert, load, ops, base, lighting, ambient, loadForm, loadScript, readData: GUESS(low)
+// alignment, buffer, destination, file, limit, name, scope, tag: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 struct BGSLightingTemplateFile
@@ -41,11 +43,13 @@ struct BGSLightingTemplateScope
 {
     unsigned previous;
 
+    // Sets a tag in a per-thread word for the length of a scope.
     inline BGSLightingTemplateScope() : previous(BGSLightingTemplateContext_tls_0x768)
     {
         BGSLightingTemplateContext_tls_0x768 = 101;
     }
 
+    // Puts the earlier tag back.
     inline ~BGSLightingTemplateScope()
     {
         BGSLightingTemplateContext_tls_0x768 = previous;

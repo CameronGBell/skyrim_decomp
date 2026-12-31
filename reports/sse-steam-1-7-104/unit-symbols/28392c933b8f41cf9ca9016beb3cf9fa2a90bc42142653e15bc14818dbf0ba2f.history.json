@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28392c933b8f41cf9ca9016beb3cf9fa2a90bc42142653e15bc14818dbf0ba2f.json",
+  "versions": [
+    {
+      "sha256": "28392c933b8f41cf9ca9016beb3cf9fa2a90bc42142653e15bc14818dbf0ba2f",
+      "base": null,
+      "added": [
+        "?Functione64390@@YAXPEAUMeshBuilder_e64390@@PEBUTessellator_e64390@@IM@Z",
+        "?Resize_e64390@ShortArray_e64390@@QEAAX_K@Z",
+        "?Reserve_e64390@CountArray_e64390@@QEAAXPEBX_K@Z"
+      ]
+    }
+  ]
+}

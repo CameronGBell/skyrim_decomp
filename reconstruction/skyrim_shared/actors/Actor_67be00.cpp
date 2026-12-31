@@ -8,7 +8,8 @@
 // Adapted bodies: Actor::UpdateLowMovement and the reference counting it uses follow the cited ones of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "Actor_67be00.h"
 
-// Lets the controller take the step unless something else drives it, then queues the messages that came out of it.
+// Unless something else drives the controller: lets it take a step, when the time step is not near zero and the
+// actor has a cell or a world space, then queues the actor if the controller holds messages.
 void Actor::UpdateLowMovement(float a_delta)
 {
     MovementHandlerOutputDataLargeDelta    output;

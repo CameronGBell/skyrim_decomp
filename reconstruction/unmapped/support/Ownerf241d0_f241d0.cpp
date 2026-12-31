@@ -15,6 +15,7 @@ std::int32_t Ownerf241d0::Functionf241d0(const Objectf241d0* a_first, const Obje
     if (first == kExcludedMode || second == kExcludedMode) {
         return kExcludedPair;
     }
+    // Ordering the two modes first lets one case label stand for both argument orders.
     const std::int32_t low = std::min(first, second);
     const std::int32_t high = std::max(second, first);
     switch (PairKey(low, high)) {

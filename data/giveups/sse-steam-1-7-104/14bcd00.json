@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bcd00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other forms of the lookup condition and its scope",
+        "allocation helpers",
+        "other ways to release the references"
+      ],
+      "still_differs": "the reference to the existing stack is kept differently",
+      "suspected_cause": "not known",
+      "best_similarity": 80.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -8,8 +8,8 @@
 // Sorts the element range of a small-buffer vector by forwarding its begin, end, and element count.
 void Function13c01a0(InlineVec_13c01a0* a_vec)
 {
-    Elem_13c01a0* const end = a_vec->End();
-    Elem_13c01a0* const begin = a_vec->Begin();
+    std::uint8_t* const end = a_vec->End();
+    std::uint8_t* const begin = a_vec->Begin();
     Comp_13c01a0 comp;
-    SortRange_13c01a0(begin, end, end - begin, comp);
+    SortRange_13c01a0(begin, end, (end - begin) / recordStride, comp);
 }

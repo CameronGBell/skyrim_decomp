@@ -2,7 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xfc7380 Functionfc7380
-// CI hash: 0xfc7380 ?Functionfc7380@@YAXPEAUOwner_fc7380@@Z
+// CI hash: 0xfc7380 ?Functionfc7380@@YAXPEAUOwner_fc7380@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_fc7380.h"
 

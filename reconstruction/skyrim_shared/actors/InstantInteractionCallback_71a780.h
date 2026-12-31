@@ -1,13 +1,15 @@
 // Source exposure: mixed (the pinned image listing; run-time type names of the image).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// InstantInteractionCallback, IAnimationSetCallbackFunctor, BSIntrusiveRefCounted: EXE_RTTI STANDIN
-// Slot01, a_id, a_list, refCount, actor, unk18, Actor71a780, Process71a780, process, unk000, List71a780, HasEntries, unk00, count: GUESS(low) STANDIN
+// InstantInteractionCallback, IAnimationSetCallbackFunctor: EXE_RTTI STANDIN
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// Slot01, a_id, a_list, actor, unk18, Actor71a780, Process71a780, process, unk000, List71a780, HasEntries, unk00, count: GUESS(low) STANDIN
 // Function6f2910, Function72a2c0, Function6bd610, a_actor, a_place, a_failed: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 struct Actor71a780;
 
@@ -41,12 +43,6 @@ class IAnimationSetCallbackFunctor
 public:
     virtual ~IAnimationSetCallbackFunctor();                           // 00
     virtual void Slot01(std::uint32_t a_id, List71a780* a_list) = 0;  // 01
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    std::uint32_t refCount;  // 00
 };
 
 // Called when the animations of an interaction that starts at once are ready.

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the array that reserves in its constructor follows BSTArray_14e9100 (reconstruction/bscore/BSTreeNode_14e9100.h, merged, MIT), and the singleton base follows reconstruction/bsscript/PathingCallbackMgr_9c1cd0.h (merged, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton, IAnimationClipLoaderSingleton, AnimationFileInfo, crc32Filename, extension, crc32Path, QueuedAnimation, fileInfo, LoadedAnimation, counter, lockA, lockB, currentAnimation, queuedAnimations, loadedAnimations, unk68, unk80, unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged AnimationFileManagerSingleton headers keep the members as unknown bytes and have no bases
 // AnimationFileManagerSingleton::AnimationFileManagerSingleton: EXE_RTTI; the function stores the tables of the interface and then of this class. CrashLogger names it IAnimationClipLoaderSingleton::ctor, after the first of the two
@@ -12,7 +13,6 @@
 // ArrayHolder_be7170, elements, ArrayHolder_be7170::ArrayHolder_be7170, ArrayHolder_be7170::~ArrayHolder_be7170: STANDIN GUESS(low); the class around the array is not known
 // BSTArrayBase_be7170, BSTArrayBase_be7170::BSTArrayBase_be7170: STANDIN GUESS(low); the merged BSTArrayBase_ce0970 does not declare the reservation and BSTArrayBase_11fc30 does not declare the constructor
 // InitialReserve_ce09f0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is the address
-// SpinLock_be7170, SpinLock_be7170::SpinLock_be7170: STANDIN GUESS(low); the merged BSSpinLock with a constructor
 // Entry_be7170, unk00, unk08, kUnk88Capacity, a_allocator, a_capacity, a_count, a_elementSize, functor: GUESS(low)
 // BSSpinLock, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0, array_reserve::IAllocatorFunctor, array_reserve::BSTArrayAllocatorFunctor: from bscore/BSSpinLock.h, bscore/BSTArray.h, bscore/BSTArray_ce0cb0.h and unmapped/represented/BSTArrayReserve.h, labelled there
 #pragma once
@@ -59,19 +59,6 @@ struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Alloc<T>>>
 
     static T* liveInstance;  // data at 0x31e0b30
 };
-
-// A spin lock that starts free.
-class SpinLock_be7170 : public BSSpinLock
-{
-public:
-    // Nobody owns the lock and nobody holds it.
-    SpinLock_be7170()
-    {
-        owningThread = 0;
-        lockCount = 0;
-    }
-};
-static_assert(sizeof(SpinLock_be7170) == 0x8, "SpinLock_be7170 size");
 
 // The element count of an engine array, with its constructor and its first reservation.
 class BSTArrayBase_be7170 : public BSTArrayBase
@@ -199,8 +186,8 @@ public:
     AnimationFileManagerSingleton();  // compared: 0xbe7170
     ~AnimationFileManagerSingleton() override;
 
-    SpinLock_be7170                     lockA;             // 0C
-    SpinLock_be7170                     lockB;             // 14
+    BSSpinLock                          lockA;             // 0C
+    BSSpinLock                          lockB;             // 14
     LoadedAnimation                     currentAnimation;  // 20
     ArrayHolder_be7170<QueuedAnimation> queuedAnimations;  // 38
     BSTArray_be7170<LoadedAnimation>    loadedAnimations;  // 50

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1e4cb575bbaafb227848b1b307d261ffc1e94b6ec4ad2ed15b38ea4b22ee80d.json",
+  "versions": [
+    {
+      "sha256": "e1e4cb575bbaafb227848b1b307d261ffc1e94b6ec4ad2ed15b38ea4b22ee80d",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?Functionf40680@@YAHPEAVNiOBBNode@@0PEAVNiAVObject@@111AEA_N@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?FindIntersection@NiOBBox@@QEBAHAEBV1@AEAMAEAVNiPoint3@@@Z",
+        "?ComputeNormal@NiOBBox@@QEBAXAEBVNiPoint3@@AEAV2@@Z"
+      ]
+    }
+  ]
+}

@@ -2,19 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiBSplineTransformInterpolator: EXE_RTTI; Functionf7bc70 is an RVA-derived placeholder name for this unit
-// GetControlPointCount, value, NiPoint3, NiQuaternion, NiQuatTransform, Unk_00..Unk_39: GUESS(low)
+// GetControlPointCount, value, NiQuaternion, NiQuatTransform, Unk_00..Unk_39: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct NiQuaternion
 {

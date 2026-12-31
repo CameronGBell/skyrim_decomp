@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf3c60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 15 forms of the loop and of the parent"
+      ],
+      "still_differs": "the target walks the pose with a pointer",
+      "suspected_cause": "the product method of the transform class",
+      "best_similarity": 24.63,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

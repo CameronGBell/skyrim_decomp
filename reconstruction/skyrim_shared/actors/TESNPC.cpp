@@ -1,3 +1,5 @@
+// CI hash: 0x3b06b0 ?Function3b06b0@TESNPC@@QEAAX_N@Z
+// Code origin: original reconstruction from the pinned image listing.
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) and meh321's Address Library name list; the powerof3
 // fork (GPL-3.0) uses the same ones. A byte match shows that this source and recipe produce the checked code; it does not verify the community names or that the original source looked like this.
@@ -16,10 +18,11 @@ void TESNPC::SetObjectVoiceType(BGSVoiceType* a_voiceType)
 	voiceType = a_voiceType;
 }
 
-// noinline: GetScale, defined later in this file, calls IsFemale in the image instead of inlining it.
+// GetScale, defined later in this file, calls IsFemale in the image instead of inlining it.
 // The two probably come from different original translation units (they lie about 0x16000 bytes
 // apart); grouping them in one unit here would let the compiler inline the call, so the attribute
 // stands in for that unit boundary.
+// noinline: GetScale calls IsFemale in the image instead of inlining it
 __declspec(noinline) std::int32_t TESNPC::IsFemale()
 {
 	// form type 0x2b is the NPC form type; other forms report -1
@@ -99,4 +102,21 @@ bool TESNPC::HasOverlays()
 		return playerRace && playerRace != race && overlays;
 	}
 	return originalRace && originalRace != race;
+}
+
+// Function3b06b0: CRASHLOGGER_PDB(59818@2026.10.24)
+void TESNPC::Function3b06b0(bool a_reset)
+{
+	if (a_reset) {
+		Reset3DMobIterator iter(this, a_reset);
+		g_processLists3b06b0->Function77ece0(iter);
+		iter.stage = 1;
+		g_processLists3b06b0->Function77ece0(iter);
+		if (g_playerSmart3b06b0->objectReference == this) {
+			ActorProcess3b06b0* process = g_playerSmart3b06b0->currentProcess;
+			if (process) {
+				process->Function724600(a_reset);
+			}
+		}
+	}
 }

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac0480",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form with both compilers, on the merged pointer set"
+      ],
+      "still_differs": "a destructor is called although there is no exception data, and the loop over the entries; about 58% of the instructions",
+      "suspected_cause": "the set type",
+      "best_similarity": 42.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged hkMapBase::nextUsed, a copy of the mask"
+      ],
+      "still_differs": "the walk of the merged map class gives a shorter function",
+      "suspected_cause": "the iterator of this map",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

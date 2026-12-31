@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb07820 hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier
 // CI hash: 0xb07820 ??0hkbDetectCloseToGroundModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbDetectCloseToGroundModifier_b07820.h"
 
 // Sets a new object to its starting values.

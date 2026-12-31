@@ -1,24 +1,17 @@
 // Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the executable's RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BSStripPSysData, NiPSysData, NiObject: EXE_RTTI
+// BSStripPSysData, NiPSysData: EXE_RTTI
+// NiObject: from gamebryo/nimain/NiObject.h, labelled there
 // BSStripPSysData::IsEqual, NiPSysData::IsEqual, unkB0, unkB4, maxPointCount, doZPrepass: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStripPSysData size: CRASHLOGGER_PDB(59818@2026.10.24); 0xC0 bytes, as in the generated layout
-// unk08, unk10, unkB8, unkBF, other: GUESS(low)
+// unk10, unkB8, unkBF, other: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* other);
-
-    std::uint64_t unk08;
-};
+#include "../nimain/NiObject.h"
 
 class NiPSysData : public NiObject
 {

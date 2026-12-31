@@ -1,4 +1,5 @@
-// Source exposure: mixed (CrashLogger PDB names; FNV sibling names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FNV sibling names; the executable's RTTI; the pinned image listing). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_e_o2.cpp:53 resembles FutBinaryFileC::Write (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

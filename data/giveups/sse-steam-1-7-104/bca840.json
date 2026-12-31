@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbca840",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a named current world, direct output guards, block release helper, temporary factory and immutable scratch owner."
+      ],
+      "still_differs": "Naming the current world aligns the body loop. The temporary track pointer is still reloaded on release.",
+      "suspected_cause": "The temporary buffer may have separate storage and ownership lifetimes.",
+      "best_similarity": 91.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

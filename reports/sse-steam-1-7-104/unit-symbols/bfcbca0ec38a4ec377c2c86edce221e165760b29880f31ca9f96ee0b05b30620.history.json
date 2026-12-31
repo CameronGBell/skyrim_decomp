@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bfcbca0ec38a4ec377c2c86edce221e165760b29880f31ca9f96ee0b05b30620.json",
+  "versions": [
+    {
+      "sha256": "bfcbca0ec38a4ec377c2c86edce221e165760b29880f31ca9f96ee0b05b30620",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function6a9600@Actor@@QEAAHPEAVArg6a9600@@@Z",
+        "?Function1c8530@@YAPEAVDefaultObjectManager6a9600@@XZ",
+        "??0ActionInput@@QEAA@IPEAVActor@@PEAVBGSAction@@PEAX@Z",
+        "??0ActionOutput@@QEAA@XZ",
+        "??_7TESActionData@@6B@",
+        "?Process@TESActionData@@QEAA_NXZ",
+        "?Function10645e0@CharacterController6a9600@@QEAAXM@Z",
+        "??_7BGSActionData@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ActionInput@@UEAA@XZ",
+        "??1TESActionData@@UEAA@XZ",
+        "?Function722110@AIProcess@@QEAAPEAVCharacterController6a9600@@XZ"
+      ]
+    }
+  ]
+}

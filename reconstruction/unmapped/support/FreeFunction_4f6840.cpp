@@ -1,20 +1,19 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4f6840 Function4f6840
-// CI hash: 0x4f6840 ?Function4f6840@@YAIPEAUList_4f6840@@PEBURecord_4f6840@@@Z
+// CI hash: 0x4f6840 ?Function4f6840@@YAIPEAV?$BSTArray@URecord_4f6840@@VBSTArrayHeapAllocator@@@@PEBURecord_4f6840@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_4f6840.h"
 
-// Reserve an entry and copy the record if allocation succeeded.
-unsigned Function4f6840(List_4f6840* list, const Record_4f6840* source)
+// Appends a copy of a place; returns its index, or 0xFFFFFFFF when there is no room.
+std::uint32_t Function4f6840(List_4f6840* a_places, const Record_4f6840* a_place)
 {
-    unsigned index;
-    {
-        Adapter_4f6840 adapter{g_list_4f6840, list};
-        index = reserve_4f6840(&list->allocator_4f6840, &adapter, list->count_4f6840, sizeof(*source));
+    const std::uint32_t index = a_places->AddUninitialized(
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(a_places), a_places->QAllocSize(), sizeof(Record_4f6840));
+    if (index != 0xFFFFFFFF) {
+        new (static_cast<Record_4f6840*>(a_places->QBuffer()) + index) Record_4f6840(*a_place);
     }
-    if (index != ~0u)
-        list->entries_4f6840[index] = *source;
     return index;
 }

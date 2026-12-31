@@ -1,31 +1,34 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names through the included hkpSphereShape.h; the pinned image listing).
-// Code origin: written from the pinned image listing; the loop follows the merged 0xcc7520 (unmapped/support/FreeFunction_cc7520)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpConvexListShape: EXE_RTTI STANDIN; the function is in slot 0x0B of its vftable
-// hkpShapeContainer: EXE_RTTI STANDIN; the second base, at 0x28. Its other virtual functions are left out
-// hkpConvexShape, GetNumCollisionSpheresImpl: from hkpSphereShape.h, labelled there
-// hkArray, _data, _size: from hkArray.h, labelled there
-// unk30, childShapes, total, i: GUESS(low)
+// Source exposure: mixed (run-time type information, the pinned image listing, community declarations and CrashLogger PDB names through hkpShapeCollection_b493b0.h and hkpSphereShape.h).
+// Code origin: adapted from bshavok/hkpShapeCollection_b493b0 (MIT); sphere count and radius declarations from hkpSphereShape.h.
+// hkpConvexListShape: EXE_RTTI STANDIN
+// CastRayImpl, a_input, a_output, GetNumCollisionSpheresImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// radius: CRASHLOGGER_PDB(59818@2026.10.24)
+// ListBase_b45490: GUESS(low) STANDIN
+// Slot09, Slot0A, unk30, childShapes, total, i: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
+#include "hkpShapeCollection_b493b0.h"
 #include "hkArray.h"
-#include "hkpSphereShape.h"
 
-class hkpShapeContainer
+// The convex base needs both the ray slot and the sphere count. hkpSphereShape.h only names the latter.
+class ListBase_b45490 : public hkpShape_b493b0
 {
 public:
-    virtual ~hkpShapeContainer();
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual std::int32_t GetNumCollisionSpheresImpl() = 0;  // 0B
+
+    float radius;  // 20
 };
 
-class hkpConvexListShape : public hkpConvexShape, public hkpShapeContainer
+class hkpConvexListShape : public ListBase_b45490, public hkpShapeContainer
 {
 public:
-    std::int32_t GetNumCollisionSpheresImpl() override;  // 0B
+    hkBool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const override;
+    std::int32_t GetNumCollisionSpheresImpl() override;
 
-    std::uint8_t             unk30[0x38];  // 30
-    hkArray<hkpConvexShape*> childShapes;  // 68
+    std::uint8_t            unk30[0x38];  // 30
+    hkArray<ListBase_b45490*> childShapes;  // 68
 };
 static_assert(offsetof(hkpConvexListShape, childShapes) == 0x68, "childShapes offset");

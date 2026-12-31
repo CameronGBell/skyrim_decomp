@@ -20,6 +20,7 @@ namespace
     };
 }
 
+// Adds the warmth of the worn items to the actor value for warmth.
 float Actor::GetWarmthRating()
 {
     float total = 0.0f;

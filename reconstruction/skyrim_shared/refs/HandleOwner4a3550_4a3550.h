@@ -1,30 +1,25 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandle::BSPointerHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
-// ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
+// BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectRefHandlePtr: STANDIN GUESS(low)
 // HandleOwner4a3550, HandleOwner4a3550::Function4a3550, HandleOwner4a3550::unk00, HandleOwner4a3550::unk08, HandleOwner4a3550::unk09, HandleOwner4a3550::handle: GUESS(low); the owning class is unknown and the function is declared as a member of a stand-in
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// TESForm::unk08: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../refs/BSPointerHandleSmartPointer.h"
+#include "BSPointerHandleLookup.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class HandleOwner4a3550
 {

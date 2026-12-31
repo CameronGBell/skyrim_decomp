@@ -2,6 +2,8 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertGetCuratedListResponse_13ffb50: OBSERVED; the messages that the function writes carry its name
+// ProductName_13ffb50: GUESS(low)
+// ServiceText, FixedText: from ReplyRequest.h and ServiceRequest.h, labelled there
 // CuratedList_13ffb50, CuratedList_13ffb50::id, CuratedList_13ffb50::name, CuratedList_13ffb50::description, CuratedList_13ffb50::product, CuratedList_13ffb50::usedBy, CuratedList_13ffb50::customData, CuratedList_13ffb50::hardwarePlatforms, CuratedList_13ffb50::contents, CuratedList_13ffb50::collections, CuratedList_13ffb50::bundles, ReadText_13ede40, FindText_13e7030, ContentConverter_13eafb0, ReadContents_13eafb0, CollectionConverter_13ea720, ReadCollections_13ea720, BundleConverter_13ea190, ReadBundles_13ea190, Text_1b0f4a0, Text_18eece4, Text_1974148, Text_18f48f0, Text_1aed590, Text_1b0f4c0, Text_1af2d08, Text_1af2ce8, Text_1b0f4c8, Text_1b0f4d0, Text_1b0f4e0: GUESS(low) STANDIN; the members are named after the keys of their fields
 // Adapted bodies: none.
 #pragma once
@@ -14,21 +16,33 @@
 #include "FreeFunction_13ff800.h"
 #include "ReplyRequest.h"
 
-// A list of contents that somebody put together.
+// The name of a product.
+class ProductName_13ffb50 : public FixedText<0x100>
+{
+public:
+    ProductName_13ffb50();  // leaves the text empty; defined where a list is made
+};
+
+// A list of contents that somebody put together. Its texts have constructors that leave them empty.
 class CuratedList_13ffb50
 {
 public:
-    InlineText<char, 0x40>                       id;                 // 000
-    InlineText<char, 0x100>                      name;               // 060
-    InlineText<char, 0x100>                      description;        // 180
-    FixedText<0x100>                             product;            // 2A0
-    InlineText<char, 0x40>                       usedBy;             // 3B0
+    ServiceText<0x40>                            id;                 // 000
+    ServiceText<0x100>                           name;               // 060
+    ServiceText<0x100>                           description;        // 180
+    ProductName_13ffb50                          product;            // 2A0
+    ServiceText<0x40>                            usedBy;             // 3B0
     ServiceText<0x800, 2>                        customData;         // 410
     InlineList<std::uint64_t, 9>                 hardwarePlatforms;  // C30
     HeapBlock<CuratedListContentData_13ff800>    contents;           // C98
     HeapBlock<CuratedListCollectionData_13ff6b0> collections;        // CB0
     HeapBlock<CuratedListBundleData_13ff560>     bundles;            // CC8
 };
+static_assert(offsetof(CuratedList_13ffb50, name) == 0x60, "CuratedList_13ffb50 name offset");
+static_assert(offsetof(CuratedList_13ffb50, description) == 0x180, "CuratedList_13ffb50 description offset");
+static_assert(offsetof(CuratedList_13ffb50, product) == 0x2A0, "CuratedList_13ffb50 product offset");
+static_assert(offsetof(CuratedList_13ffb50, usedBy) == 0x3B0, "CuratedList_13ffb50 usedBy offset");
+static_assert(offsetof(CuratedList_13ffb50, customData) == 0x410, "CuratedList_13ffb50 customData offset");
 static_assert(offsetof(CuratedList_13ffb50, bundles) == 0xCC8, "CuratedList_13ffb50 bundles offset");
 static_assert(sizeof(CuratedList_13ffb50) == 0xCE0, "CuratedList_13ffb50 size");
 

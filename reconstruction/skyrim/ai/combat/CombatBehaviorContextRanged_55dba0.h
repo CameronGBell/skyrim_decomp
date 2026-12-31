@@ -8,7 +8,7 @@
 // CombatBehaviorContextRanged: STANDIN EXE_RTTI; the template argument of the image's node class CombatBehaviorTreeCreateContextNodeBase, see the comment at the class
 // CombatBehaviorContextRanged::Function55dba0, CombatBehaviorContextRanged::Function55dc90, CombatBehaviorContextRanged::aimController, kAimFlag40, kAimFlag100, SetAimFlag, a_controller, a_flag, a_set, aim: GUESS(low)
 // CombatAnimation: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatAnimation::Function80e4c0, CombatAnimation::Index, CombatAnimation::Index::kUnk6, CombatAnimation::Index::kUnk7, a_subject, a_animation, played, kAttackStateShift: GUESS(low); 0x80e4c0 builds a CombatAnimation for the actor from a table indexed by its second argument
+// CombatAnimation::Function80e4c0, CombatAnimation::Index, CombatAnimation::Index::kUnk5, CombatAnimation::Index::kUnk6, CombatAnimation::Index::kUnk7, a_subject, a_animation, played, kAttackStateShift: GUESS(low); 0x80e4c0 builds a CombatAnimation for the actor from a table indexed by its second argument
 // ATTACK_STATE_ENUM, kBowDraw, kBowAttached, kBowDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the three states the code tests; signed here, as the compared range check shows, where CommonLibSSE-NG has an unsigned type
 #pragma once
 
@@ -49,6 +49,7 @@ class CombatAnimation
 public:
     enum class Index : std::int32_t
     {
+        kUnk5 = 5,
         kUnk6 = 6,
         kUnk7 = 7
     };

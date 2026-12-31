@@ -2,23 +2,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing, community declarations and sibling symbol names only
 // NiFile: EXE_RTTI
-// NiBinaryStream, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn, NiBinaryStream::_writeFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the code needs
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiFile::bufferAllocSize, NiFile::bufferReadSize, NiFile::pos, NiFile::buffer, NiFile::file, NiFile::mode, NiFile::isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFile::GetBuffer: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstdint>
 #include <cstdio>
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();  // 00
-
-    std::uint32_t _absoluteCurrentPos;  // 08
-    void*         _readFn;              // 10
-    void*         _writeFn;             // 18
-};
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
 class NiFile : public NiBinaryStream

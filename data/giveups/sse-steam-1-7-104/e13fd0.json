@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe13fd0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft with a table, a mutex and a queue"
+      ],
+      "still_differs": "the table is read again in each round; about 62% of the instructions",
+      "suspected_cause": "the layout of the singleton",
+      "best_similarity": 38.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

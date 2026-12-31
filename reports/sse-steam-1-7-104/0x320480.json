@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,31 +26,32 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c161690b735c8327e560d3c4fd343ea24f3153cd7cd822e3a675e6d3b5b1f56a",
+        "object_sha256": "7b671e5adfdc15d2f356632ccf9be0ad0176405713d567a53c270e16d8b50616",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_3aa130.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/forms/BGSListForm_320480.cpp",
           "reconstruction/skyrim_shared/forms/BGSListForm_320480.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "93a69c5284c3c23c9ffdc3783a2b855e6f9482b0",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "193b59cb9b20825c655cdd95834d047cb4443bbe",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51869410201,
+    "run_id": 52876103914,
     "rva": "0x320480",
     "schema": 2,
-    "source_sha256": "966d61a2cf610c7203d38b8aea1be91bfef27df9dfbc5d1724ae3ab24ebeea1a",
+    "source_sha256": "2db318971d63df5f64d12bc2f46bdb3e7d8241e3f554d43884309ddf6c51ef3f",
     "status": "pass",
     "symbols": [
       "?AddForm@BGSListForm@@QEAAXPEAVTESForm@@@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "48bd0254d536e9c49646aca0322bc18b77060513f03b1bf5b68b7bb1a0913710",
           "code_sections": 4,
-          "object_sha256": "c161690b735c8327e560d3c4fd343ea24f3153cd7cd822e3a675e6d3b5b1f56a"
+          "object_sha256": "7b671e5adfdc15d2f356632ccf9be0ad0176405713d567a53c270e16d8b50616"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSListForm_320480.cpp",
-          "source_revision": "966d61a2cf610c7203d38b8aea1be91bfef27df9dfbc5d1724ae3ab24ebeea1a"
+          "source_revision": "2db318971d63df5f64d12bc2f46bdb3e7d8241e3f554d43884309ddf6c51ef3f"
         },
         "symbol_map_sha256": "dc57e594092e128a35ef80957252d8c5a49a01e7a25e85720fbd4486a734f9d2",
         "target": {
@@ -202,13 +203,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSListForm_320480.cpp",
-    "digest": "966d61a2cf610c7203d38b8aea1be91bfef27df9dfbc5d1724ae3ab24ebeea1a",
+    "digest": "2db318971d63df5f64d12bc2f46bdb3e7d8241e3f554d43884309ddf6c51ef3f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_3aa130.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/forms/BGSListForm_320480.cpp",
       "reconstruction/skyrim_shared/forms/BGSListForm_320480.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },

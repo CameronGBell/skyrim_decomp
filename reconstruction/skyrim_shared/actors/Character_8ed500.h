@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Character, Actor, TESObjectREFR, TESForm, CombatPath, CombatPathT, CombatPathRequestStraightPath, CombatPathDestinationLocation: EXE_RTTI
-// NiPoint3, NiPoint3::x, ::y, ::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::CreateStraightPath, TESObjectREFR::Function2f3d30, CombatPath::Function8da190, CombatPath::Function8d95e0, CombatPath::unk08: GUESS(low)
 // CombatPathRequestStraightPath::unk00, ::unk08, CombatPathDestinationLocation::location, ::space, ::radius: GUESS(low)
@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESForm;
 
@@ -34,18 +35,6 @@ inline MemoryManager* GetMemoryManager()
     }
     return &g_memoryManager369a810;
 }
-
-struct NiPoint3
-{
-    // A user-written copy constructor, as the merged NiPoint3 stand-ins declare it
-    // (for example reconstruction/gamebryo/nimain/BSOcclusionBox_fe5e90.h).
-    NiPoint3(const NiPoint3& a_from) :
-        x(a_from.x), y(a_from.y), z(a_from.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR
 {

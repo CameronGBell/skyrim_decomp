@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd03ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared scalar coefficients with a temporary inverse matrix and both product orders in the determinant."
+      ],
+      "still_differs": "The temporary matrix still uses a different load order for float coefficients and a different register for the singular case.",
+      "suspected_cause": "A separate inverse routine may initialize translation earlier and keep the off-diagonal entries live across both paths.",
+      "best_similarity": 11.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

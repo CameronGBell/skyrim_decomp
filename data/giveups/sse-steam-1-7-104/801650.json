@@ -25,6 +25,36 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/801650/1"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Unitize as a plain inline method, as a static helper, one call instead of two"
+      ],
+      "still_differs": "the draft calls the method; it is expanded twice in the target",
+      "suspected_cause": "the vector header of the original",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 15 forms with the fast floating point recipe"
+      ],
+      "still_differs": "the order of the vector instructions",
+      "suspected_cause": "the vector class of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

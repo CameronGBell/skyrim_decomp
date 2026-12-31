@@ -1,16 +1,20 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing; the included skyrim_shared/perks/BGSEntryPointFunctionData.h, bscore/ByteOrder.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/perks/BGSEntryPointFunctionData.h for
 // BGSEntryPointFunctionData.
 // BGSEntryPointFunctionDataSpellItem, BGSEntryPointFunctionDataSpellItem::Function38e4d0, BGSEntryPointFunctionDataSpellItem::GetType, BGSEntryPointFunctionDataSpellItem::LoadFunctionData, BGSEntryPointFunctionDataSpellItem::ResolveForms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFileView38e4d0, field2A0, flag2E9, Func1cdd10_38e4d0, FunctionType38e4d0, field08: GUESS(low); offsets read from the listing
+// TESFileView38e4d0, field2A0, flag2E9, Func1cdd10_38e4d0, FunctionType38e4d0, field08: GUESS(low); offsets as the code uses them
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// BGSEntryPointFunctionData: from skyrim_shared/perks/BGSEntryPointFunctionData.h, labelled there
+// unk00, unk2A4, a_mod, a_form, a_file, a_out, a_size: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "skyrim_shared/perks/BGSEntryPointFunctionData.h"
+#include "../../bscore/ByteOrder.h"
 
 class TESFile;
 

@@ -7,6 +7,7 @@
 // chainEnd, entry, hash, previous, table, unk00, unk08, unk18, unk42: GUESS(low)
 // TESForm, TESObjectCELL, TESWorldSpace, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // formID, cellFlags, worldSpace, IsInteriorCell, GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetGroupSubBlockKey: CRASHLOGGER_PDB(59818@2026.10.24); the name of the merged skyrim_shared/world/TESObjectCELL_2b96b0.h
 // TESForm::GetFile: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, MemoryManager, MemoryContextScope: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_4_o2.cpp:1231 resembles TESObjectCELL::GetWorldSpace (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -119,6 +120,7 @@ class TESObjectCELL : public TESForm
 {
 public:
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
+    std::uint32_t GetGroupSubBlockKey();  // callee at 0x2b96b0
     bool IsInteriorCell() const { return cellFlags & 1; }
 
     // Gives the world space of an exterior cell. An interior has none.

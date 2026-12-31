@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x65d250",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with the merged player header"
+      ],
+      "still_differs": "the image stores each copy of the counted pointer of the player twice",
+      "suspected_cause": "a copy constructor of the smart pointer that sets null first and then assigns, a form the project refuses",
+      "best_similarity": 28.45,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

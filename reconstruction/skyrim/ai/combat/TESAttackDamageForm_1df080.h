@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // TESAttackDamageForm, TESAttackDamageForm::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // usAttackDamage: SYMBOLS(fo4-pdb)
-// TESAttackDamageForm::~TESAttackDamageForm: GUESS(low)
+// TESAttackDamageForm::~TESAttackDamageForm, TESAttackDamageForm::Function1df190, a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,6 +13,8 @@ class TESAttackDamageForm
 public:
     TESAttackDamageForm();
     virtual ~TESAttackDamageForm() = default;  // 00
+
+    void Function1df190(std::uint16_t a_value);  // callee at 0x1df190
 
     std::uint16_t usAttackDamage;  // 08
 };

@@ -18,6 +18,41 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/14dfe0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flattened condition with &&",
+        "named archetype local",
+        "archetype helper taking the effect pointer",
+        "direct table indexing and direct shift expression"
+      ],
+      "still_differs": "the validation item and the effect pointer land in each other's registers; the body is otherwise exact and the shape stayed the same for every spelling",
+      "suspected_cause": "the source spelling that makes the compiler save the effect pointer before the archetype lookup is still unknown",
+      "best_similarity": 51.85,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms: helpers with both parameter orders, by pointer, reference and value, early returns"
+      ],
+      "still_differs": "the original copies the effect pointer before the archetype lookup",
+      "suspected_cause": "an inline helper with a parameter of its own",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

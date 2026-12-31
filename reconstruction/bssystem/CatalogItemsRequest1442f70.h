@@ -20,25 +20,7 @@ struct Reply1443930;  // its WebRequest has Prepare at 0x1443930
 
 // A value that may be missing. A copy leaves the value alone when there is none, and the value is forgotten at the end.
 template <class Value>
-struct CopiedOptional
-{
-    CopiedOptional(const CopiedOptional& a_other) : hasValue(a_other.hasValue)
-    {
-        if (hasValue) {
-            value = a_other.value;
-        }
-    }
-
-    ~CopiedOptional()
-    {
-        if (hasValue) {
-            hasValue = false;
-        }
-    }
-
-    Value value;     // 00
-    bool  hasValue;  // sizeof(Value)
-};
+using CopiedOptional = OptionalStorage<Value>;
 
 // A text that may be missing.
 struct OptionalText1334f00

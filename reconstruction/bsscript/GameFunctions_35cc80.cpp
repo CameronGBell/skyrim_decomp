@@ -21,7 +21,7 @@ bool GameFunctions::SetRestrained(const SCRIPT_PARAMETER* a_paramInfo, ScriptDat
         if (actor) {
             if (restrained) {
                 actor->SetRestrained(true);
-                actor->Function6a61f0();
+                actor->StopMovement();
             } else {
                 actor->SetRestrained(false);
             }

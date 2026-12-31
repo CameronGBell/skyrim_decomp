@@ -11,8 +11,7 @@
 // Puts the texts for the two numbers and the text a_second into the path, then sets the headers.
 QueryRequest1424430::QueryRequest1424430(std::uint32_t a_first, std::uint32_t a_third, const Parameter1424430& a_second,
     RequestCallback<Reply14241f0>&& a_callback) :
-    // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply14241f0>(kMethod1, const_cast<char*>(MakePath1424430(a_first, a_second, a_third).text.Get()),
+    WebRequest<Reply14241f0>(kMethod1, MakePath1424430(a_first, a_second, a_third).GetPath(),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);

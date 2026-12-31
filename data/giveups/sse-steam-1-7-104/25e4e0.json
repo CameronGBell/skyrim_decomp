@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x25e4e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop forms",
+        "a for-each with a callback",
+        "split helpers",
+        "other spellings of the absolute value"
+      ],
+      "still_differs": "One register differs, it holds the item count in the first loop. Best: 280 of 280 bytes long, 49 of 280 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 17.5,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "container for-each templates with an early stop for both loops; a counting functor"
+      ],
+      "still_differs": "same length; the held and needed counts and the item count sit in swapped registers",
+      "suspected_cause": "also needs PlayerCharacter on TESObjectREFR, BGSConstructibleObject members at 0x40 and 0x50 and a TESContainer for-each",
+      "best_similarity": 82.1,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/25e4e0/1"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: loops, index outside the loop, accessor, compare forms"
+      ],
+      "still_differs": "the item count is held in another register; about 6% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

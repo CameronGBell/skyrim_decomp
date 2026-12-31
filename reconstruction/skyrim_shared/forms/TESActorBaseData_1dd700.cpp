@@ -1,14 +1,16 @@
-// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing).
+// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing; bscore/AutoMemContext.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the removal and the position type come from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1dd700 TESActorBaseData::AddFaction
 // CI hash: 0x1dd700 ?AddFaction@TESActorBaseData@@QEAAXPEAVTESFaction@@C@Z
 // Adapted bodies: AppendFaction adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the included header.
 // kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, base (local names): GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "TESActorBaseData_1dd700.h"
 
-#include "../../bscore/MemoryContextScope.h"
+#include "../../bscore/AutoMemContext.h"
 
 namespace
 {
@@ -21,7 +23,7 @@ namespace
 // entry instead), appends an entry when none matched, even for a rank of -1, and flags the owning actor base.
 void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
 {
-    MemoryContextScope scope(kFactionMemoryContext);
+    AutoMemContext scope(kFactionMemoryContext);
     if (a_faction) {
         bool found = false;
         FactionPosition it = BeginFaction(factions);
@@ -29,15 +31,12 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
             found = it.pointer->faction == a_faction;
             if (found) {
                 if (a_rank == kFactionRemoved) {
-                    it = factions.RemoveAt(it);
-                } else {
-                    it.pointer->rank = a_rank;
-                    // NOTE: the loop ends here, so nothing reads the advanced position.
-                    ++it.pointer;
+                    it = factions.RemoveAt(it);  // the entry after the removed one
+                    continue;
                 }
-            } else {
-                ++it.pointer;
+                it.pointer->rank = a_rank;
             }
+            ++it.pointer;
         }
         if (!found) {
             AppendFaction(factions, FACTION_RANK(a_faction, a_rank));

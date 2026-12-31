@@ -2,13 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimNotes, BSAnimNotes::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name BSAnimNotes::SaveBinary_140CF5250
-// NiObject, NiStream, NiBinaryStream, NiObject::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream, NiBinaryStream, NiObject::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject::SaveBinary is the callee at 0xedc7d0
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSAnimNote: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLinkID, absoluteCurrentPos, writeFn, binaryStream, notes, numNotes, unknown08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiObject.h"
 
 class BSAnimNote;
 
@@ -51,14 +53,6 @@ public:
 };
 static_assert(offsetof(NiStream, binaryStream) == 0x2A0, "NiStream::binaryStream offset");
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream& a_stream);  // external: 0xedc7d0
-
-    std::uint8_t unknown08[0x08];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class BSAnimNotes : public NiObject

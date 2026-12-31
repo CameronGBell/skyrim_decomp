@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cb870",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tested scoped event construction, a flag accessor, cached reference versus direct holder access, and three loop counter forms."
+      ],
+      "still_differs": "The two link walks change the saved registers and the state bit test folds into one comparison.",
+      "suspected_cause": "The accessors for the inline arrays may expose a different iteration bound or order of loads.",
+      "best_similarity": 53.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

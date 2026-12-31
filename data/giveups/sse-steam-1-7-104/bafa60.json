@@ -60,6 +60,39 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 90 forms: switch, if chain, helper, clamp, in four compiler settings"
+      ],
+      "still_differs": "the constant 1.0 is copied before the first branch, not after it; about 5% of the instructions",
+      "suspected_cause": "form of the first branch",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "switch with default early return plus negated lower-bound early return: 58 bytes, 50/58 matching bytes",
+        "early-return clamp variants, ternaries, assignments, zero local, default arm setting one"
+      ],
+      "still_differs": "the constant one copy is placed after the second mode test instead of before it; the lower zero result is copied from the comparison value instead of made in a separate register",
+      "suspected_cause": "the statement arrangement around the default and upper shared return and the bound check spelling changes where the compiler places the constant copy and how it returns zero",
+      "best_similarity": 86.21,
+      "similarity_basis": "aligned matching bytes of last compare (50/58)",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

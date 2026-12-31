@@ -1,10 +1,11 @@
 // Source exposure: mixed (sibling source body, through a matched unit; sibling symbol-file names; the pinned image listing; community headers).
 // Code origin: adapted (WriteValue); the rest is an original reconstruction from the pinned image listing; the form follows the matched 0xf162a0 (reconstruction/gamebryo/nimain/NiSpotLight_f162a0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiStream, NiBinaryStream, WriteFn, _absoluteCurrentPos, _readFn, _writeFn, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _absoluteCurrentPos, _writeFn, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // WriteValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// unk000, size, written, a_output, a_value, a_stream: GUESS(low)
-// a_this, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// size, written, a_output, a_value, a_stream: GUESS(low)
 // NiTCBFloatKey, NiTCBPosKey, NiTCBRotKey, SaveBinary, m_fTension, m_fContinuity, m_fBias: SYMBOLS(fo4-pdb); as in NiAnimationKey.h. The three settings sit at 8, 10 and 14, which fits a time with one, three and four floats
 // NiFloatKey, NiPosKey, NiRotKey: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
 // unk00, a_key: GUESS(low)
@@ -13,27 +14,7 @@
 #pragma once
 
 #include <cstdint>
-
-// A binary stream, down to the members the writes use.
-class NiBinaryStream
-{
-public:
-    using WriteFn = std::uint32_t(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-
-    virtual ~NiBinaryStream();
-
-    std::uint32_t _absoluteCurrentPos;  // 08
-    void*         _readFn;              // 10
-    WriteFn*      _writeFn;             // 18
-};
-
-// The object stream, down to its output.
-class NiStream
-{
-public:
-    std::uint8_t    unk000[0x2A0];  // 000
-    NiBinaryStream* oStr;           // 2A0
-};
+#include "../nimain/NiStream_f06bd0.h"
 
 // Writes one value and moves the position on by what was written.
 template <class T>

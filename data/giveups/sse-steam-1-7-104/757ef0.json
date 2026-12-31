@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x757ef0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Test fpfast recipe",
+        "Reorder sit/sleep state checks",
+        "Adjust branch nesting"
+      ],
+      "still_differs": "Candidate is 19 bytes shorter around the sit/sleep state fold checks.",
+      "suspected_cause": "Likely matches the sit/sleep state fold wall pattern (rule 41).",
+      "best_similarity": 85.17,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried coordinate-wise copy, posture flags, a four-bit bitfield and helper predicates for scale adjustment."
+      ],
+      "still_differs": "The four posture comparisons reduce to a single combined test.",
+      "suspected_cause": "The compiler folds the four even-valued cases into a compact range and parity check.",
+      "best_similarity": 75.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "bit field, accessor, helpers and switch with both compilers"
+      ],
+      "still_differs": "the original keeps four compares of the posture, the draft folds them into one",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,13 +2,14 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_4_o2.cpp:885
-// ExtraScriptedAnimDependence, RemoveScriptedDependentManager, DependentManager, BSExtraData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ExtraScriptedAnimDependence, RemoveScriptedDependentManager, DependentManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // BSPointerHandle, TESObjectREFR: declared in skyrim_shared/refs/TESObjectREFR_532c50.h
 // BSTTuple: declared in bscore/BSTTuple_793f80.h
 // BSTArray18d170, BSTArrayHeapAllocator18d170, BSTArrayBase18d170: GUESS(low) STANDIN; BSTArray and its bases with the members this unit needs
 // operator==: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetSize, GetItemIndex, RemoveFast, IsEmpty, MoveItems, operator[]: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
-// dependentManagers, next, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// dependentManagers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, size, data: GUESS(low) STANDIN
 // kNotFound, unk0C, unk04: GUESS(low) STANDIN
 #pragma once
@@ -17,6 +18,7 @@
 
 #include "bscore/BSTTuple_793f80.h"
 #include "skyrim_shared/refs/TESObjectREFR_532c50.h"
+#include "BSExtraData.h"
 
 class BSTArrayHeapAllocator18d170
 {
@@ -73,14 +75,6 @@ public:
     }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();                 // 00
-    virtual std::uint32_t GetType() const;  // 01
-
-    BSExtraData* next;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 class ExtraScriptedAnimDependence : public BSExtraData

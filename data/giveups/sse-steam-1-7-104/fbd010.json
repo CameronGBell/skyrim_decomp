@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbd010",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared vector operators and direct component arithmetic with a zero projection fast path."
+      ],
+      "still_differs": "The normal computation uses different temporary registers and the unwind information differs.",
+      "suspected_cause": "The order of evaluating the displacement components changes which registers need saving.",
+      "best_similarity": 45.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

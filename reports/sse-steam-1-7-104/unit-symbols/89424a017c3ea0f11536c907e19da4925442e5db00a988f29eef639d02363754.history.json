@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89424a017c3ea0f11536c907e19da4925442e5db00a988f29eef639d02363754.json",
+  "versions": [
+    {
+      "sha256": "89424a017c3ea0f11536c907e19da4925442e5db00a988f29eef639d02363754",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function96a420@@YAXAEBVFxDelegateArgs@@@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?g_limitedRaceMenuFlag@@3_NA",
+        "?g_closeQuestion20af140@@3PEBDEB",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@ButtonCount_969ea0@@QEAA_NAEBVIAllocatorFunctor@BSTArrayBase@@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_confirmButton20abc78@@3PEBDEB",
+        "?AddText@MessageButtons_969ea0@@QEAAIPEBD@Z",
+        "?g_confirmButton20abcc0@@3PEBDEB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7ConfirmCloseRaceSexMenuCallback@@6B@",
+        "?MessageBoxMenu_Create@@YAXAEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@AEBV?$BSTSmartPointer@VIMessageBoxCallback@@@@_NIIPEAVMessageButtons_969ea0@@@Z",
+        "??1MessageButtons_969ea0@@QEAA@XZ",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_nameQuestion20af0f8@@3PEBDEB",
+        "??_7ConfirmAndNameCallback@@6B@",
+        "??1Text96a420@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VIMessageBoxCallback@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1ButtonCount_969ea0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

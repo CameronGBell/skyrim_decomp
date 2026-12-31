@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a7590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "rotation written with plain floats and with a pair of vector values",
+        "result stored by component and through a temporary point"
+      ],
+      "still_differs": "register choice in the rotation",
+      "suspected_cause": "the original uses an inline sine and cosine helper of another form",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 25.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,9 +1,12 @@
-// Source exposure: mixed (community declarations, sibling shape, the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations, sibling shape, CrashLogger PDB names, the pinned image listing and its RTTI).
 // Code origin: adapted from the cited sibling body; layout checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/Misc/GridCell.cpp:70
 // GridArray, GridCellArray: EXE_RTTI
 // GridArray, GridCellArray, DetachAll, KillAll, SetCenter, Shift, Detach, ClearItem, MoveItem, SwapItem, unk08, unk0C, length, cells, unk20, land3DAttached, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GridCellArray::IsCellAttached: GUESS(low); as in the merged GridCellArray_226c40.h
+// x, y, a_x, a_y, a_arg: GUESS(low); names chosen here
+// GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // GridCellArray::Set: SIBLING(fo4-private@1b765c70, author-permission)
 #pragma once
 
@@ -42,6 +45,8 @@ public:
     void SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) override;  // 08
 
     void Set(std::uint32_t a_x, std::uint32_t a_y, TESObjectCELL* a_cell);  // compared: 0x227190
+    bool IsCellAttached(std::uint32_t x, std::uint32_t y) const;  // compared: 0x2271d0
+    void sub_1401D5440(void* a_arg, std::uint32_t a_x, std::uint32_t a_y);  // compared: 0x227710
 
     TESObjectCELL** cells;  // 18
     float unk20[3];  // 20

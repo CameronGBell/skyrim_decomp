@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94a1c8d313828dd87617d6ea171b6870db39fcfaa0ca388906fcde7775b0b651.json",
+  "versions": [
+    {
+      "sha256": "94a1c8d313828dd87617d6ea171b6870db39fcfaa0ca388906fcde7775b0b651",
+      "base": null,
+      "added": [
+        "__xmm@bf800000000000003f80000033a22169",
+        "__xmm@00000000000000000000000033a22169",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddOcclusionPlane@handler@ConsoleFunc@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "??DNiMatrix3@@QEBA?AU0@AEBU0@@Z",
+        "?g_memoryManagerGuard@@3IA",
+        "?g_memoryManager@@3UMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSOcclusionPlane@@QEAA@AEBUNiPoint3@@AEBUNiPoint2@@AEBUNiMatrix3@@@Z",
+        "?AddOcclusionShape@BSPortalGraph@@QEAAXPEAVBSOcclusionShape@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??3BSOcclusionShape@@SAXPEAX_K@Z",
+        "??1?$NiPointer@VBSOcclusionPlane@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

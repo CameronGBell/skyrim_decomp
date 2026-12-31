@@ -28,8 +28,8 @@
 
 #pragma once
 #include <cstdint>
-// BSExtraData, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
+#include "BSExtraData.h"
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // BGSSaveGameBuffer, SaveDataEndian: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class BGSSaveGameBuffer { public: void SaveDataEndian(const void*, std::uint32_t, std::uint32_t, std::uint32_t); };
 // ExtraFlags, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

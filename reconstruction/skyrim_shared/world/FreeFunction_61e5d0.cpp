@@ -4,6 +4,7 @@
 // Adapted bodies: BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, whose list names come from fnv_decomp and whose NiPointer resembles an f3_decomp file, as that header says (both CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectwaterdisplacement.cpp:247
 // 0x61e5d0 FreeFunction_61e5d0
+// CI hash: 0x61e5d0 ?FreeFunction_61e5d0@@YAXXZ
 #include "FreeFunction_61e5d0.h"
 
 // Clears the screen splatter, calls Functionfefb50 on another global object, then empties the list of active image

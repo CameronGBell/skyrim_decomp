@@ -31,6 +31,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the script value types that main has",
+        "the type taken by value and by reference",
+        "other tests for an array and an object"
+      ],
+      "still_differs": "the class is read at another point of the type tests",
+      "suspected_cause": "not known",
+      "best_similarity": 44.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

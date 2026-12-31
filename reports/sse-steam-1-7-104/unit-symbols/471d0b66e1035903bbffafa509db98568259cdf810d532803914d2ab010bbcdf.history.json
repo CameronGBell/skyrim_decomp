@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/471d0b66e1035903bbffafa509db98568259cdf810d532803914d2ab010bbcdf.json",
+  "versions": [
+    {
+      "sha256": "471d0b66e1035903bbffafa509db98568259cdf810d532803914d2ab010bbcdf",
+      "base": null,
+      "added": [
+        "?GetCameraPathToPlay@BGSCameraPath@@QEAAPEAV1@PEAVTESObjectREFR@@0@Z",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "?GetFormAt@NiFormArray@@QEBAPEAVTESForm@@I@Z",
+        "??_R0?AVBGSCameraPath@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}

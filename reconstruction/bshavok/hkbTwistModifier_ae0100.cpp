@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xae0100 hkbTwistModifier::hkbTwistModifier
 // CI hash: 0xae0100 ??0hkbTwistModifier@@QEAA@UhkFinishLoadedObjectFlag@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbTwistModifier_ae0100.h"
 
 // Runs on an object that was loaded in place; only what loading leaves open is set.

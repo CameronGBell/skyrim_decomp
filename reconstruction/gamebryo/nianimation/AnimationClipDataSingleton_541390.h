@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // AnimationClipDataSingleton, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI; the singleton bases sit at offset 8
-// AnimationClipDataSingleton::anim_datas, AnimationClipDataSingleton::mb_hkxFiles, BSTArray, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// ClipNameTable541390, BSTSingletonSDM::instance, AnimationClipDataSingleton::unk10, unk00, BSTArray::unk00, BSTArray::unk08, BSTArray::unk0C, BSTArray::unk10, BSTArray::unk14: GUESS(low)
+// AnimationClipDataSingleton::anim_datas, AnimationClipDataSingleton::mb_hkxFiles, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArray: from bscore/BSScrapArray.h, labelled there
+// ClipNameTable541390, BSTSingletonSDM::instance, AnimationClipDataSingleton::unk10, unk00: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSScrapArray.h"
 
 class BSFixedString;
 
@@ -39,24 +41,6 @@ public:
 
     // 00
     std::uint64_t unk00[0x5];
-};
-
-template <class T>
-class BSTArray
-{
-public:
-    ~BSTArray();
-
-    // 00
-    T* unk00;
-    // 08
-    std::uint32_t unk08;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    std::uint32_t unk10;
-    // 14
-    std::uint32_t unk14;
 };
 
 class AnimationClipDataSingleton : public BSTSingletonSDM<AnimationClipDataSingleton>

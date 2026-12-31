@@ -9,7 +9,8 @@
 // bhkSerializable, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::serializable, bhkShape, bhkShape::materialID, bhkShape::filterInfo, bhkShapeCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream, NiStream::Load1, Load2, Load3, Save1, Save2, Save3, Unk_07, RegisterFixedString, RegisterSaveObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream::ChangeObject, GetLinkIDFromObject, SaveLinkID, oStr, NiPointer, NiPointer::_ptr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiStream::ChangeObject, GetLinkIDFromObject, SaveLinkID, oStr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, NiBinaryStream::binary_write, NiBinaryStream::write, _absoluteCurrentPos, _readFn, _writeFn, ReadFn, WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld, ahkpWorld, bhkWorld, hkVector4, hkpCompressedMeshShape, hkpCompressedMeshShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,23 +24,12 @@
 #include <cstdint>
 
 #include "declarations/NiObject.h"
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
 class BSFixedString;
 class bhkWorld;
 class hkpWorld;
 class ahkpWorld;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const
-    {
-        return _ptr;
-    }
-
-    T* _ptr;  // 00
-};
 
 struct hkVector4
 {

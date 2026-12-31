@@ -1,11 +1,13 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations and sibling-build symbol names through hkArrayUtil.h; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
+// 0xc63600 BasicArrayImplementation::setSize
 // 0xc63670 BasicArrayImplementation::setSize
 // 0xc636e0 BasicArrayImplementation::setSize
 // 0xc63750 BasicArrayImplementation::setSize
+// CI hash: 0xc63600 ?setSize@?$BasicArrayImplementation@E$00@@UEAAXH@Z
 // CI hash: 0xc63670 ?setSize@?$BasicArrayImplementation@M$02@@UEAAXH@Z
 // CI hash: 0xc636e0 ?setSize@?$BasicArrayImplementation@PEAD$09@@UEAAXH@Z
 // CI hash: 0xc63750 ?setSize@?$BasicArrayImplementation@PEAVhkDataObjectImpl@@$07@@UEAAXH@Z
@@ -25,6 +27,7 @@ void BasicArrayImplementation<T, N>::setSize(std::int32_t a_size)
     elements._size = a_size;
 }
 
+template void BasicArrayImplementation<std::uint8_t, 1>::setSize(std::int32_t);
 template void BasicArrayImplementation<float, 3>::setSize(std::int32_t);
 template void BasicArrayImplementation<char*, 10>::setSize(std::int32_t);
 template void BasicArrayImplementation<hkDataObjectImpl*, 8>::setSize(std::int32_t);

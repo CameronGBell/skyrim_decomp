@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // TESContainer: EXE_RTTI
-// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the code needs
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // ContainerObject, TESContainer::containerObjects, TESContainer::numContainerObjects, TESContainer::allowStolenItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESContainer::SetAllowStolenItems, TESContainer::GetAllowStolenItems: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 struct ContainerObject;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 class TESContainer : public BaseFormComponent

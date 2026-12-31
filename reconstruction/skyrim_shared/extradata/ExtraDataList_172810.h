@@ -1,25 +1,21 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling source f4_decomp, cited for a resemblance only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraFlags: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataList::HasType, ExtraDataType, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, _lock, next, PresenceBitfield, HasType, bits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraFlags: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList::GetByType, ExtraDataList::HasType, ExtraDataType, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, _lock, PresenceBitfield, HasType, bits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::TestFlags172810, recordKind, head, unk08, presence, writerOwner, readerCount, held, owner, kind, mask, flagWord, flagRecord, present, anySet: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_a_f4.cpp:282 resembles PresenceBitfield::HasType (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "BSReadLockGuard_16e240.h"
+#include "BSExtraData.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
 {
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
 };
 
 // The flags record: one word of switches.
@@ -45,38 +41,6 @@ public:
 
     // 00
     std::uint8_t bits[0x18];
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& owner) :
-        held(&owner)
-    {
-        held->LockForRead();
-    }
-
-    ~BSReadLockGuard()
-    {
-        if (held) {
-            held->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
 };
 
 class ExtraDataList

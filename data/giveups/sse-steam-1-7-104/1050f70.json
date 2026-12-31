@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1050f70",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a destructor that is defaulted in the class, with a local object in a helper function",
+        "a destructor that is defined outside the class, which also stores the table of virtual functions"
+      ],
+      "still_differs": "nothing in the code; the unit needs the function that destroys the object, 0x1048e80",
+      "suspected_cause": "The destructor belongs into the unit of its real caller",
+      "best_similarity": 100.0,
+      "similarity_basis": "byte comparison",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

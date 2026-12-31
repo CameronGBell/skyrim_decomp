@@ -3,32 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffectController, ActiveEffectReferenceEffectController, ActiveEffectReferenceEffectController::GetFacingTarget, ActiveEffectReferenceEffectController::effect, ActiveEffect, ActiveEffect::caster: CRASHLOGGER_PDB(59818@2026.10.24); slot 0x18 of reconstruction/generated/crashlogger_pdb/types/ReferenceEffectController_vtbl.h, layouts from types/ActiveEffectReferenceEffectController.h and types/ActiveEffect.h. CrashLogger returns a smart pointer; the compared code returns the raw pointer in a register
 // ReferenceEffectController::Slot01..Slot17, ActiveEffect::unk00, ActorRefLock, g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same global name
-// Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLock.h"
+#include "../../bsscript/Actor_6c5220.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefLock = BSPointerHandleLock<BSPointerHandleManagerInterface<Actor>>;

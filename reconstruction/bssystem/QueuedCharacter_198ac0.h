@@ -57,6 +57,10 @@ protected:
     NiAVObject*                    p3D;              // 2C8
 };
 
+static_assert(sizeof(BSPointerHandle<TESObjectREFR>) == 0x4, "BSPointerHandle size");
+// The size covers the members seen here; the whole class has 0x2E0 bytes in bssystem/QueuedReference.h.
+static_assert(sizeof(QueuedReference) == 0x2D0, "QueuedReference size");
+
 class QueuedActor : public QueuedReference
 {
 };

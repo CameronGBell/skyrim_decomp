@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::WornHasKeyword: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member the compared code calls is declared
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as the merged unit bsscript/Script_330e90.h declares it
 // InventoryChanges: STANDIN GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges_22b6d0.h; only the member function the compared code calls is declared
 // InventoryChanges::Function22b6d0: GUESS(low); declared as the merged unit skyrim_shared/inventory/InventoryChanges_22b6d0.h declares them; presumably tests whether a worn item has the keyword
@@ -14,17 +14,12 @@
 #include <cstdint>
 
 #include "Script.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 class InventoryChanges
 {
 public:
     bool Function22b6d0(std::uintptr_t);  // compared callee: 0x22b6d0
-};
-
-class TESObjectREFR
-{
-public:
-    InventoryChanges* GetInventoryChanges() const;  // compared callee: 0x22b2c0
 };
 
 extern const char g_format18384c0[];

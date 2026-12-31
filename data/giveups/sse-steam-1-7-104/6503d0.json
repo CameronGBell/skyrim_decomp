@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6503d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used size checks for all three loops in place of nullable ranges."
+      ],
+      "still_differs": "Compiled output differs in the saved registers and item removal loop.",
+      "suspected_cause": "The empty iterator representation changes register allocation.",
+      "best_similarity": 22.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

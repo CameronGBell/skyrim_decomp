@@ -2,24 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementControllerAI, IMovementControllerRegisterInterface, BSTArrayBase, IAllocatorFunctor, BSTArrayAllocatorFunctor, BSTSmallArrayHeapAllocator: EXE_RTTI
-// Unk_01, Unk_02, Unk_03, BSFixedString, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddUninitialized, MovementRegistrant, RegistryEntry, RegistryArray, AddSlot, Slots, Grow, Regrow, slotCount, inLocal, heapSlots, localSlots, used, name, target, text, registry, registryLock, unk0C, unk10, tail110: GUESS(low)
+// Unk_01, Unk_02, Unk_03, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddUninitialized, MovementRegistrant, RegistryEntry, RegistryArray, AddSlot, Slots, Grow, Regrow, slotCount, inLocal, heapSlots, localSlots, used, name, target, registry, registryLock, unk0C, unk10, tail110: GUESS(low)
 // Adapted bodies: BSWriteLockGuard comes from the shared reconstruction/bscore/BSReadWriteLock.h, whose header cites its CommonLibSSE-NG source.
 // Entries, allocator: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <new>
 
 #include "../../../bscore/BSReadWriteLock.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* text;
-};
+#include "../../../bscore/BSFixedString.h"
 
 class BSTArrayBase
 {

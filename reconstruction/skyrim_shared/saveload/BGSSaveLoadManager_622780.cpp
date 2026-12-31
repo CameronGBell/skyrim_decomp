@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // 0x622780 BGSSaveLoadManager::Function622780
 // Adapted bodies: none
@@ -33,7 +33,7 @@ namespace
     };
 }
 
-void BGSSaveLoadManager::Function622780(void* a_arg)
+void BGSSaveLoadManager::Function622780(void* a_arg, std::uint32_t a_arg2)
 {
     Obj159b3b0 request;
     std::uint8_t out[0x110];

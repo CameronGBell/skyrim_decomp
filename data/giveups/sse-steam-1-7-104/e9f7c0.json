@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe9f7c0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form with a factory call, a growing output array and a copy from a paged source"
+      ],
+      "still_differs": "the object is read from its slot again each time; about 74% of the instructions",
+      "suspected_cause": "layout of the owner",
+      "best_similarity": 26.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

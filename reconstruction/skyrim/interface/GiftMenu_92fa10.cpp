@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x92fa10 GiftMenu::Function92fa10
+// CI hash: 0x92fa10 ?Function92fa10@GiftMenu@@SAXAEBVFxDelegateArgs@@@Z
 // Adapted bodies: the compared function, from BarterMenu::Function9013c0 (skyrim/interface/BarterMenu_9013c0)
 #include "GiftMenu_92fa10.h"
 

@@ -1,9 +1,11 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names, sibling-source).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
-// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
-// BaseFormComponent, TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::InitializeData, ::AsReference2, ::SetAltered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other slot names 04 to 3A follow the NG header too and only the slot order matters here
+// Code origin: CommonLibSSE-NG declarations and Address Library, CrashLogger PDB and Fallout 4 sibling names, as labelled below.
+// Adapted bodies: none declared; tools/check_origin.py reports only trivial matches for this unit
+// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 2b07cb3e.
+// BaseFormComponent: declared and labelled in the included BaseFormComponent.h
+// TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::InitializeData, ::AsReference2, ::SetAltered, ::AddChange, ::RemoveChange, ::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other slot names 04 to 3A follow the NG header too and only the slot order matters here
 // TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::RecordFlags, ::ChangeFlags, kAltered, kPersistent, kTemporary, kFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::InGameFormFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,20 +13,72 @@
 // TESForm::GetGoldValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); id 14978 names this address; NG declares the name but implements it itself
 // TESFileContainer, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array layout (data, size) is read from the listings
 // TESFile: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESDataHandler, TESDataHandler::IsTemporaryFormID: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESDataHandler::singleton: GUESS(low); the global pointer at RVA 0x219ded8, which NG reads through GetSingleton
-// ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// EnchantmentItem, TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; the names of the type descriptors the casts use, read from the image RTTI
-// BGSSaveGameBuffer, BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveFormBuffer::unk18: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; SaveDataEndian takes more parameters than NG declares
-// BGSSaveFormBuffer::unk1B: GUESS(low); a byte at offset 0x1B whose bit 0 SaveGame tests; NG declares the region only as unk18
-// BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType, FormType::Faction, FormType::MagicEffect, FormType::Enchantment, FormType::Spell, FormType::Scroll, FormType::Activator, FormType::TalkingActivator, FormType::Armor, FormType::Book, FormType::Container, FormType::Door, FormType::Ingredient, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::MovableStatic, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::Weapon, FormType::Ammo, FormType::NPC, FormType::KeyMaster, FormType::AlchemyItem, FormType::IdleMarker, FormType::ConstructibleObject, FormType::Projectile, FormType::Hazard, FormType::Cell, FormType::Reference, FormType::ActorCharacter, FormType::ProjectileCone, FormType::PlacedHazard, FormType::WorldSpace, FormType::Land, FormType::NavMesh, FormType::Package, FormType::FormList, FormType::Shout, FormType::SoundRecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
+// FormType::ReferenceAlias, FormType::ActiveMagicEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local spellings, the numbers are the VMTYPEID of BGSRefAlias (include/RE/B/BGSRefAlias.h:18) and ActiveEffect (include/RE/A/ActiveEffect.h:31), not entries of FormTypes.h
+// FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::IsCreated, ::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); declared only; the callees at RVA 0x1e6010 (which TESForm.cpp records as IsTemporaryFormID) and 0x1e5860; the name list puts a number behind LookupFormById
+// TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, declared here
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 (TESForm::AsActor)
+// TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
+// EnchantmentItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESDataHandler, TESDataHandler::IsTemporaryFormID: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/TESDataHandler_1e6010.h
+// TESDataHandler::singleton: GUESS(low); through skyrim_shared/forms/TESDataHandler_1e6010.h
+// ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/ExtraDataList_1e1fd0.h
+// TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/MagicItem_1f3560.h
+// TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; through skyrim_shared/forms/MagicItem_1f3560.h
+// BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h
+// BGSSaveFormBuffer::unk1B: GUESS(low); through skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h
+// BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h
 #pragma once
 
 #include <cstdint>
 
+#include "../forms/BaseFormComponent.h"
+
 enum class FormType : std::uint8_t {
-    None = 0
+    None                = 0,
+    Faction             = 0x0B,
+    MagicEffect         = 0x12,
+    Enchantment         = 0x15,
+    Spell               = 0x16,
+    Scroll              = 0x17,
+    Activator           = 0x18,
+    TalkingActivator    = 0x19,
+    Armor               = 0x1A,
+    Book                = 0x1B,
+    Container           = 0x1C,
+    Door                = 0x1D,
+    Ingredient          = 0x1E,
+    Light               = 0x1F,
+    Static              = 0x22,
+    StaticCollection    = 0x23,
+    MovableStatic       = 0x24,
+    Tree                = 0x26,
+    Flora               = 0x27,
+    Furniture           = 0x28,
+    Weapon              = 0x29,
+    Ammo                = 0x2A,
+    NPC                 = 0x2B,
+    KeyMaster           = 0x2D,
+    AlchemyItem         = 0x2E,
+    IdleMarker          = 0x2F,
+    ConstructibleObject = 0x31,
+    Projectile          = 0x32,
+    Hazard              = 0x33,
+    Cell                = 0x3C,
+    Reference           = 0x3D,
+    ActorCharacter      = 0x3E,
+    ProjectileCone      = 0x44,
+    PlacedHazard        = 0x46,
+    WorldSpace          = 0x47,
+    Land                = 0x48,
+    NavMesh             = 0x49,
+    Package             = 0x4F,
+    FormList            = 0x5B,
+    Shout               = 0x77,
+    SoundRecord         = 0x80,
+    ReferenceAlias      = 0x8C,
+    ActiveMagicEffect   = 0x8E,
 };
 
 using FormID = std::uint32_t;
@@ -37,18 +91,9 @@ class FORM_GROUP;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class EnchantmentItem;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();                            // 00
-    virtual void InitializeDataComponent() = 0;              // 01
-    virtual void ClearDataComponent() = 0;                   // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);    // 03
-};
-
-
-class Actor;
+class ExtraDataList;
 class TESFile;
+class Actor;
 
 struct TESFileArray {
     TESFile**     data;  // 00
@@ -58,11 +103,6 @@ struct TESFileArray {
 class TESFileContainer {
 public:
     TESFileArray* array;  // 0
-};
-
-class ExtraDataList {
-public:
-    EnchantmentItem* GetEnchantment();
 };
 
 class TESForm : public BaseFormComponent {
@@ -147,10 +187,14 @@ public:
     virtual const char*                GetObjectTypeName() const;                              // 39
     virtual bool                       QAvailableInGame() const;                               // 3A
 
+    static TESForm*  LookupFormById(FormID a_formID);
+    bool             IsCreated() const;
+    Actor*           AsActor();
     std::int32_t     GetGoldValue() const;
     EnchantmentItem* GetEnchantment(ExtraDataList* a_extraList);
     bool             IsPersistent() const;
     bool             IsTemporaryFormID() const;
+    const char*      GetFormName() const;
 
     // members
     TESFileContainer sourceFiles;      // 08
@@ -162,76 +206,3 @@ public:
     std::uint32_t    pad1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "layout");
-
-class TESEnchantableForm : public BaseFormComponent {
-public:
-    EnchantmentItem* formEnchanting;  // 08
-    std::uint32_t    unk10;           // 10
-    std::uint32_t    pad14;           // 14
-};
-
-class TESValueForm : public BaseFormComponent {
-public:
-    std::int32_t  value;   // 08
-    std::uint32_t pad0C;   // 0C
-};
-
-class MagicItem : public TESForm {
-public:
-    float CalculateCost(Actor* a_caster) const;
-};
-
-class AlchemyItem : public MagicItem {
-};
-
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();  // 00
-
-    void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_count, std::uint32_t a_arg4);
-
-    void*         buffer;          // 08
-    std::uint32_t size;            // 10
-    std::uint32_t bufferPosition;  // 14
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    std::uint8_t  unk18[3];  // 18
-    std::uint8_t  unk1B;     // 1B, bit 0 tested by SaveGame (seen in the listing)
-    std::uint32_t unk1C;     // 1C
-    std::uint64_t unk20;  // 20
-    TESForm*      form;   // 28
-};
-
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();  // 00
-
-    void LoadDataEndian(void* a_data, std::uint32_t a_offset, std::uint32_t a_size);
-
-    void*         buffer;          // 08
-    std::uint64_t unk10;           // 10
-    std::uint32_t unk18;           // 18
-    std::uint32_t unk1C;           // 1C
-    std::uint32_t unk20;           // 20
-    std::uint32_t bufferPosition;  // 24
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-public:
-    FormID        formID;            // 28
-    std::uint32_t size;              // 2C
-    std::uint32_t uncompressedSize;  // 30
-    std::uint32_t pad34;             // 34
-    TESForm*      form;              // 38
-    std::uint32_t changeFlags;       // 40
-    std::uint32_t oldChangeFlags;    // 44
-};
-
-class TESDataHandler {
-public:
-    bool IsTemporaryFormID(FormID a_formID);
-
-    static TESDataHandler* singleton;
-};

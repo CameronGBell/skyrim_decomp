@@ -8,4 +8,4 @@
 #include "IMovementInterface_17b6a50.h"
 
 // Destroys the object when the program ends.
-Object17b6a50 g_object3350a58;
+IMovementInterface g_object3350a58;

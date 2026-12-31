@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/13bef49ab6ab1b8b8d7bf5d1d4e015acbf89d2cf53f7c07fea7ba71f1e1fea32.json",
+  "versions": [
+    {
+      "sha256": "13bef49ab6ab1b8b8d7bf5d1d4e015acbf89d2cf53f7c07fea7ba71f1e1fea32",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Start@DispelEffect@@UEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?VisitEffects@MagicTarget@@QEAAXAEAVForEachActiveEffectVisitor@1@@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??_7DispelAppropriateEffectsVisitor@?A0x4a8e8fee@@6B@",
+        "??1DispelAppropriateEffectsVisitor@?A0x4a8e8fee@@UEAA@XZ"
+      ]
+    }
+  ]
+}

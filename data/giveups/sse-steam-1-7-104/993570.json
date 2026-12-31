@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x993570",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about 8 forms: the movie read directly, own blocks for the viewport and a value, a masked type"
+      ],
+      "still_differs": "the frame is 30h bytes larger and the locals have other places; about 23% of the instructions",
+      "suspected_cause": "scopes of the viewport and the arguments",
+      "best_similarity": 77.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

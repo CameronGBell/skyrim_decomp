@@ -1,0 +1,235 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "087534cef65296a577962cada96d7ac5ffd5a35e8dde43e4c45108e110458e0a",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSimpleList_183090.h",
+          "reconstruction/bscore/BSString_5bdd80.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/interface/MenuTopicManager_5ee040.cpp",
+          "reconstruction/skyrim/interface/MenuTopicManager_5ee040.h",
+          "reconstruction/skyrim/magic/ActiveEffect_5bcc20.h",
+          "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h",
+          "reconstruction/unmapped/support/FreeFunction_10c1d0.h",
+          "reconstruction/unmapped/support/FreeFunction_10c240.h",
+          "reconstruction/unmapped/support/FreeFunction_5865d0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ac3eaa19ba87aee8f4931f7e270fcb378f5b6818",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "a7955830697dfb1e802abf24b0a5bce2e71f8e6e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7bee665c5a1b9b611ac94b0c1abe66bc8bc0af63eeee935388e6b2fe895a1a2e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "49e6b291ee9bf473c0419bfdf4237e5e27ece13ae87a27fd5f97c3faa96107fa",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52865680246,
+    "rva": "0x5ee040",
+    "schema": 2,
+    "source_sha256": "eb899ec536ccfe6aaf8939e8c6ef962b21b05a0ad87da127c9fa05f39ee50d3f",
+    "status": "pass",
+    "symbols": [
+      "?LoadGame@Dialogue@MenuTopicManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7bee665c5a1b9b611ac94b0c1abe66bc8bc0af63eeee935388e6b2fe895a1a2e",
+      "normalized_sha256": "49e6b291ee9bf473c0419bfdf4237e5e27ece13ae87a27fd5f97c3faa96107fa",
+      "rva": 6217792,
+      "size": 787
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/MenuTopicManager_5ee040.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Claude Code",
+  "function_id": "sse-steam-1-7-104-0x5ee040",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "48434525f0c83c61c296bc750917b3bca7e55727425916937686dc3a4c9350e1",
+          "code_sections": 1,
+          "object_sha256": "087534cef65296a577962cada96d7ac5ffd5a35e8dde43e4c45108e110458e0a"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 160,
+          "code_bytes_exact": 627,
+          "code_bytes_total": 787,
+          "eh": {
+            "bytes": 112,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 38,
+            "REL32_1": 2
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 6217792,
+          "size": 787,
+          "symbol": "?LoadGame@Dialogue@MenuTopicManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/MenuTopicManager_5ee040.cpp",
+          "source_revision": "eb899ec536ccfe6aaf8939e8c6ef962b21b05a0ad87da127c9fa05f39ee50d3f"
+        },
+        "symbol_map_sha256": "1994521c35b1d25bb547e6b7138b2441218bc8f3dba4ac93b857af3aa18260dd",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x5ee040"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/MenuTopicManager_5ee040.cpp",
+    "digest": "eb899ec536ccfe6aaf8939e8c6ef962b21b05a0ad87da127c9fa05f39ee50d3f",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSimpleList_183090.h",
+      "reconstruction/bscore/BSString_5bdd80.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/interface/MenuTopicManager_5ee040.cpp",
+      "reconstruction/skyrim/interface/MenuTopicManager_5ee040.h",
+      "reconstruction/skyrim/magic/ActiveEffect_5bcc20.h",
+      "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h",
+      "reconstruction/unmapped/support/FreeFunction_10c1d0.h",
+      "reconstruction/unmapped/support/FreeFunction_10c240.h",
+      "reconstruction/unmapped/support/FreeFunction_5865d0.h"
+    ]
+  },
+  "submitter": "dunwich",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/1994521c35b1d25bb547e6b7138b2441218bc8f3dba4ac93b857af3aa18260dd.json",
+    "sha256": "1994521c35b1d25bb547e6b7138b2441218bc8f3dba4ac93b857af3aa18260dd"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

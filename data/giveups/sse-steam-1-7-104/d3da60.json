@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3da60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Normal and no-exception recipes, a default smart pointer and conditional or explicit bit selection."
+      ],
+      "still_differs": "Saved register selection and condition evaluation still differ.",
+      "suspected_cause": "The record construction and script value helpers are uncertain.",
+      "best_similarity": 31.28,
+      "similarity_basis": "66 of 211 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

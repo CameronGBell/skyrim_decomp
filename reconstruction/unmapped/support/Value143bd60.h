@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the headers QueryRequest13560f0.h, UrlText_13e5980.h and OptionalValue_132f420.h, which state their own sources).
+// Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the headers QueryRequest13560f0.h, UrlText_13e5980.h and WebRequest_1353b50.h, which state their own sources).
 // Code origin: the shape of the function follows PathRequest143f230 in unmapped/support/PathRequest143f230.h and .cpp of pull request 4713 at 492003c5b8 (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: AddIds143bd60, after PathRequest143f230::MakePath of pull request 4713 at 492003c5b8 (same contributor, CC0-1.0)
@@ -6,14 +6,13 @@
 // AddIds143bd60, a_url, a_ids, AppendRest143bb80, a_value: GUESS(low)
 // NumberText139deb0, SetFormatted, a_format: GUESS(low) STANDIN; the merged Obj139deb0 knows 0x139deb0 only on an owner without members
 // g_format1b09fc0, g_name1b17038, g_name1b17048: GUESS(low); texts of the image, declared only
-// OptionalValue, value, engaged, UrlText_13e5980, Append143bd60, EmptyText139e8f0, TextOf13560f0, AddParameter13e5fe0: from unmapped/support/OptionalValue_132f420.h, UrlText_13e5980.h, EmptyText139e8f0.h and QueryRequest13560f0.h, labelled there
+// OptionalValue, value, hasValue, UrlText_13e5980, Append143bd60, EmptyText139e8f0, TextOf13560f0, AddParameter13e5fe0: from bssystem/WebRequest_1353b50.h, UrlText_13e5980.h, EmptyText139e8f0.h and QueryRequest13560f0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "EmptyText139e8f0.h"
-#include "OptionalValue_132f420.h"
 #include "QueryRequest13560f0.h"
 #include "UrlText_13e5980.h"
 
@@ -48,10 +47,10 @@ static_assert(sizeof(NumberText139deb0) == 0x40, "NumberText139deb0 size");
 // Adds the two numbers of a_ids to a_url as text. A missing number is left out.
 inline void AddIds143bd60(UrlText_13e5980* a_url, const ValueIds143bd60* a_ids)
 {
-    if (a_ids->unk00.engaged) {
+    if (a_ids->unk00.hasValue) {
         AddParameter13e5fe0(a_url, g_name1b17038, TextOf13560f0(NumberText139deb0().SetFormatted(g_format1b09fc0, a_ids->unk00.value)));
     }
-    if (a_ids->unk10.engaged) {
+    if (a_ids->unk10.hasValue) {
         AddParameter13e5fe0(a_url, g_name1b17048, TextOf13560f0(NumberText139deb0().SetFormatted(g_format1b09fc0, a_ids->unk10.value)));
     }
 }

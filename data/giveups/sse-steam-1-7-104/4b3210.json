@@ -28,6 +28,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/4b3210.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Pairing each index with its offset scored 881. A narrow stride scored 930. A fixed three-corner loop scored 896. Pairing positions with indices scored 453."
+      ],
+      "still_differs": "Keep the vertex base, normal base and stride in one view. Load three widened indices before reading positions and use the same indices for normals. This gave 1069 bytes against 1078. The target copies each index before forming the stride product. The candidate keeps the original index live instead.",
+      "suspected_cause": "Those three missing copies affect register use through polygon setup. The normal flag and normal base also exchange stack locations. Check their lifetimes before changing the normal calculation. Three reference differences remain unverified.",
+      "best_similarity": 87.94,
+      "similarity_basis": "948/1078 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/4b3210-decal-index-order.md"
+      }
     }
   ]
 }

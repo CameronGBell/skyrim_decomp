@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbbbbd0 BSTimerModifier::BSTimerModifier
 // CI hash: 0xbbbbd0 ??0BSTimerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSTimerModifier_bbbbd0.h"
 
 // Sets a new object to its starting values.

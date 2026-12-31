@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing; RequestPath_136eb50::Get and the members of the two request classes follow the merged ServiceRequest.h.
 // Adapted bodies: RequestPath_136eb50::Get from InlineText::Get in reconstruction/unmapped/support/ServiceRequest.h (CC0-1.0).
 // PreferenceRequest_136eb50, PreferenceParams_136eb50, WriteTo, unk00, unk20: GUESS(low) STANDIN; after the path that the request is sent to
+// version, platform, action: GUESS(low) STANDIN; what the caller asks for
 // RequestPath_136eb50, Append, Get, heap, length, inlineText, unkFC0, unkFC1, MakePath_136eb50: GUESS(low) STANDIN
 // RequestCore_136eb50, Function13d4000, Function13d48b0, Function13d3e90, Function13d3e40, Function13d3f00, Function13d4050, Function13d4160, a_language: GUESS(low) STANDIN
 // RequestBody_136eb50, ResponseRequest_136eb50, AddAgentHeader, AddHeader_1349740, body, response, unk23038: GUESS(low) STANDIN
@@ -105,9 +106,12 @@ static_assert(sizeof(ResponseRequest_136eb50) == 0x23040, "ResponseRequest_136eb
 // What the caller asks for. Partial view: only what the constructor reads is declared.
 struct PreferenceParams_136eb50
 {
-    void WriteTo(RequestBody* a_body) const;  // callee at 0x13d2740, declared only; guess: writes the members as the request's text
+    void WriteTo(RequestBody* a_body) const;  // 0x13d2740, defined in PreferenceParams_136eb50.cpp; guess: writes the members as the request's text
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint8_t  unk00[0x08];  // 00
+    const char*   version;      // 08
+    std::uint64_t platform;     // 10
+    std::uint64_t action;       // 18
     const char*  unk20;        // 20; the middle part of the path
 };
 static_assert(offsetof(PreferenceParams_136eb50, unk20) == 0x20, "PreferenceParams_136eb50::unk20 offset");

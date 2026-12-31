@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb41320 hkpMoppBvTreeShape::hkpMoppBvTreeShape
 // CI hash: 0xb41320 ??0hkpMoppBvTreeShape@@QEAA@PEAVhkReferencedObject@@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpMoppBvTreeShape_b41320.h"
 
 // Builds the object from its arguments.

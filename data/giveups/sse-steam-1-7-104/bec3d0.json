@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbec3d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 20 forms; it matches only with a second store of the same value, which has no effect and is not allowed"
+      ],
+      "still_differs": "one store of a flag; without it about 89% of the instructions agree",
+      "suspected_cause": "how the flag was written",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,50 +1,27 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: CombatController::StartBehavior_563850 is adapted from the Fallout 4 decompilation; offsets, slots, sizes and constants are read from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408a0000_2_o2.cpp:736
 // Adapted bodies: CombatController::StartBehavior_563850 from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408a0000_2_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorTreeManager, CombatBehaviorTreeManager::GetSingleton, CombatBehaviorTreeManager::FindTree, CombatBehaviorController::Start: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, TESForm, TESObjectREFR, Actor, ActorHandle, BSFixedString, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
-// BSPointerHandle, BSPointerHandleManagerInterface, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, ActorHandle, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // CombatActorRef, CombatActorLock, CombatController::GetAttackerRef, Actor::Function6af250: the same local types and names as in the merged unit skyrim/ai/combat/CombatActorRef.h
 // CombatController::StartBehavior_563850, unk00 to unk43: GUESS(low); placeholders for the parts not used here and local names
 // CombatBehaviorTree::root: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    std::int32_t Function6af250();  // callee at 0x6af250, declared only
-};
+#include "../../../bscore/BSFixedString.h"
 
 using ActorHandle = BSPointerHandle<Actor>;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_string);  // callee at 0xeb0f90, declared only
-    ~BSFixedString();                              // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 
 class CombatBehaviorTreeNode;
 

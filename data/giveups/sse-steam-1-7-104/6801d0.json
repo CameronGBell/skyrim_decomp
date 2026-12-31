@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6801d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one round with a guessed package type"
+      ],
+      "still_differs": "the frame, the saved registers, and two virtual calls that are missing; about 64% of the instructions",
+      "suspected_cause": "the package type is not known",
+      "best_similarity": 36.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested package setup with handle copies by value, component setters, lookup by output parameter or return, and a resolving constructor."
+      ],
+      "still_differs": "A returned pointer holder aligns most of the function but skips the initial null store. An explicit lookup changes the frame.",
+      "suspected_cause": "Passing the holder by address appears to inhibit reuse of the resolved pointer.",
+      "best_similarity": 91.85,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

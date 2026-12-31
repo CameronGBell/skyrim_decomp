@@ -24,6 +24,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e1700.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried conditional flag updates, separate branches, a visitor helper, and a flags local."
+      ],
+      "still_differs": "The branch form swaps saved registers. A local folded the two paths into one update.",
+      "suspected_cause": "Register allocation changes when the compiler merges the hit mask alternatives.",
+      "best_similarity": 87.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

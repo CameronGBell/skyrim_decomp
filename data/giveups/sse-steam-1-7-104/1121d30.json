@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1121d30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the form of the merged twin at 0x1121df0",
+        "both operand orders of each product"
+      ],
+      "still_differs": "which difference is copied before the first product",
+      "suspected_cause": "The operands of one product are in the other order",
+      "best_similarity": 96.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

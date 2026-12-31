@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb14750 hkbMoveCharacterModifier::hkbMoveCharacterModifier
 // CI hash: 0xb14750 ??0hkbMoveCharacterModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbMoveCharacterModifier_b14750.h"
 
 // Copies another object.

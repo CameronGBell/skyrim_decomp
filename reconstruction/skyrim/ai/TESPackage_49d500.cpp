@@ -1,4 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image, community names, CrashLogger names and sibling symbol map via TESForm_262b20.h). Public sibling comparison identified this similarity.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_d_o2.cpp:851 resembles TESPackage::SaveGame (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -24,7 +25,6 @@ public:
 
 void TESPackage::SaveGame(BGSSaveFormBuffer* a_buf)
 {
-    std::uint32_t formID = *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x14);
     if (!g_dataHandler219ded8->IsTemporaryFormID(formID)) {
         return;
     }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x274090",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one draft of loading a model with a scale and a replacement node"
+      ],
+      "still_differs": "the start of the function and most of the body; about 66% of the instructions",
+      "suspected_cause": "virtual functions of three slots are not declared",
+      "best_similarity": 34.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

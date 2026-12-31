@@ -26,6 +26,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/d38650.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 forms: helpers with the environment, accessor, context local"
+      ],
+      "still_differs": "the address of the name context is computed once, the target does it for each call; about 14% of the instructions",
+      "suspected_cause": "helper that takes the environment",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

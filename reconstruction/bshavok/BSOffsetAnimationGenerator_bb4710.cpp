@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information and reflection data; through hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (Fallout 4 sibling resemblance only, the pinned image listing and its run-time type information and reflection data; through hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: written from the pinned image listing; the shape follows merged 0xb051e0 (bshavok/hkbReferencePoseGenerator_b051e0), with the class and its members replaced.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb4710 BSOffsetAnimationGenerator::BSOffsetAnimationGenerator
 // CI hash: 0xbb4710 ??0BSOffsetAnimationGenerator@@QEAA@XZ
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_f_o2.cpp (CC0-1.0; constructor resemblance flagged by the origin check, no adaptation from this file)
 // Adapted bodies: the constructor follows merged 0xb051e0 (bshavok/hkbReferencePoseGenerator_b051e0).
 #include "BSOffsetAnimationGenerator_bb4710.h"
 

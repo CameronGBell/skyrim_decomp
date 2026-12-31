@@ -6,6 +6,7 @@
 // NiBoundingVolume::LoadBinary, NiBoundingVolume::SaveBinary, NiBoundingVolume::~NiBoundingVolume, NiBoundingVolume::Type, NiBoundingVolume::WhichObjectIntersect, NiBoundingVolume::UpdateWorldData, NiBoundingVolume::Create, NiBoundingVolume::Clone, NiBoundingVolume::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, NiPoint3::ZERO, NiStream, NiTransform, MemoryManager: declared in gamebryo/nimain/NiNode_ee1330.h and the MemoryManager.h it includes
 // g_unitX20ced48, g_unitY20ced58, g_unitZ20ced68, g_unitAll20ced78: GUESS(low) STANDIN
+// NiBoxBV::CreateFromStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiBox::center, NiBox::axis, NiBox::extent, NiBoxBV::box, NiBoundingVolume::operator new: GUESS(low) STANDIN
 // Adapted bodies: operator new (operatornew) is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_2_o2.cpp:48
@@ -71,6 +72,9 @@ public:
     NiBoxBV(const NiPoint3& a_extent = g_unitAll20ced78, const NiPoint3& a_center = NiPoint3::ZERO,
         const NiPoint3& a_axisX = g_unitX20ced48, const NiPoint3& a_axisY = g_unitY20ced58,
         const NiPoint3& a_axisZ = g_unitZ20ced68);  // callee at 0xf2db60
+    static NiBoundingVolume* CreateFromStream(NiStream& a_stream);  // compared: 0xf2d940
+
+    NiBoundingVolume* Create() const override;  // 06, compared: 0xf383a0
 
     void SetBox(const NiBox& a_box) { box = a_box; }
 

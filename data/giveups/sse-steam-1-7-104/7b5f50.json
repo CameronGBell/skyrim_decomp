@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b5f50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterator with a destructor and a null-checked value: right shape",
+        "sphere test as helper, break, other order of the loop conditions"
+      ],
+      "still_differs": "the result flag and the flag of the end iterator swap registers",
+      "suspected_cause": "form of the end iterator temporary",
+      "best_distance": 1.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

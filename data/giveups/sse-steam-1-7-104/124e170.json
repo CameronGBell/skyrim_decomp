@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x124e170",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "removal of links with a reset of the held reference"
+      ],
+      "still_differs": "the size is kept in a register, and one more mask of the count; about 60% of the instructions",
+      "suspected_cause": "the inline reference count",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

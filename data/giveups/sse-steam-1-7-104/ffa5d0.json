@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffa5d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "over a quarter of the instructions; the cause was not narrowed down",
+      "suspected_cause": "unknown",
+      "best_similarity": 73,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the flush outside the condition, a helper that splits the range"
+      ],
+      "still_differs": "two registers are swapped and two stores are not joined; 274 against 279 bytes",
+      "suspected_cause": "the range helper",
+      "best_similarity": 26.88,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

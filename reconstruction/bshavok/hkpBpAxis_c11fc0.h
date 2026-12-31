@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; through bshavok/hkArray.h).
 // Code origin: written from the pinned image listing; the class layouts follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkp3AxisSweep, BpInt, hkpBpNode, hkpBpEndPoint, hkpBpAxis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the nested types the functions use are declared. That the functions belong here is a guess: the step between nodes and the offsets in the table fit hkpBpNode
@@ -7,6 +7,7 @@
 // g_members20c6f28: GUESS(low); the image holds six byte offsets into a node, taken here as pointers to its members
 // a_nodes, a_newSize, a_newPoints, a_numNew: GUESS(low)
 // hkArray: from bshavok/hkArray.h, labelled there
+// _data: from bshavok/hkArray.h, labelled there
 #pragma once
 
 #include <cstddef>

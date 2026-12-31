@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1141b10",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about 30 forms of the default constructor of the edge"
+      ],
+      "still_differs": "Where the one-time setup of the static empty edge is placed",
+      "suspected_cause": "An initial value that the compiler does not work out in advance",
+      "best_similarity": 91.5,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; names from the 2013 linker map and CrashLogger PDB names, through a merged header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: CC0-1.0
+// 0x7db5c0 BSDirectAtModifierInterface::~BSDirectAtModifierInterface
+// CI hash: 0x7db5c0 ??1BSDirectAtModifierInterface@@UEAA@XZ
+// Adapted bodies: none
+#include "BSDirectAtModifierInterface_7db5c0.h"
+
+// Has nothing of its own to release; the singleton base forgets the object's address.
+// The destructor body itself is empty.
+BSDirectAtModifierInterface::~BSDirectAtModifierInterface() {}

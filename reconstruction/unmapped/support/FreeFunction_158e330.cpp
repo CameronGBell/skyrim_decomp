@@ -2,10 +2,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x158e330 Function158e330
+// CI hash: 0x158e330 ?Function158e330@@YAIII@Z
 // Adapted bodies: none
 #include "FreeFunction_158e330.h"
 
-// Map a shader technique kind and feature bitmask to a slot count.
+// Guess: map a shader technique kind and feature bitmask to a slot count.
 std::uint32_t Function158e330(std::uint32_t kind, std::uint32_t flags)
 {
     if (kind == 6u && (flags & 0x200000u) != 0u)

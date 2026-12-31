@@ -1,59 +1,41 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: the allocator and the instantiation follow HookAllocator126c120 in unmapped/support/HookAllocator126c120.h and .cpp of pull request 4184 at 8d3b9660eb (same contributor, CC0-1.0), on top of the merged HookAllocator1382db0.h; the vector is the standard header template of the compiler.
+// Source exposure: mixed (the pinned image listing; the accepted headers TextRecord1263460_126c430.h, HookedText_1268750.h, InlineText126ba90.h and InlineText126bc50.h with what they include, labelled there).
+// Code origin: the instantiation follows HookAllocator126c120 in unmapped/support/HookAllocator126c120.h and .cpp of pull request 4184 at 8d3b9660eb (same contributor, CC0-1.0), on top of the merged HookAllocator1382db0.h; the vector is the standard header template of the compiler.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: allocate, from HookAllocator126c120 of pull request 4184 at 8d3b9660eb (same contributor, CC0-1.0); the compared body is the copy constructor of the standard container
+// Adapted bodies: none; the compared body is the copy constructor of the standard container
 // Item126c5e0, unk00, unk18, unk30: GUESS(low) STANDIN; the items of a vector
-// Item126c2a0, block00, unk08, block18, unk20, block30, unk38, block70, unk78, blockC0, unkC8, a_other: GUESS(low) STANDIN; the items of the two vectors inside each item. The members are those of the merged Item108 in HookedVector_12735a0.h, which has the same size and destructor; declared again because Item108 declares no copy constructor
-// HookAllocator126c5e0, T, U, rebind, other, allocate, a_count: GUESS(low) STANDIN; the names std::vector asks its allocator for
+// Item126c2a0, unk70, unkB8, unkC0, a_other: GUESS(low) STANDIN; the items of the two vectors inside each item. The members are those of the merged Item108 in HookedVector_12735a0.h, which has the same size and destructor; declared again because Item108 declares no copy constructor
 // Items126c2a0, Items126c5e0: GUESS(low)
-// HookAllocator1382db0, g_allocator3356368, acquire: from unmapped/support/HookAllocator1382db0.h and unmapped/support/Allocator3356368.h, labelled there
+// HookAllocator126c5e0, TextRecords126c430, RecordText1263460, InlineText126ba90, InlineText126bc50, HookedText: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
-#include "Allocator3356368.h"
-#include "HookAllocator1382db0.h"
-
-// The allocator that gives memory back through the global hooks, with the step that gets memory.
-template <class T>
-class HookAllocator126c5e0 : public HookAllocator1382db0<T>
-{
-public:
-    template <class U>
-    struct rebind
-    {
-        using other = HookAllocator126c5e0<U>;
-    };
-
-    // Gets room for a_count items from the global hook.
-    T* allocate(std::size_t a_count)
-    {
-        return static_cast<T*>(g_allocator3356368.acquire(a_count * sizeof(T)));
-    }
-};
+#include "HookAllocator126c5e0.h"
+#include "TextRecord1263460_126c430.h"
+#include "unmapped/buffers/HookedText_1268750.h"
+#include "unmapped/buffers/InlineText126ba90.h"
+#include "unmapped/buffers/InlineText126bc50.h"
 
 // An item of 0x108 bytes, with the members of the merged Item108.
 struct Item126c2a0
 {
-    Item126c2a0(const Item126c2a0& a_other);  // part of the vector copy at 0x126c2a0, declared only
+    Item126c2a0(const Item126c2a0& a_other);  // part of the vector copy at 0x126c2a0, defined in Item126c2a0.h
     ~Item126c2a0();                           // callee at 0x126e8c0, declared only
 
-    void*         block00;              // 00, given back through the hooks
-    std::uint64_t unk08[0x10 / 8];      // 08
-    void*         block18;              // 18, given back through the hooks
-    std::uint64_t unk20[0x10 / 8];      // 20
-    void*         block30;              // 30, given back through the hooks
-    std::uint64_t unk38[0x38 / 8];      // 38
-    void*         block70;              // 70, given back through the hooks
-    std::uint64_t unk78[0x48 / 8];      // 78
-    void*         blockC0;              // C0, given back through the hooks
-    std::uint64_t unkC8[0x40 / 8];      // C8
+    TextRecords126c430 unk00;  // 00
+    TextRecords126c430 unk18;  // 18
+
+    RecordText1263460<InlineText126ba90> unk30;  // 30
+    RecordText1263460<InlineText126bc50> unk70;  // 70
+
+    std::uint64_t    unkB8;  // B8
+    HookedText<0x28> unkC0;  // C0
 };
-static_assert(offsetof(Item126c2a0, block30) == 0x30, "Item126c2a0::block30 offset");
-static_assert(offsetof(Item126c2a0, block70) == 0x70, "Item126c2a0::block70 offset");
-static_assert(offsetof(Item126c2a0, blockC0) == 0xC0, "Item126c2a0::blockC0 offset");
+static_assert(offsetof(Item126c2a0, unk30) == 0x30, "Item126c2a0::unk30 offset");
+static_assert(offsetof(Item126c2a0, unk70) == 0x70, "Item126c2a0::unk70 offset");
+static_assert(offsetof(Item126c2a0, unkC0) == 0xC0, "Item126c2a0::unkC0 offset");
 static_assert(sizeof(Item126c2a0) == 0x108, "Item126c2a0 size");
 
 using Items126c2a0 = std::vector<Item126c2a0, HookAllocator126c5e0<Item126c2a0>>;

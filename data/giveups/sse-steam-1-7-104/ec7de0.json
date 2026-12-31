@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec7de0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Tried a variable argument list, an empty visitor and building the wrapper beside the existing parser with and without a separate call boundary."
+      ],
+      "still_differs": "The wrapper should forward directly. A variable argument list saves argument registers and the visitor local prevents a tail call.",
+      "suspected_cause": "The second argument is unused in the parser. Its apparent type in the current declaration may be misleading.",
+      "best_similarity": 0.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

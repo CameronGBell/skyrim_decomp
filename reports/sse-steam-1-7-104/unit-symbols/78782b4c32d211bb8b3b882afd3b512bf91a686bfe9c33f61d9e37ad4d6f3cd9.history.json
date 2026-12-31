@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78782b4c32d211bb8b3b882afd3b512bf91a686bfe9c33f61d9e37ad4d6f3cd9.json",
+  "versions": [
+    {
+      "sha256": "78782b4c32d211bb8b3b882afd3b512bf91a686bfe9c33f61d9e37ad4d6f3cd9",
+      "base": null,
+      "added": [
+        "?EquipShout@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_equipManager31a42f8@@3PEAVActorEquipManager@@EA",
+        "?EquipShout@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESShout@@@Z",
+        "?kNoShoutName35a080@@3QBDB",
+        "?g_consoleLog@@3PEAVConsoleLog@@EA",
+        "?kShoutSetFormat35a080@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ"
+      ]
+    }
+  ]
+}

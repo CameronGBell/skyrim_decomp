@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb1d00 BSRagdollContactListenerModifier::BSRagdollContactListenerModifier
 // CI hash: 0xbb1d00 ??0BSRagdollContactListenerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSRagdollContactListenerModifier_bb1d00.h"
 
 // Sets a new object to its starting values.

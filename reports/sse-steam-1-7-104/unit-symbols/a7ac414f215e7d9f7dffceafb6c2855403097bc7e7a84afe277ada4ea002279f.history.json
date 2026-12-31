@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a7ac414f215e7d9f7dffceafb6c2855403097bc7e7a84afe277ada4ea002279f.json",
+  "versions": [
+    {
+      "sha256": "a7ac414f215e7d9f7dffceafb6c2855403097bc7e7a84afe277ada4ea002279f",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateConvexShape_10aeef0@@YAPEAVbhkConvexVerticesShape_10af440@@AEBU?$hkArray@UhkVector4@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?defaultRadius@@3MA",
+        "?ExtractHull@@YAXAEBU?$hkArray@UhkVector4@@@@AEAU1@1@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0bhkConvexVerticesShape_10af440@@QEAA@PEAUbhkConvexVerticesShapeCinfo@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1bhkConvexVerticesShapeCinfo@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?CreateConvexShape_10aeb80@@YAPEAVbhkConvexVerticesShape_10af440@@PEBVNiPoint3@@I@Z",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "??1?$hkOwningArray@UhkVector4@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

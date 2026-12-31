@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb4a30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "1 hand-written form in a local probe, with and without automatic inlining, compared by its normalised lines"
+      ],
+      "still_differs": "Only the callee that counts the generators differs: the compiler keeps a register across the call that it should reload.",
+      "suspected_cause": "in the original the counting function stood in the same file and was not inlined, so the compiler knew which registers it leaves alone; no recipe keeps it out of line",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 2.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Project count declaration and matched body, two compilers and 113 private variants."
+      ],
+      "still_differs": "The output pointer is retained differently across the count call.",
+      "suspected_cause": "The available definition of the counting helper may affect register preservation.",
+      "best_similarity": 98.14,
+      "similarity_basis": "158 of 161 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

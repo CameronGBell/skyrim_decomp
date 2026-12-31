@@ -9,6 +9,7 @@
 // 0x5c1b10 ActorMagicCaster::GetCasterStatsObject
 // 0x5c2d00 ActorMagicCaster::GetIsDualCasting
 // 0x5c2b80 ActorMagicCaster::ClearMagicNode
+// CI hash: 0x5c2b80 ?ClearMagicNode@ActorMagicCaster@@UEAAXXZ
 // 0x5c3110 ActorMagicCaster::SetDualCasting
 // 0x5c1800 ActorMagicCaster::PrepareSound
 // 0x5cdb80 ActorMagicCaster::Cast

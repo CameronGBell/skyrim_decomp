@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14cac60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "objects are deleted without a null test after the pointer is read again, at several places; no source form is known for that",
+      "suspected_cause": "another form of the smart pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

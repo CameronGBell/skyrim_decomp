@@ -5,7 +5,8 @@
 // BoundItemEffect::spells, BoundItemEffect::unkB0, BoundItemEffect::unkB1, BoundItemEffect::unkB2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x98, 0xB0, 0xB1, 0xB2
 // ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier, ActiveEffect::target, ActiveEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); target at 0x50, flags at 0x7C
 // a_caster, a_target, a_delta, a_forceUpdate, a_location, a_buf, a_otherEffect, a_eventName, a_root, a_attachRoot, a_mult, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect, BSTEventSink, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, Actor, Actor::currentProcess, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; currentProcess at 0xF8
+// ActiveEffect, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, Actor, Actor::currentProcess, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; currentProcess at 0xF8
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // BSEventNotifyControl, BSTEventSource, ActorInventoryEvent, SpellItem, TESObjectREFR, BGSSaveFormBuffer, BGSLoadFormBuffer, NiPoint3, BSFixedString, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
 // ActorProcess, ActorProcess::Function728540, a_sink: GUESS(low); owner and name of the callee at 0x728540 as in the merged unit skyrim/ai/ActorProcess.h, and its sink parameter as in skyrim/magic/EnhanceWeaponEffect_64d290.h
@@ -17,6 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BSTEventSink.h"
 
 class TESObjectREFR;
 class BGSSaveFormBuffer;
@@ -32,14 +34,6 @@ class BSTEventSource;
 
 enum class BSEventNotifyControl
 {
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                    // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
 template <class T>

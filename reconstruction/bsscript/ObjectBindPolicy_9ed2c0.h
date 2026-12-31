@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// ObjectBindPolicy::Function9ed2c0: GUESS(low); the queue's placeholder name, the body is a member teardown
-// Poly00, Member68, MemberB0, Array90: GUESS(low); opaque members reached by offset only; element types are not identified
+// ObjectBindPolicy, ObjectBindPolicy::~ObjectBindPolicy: GUESS(low); the body is the teardown of all members, so it is read as the destructor
+// Poly00, Member68, MemberB0, Array90, ArrayAlloc90, ArrayBase90: GUESS(low); opaque members reached by offset only; element types are not identified
 #pragma once
 
 #include <cstdint>
@@ -14,7 +14,7 @@ class Poly00
 public:
     ~Poly00();  // callee at 0x1488250
 
-    std::uint64_t unk00_q[13];
+    std::uint64_t unk00[13];
 };
 
 // Member at 0x68: opaque container with an out-of-line destructor.
@@ -69,7 +69,7 @@ public:
 class ObjectBindPolicy
 {
 public:
-    void Function9ed2c0();
+    ~ObjectBindPolicy();  // compared: 0x9ed2c0
 
     Poly00       m00;         // 00
     Member68      m68;         // 68

@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the cited sibling body (treated as adapted; see the body label) and the pinned image listing; names as labelled below
 // Script: EXE_RTTI
-// Script::InitItemImpl, Script::SetAltered, Script::SetDelete, Script::SetFormEditorID, Script::header, Script::data, Script::refObjects, Script::variables, SCRIPT_REFERENCED_OBJECT, ScriptVariable, BSSimpleList, BSSimpleList::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Script::InitItemImpl, Script::SetAltered, Script::SetDelete, Script::SetFormEditorID, Script::header, Script::data, Script::refObjects, Script::variables, SCRIPT_REFERENCED_OBJECT, ScriptVariable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through bscore/BSSimpleList.h
 // SCRIPT_HEADER, SCRIPT_HEADER::refObjectCount, SCRIPT_HEADER::dataSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // Script::ApplyCompileData, ::DiffersFromCompileData, ::SetCompiledCode, ::ClearRefObjects, ::ClearVariables, ::CopyRefObjectList, ::CopyVariableList, ::SlotNN: GUESS(low)
 // Script::unk08, ::unk10, ::unk14, ::unk18, ::unk38, ::unk48, SCRIPT_HEADER::unk00, ::unk0C, ::unk10: GUESS(low)
 // ScriptCompileData, ScriptCompileData::unk00, ::name, ::unk20, ::code, ::unk38, ::header, ::variables, ::refObjects: GUESS(low)
-// BSString, BSString::text, ::length, ::room, ::CharCount, ::Text, BSSimpleList::Entry, ::value, ::link, g_emptyText1b58020: GUESS(low)
+// BSString, BSString::text, ::length, ::room, ::CharCount, ::Text, g_emptyText1b58020: GUESS(low)
 // Adapted bodies: Script::ApplyCompileData
 // body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted body provenance only: the cited sibling file was opened while drafting, so the Script::ApplyCompileData body is treated as adapted from it
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscript.cpp:1281 and :1599 (file opened while drafting, before this unit was written)
@@ -16,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "../bscore/BSSimpleList.h"
 
 extern const char g_emptyText1b58020[1];
 
@@ -51,19 +53,6 @@ static_assert(0x14 == sizeof(SCRIPT_HEADER), "script header is five dwords");
 struct SCRIPT_REFERENCED_OBJECT;
 
 struct ScriptVariable;
-
-template <class T>
-class BSSimpleList
-{
-public:
-    struct Entry
-    {
-        T      value;
-        Entry* link;
-    };
-
-    Entry head;
-};
 
 // What the script compiler produced for one script.
 class ScriptCompileData

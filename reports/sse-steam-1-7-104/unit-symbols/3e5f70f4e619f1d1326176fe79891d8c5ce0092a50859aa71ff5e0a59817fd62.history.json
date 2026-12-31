@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e5f70f4e619f1d1326176fe79891d8c5ce0092a50859aa71ff5e0a59817fd62.json",
+  "versions": [
+    {
+      "sha256": "3e5f70f4e619f1d1326176fe79891d8c5ce0092a50859aa71ff5e0a59817fd62",
+      "base": null,
+      "added": [
+        "?Func117@Actor@@QEAAIXZ",
+        "?kTypeTable@@3QBIB",
+        "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAPEAUWeaponLike@@_N@Z"
+      ]
+    }
+  ]
+}

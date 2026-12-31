@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc23b50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried independent cross products, shared axis shuffles, cached limits, separate weighted terms and a term builder."
+      ],
+      "still_differs": "310/427. Different scheduling for the paired cross products, mass reduction and signed limits.",
+      "suspected_cause": "Sharing the axis shuffles changes register pressure across both rotations.",
+      "best_similarity": 72.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

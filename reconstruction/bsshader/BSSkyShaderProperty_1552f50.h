@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations through the included shared headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations through the included shared headers; Fallout 4 sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf68f90 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f68f90.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSkyShaderProperty: EXE_RTTI
@@ -7,6 +7,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included shared header
 // CloneBase1552f50: GUESS(low) STANDIN; the direct base, which may not be the original one
+// BSShaderProperty: from gamebryo/nimain/BSGeometry_efc9f0.h, labelled there
 // CopyMembers, unk10, unk98, unkB0, unkB8, unkBC, unkC0, a_dest, a_cloning, a_size: GUESS(low)
 // Partial declaration of BSSkyShaderProperty for this unit: units of its other functions still keep their own (open R1 work).
 #pragma once
@@ -15,10 +16,11 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/BSGeometry_efc9f0.h"
 #include "gamebryo/nimain/NiObject.h"
 #include "gamebryo/nimain/NiPointer_ef9cc0.h"
 
-class CloneBase1552f50 : public NiObject
+class CloneBase1552f50 : public BSShaderProperty
 {
 public:
     CloneBase1552f50();

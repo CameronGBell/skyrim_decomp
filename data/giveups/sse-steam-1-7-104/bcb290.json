@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcb290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared stack allocator and queue context. Tested construction with preparation, a separate graph local and alternate growth conditions."
+      ],
+      "still_differs": "The temporary storage lines up but saved registers differ. Node array capacity uses a different live range.",
+      "suspected_cause": "The array constructor may retain separate copies of the original request and the active capacity.",
+      "best_similarity": 47.44,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

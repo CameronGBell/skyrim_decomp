@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc59820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two shapes of the registration, with one common end and without"
+      ],
+      "still_differs": "two swapped registers and the order of two arguments; about 28% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the shared end in several forms, helpers"
+      ],
+      "still_differs": "the branch enters the shared end one step later",
+      "suspected_cause": "the map methods of the original",
+      "best_similarity": 92.89,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

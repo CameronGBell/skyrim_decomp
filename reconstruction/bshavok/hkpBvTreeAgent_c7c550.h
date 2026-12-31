@@ -18,6 +18,8 @@
 // LinearCastFunc_c7c550, FindLinearCastFunc_c7c550, a_dispatcher, a_typeA, a_typeB, a_collector, a_startCollector: GUESS(low)
 // g_timerList1a19e68, g_timerName1a11dd0, g_timerName1a19e78: GUESS(low); strings in the image, named by address
 // hkpCollisionAgent, hkpCdPointCollector: from bshavok/hkpTransformAgent_c8a1e0.h; hkpShape, hkpCdBody, hkpCollisionInput, hkpCollisionDispatcher, hkpCollisionFilter, hkAabb, hkBool, hkInplaceArray, hkArrayBase and the timer steps: from bshavok/hkpWorld_b5a190.h; labelled there
+// KeyAgentPair, key, agent, childAgents, Child, a_index: GUESS(low)
+// hkpBvTreeAgent::updateShapeCollectionFilter: SYMBOLS(tesv-2013-map); the name of slot 08 in bshavok/hkpTransformAgent_c8a1e0.h
 #pragma once
 
 #include <cstddef>
@@ -112,9 +114,23 @@ inline LinearCastFunc_c7c550 FindLinearCastFunc_c7c550(const hkpCollisionDispatc
     return reinterpret_cast<LinearCastFunc_c7c550>(a_dispatcher->agent2Func[a_dispatcher->agent2Types[a_typeA][a_typeB]].linearCastFunc);
 }
 
-// Collides a body with one whose shape is an hkpBvTreeShape.
+// Collides a body with one whose shape is an hkpBvTreeShape: one agent for each child of the second body.
 class hkpBvTreeAgent : public hkpCollisionAgent
 {
 public:
+    // The agent of one child.
+    struct KeyAgentPair
+    {
+        std::uint32_t      key;    // 00
+        hkpCollisionAgent* agent;  // 08
+    };
+
+    void updateShapeCollectionFilter(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpConstraintOwner& a_owner) override;  // 08, compared: 0xc7d670
     static void staticLinearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input, hkpCdPointCollector& a_collector, hkpCdPointCollector* a_startCollector);  // compared: 0xc7c550
+
+    // The pair of one child.
+    KeyAgentPair& Child(std::int32_t a_index) { return childAgents.data[a_index]; }
+
+    hkArrayBase<KeyAgentPair> childAgents;  // 18
 };
+static_assert(offsetof(hkpBvTreeAgent, childAgents) == 0x18, "hkpBvTreeAgent::childAgents offset");

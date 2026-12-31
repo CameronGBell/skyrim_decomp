@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9512e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 56% of the instructions",
+      "suspected_cause": "unknown; the steps look the same",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cached values, lookup helpers and guards",
+        "the sorted array that main has"
+      ],
+      "still_differs": "how the form is kept, and the alignment of the loop",
+      "suspected_cause": "not known",
+      "best_similarity": 75.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared MagicFavorites layout, preserved the form across the sorted lookup and advanced the index during comparison."
+      ],
+      "still_differs": "The search folds the missing slot into a conditional move and keeps the form in a different register.",
+      "suspected_cause": "The search template may return a different type of index.",
+      "best_similarity": 62.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

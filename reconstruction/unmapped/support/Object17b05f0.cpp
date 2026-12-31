@@ -5,7 +5,9 @@
 // Adapted bodies: none
 // 0x17b05f0 g_object3261330 (teardown)
 // CI hash: 0x17b05f0 ??__Fg_object3261330@@YAXXZ
+// Startup at 0xd4d10 constructs the agent before registering teardown. The constructor
+// installs the hkpNullAgent table and clears the pointer. The base chain ends at hkBaseObject.
 #include "Object17b05f0.h"
 
 // Destroys the object when the program ends.
-Object17b05f0 g_object3261330;
+hkpNullAgent g_object3261330;

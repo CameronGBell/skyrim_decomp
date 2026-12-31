@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbbb8f0 BSSpeedSamplerModifier::BSSpeedSamplerModifier
 // CI hash: 0xbbb8f0 ??0BSSpeedSamplerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSSpeedSamplerModifier_bbb8f0.h"
 
 // Sets a new object to its starting values.

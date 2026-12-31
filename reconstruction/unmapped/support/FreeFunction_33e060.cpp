@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp, pull request 3682)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33e060 Function33e060
-// Adapted bodies: the compared body, the same as that of its twin 0x33e100 (unmapped/support/FreeFunction_33e100.cpp, pull request 3682)
+// Adapted bodies: the compared body, the same as that of its twin 0x33e100 (unmapped/support/FreeFunction_33e100.cpp)
 // CI hash: 0x33e060 ?Function33e060@@YA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 #include "FreeFunction_33e060.h"
 
@@ -16,9 +16,9 @@ bool Function33e060(TESObjectREFR* a_thisObj, void* a_param1, void*, double& a_r
         faction = static_cast<TESFaction*>(a_param1);
     }
     if (!faction) {
-        Actor* actor = a_thisObj ? (a_thisObj->formType == 0x3E ? static_cast<Actor*>(a_thisObj) : nullptr) : nullptr;
+        Actor* actor = a_thisObj ? (a_thisObj->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_thisObj) : nullptr) : nullptr;
         if (actor) {
-            faction = static_cast<TESFaction*>(actor->Function67ea40());
+            faction = actor->GetCrimeFaction();
         }
     }
     if (faction) {

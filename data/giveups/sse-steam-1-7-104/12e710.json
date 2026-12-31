@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12e710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared inserting a single comma by position and by iterator with the standard string header."
+      ],
+      "still_differs": "Both forms leave a separate call to the insertion routine instead of specializing the growth path.",
+      "suspected_cause": "Constant propagation across the library call may require a different inlining context.",
+      "best_similarity": 2.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

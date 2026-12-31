@@ -84,8 +84,8 @@ differs, and the target-hash manifest still pins the index's exact bytes. Functi
 files under `.local/twins` and `.local/stamp-sweep`, passed as `--reserved-dir`) are skipped and, if not claimed,
 withdrawn from the window; the plans themselves are never published. The bot logs the slice and a line with
 claimable left, claimed and the daily burn rate. An open PR may also claim a function outside the window: when its header claims an RVA that has no
-row and the private table identifies a locally supported ordinary function or compiler-generated static
-initializer or teardown at that RVA, the bot passes it to
+row and the private table identifies a locally supported ordinary function, compiler-generated static
+initializer or teardown, pure thunk (`reasons == ['thunk']`), or pure import thunk (`reasons == ['import-thunk', 'thunk']`) at that RVA, the bot passes it to
 `target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to 2,000 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
@@ -132,8 +132,10 @@ their targets and, for non-volatile registers, through calls (`followed_fields`)
 loaded by a RIP-relative `lea` of the image base (address 0). While a register holds the image base,
 the positive four-byte displacement of a memory operand that uses it as base or index is inferred as
 an image-relative (`ADDR32NB`) field. That register is followed the same way, and from the jump of a
-switch to its cases, and has to hold the image base on every path. An address that is loaded as a plain
-number, with the image base added to it afterwards, is not inferred. Like every inferred field, an
+switch to its cases, and has to hold the image base on every path. An address may also be loaded as a
+plain number, with the image base added to it afterwards (#5327): the displacement of an eight-byte
+`lea` that does not use the base, at least 0x100000, is such a field when a later eight-byte `add` puts
+that register and the base together on every path. Other forms are not inferred. Like every inferred field, an
 `ADDR32NB` field is masked, so host 1 does not see which table the function reads. Other internal
 branches and unrelated immediates stay unmasked.
 

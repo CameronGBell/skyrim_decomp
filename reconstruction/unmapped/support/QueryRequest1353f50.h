@@ -2,13 +2,12 @@
 // Code origin: the constructors, the input and the path helper follow QueryRequest13540a0 in unmapped/support/QueryRequest13540a0.h and .cpp of pull request 4634 at 25741b858b (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the constructors and MakeQueryPath1353f50, from QueryRequest13540a0 and MakeQueryPath13540a0 of that pull request 4634 at 25741b858b (same contributor, CC0-1.0)
-// QueryRequest1353f50, QueryRequest1357630, a_input, a_callback: GUESS(low) STANDIN; each constructor stores a table of its own
+// QueryRequest1353f50, QueryRequest1357630, a_input, a_callback: GUESS(low) STANDIN; each has a function table of its own
 // Input1353f50, unk00, unk08, unk10, OptionalFlag1353f50, flag, hasFlag: GUESS(low) STANDIN; the input of a request, as far as the constructors read it
 // QueryPath1353f50, AddPart, a_part: GUESS(low) STANDIN; a view of the same object as QueryUrl1424430
-// UrlText_13e5980: GUESS(low); a merged view, named in a comment only
 // MakeQueryPath1353f50, a_start, path, Function128eed0, a_text: GUESS(low); the merged Obj128eed0 knows 0x128eed0 only with a type of its own
 // g_path1af3d78, g_path1af4988, g_name1aed590, g_string1836cb8, g_string1836cb0: GUESS(low); texts of the image, declared only
-// QueryUrl1424430, text, Get, AddParameter, UrlPath1353f50, g_name1af40f8, PrepareRequest13d4000, kMethod10, kPriority0, WebRequest, RequestCallback, Reply1353b50, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
+// QueryUrl1424430, GetPath, AddParameter, UrlPath1353f50, g_name1af40f8, PrepareRequest13d4000, kMethod10, kPriority0, WebRequest, RequestCallback, Reply1353b50, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -46,8 +45,7 @@ static_assert(offsetof(Input1353f50, unk08) == 0x08, "Input1353f50::unk08 offset
 static_assert(offsetof(Input1353f50, unk10) == 0x10, "Input1353f50::unk10 offset");
 
 // The path of these requests: QueryUrl1424430 with the function that adds a part. UrlPath1353f50 declares that function too, but its
-// text keeps the heap block in a class of its own, not in a vector. The merged UrlText_13e5980 is another view of the object,
-// without AddParameter.
+// text keeps the heap block in a class of its own, not in a vector.
 // guess: that this is a class of its own.
 class QueryPath1353f50 : public QueryUrl1424430
 {
@@ -74,7 +72,7 @@ inline QueryPath1353f50 MakeQueryPath1353f50(const char* a_start, const Input135
     return path;
 }
 
-// Compiled in bssystem/WebRequest_1353b50.cpp.
+// noinline: own body at 0x1353b50, compared by the merged unit bssystem/WebRequest_1353b50.cpp; 0x1353f50 and 0x13540a0 call it there
 extern template WebRequest<Reply1353b50>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply1353b50>&&, bool, bool);  // callee at 0x1353b50
 
 // A web request that carries everything in its path and belongs to no session.
@@ -87,7 +85,7 @@ public:
 };
 static_assert(sizeof(QueryRequest1353f50) == 0x23040, "QueryRequest1353f50 size");
 
-// Compiled in bssystem/WebRequest_1353b50.cpp.
+// noinline: own body at 0x1357580, compared by the merged unit bssystem/WebRequest_1353b50.cpp; 0x1357630 and 0x1357780 call it there
 extern template WebRequest<Reply1357580>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply1357580>&&, bool, bool);  // callee at 0x1357580
 
 // A web request that carries everything in its path and belongs to no session.

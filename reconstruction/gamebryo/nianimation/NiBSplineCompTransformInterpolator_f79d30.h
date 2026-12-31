@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, NiPoint3::NiPoint3, NiQuaternion, NiQuatTransform, x, y, z, w, translate, rotate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion, NiQuatTransform, x, y, z, w, translate, rotate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiObject, NiBSplineTransformInterpolator, NiBSplineCompTransformInterpolator: STANDIN EXE_RTTI
 // NiObject::~NiObject, NiBSplineTransformInterpolator::NiBSplineTransformInterpolator, NiBSplineTransformInterpolator::unk08, NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator, NiBSplineCompTransformInterpolator::compressionParameters, kUnsetParameter: GUESS(low)
 #pragma once
@@ -9,22 +10,9 @@
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 constexpr float kUnsetParameter = FLT_MAX;
-
-struct NiPoint3
-{
-    // Copies the three components one at a time.
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x),
-        y(a_other.y),
-        z(a_other.z)
-    {}
-
-    float x;
-    float y;
-    float z;
-};
 
 struct NiQuaternion
 {

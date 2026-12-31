@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function754980@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7686528,
+      "size": 87
+    },
+    "?g_defaultSoundID20cc2f0@@3IA": {
+      "rva": 34390768,
+      "size": null
+    },
+    "?g_defaultAssumeSuccess20cc2f4@@3_NA": {
+      "rva": 34390772,
+      "size": null
+    },
+    "?g_defaultSoundState20cc2f8@@3IA": {
+      "rva": 34390776,
+      "size": null
+    },
+    "?IsValid@BSSoundHandle@@QEBA_NXZ": {
+      "rva": 13408048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function754980@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x754980",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultSoundID20cc2f0@@3IA",
+        "rva": "0x20cc2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultAssumeSuccess20cc2f4@@3_NA",
+        "rva": "0x20cc2f4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultSoundState20cc2f8@@3IA",
+        "rva": "0x20cc2f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@BSSoundHandle@@QEBA_NXZ",
+        "rva": "0xcc9730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

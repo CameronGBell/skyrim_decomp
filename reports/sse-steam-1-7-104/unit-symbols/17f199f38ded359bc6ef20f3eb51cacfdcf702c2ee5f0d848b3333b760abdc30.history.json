@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17f199f38ded359bc6ef20f3eb51cacfdcf702c2ee5f0d848b3333b760abdc30.json",
+  "versions": [
+    {
+      "sha256": "17f199f38ded359bc6ef20f3eb51cacfdcf702c2ee5f0d848b3333b760abdc30",
+      "base": null,
+      "added": [
+        "??1GFxSprite@@UEAA@XZ",
+        "??_7GFxSprite@@6BGRefCountBaseWeakSupport@@@",
+        "??_7GFxSprite@@6BGFxLogBase@@@",
+        "??_7GFxSprite@@6B@",
+        "?IsUsedAsMask@GFxSprite@@UEBA_NXZ",
+        "?SetMask@GFxSprite@@QEAAXPEAV1@@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?Functiond3a740@@YAXPEAVGFxDisplayList@@@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??1GFxCharacterHandle@@QEAA@XZ",
+        "?Releasecf6c80@GCNode@@QEAAXXZ",
+        "??1GASEnvironment@@QEAA@XZ",
+        "?Release@CountedObject_d3aec0@@QEAAXXZ",
+        "?Release@GFxResource@@QEAAXXZ",
+        "??1GFxASCharacter@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -2,12 +2,14 @@
 // Code origin: original, from the pinned image listing; class and field names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // CombatMagicCasterWard, CombatMagicCasterWard::CombatMagicCasterWard, CombatMagicCaster, CombatObject, NiRefObject, AITimer, MagicItem, inventoryItem, magicItem, cooldownTimer: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, CombatInventoryItemMagic, refCount, pad0C, ms_uiObjects, IncRefCount, DecRefCount, m_pObject, GetMagicItem, elapsed, duration: GUESS(low)
+// NiPointer: from gamebryo/nimain/NiPointer_194880.h, labelled there
+// CombatInventoryItemMagic, refCount, pad0C, ms_uiObjects, IncRefCount, DecRefCount, GetMagicItem, elapsed, duration: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPointer_194880.h"
 
 class NiRefObject
 {
@@ -44,33 +46,6 @@ public:
     virtual ~CombatObject();
 };
 static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* a_object)
-        : m_pObject(a_object)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* operator->() const
-    {
-        return m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 struct MagicItem;
 

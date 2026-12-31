@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // BGSOpenCloseForm, BGSOpenCloseForm::SetOpenState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSOpenCloseFormRef, BGSOpenCloseFormBase, BGSOpenCloseFormType, BGSOpenCloseFormGraph, BGSOpenCloseFormRoot, BGSOpenCloseFormNames, BGSOpenCloseFormQueue, BGSOpenCloseFormManager, BGSOpenCloseFormExtra, BGSOpenCloseFormActive_tls_0x5f8, BGSOpenCloseFormShouldQueue, BGSOpenCloseFormTasks, BGSOpenCloseFormGraphType, BGSOpenCloseFormGetNames, BGSOpenCloseFormOpenEvent, BGSOpenCloseFormCloseEvent, BGSOpenCloseFormNullHandle, BGSOpenCloseFormNotify, BGSOpenCloseFormEvents, BGSOpenCloseFormFind, BGSOpenCloseFormIsGraph, type, parent, graph, open, close, base, extra, unknown00, unknown08, unknown48, Table, table, GetType, GetRoot, SetFlag, ClearFlag, Play, Send, Teleport, Reset, Enqueue, Open, Close: GUESS(low)
+// candidate, closing, done, handle, mask, notify, opening, played, ref, root: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 struct BGSOpenCloseFormBase

@@ -6,8 +6,11 @@
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr: GUESS(low); the name the merged header skyrim_shared/refs/BSPointerHandleSmartPointer.h uses
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// Actor, currentProcess, boolFlags, kMovementBlocked, AIProcess, processLevel, TESPackage, procedureType, PlayerCharacter, TESObjectREFR, OBJ_REFR, data, objectReference, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSContainer, ForEachResult, kStop, kContinue, TESObjectDOOR, DoorTeleportData, TESObjectREFR::CreateRefHandle, BSIntrusiveRefCounted, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, currentProcess, boolFlags, kMovementBlocked, AIProcess, processLevel, TESPackage, procedureType, PlayerCharacter, TESObjectREFR, data, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// BSContainer, ForEachResult, kStop, kContinue, TESObjectDOOR, DoorTeleportData, TESObjectREFR::CreateRefHandle, BSIntrusiveRefCounted, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 // TESObjectREFR::ActivateRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::OnActivateDoor, Actor::IsEscortingPlayer, Actor::ClearPath, AIProcess::SetApproachingAutoTeleportDoor, AIProcess::GetDoorActivated, AIProcess::SetDoorActivated, AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter::IsSleepingorResting, MovementMessage, MovementMessageDoor, MovementMessageActivateDoor, spDoor, BSPathingDoor, BSPathingDoor::GetType, PathingDoor, PathingDoor::QDoor, TESObjectDOOR::QHidden, IncRef, DecRef, Acquire, Release, uiRefCount, pPtr, GetPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -30,10 +33,11 @@
 #include <intrin.h>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm_2636c0.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class Actor;
 class DoorTeleportData;
-class TESObjectREFR;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
@@ -142,29 +146,12 @@ class MovementMessageActivateDoor : public MovementMessageDoor
 {
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class TESBoundObject : public TESForm
-{
-};
-
 class TESObjectDOOR : public TESBoundObject
 {
 public:
     bool QHidden() const;  // callee at 0x2830d0
 };
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint8_t    unk08[0x18];      // 08
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

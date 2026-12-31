@@ -2,20 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UISaveLoadManager: EXE_RTTI
-// BSFixedString, GFxValue, FxDelegateArgs, FxDelegateHandler, GFxMovieView, UISaveLoadManager::unk30, UISaveLoadManager::unk50, UISaveLoadManager::unk58, GFxValue::number: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue, FxDelegateArgs, FxDelegateHandler, GFxMovieView, UISaveLoadManager::unk30, UISaveLoadManager::unk50, UISaveLoadManager::unk58, GFxValue::number: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::menuName, UISaveLoadManager::batchSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // UISaveLoadManager::SetEntryList, Function116ec00, menu, payload, messageKind, responseId, handler, movie, argList, argCount, valueInterface, valueType, objectData, other: GUESS(low)
-// unk00, unk08, unk10, unk18, g_uiSaveLoadManager31e0140, text, callArgs: GUESS(low)
+// unk00, unk08, unk10, unk18, g_uiSaveLoadManager31e0140, callArgs: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* text;
-};
+#include "../../bscore/BSFixedString.h"
 
 class GFxValue
 {

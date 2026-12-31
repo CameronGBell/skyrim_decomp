@@ -9,8 +9,8 @@
 void ActorProcess::Function6ea970(Actor* a_actor)
 {
     BSPointerHandle<Actor> handle;
-    if (a_actor && (a_actor->flags & 0x3ff) == 0) {
-        handle.native_handle = kNullHandle;
+    if (a_actor && (a_actor->refCount & 0x3ff) == 0) {
+        handle.handle = kNullHandle;
     } else {
         CreateRefHandle(handle, a_actor);
     }

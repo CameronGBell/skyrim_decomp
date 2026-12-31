@@ -12,7 +12,7 @@
 // hkbBehaviorGraph::GetNodeInfo, CopyNodeSync, a_node, graph, index, nodes, found: GUESS(low)
 // hkbNodeInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element type of the active node array there, without its members
 // syncInfo, sharedIndex, isShared, hkbNodeInfo::unk50, hkbNodeInfo::unk6C, hkbNodeInfo::unk8A: GUESS(low)
-// hkbGeneratorSyncInfo, hkbGeneratorSyncInfo::unk00, unk4C, unk4D, unk4E, unk4F: STANDIN GUESS(low); what a generator reports so that others can run in step with it
+// hkbGeneratorSyncInfo, unk4E, unk4F: STANDIN GUESS(low); what a generator reports so that others can run in step with it
 // kCloneStateClone: GUESS(low); the value CommonLibSSE-NG calls CloneState::kClone
 // Functionadc030, a_generator, a_out: GUESS(low); CrashLogger names this address hkbGenerator::UpdateSync
 // hkbGenerator, hkbNode, cloneState: from bshavok/hkbGenerator.h and bshavok/hkbNode.h, labelled there
@@ -20,6 +20,8 @@
 // Mapb2ebd0: from bshavok/hkVtableClassRegistry_b2ebd0.h, labelled there
 // Owneraa5f70: from bshavok/Owneraa5f70.h, labelled there
 // a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SyncMarker, SyncSpan: GUESS(low) STANDIN
+// FindSpan, a_time, a_span, id, time, first, second, fraction, frequency, markers, unk44, markerCount, looping: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,12 +32,29 @@
 #include "hkbGenerator.h"
 #include "Owneraa5f70.h"
 
+struct SyncMarker
+{
+    int   id;
+    float time;
+};
+
+struct SyncSpan
+{
+    int   first;
+    int   second;
+    float fraction;
+};
+
 // What a generator reports about its cycle.
 struct hkbGeneratorSyncInfo
 {
-    std::uint8_t unk00[0x4C];  // 00
-    std::uint8_t unk4C;        // 4C
-    std::uint8_t unk4D;        // 4D
+    void FindSpan(float a_time, SyncSpan& a_span) const;
+
+    SyncMarker   markers[8];   // 00
+    float        frequency;    // 40
+    std::uint8_t unk44[8];     // 44
+    std::int8_t  markerCount;  // 4C
+    std::uint8_t looping;      // 4D
     std::uint8_t unk4E;        // 4E
     std::uint8_t unk4F;        // 4F
 };

@@ -19,7 +19,8 @@ public:
         // Sets nothing of its own. Not compared: defined for the vftable and the deleting destructor.
         Allocator();
 
-        // Releases nothing: the class-level delete leaves the memory to whoever placed the object.
+        // Releases nothing: a plain delete leaves the memory to whoever placed the object. Only a delete
+        // written as ::delete gives it back.
         void operator delete(void* p) {}
     };
 };

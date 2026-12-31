@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5500c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Shared read guards, array iterators, named handle value and a separate collection helper."
+      ],
+      "still_differs": "Loop iterators and saved arguments compete for different nonvolatile registers.",
+      "suspected_cause": "Inlined reference management around the nested read guard.",
+      "best_similarity": 59.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

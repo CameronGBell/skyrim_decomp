@@ -10,53 +10,11 @@
 
 #include <cstdint>
 #include <intrin.h>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();  // 08
-
-    void DecRef()
-    {
-        // hot path: atomic intrusive reference count decrement
-        if (_InterlockedExchangeAdd(&refCount, -1) == 1)
-        {
-            DeleteThis();
-        }
-    }
-
-    // volatile: intrusive reference count is modified atomically
-    volatile long refCount;  // 08
-};
+#include "NiRefObject_f61b30.h"
 
 class NiFloatData : public NiRefObject
 {
 };
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (ptr)
-        {
-            ptr->DecRef();
-        }
-    }
-
-    T* ptr;  // 00
-};
-
-class NiKeyBasedInterpolator
-{
-public:
-    virtual ~NiKeyBasedInterpolator();
-
-    std::uint64_t unk08[2];  // 08
-};
-static_assert(sizeof(NiKeyBasedInterpolator) == 0x18, "NiKeyBasedInterpolator size");
 
 class NiFloatInterpolator : public NiKeyBasedInterpolator
 {

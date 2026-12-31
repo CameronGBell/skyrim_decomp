@@ -1,25 +1,25 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x5f6870 Function5f6870
-// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x5f6870 SignInRequester5f6870::Function5f6870
+// CI hash: 0x5f6870 ?Function5f6870@SignInRequester5f6870@@QEAA_KIPEBD0@Z
+// Adapted bodies: none.
 #include "FreeFunction_5f6870.h"
 
-// Reports error 0x30 and returns -1 when system utility flag11F is zero; otherwise submits a callback request, registers handles other than -1 or reports error 2, and returns the handle.
-std::int64_t Function5f6870(Manager_5f6870* self, std::uint32_t code, void* arg2, void* arg3)
+// Asks the platform to sign in with a name and a password and notes the request; reports a failure when nothing can be
+// sent. Returns the number of the request, or kNoRequest.
+std::uint64_t SignInRequester5f6870::Function5f6870(std::uint32_t a_unk00, const char* a_name, const char* a_password)
 {
-    // NOTE: original function dereferences GetSysUtil_1598ef0() without a null check.
-    if (GetSysUtil_1598ef0()->flag11F == 0) {
-        OnError_5f6f50(self, code, arg2, 0x30);
-        return -1;
+    if (!Fn1598ef0()->flag11F) {
+        Fn5f6f50(a_unk00, a_name, kUnavailable);
+        return kNoRequest;
     }
-
-    std::int64_t handle = Submit_1253010(g_client_5f6870, arg2, arg3, CallbackBox_5f6870(&Callback_5f9ea0));
-    if (handle != -1) {
-        Register_5f7140(&self->sub08, code, arg2, handle);
+    const std::uint64_t request = g_platform31e0138->CredentialsAuthenticate(a_name, a_password, &Function5f9ea0);
+    if (request != kNoRequest) {
+        Fn5f7140(&pending, a_unk00, a_name, request);
     } else {
-        OnError_5f6f50(self, code, arg2, 2);
+        Fn5f6f50(a_unk00, a_name, kRequestFailed);
     }
-
-    return handle;
+    return request;
 }

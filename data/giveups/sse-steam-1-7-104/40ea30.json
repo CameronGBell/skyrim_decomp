@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x40ea30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms: the counted pointer that stores twice, the merged projection step inlined, orders of locals"
+      ],
+      "still_differs": "one register, for the load of the shader property; about 1% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

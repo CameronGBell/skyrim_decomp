@@ -1,5 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; permitted sibling game code, through merged headers; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; permitted sibling game code, through merged headers; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the visitors and the cell functions are written from the pinned image listing; the table walk and the counted pointer are taken from skyrim_shared/world/CellReferenceTable_2ceac0.h, and the shape of the cell functions from skyrim_shared/world/TESObjectCELL_2bfb10.h (pull request 4603 at b1d25081d4, same contributor, MIT); the TESForm, TESObjectREFR and OBJ_REFR stand-ins follow skyrim_shared/world/CellReferenceTable_2cee30.h (pull request 4687 at bab1302e4c, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, the iterator, the shim, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount and the NiPointer constructors, destructor and accessors from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT), which follows the merged headers bsscript/SkyrimVM_9e5540.h and skyrim/ai/combat/CombatGroup_81f390.h (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the lock, walk, unlock sequence of the cell functions from skyrim_shared/world/TESObjectCELL_2bfb10.cpp (the same pull request); BSSpinLock::Unlock from the merged header bscore/BSSpinLock.h, adapted there from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); TESObjectLIGH::CanBeCarried from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESObjectLIGH.h:101 (MIT)
 // CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, result, shim, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, the same class as in the open unit named above, which is not merged and so cannot be included. The merged views of this set have entries of plain pointers (skyrim_shared/world/ForEachReferenceFunc_1abd40.h, skyrim_shared/world/TESObjectCELL_2c4f50.h) or of an unnamed object that is not a TESObjectREFR (unmapped/support/TESObjectCELL_2db8a0.h, unmapped/support/TESObjectCELL_2dbec0.h)
@@ -29,6 +35,9 @@
 // NiPoint3, Function1e0bf0: from gamebryo/nimain/NiPoint3_edbd10.h and unmapped/support/FreeFunction_1e0bf0.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// MapMarkerData, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here by name only
+// TESObjectREFR::GetMapMarkerData: GUESS(low); the name the merged header skyrim_shared/conditions/ConditionFunctions_32fc80.h gives the callee at 0x301120
+// TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -153,6 +162,8 @@ struct OBJ_REFR
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 struct REFR_LIGHT;
+struct MapMarkerData;
+class ObjectRefHandle;
 
 class ExtraDataList
 {
@@ -208,6 +219,9 @@ public:
 
     bool IsSpecialKind();        // callee at 0x2f51b0
     bool IsUsableLight() const;  // callee at 0x2f5210
+
+    MapMarkerData*  GetMapMarkerData();  // callee at 0x301120
+    ObjectRefHandle CreateRefHandle();   // callee at 0x2f60c0
 
     void Function2e7860(bool a_option);  // callee at 0x2e7860
     void Function2e7930(bool a_option);  // callee at 0x2e7930

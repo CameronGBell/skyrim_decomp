@@ -3,25 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSConstructibleObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSConstructibleObject::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSCraftingSubobject, BGSCraftingSubobject::Slot00, Slot01, Slot02, sub20, unk08: GUESS(low); the names are invented, the layout follows the listing
+// BGSConstructibleObject::requiredItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the container component at 0x20, whose slot 2 (ClearDataComponent) ClearData calls
+// TESContainer, ClearDataComponent: declared and labelled in the included TESContainer.h
 // BGSResetList, BGSResetList::ResetList, list38: GUESS(low); the names are invented, ResetList is bound by address through bind-hints.json
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "TESForm.h"
-
-// BGSCraftingSubobject: GUESS(low); embedded at 0x20; its vtable slot 2 (offset 0x10) is called by ClearData
-class BGSCraftingSubobject
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();  // slot 2, offset 0x10
-
-    std::uint8_t unk08[0x10];  // 08
-};
-static_assert(sizeof(BGSCraftingSubobject) == 0x18, "BGSCraftingSubobject size");
+#include "../forms/TESContainer.h"
 
 // BGSResetList: GUESS(low); embedded at 0x38; ResetList is tail-called by ClearData
 class BGSResetList
@@ -35,6 +25,6 @@ class BGSConstructibleObject : public TESForm
 public:
     virtual void ClearData();  // compared: 0x25de90
 
-    BGSCraftingSubobject sub20;  // 20
+    TESContainer         requiredItems;  // 20
     BGSResetList         list38;  // 38
 };

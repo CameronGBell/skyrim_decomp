@@ -12,16 +12,16 @@ bool GetIsCrashLandRequest(TESObjectREFR* ref, void*, void*, double* result)
 {
     *result = 0.0;
     if (ref) {
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
             if (actor->Function6a5040() == 2) {
                 *result = 1.0;
             }
             if (Script_tls_0x600) {
                 if (std::fabs(*result) > g_epsilon) {
-                    ConsoleLog::GetSingleton()->Function90f1b0(g_fmt1838c98, actor->Function2f0b30());
+                    ConsoleLog::GetSingleton()->Function90f1b0(g_fmt1838c98, actor->GetReferenceName());
                 } else {
-                    ConsoleLog::GetSingleton()->Function90f1b0(g_fmt1838cc0, actor->Function2f0b30());
+                    ConsoleLog::GetSingleton()->Function90f1b0(g_fmt1838cc0, actor->GetReferenceName());
                 }
             }
         }

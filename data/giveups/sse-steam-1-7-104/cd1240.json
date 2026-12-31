@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcd1240",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a copy that reserves room and appends one element after the other, with several element layouts",
+        "other loops that build the elements"
+      ],
+      "still_differs": "the layout of the elements",
+      "suspected_cause": "the element type is not known",
+      "best_similarity": 33.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

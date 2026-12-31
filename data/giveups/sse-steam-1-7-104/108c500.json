@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x108c500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "13 forms after the matching neighbour 0x108b1e0"
+      ],
+      "still_differs": "the object and a constant have each other's register; about 24% of the instructions",
+      "suspected_cause": "the way the counted pointer is released",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

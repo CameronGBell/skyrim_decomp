@@ -28,8 +28,8 @@
 
 #pragma once
 #include <cstdint>
-// BSExtraData, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
+#include "BSExtraData.h"
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraFriendHits, ExtraAliasInstanceArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Query, QueryA, QueryB: GUESS(low)
 class ExtraFriendHits : public BSExtraData { public: void* Query(); };

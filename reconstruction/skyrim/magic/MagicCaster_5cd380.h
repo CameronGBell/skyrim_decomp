@@ -1,36 +1,14 @@
 // Source exposure: mixed (the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// MagicCaster, MagicItem, Actor, TESObjectREFR, MagicTarget, ActorValueOwner: EXE_RTTI
-// MagicCaster::Function5cd380, MagicCaster::GetCasterRef5cd380, MagicCaster::Unk_01 to MagicCaster::Unk_15, MagicCaster::Unk_16, MagicCaster::head08, MagicCaster::activeSpell, MagicCaster::gap30, MagicCaster::chargeTimer, MagicItem::Unk_01 to MagicItem::Unk_63, MagicItem::GetBaseTime, AdjustTimer422180, TESObjectREFR::data08, MagicTarget::data08: GUESS(low)
+// MagicCaster, MagicItem: EXE_RTTI
+// MagicCaster::Function5cd380, MagicCaster::GetCasterRef5cd380, MagicCaster::Unk_01 to MagicCaster::Unk_15, MagicCaster::Unk_16, MagicCaster::head08, MagicCaster::activeSpell, MagicCaster::gap30, MagicCaster::chargeTimer, MagicItem::Unk_01 to MagicItem::Unk_63, MagicItem::GetBaseTime, AdjustTimer422180: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsscript/Actor_6c5220.h"
 
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
-    std::uint8_t data08[0xA0 - 0x08];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    std::uint8_t data08[0x10];
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
-class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
-{
-};
 static_assert(sizeof(MagicTarget) == 0x18, "magic target size");
 
 class MagicItem

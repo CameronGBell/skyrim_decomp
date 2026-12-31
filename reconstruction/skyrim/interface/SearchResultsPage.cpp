@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1613eb0 SearchResultsPage::Press
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // CI hash: 0x1613eb0 ?Press@SearchResultsPage@@UEAAXPEAUUIHit@@@Z
 #include "SearchResultsPage.h"
 

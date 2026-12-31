@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5aa6d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 29% of the instructions",
+      "suspected_cause": "a helper that the target has inline has another form",
+      "best_similarity": 71.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "early returns, helpers, an outside template, every recipe with root includes"
+      ],
+      "still_differs": "the original writes the release out in one exit only; 474 against 434 bytes",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 62.67,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

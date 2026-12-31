@@ -5,7 +5,7 @@
 // NiObject, MemoryManager, Allocate, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
-// NiPoint3, NiPoint3::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSMultiBoundShape::SetCenter, a_center: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x2D, as in the shared BSMultiBoundShape.h
 // BSMultiBoundShape::GetType, ::GetLength, ::Unk_27 to ::Unk_2B, ::GetWithinPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only so SetCenter lands on slot 0x2D
 // BSMultiBoundSphere::center, ::radius: GUESS(low); as in the matched factory unit BSMultiBoundSphere_fe5410.h
@@ -18,15 +18,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "NiPoint3_2dfa60.h"
 
 class BSMultiBoundShape : public NiObject
 {

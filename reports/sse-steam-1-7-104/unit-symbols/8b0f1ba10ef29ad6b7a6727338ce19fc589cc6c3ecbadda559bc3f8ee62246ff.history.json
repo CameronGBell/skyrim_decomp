@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8b0f1ba10ef29ad6b7a6727338ce19fc589cc6c3ecbadda559bc3f8ee62246ff.json",
+  "versions": [
+    {
+      "sha256": "8b0f1ba10ef29ad6b7a6727338ce19fc589cc6c3ecbadda559bc3f8ee62246ff",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateGroupThreat_81f4d0@@YAXPEAUCombatGroup_81f4d0@@@Z",
+        "?g_aiClock_81f4d0@@3MA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_81f4d0@@@@SA_NAEAV?$BSPointerHandle@VActor_81f4d0@@@@AEAV?$NiPointer@VActor_81f4d0@@@@@Z",
+        "?g_player_81f4d0@@3PEAVActor_81f4d0@@EA",
+        "?GetStrength@Actor_81f4d0@@QEAAMXZ",
+        "?GetThreat@Actor_81f4d0@@QEAAMM@Z",
+        "?IsFleeing@CombatController_81f4d0@@QEBA_NXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_81f4d0@@@@SA_NAEBV?$BSPointerHandle@VActor_81f4d0@@@@AEAV?$NiPointer@VActor_81f4d0@@@@@Z",
+        "?CheckState_691aa0@Actor_81f4d0@@QEAA_NXZ",
+        "?g_updateInterval_81f4d0@@3MA",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor_81f4d0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor_81f4d0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

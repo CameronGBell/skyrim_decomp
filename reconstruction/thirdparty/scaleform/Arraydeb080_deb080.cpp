@@ -9,6 +9,7 @@
 
 namespace
 {
+constexpr std::size_t kElementSize = 0x20;
 constexpr std::uint32_t kStatId = 2;
 }
 
@@ -33,9 +34,9 @@ void Arraydeb080::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
         const UPInt gran = policy.GetGranularity();
         const UPInt newCapacity = (a_newCapacity + gran - 1) / gran * gran;
         if (data) {
-            data = static_cast<Elementdeb080*>(GMemory::Realloc(data, sizeof(Elementdeb080) * newCapacity));
+            data = static_cast<Elementdeb080*>(GMemory::Realloc(data, kElementSize * newCapacity));
         } else {
-            data = static_cast<Elementdeb080*>(GMemory::AllocAutoHeap(a_heapAddr, sizeof(Elementdeb080) * newCapacity, AllocInfo(kStatId)));
+            data = static_cast<Elementdeb080*>(GMemory::AllocAutoHeap(a_heapAddr, kElementSize * newCapacity, AllocInfo(kStatId)));
         }
         policy.SetCapacity(newCapacity);
     }

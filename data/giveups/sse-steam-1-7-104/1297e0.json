@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1297e0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "about 20 instances of the tree's insert step with a 16-byte value, all recipes of both compilers"
+      ],
+      "still_differs": "the whole body; the error branch lies elsewhere and the node release is expanded",
+      "suspected_cause": "guess: another instance of the standard tree, whose node release stays a call",
+      "best_similarity": 19.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

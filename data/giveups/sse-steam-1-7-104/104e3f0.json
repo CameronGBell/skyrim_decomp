@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x104e3f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two forms; signed counters and the right slot number gained a little"
+      ],
+      "still_differs": "the start of the function, a minimum, and the addressing of the loop; about 40% of the instructions",
+      "suspected_cause": "the types of the counts and the shape of the loop",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

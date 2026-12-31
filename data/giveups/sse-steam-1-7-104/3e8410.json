@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Placement construction, class allocation, and computing the bit from the index minus the start of its word."
+      ],
+      "still_differs": "The allocation cleanup differs even when the word selection agrees.",
+      "suspected_cause": "The constructor and allocation declarations change exception cleanup.",
+      "best_similarity": 40.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

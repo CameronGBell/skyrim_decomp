@@ -2,7 +2,7 @@
 // Code origin: declarations from CommonLibSSE-NG (GRefCountImplCore, GRefCountNTSImpl), reduced to the members used here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, _refCount, _pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRefCountNTSImpl, GRefCountNTSImpl::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountNTSImpl, GRefCountNTSImpl::AddRef, GRefCountNTSImpl::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -23,6 +23,7 @@ static_assert(sizeof(GRefCountImplCore) == 0x10, "GRefCountImplCore size");
 class GRefCountNTSImpl : public GRefCountImplCore
 {
 public:
+    void AddRef() { ++_refCount; }
     void Release();
 };
 static_assert(sizeof(GRefCountNTSImpl) == 0x10, "GRefCountNTSImpl size");

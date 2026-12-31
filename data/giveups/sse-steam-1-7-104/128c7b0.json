@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x128c7b0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft with a single buffer"
+      ],
+      "still_differs": "the frame of the target is about twice as large; about 54% of the instructions",
+      "suspected_cause": "a second local buffer of 0x800 bytes whose use is not known",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

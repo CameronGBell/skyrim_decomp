@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x53fdd0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a block made from the merged hash map with string copies"
+      ],
+      "still_differs": "a null test on the address of the entry; about 28% of the instructions",
+      "suspected_cause": "that test is not allowed",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

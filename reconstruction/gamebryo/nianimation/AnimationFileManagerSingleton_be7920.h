@@ -1,11 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; f4 sources cited below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton, AnimationFileManagerSingleton::lockA: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationFileManagerSingleton size: CRASHLOGGER_PDB(59818@2026.10.24); 0xA0 bytes, as in the generated layout
 // BSSpinLock, Lock, Unlock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimationFileManagerSingleton::Functionbe7920, AnimationFileManagerSingleton::Functionbe8c20, BSAutoLock, held, request, unknown00, unk14: GUESS(low)
+// AnimationFileManagerSingleton::Functionbe7a70, AnimationFileManagerSingleton::Functionbe7b60: GUESS(low)
 // GetCurrentThreadId: OBSERVED; kernel32 import called by the target
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:372 resembles BSAutoLock::BSAutoLock
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:55 (MIT); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing. The nullable guard follows the batch unit reconstruction/bsscript/SkyrimVM_9daee0.h.
 // BSSpinLock::Unlock resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:55 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 #pragma once
@@ -65,6 +68,9 @@ public:
     void Functionbe7920(void* request);  // compared: 0xbe7920
 
     void Functionbe8c20(void* request);
+
+    void Functionbe7a70();  // callee at 0xbe7a70
+    void Functionbe7b60();  // callee at 0xbe7b60
 
     std::uint8_t unknown00[0xC];
     // 0C

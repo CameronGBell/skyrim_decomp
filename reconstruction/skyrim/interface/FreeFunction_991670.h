@@ -1,5 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the argument list follows the merged skyrim/interface/InventoryMenu_9451e0.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b00000_a_f4.cpp:592 resembles GFxValue::~GFxValue (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FxResponseArgs, FxResponseArgsBase, GFxValue, GFxMovieView: EXE_RTTI STANDIN
 // FxResponseArgsBase::GetValues, FxResponseArgs::GetValues, FxResponseArgs::Add, FxResponseArgs::_values, GPtr, GPtr::get, FxDelegate, FxDelegate::Invoke, a_params, a_val, a_movieView, a_methodName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

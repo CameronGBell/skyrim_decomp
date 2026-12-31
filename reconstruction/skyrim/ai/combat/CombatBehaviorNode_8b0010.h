@@ -17,6 +17,7 @@ class ChildSelector8b0010
 public:
     static constexpr std::uint32_t kNoChild = 0xFFFFFFFF;
 
+    // Returns the child to run after a_current, or kNoChild.
     std::uint32_t SelectChild86fda0(const CombatBehaviorTreeNode* a_node, std::uint32_t a_current);  // callee at 0x86fda0
 
     std::uint32_t unk00;  // 00
@@ -26,7 +27,8 @@ public:
 class CombatBehaviorNode
 {
 public:
-    void EnterNextChild8b0010();
+    // Goes on with the next child.
+    void EnterNextChild8b0010();  // compared: 0x8b0010
 
     std::uint32_t       unk00;         // 00
     ChildSelector8b0010 selector;      // 04

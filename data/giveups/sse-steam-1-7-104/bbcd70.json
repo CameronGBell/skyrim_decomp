@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbcd70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms of the root bone move, one for each compiler"
+      ],
+      "still_differs": "everything after the search loop, and the start; about 83% of the instructions",
+      "suspected_cause": "the order of steps in the vector helpers",
+      "best_similarity": 17.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of hkQsTransform::setMul"
+      ],
+      "still_differs": "the vector steps stand in another order",
+      "suspected_cause": "the multiply method of the transform",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

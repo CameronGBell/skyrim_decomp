@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and CrashLogger PDB names, through FreeFunction_e70130.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and CrashLogger PDB names, through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
@@ -7,9 +7,9 @@
 // Adapted bodies: none
 #include "Ownerde86b0_de86b0.h"
 
-// Runs the set's function (presumably clears the set) while holding the lock.
+// Empties the table while holding the lock.
 void Ownerde86b0::Functionde86b0()
 {
     GLock::Locker guard(&lock);
-    entries.Functionde83d0();
+    entries.Clear();
 }

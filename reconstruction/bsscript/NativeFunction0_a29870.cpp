@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xa29870 BSScript::NativeFunction0<BSScript::StaticFunctionTag, bool>::NativeFunction0
 // CI hash: 0xa29870 ??0?$NativeFunction0@UStaticFunctionTag@BSScript@@_N@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "NativeFunction0_a29870.h"
 
 // The constructor of one signature, made from the template.

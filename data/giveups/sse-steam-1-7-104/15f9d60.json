@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Set on each side, as in the matched 0x15fa1a0"
+      ],
+      "still_differs": "the original calls the height and the width of the result and uses neither",
+      "suspected_cause": "checks of a debug build that were left out",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

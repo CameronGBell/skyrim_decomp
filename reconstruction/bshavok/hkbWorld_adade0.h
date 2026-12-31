@@ -6,6 +6,8 @@
 // updateCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // unkNN: GUESS(low) STANDIN; NN is the offset
 // a_character, a_context, a_deltaTime, a_world: GUESS(low) STANDIN; parameter names
+// Allocation_adac20, Workspace_adac20, allocations, workspaces, lock, ReleaseStepData: GUESS(low)
+// hkCriticalSection: declared and labelled in hkgpJobQueue_1162590.h
 #pragma once
 
 #include <cstddef>
@@ -21,12 +23,18 @@ struct hkbContext
 };
 static_assert(sizeof(hkbContext) == 0x50, "one context per character");
 
+struct Allocation_adac20;
+struct Workspace_adac20;
+class hkCriticalSection;
+
 // Partial view of the data a behaviour step works on.
 struct StepWorkingData
 {
-    hkbContext*  m_contexts;       // 00
-    std::uint8_t unk08[0x18];      // 08
-    std::int32_t m_numCharacters;  // 20
+    hkbContext*        m_contexts;   // 00
+    Allocation_adac20* allocations;  // 08
+    Workspace_adac20*  workspaces;   // 10
+    hkCriticalSection* lock;         // 18
+    std::int32_t       m_numCharacters;  // 20
 };
 static_assert(offsetof(StepWorkingData, m_numCharacters) == 0x20, "m_numCharacters offset");
 
@@ -36,6 +44,7 @@ class hkbWorld
 public:
     virtual ~hkbWorld();  // 00
 
+    void ReleaseStepData();
     void updateAllCharacters(float a_deltaTime);
 
     static void updateCharacter(float a_deltaTime, const hkbContext& a_context, hkbCharacter& a_character,

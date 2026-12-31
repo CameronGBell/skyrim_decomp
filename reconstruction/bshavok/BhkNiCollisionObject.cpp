@@ -60,13 +60,13 @@ void BhkNiCollisionObject::IncrementActiveRigidBodyCount(ActiveRigidBodyCountCon
 // Updates the body's 7-bit collision layer when it differs from newLayer and matches matchLayer (or matchLayer is 0).
 void BhkNiCollisionObject::ReplaceCollisionLayerIfMatching(CollisionLayerReplaceContext* a_ctx)
 {
-    bhkWorldObject* worldObj = body.get();
-    const std::uint32_t matchLayer = a_ctx->matchLayer;
-    const std::uint32_t newLayer = a_ctx->newLayer;
-    const CollisionFilterBits filter = worldObj->GetCollisionFilterInfo();
-    const std::uint32_t currentLayer = filter.layer;
-    if (newLayer != currentLayer && (matchLayer == 0 || matchLayer == currentLayer)) {
-        worldObj->SetCollisionFilterInfo(filter.WithLayer(newLayer));
+    bhkWorldObject* targetObj = body.get();
+    const std::uint32_t wantedLayer = a_ctx->matchLayer;
+    const std::uint32_t replacementLayer = a_ctx->newLayer;
+    const CollisionFilterBits info = targetObj->GetCollisionFilterInfo();
+    const std::uint32_t layer = info.layer;
+    if (replacementLayer != layer && (wantedLayer == 0 || wantedLayer == layer)) {
+        targetObj->SetCollisionFilterInfo(info.WithLayer(replacementLayer));
     }
 }
 

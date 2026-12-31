@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2502f0 TESRegionDataGrass::ConstructSelf
+// CI hash: 0x2502f0 ?ConstructSelf@TESRegionDataGrass@@QEAAPEAV1@XZ
 // Adapted bodies: none
 #include "TESRegionDataGrass_2502f0.h"
 

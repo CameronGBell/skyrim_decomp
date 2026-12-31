@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraSavedAnimation: EXE_RTTI
-// BSExtraData, animationBuffer, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// animationBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ReleaseBuffer185000, AnimationBlock185000, bytes, HeapAllocator185000, g_heapBlock369a810, g_heapGuard369ac98, InitHeap185000, Free: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "BSExtraData.h"
 
 // The engine heap object and its once-init guard.
 class HeapAllocator185000
@@ -31,14 +33,6 @@ struct AnimationBlock185000
     }
 
     std::uint8_t bytes[1];
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
 };
 
 class ExtraSavedAnimation : public BSExtraData

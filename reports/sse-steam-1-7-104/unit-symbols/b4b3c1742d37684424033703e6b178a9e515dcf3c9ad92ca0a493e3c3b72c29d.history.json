@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4b3c1742d37684424033703e6b178a9e515dcf3c9ad92ca0a493e3c3b72c29d.json",
+  "versions": [
+    {
+      "sha256": "b4b3c1742d37684424033703e6b178a9e515dcf3c9ad92ca0a493e3c3b72c29d",
+      "base": null,
+      "added": [
+        "?GetTarget@CombatGroup@@QEAAPEAUCombatTarget@@PEAVActor@@@Z",
+        "?GetHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ"
+      ]
+    }
+  ]
+}

@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // TESObjectREFR::UpdateRefLight: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR, ExtraDataList, Main, NiAVObject, TESBoundObject, TESObjectLIGH, REFR_LIGHT, objectReference, extraList, formType, parent, vftable, GetNode380, Function274bc0, GetLightData, GetMagicLightData, Function65c910, singleton, unk30: GUESS(low)
+// TESObjectREFR, ExtraDataList, Main, TESBoundObject, TESObjectLIGH, REFR_LIGHT, objectReference, extraList, formType, parent, vftable, Function274bc0, GetLightData, GetMagicLightData, Function65c910, singleton: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiAVObject.h"
 
 class TESObjectREFR;
 
@@ -36,13 +37,6 @@ public:
 };
 static_assert(offsetof(TESBoundObject, formType) == 0x1a, "form type at 0x1a");
 
-// A node of the scene graph; the compared function reads its parent.
-class NiAVObject
-{
-public:
-    std::uint8_t unk00[0x30];
-    NiAVObject* parent;  // 30
-};
 static_assert(offsetof(NiAVObject, parent) == 0x30, "parent at 0x30");
 
 // The light form; the compared function hands it the light data and the reference.

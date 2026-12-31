@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the setting class is that of SettingT.h, same change.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; the setting class is that of SettingT.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SettingT, INISettingCollection: EXE_RTTI
 // fLightLODDefaultStartFade_20d6aa0: GUESS(low); named after the text of the setting's name

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dc300",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about half of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one result with one exit, a context object, a helper for deleted forms"
+      ],
+      "still_differs": "three values lie in other registers; 482 against 470 bytes",
+      "suspected_cause": "the functor of the walk",
+      "best_similarity": 40.85,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

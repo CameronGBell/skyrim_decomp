@@ -30,6 +30,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/167b80.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterator classes",
+        "a handle by value with copy constructor and destructor",
+        "a reference to the owner",
+        "an out parameter"
+      ],
+      "still_differs": "Same stack slot difference as in 0x167ae0.",
+      "suspected_cause": "An unknown parameter or temporary that takes a home slot.",
+      "best_similarity": 93.0,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

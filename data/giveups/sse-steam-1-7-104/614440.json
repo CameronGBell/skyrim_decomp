@@ -22,6 +22,29 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "45+ clean non-volatile spellings tested on MSVC 19.16.27054 O2 with and without EHsc",
+        "Byte, char, 16-bit, and 32-bit tag reads with switch and if-else chains over low two bits",
+        "Bitfield structs and unions combining 2-bit tag with 8-bit, 16-bit, and 32-bit payload views",
+        "Single return variable vs separate early returns in each switch arm and size lookup tables",
+        "Explicit memcpy into local integers, template readers, reference parameters, and a cursor helper class",
+        "Signed vs unsigned intermediate shifts and one-step vs two-step output store assignments",
+        "Private diagnosis: volatile pointer reads force the repeated first-byte load and reach 66 bytes, but still invert two blocks and violate rules"
+      ],
+      "still_differs": "Target reloads the first byte from memory in the one-byte case after already reading it for the switch tag; every non-volatile spelling reuses the register copy and produces 61 to 72 bytes instead of 66.",
+      "suspected_cause": "Non-volatile C++ allows MSVC to keep the already-loaded tag byte in a register across the one-byte branch; reproducing the second load appears to require either an unseen helper/aliasing boundary or volatile reads.",
+      "best_similarity": 74.63,
+      "similarity_basis": "aligned matching bytes against pinned binary",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/614440.cpp"
+      }
     }
   ]
 }

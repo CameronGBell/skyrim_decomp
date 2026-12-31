@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, NiAVObject, ExtraDataList, BaseExtraList, BSExtraData: EXE_RTTI
 // NiAVObject::HasExternalEmittanceRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Get3D2, TESObjectREFR::extraList, TESForm::formType, FormType, FormType::Light, ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Get3D2, TESObjectREFR::extraList, TESForm::formType, FormType, FormType::Light, ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // TESObjectREFR::Function301f60, TESObjectREFR::baseObject, ExtraDataList::Function16a4c0, Slot*, unk*, pad*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 enum class FormType : std::uint8_t
 {
@@ -35,15 +37,6 @@ public:
 };
 
 class BSExtraData;
-
-class BSReadWriteLock
-{
-public:
-    // 00
-    std::uint32_t _writerThread;
-    // 04
-    std::uint32_t _lock;
-};
 
 class BaseExtraList
 {

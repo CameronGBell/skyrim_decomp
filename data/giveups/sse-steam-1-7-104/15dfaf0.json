@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15dfaf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a comparison of two lists by name and flag, and the forms tried at 0x15f88c0"
+      ],
+      "still_differs": "the stack slots of the two lists are swapped; about 14% of the instructions",
+      "suspected_cause": "the same as at 0x15f88c0",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

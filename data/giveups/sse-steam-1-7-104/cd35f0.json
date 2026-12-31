@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcd35f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "five forms with the merged small array, to which a default constructor was added locally"
+      ],
+      "still_differs": "one exit through a flag, three copies before the search loop, and the frame; about 67% of the instructions",
+      "suspected_cause": "the array type",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

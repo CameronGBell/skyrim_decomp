@@ -1,8 +1,12 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, OnWarpActorMultiple: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function6a7fb0, WarpEntry, WarpList, entries, count: STANDIN GUESS(low)
+// WarpEntry, WarpList, entries, count: STANDIN GUESS(low)
+// Actor: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// OnWarpActorMultiple: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// Function6a7fb0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,10 +24,3 @@ struct WarpList
     std::uint32_t count;
 };
 static_assert(offsetof(WarpList, count) == 0x20, "WarpList::count offset");
-
-class Actor
-{
-public:
-    void OnWarpActorMultiple(WarpList* list);
-    std::uint32_t Function6a7fb0(WarpEntry* entry);
-};

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10cf030",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a static, an inline and a forced helper for the copy, pointers in locals, 64-bit counters, two compilers"
+      ],
+      "still_differs": "the size and the data pointers are read again where the draft keeps them; about 59% of the instructions",
+      "suspected_cause": "the real form of the array assignment",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

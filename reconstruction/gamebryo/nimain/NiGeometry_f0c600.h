@@ -2,7 +2,8 @@
 // Code origin: original reconstruction shaped after the cited sibling method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiGeometry, UpdateWorldBound: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBound, NiPoint3, NiMatrix3, NiTransform, world, worldBound, flags, center, radius, rotate, translate, scale, entry, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBound, NiPoint3, NiTransform, world, worldBound, flags, center, radius, rotate, translate, scale, entry, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiSkinInstance, NiGeometryData, m_spSkinInstance, m_spModelData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; pointer order follows this body
 // kFixedBound, kRenderUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TransformBoundToWorld: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,6 +14,7 @@
 #pragma once
 
 #include <cstdint>
+#include "NiMatrix3_ede280.h"
 
 class NiPoint3
 {
@@ -22,12 +24,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][3];
 };
 
 class NiTransform

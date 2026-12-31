@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetSoulLevel@Actor@@QEAAIXZ": {
+      "rva": 7181680,
+      "size": 83
+    },
+    "?Function728580@AIProcess@@QEAA_NXZ": {
+      "rva": 7505280,
+      "size": null
+    },
+    "?GetSoulLevel@TESSoulGem@@SAIGE@Z": {
+      "rva": 4334048,
+      "size": null
+    },
+    "?OwnerIsNPC@Actor@@QEBA_NXZ": {
+      "rva": 6998736,
+      "size": null
+    },
+    "?GetLevel@Actor@@QEBAGXZ": {
+      "rva": 6789024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetSoulLevel@Actor@@QEAAIXZ",
+        "rva": "0x6d9570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function728580@AIProcess@@QEAA_NXZ",
+        "rva": "0x728580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSoulLevel@TESSoulGem@@SAIGE@Z",
+        "rva": "0x4221e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OwnerIsNPC@Actor@@QEBA_NXZ",
+        "rva": "0x6acad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLevel@Actor@@QEBAGXZ",
+        "rva": "0x6797a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

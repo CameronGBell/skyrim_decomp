@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11274f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form with the older compiler"
+      ],
+      "still_differs": "the frame, the shape of the first loop and the order of its stores; about 57% of the instructions",
+      "suspected_cause": "the head of the four pieces",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1124760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared indexing and two advancing pointers for the block copy. Varied split conditions, store order and source of the batch limit."
+      ],
+      "still_differs": "Initializing the source pointer before the destination fixes the block copy. Two job kinds update the pointer directly in memory.",
+      "suspected_cause": "Separate job types may use setters rather than directly modifying their array pointers.",
+      "best_similarity": 84.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

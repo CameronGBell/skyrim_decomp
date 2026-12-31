@@ -18,6 +18,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "MagicCaster_64c530.h"
 
 class TESForm
 {
@@ -27,36 +28,6 @@ public:
     std::uint8_t unk08[0x18];  // 08
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class MagicItem;
-class NiNode;
-
-namespace MagicSystem
-{
-    enum class CastingSource : std::uint32_t
-    {
-    };
-}
-
-class MagicCaster
-{
-public:
-    virtual void Slot00();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual NiNode* GetMagicNode();  // 0E
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

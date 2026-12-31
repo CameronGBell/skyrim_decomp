@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e67e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "array append with a local functor object, index search as a counted loop with an early stop",
+        "face data and head part list held in locals and read again through the race"
+      ],
+      "still_differs": "register use of the search loop and one alignment instruction after the append",
+      "suspected_cause": "the functor's destructor and the search are members of the original array class",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 72.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9ddd80 SkyrimVM::ProcessEvent
 // CI hash: 0x9ddd80 ?ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z
@@ -9,9 +9,9 @@
 // script event to the actor and its related objects.
 BSEvent::NotifyControl SkyrimVM::ProcessEvent(const TESPackageEvent& a_event, BSTEventSource<TESPackageEvent>*)
 {
-    static ScriptEventName sPackageStartEventC("OnPackageStart");
-    static ScriptEventName sPackageEndEventC("OnPackageEnd");
-    static ScriptEventName sPackageChangeEventC("OnPackageChange");
+    static ScriptEventName sPackageStartEventC(g_text_1845b68);
+    static ScriptEventName sPackageEndEventC(g_text_1845b88);
+    static ScriptEventName sPackageChangeEventC(g_text_1845be0);
     PackageEventString className;
     PackageEventString methodName;
     PackageEventString eventName;

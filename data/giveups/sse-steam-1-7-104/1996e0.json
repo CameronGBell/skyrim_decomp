@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1996e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 57% of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a functor on the reference table"
+      ],
+      "still_differs": "a level byte is read by a shift of a 64 bit value; 465 against 472 bytes",
+      "suspected_cause": "the value class of the table",
+      "best_similarity": 55.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

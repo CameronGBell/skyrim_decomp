@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3dd023968a2eb971b4ff83d8e7f3551c5d8e50e60e7d79318864052d5da93c3.json",
+  "versions": [
+    {
+      "sha256": "a3dd023968a2eb971b4ff83d8e7f3551c5d8e50e60e7d79318864052d5da93c3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function782350@@YAXPEAVProcessLists@@PEBVActor@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?SetPlayerEnemy@TESFaction@@QEAAX_N@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetAngryWithPlayerFlag@Actor@@QEAAX_N@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?HasOtherViolentCrime@ProcessLists@@QEBA_NPEBVTESFaction@@PEBVCrime@@@Z",
+        "??_G?$BSSimpleList@PEAVCrime@@@@QEAAPEAXI@Z"
+      ]
+    }
+  ]
+}

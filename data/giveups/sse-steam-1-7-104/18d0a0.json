@@ -41,6 +41,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Member GetItemIndex and AddUninitialized on ManagerArray",
+        "ManagerArrayHeap and ManagerArrayBase inheritance",
+        "PushBack with ManagerEntry constructor",
+        "EmplaceBack and early return before append"
+      ],
+      "still_differs": "All 53 instructions match in shape and size (189/189 bytes), but the array pointer and handle value swap between the two callee-saved registers.",
+      "suspected_cause": "The original helper spelling allocates the handle local to the first callee-saved register before the array base pointer.",
+      "best_similarity": 67.72,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "claude-sonnet-5.5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

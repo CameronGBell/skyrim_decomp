@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14588c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "three forms of the assignment of a buffer with an inline part"
+      ],
+      "still_differs": "the assignment of a vector is inlined; about 77% of the instructions",
+      "suspected_cause": "the limits of inlining of the library",
+      "best_similarity": 23.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

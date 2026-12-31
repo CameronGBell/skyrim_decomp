@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x104b490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the loop and of the tolerance"
+      ],
+      "still_differs": "the image loads the tolerance inside the loop and keeps the array count in one register",
+      "suspected_cause": "unknown",
+      "best_similarity": 56.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

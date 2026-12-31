@@ -1,30 +1,20 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: minimal layout declarations for the locally observed function, with community names and signatures.
-// PlayerCameraTransitionState, PlayerCameraTransitionState::GetTranslation, NiNode, NiAVObject, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer, NiPoint3, NiTransform, NiTransform::translate, NiAVObject::world, TESCameraState, TESCameraState::camera, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, BSTSmartPointer, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCameraTransitionState, PlayerCameraTransitionState::GetTranslation, NiNode, NiAVObject, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer, NiTransform::translate, NiAVObject::world, TESCameraState, TESCameraState::camera, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, BSTSmartPointer, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // TESCamera, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiRefObject::~NiRefObject, NiPointer::~NiPointer, TESCameraState::~TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // T (NiPointer and BSTSmartPointer template parameter), a_nextState, a_rotation, a_translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// NiAVObject::unk10, NiTransform::unk00, NiPointer::pointer, TESCameraState::unk08, TESCameraState::unk18, neutralCameraPosition: GUESS(low)
+// NiAVObject::unk10, NiPointer::pointer, TESCameraState::unk08, TESCameraState::unk18, neutralCameraPosition: GUESS(low)
 // TESCamera::GetNode::a_node: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiTransform
-{
-    std::uint8_t unk00[0x24];
-    NiPoint3 translate;
-};
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 class NiRefObject
 {

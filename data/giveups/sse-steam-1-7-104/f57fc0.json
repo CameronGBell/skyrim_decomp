@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf57fc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point recipe",
+        "five spellings of the key time block",
+        "shapes shared with the twin function",
+        "extern constant for the invalid time value"
+      ],
+      "still_differs": "The same hoisted vtable load as its twin, and two float registers are swapped between the key time and its temporary.",
+      "suspected_cause": "Instruction scheduling and register assignment.",
+      "best_similarity": 96.22,
+      "similarity_basis": "similar bytes of the best align 458/476",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/f57fc0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the project draft, changed the key time declaration scope and tried a fallback lambda and conditional expression."
+      ],
+      "still_differs": "The key times use different registers and blend dispatch is scheduled differently.",
+      "suspected_cause": "The lifetimes of key times and the fallback expression may affect call scheduling.",
+      "best_similarity": 81.93,
+      "similarity_basis": "390 of 476 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

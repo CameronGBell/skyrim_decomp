@@ -1,24 +1,16 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BGSDistantTreeBlock, BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTScatterTable, treeGroups, instanceMap, nextGroup, node, doneLoading, attached, allVisible, BGSTerrainNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// TreeGroupArray, ArrayCount, ArrayCount::ArrayCount, count, unk04, block, blockSize, unk0c, capacity, freeCount, goodCount, sentinel, slots, unk00, unk08, unk20, unk84, g_sentinel20b3358, g_sentinel20b3354, g_treeLevel31f4de0, unk83: GUESS(low)
+// BGSDistantTreeBlock, BSTScatterTable, treeGroups, instanceMap, nextGroup, node, doneLoading, attached, allVisible, BGSTerrainNode: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArrayHeapAllocator: from bscore/BSScrapArray.h, labelled there
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24); declared in bscore/BSScrapArray.h
+// TreeGroupArray, ArrayCount, ArrayCount::ArrayCount, count, unk04, capacity, freeCount, goodCount, sentinel, slots, unk00, unk08, unk20, unk84, g_sentinel20b3358, g_sentinel20b3354, g_treeLevel31f4de0, unk83, BGSDistantTreeBlock::Detach: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSScrapArray.h"
 
 class BGSTerrainNode;
-
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();
-    ~BSTArrayHeapAllocator();
-
-    void* block;
-    std::uint32_t blockSize;
-    std::uint32_t unk0c;
-};
 
 struct ArrayCount
 {
@@ -58,6 +50,8 @@ class BGSDistantTreeBlock
 {
 public:
     BGSDistantTreeBlock(BGSTerrainNode* owner, std::uint32_t level);
+
+    void Detach();  // callee at 0x50b540, which only goes on to 0x50b050; LeafForward50b540::Forward in its merged unit
 
     TreeGroupArray treeGroups;
     // 18

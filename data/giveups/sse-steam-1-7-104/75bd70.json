@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75bd70",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Adjust scope boundaries and smart-pointer lifetimes",
+        "Reorder error/cleanup blocks",
+        "Try alternative EH nesting"
+      ],
+      "still_differs": "Three target unwind table entries in the function range have no candidate counterpart.",
+      "suspected_cause": "Unwind coverage / destructor-scope layout mismatch.",
+      "best_similarity": 73.76,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used two typed arrays with first-match search, count decrement, unordered removal, and a shared missing-index sentinel."
+      ],
+      "still_differs": "Saved values differ across the search and count decrement.",
+      "suspected_cause": "Lifetime of the missing-index sentinel and which values survive the comparison helper.",
+      "best_similarity": 74.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

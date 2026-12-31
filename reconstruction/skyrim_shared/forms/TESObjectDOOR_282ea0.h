@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; names from the 2013 linker map; a sibling source location; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; names from the 2013 linker map; a sibling source location; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectDOOR, TESForm, BSTArray, BGSDestructibleObjectForm, TESModelTextureSwap: from TESObjectDOOR.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 // TESObjectDOOR::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function fills that virtual slot, CrashLogger calls it InitializeAfterAllFormsAreReadFromFile

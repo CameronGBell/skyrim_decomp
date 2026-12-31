@@ -16,8 +16,8 @@ namespace SkyrimScript
 {
     class DelayFunctor;
 
-    // The interface through which delayed script functors are made by type number. No merged header declares it:
-    // the merged units for 0x9b28f0, 0x9b29d0 and 0xa54b40 each use a stand-in class for one function only.
+    // The interface through which delayed script functors are made by type number. The merged
+    // ConcreteDelayFunctorFactory_17ae3c0.h declares it for its own unit, and the merged units for 0x9b28f0, 0x9b29d0 and 0xa54b40 each use a stand-in class for one function only.
     class DelayFunctorFactory
     {
     public:

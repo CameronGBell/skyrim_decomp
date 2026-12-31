@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // NiSourceTexture, NiTexture and their slots 02, 25-2A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // NiTexture, FormatPrefs, BSFixedString and all data members: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSourceTexture::NiSourceTexture, NiTexture::NiTexture, AddTextureToList: SYMBOLS(tesv-2013-map)
 // NiTextureFormatPrefs: GUESS(low) STANDIN
@@ -12,6 +13,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "../../declarations/NiRefObject.h"
 
 class NiRTTI;
 class NiNode;
@@ -41,15 +43,6 @@ class NiControllerManager;
 class BSResourceStream;
 class BSGraphicsTexture;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unknown0C;  // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiObject : public NiRefObject

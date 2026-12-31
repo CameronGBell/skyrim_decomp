@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb81c0 BSInterpValueModifier::BSInterpValueModifier
 // CI hash: 0xbb81c0 ??0BSInterpValueModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSInterpValueModifier_bb81c0.h"
 
 // Sets a new object to its starting values.

@@ -2,7 +2,8 @@
 // Code origin: community layout as labelled; mask-return declaration inferred from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSCollisionLayer: EXE_RTTI
-// BaseFormComponent, TESForm, TESDescription, BGSCollisionLayer, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESDescription, BGSCollisionLayer, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, fileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // collisionIdx, debugColor, flags, name, collidesWith, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCollisionLayer::GetCollidesWithMask: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -10,12 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESForm : public BaseFormComponent
 {

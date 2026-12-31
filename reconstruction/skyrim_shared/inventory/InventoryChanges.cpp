@@ -12,6 +12,7 @@
 // 0x234340 InventoryChanges::Function234340
 // CI hash: 0x234340 ?Function234340@InventoryChanges@@QEAA_NXZ
 #include "InventoryChanges.h"
+#include "../forms/ExtraDataList_1e1fd0.h"
 
 // The community name for RVA 0x22b710 (InventoryChanges::GetItemCount) does not fit a function
 // that only stores a vftable pointer; the destructor identity is labelled in the header.
@@ -28,7 +29,7 @@ bool InventoryChanges::Function234340()
         if (!entry) {
             return false;
         }
-        if (entry->object->formType == 0x1A) {
+        if (entry->object->formType == FormType::Armor) {
             auto* lists = entry->extraLists;
             while (lists && lists->item) {
                 lists->item->IsWorn(true, false);
@@ -66,7 +67,7 @@ void InventoryChanges::VisitInventory(IItemChangeVisitor& visitor)
     } while (result == 1);
 }
 
-// FormType::Light, FormType::Weapon, FormType::Ammo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their values 0x1F, 0x29 and 0x2A, held as the local constants below
+// FormType::Light, FormType::Weapon, FormType::Ammo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their values 0x1F, 0x29 and 0x2A, held as the local constants below for the switch; the tests outside it use the enumerators of the included skyrim_shared/forms/TESForm.h
 // kLight, kWeapon, kAmmo: GUESS(high); local spellings of those three form types
 namespace {
     constexpr std::uint32_t kLight  = 0x1F;
@@ -86,7 +87,7 @@ namespace {
 
     // Whether a worn entry occupies an equipment slot: armor through its biped slots, weapons
     // through their animation type, ammunition always, and lights (held torches) without a slot.
-    bool OccupiesWornSlot(InventoryEntryData* a_entry)
+    inline bool OccupiesWornSlot(InventoryEntryData* a_entry)
     {
         std::int32_t mask;
         if (BGSBipedObjectForm* biped = GetBipedObjectForm(a_entry->object)) {
@@ -110,7 +111,7 @@ namespace {
                 break;
             }
         }
-        return mask != 0 || (a_entry->object && a_entry->object->formType == kLight);
+        return mask != 0 || (a_entry->object && a_entry->object->formType == FormType::Light);
     }
 }
 

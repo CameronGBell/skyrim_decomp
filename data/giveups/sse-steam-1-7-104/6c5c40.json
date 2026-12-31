@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6c5c40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 100 forms, among them helpers for the second half"
+      ],
+      "still_differs": "one load and the registers after it",
+      "suspected_cause": "the second half may be a helper of its own that was inlined",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

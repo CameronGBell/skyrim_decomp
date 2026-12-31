@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf2d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two loop forms with three settings: scaling of matrix columns with an estimated square root"
+      ],
+      "still_differs": "more registers and an unrolled loop in mine; about 65% of the instructions",
+      "suspected_cause": "probably a helper of the library",
+      "best_similarity": 35.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

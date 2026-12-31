@@ -1,6 +1,7 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: original reconstruction with names and declarations labelled in the header.
 // 0x9e04e0 SkyrimVM::ProcessEvent
+// CI hash: 0x9e04e0 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESUniqueIDChangeEvent@@PEAV?$BSTEventSource@UTESUniqueIDChangeEvent@@@@@Z
 // Adapted bodies: none
 // ResolveEventHandle, survivingHandle, updateIndex, gameUpdateIndex: GUESS(low)
 #include "SkyrimVM_9e04e0.h"
@@ -24,7 +25,7 @@ namespace
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESUniqueIDChangeEvent* a_event,
     BSTEventSource<TESUniqueIDChangeEvent>*)
 {
-    ScriptMemoryContext memoryContext;
+    MemoryContextScope memoryContext(kScriptMemoryContext);
 
     VMHandle oldHandle = handlePolicy.EmptyHandle();
     VMHandle newHandle = handlePolicy.EmptyHandle();

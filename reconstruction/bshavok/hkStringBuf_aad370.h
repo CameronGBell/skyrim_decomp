@@ -6,6 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14175bc90.cpp:13 resembles indexOfCase (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:58829 resembles getLength (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; the file marks parts of its text as taken from an SDK, so no licence is claimed for it)
 // hkString, Functionaa5a90, TextArray, indexOfCase, endsWithCase, append, setText, kInlineCapacity, a_text, a_end, a_length, a_other: GUESS(low)
+// a_first, a_second, a_third, a_fourth, a_fifth, a_sixth: GUESS(low)
+// hkString::strCmp, strCmp: CRASHLOGGER_PDB(59818@2026.10.24)
+// replace, ReplaceType, kFirst, kAll, split, Clear, appendJoin, pathNormalize, a_from, a_to, a_type, a_separator, a_parts: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +25,7 @@ class hkString
 {
 public:
     static std::int32_t Functionaa5a90(const char* a_text);  // callee at 0xaa5a90
+    static int          strCmp(const char* a_first, const char* a_second);  // callee at 0xaa58f0
 };
 
 // The characters of a text and its end mark, in short-lived storage.
@@ -35,9 +39,34 @@ public:
 
     hkStringBuf(const char* a_text);          // compared: 0xaad370
     hkStringBuf(const hkStringBuf& a_other);  // compared: 0xaad570
+    // Joins the texts that are not null.
+    hkStringBuf(const char* a_first, const char* a_second, const char* a_third = nullptr, const char* a_fourth = nullptr, const char* a_fifth = nullptr, const char* a_sixth = nullptr);  // callee at 0xaad470
+
+    // Gives back the storage of a long text.
+    ~hkStringBuf()
+    {
+        m_string._size = 0;
+        if (m_string._capacityAndFlags >= 0) {
+            hkContainerTempAllocator::getAllocator().BufFree(m_string._data, m_string._capacityAndFlags & hkArrayUtil::kCapacityMask);
+        }
+    }
 
     hkStringBuf& operator=(const hkStringBuf& a_other);  // compared: 0xaad610
     hkStringBuf& operator=(const char* a_text);          // compared: 0xaad6c0
+
+    // Which of the matches a replacement changes.
+    enum class ReplaceType : std::int32_t
+    {
+        kFirst = 0,
+        kAll = 1,
+    };
+
+    std::int32_t replace(char a_from, char a_to, ReplaceType a_type);             // callee at 0xaae820
+    std::int32_t split(std::int32_t a_separator, hkArray<const char*>& a_parts);  // callee at 0xaadbd0
+    void         Clear();                                                        // callee at 0xaadce0
+    void         appendJoin(const char* a_first, const char* a_second, const char* a_third = nullptr, const char* a_fourth = nullptr,
+                const char* a_fifth = nullptr, const char* a_sixth = nullptr);  // callee at 0xaae040
+    void         pathNormalize();                                               // compared: 0xaae5a0
 
     std::int32_t indexOfCase(const char* a_text) const;              // compared: 0xaad810
     std::int32_t endsWithCase(const char* a_end) const;              // compared: 0xaadb20

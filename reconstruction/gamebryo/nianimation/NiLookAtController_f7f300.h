@@ -1,36 +1,7 @@
-// Source exposure: mixed (pinned image and cited public declarations; CommonLibSSE-NG declarations).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xf7f300 NiLookAtController::Functionf7f300
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
-// NiTimeController, NiLookAtController, NiObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTimeController::CopyMembers: GUESS(low); direct base call observed at 0xEF7CF0
-// lookAtFlags, lookAt, Functionf7f300: GUESS(low)
+// Source exposure: mixed (the sources named in the included header).
+// Code origin: none here; the class is declared in the included header.
+// SPDX-License-Identifier: CC0-1.0
+// NiLookAtController: EXE_RTTI; declared and labelled in NiLookAtController_f7f1e0.h
 #pragma once
 
-#include <cstdint>
-
-class NiCloningProcess;
-class NiObject
-{
-public:
-    virtual ~NiObject();
-};
-
-class NiTimeController : public NiObject
-{
-public:
-    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);  // observed call target 0xEF7CF0
-
-    std::uint8_t unk08[0x40];
-};
-
-class NiLookAtController : public NiTimeController
-{
-public:
-    void Functionf7f300(NiLookAtController* a_dest, NiCloningProcess& a_cloning);
-
-    std::uint16_t lookAtFlags;  // 48
-    std::uint16_t unk4A;
-    std::uint32_t unk4C;
-    NiObject* lookAt;  // 50
-};
+#include "NiLookAtController_f7f1e0.h"

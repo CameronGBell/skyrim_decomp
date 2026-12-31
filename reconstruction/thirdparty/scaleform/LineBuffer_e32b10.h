@@ -12,15 +12,22 @@
 // Scaleform, Render, Text: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_line, a_offsetY, a_index, a_lineBuffer, a_pos, a_yOffset, a_other, a_point: GUESS(low) STANDIN; parameter names
 // kShortLine, kStaticTextFlag, count, top, unk18: GUESS(low) STANDIN
+// kLongLine, kMemSizeMask, kLineHeaderSize8, kLineHeaderSize32, Line::Init8, Line::Init32, Line::SetTextPos, Line::SetOffsets, Line::SetGlyphsCount, LineArraye32b10::Resize, LineArraye32b10::InsertAt, LineBuffer::InsertLine, HeapOwner, unk89, a_memSize, a_offsetX, a_glyphsCount, a_formatsCount, a_isLong, a_size: GUESS(low) STANDIN; written for 0xe33360 from the pinned image listing
+// Line::GetTextPos, Line::GetTextLength, kNoTextPos, LineTextPosComparator, start, a_textPos: GUESS(low); after the names beside them
+// Vece33ae0: from unmapped/support/Vece33ae0.h, labelled there
 // Adapted bodies: the accessors of Line and LineArraye32b10, LineYOffsetComparator, LowerBound, the constructors of Iterator and IsStaticText follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:9 (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278 resembles IsData8 (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:496 resembles LowerBound (found by a later review; the drafter was shown only the blocks at lines 9 and 285 of that file; comments at line 496 attribute that block to an SDK, so it is no source).
 // The source cited next has a body of the same shape as GetLeading.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_b_o2.cpp:606
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_9_o2.cpp:552 resembles Line::GetTextPos (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
+
+#include "unmapped/support/Vece33ae0.h"
 
 // A point in the text view.
 struct Pointe32b10
@@ -55,13 +62,32 @@ public:
         std::uint16_t ParagraphModId;  // 24
         std::uint16_t BaseLineOffset;  // 26
         std::int16_t  Leading;         // 28
+
+        // Clears the sizes; the ids and the position stay as they are.
+        void Clear()
+        {
+            GlyphsCount = 0;
+            BaseLineOffset = 0;
+            Leading = 0;
+            Width = 0;
+            Height = 0;
+            TextLength = 0;
+        }
     };
 
     // A line whose sizes fit in narrow fields.
     struct LineData8
     {
         std::uint32_t ParagraphId;       // 04 in Line
-        std::uint32_t TextPosAndLength;  // 08
+        union
+        {
+            std::uint32_t TextPosAndLength;  // 08
+            struct
+            {
+                std::uint32_t TextPos : 24;
+                std::uint32_t TextLength : 8;
+            };
+        };
         std::int32_t  OffsetX;           // 0C
         std::int32_t  OffsetY;           // 10
         std::uint16_t Width;             // 14
@@ -70,6 +96,16 @@ public:
         std::uint16_t BaseLineOffset;    // 1A
         std::uint8_t  GlyphsCount;       // 1C
         std::int8_t   Leading;           // 1D
+
+        // Clears the sizes; the ids and the position stay as they are.
+        void Clear()
+        {
+            GlyphsCount = 0;
+            BaseLineOffset = 0;
+            Leading = 0;
+            Width = 0;
+            Height = 0;
+        }
     };
 
     // One line, stored in either of the two formats.
@@ -77,9 +113,28 @@ public:
     {
     public:
         static constexpr std::uint32_t kShortLine = 0x80000000;
+        static constexpr std::uint32_t kLongLine = 0x40000000;  // both bits are set in a narrow line
+        static constexpr std::uint32_t kMemSizeMask = 0x0FFFFFFF;
+        static constexpr std::uint32_t kLineHeaderSize8 = 0x1E;
+        static constexpr int           kNoTextPos = 0xFFFFFF;  // in a narrow line
+        static constexpr std::uint32_t kLineHeaderSize32 = 0x2A;
 
         // Tells whether the line uses the narrow format.
         bool IsData8() const { return (MemSize & kShortLine) != 0; }
+
+        // Returns where the text of the line starts, or -1 if the line has no place in the text yet.
+        int GetTextPos() const
+        {
+            if (IsData8())
+            {
+                const int pos = Data8.TextPos;
+                return pos == kNoTextPos ? -1 : pos;
+            }
+            return Data32.TextPos;
+        }
+
+        // Returns the number of characters of the line.
+        int GetTextLength() const { return IsData8() ? static_cast<int>(Data8.TextLength) : static_cast<int>(Data32.TextLength); }
 
         // Returns the space below the line.
         int GetLeading() const { return IsData8() ? Data8.Leading : Data32.Leading; }
@@ -95,6 +150,61 @@ public:
 
         // Returns the top edge of the line.
         int GetOffsetY() const { return IsData8() ? Data8.OffsetY : Data32.OffsetY; }
+
+        // Starts an empty line in the narrow format.
+        void Init8(std::uint32_t a_memSize)
+        {
+            MemSize = (a_memSize & kMemSizeMask) | kShortLine | kLongLine;
+            Data8.Clear();
+        }
+
+        // Starts an empty line in the full width format.
+        void Init32(std::uint32_t a_memSize)
+        {
+            MemSize = (a_memSize & kMemSizeMask) | kLongLine;
+            Data32.Clear();
+        }
+
+        // Sets where the text of the line starts. In the narrow format this also clears the text length.
+        void SetTextPos(std::uint32_t a_pos)
+        {
+            if (IsData8())
+            {
+                Data8.TextPosAndLength = a_pos;
+            }
+            else
+            {
+                Data32.TextPos = a_pos;
+            }
+        }
+
+        // Sets the left and the top edge of the line.
+        void SetOffsets(std::int32_t a_offsetX, std::int32_t a_offsetY)
+        {
+            if (IsData8())
+            {
+                Data8.OffsetX = a_offsetX;
+                Data8.OffsetY = a_offsetY;
+            }
+            else
+            {
+                Data32.OffsetX = a_offsetX;
+                Data32.OffsetY = a_offsetY;
+            }
+        }
+
+        // Sets the number of glyphs.
+        void SetGlyphsCount(std::uint32_t a_glyphsCount)
+        {
+            if (IsData8())
+            {
+                Data8.GlyphsCount = static_cast<std::uint8_t>(a_glyphsCount);
+            }
+            else
+            {
+                Data32.GlyphsCount = a_glyphsCount;
+            }
+        }
 
         std::uint32_t MemSize;  // 00
         union
@@ -122,6 +232,24 @@ public:
 
         // Tells whether the line lies above the height.
         static bool Less(const Line* a_line, float a_offsetY) { return Compare(a_line, a_offsetY) < 0; }
+    };
+
+    // Orders a line against a place in the text.
+    struct LineTextPosComparator
+    {
+        // Returns zero when the place is inside the line, else the signed distance to the start of the line.
+        static int Compare(const Line* a_line, int a_textPos)
+        {
+            const int start = a_line->GetTextPos();
+            if (a_textPos >= start && a_textPos < start + a_line->GetTextLength())
+            {
+                return 0;
+            }
+            return start - a_textPos;
+        }
+
+        // Returns 1 when the line lies before the place, else 0.
+        static int Less(const Line* a_line, int a_textPos);  // compared: 0xe33580
     };
 
     // The growing array of line pointers.
@@ -155,10 +283,25 @@ public:
             return static_cast<std::size_t>(first);
         }
 
+        // Changes the number of lines. The function is the one of the general array of pointers, which has the same members.
+        void Resize(std::size_t a_size) { reinterpret_cast<Vece33ae0*>(this)->SetSize(a_size); }
+
+        // Makes room at an index and stores a line there.
+        void InsertAt(std::size_t a_index, Line* const& a_line)
+        {
+            Resize(Size + 1);
+            if (a_index < Size - 1)
+            {
+                std::memmove(Data + a_index + 1, Data + a_index, (Size - a_index) * sizeof(Data[0]) - sizeof(Data[0]));
+            }
+            Data[a_index] = a_line;
+        }
+
         Line**      Data;      // 00
         std::size_t Size;      // 08
         std::size_t Capacity;  // 10
     };
+    static_assert(sizeof(LineArraye32b10) == sizeof(Vece33ae0), "the two views of the array");
 
     // A position in the list of lines.
     class Iterator
@@ -197,10 +340,16 @@ public:
     // Finds the line at a height.
     Iterator FindLineAtYOffset(float a_offsetY);
 
+    // Makes an empty line with room for its glyphs and formats and puts it into the list at an index.
+    Line* InsertLine(std::uint32_t a_index, std::uint32_t a_glyphsCount, std::uint32_t a_formatsCount, std::uint32_t a_isLong);  // compared: 0xe33360
+
     LineArraye32b10 Lines;        // 00
     std::uint8_t    unk18[0x70];  // 18
     std::uint8_t    Flags;        // 88
+    std::uint8_t    unk89[0x6F];  // 89
+    void*           HeapOwner;    // F8, its address tells the heap which arena to use
 };
+static_assert(offsetof(LineBuffer, HeapOwner) == 0xF8, "LineBuffer::HeapOwner offset");
 static_assert(offsetof(LineBuffer, Flags) == 0x88, "LineBuffer::Flags offset");
 }  // namespace Text
 }  // namespace Render

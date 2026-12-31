@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x82ac10",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "named functors, a free insert, wrappers, destructor forms"
+      ],
+      "still_differs": "every byte of the code agrees; the state of the temporary functor begins at the call in the original",
+      "suspected_cause": "a functor without a constructor",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,5 +9,5 @@
 // Returns what the group knows about the actor, or nothing when it is not one of its targets.
 CombatTarget* CombatGroup::GetTarget(Actor* a_actor)
 {
-    return FindTarget(a_actor->CreateHandle687400());
+    return FindTarget(a_actor->GetHandle());
 }

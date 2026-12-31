@@ -4,33 +4,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Renderer, Function100e480, rendererContext: GUESS(low) STANDIN; observed context Map call
 #pragma once
+#include "ID3D11DeviceContext_100e410.h"
 
-enum D3D11_MAP : int;
-struct ID3D11Resource;
-struct D3D11_MAPPED_SUBRESOURCE;
-
-// Opaque interface prefix; the observed call selects virtual slot 14.
-struct ID3D11DeviceContext
-{
-    virtual void UnknownSlot0() = 0;
-    virtual void UnknownSlot1() = 0;
-    virtual void UnknownSlot2() = 0;
-    virtual void UnknownSlot3() = 0;
-    virtual void UnknownSlot4() = 0;
-    virtual void UnknownSlot5() = 0;
-    virtual void UnknownSlot6() = 0;
-    virtual void UnknownSlot7() = 0;
-    virtual void UnknownSlot8() = 0;
-    virtual void UnknownSlot9() = 0;
-    virtual void UnknownSlot10() = 0;
-    virtual void UnknownSlot11() = 0;
-    virtual void UnknownSlot12() = 0;
-    virtual void UnknownSlot13() = 0;
-    virtual long Map(ID3D11Resource* resource, unsigned subresource, D3D11_MAP mode,
-                     unsigned flags, D3D11_MAPPED_SUBRESOURCE* mapped) = 0;
-};
-
-extern ID3D11DeviceContext* rendererContext;
 
 class Renderer
 {

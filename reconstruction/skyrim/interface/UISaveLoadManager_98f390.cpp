@@ -1,9 +1,11 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names and layouts; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; Function98f390 is shaped like the merged unit UISaveLoadManager_98f410.cpp, the list lookup like the merged unit UISaveLoadManager_990190.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x98f390 UISaveLoadManager::Function98f390
+// CI hash: 0x98f390 ?Function98f390@UISaveLoadManager@@QEAAXXZ
 // 0x98f4b0 UISaveLoadManager::Function98f4b0
+// CI hash: 0x98f4b0 ?Function98f4b0@UISaveLoadManager@@QEAA_NI@Z
 // Adapted bodies: UISaveLoadManager::Function98f390, after UISaveLoadManager::ResetRequest in skyrim/interface/UISaveLoadManager_98f410.cpp (ClearValue, after GFxValue::DropHeldObject in its header); UISaveLoadManager::Function98f4b0, after UISaveLoadManager::Function990190 in skyrim/interface/UISaveLoadManager_990190.cpp
 #include "UISaveLoadManager_98f390.h"
 

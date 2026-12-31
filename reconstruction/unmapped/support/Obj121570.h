@@ -6,12 +6,13 @@
 
 #include <vector>
 
-#include "Global369adc8.h"
-
 struct Element121570;
 
-// Sets up the vector of pointers that starts at Global369adc8::unk; the merged declaration of that
-// global gives only its first byte.
+// The four constructors share the storage at 0x369adc8.
+// ElementVector121570, g_vectorStorage369adc8: GUESS(low)
+using ElementVector121570 = std::vector<Element121570*>;
+alignas(ElementVector121570) extern unsigned char g_vectorStorage369adc8[sizeof(ElementVector121570)];
+
 // Guess: the original may be a constructor of the vector itself, compiled for this one object.
 class Obj121570
 {

@@ -1,6 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing, except GFxValue::~GFxValue, which follows CommonLibSSE-NG (Adapted bodies line); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b90000_9_f4.cpp:79 resembles GFxValue::~GFxValue (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
 // GFxValue::ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger gives this name to two addresses and the compared code walks elements without removing any, so the method is named Functioncf8b30
 // GFxValue::ObjectInterface::Functioncf8b30: GUESS(low)

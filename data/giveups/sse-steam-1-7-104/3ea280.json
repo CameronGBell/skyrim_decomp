@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3ea280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the Fallout 4 text with the types of this game",
+        "several forms of the array removal helper and of the element access",
+        "other orders of the statements after the removal"
+      ],
+      "still_differs": "The order in which the members of the array are read when an entry is removed; the rest agrees",
+      "suspected_cause": "The removal helper of the array is written differently in the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

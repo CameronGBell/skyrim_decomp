@@ -7,56 +7,13 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class Character;
-
-struct ObjectHandle
-{
-    explicit operator bool() const { return value != 0; }
-
-    ObjectHandle() {}
-    ObjectHandle(const ObjectHandle& a_rhs) : value(a_rhs.value) {}
-
-    std::uint32_t value;
-};
-
-class AIProcess
-{
-public:
-    ObjectHandle Function6ff4b0();
-
-    std::uint8_t unk00[0x137];  // 00
-    std::uint8_t unk137;  // 137
-};
-static_assert(offsetof(AIProcess, unk137) == 0x137, "unk137 offset");
-
-struct ActorState1
-{
-    std::uint32_t movementFlags : 14;
-    std::uint32_t sitSleepState : 4;
-    std::uint32_t flyState : 3;
-    std::uint32_t unk21 : 11;
-};
+#include "ObjectHandle_6a5bf0.h"
 
 class Unk6a5540
 {
 public:
     bool Function790c30(float a_arg1, float a_arg2);
 };
-
-class Actor
-{
-public:
-    Unk6a5540* Function6a5540();
-    bool Function6878c0();
-
-    std::uint8_t unk00[0xC8];  // 00
-    ActorState1 actorState1;  // C8
-    std::uint8_t unkCC[0x2C];  // CC
-    AIProcess* currentProcess;  // F8
-};
-static_assert(offsetof(Actor, actorState1) == 0xC8, "actorState1 offset");
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
 
 class Character : public Actor
 {

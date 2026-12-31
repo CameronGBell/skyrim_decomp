@@ -1,9 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; CrashLogger names, community declarations).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// PlayerCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); layout reduced to what this function reads
-// Function75e170, gPlayerLocation, gPlayerSingleton: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// gPlayerLocation, gPlayerSingleton: GUESS(low)
+// Function75e170: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// TESObjectREFR::data, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -15,15 +19,5 @@ struct Vec3
     float z;
 };
 
-class PlayerCharacter;
 extern PlayerCharacter* gPlayerSingleton;
 extern Vec3 gPlayerLocation;
-
-class PlayerCharacter
-{
-public:
-    static void Function75e170();
-
-    char unk000[0x54];
-    Vec3 unk54;
-};

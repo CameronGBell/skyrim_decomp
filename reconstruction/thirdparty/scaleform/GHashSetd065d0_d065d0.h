@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_6_o2.cpp:1053
 // GHashSetd065d0: GUESS(low) STANDIN; what the set holds is not known, only that a value is one 64-bit word
-// Resize, Add, kFree, kEnd, HashOf: GUESS(low) STANDIN
+// Resize, GHashSetd065d0::Add, kFree, kEnd, HashOf: GUESS(low) STANDIN
 // a_memAddress, a_hash, a_capacity: GUESS(low) STANDIN
 // a_value: GUESS(low) STANDIN; parameter names
 #pragma once
@@ -18,6 +18,7 @@ public:
     static constexpr SPInt kEnd = -1;   // the last entry of a chain
 
     void Add(void* a_memAddress, const std::uint64_t& a_value, UPInt a_hash);
+    void Add(void* a_memAddress, const std::uint64_t& a_value);  // compared: 0xd05f10
 
 private:
     static UPInt HashOf(std::uint64_t a_value) { return (a_value >> 6) ^ a_value; }

@@ -5,7 +5,8 @@
 // BSPlatform::BSBethesdaPlatform: EXE_RTTI STANDIN; a partial view up to the last member used; that this function belongs to it is a guess, from the members it reads
 // bnet::Account, bnet::Account::CredentialsAuthenticate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the function called is declared
 // BSBethesdaPlatform::CredentialsAuthenticate: GUESS(low); named after the function it calls
-// ResultCallback, onlineClient, enabled, unk08, unk0A, a_name, a_password, a_callback: GUESS(low)
+// ResultCallback, onlineClient, enabled, unk08, unk0B, a_name, a_password, a_callback: GUESS(low)
+// bEnablePlatform: GUESS(low); the name the merged BSBethesdaPlatform_12543a0.h gives this member
 #pragma once
 
 #include <cstddef>
@@ -41,11 +42,13 @@ namespace BSPlatform
 
         std::uint64_t CredentialsAuthenticate(const char* a_name, const char* a_password, ResultCallback a_callback);  // compared: 0x1253010
 
-        std::uint8_t   unk08;         // 08
-        bool           enabled;       // 09
-        std::uint8_t   unk0A[0x2E];   // 0A
-        bnet::Account* onlineClient;  // 38
+        std::uint8_t   unk08;            // 08
+        bool           enabled;          // 09
+        bool           bEnablePlatform;  // 0A
+        std::uint8_t   unk0B[0x2D];      // 0B
+        bnet::Account* onlineClient;     // 38
     };
     static_assert(offsetof(BSBethesdaPlatform, enabled) == 0x09, "enabled offset");
+    static_assert(offsetof(BSBethesdaPlatform, bEnablePlatform) == 0x0A, "bEnablePlatform offset");
     static_assert(offsetof(BSBethesdaPlatform, onlineClient) == 0x38, "onlineClient offset");
 }

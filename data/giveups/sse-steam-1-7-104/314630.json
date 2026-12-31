@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x314630",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a shared reference, returned smart pointer and actor local with an explicit margin and component deltas."
+      ],
+      "still_differs": "The pointer reloads before destruction and changes the early exit path.",
+      "suspected_cause": "The handle getter may transfer an owned pointer without exposing the result to the lookup call.",
+      "best_similarity": 82.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

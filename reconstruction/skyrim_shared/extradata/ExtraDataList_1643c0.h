@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; reduced CommonLibSSE-NG declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraDataList, GetByType, BSExtraData, ExtraBiped, biped, BipedAnim, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetBipedPointer, kBipedExtraType, header00, header08, object: GUESS(low)
+// ExtraDataList, GetByType, ExtraBiped, biped, BipedAnim, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList::GetBipedPointer, kBipedExtraType, object: GUESS(low)
 // 0x1643c0 ExtraDataList::GetBipedPointer
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "BSExtraData.h"
 
 class BipedAnim;
 
@@ -20,14 +22,6 @@ public:
     ~BSTSmartPointer();
 
     T* object;
-};
-
-class BSExtraData
-{
-public:
-    // vtable pointer and the next link of the chain
-    void* header00;
-    BSExtraData* header08;
 };
 
 class ExtraBiped : public BSExtraData

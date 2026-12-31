@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the list type and its helpers are taken from pull request 4148, commit 45c50e6b17, skyrim_shared/world/TESRegionObjectList_2588d0.h (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove, from pull request 4148, commit 45c50e6b17, skyrim_shared/world/TESRegionObjectList_2588d0.h (same contributor, MIT); BSSimpleList::~BSSimpleList (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66), through the same header
@@ -11,9 +11,11 @@
 // Slot01, Slot02: GUESS(low); virtual slots the compared code does not call
 // RegionDataType: STANDIN GUESS(low); the name the merged skyrim_shared/world/TESRegionDataList_251400.h gives the kind of region data
 // TESRegionDataList, TESRegionDataList::Find: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// TESRegionDataList::~TESRegionDataList, Count: GUESS(low); the image has no names for them
 // ownsRegionData: GUESS(low); when set, the list deletes what it drops
 // TESRegionDataList::Function251000, TESRegionDataList::Function251130: GUESS(low); placeholder names, the owner follows from the layout, the call to Find and the place among the functions of the class
 // a_regionData, a_type, found, entry: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 resembles BSSimpleList::RemoveHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -118,6 +120,12 @@ static_assert(sizeof(BSSimpleList<TESRegionData*>) == 0x10, "list node size");
 class TESRegionDataList : public BSSimpleList<TESRegionData*>
 {
 public:
+    ~TESRegionDataList();  // compared: 0x250e80
+
+    // Counts the entries, as the merged Obj251570::CountNonNull does.
+    // noexcept: the exception data of 0x250e80 has no entry for the call
+    std::uint32_t Count() const noexcept;  // callee at 0x251570
+
     TESRegionData* Find(RegionDataType a_type);  // separate copy at 0x251400, matched in TESRegionDataList_251400
 
     bool Function251000(TESRegionData* a_regionData);  // compared: 0x251000

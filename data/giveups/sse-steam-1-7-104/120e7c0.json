@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120e7c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several forms after the merged 0x120e670: explicit stores, read order, three forms of the result"
+      ],
+      "still_differs": "one more saved vector register, and zero kept in a register; about 67% of the instructions",
+      "suspected_cause": "one more shared helper",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

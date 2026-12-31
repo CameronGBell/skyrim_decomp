@@ -1,6 +1,6 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
 // Code origin: original reconstruction from the contributor-owned image.
-// BSCullingProcess, BSParabolicCullingProcess, BSGeometryListCullingProcess, SetupCullingProcess, UpdateLightPlanes, SetBackHemisphereAccumulator, SetFrustum, CullDescriptor, BSShaderAccumulator, NiCamera, NiFrustum, NiFrustumPlanes, NiPlane, NiPoint3, BSPortalGraphEntry, BSCompoundFrustum, BSCPCullingType: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCullingProcess, BSParabolicCullingProcess, BSGeometryListCullingProcess, SetupCullingProcess, UpdateLightPlanes, SetBackHemisphereAccumulator, SetFrustum, CullDescriptor, BSShaderAccumulator, NiCamera, NiFrustum, NiFrustumPlanes, NiPlane, BSPortalGraphEntry, BSCompoundFrustum, BSCPCullingType: CRASHLOGGER_PDB(59818@2026.10.24)
 // camera, customCullPlanes, cameraRelatedUpdates, updateAccumulateFlag, ignorePreprocess, doCustomCullPlanes, unk121, portalGraphEntry, cullMode, compoundFrustum, accumulator, unk08, unk20, geometryListProcess, unk38, lightRadius, ringSelect, unk60, unk62: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk5D, unk5E, unk5F, unrecovered000, unrecovered020, unrecovered040, unrecovered058, unrecovered061, unrecovered120, unrecovered122, unrecovered3019C: GUESS(low) STANDIN
 #pragma once
@@ -9,12 +9,7 @@
 #include <cstdint>
 #include "../../generated/crashlogger_pdb/types/NiFrustum.h"
 #include "../../generated/crashlogger_pdb/types/BSCPCullingType.h"
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
+#include "NiPoint3_2dfa60.h"
 
 struct NiPlane {
     NiPoint3 normal;

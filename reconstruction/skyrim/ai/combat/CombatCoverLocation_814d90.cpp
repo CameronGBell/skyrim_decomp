@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling source names through the included merged headers; 2013 linker map names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling source names through the included merged headers; 2013 linker map names; the image's run-time type information; the pinned image listing). See BGSProcedureDialogueActivateExecState_4634d0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the class layout and the call of the reservation follow the merged units skyrim/ai/combat/CombatCoverLocation_816230 and skyrim/ai/combat/CombatCoverLocation_814a90.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x814d90 CombatCoverLocation::LoadGame

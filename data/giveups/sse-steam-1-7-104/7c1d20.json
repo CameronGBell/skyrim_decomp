@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c1d20",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about 61% of the instructions",
+      "suspected_cause": "a helper that the target has inline has another form",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a counted pointer whose copy stores twice, as in BSPointerHandle_2e7400.h, which matches",
+        "the merged pointer class and 43 other forms of the copy and of the append"
+      ],
+      "still_differs": "with the merged pointer class every size agrees and only the saved registers differ; the form that matches stores the same value twice, which the project does not accept",
+      "suspected_cause": "the append helper of the scratch array",
+      "best_similarity": 22.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

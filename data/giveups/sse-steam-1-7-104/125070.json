@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x125070",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft of a vector resize with elements of 0x170 bytes"
+      ],
+      "still_differs": "the start of the function and everything after it; about 77% of the instructions",
+      "suspected_cause": "probably the resize of the standard vector, split in another way",
+      "best_similarity": 23.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

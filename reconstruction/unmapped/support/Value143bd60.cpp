@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the headers QueryRequest13560f0.h, UrlText_13e5980.h and OptionalValue_132f420.h, which state their own sources).
+// Source exposure: mixed (the pinned image listing; type names in the pinned image and CrashLogger PDB function boundaries through the headers QueryRequest13560f0.h, UrlText_13e5980.h and WebRequest_1353b50.h, which state their own sources).
 // Code origin: the shape of the function follows PathRequest143f230 in unmapped/support/PathRequest143f230.h and .cpp of pull request 4713 at 492003c5b8 (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json

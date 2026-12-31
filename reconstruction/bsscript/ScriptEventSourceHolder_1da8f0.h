@@ -4,13 +4,15 @@
 // ScriptEventSourceHolder: EXE_RTTI
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScriptEventSourceHolder size: CRASHLOGGER_PDB(59818@2026.10.24); 0x1290 bytes, as in the generated layout
-// BSTEventSource, BSTEventSink, BSTArray, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event type names and the holder's base order follow the same header
+// BSTEventSource, BSTEventSink, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event type names and the holder's base order follow the same header
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptEventSourceHolder::ScriptEventSourceHolder, ScriptEventSourceHolder::~ScriptEventSourceHolder, owningThread, lockCount, unk0C, unk14, unk51, unk52, unk54: GUESS(low)
+// ScriptEventSourceHolder::ScriptEventSourceHolder, ScriptEventSourceHolder::~ScriptEventSourceHolder, unk0C, unk14, unk51, unk52, unk54: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSSpinLock.h"
 
 struct BGSEventProcessedEvent;
 struct TESActivateEvent;
@@ -78,12 +80,6 @@ struct BSTArray
     std::uint32_t unk0C;
     std::uint32_t size;
     std::uint32_t unk14;
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
 };
 
 // One event source: its registered sinks, the sinks waiting to be added or removed while an event

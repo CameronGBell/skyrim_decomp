@@ -5,19 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14013fed0.cpp:35
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141459b40.cpp:181 resembles AllocationContextScope::AllocationContextScope (not opened; existing independently reconstructed helper).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_4_o2.cpp:819 resembles AllocationContextScope::~AllocationContextScope (not opened; existing independently reconstructed helper).
-// BaseFormComponent, BGSIdleCollection, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESIdleForm, MemoryManager, MemoryManager::Deallocate, idles, idleCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSIdleCollection, BaseFormComponent::ClearDataComponent, TESIdleForm, MemoryManager, MemoryManager::Deallocate, idles, idleCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // AllocationContextScope, g_allocationContext, g_memoryManager, g_memoryManagerGuard: GUESS(low); observed allocator and tag scope
 #pragma once
 #include <cstdint>
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* other);
-};
+#include "../../declarations/BaseFormComponent.h"
 class TESIdleForm;
 struct MemoryManager
 {

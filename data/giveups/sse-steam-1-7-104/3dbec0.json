@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dbec0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early exits and nested loops",
+        "a pointer walk",
+        "other forms of the map lookup"
+      ],
+      "still_differs": "the bounds of the grid and the result of the visitor are tested in another order",
+      "suspected_cause": "a helper that walks the grid",
+      "best_similarity": 93.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

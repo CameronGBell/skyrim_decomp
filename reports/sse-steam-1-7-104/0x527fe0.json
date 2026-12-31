@@ -1,0 +1,237 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "51218b54b17f4aaa67d99406c9739dac1c6d794d32db2e323d782be3e9eb6f66",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.cpp",
+          "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e6c27a9329d90cde2ea79244e34d13cc9433e7964e25c04836ac852b82318670",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "06356e555d4a07bc525b792775182aa8c6bf910a120d58d4d37a986c0eb8afe2",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894241581,
+    "rva": "0x527fe0",
+    "schema": 2,
+    "source_sha256": "9b5c5daaff1b03ff8226ea170ea0c4abb8c6b12bd90ffd469af91c3586a03da2",
+    "status": "pass",
+    "symbols": [
+      "??0TESWaterReflections@@QEAA@AEBUNiPlane@@PEAVBSWaterShaderMaterial@@GPEBD@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e6c27a9329d90cde2ea79244e34d13cc9433e7964e25c04836ac852b82318670",
+      "normalized_sha256": "06356e555d4a07bc525b792775182aa8c6bf910a120d58d4d37a986c0eb8afe2",
+      "rva": 5406688,
+      "size": 502
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Gemini 4 Hydrogen in a near-miss study; assembled, relabelled and re-compared by Claude Sonnet 5.5, for Taylor Turner",
+  "function_id": "sse-steam-1-7-104-0x527fe0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2b8abc1c61cb6f6da253000a776aa4b768000098efed7ba9996b22973e1187ae",
+          "code_sections": 6,
+          "object_sha256": "51218b54b17f4aaa67d99406c9739dac1c6d794d32db2e323d782be3e9eb6f66"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 470,
+          "code_bytes_total": 502,
+          "eh": {
+            "bytes": 152,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 16,
+            "ref_fields": 16,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 6
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 24,
+          "funclet_bytes_exact": 78,
+          "funclet_bytes_total": 102,
+          "funclet_end_evidence": {
+            "compared-code": 2,
+            "pdata-end": 1,
+            "pdata-start": 2
+          },
+          "funclet_ranges": [
+            [
+              23556584,
+              12
+            ],
+            [
+              23556596,
+              16
+            ],
+            [
+              23556612,
+              16
+            ],
+            [
+              23556628,
+              46
+            ],
+            [
+              23556674,
+              12
+            ]
+          ],
+          "funclet_sections": 5,
+          "relocations_by_type": {
+            "REL32": 14
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5406688,
+          "size": 502,
+          "symbol": "??0TESWaterReflections@@QEAA@AEBUNiPlane@@PEAVBSWaterShaderMaterial@@GPEBD@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.cpp",
+          "source_revision": "9b5c5daaff1b03ff8226ea170ea0c4abb8c6b12bd90ffd469af91c3586a03da2"
+        },
+        "symbol_map_sha256": "213a926a01436562506b9a4d36da5604b716736a329c92bf055488b22bf47154",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x527fe0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.cpp",
+    "digest": "9b5c5daaff1b03ff8226ea170ea0c4abb8c6b12bd90ffd469af91c3586a03da2",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.cpp",
+      "reconstruction/skyrim_shared/world/TESWaterReflections_527fe0.h"
+    ]
+  },
+  "submitter": "taylorturnerit",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/213a926a01436562506b9a4d36da5604b716736a329c92bf055488b22bf47154.json",
+    "sha256": "213a926a01436562506b9a4d36da5604b716736a329c92bf055488b22bf47154"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

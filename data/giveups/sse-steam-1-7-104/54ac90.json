@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54ac90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed handles and lookup helpers",
+        "array accessors and allocation helpers",
+        "other loops for the free slot"
+      ],
+      "still_differs": "the search for a free slot, its reset and the life of a temporary",
+      "suspected_cause": "not known",
+      "best_similarity": 75.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

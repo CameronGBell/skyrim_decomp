@@ -1,6 +1,7 @@
 // Source exposure: mixed (Microsoft DirectXTex, public MIT source; the pinned image listing).
 // Code origin: adapted from BitsPerPixel of microsoft/DirectXTex@95231b6e DirectXTex/DirectXTexUtil.cpp.
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x101f150 BitsPerPixel
 // CI hash: 0x101f150 ?BitsPerPixel@@YA_KW4DxgiFormat@@@Z
 // Adapted bodies: BitsPerPixel from microsoft/DirectXTex@95231b6e DirectXTex/DirectXTexUtil.cpp (MIT).

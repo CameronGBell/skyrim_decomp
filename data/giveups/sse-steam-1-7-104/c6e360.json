@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6e360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Boolean text reader with value initialization, clearing the input slice and alternate compiler and exception settings."
+      ],
+      "still_differs": "Local initialization and temporary storage differ.",
+      "suspected_cause": "The lifetime of the input view and how the reader initializes it are uncertain.",
+      "best_similarity": 33.82,
+      "similarity_basis": "46 of 136 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

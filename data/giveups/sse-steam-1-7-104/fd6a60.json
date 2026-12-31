@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd6a60",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one draft with guessed signatures of the callees"
+      ],
+      "still_differs": "nearly everything; about 68% of the instructions",
+      "suspected_cause": "the signatures of the callees",
+      "best_similarity": 32.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -7,7 +7,6 @@
 // 0x152d190 BSWaterShaderProperty::DoClearRenderPasses
 // 0x152c410 BSWaterShaderProperty::SaveBinary
 // 0x152c370 BSWaterShaderProperty::LinkObject
-// 0x152cd00 BSWaterShaderProperty::Unk_2C
 #include "BSWaterShaderProperty.h"
 
 // RVA 0x152d190, 62 bytes

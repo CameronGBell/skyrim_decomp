@@ -11,13 +11,5 @@ void Function18e190(Array_18e190* array)
     if (array->count <= 1)
         return;
 
-    unsigned last = array->count - 1;
-    if (last > 0) {
-        Comparator_18e190 compare;
-        unsigned pivot = Partition_18e190(array, &compare, 0, last);
-        if (pivot > 0)
-            SortRange_18e190(array, &compare, 0, pivot - 1);
-        if (pivot < array->count - 1)
-            SortRange_18e190(array, &compare, pivot + 1, last);
-    }
+    SortRange_18e190(array, 0, array->count - 1);
 }

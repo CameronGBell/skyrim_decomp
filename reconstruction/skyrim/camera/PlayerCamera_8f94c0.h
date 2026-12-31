@@ -4,7 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-// PlayerCamera, TESCamera, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSTSmartPointer, NiPointer, BSSpinLock, BSTPoint2, BSTPoint3, NiPoint3, ObjectRefHandle, ActorHandle, Unk120, TESCameraState, cameraStates, currentState, tempReturnStates, unk165, SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "../../bscore/BSSpinLock.h"
+// PlayerCamera, TESCamera, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSTSmartPointer, NiPointer, BSTPoint2, BSTPoint3, NiPoint3, ObjectRefHandle, ActorHandle, Unk120, TESCameraState, cameraStates, currentState, tempReturnStates, unk165, SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declared in the included bscore/BSSpinLock.h
 // Function8fa270, Function8f94c0, GetTargetState, ptr: GUESS(low)
 class NiNode; class TESCameraState; class bhkRigidBody;
 template<class T> class NiPointer { public: T* ptr; };
@@ -22,7 +24,6 @@ template<class T> struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T>> 
 template<class T> struct BSTPoint2 { T x,y; };
 template<class T> struct BSTPoint3 { T x,y,z; };
 struct NiPoint3 { float x,y,z; };
-struct BSSpinLock { volatile std::uint32_t owningThread, lockCount; };
 struct ObjectRefHandle { std::uint32_t value; };
 struct ActorHandle { std::uint32_t value; };
 class TESCamera {

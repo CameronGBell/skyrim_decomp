@@ -1,24 +1,16 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiObject::PostLinkObject, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject::PostLinkObject, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiPSysMeshUpdateModifier::PostLinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier, NiPSysMeshUpdateModifier, MeshArray, ParticleSystemRef, ParticleDataRef, MeshArray::vtable, MeshArray::data, MeshArray::capacity, MeshArray::size: GUESS(low)
-// NiObject::unk08, NiPSysModifier::unk10, NiPSysModifier::target, NiPSysModifier::unk28, NiPSysMeshUpdateModifier::meshes, ParticleSystemRef::unk00, ParticleSystemRef::particleData, ParticleDataRef::unk00, ParticleDataRef::hasMeshes, ParticleDataRef::unkB1, ParticleDataRef::meshCount, ParticleDataRef::SetMesh: GUESS(low)
+// NiPSysModifier::unk10, NiPSysModifier::target, NiPSysModifier::unk28, NiPSysMeshUpdateModifier::meshes, ParticleSystemRef::unk00, ParticleSystemRef::particleData, ParticleDataRef::unk00, ParticleDataRef::hasMeshes, ParticleDataRef::unkB1, ParticleDataRef::meshCount, ParticleDataRef::SetMesh: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual void PostLinkObject(NiStream& a_stream);
-
-    std::uint8_t unk08[0x8];  // 08
-};
+#include "../nimain/NiObject.h"
 
 class ParticleDataRef
 {

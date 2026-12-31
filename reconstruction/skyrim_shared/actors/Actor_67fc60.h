@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InitiateDoNothingPackage, currentProcess, PutCreatedPackage, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// InitiateDoNothingPackage, currentProcess, PutCreatedPackage: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess_785fe0.h
 // Actor, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags20, SetTarget, CreatePackage, unk00, unk08, vslot00, processLevel: GUESS(low)
 #pragma once
@@ -10,6 +11,7 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "../../skyrim/ai/ActorProcess_785fe0.h"
 
 class TESPackage
 {
@@ -23,12 +25,6 @@ static_assert(offsetof(TESPackage, flags20) == 0x20, "flags20 offset");
 
 TESPackage* CreatePackage(std::uint32_t a_type);
 
-class ActorProcess
-{
-public:
-    std::uint8_t unk00[0x137];  // 000
-    std::uint8_t processLevel;  // 137
-};
 static_assert(offsetof(ActorProcess, processLevel) == 0x137, "processLevel offset");
 
 class Actor

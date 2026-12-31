@@ -3,12 +3,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x32a4a0 BGSSoundDescriptorForm::Load
+// CI hash: 0x32a4a0 ?Load@BGSSoundDescriptorForm@@QEAA_NPEAUBGSSoundDescriptorFormFile@@@Z
 // Adapted bodies: none.
 #include "BGSSoundDescriptorForm_32a4a0.h"
 
 // Read the form records, construct the requested sound descriptor and register its key once.
+// The CrashLogger PDB lists Load without parameters and returning nothing; this declaration follows what the body reads and returns.
 bool BGSSoundDescriptorForm::Load(BGSSoundDescriptorFormFile* file)
 {
+    // The codes of the data file's sub-records: each is four letters, first one lowest.
     constexpr unsigned scriptRecord = 0x44414D56;
     constexpr unsigned nameRecord = 0x44494445;
     constexpr unsigned boundsRecord = 0x444E424F;

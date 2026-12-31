@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbTwistModifier: EXE_RTTI
-// unk50, unk58, unk60, unk68, unk6A, unk70, unk80: GUESS(low); offsets and sizes are from the listing
+// unk50, unk60, unk64, unk66, Validate, a_error, unk68, unk6A, unk70, unk80: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -15,10 +15,12 @@ class hkbTwistModifier : public hkbModifier
 public:
     hkbTwistModifier(const hkbTwistModifier& a_rhs);
     ~hkbTwistModifier() override;
+    bool Validate(hkStringPtr& a_error) const;
 
-    std::uint64_t  unk50;  // 50
-    std::uint64_t  unk58;  // 58
-    std::uint64_t  unk60;  // 60
+    hkVector4      unk50;  // 50
+    std::uint32_t  unk60;  // 60
+    std::int16_t   unk64;  // 64
+    std::int16_t   unk66;  // 66
     std::uint16_t  unk68;  // 68
     std::uint8_t   unk6A;  // 6A
     hkArray<void*> unk70;  // 70

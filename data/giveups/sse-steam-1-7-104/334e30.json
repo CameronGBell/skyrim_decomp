@@ -19,6 +19,36 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/334e30.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read listing only; observed loop/control-flow shape outside getter/setter/thunk"
+      ],
+      "still_differs": "not attempted; shape excluded",
+      "suspected_cause": "loop or complex control flow",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "50 forms: both arm orders, difference helpers, bit-field and enum types"
+      ],
+      "still_differs": "the block that sets the result stands before the last test instead of after it",
+      "suspected_cause": "a comparison helper whose last branch has no effect",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

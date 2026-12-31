@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; 2013 linker map and CrashLogger PDB names; sibling declarations, fo4-private@1b765c70, through bscore/BSTScatterTableKernel_12b7770.h; the pinned image listing).
+// Source exposure: mixed (community headers; 2013 sibling symbol map and CrashLogger PDB names; sibling declarations, fo4-private@1b765c70, through bscore/BSTScatterTableKernel_12b7770.h; Fallout 4 sibling declarations through the hash map; the pinned image listing).
 // Code origin: original, written from the pinned image listing; the lock guard and the table's head come from the merged headers included below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAudioManager, BSSoundInfo, SoundMessageList, SoundMessageStack, frontQueue, backQueue, messageQueues, freeMessages, processedMessages, stateMap: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,23 +8,27 @@
 // SoundStateMap_ccbc20, SoundStateTraits_ccbc20, SoundStateEntry_ccbc20, ReadState, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low)
 // g_soundStateLock_3273950, unk028, unk058, soundType, duration, playbackPosition, unk00, unk04, unk08, unk14: GUESS(low)
 // Adapted bodies: none
+// objectOutputOverrides, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTHashMap4b6800: declared and labelled in bscore/BSTHashMap4b6800.h
+// unk088: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../bscore/BSReadWriteLock.h"
+#include "../bscore/BSTHashMap4b6800.h"
 #include "../bscore/BSTScatterTableKernel_12b7770.h"
 
 // What the audio thread last reported about one sound.
 struct BSSoundInfo
 {
     std::uint32_t unk00;             // 00
-    std::uint32_t unk04;             // 04
-    std::uint32_t unk08;             // 08
+    float         unk04;             // 04
+    float         unk08;             // 08
     std::uint32_t soundType;         // 0C
     std::int32_t duration;           // 10
-    std::uint32_t unk14;             // 14
+    bool          unk14;             // 14
     std::uint32_t playbackPosition;  // 18
 };
 static_assert(offsetof(BSSoundInfo, soundType) == 0xC, "BSSoundInfo::soundType offset");
@@ -77,6 +81,7 @@ static_assert(offsetof(SoundStateMap_ccbc20, pTable) == 0x20, "SoundStateMap_ccb
 
 extern BSReadWriteLock g_soundStateLock_3273950;  // rva: 0x3273950
 
+class BSISoundOutputModel;
 struct SoundMessageList;
 struct SoundMessageStack;
 
@@ -97,5 +102,8 @@ public:
     std::uint8_t unk028[0x30];             // 028, activeSounds, a table like the next one, in the community PDB table
     std::uint64_t unk058;                  // 058, the community PDB table starts stateMap here
     SoundStateMap_ccbc20 stateMap;         // 060
+    std::uint8_t unk088[0x30];             // 088
+    // The key is a scene object address.
+    BSTHashMap4b6800<std::uintptr_t, BSISoundOutputModel*> objectOutputOverrides;  // 0B8
 };
 static_assert(offsetof(BSAudioManager, stateMap) == 0x60, "BSAudioManager::stateMap offset");

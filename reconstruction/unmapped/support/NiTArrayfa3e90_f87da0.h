@@ -1,0 +1,15 @@
+// Source exposure: mixed (pinned image, sibling bodies and community declarations through the included headers).
+// Code origin: instantiates the array code in gamebryo/nimain/NiTArrayfa3e90.h and the counted pointer in NiPointer.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:302
+// SetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiTArrayfa3e90, NiPointer, NiRefObject: declared in gamebryo/nimain/NiTArrayfa3e90.h and NiPointer.h
+// SequenceEntryf87da0: GUESS(low) STANDIN; the caller is near NiSequence and the concrete entry type is uncertain
+#pragma once
+
+#include "gamebryo/nimain/NiTArrayfa3e90.h"
+
+// Only the counted base is used when replacing entries.
+class SequenceEntryf87da0 : public NiRefObject
+{
+};

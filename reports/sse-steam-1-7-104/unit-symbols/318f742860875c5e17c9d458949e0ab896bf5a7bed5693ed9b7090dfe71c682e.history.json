@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/318f742860875c5e17c9d458949e0ab896bf5a7bed5693ed9b7090dfe71c682e.json",
+  "versions": [
+    {
+      "sha256": "318f742860875c5e17c9d458949e0ab896bf5a7bed5693ed9b7090dfe71c682e",
+      "base": null,
+      "added": [
+        "?Function761660@PlayerCharacter@@QEAA_NXZ",
+        "?gProcessQueryEnabled@@3_NA",
+        "?QueryProcess@@YA_NPEAVAIProcess@@@Z"
+      ]
+    }
+  ]
+}

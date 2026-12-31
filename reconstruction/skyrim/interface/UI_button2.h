@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_button2: EXE_RTTI
-// kButtonKind, State, kState_Ready, kState_Off, kOffColor, kOffShade, Draw, Tick, HitTest, SetActive, Press, SetIconColor, unk58, state, unk64, icon, label, unk78, textColor, unk98, iconColor: GUESS(low)
+// kButtonKind, State, kState_Ready, kState_Off, kOffColor, kOffShade, Draw, Tick, HitTest, SetActive, Press, SetIconColor, unk58, state, unk64, icon, label, unk78, textColor, iconColor, SetHighlighted, a_highlighted, kState_Highlighted, highlightTextColor, highlightIconColor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@ public:
     enum State : std::int32_t
     {
         kState_Ready = 0,
+        kState_Highlighted = 1,
         kState_Off = 2
     };
 
@@ -36,6 +37,7 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
     virtual void SetActive(bool a_active);                       // 06
 
+    void SetHighlighted(bool a_highlighted);
     void Press();                              // callee at 0x1609bc0
     void SetIconColor(std::uint32_t a_color);  // callee at 0x16091b0
 
@@ -44,9 +46,10 @@ public:
     std::uint32_t unk64;        // 64
     UI_image*     icon;         // 68
     UI_Text2*     label;        // 70
-    std::uint8_t  unk78[0x1C];  // 78
+    std::uint8_t  unk78[0x18];  // 78
+    std::uint32_t highlightTextColor;  // 90
     std::uint32_t textColor;    // 94
-    std::uint32_t unk98;        // 98
+    std::uint32_t highlightIconColor;  // 98
     std::uint32_t iconColor;    // 9C
 };
 static_assert(offsetof(UI_button2, icon) == 0x68, "UI_button2::icon");

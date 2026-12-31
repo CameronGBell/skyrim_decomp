@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2103b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "one rough draft with eight entries on the stack"
+      ],
+      "still_differs": "the exception frame and the construction of an array; about 83% of the instructions",
+      "suspected_cause": "the class of the search path",
+      "best_similarity": 17.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -20,6 +20,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/225d30/1"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the declaration that the caller 0x223d10 has"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the callers 0x223d10 and 0x223d90 declare a pointer to another class; both need bhkRigidBody",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

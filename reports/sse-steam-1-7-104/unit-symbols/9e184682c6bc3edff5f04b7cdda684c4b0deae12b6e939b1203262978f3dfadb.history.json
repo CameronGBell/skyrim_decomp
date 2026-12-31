@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e184682c6bc3edff5f04b7cdda684c4b0deae12b6e939b1203262978f3dfadb.json",
+  "versions": [
+    {
+      "sha256": "9e184682c6bc3edff5f04b7cdda684c4b0deae12b6e939b1203262978f3dfadb",
+      "base": null,
+      "added": [
+        "__real@3fc00000",
+        "__real@3c8efa35",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@CombatBehaviorFallback@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?Update@CombatPath@@QEAAXXZ",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?CheckTargetChanged@CombatBehavior@@QEAA_NXZ",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetFallbackWaitTime@@YAMPEAVActor@@@Z",
+        "?g_clock324430c@@3MA",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "?GetPathDestination@CombatPath@@QEBA_NAEAVBSPathingLocation@@@Z",
+        "?GetBoundRadius@Actor@@QEAAMXZ",
+        "?fCombatFallbackDistanceMax@@3VSetting@@A",
+        "?fCombatAnticipateTime@@3VSetting@@A",
+        "?CalculateAnticipatedDistanceSquared@CombatUtilities@@SAMPEAVActor@@0M@Z",
+        "?IsActorMovingToward@CombatUtilities@@SA_NPEBVTESObjectREFR@@AEBUNiPoint3@@@Z",
+        "?fCombatFallbackMaxAngle@@3VSetting@@A",
+        "?CheckMovementAngle@CombatUtilities@@SA_NAEBUNiPoint3@@00M@Z",
+        "?fCombatFallbackWaitTimeMin@@3VSetting@@A",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

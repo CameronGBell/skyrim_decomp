@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a66c22bad243d90379b70fdfb6ba794a50196864fb72b2f12dbf7a2781c67526.json",
+  "versions": [
+    {
+      "sha256": "a66c22bad243d90379b70fdfb6ba794a50196864fb72b2f12dbf7a2781c67526",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSAnimSoundStateManager@@UEAA@XZ",
+        "??_7BGSAnimSoundStateManager@@6B@",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?Functioncc9dd0@BSSoundHandle@@QEAA_NXZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$BSTScatterTable@VBSFixedString@@PEAVBSSoundHandle@@@@QEAA@XZ",
+        "?NoOpFunctor@?$BSTScatterTable@PEBXPEAV?$BSTHashMap@VBSFixedString@@PEAVBSSoundHandle@@@@@@SAXAEBQEBXAEBQEAV?$BSTHashMap@VBSFixedString@@PEAVBSSoundHandle@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?singleton@?$BSTSingletonSDM@VBGSAnimSoundStateManager@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVBGSAnimSoundStateManager@@EA",
+        "??_7?$BSTEventSink@UBGSAnimSoundEvent@@@@6B@"
+      ]
+    }
+  ]
+}

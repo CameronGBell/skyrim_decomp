@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb5eea0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "start/listing and existing give-up review"
+      ],
+      "still_differs": "not attempted under 15-minute cap",
+      "suspected_cause": "blocked toolset or control-flow shape",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

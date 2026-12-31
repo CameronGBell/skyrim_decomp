@@ -1,19 +1,19 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: written from the pinned image listing for 0x3fd370.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x3fd370 hkpEntityListener::entitySetMotionTypeCallback_14039DD00
+// 0x3fd370 hkpEntityListener::EntitySetMotionTypeCallback
+// CI hash: 0x3fd370 ?EntitySetMotionTypeCallback@hkpEntityListener@@UEAAXPEAVhkpEntity@@@Z
 // Adapted bodies: none
 #include "hkpEntityListener_3fd370.h"
 
+// Updates an active entity whose new motion type is none of the three listed.
 void hkpEntityListener::EntitySetMotionTypeCallback(hkpEntity* a_entity)
 {
     if (!a_entity)
     {
         return;
     }
-    std::uint8_t storage;
-    const bool* active = a_entity->GetActiveFlag(&storage);
-    if (!*active)
+    if (!a_entity->isActive())
     {
         return;
     }

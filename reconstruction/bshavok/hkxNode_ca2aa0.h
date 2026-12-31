@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkxNode: EXE_RTTI
 // Matrix, Annotation, unk00, unk08, unk20, unk28, unk30, unk40, unk50, unk60: GUESS(low); members are named by their offset, which with the size is from the listing
+// FindObject, FindPath, a_object, a_target, a_path: GUESS(low); recursive searches of the node tree
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,9 @@ public:
     };
 
     ~hkxNode() override;
+
+    hkRefPtr<hkReferencedObject> FindObject(const hkReferencedObject* a_object) const;
+    int FindPath(const hkxNode* a_target, hkArray<const hkxNode*>& a_path) const;
 
     hkStringPtr                  unk20;  // 20
     hkRefPtr<hkReferencedObject> unk28;  // 28

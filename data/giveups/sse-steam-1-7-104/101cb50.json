@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101cb50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms of a find-or-add"
+      ],
+      "still_differs": "the found entry has a register of its own; about 28% of the instructions",
+      "suspected_cause": "the form of the search loop",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

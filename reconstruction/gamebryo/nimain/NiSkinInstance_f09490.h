@@ -2,17 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
-// NiSkinInstance, NiSkinInstance::CreateClone, NiSkinInstance::~NiSkinInstance, NiSkinInstance::GetRTTI, NiSkinInstance::LoadBinary, NiSkinInstance::LinkObject, NiSkinInstance::RegisterStreamables, NiSkinInstance::SaveBinary, NiSkinInstance::IsEqual, NiSkinInstance::PostLinkObject, NiSkinInstance::Unk_25, NiCloningProcess, cloneMap, CRC32Calculator, CRC32Calculator::SizeOf64, MemoryManager, Allocate, NiPointer, NiSkinData, skinData, skinPartition, rootParent, bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiSkinInstance, NiSkinInstance::CreateClone, NiSkinInstance::~NiSkinInstance, NiSkinInstance::GetRTTI, NiSkinInstance::LoadBinary, NiSkinInstance::LinkObject, NiSkinInstance::RegisterStreamables, NiSkinInstance::SaveBinary, NiSkinInstance::IsEqual, NiSkinInstance::PostLinkObject, NiSkinInstance::Unk_25, NiCloningProcess, cloneMap, CRC32Calculator, CRC32Calculator::SizeOf64, MemoryManager, Allocate, NiSkinData, skinData, skinPartition, rootParent, bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinInstance::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinInstance::CopyMembers, NiSkinInstance::PostCopy, NiSkinInstance::NeedClone: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // Instance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// NiCloningProcess, CRC32Calculator, MemoryManager, NiPointer, NiSkinData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_memoryManager, g_memoryManagerState, SetUpOnce, CloneNode, CloneMap, Find, capacity, sentinel, entries, key, value, next, ptr, unknown00, unknown10, unknown20, unknown30, boneCount: GUESS(low)
+// NiCloningProcess, CRC32Calculator, MemoryManager, NiSkinData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_memoryManager, g_memoryManagerState, SetUpOnce, CloneNode, CloneMap, Find, capacity, sentinel, entries, key, value, next, unknown00, unknown10, unknown20, unknown30, boneCount: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/NiObject.h"
+#include "NiPointer_194880.h"
 
 class MemoryManager
 {
@@ -91,15 +93,6 @@ class NiSkinData
 public:
     std::uint8_t  unknown00[0x58];  // 00
     std::uint32_t boneCount;        // 58
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return ptr; }
-
-    T* ptr;
 };
 
 class NiSkinInstance : public NiObject

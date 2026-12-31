@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20fb00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separated the leaf insertion helper, nested by path depth, and counted each available neighbor separately."
+      ],
+      "still_differs": "62/633. Saved registers and branch placement differ around the split and root paths.",
+      "suspected_cause": "The order of the depth and position locals kept alive across the insertion.",
+      "best_similarity": 9.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

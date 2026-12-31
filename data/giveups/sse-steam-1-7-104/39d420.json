@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/39d420/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 60 forms: loops, name helpers, result flags, cached counts"
+      ],
+      "still_differs": "the operand order in the load of the two names; it only matches with a loop written for that; about 3% of the instructions",
+      "suspected_cause": "loop over the names",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

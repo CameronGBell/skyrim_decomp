@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89a967ff50ae02883ad5f1dace3ab7de79010b154967e950fb543c4f01e218bc.json",
+  "versions": [
+    {
+      "sha256": "89a967ff50ae02883ad5f1dace3ab7de79010b154967e950fb543c4f01e218bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?WriteObjectTableEntry_14c8470@@YAIPEAUObjectWriter_14c8470@@AEBVAttachedScript@Internal@BSScript@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??$WriteValue@_K@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?WriteString@WritableStringTable@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?kObjectError_14c8470@@3QBDB",
+        "?FormatString@@YAHPEAD_KPEBDZZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1NonNullString@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

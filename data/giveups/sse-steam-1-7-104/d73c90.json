@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd73c90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "four forms with the hash of the merged set over the four bytes of a number"
+      ],
+      "still_differs": "the locals of the tokens and the layout of the call arguments; about 51% of the instructions",
+      "suspected_cause": "the layout of the arguments",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

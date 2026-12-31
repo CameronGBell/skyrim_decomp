@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14979c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the shared value class and a typed scalar union, with both orders of the element loop tests and fast floating point."
+      ],
+      "still_differs": "Using the typed value avoids spilling its float payload. The loop condition and scalar type dispatch still compile differently.",
+      "suspected_cause": "The original tagged value may compare individual elements via an equality operator with a separate type predicate.",
+      "best_similarity": 34.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-// Source exposure: mixed (sibling symbol map; the pinned image listing; the image's run-time type information; CrashLogger PDB names; community declarations; sibling source, through the adapted list body and through the included headers).
+// Source exposure: mixed (sibling symbol map; the pinned image listing; the image's run-time type information; CrashLogger PDB names; community declarations; sibling source, through the adapted list body and through the included headers). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the class declarations are original, from the pinned image listing with community names; BSSimpleList::RemoveAll and its destructor follow the merged unmapped/support/Obj419db0.h and .cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSSimpleList::RemoveAll and BSSimpleList::~BSSimpleList, from the merged Obj419db0::Clear and Obj419db0::~Obj419db0 (unmapped/support/Obj419db0), which were adapted from the sibling sources below (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561

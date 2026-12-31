@@ -3,29 +3,18 @@
 // bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinData, NiSkinData::RegisterStreamables, ::~NiSkinData, ::GetRTTI, ::LoadBinary, ::LinkObject, ::SaveBinary, ::IsEqual, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones, ::pad5C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSkinPartition, NiPointer, NiTransform, NiPoint3, NiSkinData::BoneData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the layout the class needs (BoneData is only a pointer target)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiSkinPartition, NiTransform, NiPoint3, NiSkinData::BoneData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the layout the class needs (BoneData is only a pointer target)
 // NiTransform::rotate, ::translate, ::scale: GUESS(low); NG's NiMatrix3 is stored as nine floats
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/NiObject.h"
+#include "NiPoint3_fe54f0.h"
+#include "NiPointer_194880.h"
 
 class NiSkinPartition;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* object;  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiTransform
 {

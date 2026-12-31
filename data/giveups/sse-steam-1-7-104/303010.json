@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x303010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a scrap map with heap argument, separate base initialization, typed buckets and shared handle wrappers for parent traversal."
+      ],
+      "still_differs": "Separate map base initialization fixes setup. Copy and assignment differ at the first link and affect registers across cleanup.",
+      "suspected_cause": "The first reference copy and subsequent handle assignments may use the same attach helper over distinct pointer classes.",
+      "best_similarity": 88.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

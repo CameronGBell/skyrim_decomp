@@ -1,17 +1,17 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included OptionalValue_132f420.h, which states its own sources).
+// Source exposure: mixed (the pinned image listing; the headers QueryRequest1424430.h, QueryRequest143d6d0.h and WebRequest_1353b50.h, which state their own sources).
 // Code origin: the shape of both functions follows Function143fc80 in unmapped/support/FreeFunction_143fc80.cpp of pull request 4687 at bab1302e4c (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: both MakePath functions follow Function143fc80 of pull request 4687 at bab1302e4c (same contributor, CC0-1.0)
 // PathRequest143f230, PathRequest1443cb0, MakePath, a_input, path: GUESS(low) STANDIN; two request classes, of which only this function is declared
 // Input143f230, Input1443cb0, unk00, unk10, unk78, unk88, unkF0: GUESS(low) STANDIN; what the two functions read of their input
 // g_path1b17a38, g_path1b187a0, g_format1b58508, g_name1b179c0, g_name1b17b80, g_name1afa870, g_name1afa898, g_name1b0fb60, g_name1b18738, g_string1836cb8, g_string1836cb0: GUESS(low); texts of the image, declared only
-// QueryUrl1424430, AddParameter, InlineText1424430, SetFormatted, Get, OptionalValue, value, engaged, NumberText139deb0, g_format1af4438, g_name1afa860, g_name1b179b0: GUESS(low) STANDIN; declared and labelled in the included headers
+// QueryUrl1424430, AddParameter, InlineText1424430, SetFormatted, Get, OptionalValue, value, hasValue, NumberText139deb0, g_format1af4438, g_name1afa860, g_name1b179b0: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "OptionalValue_132f420.h"
+#include "../../bssystem/WebRequest_1353b50.h"
 #include "QueryRequest1424430.h"
 #include "QueryRequest143d6d0.h"
 

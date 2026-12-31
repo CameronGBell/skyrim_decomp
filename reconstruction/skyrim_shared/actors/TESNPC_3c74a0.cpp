@@ -9,7 +9,7 @@
 const char* TESNPC::GetTextForParsedSubTag(const BSFixedString& a_tag) const
 {
     const char* result = nullptr;
-    const char* tag = a_tag.data;
+    const char* tag = a_tag.value;
     if (tag == g_subTag0) {
         result = (GetSex() == 0) ? g_maleText0 : g_femaleText0;
     } else if (tag == g_subTag1) {

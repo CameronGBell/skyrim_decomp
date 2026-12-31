@@ -19,6 +19,7 @@
 // a_firstStart, a_firstEnd, a_secondStart, a_secondEnd, a_firstPercent, a_firstPoint, a_secondPercent, a_secondPoint: GUESS(low) STANDIN
 // a_lineStart, a_lineEnd, a_segmentStart, a_segmentEnd, a_intersection, a_normal, a_area: GUESS(low) STANDIN
 // a_rayStart, a_rayDelta, a_sphereCenter, a_sphereRadius, a_enter, a_exit, a_other, a_factor, a_beyondEnd, a_closest: GUESS(low) STANDIN
+// NiPoint2::Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: operator+=, operator-=, operator-, operator*, Dot3, UnitCross are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:58 (MIT): operator+=, operator-=
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297
@@ -30,6 +31,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_3_o2.cpp:43
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2.cpp:5763
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_9_f2_mnipoint3math-nipoint3.cpp:55
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006a0000_od.cpp:2275 resembles NiPoint2::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>
@@ -56,6 +58,8 @@ public:
         y -= a_other.y;
         return *this;
     }
+    // The dot product with another point.
+    float Dot(const NiPoint2& a_other) const { return x * a_other.x + y * a_other.y; }
     NiPoint2 operator+(const NiPoint2& a_other) const
     {
         NiPoint2 sum(*this);

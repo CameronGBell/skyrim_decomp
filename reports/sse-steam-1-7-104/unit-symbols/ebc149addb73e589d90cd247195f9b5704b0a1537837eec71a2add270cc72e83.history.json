@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ebc149addb73e589d90cd247195f9b5704b0a1537837eec71a2add270cc72e83.json",
+  "versions": [
+    {
+      "sha256": "ebc149addb73e589d90cd247195f9b5704b0a1537837eec71a2add270cc72e83",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetWarmthRating@Actor@@QEAAMXZ",
+        "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?VisitWornItems@InventoryChanges@@QEAAXAEAVIItemChangeVisitor@1@@Z",
+        "??_7WarmthCalcFunc@?A0xfe9e5a31@@6B@",
+        "??1WarmthCalcFunc@?A0xfe9e5a31@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc82600",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "all orders of three pointer loads and five forms of the radii; the fallback as a cross product gained most"
+      ],
+      "still_differs": "registers of the shape, the output, the zero and the sum of the radii; about 21% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

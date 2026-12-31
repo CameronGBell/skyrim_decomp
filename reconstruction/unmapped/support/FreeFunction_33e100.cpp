@@ -16,9 +16,9 @@ bool Function33e100(TESObjectREFR* a_thisObj, void* a_param1, void*, double& a_r
         faction = static_cast<TESFaction*>(a_param1);
     }
     if (!faction) {
-        Actor* actor = a_thisObj ? (a_thisObj->formType == 0x3E ? static_cast<Actor*>(a_thisObj) : nullptr) : nullptr;
+        Actor* actor = a_thisObj ? (a_thisObj->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_thisObj) : nullptr) : nullptr;
         if (actor) {
-            faction = static_cast<TESFaction*>(actor->Function67ea40());
+            faction = actor->GetCrimeFaction();
         }
     }
     if (faction) {

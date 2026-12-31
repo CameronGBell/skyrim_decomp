@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561
 // SPDX-License-Identifier: CC0-1.0
 // 0x3cd740 Obj3cd740::Function3cd740
+// CI hash: 0x3cd740 ?Function3cd740@Obj3cd740@@QEAAXP6AXPEAV1@PEAX@Z1@Z
 #include "Obj3cd740.h"
 
 // Removes and deletes all following nodes in the singly linked list and clears item.

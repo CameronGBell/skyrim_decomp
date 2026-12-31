@@ -1,23 +1,15 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BSFile, NiFile, NiBinaryStream: EXE_RTTI
+// BSFile, NiFile: EXE_RTTI
 // BSFile::OpenFromFile, BSFile::ZeroBuffer, bufferReadSize, pos, file, isGood: CRASHLOGGER_PDB(59818@2026.10.24)
-// iobuf, BSFile::Functionebf9f0, unk08, unk20, unk2C, unk30, unk40: GUESS(low)
+// iobuf, BSFile::Functionebf9f0, unk20, unk2C, unk30, unk40: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 struct iobuf;
-
-
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-
-    std::uint8_t unk08[0x18];
-};
 
 class NiFile : public NiBinaryStream
 {

@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from binary analysis; a second view of the class in TESWorldSpace.h for two functions.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESWorldSpace, TESObjectCELL, TESFile, TESForm, BaseFormComponent, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace, TESObjectCELL, TESFile, TESForm, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
@@ -13,6 +14,7 @@
 #include "skyrim/controls/TESDataHandler.h"
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class BGSLocation;
 class TESWorldSpace;
@@ -22,15 +24,6 @@ class TESObjectCELL;
 class TESFile {
 public:
     bool IsRecordFileLoaded();
-};
-
-// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
 };
 
 // Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.

@@ -19,9 +19,9 @@ ActorState* TESActionData::GetSourceActorState() const
     auto* reference = source;
     Actor* actor = nullptr;
     if (reference) {
-        actor = static_cast<Actor*>(reference->formType == 0x3E ? reference : nullptr);
+        actor = static_cast<Actor*>(reference->formType == FormType::ActorCharacter ? reference : nullptr);
     }
-    return actor ? &actor->actorState : nullptr;
+    return actor;
 }
 
 void TESActionData::Process()

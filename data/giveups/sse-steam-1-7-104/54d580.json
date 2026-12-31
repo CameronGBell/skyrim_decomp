@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/54d580/1"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about 6 forms: lock guard, handle compare, small array"
+      ],
+      "still_differs": "the target keeps a state bit of an iterator object; an earlier record has a closer draft that this one did not start from; about 70% of the instructions",
+      "suspected_cause": "small array class with inline storage",
+      "best_similarity": 30.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

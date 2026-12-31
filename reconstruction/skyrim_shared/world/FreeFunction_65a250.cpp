@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: through the included FreeFunction_61e5d0.h, BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, whose list names come from fnv_decomp and whose NiPointer resembles an f3_decomp file, as that header says (both CC0-1.0).
 // 0x65a250 FreeFunction_65a250
+// CI hash: 0x65a250 ?FreeFunction_65a250@@YAXPEAX_N@Z
 #include "FreeFunction_65a250.h"
 
 // Applies the active image space modifiers for one frame and takes the ones out of the list whose Slot25 returns true.

@@ -6,22 +6,18 @@
 // HUDData, HUDData::type, HUDData::text, HUDData::show, HUDData::discovery: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); at 0x10, 0x18, 0x40 and 0x44
 // HUDData::crosshairRef, HUDData::quest, HUDData::wordOfPower: CRASHLOGGER_PDB(59818@2026.10.24)
 // IUIMessageData, IUIMessageData::unk08: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pooled pointer
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString::Set, BSString::unk00, a_str, a_len: GUESS(low); the name the merged header skyrim_shared/perks/BGSEntryPointPerkEntry_38e030.h gives the callee at RVA 0x10d710
 // UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, UIMessageQueue, UIMessageQueue::AddMessage, UIMessageQueue::CreateUIMessageData, a_menuName, a_type, a_data, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x10 and 0xA0
 // InterfaceStrings::unk00, InterfaceStrings::unk18, HUDData::unk14, HUDData::unk2C, HUDData::unk41, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, a_modeName, a_entering, message: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 class BSString

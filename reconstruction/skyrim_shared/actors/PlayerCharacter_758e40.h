@@ -3,23 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, Actor: EXE_RTTI
 // PlayerCharacter::SetLightTarget, CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPointerHandle, _handle, ActorHandle, lightTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorHandle, lightTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/BSPointerHandleManagerInterface.h
 // unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim/ai/BSPointerHandleManagerInterface.h"
 
 class Actor;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() : _handle(0) {}
-
-    std::uint32_t _handle;
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 

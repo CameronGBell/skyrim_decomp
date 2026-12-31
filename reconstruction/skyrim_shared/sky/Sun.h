@@ -5,21 +5,16 @@
 // Sun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::GetSunPositionData: GUESS(low); the name comes from the inventory.
 // Sky: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiNode, NiPoint3: STANDIN GUESS(low); the translation offset 6C is read from the listing.
+// NiNode: STANDIN GUESS(low); the translation offset 6C is read from the listing.
 // unknown10: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "generated/crashlogger_pdb/types/SkyObject.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Sky;
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // NiNode: STANDIN GUESS(low); only the translation at 6C is declared.
 struct NiNode {

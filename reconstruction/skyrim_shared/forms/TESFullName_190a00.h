@@ -1,30 +1,15 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (FO4 PDB; community headers; compared functions from the pinned image, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapMarkerData, MapMarkerData::locationName, MapMarkerData::flags, MapMarkerData::type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MapMarkerData::Copy: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
-// BaseFormComponent, BaseFormComponent::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots up to CopyComponent
-// TESFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name text omitted
-// TESFullName::unk08: GUESS(low); the name string
+// BaseFormComponent::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                               // 00
-    virtual void InitializeDataComponent();                     // 01
-    virtual void ClearDataComponent();                          // 02
-    virtual void CopyComponent(BaseFormComponent* rhs);         // 03
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* unk08;  // 08
-};
+#include "TESForm_2636c0.h"
 
 class MapMarkerData
 {

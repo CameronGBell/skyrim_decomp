@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // SkyrimVM__EventRelayFunctor::Func1_14092CF90: CRASHLOGGER_PDB(59818@2026.10.24)
-// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, BSFixedString, IFunctionArguments, ISendEventFilter, matchesFilter, BGSRefAlias, kRefAliasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, IFunctionArguments, ISendEventFilter, matchesFilter, BGSRefAlias, kRefAliasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // eventName, arguments, vm, filter, kContinue: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 // The file's class: kept only so the file name matches a declared class. The code below
 // belongs to a helper whose owner is not established.
@@ -16,9 +18,6 @@ class SkyrimVM
 };
 
 using VMHandle = std::uint64_t;
-class BSFixedString
-{
-public: const char* data; };
 class IFunctionArguments;
 
 class IObjectHandlePolicy

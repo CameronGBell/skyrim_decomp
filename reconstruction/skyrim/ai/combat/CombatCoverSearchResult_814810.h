@@ -1,14 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatCoverSearchResult, CombatObject, NiRefObject: EXE_RTTI
+// CombatCoverSearchResult, CombatObject: EXE_RTTI
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // BGSSaveGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveGame, LoadGame, GetObjectType, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveCombatObject, unk10, unk18, pad0C, VirtualSlot01: GUESS(low)
+// SaveGame, LoadGame, GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SaveCombatObject, unk10, unk18: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
 
 class BGSLoadGameBuffer;
 class CombatObject;
@@ -18,16 +20,6 @@ class BGSSaveGameBuffer
 public:
     // Writes a reference to a combat object into the save.
     void SaveCombatObject(CombatObject* a_object);
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void VirtualSlot01();
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t pad0C;      // 0C
 };
 
 class CombatObject : public NiRefObject

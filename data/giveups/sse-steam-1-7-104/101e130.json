@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101e130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Made the upward branch start when the delay expires and tested both clamp orders."
+      ],
+      "still_differs": "Compiled output differs in limit checks and the shared rounding path.",
+      "suspected_cause": "The branch order or the floating point recipe may change the merged scale calculation.",
+      "best_similarity": 50.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

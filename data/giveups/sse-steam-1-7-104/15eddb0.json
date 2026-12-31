@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15eddb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "the original leaves an argument unloaded that the callee never reads",
+      "suspected_cause": "optimisation at link time",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

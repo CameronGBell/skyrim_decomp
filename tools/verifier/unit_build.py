@@ -345,10 +345,10 @@ def classify_includes_windows(opened, repo, toolchain):
 def fold_case_includes(outside, repo, closure, repo_files):
     """Entries of `outside` that are closure files spelled in another case, moved into repo_files.
 
-    macOS volumes are usually case-insensitive and Wine there may print an opened header in lower
-    case, so it no longer starts with the repository path as spelled. Only an exact
-    case-insensitive match to a file of the derived closure is accepted; anything else stays
-    outside and still fails the build.
+    Wine on macOS or Linux may print an opened header in lower case, so it no longer starts with the
+    repository path as spelled. Only an exact case-insensitive match to a file of the derived closure
+    is accepted; anything else stays outside and still fails the build. A Linux volume is
+    case-sensitive, so there a reported path that exists must also open the closure file itself.
     """
     prefix = os.path.realpath(repo).lower() + '/'
     by_lower = {c.lower(): c for c in closure}
@@ -358,6 +358,12 @@ def fold_case_includes(outside, repo, closure, repo_files):
         hit = None
         if path is not None and path.lower().startswith(prefix):
             hit = by_lower.get(path.lower()[len(prefix):])
+        if hit and sys.platform == 'linux' and os.path.lexists(path):
+            try:
+                if not os.path.samefile(path, os.path.join(os.path.realpath(repo), hit)):
+                    hit = None
+            except OSError:
+                hit = None
         if hit:
             files.add(hit)
         else:
@@ -706,7 +712,7 @@ def run(args):
     else:
         toolchain = Path(wrapper['BASE'][2:].replace('\\', '/'))
         repo_files, tool_count, outside = classify_includes(opened, source_dir, toolchain)
-        if outside and sys.platform == 'darwin':
+        if outside and sys.platform in ('darwin', 'linux'):
             repo_files, outside = fold_case_includes(outside, source_dir, closure, repo_files)
             folded, outside = fold_case_toolchain(outside, source_dir, toolchain)
             tool_count += folded

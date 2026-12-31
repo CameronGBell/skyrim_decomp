@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978.json",
+  "versions": [
+    {
+      "sha256": "3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978",
+      "base": null,
+      "added": [
+        "?Press@UI_Button3@@QEAAXXZ",
+        "?kFocusSound@@3QBDB",
+        "?kCancelSound@@3QBDB",
+        "?kAcceptSound@@3QBDB",
+        "?SendHostEvent@@YAXIUHostValue@@@Z",
+        "__imp_BadCall1609bc0"
+      ]
+    }
+  ]
+}

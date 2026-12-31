@@ -15,63 +15,7 @@
 #include <cstdint>
 
 #include "../bscore/AutoMemContext.h"
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(std::int32_t byteCount) = 0;
-    virtual void  BlockFree(void* block, std::int32_t byteCount) = 0;
-};
-
-struct hkMemoryRouter
-{
-    std::uint8_t unk00[0x58];
-    // 58
-    hkMemoryAllocator* heap58;
-};
-
-extern std::uint32_t g_hkMemoryRouterTlsSlot;
-
-// Havok objects come from the heap allocator of the calling thread's memory router.
-inline hkMemoryAllocator& RouterHeap()
-{
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->heap58;
-}
-
-class hkReferencedObject
-{
-public:
-    // Allocates from the thread's heap and records the block size in the object itself.
-    static void* operator new(std::size_t byteCount)
-    {
-        auto* block = static_cast<hkReferencedObject*>(RouterHeap().BlockAlloc(static_cast<std::int32_t>(byteCount)));
-        block->memSizeAndFlags = static_cast<std::uint16_t>(byteCount);
-        return block;
-    }
-
-    static void operator delete(void* block, std::size_t byteCount)
-    {
-        RouterHeap().BlockFree(block, static_cast<std::int32_t>(byteCount));
-    }
-
-    virtual ~hkReferencedObject();
-
-    // 08
-    std::uint16_t memSizeAndFlags;
-    // 0A
-    std::int16_t referenceCount;
-    std::uint32_t unk0c;
-};
-
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-    // 10
-    std::uint64_t userData;
-};
+#include "hkReferencedObject_1090160.h"
 
 class ahkpMalleableConstraintData : public hkpConstraintData
 {
@@ -82,19 +26,6 @@ public:
     alignas(16) std::uint8_t unk20[0x20];
 };
 static_assert(0x40 == sizeof(ahkpMalleableConstraintData), "the allocation size the function requests");
-
-class hkSerializableCinfo
-{
-public:
-    // 08 in the derived info
-    hkpConstraintData* createdData;
-};
-
-struct hkConstraintCinfo : public hkSerializableCinfo
-{
-public:
-    virtual ~hkConstraintCinfo();
-};
 
 struct hkMalleableConstraintCinfo : public hkConstraintCinfo
 {

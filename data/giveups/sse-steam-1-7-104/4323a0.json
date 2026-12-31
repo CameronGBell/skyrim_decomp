@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4323a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "root-includes recipe with constructor and deleting-destructor hash line",
+        "fast-float recipe",
+        "field read into a local"
+      ],
+      "still_differs": "the final zero test is aligned and branches without the unordered check",
+      "suspected_cause": "the zero test sits in an inlined base-class helper of another shape",
+      "best_similarity": 89.23,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "constructor and scalar deleting destructor hash on the matched destructor unit with the fast-float recipe",
+        "kept the matched heap free and guard body"
+      ],
+      "still_differs": "the final zero test is unaligned and compares the zero constant first",
+      "suspected_cause": "the target aligns the zero-test block and loads the base timer first; the compiler produced an unaligned constant-first compare",
+      "best_similarity": 89.23,
+      "similarity_basis": "aligned matching bytes 232 of 260",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b910491a16d8e2c7580e8f617048ab63a168e49a0ce374cef6f9f58d5b725a39.json",
+  "versions": [
+    {
+      "sha256": "b910491a16d8e2c7580e8f617048ab63a168e49a0ce374cef6f9f58d5b725a39",
+      "base": null,
+      "added": [
+        "?ApplyLinkStyles_d9e360@@YAXPEAUTextField_d9e360@@@Z",
+        "?g_tagA_d9e360@@3QBDB",
+        "?LookupStyle@StyleManager_d9e360@@QEBAPEBUStyle_d9e360@@IPEBD_K@Z",
+        "?g_tagALink_d9e360@@3QBDB",
+        "?g_globalHeap_d9e360@@3PEAUMemoryHeap_d9e360@@EA",
+        "??0StringDH_d9e360@@QEAA@PEAUMemoryHeap_d9e360@@@Z",
+        "?Merge@TextFormat_d9e360@@QEBA?AU1@AEBUStyle_d9e360@@@Z",
+        "??4TextFormat_d9e360@@QEAAAEAU0@AEBU0@@Z",
+        "?Release@FontHandle_d9e360@@QEAAXXZ",
+        "?Release@RefNTSObj_d9e360@@QEAAXXZ",
+        "?SetTextFormat@DocView_d9e360@@QEAAXAEBUTextFormat_d9e360@@_K1@Z",
+        "?CaptureFormat@DocBuffer_d9e360@@QEAAPEAURefNTSObj_d9e360@@_K0@Z"
+      ]
+    }
+  ]
+}

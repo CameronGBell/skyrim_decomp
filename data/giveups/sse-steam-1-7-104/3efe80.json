@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3efe80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "range for over the subtype table",
+        "heap fixed string and a self inserting setting constructor",
+        "index and count down loop spellings"
+      ],
+      "still_differs": "The target counts entries down in a register and keeps the formatted string buffer in a register, while the candidate reloads it.",
+      "suspected_cause": "Register allocation and scheduling in the loop.",
+      "best_similarity": 82.76,
+      "similarity_basis": "similar bytes of the best align 408/493",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3efe80.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop by index and by range, the entry as a reference, five constructor forms of the new object"
+      ],
+      "still_differs": "the position of one vtable store",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 4.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

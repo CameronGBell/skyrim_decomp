@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c2260",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a loop with a scoped string and a lookup, written inline and in a small helper"
+      ],
+      "still_differs": "one more stack slot holds the address of the temporary; about 15% of the instructions",
+      "suspected_cause": "a reference holder or guard that is not identified",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 18 forms: string helper by value and by reference"
+      ],
+      "still_differs": "the destructor of the string is called, where the target has it inline; about 15% of the instructions",
+      "suspected_cause": "string class",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

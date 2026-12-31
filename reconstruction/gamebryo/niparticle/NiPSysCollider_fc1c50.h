@@ -2,19 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; class and function names from CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // NiPSysCollider, NiPSysCollider::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStream, NiRefObject, NiObject, spawnModifier, manager, next: GUESS(low)
+// NiRefObject, NiObject, spawnModifier, manager, next: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../nimain/NiStream_f06bd0.h"
 
 class NiObject;
-
-class NiStream
-{
-public:
-    NiObject* GetObjectFromLinkID();
-};
 
 class NiRefObject
 {

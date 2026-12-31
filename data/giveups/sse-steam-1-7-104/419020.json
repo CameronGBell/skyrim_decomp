@@ -22,6 +22,38 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/419020/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged unordered removal",
+        "index and pointer loops"
+      ],
+      "still_differs": "the draft keeps minus one in a register of its own; 155 against 151 bytes",
+      "suspected_cause": "the inlined removal of the array class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "searches by index, signed and unsigned",
+        "a removal that does not keep the order"
+      ],
+      "still_differs": "the value for a missing index is kept too long",
+      "suspected_cause": "not known",
+      "best_similarity": 78.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -168,6 +168,8 @@ public:
     TESObjectCELL* parentCell;   // 60
     LoadedRefData* loadedData;   // 68
     ExtraDataList  extraList;    // 70
+    // unk90: GUESS(low); as in TESObjectREFR
+    std::uint64_t  unk90;        // 90
     std::uint16_t  refScale;     // 98
 
     template <class T>

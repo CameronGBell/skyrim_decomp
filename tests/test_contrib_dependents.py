@@ -174,6 +174,60 @@ class DependentChecks(unittest.TestCase):
             self.git('add', '.')
             self.assertEqual(dependents.recheck(self.ctx, changes, self.git('write-tree'))['units'], 0)
 
+    def test_mixed_batch_rechecks_the_shared_edit_without_walking_unrelated_files(self):
+        self.commit_all()
+        unit, header = 'reconstruction/toy/New.cpp', 'reconstruction/toy/New.h'
+        self.write(unit, '#include "New.h"\n#include "Widget.h"\n')
+        self.write(header, 'int New;\n')
+        self.write(self.shared, 'int Value = 2;\n')
+        changes = [('A', unit), ('A', header), ('M', self.shared)]
+        with patch('contrib_dependents.accepted_records', return_value=self.records), \
+                patch('ci_target_hash_check.include_candidates', side_effect=AssertionError('full include walk')), \
+                patch('target_hashes.load_manifest', return_value=self.manifest), \
+                patch('contrib_dependents.compare_units', return_value=[]) as compare_units:
+            self.git('add', '.')
+            for head in (None, self.git('write-tree')):
+                self.assertEqual(dependents.recheck(self.ctx, changes, head)['units'], 1)
+                jobs = compare_units.call_args.args[3]
+                self.assertEqual([(unit, causes) for unit, _, causes, _ in jobs], [(self.unit, [self.shared])])
+
+    def test_working_edit_can_introduce_a_new_header_into_an_existing_closure(self):
+        self.commit_all()
+        late = 'reconstruction/toy/Late.h'
+        self.write(late, 'int Late;\n')
+        self.write(self.shared, '#include "Late.h"\n')
+        with patch('contrib_dependents.accepted_records', return_value=self.records), \
+                patch('target_hashes.load_manifest', return_value=self.manifest), \
+                patch('contrib_dependents.compare_units', return_value=[]) as compare_units:
+            changes = [('M', self.shared), ('A', late)]
+            self.assertEqual(dependents.recheck(self.ctx, changes, None)['units'], 1)
+            job, = compare_units.call_args.args[3]
+            self.assertEqual(set(job[2]), {self.shared, late})
+            self.assertIn(late, job[3])
+
+    def test_mixed_batch_still_finds_an_include_resolved_by_an_addition(self):
+        self.write(self.other, '#include <toy/Late.h>\n')
+        self.commit_all()
+        late = 'reconstruction/toy/Late.h'
+        self.write(late, 'int Late;\n')
+        self.write(self.shared, 'int Value = 2;\n')
+        changes = [('M', self.shared), ('A', late)]
+        with patch('contrib_dependents.accepted_records', return_value=self.records), \
+                patch('target_hashes.load_manifest', return_value=self.manifest), \
+                patch('contrib_dependents.compare_units', return_value=[]) as compare_units:
+            self.assertEqual(dependents.recheck(self.ctx, changes, None)['units'], 2)
+            jobs = compare_units.call_args.args[3]
+            self.assertEqual({unit: causes for unit, _, causes, _ in jobs}, {self.unit: [self.shared], self.other: [late]})
+
+    def test_includes_with_a_bom_or_a_split_directive_keep_the_full_scan(self):
+        self.commit_all()
+        additions = {'reconstruction/toy/Late.h': 'A'}
+        for text in ('\ufeff#include "Late.h"\n', '#inc\\\nlude "Late.h"\n'):
+            with self.subTest(text=text):
+                self.write(self.other, text)
+                self.git('add', self.other)
+                self.assertFalse(dependents.unused_additions(self.ctx, self.git('write-tree'), additions))
+
     def test_every_change_an_accepted_unit_could_see_takes_the_full_recheck(self):
         self.write('reconstruction/toy/Early.cpp', '  #  include <toy/Late.h>  // resolves once the file exists\n')
         self.commit_all()
@@ -304,6 +358,39 @@ class DependentChecks(unittest.TestCase):
         ]:
             self.assertFalse(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
 
+    def test_only_the_two_listed_renames_are_allowed(self):
+        # Issue #6334: both stand-ins become members of FileSortRecord, each under one exact symbol.
+        assign = ('?Functiona6de20@@YAPEAURecorda6de20@@PEAU1@PEBU1@@Z', '??4FileSortRecord@@QEAAAEAU0@AEBU0@@Z')
+        get_file = ('?Functiona6e040@@YAPEBDPEBUStringList_a6e040@@@Z', '?GetFile@FileSortRecord@@QEBAPEBDXZ')
+        self.assertEqual(dependents.RENAMED_SYMBOLS, {0xa6de20: assign, 0xa6e040: get_file})
+        allowed = dependents._is_allowed_symbol_change
+        self.assertTrue(allowed(*assign, 0xa6de20))
+        self.assertTrue(allowed(*get_file, 0xa6e040))
+        for old, new, rva in [
+                (*get_file, None),
+                (*get_file, 0xa6de20),  # the other function's rename
+                (*assign, 0xa6e040),
+                (*get_file, 0xa712e0),
+                (*reversed(get_file), 0xa6e040),  # and not back
+                (get_file[0], assign[1], 0xa6e040),
+                (get_file[0], get_file[1].replace('GetFile', 'GetName'), 0xa6e040),
+                (get_file[0], get_file[1].replace('FileSortRecord', 'FileRecord'), 0xa6e040),
+                (get_file[0], get_file[1].replace('QEBA', 'QEAA'), 0xa6e040),
+                (get_file[0].replace('StringList', 'NameList'), get_file[1], 0xa6e040),
+        ]:
+            self.assertFalse(allowed(old, new, rva), f'{rva}: {old} -> {new}')
+
+    def test_a_listed_rename_still_has_to_match_the_bytes(self):
+        from types import SimpleNamespace
+        old, new = dependents.RENAMED_SYMBOLS[0xa6e040]
+        section = SimpleNamespace(flags=0x00000020)
+        obj = SimpleNamespace(symbols={0: SimpleNamespace(name=new, section=1, storage=2)}, sections=[section],
+                              section=lambda _index: section)
+        for verdict, rva, expected in [('hash-match', 0xa6e040, new), ('mismatch', 0xa6e040, None),
+                                       ('hash-match', 0xa6de20, None), ('hash-match', None, None)]:
+            with patch('pecoff.CoffObject', return_value=obj), patch.object(hashes, 'candidate', return_value=verdict):
+                self.assertEqual(dependents._moved_symbol_match(b'obj', old, {}, hashes, rva=rva), expected)
+
     def test_moved_symbol_match_edge_cases(self):
         from types import SimpleNamespace
         from pecoff import Reject
@@ -387,7 +474,7 @@ class DependentChecks(unittest.TestCase):
                 patch.object(dependents, '_moved_symbol_match', return_value=new) as kw:
             rows = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_called_once()
-        self.assertEqual(kw.call_args.args[4], {old})  # the unit's recorded symbols are passed on
+        self.assertEqual(kw.call_args.args[4:], ({old}, 0x1000))  # the unit's recorded symbols and the RVA are passed on
         self.assertEqual(rows[0]['result'], 'hash-match')
         self.assertTrue(rows[0]['re_recorded'])
         self.assertEqual(rows[0]['old_symbol'], old)

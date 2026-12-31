@@ -1,32 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function36cb20, Entry36cb20, List36cb20, Visitor36cb20, g_visitor36cb20, g_base36cb20, Find36cb20, Assign36cb20, entries, count, reserved, index, table, owner, storage: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// AddEffect36cb20, a_effects, a_base, a_magnitude, a_duration: GUESS(low)
+// EffectArrayBase36ca70, AppendEffect, EffectSetting: declared and labelled in the included header
+// Adapted bodies: none.
 #pragma once
 
-struct Entry36cb20 {
-    unsigned char storage[40];
-};
+#include "FreeFunction_36ca70.h"
 
-struct List36cb20 {
-    Entry36cb20* entries;
-    unsigned count;
-    unsigned reserved;
-    void* index;
-};
-
-extern const void* const g_visitor36cb20[];
-extern const void* const g_base36cb20[];
-
-struct Visitor36cb20 {
-    const void* const* table;
-    List36cb20* owner;
-
-    inline explicit Visitor36cb20(List36cb20* list) : table(g_visitor36cb20), owner(list) {}
-    inline ~Visitor36cb20() { table = g_base36cb20; }
-};
-
-unsigned Find36cb20(void**, Visitor36cb20*, unsigned, unsigned);
-void Assign36cb20(Entry36cb20*, void*, float, unsigned, unsigned);
-
-unsigned Function36cb20(List36cb20* list, void* value, float weight, unsigned flags);
+// The image has the same function at 0x36ca70.
+std::uint32_t AddEffect36cb20(EffectArrayBase36ca70* a_effects, EffectSetting* a_base, float a_magnitude, std::uint32_t a_duration);  // compared: 0x36cb20

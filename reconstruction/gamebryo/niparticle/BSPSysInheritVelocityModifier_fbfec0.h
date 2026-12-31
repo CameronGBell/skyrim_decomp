@@ -3,18 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysInheritVelocityModifier::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier::NiPSysModifier: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPSysModifier, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPSysInheritVelocityModifier, ClassTypeLeafQ, velocityDefault, unk08, unk30, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C: GUESS(low); provisional names and layout from the listing
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiPSysModifier
 {

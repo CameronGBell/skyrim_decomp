@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xecb460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations, types of the flag, without the local for the level"
+      ],
+      "still_differs": "6 bytes too short; only the choice of the registers",
+      "suspected_cause": "unknown",
+      "best_similarity": 47.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

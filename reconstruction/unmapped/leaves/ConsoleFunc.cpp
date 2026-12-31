@@ -1,27 +1,18 @@
-// Source exposure: mixed (community name; the pinned image listing).
-// Code origin: original; the listing of the pinned image and the community name only
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations of skyrim/interface/ConsoleLog_90f1b0.h and unmapped/support/FreeFunction_382a00.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
-// 0x37bff0 ConsoleFunc::FunctionToggleVolumetricLighting: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// 0x37bff0 ConsoleFunc::handler::FunctionToggleVolumetricLighting
+// CI hash: 0x37bff0 ?FunctionToggleVolumetricLighting@handler@ConsoleFunc@@QEAA_NXZ
+// Labels: ConsoleFunc.h.
 // Adapted bodies: none
 #include "ConsoleFunc.h"
 
-// g_toggleState, g_console, ConsoleMessage, the three messages and the format string: GUESS(low);
-// the listing fixes only their addresses and that they are unnamed in the public map.
-extern int g_toggleState;
-extern void* g_console;
-void ConsoleMessage(void* a_console, const char* a_format, const char* a_text);
-
-inline int wrapState(int a_value)
+// Goes on to the next of three steps, after the last one to the first, and prints the text that belongs to the new step.
+// Always returns true.
+bool ConsoleFunc::handler::FunctionToggleVolumetricLighting()
 {
-    return a_value % 3;
-}
-
-bool ConsoleFunc::FunctionToggleVolumetricLighting()
-{
-    int state = wrapState(g_toggleState + 1);
-    g_toggleState = state;
-    const char* text = state == 1 ? "volumetric lighting on" :
-                       state == 0 ? "volumetric lighting off" : "volumetric lighting toggle";
-    ConsoleMessage(g_console, "Console: %s", text);
+    g_toggleState = (g_toggleState + 1) % kStepCount;
+    g_consoleLog31dfb70->Function90f1b0(kText_18428b0, g_toggleState == 1 ? kText_1842848 :
+                                                       g_toggleState == 0 ? kText_1842860 : kText_1842888);
     return true;
 }

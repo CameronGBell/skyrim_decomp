@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::Remove, NiPointer::NiPointer and NiPointer::~NiPointer from skyrim_shared/world/TESImageSpaceModifier_2a3dd0.h in this repository, whose list names come from fnv_decomp (labelled below) and whose NiPointer resembles the f3_decomp file cited below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectwaterdisplacement.cpp:247
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_6_o2.cpp:1337 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_c_f4.cpp:27 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ImageSpaceModifierInstance, DeleteThis, Apply, strength, target, age, flags, TES, TES::activeImageSpaceModifiers, BSSimpleList, NiPointer, NiPointer::_ptr, a_ptr, a_value, unk10: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared, and target is a plain pointer here
 // BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::Remove, m_uiRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ScreenSplatter, ScreenSplatter::Clear: from skyrim/interface/ScreenSplatter_24cda0.h, labelled there

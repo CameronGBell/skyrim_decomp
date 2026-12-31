@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x448540",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "slot 0x0C of the reference radius location, tested against the marker base and the idle marker type"
+      ],
+      "still_differs": "where the base object is kept and nulled",
+      "suspected_cause": "the base object is probably set to null before a call that may fill it",
+      "best_similarity": 60.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "helpers that accept a missing base",
+        "output arguments",
+        "other scopes"
+      ],
+      "still_differs": "where the result is set to false, and the branches of the failures",
+      "suspected_cause": "not known",
+      "best_similarity": 85.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x97d150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared transform, vector and scalar normalization, scalar square root and SIMD square root."
+      ],
+      "still_differs": "Scalar library calls kept extra registers live. SIMD shortened the frame but changed the register assignment.",
+      "suspected_cause": "Inlining of the original normalization and math helpers.",
+      "best_similarity": 45.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10ad280 BhkConvexTransformShape::Function10ad280
 // Adapted bodies: none
+// CI hash: 0x10ad280 ?Function10ad280@BhkConvexTransformShape@@QEAAXXZ
 #include "BhkConvexTransformShape_10ad280.h"
 
 // Adds a reference to the wrapper of the child shape, when there is one.

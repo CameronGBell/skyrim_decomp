@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// CI hash: 0x443470 ?Function443470@@YAIH@Z
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x443470 Function443470

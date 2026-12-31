@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f2210",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a label made with a text passed by value, on a stand-in for the element"
+      ],
+      "still_differs": "a call to 0x15e8bd0 does not set its fourth argument register, and the frame differs a little; about 33% of the instructions",
+      "suspected_cause": "a constructor parameter of unknown meaning",
+      "best_similarity": 67.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

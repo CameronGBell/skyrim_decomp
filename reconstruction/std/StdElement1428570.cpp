@@ -2,9 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; an explicit instantiation of the compiler's standard header template; the bodies named on the Adapted bodies line are adapted.
 // Adapted bodies: destroy and deallocate of the allocator, from unmapped/support/HookAllocator1382db0.h, from repository unit 0x1382db0; ~UniquePtr and the move, from unmapped/support/UniquePtr.h, from repository unit 0x13d83f0.
-// 0x1428570 std::_Uninitialized_backout_al<>::~_Uninitialized_backout_al
+// std::_Uninitialized_backout_al: the C++ standard library
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// 0x1428570 std::_Uninitialized_backout_al<bnet::UniquePtr<Object1428570>*, AcquiringAllocator1302e30<bnet::UniquePtr<Object1428570>>>::~_Uninitialized_backout_al
 // CI hash: 0x1428570 ??1?$_Uninitialized_backout_al@PEAV?$UniquePtr@UObject1428570@@@bnet@@V?$AcquiringAllocator1302e30@V?$UniquePtr@UObject1428570@@@bnet@@@@@std@@QEAA@XZ
 #include "StdElement1428570.h"
 
-// Destroys the elements built so far, unless they were given away.
+// Cleanup guard for constructing owning pointers in place: unless the finished range was released from the guard, its
+// destructor destroys the elements built so far.
 template Backout1428570::~_Uninitialized_backout_al();

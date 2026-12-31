@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "../forms/FreeFunction_1e60b0.h"
+#include "../forms/MagicItem_1f3560.h"
 
 // The shared form supplies the flags and virtual slots. The effect needs typed unresolved
 // references in place of the untyped pointer members of the other effect unit.

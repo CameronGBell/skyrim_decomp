@@ -2,15 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; the class follows the merged BSSkyShaderProperty_1553840.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSkyShaderProperty_1553390: EXE_RTTI STANDIN; the class BSSkyShaderProperty, declared again because the merged declaration has no constructor and one word where two fields are set
-// BSShaderProperty, NiSourceTexture, NiColorA, red, green, blue, alpha, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// g_colour20ceed0, colour, textures, data, i, unk08, unkB0, unkB8, unkBC, unkBE, unkC0: GUESS(low)
+// BSShaderProperty, NiSourceTexture, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// g_colour20ceed0, colour, textures, i, unk08, unkB0, unkB8, unkBC, unkBE, unkC0: GUESS(low)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, which labels them
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiPointer.h"
+#include "../bscore/BSFixedString.h"
 
 struct NiColorA
 {
@@ -26,17 +28,6 @@ extern const NiColorA g_colour20ceed0;  // external: 0x20ceed0
 // Reduced to its reference counted base.
 class NiSourceTexture : public NiRefObject
 {
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString() :
-        data(nullptr)
-    {}
-    ~BSFixedString();
-
-    const char* data;  // 00
 };
 
 class BSShaderProperty

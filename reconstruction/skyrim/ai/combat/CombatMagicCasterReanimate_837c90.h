@@ -4,15 +4,16 @@
 // CombatObject, CombatMagicCaster, CombatMagicCasterReanimate, Actor, TESForm: EXE_RTTI
 // LookupByID: STANDIN GUESS(low); the name bsscript/GameFunctions_35ece0.h gives 0x1e5860
 // CreateRefHandle, kNullHandle: STANDIN GUESS(low); the names of skyrim_shared/saveload/TempLoadGameBuffer_17a940.h
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LoadGame, Unk_NN, DeleteThis, IncRefCount, DecRefCount, refCount, unk08, unk0C, unk10, unk18, unk20, unk28, BGSLoadFormBuffer, ReadFormID, ReadForm, LoadObject, handleBits, a_*, ptr, ActorHandle837c90, value: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// LoadGame, Unk_NN, DeleteThis, IncRefCount, DecRefCount, refCount, unk08, unk0C, unk10, unk18, unk20, unk28, BGSLoadFormBuffer, ReadFormID, ReadForm, LoadObject, handleBits, a_*, ActorHandle837c90, value: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPointer.h"
 
 class TESForm
 {
@@ -68,28 +69,6 @@ public:
         ReadFormID(formID);
         return dynamic_cast<T*>(TESForm::LookupByID(formID));
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        T* const old = ptr;
-        if (old != a_rhs) {
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* ptr;  // 00
 };
 
 class CombatMagicCaster : public CombatObject

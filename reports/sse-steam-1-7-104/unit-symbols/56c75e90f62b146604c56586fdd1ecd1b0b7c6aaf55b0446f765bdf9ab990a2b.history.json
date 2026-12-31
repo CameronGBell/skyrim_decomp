@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56c75e90f62b146604c56586fdd1ecd1b0b7c6aaf55b0446f765bdf9ab990a2b.json",
+  "versions": [
+    {
+      "sha256": "56c75e90f62b146604c56586fdd1ecd1b0b7c6aaf55b0446f765bdf9ab990a2b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9222d0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@_N@Z",
+        "?g_method1_9222d0@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?g_method2_9222d0@@3QBDB",
+        "?Function920fd0@AlchemyMenu@CraftingSubMenus@@QEAAXXZ",
+        "?SelectIngredient_9254b0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@I@Z",
+        "?g_method3_9222d0@@3QBDB",
+        "?UpdateCraftingState_9278f0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@@Z",
+        "?g_method4_9222d0@@3QBDB",
+        "?UpdateIngredientList_918ac0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@AEBV?$BSTArray@UMenuIngredientEntry@AlchemyMenu@CraftingSubMenus@@VBSTArrayHeapAllocator@@@@_N@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

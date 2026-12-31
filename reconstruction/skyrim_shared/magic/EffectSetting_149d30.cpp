@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through TESForm_2636c0.h, sibling-build symbol names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through TESForm_2636c0.h, sibling-build symbol names). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; member names and layout after CommonLibSSE-NG.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_e_o2.cpp:314 resembles EffectSetting::EffectSetting (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x149d30 EffectSetting::EffectSetting

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc3cb60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Three indexed section passes, cached data start, an accessor and two installed compiler versions."
+      ],
+      "still_differs": "The initial section selection and later iteration differ.",
+      "suspected_cause": "A different method of traversing the section table may account for both differences.",
+      "best_similarity": 44.85,
+      "similarity_basis": "148 of 330 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "references, pointers, accessors"
+      ],
+      "still_differs": "the target computes the address from an offset each time",
+      "suspected_cause": "how the sections are reached",
+      "best_similarity": 41.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

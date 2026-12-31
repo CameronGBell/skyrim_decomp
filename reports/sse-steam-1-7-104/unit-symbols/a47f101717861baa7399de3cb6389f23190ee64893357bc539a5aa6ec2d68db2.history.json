@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a47f101717861baa7399de3cb6389f23190ee64893357bc539a5aa6ec2d68db2.json",
+  "versions": [
+    {
+      "sha256": "a47f101717861baa7399de3cb6389f23190ee64893357bc539a5aa6ec2d68db2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function764760@@YA?AUHandle_764760@@_N@Z",
+        "?g_invalidHandle_764760@@3UHandle_764760@@B",
+        "?g_currentIndex_764760@@3IA",
+        "?g_highActorCount_764760@@3IA",
+        "?g_player_764760@@3PEAUActor_764760@@EA",
+        "?GetMount_764760@Actor_764760@@QEAA_NAEAV?$SmartPtr_764760@UActor_764760@@@@@Z",
+        "?g_highActorData_764760@@3PEAUHandle_764760@@EA",
+        "?GetSmartPointer_764760@?$PointerHandleManager_764760@UActor_764760@@@@SA_NAEAUHandle_764760@@AEAV?$SmartPtr_764760@UActor_764760@@@@@Z",
+        "?g_handleTable_764760@@3PAUHandleEntry_764760@@A",
+        "?Check679460@Actor_764760@@QEAA_N_N@Z",
+        "??1?$SmartPtr_764760@UActor_764760@@@@QEAA@XZ",
+        "??1ActorRefHolder_764760@@QEAA@XZ"
+      ]
+    }
+  ]
+}

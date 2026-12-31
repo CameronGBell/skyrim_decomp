@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import check  # noqa: E402
 import pr_bot  # noqa: E402
+import pr_bot_service  # noqa: E402
+from verifier import runners, toolsets  # noqa: E402
 import self_review  # noqa: E402
 
 LEGACY_LOGIN = next(iter(pr_bot.repo_slug.LEGACY_MAINTAINERS))
@@ -81,6 +84,9 @@ class PollableTests(unittest.TestCase):
         self.assertEqual(pr_bot.pollable([self.pr(owner), self.pr('Second-Maintainer', ['other'])], MAINTAINERS), [])
         opted = self.pr(owner, [pr_bot.OPT_IN_LABEL])
         self.assertEqual(pr_bot.pollable([opted], MAINTAINERS), [opted])
+        urgent = self.pr(owner, [pr_bot.PRIORITY_LABEL])
+        self.assertEqual(pr_bot.pollable([urgent], MAINTAINERS), [])  # not before `mark_priority` saw who added it
+        self.assertEqual(pr_bot.pollable([dict(urgent, priority=True)], MAINTAINERS), [dict(urgent, priority=True)])
 
     def test_an_owner_pr_of_reconstruction_files_only_is_polled_for_its_own_head(self):
         owner = LEGACY_LOGIN
@@ -398,6 +404,44 @@ class DropLandedTests(unittest.TestCase):
                 self.assertEqual([line.split(':')[0] for line in problems], names[1:])
                 self.assertEqual(calls.count('cat-file'), 2)
                 self.assertEqual(calls.count('show'), 6 if truncate else 0)
+
+    def test_a_fetch_refused_for_a_stale_commit_graph_restores_the_object(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            git(down, '-c', 'fetch.unpackLimit=1000', 'fetch', '-q')
+            git(down, 'commit-graph', 'write', '--reachable')
+            lost = git(down, 'rev-parse', 'origin/main')
+            loose = down / '.git/objects' / lost[:2] / lost[2:]
+            loose.chmod(0o600)  # git writes objects read-only, which Windows will not delete
+            loose.unlink()
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
+
+    def test_a_fetch_refused_for_a_bad_tracking_ref_deletes_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            for name in ('gone', 'also-gone'):  # the branches are not upstream and their commit is not here
+                ref = down / '.git/refs/remotes/origin' / name
+                ref.write_text('1' * 40 + '\n')
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'rev-parse', 'origin/main'), git(up, 'rev-parse', 'main'))
+            self.assertNotIn('gone', git(down, 'for-each-ref', '--format=%(refname)'))
 
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -846,6 +890,53 @@ class ProcessTests(unittest.TestCase):
         bot.warm(pr)
         self.assertEqual(len(bot.calls), warmed)
 
+    def test_a_pr_whose_compiler_no_host_has_is_left_without_a_comment_or_a_fault(self):
+        bot = FakeBot(self.work)
+        recipe = 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json'
+        (bot.tree / 'tools/verifier/pinned').mkdir(parents=True)
+        (bot.tree / 'reconstruction/recipes').mkdir(parents=True)
+        shutil.copy(ROOT / 'tools/verifier/pinned/14.00.50727.sha256', bot.tree / 'tools/verifier/pinned')
+        shutil.copy(ROOT / recipe, bot.tree / recipe)
+        shutil.copy(ROOT / 'tools/verifier/pinned.sha256', bot.tree / 'tools/verifier')
+        bot.base_text = lambda _head, _name: f'// Recipe: {recipe}\n'
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        state.set('failure', {'signature': 'HostFailure: x', 'count': 3})
+        # What `pr_bot_service init` writes: a local host without the compiler, and the ci-hash host.
+        config = pr_bot_service.runners_template('win32')
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
+            out = bot.process(PR)
+            saved = pr_bot.State(self.work / 'state', 7, HEAD)
+            self.assertTrue(pr_bot.awaits_toolchain(saved))
+        self.assertEqual(out['blocked'], 'no-toolchain')
+        self.assertIn('setup --toolchain vs2005 --accept-vs2005-license', out['error'])
+        self.assertIsNone(pr_bot.on_fault(saved))
+        for stage in ('mac', 'review'):
+            self.assertEqual(bot.seen(stage), [])
+        self.assertEqual(bot.seen('gh', 'pr', 'comment'), [])
+        config['hosts']['local']['toolchains'] = {'14.00.50727': '.local/toolchains/msvc-14.00.50727'}
+        with mock.patch.object(runners, 'load', lambda: runners.validate(config, '.')):
+            self.assertFalse(pr_bot.awaits_toolchain(saved))  # installed since
+            self.assertIsNone(bot.process(PR)['blocked'])
+
+    def test_the_default_compiler_never_counts_as_lacking(self):
+        bot = FakeBot(self.work)
+        bot.base_text = lambda _head, _name: '// Recipe: reconstruction/recipes/x.json\n'
+        with mock.patch.object(toolsets, 'toolset_of_recipe', return_value=toolsets.DEFAULT), \
+                mock.patch.object(pr_bot, 'lacking_toolchains', set):
+            bot.check_toolchains(HEAD, ['unit.cpp'])
+
+    def test_a_compare_that_fails_for_a_missing_compiler_leaves_the_pr_too(self):
+        bot = FakeBot(self.work)
+        error = pr_bot.HostFailure('verifier host did not complete (exit 2, x): attempt: toolset 14.00.50727 not '
+                                   'installed: no configured runner host has a toolchain for compiler 14.00.50727 (x)')
+        with mock.patch.object(bot, '_process', side_effect=error):
+            with mock.patch.object(pr_bot, 'lacking_toolchains', lambda wanted: set(wanted)):
+                self.assertEqual(bot.process(PR)['blocked'], 'no-toolchain')
+            # a compiler this bot does have: the failure is a real one
+            with mock.patch.object(pr_bot, 'lacking_toolchains', lambda _wanted: set()):
+                with self.assertRaises(pr_bot.HostFailure):
+                    bot.process(PR)
+
     def test_a_cached_mac_verdict_whose_reports_are_not_in_this_slot_is_compared_again(self):
         bot = FakeBot(self.work)
         state = pr_bot.State(self.work / 'state', 7, HEAD)
@@ -1088,9 +1179,9 @@ class ProcessTests(unittest.TestCase):
         out = bot.process(PR)
         self.assertFalse(out['merge'])
         self.assertEqual((bot.seen('mac'), bot.seen('review'), bot.seen('gh', 'pr', 'merge')), ([], [], []))
-        merge = bot.seen('git', 'merge', '-s', 'ours', '--no-ff')
+        merge = bot.seen('git', 'commit-tree', '-p', 'HEAD', '-p', HEAD)
         self.assertEqual(len(merge), 1)
-        self.assertEqual(merge[0][-1], HEAD)
+        self.assertEqual(merge[0][-1], 'HEAD^{tree}')  # main's own files
         self.assertIn('Co-authored-by: alice <99+alice@users.noreply.github.com>', merge[0][-2])
         self.assertEqual(len(bot.seen('git', 'push', '--quiet', 'origin', 'HEAD:main')), 1)
         self.assertEqual(len(bot.seen('gh', 'pr', 'comment')), 1)
@@ -1269,6 +1360,52 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertIn('did not byte-match when compiled and compared locally (bytes differ)',
                       pr_bot.comment_body(HEAD, d))
 
+    def test_many_unbound_functions_all_stay_in_the_comment(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: the function is unbound; it defines `?F{r}@@YAXXZ`'] for r in rvas}
+        d = dict(pr_bot.decide(rvas, {r: 'pass' for r in rvas}, {r: 'fail' for r in rvas}, {r: 'reject' for r in rvas}),
+                 host_why={r: {'host2': 'unbound'} for r in rvas}, host_unbound=names)
+        body = pr_bot.sticky_body(HEAD, pr_bot.outcome_body(HEAD, d))
+        self.assertEqual([r for r in rvas if not re.search(f'0x{r:x}\\b', body)], [])
+        self.assertIn(f'`?F{rvas[0]}@@', body)
+        self.assertRegex(body, r'unbound names of \d+ more functions are left out')
+        self.assertNotIn('comment cut', body)
+
+    def test_a_function_unbound_on_both_hosts_is_charged_twice(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: `?F{r}@@YAXXZ`'] for r in rvas}
+        left = {}
+        for label, why in (('one', {'host2': 'unbound'}), ('both', {'host1': 'unbound', 'host2': 'unbound'})):
+            left[label] = pr_bot.budget_unbound(dict(host_why={r: why for r in rvas}, host_unbound=names,
+                                                     verdicts={r: 'fail:host2' for r in rvas}))[1]
+        self.assertGreater(left['both'], left['one'])
+
+    def test_the_packs_placeholder_symbol_is_not_published(self):
+        report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},
+                  'detail': "candidate object does not define the task symbol: 'unbound:Eye'"}
+        self.assertEqual(pr_bot.unbound_notes(report, '', 0x10), [])
+
+    def test_unbound_names_and_reasons_are_published_censored(self):
+        report = {'reason': 'unresolved-symbol', 'detail': "no target RVA for referenced symbol '__CxxFrameHandler3'",
+                  'function': {'symbol': '?F@@YAXXZ'}}
+        output = ('  UNBOUND function 0x10 (F): the object defines nothing under that name. If ...\n'
+                  '    defined in object: ??_C@_05ABC@hello?$AA@, ?G@@YAXXZ\n'
+                  '  UNBOUND reference ?Secret@Hidden@@3HA: find its target in the pack and add the RVA to /home/x/h.json\n'
+                  '  WARNING bind hint ?H@@YAXXZ -> 0x10 ignored: not defined in the compiled object\n'
+                  '  WARNING bind hint ?Other@@YAXXZ -> 0x20 ignored: not defined in the compiled object\n')
+        notes = pr_bot.unbound_notes(report, output, 0x10, private=('secret',))
+        text = '\n'.join(notes)
+        for wanted in ('`__CxxFrameHandler3`', 'defines nothing under that name', '`<string-literal>`', '`?G@@YAXXZ`',
+                       '<private-name>', 'not defined in the compiled object'):
+            self.assertIn(wanted, text)
+        for hidden in ('hello', 'Secret', '/home', '?Other'):
+            self.assertNotIn(hidden, text)
+        d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'fail'}, {0x10: 'approve'}),
+                 host_why={0x10: {'host2': 'unbound'}}, host_unbound={'16': notes})
+        self.assertIn(f'  - {notes[0]}', pr_bot.comment_body(HEAD, d))
+        d['host_why'] = {0x10: {'host2': 'bytes differ'}}
+        self.assertNotIn('CxxFrameHandler3', pr_bot.comment_body(HEAD, d))
+
     def test_removed_accepted_functions_are_named_when_nothing_else_blocks(self):
         d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'}), removed=[0x2e6a70])
         body = pr_bot.comment_body(HEAD, d)
@@ -1340,6 +1477,29 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertNotIn('0x10', body)
         self.assertIn('record could not be written', body)
         self.assertIn('bot or host issue', body)
+
+    def test_a_listed_rename_is_held_to_its_exact_symbol_when_the_old_unit_is_deleted(self):
+        # Issue #6334: the PR deletes the old unit, so the function it names is neither a companion nor stale.
+        rva = 0xa6e040
+        old, new = pr_bot.RENAMED_SYMBOLS[rva]
+        review = json.dumps({'leak': 'no', 'functions': {hex(rva): {'verdict': 'approve', 'ground': 'none'}}})
+        for symbol, body, blocked in [(new, 'Moves 0xa6e040', None), (new, 'Moves the sort', 'rerecord'),
+                                      (new.replace('GetFile', 'GetName'), 'Moves 0xa6e040', 'rerecord')]:
+            with self.subTest(symbol=symbol, body=body), tempfile.TemporaryDirectory() as work:
+                bot = FakeBot(Path(work), h1={rva: 'pass'}, h2={rva: 'pass'}, review=review)
+                asked = []
+
+                def changes(_records, rvas):
+                    asked.append(list(rvas))
+                    return [(rva, old, symbol)], {}
+                with mock.patch.object(bot, 'units', return_value={'reconstruction/a/B.cpp': [rva]}), \
+                        mock.patch.object(bot, 'companion_symbol_changes', side_effect=changes), \
+                        mock.patch.object(bot, 'pr_body_text', return_value=body), \
+                        mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+                    out = bot.process(PR)
+                self.assertEqual(asked, [[rva]])
+                self.assertEqual((out['blocked'], out['merge']), (blocked, blocked is None))
+                self.assertEqual(land.called, blocked is None)
 
     def test_a_new_function_whose_record_cannot_be_written_still_lets_the_rest_merge(self):
         bot = FakeBot(self.work)
@@ -1429,6 +1589,26 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.accept(0x20, 'reconstruction/c/D.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}),
                          {'reconstruction/c/D.cpp': [0x20]})
+
+    def test_identical_header_replacement_invalidates_named_and_indirect_consumers(self):
+        header = 'reconstruction/a/B.h'
+        direct, indirect = 'reconstruction/a/B.cpp', 'reconstruction/c/D.cpp'
+        self.write('reconstruction/a/Old.h', 'int f();\n')
+        self.write('reconstruction/a/New.h', 'int f();\n')
+        self.write(header, '#include "Old.h"\n')
+        self.accept(0x10, direct)
+        self.accept(0x20, indirect)
+        report = self.tree / self.fns[-1]['report']
+        record = json.loads(report.read_text())
+        record['source']['translation_unit'].reverse()
+        report.write_text(json.dumps(record))
+
+        def affected():
+            return self.bot.affected_accepted({direct: [0x10]}, [{'filename': header}], [0x10])
+
+        self.assertEqual(affected(), ({}, []))
+        self.write(header, '#include "New.h"\n')
+        self.assertEqual(affected(), ({indirect: [0x20]}, [0x10, 0x20]))
 
     def test_include_lookups_are_shared_only_within_one_pass(self):
         header = 'reconstruction/a/B.h'
@@ -2109,6 +2289,26 @@ class Host1Tests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'left no result'):
             self.host1()
 
+    def test_the_stop_quotes_the_error_the_hash_job_annotated(self):
+        self.bot.probe_hash_run = lambda number, head, force=False: True
+        self.bot.approve_pending = lambda head: None
+        self.bot.gh_json = mock.Mock(return_value=[
+            dict(title='Node', message='deprecated'),
+            dict(title=pr_bot.HASH_ERROR_TITLE, message='ValueError: `A.h` is ambiguous')])
+        self.assertEqual(self.bot.hash_error(dict(id=1)), "ValueError: 'A.h' is ambiguous")
+        self.bot.gh_json = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
+        self.assertEqual(self.bot.hash_error(dict(id=1)), '')
+
+    def test_a_job_that_wrote_only_its_report_stops_with_that_error(self):
+        self.bot.gh_json = mock.Mock(return_value=dict(artifacts=[dict(name='hash-result')]))
+
+        def download(argv, **kw):
+            (Path(argv[-1]) / 'target-result.json').write_text('{"error": "ValueError: A.h is ambiguous"}')
+        self.bot.run = download
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                pr_bot.Stop, 'left no result: ValueError: A.h is ambiguous'):
+            self.bot.download_hash_result('1', Path(tmp) / 'run')
+
     def test_a_run_cancelled_by_the_probe_is_waited_past_not_a_stop(self):
         self.bot.probe_hash_run = lambda number, head, force=False: True
         self.bot.approve_pending = lambda head: None
@@ -2268,6 +2468,82 @@ class NewFunctionRecordTests(unittest.TestCase):
         sub = json.loads((self.task / 'confirm-0x10/task.json').read_text())
         self.assertTrue(sub['symbols'].startswith('reports/b/unit-symbols/'))
         self.assertEqual([c[2] for c in self.seen('wine_confirm.py')], ['--unit'])
+
+    def test_every_function_the_record_step_leaves_out_has_a_reason(self):
+        self.bind_code = 1
+        _, failed = self.build((0x10, 0x30))
+        self.assertEqual(failed, {0x10, 0x30})
+        why = pr_bot.int_keys(self.state.get('record_why'))
+        self.assertEqual(why, {0x10: "its unit's symbol map could not be bound",
+                               0x30: 'no compare task of this run holds it'})
+
+    def logged(self, rvas):
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            _, failed = self.build(rvas)
+        return failed, pr_bot.int_keys(self.state.get('record_why')), log.getvalue()
+
+    def test_a_failed_bind_logs_the_lines_that_state_the_failure(self):
+        said = b'  UNBOUND function 0x10 (F): nothing\n  UNBOUND reference a: add it\n    defined in object: x\n'
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, said, b'')
+                                           if str(argv[1]).endswith('bind.py') else plain(argv, **kw))
+        _, _, log = self.logged((0x10,))
+        self.assertIn('UNBOUND function 0x10 (F): nothing | UNBOUND reference a: add it\n', log)
+
+    def test_a_static_helper_map_that_cannot_be_frozen_is_logged(self):
+        with mock.patch.object(pr_bot.static_helper_task, 'is_internal', return_value=True), \
+                mock.patch.object(pr_bot.static_helper_task, 'freeze_map', side_effect=KeyError('gone')):
+            _, _, log = self.logged((0x10,))
+        self.assertIn("unit symbol map not bound: KeyError: 'gone'", log)
+
+    def test_the_hash_row_carry_and_refusal_paths_give_a_reason_and_log_the_exit_code(self):
+        (self.tree / 'builds').mkdir()
+        (self.tree / 'builds/target.json').write_text('{"build_id": "b"}')
+        self.fns.append({'rva': '0x30', 'size': 8, 'symbol': '?H@@YAXXZ'})
+        self.set_task('symbols.json')
+        self.record_ok = {0x10: False}
+        self.state.set('carried', {'64': 'moved'})
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, b'', b'')
+                                           if 'build_carried_record' in str(argv[2]) else plain(argv, **kw))
+        failed, why, log = self.logged((0x10, 0x30, 0x40))
+        self.assertEqual(failed, {0x10, 0x30, 0x40})
+        self.assertEqual(why, {0x10: "the record step failed; its error is in the bot's log",
+                               0x30: 'the hash run has no row for it',
+                               0x40: 'its accepted record could not be moved to the new text'})
+        self.assertIn('record 0x10 refused (exit 1): ', log)
+        self.assertIn('record 0x40 not carried (exit 1): ', log)
+
+    def test_the_lint_findings_behind_a_refused_record_reach_the_log_and_the_fault_report_censored(self):
+        header = self.tree / 'reconstruction/unmapped/support/B.h'
+        header.parent.mkdir(parents=True)
+        header.write_text('#include "C:/Users/ann/x.h"\n')
+        script = ('import sys; sys.path[:0] = sys.argv[1:3]\nimport ci_confirmation, record\n'
+                  'ci_confirmation.require(not record.lint_findings(sys.argv[3], [sys.argv[4]], "b"), "source lint failed")')
+        plain = self.fake_run
+
+        def run(argv, **kw):
+            if [str(a) for a in argv[1:3]] != ['-c', pr_bot.RECORD_CALL]:
+                return plain(argv, **kw)
+            return subprocess.run([sys.executable, '-c', script, str(ROOT / 'tools/verifier'), str(ROOT / 'tools'),
+                                   str(self.tree), header.relative_to(self.tree).as_posix()], capture_output=True)
+        self.bot.run = run
+        self.record_ok = {0x10: False}
+        failed, why, log = self.logged((0x10,))
+        self.assertEqual((failed, why), ({0x10}, {0x10: 'source lint failed'}))
+        stop = self.bot.record_fault(self.state, dict(record_why=why, record_refused=[0x10]))
+        report = self.bot.fault_report({'number': 7, 'headRefOid': HEAD}, stop)
+        for text in (log, report):
+            self.assertIn('reconstruction/unmapped/support/B.h: include name', text)
+            self.assertNotIn('ann', text)
+        self.assertIn('0x10: source lint failed', report)
+
+    def test_a_fault_report_lists_a_limited_number_of_lint_findings_once(self):
+        found = [f'reconstruction/a/B{i}.h: bad' for i in range(pr_bot.RECORD_LINT_SHOWN + 2)]
+        self.state.set('record_lint', {0x10: found, 0x20: found})
+        lines = self.bot.record_fault(self.state, dict(record_refused=[0x10, 0x20])).detail.splitlines()
+        self.assertEqual(lines[2:-1], found[:-2])
+        self.assertEqual(lines[-1], "(2 more lint findings in the bot's log)")
 
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
@@ -2579,6 +2855,52 @@ class HistoryTests(unittest.TestCase):
         self.git('merge', '-q', '--no-ff', '-m', 'merge', 'side')
         self.assertEqual(self.bot().history_problem(base, self.git('rev-parse', 'HEAD')), 'merge-commit')
 
+    def behind_branch(self):
+        """A branch with one unit, checked out, and a main that has since changed a tool and a unit; main's head."""
+        self.git('init', '-q', '-b', 'main')
+        self.commit('reconstruction/a.h', 'one\n')
+        self.git('checkout', '-q', '-b', 'side')
+        self.commit('reconstruction/s.h', 's\n')
+        self.git('checkout', '-q', 'main')
+        self.commit('reconstruction/a.h', 'main\n')
+        main = self.commit('tools/x.py', 'x\n')
+        self.git('checkout', '-q', 'side')
+        return main
+
+    def test_main_merged_into_the_branch_passes(self):
+        main = self.behind_branch()
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'main')
+        self.commit('reconstruction/t.h', 't\n')
+        self.assertIsNone(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')))
+
+    def test_the_branch_merged_onto_main_passes(self):
+        main = self.behind_branch()
+        self.git('checkout', '-q', '--detach', 'main')
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'side')
+        self.assertIsNone(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')))
+
+    def test_what_a_merge_of_main_adds_beyond_main_is_still_checked(self):
+        main = self.behind_branch()
+        self.git('merge', '-q', '--no-ff', '-m', 'dirty', 'main')
+        head = self.git('rev-parse', 'HEAD')
+        self.assertEqual(self.bot(hits=('dirty',)).history_problem(main, head), 'leak')
+        seen = []
+        bot = self.bot()
+        bot.leakgrep = lambda before, commit: (seen.append((before, commit)), (False, []))[1]
+        bot.history_problem(main, head)
+        self.assertIn((main, head), seen)
+        self.git('merge', '-q', '--no-commit', '--no-ff', 'main')
+        (self.repo / 'tools/x.py').write_text('changed in the merge\n')
+        self.git('add', 'tools/x.py')
+        self.git('commit', '-q', '--amend', '-m', 'merge')
+        self.assertEqual(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')), 'scope')
+
+    def test_a_merge_of_a_main_newer_than_the_base_is_refused(self):
+        self.behind_branch()
+        base = self.git('merge-base', 'main', 'side')
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'main')
+        self.assertEqual(self.bot().history_problem(base, self.git('rev-parse', 'HEAD')), 'scope')
+
 
 class ReviewContextTests(unittest.TestCase):
     def setUp(self):
@@ -2602,6 +2924,7 @@ class ReviewContextTests(unittest.TestCase):
         bot.tree = self.tree
         bot.run = self.fake_run
         bot.base_origin_flags = lambda units, base, tag: set()
+        bot.included_lint = lambda name, build, changed: []  # the two files above are no complete unit
         self.bot = bot
 
     def fake_run(self, argv, **kw):
@@ -2995,6 +3318,13 @@ class MappingLaneTests(unittest.TestCase):
         self.assertIn('// noexcept:', brief)
         self.assertIn('GUESS(low)', brief)
         self.assertIn('noinline or forced inlining', brief)
+        # The reviewer and the self-review judge a declaration-only noexcept and a count helper by the same rulings.
+        for text in (pr_bot.runbook_checklist(ROOT), brief):
+            self.assertIn('later call must have the exception-table entry', ' '.join(text.split()))
+            self.assertIn('takes only the pointer and reads the count itself', ' '.join(text.split()))
+            self.assertIn('getter that only returns the address of a member', ' '.join(text.split()))
+        self.assertIn('a comment that says the original declared it is blocking', ' '.join(brief.split()))
+        self.assertIn('under the conditions of checklist item 1', pr_bot.PREAMBLE)
 
     def test_review_answers_are_parsed_strictly(self):
         self.assertEqual(pr_bot.parse_mapping_review(MappingBot.APPROVE), ('no', 'approve', ['ok']))

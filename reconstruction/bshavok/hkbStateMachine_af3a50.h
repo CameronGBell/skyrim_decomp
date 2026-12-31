@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling symbol map names and reported sibling source similarities).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbStateMachine, hkbStateMachine::StateInfo: EXE_RTTI
 // listeners, enterNotifyEvents, exitNotifyEvents, transitions, generator, name, stateId, probability, enable: OBSERVED; names, offsets and kinds as in the class descriptions in the image
+// a_rhs, a_listeners: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +21,7 @@ public:
 class hkbStateMachine::StateInfo : public hkbBindable
 {
 public:
+    StateInfo(const StateInfo& a_rhs, const hkArray<hkReferencedObject*>& a_listeners);
     ~StateInfo() override;
 
     hkArray<hkReferencedObject*> listeners;          // 30

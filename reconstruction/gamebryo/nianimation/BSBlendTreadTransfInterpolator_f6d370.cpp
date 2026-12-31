@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, sibling symbol map, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, sibling symbol map, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers; the image's run-time type information; gamebryo/nianimation/NiBlendInterpolator_f5b7e0.h, labelled there).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -6,6 +6,8 @@
 // 0xf6d370 BSBlendTreadTransfInterpolator::StoreSingleValue
 // CI hash: 0xf6d370 ?StoreSingleValue@BSBlendTreadTransfInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAVNiQuatTransform@@@Z
 // Adapted bodies: BSBlendTreadTransfInterpolator::StoreSingleValue follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// rotation, inverse: GUESS(low)
+// No name of this unit is taken from the FO4 PDB.
 #include "BSBlendTreadTransfInterpolator_f6d370.h"
 
 // Gives the value of the only mixed interpolator, moves the tread fraction on (kept between 0 and 1) and brings the
@@ -16,7 +18,7 @@ bool BSBlendTreadTransfInterpolator::StoreSingleValue(float a_time, NiObjectNET*
     {
         a_time = m_fSingleTime;
     }
-    if (a_time == g_invalidTime1a52964)
+    if (a_time == g_blendInvalidTime)
     {
         a_value.MakeInvalid();
         return false;

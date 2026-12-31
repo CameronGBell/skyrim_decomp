@@ -1,42 +1,41 @@
-// Source exposure: binary-analysis.
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Function4a2380, Inner4a2380, Clearer4a2380, Sub4a2380, Obj4a2380, Clear3ae600, ptr00, unk08, clearer, inner10: GUESS(low)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// PackageEventAction: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESIdleForm, idle, type, topic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSTopicSubtypeUnion, Function3ae600, a_topic, unk00, unk04, unk08, unk0C: GUESS(low); the names the merged BGSPackageDataTopic units give this member and its functions
+// ClearPackageEvent: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct Inner4a2380
+class TESIdleForm;
+
+// A topic or a topic subtype.
+class BGSTopicSubtypeUnion
 {
-    ~Inner4a2380();  // external: 0x3ae560
-};
+public:
+    ~BGSTopicSubtypeUnion();                 // callee at 0x3ae560
+    void Function3ae600(void* a_topic);      // callee at 0x3ae600; stores the pointer and makes the kind 0
 
-struct Clearer4a2380
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    void*         unk08;  // 08
+};
+static_assert(sizeof(BGSTopicSubtypeUnion) == 0x10, "BGSTopicSubtypeUnion size");
+
+// What an actor does when a package starts, ends or changes.
+class PackageEventAction
 {
-    void Clear3ae600(std::uint32_t a_flag);  // external: 0x3ae600
+public:
+    ~PackageEventAction();  // compared: 0x4a2380
 
-    // noexcept(false): the target's exception data has a matching zero-unwind-state FuncInfo and
-    // ip_to_state entry covering the clear call inside a noexcept frame.
-    ~Clearer4a2380() noexcept(false)
-    {
-        Clear3ae600(0u);
-    }
+    TESIdleForm*         idle;   // 00
+    std::uint32_t        type;   // 08
+    std::uint32_t        unk0C;  // 0C
+    BGSTopicSubtypeUnion topic;  // 10
 };
+static_assert(offsetof(PackageEventAction, topic) == 0x10, "PackageEventAction::topic offset");
 
-struct Sub4a2380 : public Inner4a2380
-{
-    Clearer4a2380 clearer;
-};
-
-struct Obj4a2380
-{
-    std::uint64_t ptr00;      // 00
-    std::uint8_t unk08[0x8];  // 08
-    Sub4a2380 inner10;        // 10
-};
-static_assert(offsetof(Obj4a2380, inner10) == 0x10, "Obj4a2380::inner10 offset");
-
-// noexcept: the target's unwind and exception data record __CxxFrameHandler3 with a matching
-// FuncInfo and ip_to_state entry for this function.
-void Function4a2380(Obj4a2380* a_obj) noexcept;  // compared: 0x4a2380
+inline void ClearPackageEvent(PackageEventAction& a_event);

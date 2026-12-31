@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, FindReferenceFor3D, NiAVObject, BSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESBoundObject, PlayerCharacter, OBJ_REFR, FormType, Ammo, formType, objectReference, data, parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESBoundObject, PlayerCharacter, FormType, Ammo, formType, objectReference, data, parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsFadeNode, userDataF8, Get3D1, gPlayerCharacter, Unk_01..Unk_6E, unknown000, unknown008, unknown038: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "OBJ_REFR_2e1810.h"
 
 enum class FormType : std::uint8_t
 {
@@ -21,11 +23,6 @@ public:
     FormType     formType;          // 01A
 };
 static_assert(offsetof(TESBoundObject, formType) == 0x1A, "formType offset");
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-};
 
 class NiAVObject;
 class BSFadeNode;

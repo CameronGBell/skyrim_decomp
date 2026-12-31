@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6aa80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "about 185 ordinary ways to clear the key and to fill the first entry",
+        "a constructor and helpers for the key"
+      ],
+      "still_differs": "the two halves of an empty key are cleared one by one instead of together",
+      "suspected_cause": "the type of the key, which may hold both halves as one value",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

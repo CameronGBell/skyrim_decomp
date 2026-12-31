@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorValueOwner, ActorValueOwner::~ActorValueOwner, ActorValueOwner::GetIsPlayerOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ActorValueOwner::Unk_01 to Unk_07
 // g_playerCurveBase, g_playerCurveExponent, g_playerCurveScale, g_npcCurveBase, g_npcCurveExponent, g_npcCurveScale: GUESS(low); the six float globals the body reads from .data, named by their role in the curve.
-// Function421dc0: GUESS(low); the PDB name is decompiler-form and the behaviour is a curve factor, not an identified engine method.
+// Function421dc0, a_owner, a2, a3: GUESS(low); the PDB name is decompiler-form and the behaviour is a curve factor, not an identified engine method.
 #pragma once
 
 class ActorValueOwner
@@ -20,8 +20,8 @@ public:
     virtual bool GetIsPlayerOwner() const;  // 0x08 (0x40)
 
     // t = max(a3, 0); factor = (1 - pow(base * t, exponent)) * (scale * a2), with the
-    // base/exponent/scale triple chosen by GetIsPlayerOwner().
-    float Function421dc0(float a2, int a3);  // compared: 0x421dc0
+    // base/exponent/scale triple chosen by GetIsPlayerOwner(); without an owner the non-player one is used.
+    static float Function421dc0(const ActorValueOwner* a_owner, float a2, int a3);  // compared: 0x421dc0
 };
 static_assert(sizeof(ActorValueOwner) == 0x8, "ActorValueOwner size");
 

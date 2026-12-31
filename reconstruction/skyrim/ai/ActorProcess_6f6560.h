@@ -6,17 +6,11 @@
 // singleton: STANDIN GUESS(low); the name merged units use for this global
 // WaterSubmersion: GUESS(low)
 // ActorProcess::Function6f6560, Actor::Function6a2460, Actor::Function6a15c0, HighProcessData, HighProcessData::unk2D8: GUESS(low)
-// g_state31a5720, State31a5720, State31a5720::unk20, worldPosition, actorStateFlags, gap00, gap68, TESObjectCELL, NiPoint3: GUESS(low)
+// g_state31a5720, State31a5720, State31a5720::unk20, worldPosition, actorStateFlags, gap00, gap68, TESObjectCELL: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectCELL;
 

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged header; the image's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the factory lookup and the state classes follow skyrim/ai/BGSProcedureTreeSimultaneousExecState_48c280 (open pull request 4603 at commit b1d25081d4, same contributor, MIT), the location class skyrim/ai/BGSProcedureUseMagicExecState_490860.h (open pull request 4546 at commit ec0ebcb349, same contributor, MIT); HandleOf follows the merged bsscript/ConsoleFunctions_372630.h, ReadFormAs the merged skyrim/ai/combat/CombatTargetSelectorStandard_862200.h.
+// Code origin: written from the pinned image listing; the factory lookup and the state classes follow skyrim/ai/BGSProcedureTreeSimultaneousExecState_48c280 (commit b1d25081d4, same contributor, MIT), the location class skyrim/ai/BGSProcedureUseMagicExecState_490860.h (commit ec0ebcb349, same contributor, MIT); HandleOf follows the merged bsscript/ConsoleFunctions_372630.h, ReadFormAs the merged skyrim/ai/combat/CombatTargetSelectorStandard_862200.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureShoutExecState: EXE_RTTI STANDIN; the compared function is slot 7 of the vftable and the spell cast sink is the base at 0x8; declared again because the merged headers of the class have no load function
 // IProcedureTreeExecState, IAIWorldLocation: EXE_RTTI STANDIN; declared again because no merged header of the two classes has a load function
@@ -9,38 +9,36 @@
 // LocationFactory, LocationFactory::Create, LocationFactories, LocationFactories::Get449860, LocationFactories::Find, LocationFactories::Entry, LocationFactories::Entry::key, LocationFactories::Entry::value, LocationFactories::Entry::next, LocationFactories::unk00, LocationFactories::capacity, LocationFactories::unk10, LocationFactories::sentinel, LocationFactories::unk20, LocationFactories::entries, HashKeyce25f0, hashOut, key, a_key, result, hash, entry, found: GUESS(low) STANDIN; the table of the merged unit unmapped/support/BGSProcedureFindExecState_4692a0.h
 // ExecStateFactory, ExecStateFactory::Create, ExecStateFactories, ExecStateFactories::Get45adc0, ExecStateFactories::Find45d070, a_name: GUESS(low) STANDIN; after the merged unit BGSProcedureSitSleepExecState_486bb0.h, whose lookup takes a plain pointer; the names passed here are BSFixedString globals
 // CreateLocation, CreateState, a_typeName, location, factory, created: GUESS(low); invented helpers and locals
-// TESForm, TESForm::LookupByID, a_formID, TESObjectREFR, Actor, ActorHandle, TESShout, TESSpellCastEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared functions need, declared again so that the forms that are read share this TESForm as their base
-// TESForm::unk08, HandleOf, a_ref, handle, CreateRefHandle17e640, CreateRefHandle17e4b0, a_out, g_invalidHandle219e55c, ReadFormAs, formID: GUESS(low)
+// a_formID, ActorHandle, TESShout, TESSpellCastEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HandleOf, a_ref, handle, CreateRefHandle17e640, CreateRefHandle17e4b0, a_out, g_invalidHandle219e55c, ReadFormAs, formID: GUESS(low)
 // ReadBSFixedString637c30, a_text, ReadSavedFormID637ab0: GUESS(low)
-// BGSLoadGameBuffer, LoadValue, ObjectRefHandle, BSHandleRefObject, BSPointerHandle, BSFixedString, BSTEventSink, Obj178ba50: from the included headers, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// LoadValue: GUESS(low); through skyrim/ai/SandBoxActorPackageData_7bf6b0.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/SandBoxActorPackageData_7bf6b0.h
+// Obj178ba50: STANDIN GUESS(low); through unmapped/support/Obj178ba50.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
-#include "../../bscore/BSTEventSink.h"
 #include "../../unmapped/support/Obj178ba50.h"
 #include "SandBoxActorPackageData_7bf6b0.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    static TESForm* LookupByID(std::uint32_t a_formID);  // compared callee: 0x1e5860
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 using ActorHandle = BSPointerHandle<Actor>;
 
 class TESShout : public TESForm
@@ -88,7 +86,7 @@ inline T* ReadFormAs(BGSLoadGameBuffer* a_buffer)
 {
     std::uint32_t formID = 0;
     ReadSavedFormID637ab0(a_buffer, formID);
-    return dynamic_cast<T*>(TESForm::LookupByID(formID));
+    return dynamic_cast<T*>(TESForm::LookupFormById(formID));
 }
 
 class IAIWorldLocation

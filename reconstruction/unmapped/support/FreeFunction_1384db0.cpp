@@ -7,8 +7,8 @@
 
 #include "FreeFunction_1384db0.h"
 
-// Returns a_base + a_index for 0x448-byte Entry1384db0 elements.
-Entry1384db0* Function1384db0(Entry1384db0* a_base, std::int32_t a_index)
+// Only the record stride is known. Return its position in the buffer.
+std::uint8_t* Function1384db0(std::uint8_t* a_base, std::int32_t a_index)
 {
-	return a_base + a_index;
+	return a_base + static_cast<std::ptrdiff_t>(a_index) * 0x448;
 }

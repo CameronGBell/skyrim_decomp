@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d4c00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the loop without the test of the cursor",
+        "a loop that tests at its end",
+        "the append behind the loop"
+      ],
+      "still_differs": "agrees only when the loop also tests its cursor for null, which can never decide it",
+      "suspected_cause": "a general insertion helper of the list",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

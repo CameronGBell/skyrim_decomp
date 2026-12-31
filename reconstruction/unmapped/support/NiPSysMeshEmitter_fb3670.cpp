@@ -15,15 +15,12 @@ void NiPSysMeshEmitter::ProcessClone(MeshEmitterCloningProcess& a_cloning)
     auto* clone = static_cast<NiPSysMeshEmitter*>(clonedObj);
 
     for (std::uint32_t i = 0u; i < meshCount84; ++i) {
-        if (i < meshCount84) {
-            void* mesh = meshes78[i];
-            if (mesh != nullptr) {
-                void* clonedMesh;
-                if (a_cloning.cloneMap.GetAt(mesh, clonedMesh)) {
-                    clone->AddGeometryEmitter(clonedMesh);
-                } else {
-                    clone->AddGeometryEmitter(mesh);
-                }
+        if (void* mesh = GetGeometryEmitter(i)) {
+            void* clonedMesh;
+            if (a_cloning.cloneMap.GetAt(mesh, clonedMesh)) {
+                clone->AddGeometryEmitter(clonedMesh);
+            } else {
+                clone->AddGeometryEmitter(mesh);
             }
         }
     }

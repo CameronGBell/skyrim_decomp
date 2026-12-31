@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x210500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Pool and shared scratch allocation, reusable grouped input item, per-iteration item, reverse cursor cleanup."
+      ],
+      "still_differs": "376/544 best. Cursor cleanup and frame layout differ, and the pool pointer stays cached.",
+      "suspected_cause": "Uncertain table output type and cursor lifetime.",
+      "best_similarity": 69.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

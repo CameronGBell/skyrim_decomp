@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element1459d00: GUESS(low) STANDIN; only what the listed functions show of an item is known
-// unk00, a_other: GUESS(low)
+// a_other: GUESS(low)
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); declared in FixedVector_1404890.h
 // Adapted bodies: the steps of push_back and the warning, from FixedVector in unmapped/support/FixedVector_139e5c0.h through FixedVector_1404890.h; deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
+// begin00, end08, capacity10, length18, local20, context40, release48: GUESS(low); names and scalar types inferred from field use
 #pragma once
 
 #include <cstddef>
@@ -14,7 +15,7 @@
 #include "FixedVector_1404890.h"
 #include "GrowthAllocator.h"
 
-// An item of a growing vector. Its contents are not known.
+// An item of a growing vector. Only the fields seen in its lifetime operations are identified.
 struct Element1459d00
 {
     // The range copy at 0x1457d80 makes copies of items and assigns to them.
@@ -24,7 +25,14 @@ struct Element1459d00
     Element1459d00(Element1459d00&& a_other) noexcept;  // callee at 0x1457c90
     ~Element1459d00();  // callee at 0x1458850
 
-    std::uint8_t unk00[0x50];  // 00
+    // Partial layout from the move at 0x1457c90 and destructor at 0x1458850.
+    char*           begin00;               // 00
+    char*           end08;                 // 08
+    char*           capacity10;            // 10
+    std::size_t     length18;              // 18
+    char            local20[0x20];         // 20
+    void*           context40;             // 40
+    void (*release48)(void*);              // 48
 };
 static_assert(sizeof(Element1459d00) == 0x50, "Element1459d00 size");
 

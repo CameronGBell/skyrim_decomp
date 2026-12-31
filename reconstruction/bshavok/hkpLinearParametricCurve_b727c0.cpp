@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb727c0 hkpLinearParametricCurve::hkpLinearParametricCurve
 // CI hash: 0xb727c0 ??0hkpLinearParametricCurve@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpLinearParametricCurve_b727c0.h"
 
 // Sets a new object to its starting values.

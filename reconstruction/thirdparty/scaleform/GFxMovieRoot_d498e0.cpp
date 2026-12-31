@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0xd498e0 GFxMovieRoot::GotoFrame
+// CI hash: 0xd498e0 ?GotoFrame@GFxMovieRoot@@QEAAXXZ
 // Adapted bodies: none
 #include "GFxMovieRoot_d498e0.h"
 

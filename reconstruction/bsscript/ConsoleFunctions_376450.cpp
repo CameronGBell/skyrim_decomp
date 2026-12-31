@@ -19,7 +19,7 @@ bool ConsoleFunctions::PerformAction(const SCRIPT_PARAMETER* a_paramInfo, Script
     a_result = 0.0;
     TESActionData actionData(0, a_thisObj, parsedAction, nullptr);
     if (actionData.Process()) {
-        const char* const animEventName = actionData.animEvent.data;
+        const char* const animEventName = actionData.animEvent.value;
         ConsoleLog* const log = g_31dfb70;
         log->Function90f1b0(g_format1842680, parsedAction->GetFormEditorID(), animEventName);
         a_result = 1.0;

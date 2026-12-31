@@ -1,6 +1,8 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction; names and declarations as labelled.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9e2e30 SkyrimVM::UnregisterScriptEventSinks
+// CI hash: 0x9e2e30 ?UnregisterScriptEventSinks@SkyrimVM@@QEAAXXZ
 // Adapted bodies: none
 #include "SkyrimVM_9e2e30.h"
 

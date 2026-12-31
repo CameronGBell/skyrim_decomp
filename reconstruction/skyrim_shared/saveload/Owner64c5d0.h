@@ -1,18 +1,19 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0x442be0 (skyrim_shared/saveload/HandleManager18ff80_442be0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_handle, a_form, a_flags, a_data, a_size, a_swapSize, a_value: GUESS(low)
 // ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the image looks the handles this function saves up through 0x18ff80, a third copy of the lookup
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function64c5d0, Owner64c5d0: GUESS(low) STANDIN
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
-#include "BGSSaveGameBuffer_17ad80.h"
 
-class Actor : public TESObjectREFR
-{
-};
+#include "../actors/Actor_6d32c0.h"
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ActorHandle = BSPointerHandle<Actor>;
 
 template <class T>
 class HandleManager18ff80
@@ -28,7 +29,6 @@ public:
 };
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
-
 
 class Owner64c5d0
 {
@@ -49,4 +49,3 @@ public:
         SaveDataEndian(&a_value, sizeof(T), sizeof(T), 0);
     }
 };
-

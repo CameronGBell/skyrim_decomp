@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe02ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 forms; the two bytes read into locals, high one first, and length before angle gained most"
+      ],
+      "still_differs": "one store of the second branch comes later; about 1% of the instructions",
+      "suspected_cause": "scheduling of the inlined maximum of two bytes",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

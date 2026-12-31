@@ -1,4 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community declarations; names from sibling sources through the merged units of the class).
+// Source exposure: mixed (the pinned image listing; community declarations; names from sibling sources through the merged units of the class). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: adapted from the matched twin 0xf6cc00 (gamebryo/nianimation/NiInterpolator_f6cc00.cpp); the class view is built on the merged NiBSplineBasisData_f76790.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

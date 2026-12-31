@@ -1,22 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFlattenedBoneTree, BoneEntry, NiSkinInstance, NiSkinData, NiAVObject, NiTransform: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSFlattenedBoneTree, BoneEntry, NiSkinInstance, NiSkinData, NiAVObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // numBones, numPopulatedBones, boneEntries, local, world, parentIndex, unk6A, childCount, nextSiblingIndex, node, nodeName: CRASHLOGGER_PDB(59818@2026.10.24)
 // skinData, skinPartition, rootParent, bones, boneWorldTransforms, boneData, boneCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// scale, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FindBone, BindSkin, rotation, translation, unk000, unk18, unk00, unk50: GUESS(low)
+// name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FindBone, BindSkin, unk000, unk18, unk00, unk50: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_331c458.h"
 
-struct NiTransform
-{
-    float rotation[3][3];  // 00
-    float translation[3];  // 24
-    float scale;           // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 class NiAVObject

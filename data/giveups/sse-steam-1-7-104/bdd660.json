@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbdd660",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "four forms: cache lookup, path, open of the stream, load and insert"
+      ],
+      "still_differs": "the place of the early close of the stream, and two stack slots that are swapped; about 22% of the instructions",
+      "suspected_cause": "not found",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

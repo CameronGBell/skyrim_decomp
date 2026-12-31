@@ -3,24 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IsMagicNodeName: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // FixedStrings, FixedStrings::GetSingleton, FixedStrings::npcHeadMagicNode, FixedStrings::npcLMagicNode, FixedStrings::npcRMagicNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names at 0x260, 0x268 and 0x270, only the members the magic node helpers use are named
-// BSFixedString, BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pooled pointer
 // HoldsPooledText, a_string, a_pooledText, FixedStrings::unk000, a_nodeName: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 // Tells whether the string holds the given pooled text; equal pooled texts share one pointer.
 inline bool HoldsPooledText(const BSFixedString& a_string, const char* a_pooledText)
 {
-    return a_string.data == a_pooledText;
+    return a_string.value == a_pooledText;
 }
 
 class FixedStrings

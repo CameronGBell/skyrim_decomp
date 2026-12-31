@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x810590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a loop that counts down in 64 bits, the key lookup written inline, a copied key pointer"
+      ],
+      "still_differs": "registers of the object, the zero and the key pointer, and a missing nop; about 25% of the instructions",
+      "suspected_cause": "order of the declarations or lifetime of the key pointer",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

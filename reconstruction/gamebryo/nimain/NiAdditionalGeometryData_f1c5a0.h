@@ -2,7 +2,8 @@
 // Code origin: reconstruction from the pinned image listing; layout and stream reset follow the merged NiAdditionalGeometryData units at 0xf1d5e0 and 0xf1b910.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Declared again here: the merged NiAdditionalGeometryData headers have neither these members nor a separate stream constructor.
-// NiAdditionalGeometryData, NiObject: STANDIN EXE_RTTI; partial declarations
+// NiAdditionalGeometryData: STANDIN EXE_RTTI; partial declarations
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // kMutable, kStatic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of NiGeometryData::DirtyFlag, that the reader reports this flag is a guess
 // NiAGDDataStream: STANDIN GUESS(low); one 12-byte stream record
 // ClearDataStream, numVertices, numStreams, dataStreams, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown20: GUESS(low); names as in the merged units
@@ -11,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 // Values of NiGeometryData::DirtyFlag.
 constexpr std::uint32_t kMutable = 0;
@@ -49,13 +51,6 @@ inline std::uint32_t FlagFromKind(std::uint8_t a_kind)
     }
 }
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiAGDDataStream

@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code; sibling source f3_decomp, cited for a resemblance only; sibling sources, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code; sibling source f3_decomp, cited for a resemblance only; sibling sources, through the included headers; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the constructors are written from the pinned image listing; the ActorCause class has the text of skyrim_shared/actors/ActorCause_441af0.h in open pull request 4546 (commit ec0ebcb349, same contributor, MIT); see Adapted bodies.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorCause::ActorCause: GUESS(low); the community header declares no constructor, but both functions fill in a new cause and return it

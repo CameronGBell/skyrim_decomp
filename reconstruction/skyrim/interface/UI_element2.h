@@ -11,6 +11,15 @@
 class UI_element2 : public UI_element
 {
 public:
+    // An element that is on its own fills the whole screen until it gets other bounds.
+    UI_element2() : UI_element(nullptr, 0, UIRect(0.0f, 0.0f, 1.0f, 1.0f))
+    {
+        visible = true;
+        active = true;
+        bounds.Set(0.0f, 0.0f, 1.0f, 1.0f);
+        parent = nullptr;
+        kind = kPlainKind;
+    }
     virtual ~UI_element2();                                      // 00
     virtual void Draw();                                         // 02
     virtual void Tick(float a_elapsed);                          // 03

@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the merged AutoRegisterPathBuilderFactory_4fa260.h; the public Fallout 4 sibling decompilation; community headers through the included header).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:280
 // 0x4f2b30 PathingRequestClosestGoal::PathBuilder::BuildPath
 // CI hash: 0x4f2b30 ?BuildPath@PathBuilder@PathingRequestClosestGoal@@QEBA_NAEBV?$BSTSmartPointer4f2b30@VPathingRequestClosestGoal@@@@AEAV?$BSTSmartPointer4f2b30@VBSPathingSolution@@@@@Z
-// Adapted bodies: PathingRequestClosestGoal::PathBuilder::BuildPath from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// 0x4f2790 ClosestGoalPathBuilderFactory4f2790::BuildPath
+// Adapted bodies: PathingRequestClosestGoal::PathBuilder::BuildPath from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0). ClosestGoalPathBuilderFactory4f2790::BuildPath and the counting constructors of BSTSmartPointer4f2b30 follow AutoRegisterPathBuilderFactory::Slot01 and PathingPointer of the merged AutoRegisterPathBuilderFactory_4fa260.h, which are written from the image; no declaration that its header takes from CommonLibSSE is used.
 #include "PathingRequestClosestGoal_4f2b30.h"
 
 #include <cfloat>
@@ -45,4 +46,17 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPath(const BSTSmartPointer4f2b
         a_request->uiClosestGoal = bestGoal;
     }
     return found;
+}
+
+// Checks that the request asks for the closest goal and has the builder fill in the solution.
+bool ClosestGoalPathBuilderFactory4f2790::BuildPath(const BSTSmartPointer4f2b30<BSPathingRequest>& a_request, BSTSmartPointer4f2b30<BSPathingSolution> a_solution)
+{
+    bool built;
+    if (a_request.Get() && PathingRequestClosestGoal::IsType(a_request.Get())) {
+        const BSTSmartPointer4f2b30<PathingRequestClosestGoal> request(static_cast<PathingRequestClosestGoal*>(a_request.Get()));
+        built = PathBuilder::BuildPath(request, a_solution);
+    } else {
+        built = false;
+    }
+    return built;
 }

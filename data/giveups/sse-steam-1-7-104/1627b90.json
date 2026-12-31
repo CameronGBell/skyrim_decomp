@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1627b90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "checked the default recipe flags and the project's recipes for control-flow-guard emission"
+      ],
+      "still_differs": "the whole function is an indirect jump through the target register; no two-byte honest source produces it",
+      "suspected_cause": "the compiler emits this stub only under a control-flow-guard flag no recipe names; it is a compiler-made symbol like a thunk, not a drafted function",
+      "model": "opencode-go/qwen4-max",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

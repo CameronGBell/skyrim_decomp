@@ -1,6 +1,7 @@
 // Source exposure: mixed (local binary analysis and published declarations).
 // Code origin: original reconstruction from the pinned image and labelled layout information.
-// BSCompoundFrustum, NiFrustumPlanes, NiPlane, NiPoint3, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCompoundFrustum, NiFrustumPlanes, NiPlane, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, type, onPass, onFail: CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AllocStorage, ReallocStorage, ConstructRange, ResizeConstructed, ResizeTrivial, ZERO: GUESS(low)
@@ -8,17 +9,9 @@
 #pragma once
 
 #include "generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
+#include "NiPoint3_2dfa60.h"
 
 class NiCamera;
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace NiPoint3Constants
 {

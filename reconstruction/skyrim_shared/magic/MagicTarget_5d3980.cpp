@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling).
+// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling). See TESFaction_3b5830.h for F4 sibling comparisons of included definitions.
 // Code origin: from the pinned image listing; the list template comes from forms/TESFaction_3b5830.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5d3980 MagicTarget::Function5d3980

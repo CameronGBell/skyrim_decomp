@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c09f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms of the loop"
+      ],
+      "still_differs": "the index stays in a register; about 48% of the instructions",
+      "suspected_cause": "a helper that takes the index by address",
+      "best_similarity": 52.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

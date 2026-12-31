@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb7d010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the locals",
+        "helpers for the schema"
+      ],
+      "still_differs": "the target keeps the old count in a register and the draft the atom",
+      "suspected_cause": "an inline method of the contact atom",
+      "best_similarity": 39.04,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

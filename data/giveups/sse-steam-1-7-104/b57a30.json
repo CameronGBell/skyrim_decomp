@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb57a30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "accessor and index forms"
+      ],
+      "still_differs": "the base and the index change places in four loads",
+      "suspected_cause": "the accessor of the array",
+      "best_similarity": 80.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

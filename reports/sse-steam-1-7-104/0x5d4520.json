@@ -27,13 +27,18 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2701bad11e551483b423254a0cd0e51181a05c0be4d23d1c6ce8c8057294ae87",
+        "object_sha256": "95defca25b8958bb886a636d448d4e008b7fa10c4327ca1e09f85066a1cda98e",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/ForEachResult.h",
           "reconstruction/bsscript/ActiveEffect_5bada0.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
           "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
           "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/Effect_153790.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
         ]
@@ -41,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 52876103914,
     "rva": "0x5d4520",
     "schema": 2,
-    "source_sha256": "1e2665a9b5f2bbd7f110ddbe1544b2ccb6a1211ad2149a7f9e244908e1346403",
+    "source_sha256": "5ee533e47e0d312b6bb3e1d6707ceccd5f2cfe0db4fb518c27ac535d49592a88",
     "status": "pass",
     "symbols": [
       "?Accept@IsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@BSContainer@@PEAVActiveEffect@@@Z"
@@ -104,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "9600783e2a51ce9694620249d320d3692a0fced220bbe60ec9e4c3cd08960cd4",
           "code_sections": 1,
-          "object_sha256": "2701bad11e551483b423254a0cd0e51181a05c0be4d23d1c6ce8c8057294ae87"
+          "object_sha256": "95defca25b8958bb886a636d448d4e008b7fa10c4327ca1e09f85066a1cda98e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
-          "source_revision": "1e2665a9b5f2bbd7f110ddbe1544b2ccb6a1211ad2149a7f9e244908e1346403"
+          "source_revision": "5ee533e47e0d312b6bb3e1d6707ceccd5f2cfe0db4fb518c27ac535d49592a88"
         },
         "symbol_map_sha256": "298d302f2a7f8da5b3fd712a5ac134646d15825122e67872081d2a94b463fd33",
         "target": {
@@ -179,13 +184,18 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
-    "digest": "1e2665a9b5f2bbd7f110ddbe1544b2ccb6a1211ad2149a7f9e244908e1346403",
+    "digest": "5ee533e47e0d312b6bb3e1d6707ceccd5f2cfe0db4fb518c27ac535d49592a88",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/ForEachResult.h",
       "reconstruction/bsscript/ActiveEffect_5bada0.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
       "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
       "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/Effect_153790.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
     ]

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb96ad0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "six forms of the loop: nested tests, a conditional factor, a guard with break, an index in a struct"
+      ],
+      "still_differs": "the target keeps a loop that the compiler unrolls in every form; about 81% of the instructions",
+      "suspected_cause": "not known",
+      "best_similarity": 19.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

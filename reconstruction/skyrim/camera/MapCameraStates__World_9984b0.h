@@ -3,34 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapCameraStates__World: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG nests the class in a namespace, and merged units keep this spelling
 // MapCameraStates__World::sub_1408E0DE0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESCameraState, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the storage is declared
+// TESCameraState, NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the storage is declared
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // currentPosition, currentPositionScrollOffset, unk38, unk44, multiplierOfUnk44, unk5C, unk60: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of MapCameraStates::World there
 // unk50: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); two separate words there, one two-dimensional point here
-// NiPoint3::operator=, NiPoint2::operator=, a_source, TESCameraState::unk00, g_pointOrigin331c458, g_point2Origin20ccb20, kDefaultMultiplier: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPoint2::operator=, a_source, TESCameraState::unk00, g_pointOrigin331c458, g_point2Origin20ccb20, kDefaultMultiplier: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25744 resembles NiPoint2::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_5_o2.cpp:461 resembles NiPoint2::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-// A position or offset in space.
-class NiPoint3
-{
-public:
-    // Copies the coordinates one by one.
-    NiPoint3& operator=(const NiPoint3& a_source)
-    {
-        x = a_source.x;
-        y = a_source.y;
-        z = a_source.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A point in a plane.

@@ -15,7 +15,9 @@
 // streamRef, updateData, a_mode, a_update, a_transforms, rigidResult, a_skin, a_object: GUESS(low)
 // member10, member18, member20, member28, member30, member38: GUESS(low); storage between the reference count and nextController, not read by the compared code
 // member10: GUESS(low); storage after the reference count, not read by the compared code
-// BSFixedString, NiPoint3, NiMatrix3, NiBound, NiTransform, BSStreamHeader, version, author, processScript, exportScript, padC4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there
+// BSFixedString, BSStreamHeader, version, author, processScript, exportScript, padC4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // header, nifMaxVersion, nifMaxUserDefinedVersion, inputFilePath, unk20C, unk20E, unk210, iStr: STANDIN GUESS(low); the NiStream member names and offsets of the community declaration, used on this stand-in view
 // unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290: GUESS(low); stream storage the community types as containers, kept as plain words
 // name, controllers, extra, extraDataSize, maxSize, pad2C, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, unk10A, pad10C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names, offsets and sizes as declared there (NiObjectNET and NiAVObject members flattened into this class), the pointer types are guesses
@@ -25,6 +27,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "NiPoint3_331c458.h"
 class NiStream;
 
 class NiTimeController;
@@ -39,35 +42,8 @@ public:
     const char* _data;  // 0
 };
 
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][3];  // 00
-};
-
-class NiBound
-{
-public:
-    NiPoint3 center;  // 00
-    float radius;  // 0C
-};
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
-class NiTransform
-{
-public:
-    NiMatrix3 rotate;  // 00
-    NiPoint3 translate;  // 24
-    float scale;  // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 class NiUpdateData

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1116fc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reconstructed MOPP cached shape mediator projection extents loop",
+        "Removed redundant cache and direction locals to match exact 381-byte size and 95.01 percent exact bytes",
+        "Tested post-increment, pointer offset, and alternative compiler recipes"
+      ],
+      "still_differs": "Five base displacement offsets in the four-times unrolled inner loop anchor on element three instead of element two",
+      "suspected_cause": "Loop pointer initialization or unrolled indexing idiom shifts the compiler base pointer anchor by one element",
+      "best_similarity": 95.01,
+      "similarity_basis": "exact byte match (95.01 percent aligned shape)",
+      "model": "gemini-4-neon-xhigh",
+      "harness": "antigravity",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1116fc0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bound one projection per iteration and tried saving the primitive index",
+        "used a pointer width induction variable and a separate view of the remaining records",
+        "one bounded search of 481 candidates found no improvement"
+      ],
+      "still_differs": "At equal size the unrolled loop uses the second of four records as its anchor instead of the third.",
+      "suspected_cause": "Index widening and the placement of the induction variable may control the compiler choice of a common address.",
+      "best_similarity": 95.01,
+      "similarity_basis": "aligned matching bytes of the best comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1116fc0-cached-projection-anchor.md"
+      }
+    }
+  ]
+}

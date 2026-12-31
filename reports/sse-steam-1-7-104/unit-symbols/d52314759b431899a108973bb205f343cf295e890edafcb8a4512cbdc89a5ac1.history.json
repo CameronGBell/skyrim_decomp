@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d52314759b431899a108973bb205f343cf295e890edafcb8a4512cbdc89a5ac1.json",
+  "versions": [
+    {
+      "sha256": "d52314759b431899a108973bb205f343cf295e890edafcb8a4512cbdc89a5ac1",
+      "base": null,
+      "added": [
+        "?Functione5f040@@YAXPEAUState_e5f040@@PEAUStream_e5f040@@I@Z",
+        "?Resize_e5f040@ItemArray_e5f040@@QEAAX_K@Z",
+        "??0String_e5f040@@QEAA@XZ",
+        "?AppendChar_e5f040@String_e5f040@@QEAAXH@Z",
+        "??4String_e5f040@@QEAAXAEBU0@@Z",
+        "??$Add@UNodeRef@?$GHashNode@_KUString_e5f040@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KUString_e5f040@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KUString_e5f040@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@_KUString_e5f040@@V?$GFixedSizeHash@_K@@@@_K@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

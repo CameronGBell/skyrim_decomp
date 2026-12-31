@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2e6e38ff31d00ce0b292fbae809835b07ec0ab2c55024ed4bd523f565e267da.json",
+  "versions": [
+    {
+      "sha256": "e2e6e38ff31d00ce0b292fbae809835b07ec0ab2c55024ed4bd523f565e267da",
+      "base": null,
+      "added": [
+        "?Function7dd840@PlayerCharacter@@QEAAXAEBVNiPoint3@@@Z",
+        "?g_footIkSingleton@@3PEAVBGSFootIkRaycastInterfaceDB@@EA",
+        "?Function54abe0@BGSFootIkRaycastInterfaceDB@@QEAAXPEAVPlayerCharacter@@PEA_N@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

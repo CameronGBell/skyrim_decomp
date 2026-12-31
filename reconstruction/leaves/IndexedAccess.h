@@ -10,12 +10,9 @@ namespace IndexData
     using Word = unsigned short;
     using Key = unsigned long long;
 
-    // Extents here describe the element stride. The payload is unknown.
+    // These accessors only locate records. No individual field is read.
     template<unsigned Size>
-    struct Element
-    {
-        Byte unknown[Size];  // 00
-    };
+    using Element = Byte[Size];
 
     template<class T>
     struct Array

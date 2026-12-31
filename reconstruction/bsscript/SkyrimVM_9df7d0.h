@@ -1,12 +1,17 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; a sibling class name through bscore/BSFixedStringCS_14dd760.h; labelled declarations through bscore/BSFixedString.h and bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: BSFixedString::~BSFixedString is similar to CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT).
+// Adapted bodies: none known. The origin check reports ObjectPtr::Retain as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_8_o2.cpp:415 resembles ObjectPtr::Retain
 // SkyrimVM::impl, SkyrimVM::fragmentSystem, SkyrimVM::objectBindPolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, TESTopicInfoEvent, BSTEventSink, BSTEventSource, ProcessEvent, TESForm, formType, BSFixedString, SkyrimScript, FragmentSystem, ObjectBindPolicy, IStackCallbackFunctor, IFunctionArguments, IVirtualMachine, VMHandle, MemoryManager, Allocate, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchUnboundMethodCall, TESObjectREFR, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, TESTopicInfoEvent, BSTEventSink, BSTEventSource, ProcessEvent, TESForm, formType, SkyrimScript, FragmentSystem, ObjectBindPolicy, IStackCallbackFunctor, IFunctionArguments, IVirtualMachine, VMHandle, MemoryManager, Allocate, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchUnboundMethodCall, TESObjectREFR, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EventCallbackAdapter, SingleObjectRefrHandleArgument: EXE_RTTI
-// SkyrimVM: GUESS(low); Event fields, helper names, remaining declaration names, padding and unlabelled virtual slots
+// finishedCallback, speaker, kind: GUESS(low); event fields, helper names, remaining declaration names, padding and unlabelled virtual slots
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
+// a_alignment, a_alignmentRequired, a_args, a_arguments, a_callback, a_class, a_entry, a_event, a_form, a_formID, a_handle, a_method, a_object, a_other, a_pointer, a_policy, a_ref, a_result, a_size, a_source, a_state, a_storage, a_type, a_vm, className, dispatched, form, found, handle, incoming, kReferenceCountMask, kScriptHeapReady, kScriptMemoryContext, methodName, old, policy, unk08, unk10, unk18, unk01B, referenceCount, ObjectPtr, pointer, TopicClassName, entry, IntrusivePtr, callback, pendingResult, formID, reference, vm, EarlierVMSinks, unk008, unk148, unk218, unk3A9, Acquire, CallbackPtr, FindTopicClass, FindTopicEnd, FindTopicStart, Initialize, LookupFormByID, OnComplete, Release, Retain, VariableArray, g_scriptHeap, g_scriptHeapState: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -14,21 +19,11 @@
 #include <intrin.h>
 #include <new>
 
+#include "../bscore/MemoryContextScope.h"
+#include "../bscore/BSFixedString.h"
+#include "../bscore/BSFixedStringCS_14dd760.h"
+
 using VMHandle = std::uint64_t;
-
-class BSFixedString
-{
-public:
-    BSFixedString() : entry(nullptr) {}
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString() { Release(); }
-
-private:
-    // noexcept: non-throwing operation matching the target signature
-    void Release() noexcept;
-
-    const char* entry;  // 00
-};
 
 namespace BSScript
 {
@@ -177,25 +172,6 @@ private:
 
 using CallbackPtr = IntrusivePtr<IStackCallbackFunctor>;
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-
 constexpr std::uint32_t kScriptMemoryContext = 20;
 
 class MemoryManager
@@ -227,7 +203,7 @@ namespace SkyrimScript
             return g_scriptHeap.Allocate(a_size, 0, false);
         }
 
-        static void operator delete(void* a_storage) noexcept;
+        static void operator delete(void* a_storage);
 
         ~EventCallbackAdapter() override;
         void OnComplete() override;
@@ -239,7 +215,6 @@ namespace SkyrimScript
     };
 }
 
-const BSFixedString& EmptyFixedString();
 
 namespace SkyrimScript
 {

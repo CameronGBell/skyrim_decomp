@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, TESObjectCELL, TESWorldSpace, ActorState, IMovementState, Setting: EXE_RTTI
+// Actor, TESObjectREFR, TESObjectCELL, TESWorldSpace, ActorState, IMovementState: EXE_RTTI
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetScale: CRASHLOGGER_PDB(59818@2026.10.24)
-// DoGetMovementSpeed, parentCell, IsInteriorCell, kIsInteriorCell, cellFlags, Setting::data, Data, f, GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DoGetMovementSpeed, parentCell, IsInteriorCell, kIsInteriorCell, cellFlags, GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::Function6e14f0: GUESS(low); callee at RVA 0x6e14f0 returning a flag word
 // Actor::MatchLeaderSpeed, InSameSpaceAs, leader, speed, nearDistance, farDistance, distance, into, held, other, otherCell, ownCell, world, moveState, unkNN, UnkNN: GUESS(low)
 // g_followRunUpper20a0d10, g_followRunLower20a0d28, g_followWalkUpper20a0ce0, g_followWalkLower20a0cf8, g_followCatchUp20a0da0: GUESS(low)
@@ -11,25 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class Setting
-{
-public:
-    union Data
-    {
-        float         f;
-        std::uint32_t u;
-    };
-
-    virtual ~Setting();
-
-    float GetFloat() const { return data.f; }
-
-    // 08
-    Data data;
-    // 10
-    const char* name;
-};
+#include "../../skyrim/ai/combat/Setting.h"
 
 // Game settings of the follow speed (multipliers of the leader speed).
 extern Setting g_followRunUpper20a0d10;

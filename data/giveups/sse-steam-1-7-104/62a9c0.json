@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x62a9c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other lifetimes of the locals",
+        "key accessors, pointers and references",
+        "other loops and visitors"
+      ],
+      "still_differs": "the metadata and the new file lie in other temporaries",
+      "suspected_cause": "not known",
+      "best_similarity": 94.1,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSIStream, BSTIOStream, BSTIOStream::TIStream, BSIOStreamTraits: EXE_RTTI
 // BSIStream::dtor_deleting, stream: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSResource, Stream, StreamBase, DoOpen, DoClose, totalSize, flags, BSTSmartPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource, Stream, StreamBase, DoOpen, DoClose, totalSize, flags, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_194880.h
 // StreamBase::Close, kAccessBits, unknown0C, unk14, unk10, unk18: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSTSmartPointer_194880.h"
 
 namespace BSResource
 {
@@ -48,13 +50,6 @@ namespace BSResource
     {
     };
 }
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* _ptr;
-};
 
 struct BSIOStreamTraits
 {

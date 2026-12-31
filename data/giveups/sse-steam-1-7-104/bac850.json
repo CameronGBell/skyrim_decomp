@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbac850",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Direct parameter, scoped copy, bound reference, inline helper, alternate compiler and a bounded permutation run."
+      ],
+      "still_differs": "The final reference acquisition call still returns through the caller.",
+      "suspected_cause": "Taking the address of the object pointer may prevent the expected tail call.",
+      "best_similarity": 90.0,
+      "similarity_basis": "45 of 50 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -5,12 +5,14 @@
 // MainMenu, FxResponseArgsBase, FxResponseArgs: EXE_RTTI STANDIN; only the members the compared code uses are declared
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::ObjectRelease, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::operator=, _objectInterface, _type, _value, kString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // FxResponseArgs::FxResponseArgs, FxResponseArgs::Add, _values, _index, FxDelegate, FxDelegate::Invoke, GFxMovieView, FxDelegateArgs, MainMenu::uiMovie, a_movieView, a_methodName, a_args, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GPtr, GPtr::get, GPtr::_ptr, Setting, Setting::Data, Setting::~Setting, Setting::data, Setting::name, Setting::Data::s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GPtr, GPtr::get, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Setting: EXE_RTTI; through bsmain/SettingT.h
 // UISaveLoadManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // UISaveLoadManager::Function990c40: GUESS(low); named and typed as in the merged unit bsscript/ConsoleFunctions_375220.h
 // g_saveLoadManager3223e60, g_uiSaveLoadManager31e0140: GUESS(low); named as in the merged unit bsscript/ConsoleFunctions_375220.h
 // MainMenu::Function958de0, kMemoryContext, kManagedBitIndex, TestValueBit, a_word, a_bit, a_owner, a_object, unk00, unk0C, g_mainMenu3258220, g_textSetting20ae3e8, g_methodName197bac8, context, responseArgs: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there; BGSSaveLoadManager: from skyrim_shared/saveload/BGSSaveLoadManager_623410.h, labelled there
+// Setting::data, Setting::Data::s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
 #pragma once
 
 #include <cstddef>
@@ -18,6 +20,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "skyrim_shared/saveload/BGSSaveLoadManager_623410.h"
+#include "../../bsmain/SettingT.h"
 
 class FxDelegateArgs;
 class GFxMovieView;
@@ -121,19 +124,6 @@ namespace FxDelegate
 void Invoke(GFxMovieView* a_movieView, const char* a_methodName, FxResponseArgsBase& a_args);  // callee at 0x117a9d0
 }
 
-class Setting
-{
-public:
-    union Data
-    {
-        char* s;
-    };
-
-    virtual ~Setting();
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 // The reference-counted pointer the menus keep their movie in; only the plain read is declared.

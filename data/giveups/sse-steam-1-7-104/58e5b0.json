@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x58e5b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "explicit and implicit instantiation"
+      ],
+      "still_differs": "about 100 bytes too short; the image expands two of three key comparisons",
+      "suspected_cause": "unknown",
+      "best_similarity": 23.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xa1e5e0 Obja1e5e0::Functiona1e5e0
-// CI hash: 0xa1e5e0 ?Functiona1e5e0@Obja1e5e0@@QEAAXPEAX_KM@Z
+// CI hash: 0xa1e5e0 ?Functiona1e5e0@Obja1e5e0@@QEAAXPEAXPEAUOwneda1e5e0@@M@Z
 // Adapted bodies: none.
 #include "Obja1e5e0.h"
 
-void Obja1e5e0::Functiona1e5e0(void* a_arg1, std::uint64_t a_arg2, float a_arg3)
+// guess: hands the source part of an object to the callee that refreshes it and reports a value.
+void Obja1e5e0::Functiona1e5e0(void* a_arg1, Owneda1e5e0* a_arg2, float a_arg3)
 {
-    Locala1e5e0 local;
-    Calleecd48e0(&local, a_arg2 != 0 ? (a_arg2 + 0x30) : 0);
-    Calleecd4b00(&local, a_arg3);
+    SourceSlota1e5e0 slot(a_arg2);
+    slot.Functioncd4b00(a_arg3);
 }

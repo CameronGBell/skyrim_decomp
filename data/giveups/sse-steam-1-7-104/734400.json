@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x734400",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "noexcept on the constructor, forms of the scopes"
+      ],
+      "still_differs": "all 643 bytes agree, but one exception range starts 11 bytes earlier",
+      "suspected_cause": "the image also makes an object for the projectile of the ammunition that nobody reads",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

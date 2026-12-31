@@ -1,19 +1,9 @@
-// Source exposure: mixed (sibling game-code names; compared function from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// Sibling source: fo4-private@1b765c70 src/BSCore/MemoryManager.h:8
-// MemoryManager, Instance, Deallocate, operator delete: SIBLING(fo4-private@1b765c70, author-permission)
-// UpdateInitState, storage: GUESS(low)
+// Source exposure: mixed (sibling source, community headers and Fallout 4 PDB names through the included BoundScript_14990b0.h; the pinned image listing).
+// Code origin: original; the class is declared in the included header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSScript::BoundScript: EXE_RTTI STANDIN; declared and labelled in the included header, with its operator delete
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-    static void UpdateInitState(void* storage, unsigned int* fence);
-    void Deallocate(void* memory, bool aligned);
-
-    unsigned char storage[1160];
-};
-
-void operator delete(void* memory);  // compared: 0x1499750
+#include "../bsscript/BoundScript_14990b0.h"
+#include "MemoryManager.h"

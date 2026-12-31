@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb5500",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Forward floating-point scan with a fixed initial element, a running index and different floating-point settings."
+      ],
+      "still_differs": "The comparisons and loop induction differ. Fast floating point removed the self-comparison.",
+      "suspected_cause": "The intended behavior for unordered values and the comparison source are uncertain.",
+      "best_similarity": 21.09,
+      "similarity_basis": "27 of 128 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "loop forms"
+      ],
+      "still_differs": "the target compares each knot with itself, which can have no effect",
+      "suspected_cause": "the original compares with a wrong index",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

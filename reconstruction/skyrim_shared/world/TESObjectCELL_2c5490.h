@@ -8,12 +8,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // body shape (cell temporary data load; body adapted, name not taken from it): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectCELL::LoadTempDataImpl, TESFile::SeekNextForm, TESFile::NextGroup, TESDataHandler::ConstructObject, BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL, TESForm, TESFullName, TESFile, FORM, NavMesh, NavMeshArray, TESDataHandler, BGSSaveLoadGame, ProcessLists, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESForm, TESFullName, TESFile, FORM, NavMesh, NavMeshArray, TESDataHandler, BGSSaveLoadGame, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // FormID, FormType, Reference, ActorCharacter, ProjectileMissile, ProjectileArrow, ProjectileGrenade, ProjectileBeam, ProjectileFlame, ProjectileCone, ProjectileBarrier, PlacedHazard, Land: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FORM::form, FORM::length, FORM::flags, FORM::formID, FORM::versionControl, FORM::formVersion, FORM::vcVersion, TESFile::currentform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::LookupByID, TESForm::IsDeleted, NavMesh::IncRef, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, _ptr, get, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size, TESDataHandler::GetSingleton, BGSSaveLoadGame::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _owningThread, _lockCount, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, navMeshes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, navMeshes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::IsRecordFileLoaded: GUESS(low); the name the merged TESFile_1cd5d0 unit gives the callee
 // ConvertFormType, TESObjectCELL::Function2c4c60: GUESS(low); the names the merged TESForm_1e5c10 and TESObjectCELL_2c4c60 units give these callees
 // NavMeshArray::DetachMeshes, TESObjectCELL::ReplaceNavMeshArray: GUESS(low); the names the merged TESObjectCELL_2bcd70 unit uses
@@ -30,6 +31,7 @@
 #include <intrin.h>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSSpinLock.h"
 
 using FormID = std::uint32_t;
 
@@ -282,13 +284,6 @@ public:
     virtual ~TESFullName();
 
     const char* fullName;
-};
-
-class BSSpinLock
-{
-public:
-    volatile std::uint32_t _owningThread;  // volatile: a lock word other threads change
-    volatile std::uint32_t _lockCount;     // volatile: a lock word other threads change
 };
 
 class TESObjectCELL : public TESForm, public TESFullName

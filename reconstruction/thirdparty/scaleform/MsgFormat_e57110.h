@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142050000_2_o2.cpp:309
 // MsgFormat, NextFormatter, Bind, DataSize, MemPool, StackMemPool, Buff, BuffPtr, BuffSize, pHeap, Alloc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MsgFormat::FormatNumber, NumberFormattere57110, NumberFormattere57110::unk00, kBufferSize, block, used: GUESS(low) STANDIN
+// MsgFormat::FormatNumber, NumberFormattere57110, NumberFormattere57110::unk18, kBufferSize, block, used: GUESS(low) STANDIN
 // MsgFormat::unk00, MsgFormat::unk0A: GUESS(low) STANDIN
-// Adapted bodies: Alloc and the allocation operators of NumberFormattere57110 follow the cited source (CC0-1.0).
+// MsgFormat::FormatText, MsgFormat::FormatNode, TextFormatterd70580, NodeFormatterd70510, Formatterd70d40, owner, flag10, text, length: GUESS(low) STANDIN
+// Adapted bodies: Alloc and the allocation operators of Formatterd70d40 follow the cited source (CC0-1.0).
 #pragma once
 
 #include <cstddef>
@@ -45,11 +46,12 @@ static_assert(offsetof(StackMemPool, BuffPtr) == 0x208, "StackMemPool::BuffPtr o
 
 class MsgFormat;
 
-// Writes a number into a message; partial view.
-class NumberFormattere57110
+// Writes one value into a message. The merged StringViewd70580_d70580.h and FreeFunction_d70510.h have its members too, but no operator new.
+class Formatterd70d40
 {
 public:
-    NumberFormattere57110(MsgFormat& a_format, std::int64_t a_value);  // callee at 0xd6ffe0
+    explicit Formatterd70d40(MsgFormat& a_format);
+    virtual ~Formatterd70d40();  // 00
 
     // Takes the memory from the pool of the message.
     static void* operator new(std::size_t a_size, StackMemPool& a_pool) { return a_pool.Alloc(a_size); }
@@ -57,9 +59,44 @@ public:
     // Leaves the memory to the pool.
     static void operator delete(void*, StackMemPool&) {}
 
-    std::uint8_t unk00[0x60];  // 00
+    MsgFormat* owner;   // 08
+    bool       flag10;  // 10
+};
+static_assert(sizeof(Formatterd70d40) == 0x18, "Formatterd70d40 size");
+
+// Writes a number into a message; partial view.
+class NumberFormattere57110 : public Formatterd70d40
+{
+public:
+    NumberFormattere57110(MsgFormat& a_format, std::int64_t a_value);  // callee at 0xd6ffe0
+
+    std::uint8_t unk18[0x48];  // 18
 };
 static_assert(sizeof(NumberFormattere57110) == 0x60, "NumberFormattere57110 size");
+
+// Writes a text into a message.
+class TextFormatterd70580 : public Formatterd70d40
+{
+public:
+    TextFormatterd70580(MsgFormat& a_format, const char* a_text);  // callee at 0xd70580
+
+    const char* text;    // 18
+    std::size_t length;  // 20
+};
+static_assert(offsetof(TextFormatterd70580, text) == 0x18, "TextFormatterd70580::text offset");
+static_assert(sizeof(TextFormatterd70580) == 0x28, "TextFormatterd70580 size");
+
+// Writes the text of a shared text node into a message.
+class NodeFormatterd70510 : public Formatterd70d40
+{
+public:
+    NodeFormatterd70510(MsgFormat& a_format, const std::uintptr_t& a_node);  // callee at 0xd70510
+
+    const char*   text;    // 18
+    std::uint64_t length;  // 20
+};
+static_assert(offsetof(NodeFormatterd70510, text) == 0x18, "NodeFormatterd70510::text offset");
+static_assert(sizeof(NodeFormatterd70510) == 0x28, "NodeFormatterd70510 size");
 
 // Fills the places of a message format with values.
 class MsgFormat
@@ -68,14 +105,20 @@ public:
     // Puts a number into every place that waits for the current argument.
     void FormatNumber(const std::int64_t& a_value);
 
+    // Puts a text into every place that waits for the current argument.
+    void FormatText(const char* const& a_value);
+
+    // Puts the text of a node into every place that waits for the current argument. The low two bits of a_value do not belong to the address.
+    void FormatNode(const std::uintptr_t& a_value);
+
     std::uint8_t unk00[0x9];    // 000
     std::uint8_t DataSize;      // 009, the number of the current argument
     std::uint8_t unk0A[0x1D6];  // 00A
     StackMemPool MemPool;       // 1E0
 
 private:
-    bool NextFormatter();                                             // callee at 0xd72dd0
-    void Bind(NumberFormattere57110* a_formatter, bool a_allocated);  // callee at 0xd70d40
+    bool NextFormatter();                                       // callee at 0xd72dd0
+    void Bind(Formatterd70d40* a_formatter, bool a_allocated);  // callee at 0xd70d40
 };
 static_assert(offsetof(MsgFormat, DataSize) == 0x9, "MsgFormat::DataSize offset");
 static_assert(offsetof(MsgFormat, MemPool) == 0x1E0, "MsgFormat::MemPool offset");

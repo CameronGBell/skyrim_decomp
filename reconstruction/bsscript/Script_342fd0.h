@@ -2,31 +2,24 @@
 // Code origin: original reconstruction from the pinned image listing; the step order follows the sibling body cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscript.cpp:407 (step order only; no name taken from it)
-// Script, TESForm, SCRIPT_HEADER, header, text, data, refObjects, variables, formFlags, formID, SCRIPT_REFERENCED_OBJECT, ScriptVariable, BSSimpleList, BSSimpleList::next, TESForm::IsInitialized, kInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Script, TESForm, SCRIPT_HEADER, header, text, data, refObjects, variables, formFlags, formID, SCRIPT_REFERENCED_OBJECT, ScriptVariable, TESForm::IsInitialized, kInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through bscore/BSSimpleList.h
 // SCRIPT_HEADER::variableCount, SCRIPT_HEADER::refObjectCount, SCRIPT_HEADER::dataSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager: see the shared header it comes from
-// Script::TakeCompiledScript, Script::SetCompiledData, Script::AssignText, Script::ReleaseReferencedObjects, Script::ReleaseVariables, Script::CopyVariableList, Script::CopyReferencedObjectList, TESForm::SetInitialized, FreeScriptBlock, block, origin, sourceList, targetList, owner, byteCount, compiledBytes, newText, marked, value, unk08, unk18, unk0C, unk10, unk50: GUESS(low)
+// Script::TakeCompiledScript, Script::SetCompiledData, Script::AssignText, Script::ReleaseReferencedObjects, Script::ReleaseVariables, Script::CopyVariableList, Script::CopyReferencedObjectList, TESForm::SetInitialized, FreeScriptBlock, block, origin, sourceList, targetList, owner, byteCount, compiledBytes, newText, marked, unk08, unk18, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../bscore/MemoryManager.h"
+#include "../bscore/BSSimpleList.h"
 
 // Returns a block to the process allocator.
 inline void FreeScriptBlock(void* block)
 {
     MemoryManager::Instance().Deallocate(block, false);
 }
-
-// Singly linked list whose head node lives inside the owner.
-template <class T>
-class BSSimpleList
-{
-public:
-    T value;
-    BSSimpleList* next;
-};
 
 struct SCRIPT_REFERENCED_OBJECT;
 struct ScriptVariable;

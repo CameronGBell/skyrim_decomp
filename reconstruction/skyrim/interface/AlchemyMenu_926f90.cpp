@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See GFxValue_9187f0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the entry layout is a declaration from CommonLibSSE-NG; Function926f90 follows skyrim/interface/SmithingMenu_9270f0.cpp of pull request 4603 at b1d25081d4 (same contributor, MIT); names as labelled in the header
 // Adapted bodies: SmithingMenu::Function9270f0, from skyrim/interface/SmithingMenu_9270f0.cpp of pull request 4603 at b1d25081d4 (same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -4,14 +4,16 @@
 // Adapted bodies: TraverseScenegraphObjects, after gamebryo/nimain/NiAVObject_766a90.h and NiAVObject_1517860.cpp; IsKindOf and CastToRigidBody, after NiAVObject_1061220.h. IsKindOf and NiNode::ChildAt resemble the sibling bodies cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166 (similar body: NiNode::GetAt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:13697 (similar body: IsKindOf)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f80000_e_o2.cpp:409 resembles IsKindOf (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTI, BSFixedString, NiPointer, NiTArray, NiObjectNET, NiCollisionObject, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here because the shared declarations/NiAVObject.h keeps the name and the collision object as opaque storage
+// NiRTTI, NiPointer, NiTArray, NiObjectNET, NiCollisionObject, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here because the shared declarations/NiAVObject.h keeps the name and the collision object as opaque storage
 // bhkNiCollisionObject, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, hkpWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // bhkNiCollisionObject::Flag, bhkNiCollisionObject::kReset, name, baseRTTI, _data, _capacity, _freeIdx, sceneObject, flags, body, referencedObject, collisionObject, children, NiRTTI_bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject, AsNode, AsBhkNiCollisionObject, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from declarations/NiObject.h, labelled there
 // hkStringPtr, ctor_1409cb860: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkStringPtr_aa77f0.h, labelled there
 // NameRigidBodyVisitor: STANDIN GUESS(low)
 // kSkipChildren, IsKindOf, CastToRigidBody, CollisionObjectOf, ChildAt, a_index, a_type, a_world, a_object, a_visitor, rtti, collision, rigidBody, node, childCount, visitResult, arrayVtable, unk00, unk14, unk18, unk1A, unk1C, unk20, unk30, unk48, object: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -19,6 +21,7 @@
 
 #include "bshavok/hkStringPtr_aa77f0.h"
 #include "declarations/NiObject.h"
+#include "../../bscore/BSFixedString.h"
 
 class NiRTTI
 {
@@ -29,12 +32,6 @@ public:
 
 // The type record at 0x3337678, whose name string is the class name.
 extern const NiRTTI NiRTTI_bhkRigidBody;
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 
 template <class T>
 class NiPointer
@@ -215,7 +212,7 @@ struct NameRigidBodyVisitor
         if (bhkNiCollisionObject* collision = CollisionObjectOf(a_object)) {
             if (bhkRigidBody* rigidBody = CastToRigidBody(collision->body.object)) {
                 // NOTE: original uses the Havok object without a null check
-                rigidBody->referencedObject->name.ctor_1409cb860(a_object->name._data);
+                rigidBody->referencedObject->name.ctor_1409cb860(a_object->name.value);
             }
         }
         return BSVisitControl::kContinue;

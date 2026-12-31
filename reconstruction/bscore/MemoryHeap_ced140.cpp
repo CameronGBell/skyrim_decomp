@@ -3,14 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xced140 MemoryHeap::sub_140C0F5B0
+// CI hash: 0xced140 ?sub_140C0F5B0@MemoryHeap@@QEAAXPEAUHeapBlock@@@Z
 // Adapted bodies: none
+// a_block, units, index: GUESS(low)
+// MemoryHeap::sub_140C0F5B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #include "MemoryHeap_ced140.h"
 
-// Unlinks a free block from its small free list (or hands large blocks to the slow path) and clears its header flags.
+// Unlinks a free block from its small free list (or hands large blocks to the slow path), clears one flag bit
+// of its size word and counts one free block less. The list index counts sixteen-byte units.
 void MemoryHeap::sub_140C0F5B0(HeapBlock* a_block)
 {
-    const auto pages = ((a_block->memSize & 0x1FFFFFFFFFFFFFFFULL) + 0xFULL) >> 4;
-    const auto index = (pages > 1 ? pages : 1) - 1;
+    const auto units = ((a_block->memSize & 0x1FFFFFFFFFFFFFFFULL) + 0xFULL) >> 4;
+    const auto index = (units > 1 ? units : 1) - 1;
     if (index < 0x20) {
         if (smallFreeLists[index] == a_block) {
             smallFreeLists[index] = a_block->nextFree;

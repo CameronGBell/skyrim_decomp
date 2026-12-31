@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10b0110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 11 forms: all orders of the three declarations, three orders of the computation, two compilers"
+      ],
+      "still_differs": "stack slots of three vectors in the opposite order and a smaller frame; about 34% of the instructions",
+      "suspected_cause": "order of the locals",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

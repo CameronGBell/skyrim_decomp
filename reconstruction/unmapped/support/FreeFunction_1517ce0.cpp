@@ -25,8 +25,8 @@ BSVisitControl FindAlphaThreshold1517ce0(NiAVObject* a_object, ReadAlphaThreshol
             NiNode* node = a_object->AsNode();
             if (node)
             {
-                const std::uint32_t count = node->childrenSize;
-                for (std::uint32_t i = 0; i < count && result != BSVisitControl::kStop; ++i)
+                const std::uint32_t childCount = node->childrenSize;
+                for (std::uint32_t i = 0; i < childCount && result != BSVisitControl::kStop; ++i)
                 {
                     result = FindAlphaThreshold1517ce0(GetChildAt(node, i), a_visit);
                 }

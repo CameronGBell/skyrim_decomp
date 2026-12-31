@@ -5,6 +5,8 @@
 // Clone: GUESS(low); entry 0C of the class's table, where hkbNode.h declares only the destructor
 // unk50: GUESS(low); the array holds elements of 0x70 bytes
 // kCloneNotNeeded, AddReference_aa26b0: GUESS(low); AddReference is the merged unit hkReferencedObject_aa26b0.h, which declares its own hkReferencedObject and cannot be included beside hkbNode.h
+// HandEntry_b27cd0, CopyHands, a_output: GUESS(low)
+// hkbGeneratorOutput: declared and labelled in hkbGeneratorOutput_aeb9c0.h
 #pragma once
 
 #include <cstddef>
@@ -12,6 +14,9 @@
 
 #include "hkArray.h"
 #include "hkbModifier.h"
+
+struct HandEntry_b27cd0;
+struct hkbGeneratorOutput;
 
 class hkbHandIkControlsModifier_b111f0 : public hkbModifier
 {
@@ -23,7 +28,9 @@ public:
 
     void AddReference_aa26b0();  // callee at 0xaa26b0, declared only
 
-    hkArray<void> unk50;  // 50
+    void CopyHands(hkbGeneratorOutput& a_output) const;
+
+    hkArray<HandEntry_b27cd0> unk50;  // 50
 };
 static_assert(offsetof(hkbHandIkControlsModifier_b111f0, unk50) == 0x50, "hkbHandIkControlsModifier_b111f0::unk50 offset");
 static_assert(sizeof(hkbHandIkControlsModifier_b111f0) == 0x60, "the size the function asks for");

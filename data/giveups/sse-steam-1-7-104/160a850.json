@@ -24,6 +24,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/160a850.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 31 forms: five loops, empty test first or last, locals, compares"
+      ],
+      "still_differs": "two coordinates have each other's register, and the loop head is padded; about 21% of the instructions",
+      "suspected_cause": "point helper",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10b40b0 BhkTransformShape::Function10b40b0
 // Adapted bodies: the compared body, from its twin 0x10ad280 (reconstruction/bshavok/BhkConvexTransformShape_10ad280.cpp, same change)
+// CI hash: 0x10b40b0 ?Function10b40b0@BhkTransformShape@@QEAAXXZ
 #include "BhkTransformShape_10b40b0.h"
 
 // Adds a reference to the wrapper of the child shape, when there is one.

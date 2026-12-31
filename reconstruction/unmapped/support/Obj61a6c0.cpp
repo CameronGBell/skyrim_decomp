@@ -1,10 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0x61a6c0 Obj61a6c0::Function61a6c0
-// CI hash: 0x61a6c0 ?Function61a6c0@Obj61a6c0@@QEAAXXZ
+// 0x61a6c0 Obj61a6c0::DoNothing
+// CI hash: 0x61a6c0 ?DoNothing@Obj61a6c0@@QEAAXXZ
 // Adapted bodies: none.
+// The refreshed inventory identifies a complete no-op entry.
+// No known caller or virtual slot establishes its signature. The member form is provisional.
 #include "Obj61a6c0.h"
-void Obj61a6c0::Function61a6c0()
+
+// Leaves the object unchanged.
+void Obj61a6c0::DoNothing()
 {
 }

@@ -1,10 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry, EnchantmentEntry, CreateEffectFunctor, BSTEventSink, TESFurnitureEvent: EXE_RTTI STANDIN; only the members the compared code uses are named; the two menus are declared again because skyrim/interface/CraftingSubMenu_917de0.h gives them no virtual functions and no members after the selections, and its movie class clashes with the one that the callback arguments need
+// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry, EnchantmentEntry, CreateEffectFunctor, TESFurnitureEvent: EXE_RTTI STANDIN; only the members the compared code uses are named; the two menus are declared again because skyrim/interface/CraftingSubMenu_917de0.h gives them no virtual functions and no members after the selections, and its movie class clashes with the one that the callback arguments need
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // CraftingSubMenu::Unk_02, CraftingSubMenu::Unk_03, HasItemPreview, ProcessUserEvent, CraftingSubMenu::Unk_06, SetItemCardInfo, Accept, a_cbReg, a_control, a_itemCard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // view, furniture, itemCard, craftingMenu, selected, enabled, craftItemPreview, createEffectFunctor, sliderEnchantmentIndex, sliderMaxMagnitude, highlightIndex, currentCategory, enabledFilters, enchantmentCost, chargeAmount, exiting, sliderShown, hasHighlightedEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Selections, BSTSmartPointer, Category, Category::Disenchant, Category::SoulGem, Category::Item, Category::Enchantment, FilterFlag, FilterFlag::EffectArmor, CategoryListEntry::filterFlag, Selections::effects, Selections::numEnchantmentsAllowed, CreateEffectFunctor::createdEnchantment, CraftingSubMenu::unk030, BSTSmartPointer::_ptr, EnchantmentItem, TESFurniture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Selections, Category, Category::Disenchant, Category::SoulGem, Category::Item, Category::Enchantment, FilterFlag, FilterFlag::EffectArmor, CategoryListEntry::filterFlag, Selections::effects, Selections::numEnchantmentsAllowed, CreateEffectFunctor::createdEnchantment, CraftingSubMenu::unk030, EnchantmentItem, TESFurniture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_194880.h
 // EnchantConstructMenu::UpdateInterface, Inventory3DManager, Inventory3DManager::LoadInventoryItem, Inventory3DManager::UnloadInventoryItem, enableUserInput, unk161: CRASHLOGGER_PDB(59818@2026.10.24); the manager is declared again because the merged headers that have its members lack the two functions
 // ItemCard, ItemCard::obj: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged unmapped/support/ItemCard_948740.h keeps its script value private and of another type
 // InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,6 +15,7 @@
 // CraftingSubMenu::unk050, EnchantConstructMenu::unk100, Selections::unk00, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, Inventory3DManager::unk000, EnchantConstructMenu::unk21F, CategoryListEntry::unk12: GUESS(low)
 // g_inventory3DManager, g_string19739bc, g_string1973e78, g_string1973e88, g_string1973e98, g_string1973af0: GUESS(low)
 // BSTArray, BSIntrusiveRefCounted, FxDelegateArgs, FxDelegateHandler, GFxMovieView, CallbackProcessor, GFxValue: from bscore/BSTArray.h, bscore/BSIntrusiveRefCounted.h, skyrim/interface/FxResponseArgs_94bb30.h, skyrim/interface/IMenu.h and skyrim/interface/GFxValue_9a8880.h, labelled there
+// BSTSmartPointer::_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_194880.h
 #pragma once
 
 #include <cstddef>
@@ -22,6 +25,8 @@
 #include "../../bscore/BSTArray.h"
 #include "GFxValue_9a8880.h"
 #include "FxResponseArgs_94bb30.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
 
 class BSFixedString;
 class EnchantmentItem;
@@ -34,23 +39,6 @@ extern const char g_string1973e78[];  // external: 0x1973e78
 extern const char g_string1973e88[];  // external: 0x1973e88
 extern const char g_string1973e98[];  // external: 0x1973e98
 extern const char g_string1973af0[];  // external: 0x1973af0
-
-// Receives one kind of event; only its size matters here.
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// Holds a reference to a shared object; the counting is left out because the compared code only looks at the object.
-// Declared again: the merged bscore/BSTSmartPointer.h has a reference count class of its own, and this header takes the one of bscore/BSIntrusiveRefCounted.h.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* _ptr;  // 00
-};
 
 // The card that describes an item; only its script object is declared.
 class ItemCard

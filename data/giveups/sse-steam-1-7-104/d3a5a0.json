@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3a5a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms; a counted holder created after the search gained most"
+      ],
+      "still_differs": "how registers are saved at the start, and the register of a flag; about 33% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 67.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

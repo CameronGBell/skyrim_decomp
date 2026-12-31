@@ -4,6 +4,7 @@
 // hkpRagdollConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, setupStabilization, ragdollMotors, angFriction, twistLimit, coneLimit, planesLimit, ballSocket: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the block of this class as the community header has it
 // setConeLimitStabilization: CRASHLOGGER_PDB(59818@2026.10.24); its name for the same function of hkpRagdollLimitsData
+// SetInBodySpace, a_pivotA, a_pivotB, a_planeAxisA, a_planeAxisB, a_twistAxisA, a_twistAxisB: GUESS(low)
 // RuntimeOffset, kMotorsInitialized, kPreviousTargetAngles, a_enable: GUESS(low)
 #pragma once
 
@@ -40,6 +41,9 @@ public:
     hkpRagdollConstraintData();
     ~hkpRagdollConstraintData() override;
 
+    // Sets both frames from a pivot, a plane axis and a twist axis, each given in the space of its body; the motors aim at the second frame.
+    void SetInBodySpace(const hkVector4& a_pivotA, const hkVector4& a_pivotB, const hkVector4& a_planeAxisA, const hkVector4& a_planeAxisB,
+        const hkVector4& a_twistAxisA, const hkVector4& a_twistAxisB);  // compared: 0xb652d0
     void setConeLimitStabilization(bool a_enable);  // callee at 0xb65550
 
     Atoms atoms;  // 20

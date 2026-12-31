@@ -3,11 +3,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0x158cd50 Function158cd50
+// CI hash: 0x158cd50 ?Function158cd50@@YAII@Z
 // Adapted bodies: none.
 
 #include "FreeFunction_158cd50.h"
 
-// Returns the byte width for a compact type enum code, or zero for unsupported values.
+// Guess: returns the byte width for a compact type enum code, or zero for unsupported values.
 std::uint32_t Function158cd50(std::uint32_t a_type)
 {
     switch (a_type) {

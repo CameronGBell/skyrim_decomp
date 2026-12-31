@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10e7e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "explicit instantiations for allocation, move and destruction",
+        "the exception settings that the project has"
+      ],
+      "still_differs": "the code agrees; the last cleanup ends at another place",
+      "suspected_cause": "not known",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

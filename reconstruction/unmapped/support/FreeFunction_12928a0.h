@@ -1,36 +1,34 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function12928a0, Callback_12928a0, table_12928a0, result_12928a0, storage_12928a0, active_12928a0, g_actions_12928a0, Session_12928a0, state_12928a0, attach_12928a0, submit_12928a0, enabled_12928a0, ready_12928a0, finish_12928a0: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and sibling sources through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Function12928a0, Function1295990, Function1295800, Function1295360, Wait_12b2be0, ResultCallback12928a0, kNotReady, a_file, a_text, a_target, a_callback, a_requestId, a_result, result, file: GUESS(low)
+// BSPlatform::BNetResult: EXE_RTTI; from the type of the std::function in the image
+// BSPlatform::BSBNETFile::MarketplaceDownload: declared and labelled in the included header
+// Adapted bodies: none.
 #pragma once
 
-struct Callback_12928a0
+#include <functional>
+
+#include "bssystem/MarketplaceDownload_1293b10.h"
+
+namespace BSPlatform
 {
-    const void* table_12928a0;
-    int* result_12928a0;
-    unsigned char storage_12928a0[40];
-    Callback_12928a0* active_12928a0;
+    enum BNetResult : int;
+}
 
-    explicit Callback_12928a0(int* result);
-};
+// What the caller is told: the result, the number of the request and a text.
+using ResultCallback12928a0 = std::function<void(BSPlatform::BNetResult, std::uint64_t, const char*)>;
 
-extern const void* const g_actions_12928a0[];
+bool Function1295990(const char* a_text);  // callee at 0x1295990; guess: whether a download can start
+bool Function1295800(const char* a_text);  // callee at 0x1295800; guess: whether the text describes a file
 
-struct Session_12928a0
-{
-    unsigned long long state_12928a0[22];
-    Session_12928a0();
-    ~Session_12928a0();
-    void attach_12928a0(void*);
-    void* submit_12928a0(void*, const Callback_12928a0&);
-};
+// Waits until the request with this number is finished, as in the merged Account_12a3ca0.h.
+std::int32_t Wait_12b2be0(std::uint64_t a_requestId);  // callee at 0x12b2be0
 
-inline Callback_12928a0::Callback_12928a0(int* result)
-    : table_12928a0(g_actions_12928a0), result_12928a0(result), active_12928a0(this)
-{}
+// Starts the download of a_file and returns the number of the request.
+std::uint64_t Function1295360(BSPlatform::BSBNETFile::MarketplaceDownload& a_file, const char* a_target, ResultCallback12928a0 a_callback);  // callee at 0x1295360
 
-bool enabled_12928a0(void*);
-bool ready_12928a0(void*);
-void finish_12928a0(void*);
+// The result when nothing was sent; the name of the enumerator is not known.
+constexpr BSPlatform::BNetResult kNotReady = static_cast<BSPlatform::BNetResult>(29);
 
-int Function12928a0(void* source, void* request);  // compared: 0x12928a0
+BSPlatform::BNetResult Function12928a0(const char* a_text, const char* a_target);  // compared: 0x12928a0

@@ -1,21 +1,39 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// cleanup1572b20, Vector1572b20, x, y, z, Request1572b20, table, start, end, lower, upper, g_table1572b20, g_context1572b20, submit1572b20, Function1572b20, receiver, first, second: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSOrientedBoxConstructor: EXE_RTTI
+// BSShapeConstructor, NiPoint3: declared and labelled in the included headers
+// start, end, unk20, unk24, g_zeroPoint331c458, BuildShape1572fd0, CreateOrientedBox1572b20, a_target, a_start, a_end, a_unk20, a_unk24, a_constructor, a_origin, a_arg3, a_arg4, box: GUESS(low)
+// Adapted bodies: none.
 #pragma once
 
-struct Vector1572b20 {
-    float x, y, z;
-};
-extern "C" void cleanup1572b20(void*);
-struct Request1572b20 {
-    const void* table;
-    Vector1572b20 start, end;
-    float lower, upper;
-    inline ~Request1572b20() { cleanup1572b20(this); }
-};
-extern "C" const char g_table1572b20[];
-extern "C" char g_context1572b20[];
-void submit1572b20(void*, Request1572b20*, void*, void*, void*);
+#include <cstddef>
 
-void Function1572b20(void* receiver, const Vector1572b20* start, const Vector1572b20* end, float lower, float upper, void* first, void* second);
+#include "BSBoxConstructor_1572990.h"
+
+// Describes a box that need not be parallel to the axes; the two points and two numbers give its place.
+class BSOrientedBoxConstructor : public BSShapeConstructor
+{
+public:
+    // Keeps the values as they are.
+    BSOrientedBoxConstructor(const NiPoint3& a_start, const NiPoint3& a_end, float a_unk20, float a_unk24) :
+        start{ a_start.x, a_start.y, a_start.z },
+        end{ a_end.x, a_end.y, a_end.z },
+        unk20(a_unk20),
+        unk24(a_unk24)
+    {
+    }
+
+    NiPoint3 start;  // 08
+    NiPoint3 end;    // 14
+    float    unk20;  // 20
+    float    unk24;  // 24
+};
+static_assert(offsetof(BSOrientedBoxConstructor, unk20) == 0x20, "BSOrientedBoxConstructor::unk20 offset");
+
+extern const NiPoint3 g_zeroPoint331c458;
+
+void BuildShape1572fd0(void* a_target, BSShapeConstructor* a_constructor, const NiPoint3& a_origin, void* a_arg3, void* a_arg4);  // callee at 0x1572fd0
+
+void CreateOrientedBox1572b20(void* a_target, const NiPoint3& a_start, const NiPoint3& a_end, float a_unk20, float a_unk24, void* a_arg3,
+    void* a_arg4);  // compared: 0x1572b20

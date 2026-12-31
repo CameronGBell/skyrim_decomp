@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See SmithingMenu_9270f0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the compared body repeats its twin 0x911cb0 in skyrim/interface/ContainerMenu_911cb0.cpp, whose header declares the script and input types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

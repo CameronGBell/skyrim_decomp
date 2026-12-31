@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ShouldRespondToActorCollision@Actor@@QEAA_NPEAXPEAPEAV1@@Z": {
+      "rva": 7033904,
+      "size": 198
+    },
+    "?g_singleton31df408_6b5430@@3PEAUSingleton31df408_6b5430@@EA": {
+      "rva": 52294664,
+      "size": null
+    },
+    "?IsRunning@Actor@@QEBA_NXZ": {
+      "rva": 6767264,
+      "size": null
+    },
+    "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z": {
+      "rva": 7214384,
+      "size": null
+    },
+    "?IsMoving@Actor@@QEBA_NXZ": {
+      "rva": 7008160,
+      "size": null
+    },
+    "?Function702520@AIProcess@@QEAAXXZ": {
+      "rva": 7349536,
+      "size": null
+    },
+    "?IsGhost@Actor@@QEBA_NXZ": {
+      "rva": 6772400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ShouldRespondToActorCollision@Actor@@QEAA_NPEAXPEAPEAV1@@Z",
+        "rva": "0x6b5430",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_singleton31df408_6b5430@@3PEAUSingleton31df408_6b5430@@EA",
+        "rva": "0x31df408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsRunning@Actor@@QEBA_NXZ",
+        "rva": "0x6742a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z",
+        "rva": "0x6e1530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsMoving@Actor@@QEBA_NXZ",
+        "rva": "0x6aefa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function702520@AIProcess@@QEAAXXZ",
+        "rva": "0x702520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsGhost@Actor@@QEBA_NXZ",
+        "rva": "0x6756b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

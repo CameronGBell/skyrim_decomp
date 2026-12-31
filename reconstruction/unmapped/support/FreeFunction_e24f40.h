@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functione24f40, Block_e24f40, Record_e24f40, words, prefix, first, field28, field2c, field30, flag34, field38, field3c, field40, field44, field48, field4c, field50, field54, field58, field5c, field60, field64, field68, field6c, field70, field74, field78, field7c, field80, flag84: GUESS(low)
+// Functione24f40, Block_e24f40, Record_e24f40, vecA, vecB, prefix, first, field28, field2c, field30, flag34, field38, field3c, field40, field44, field48, field4c, field50, field54, field58, field5c, field60, field64, field68, field6c, field70, field74, field78, field7c, field80, flag84: GUESS(low)
 #pragma once
 
 struct Block_e24f40
 {
-    unsigned words[8];
+    float vecA[4];
+    float vecB[4];
 };
 
 struct Record_e24f40

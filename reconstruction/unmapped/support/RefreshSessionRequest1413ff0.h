@@ -2,21 +2,21 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // RefreshSessionRequest1413ff0: GUESS(low); named after the path that it requests
-// ResponseHolder, response, release, JsonServiceRequest, AddQuotedName, unk23040, unk23041, BeginJsonObject, AddJsonText, EndJsonObject: GUESS(low) STANDIN
-// ServiceRequest, Response13b0ab0, Unk_03: GUESS(low) STANDIN; as labelled in the included headers
+// ResponseHolder, JsonServiceRequest, AddQuotedName, unk23040, unk23041, BeginJsonObject, AddJsonText, EndJsonObject: GUESS(low) STANDIN
+// ServiceRequest, Response13b0ab0, Unk_03, Unk_04: GUESS(low) STANDIN; as labelled in the included headers
 // Text_1b11110, Text_1b06fb0, kPathPrefixId, a_prefixId: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "Callback.h"
 #include "ServiceRequest_13b0ab0.h"
 
-// Owns the response that a request fills in.
-struct ResponseHolder
+// Owns the callback whose response a request fills in.
+struct ResponseHolder : bnet::UniquePtr<bnet::BaseCallback>
 {
-    Response13b0ab0* response;  // 00
-    void (*release)(void*);     // 08
+    using bnet::UniquePtr<bnet::BaseCallback>::UniquePtr;
 };
 
 // A request that sends a JSON text and fills in a response.
@@ -30,6 +30,7 @@ public:
     JsonServiceRequest(const char* a_path, bool a_unk23041, ResponseHolder& a_response, std::int32_t a_prefixId);  // 0x145a330
     ~JsonServiceRequest() override;  // 00
     void Unk_03() override;          // 03, 0x145a7b0
+    void Unk_04() override;          // 04, 0x13b0ca0
 
     // Adds the name in quotes to a list of up to ten. guess: the values of these are kept out of logs.
     void AddQuotedName(const char* a_name);  // 0x13d4330

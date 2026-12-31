@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x160b6e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 9 forms: a switch over the kind, sizes in locals, the corner of the rectangle through a helper"
+      ],
+      "still_differs": "the place where the last element is loaded; about 1% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

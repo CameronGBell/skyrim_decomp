@@ -1,11 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESFaction, TESFullName, TESReactionForm, AITimeStamp, BGSSaveGameBuffer, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members the compared code does not read are held as plain storage of their size
-// TESFaction::SaveGame, a_buf, TESFaction::ChangeFlags, kFactionFlags, kFactionCrimeCounts, TESFaction::crimeGoldMap, TESFaction::data, TESFaction::pad05C, TESFaction::crimeData, TESFaction::vendorData, TESFaction::rankData, TESFaction::majorCrime, TESFaction::minorCrime, TESFaction::resistArrestTimeStamp, TESFaction::pcEnemyFlagTimeStamp, AITimeStamp::timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SaveGame is slot 0xE, the layout follows RE/T/TESFaction.h as in the merged unit skyrim_shared/forms/TESFaction_3b5150.h
+// TESFaction::SaveGame, a_buf, TESFaction::ChangeFlags, kFactionFlags, kFactionCrimeCounts, TESFaction::crimeGoldMap, TESFaction::data, TESFaction::unk05C, TESFaction::crimeData, TESFaction::vendorData, TESFaction::rankData, TESFaction::majorCrime, TESFaction::minorCrime, TESFaction::resistArrestTimeStamp, TESFaction::pcEnemyFlagTimeStamp, AITimeStamp::timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SaveGame is slot 0xE, the layout follows RE/T/TESFaction.h as in the merged unit skyrim_shared/forms/TESFaction_3b5150.h
 // TESFaction::SaveGame (the function at this address): CRASHLOGGER_PDB(59818@2026.10.24)
-// TESReactionForm::reactions, TESReactionForm::groupFormType, TESReactionForm::pad19, BGSSaveGameBuffer::buffer, BGSSaveGameBuffer::bufferPosition, BGSSaveFormBuffer::form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESReactionForm::reactions, TESReactionForm::groupFormType, TESReactionForm::unk19, BGSSaveGameBuffer::buffer, BGSSaveGameBuffer::bufferPosition, BGSSaveFormBuffer::form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer::SaveDataEndian, a_data, a_size, a_elemSize, a_flags: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit gamebryo/nianimation/AnimationStreamSaveGame_7d9600.h
 // TESReactionForm::sub_14019E840: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/forms/TESReactionForm_1f0510.h types its parameter as a local stream view of the save buffer; here it takes the save buffer that is passed
 // SaveTimeOne_736f90, a_value: GUESS(low); the name the matched unit leaves/BGSSaveGameBufferSave_02.cpp gives the function at this address, which saves a time stamp
@@ -76,7 +77,7 @@ public:
 
     void*        reactions[2];   // 08
     std::uint8_t groupFormType;  // 18
-    std::uint8_t pad19[7];       // 19
+    std::uint8_t unk19[7];       // 19
 };
 
 class TESFaction : public TESForm, public TESFullName, public TESReactionForm
@@ -98,7 +99,7 @@ public:
 
     void*         crimeGoldMap;           // 050
     std::uint32_t data;                   // 058
-    std::uint32_t pad05C;                 // 05C
+    std::uint32_t unk05C;                 // 05C
     std::uint8_t  crimeData[0x48];        // 060
     std::uint8_t  vendorData[0x38];       // 0A8
     void*         rankData[2];            // 0E0

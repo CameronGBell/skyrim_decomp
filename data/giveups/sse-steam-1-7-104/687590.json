@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x687590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried loop and explicit matrix transpose, held nodes with separate lookup results, angle wrapping inline or by helper and two recipes."
+      ],
+      "still_differs": "Explicit transpose assignment matches the vector shuffles. Frame slots, lookup call order and one floating reload still differ.",
+      "suspected_cause": "The temporary used for the transpose and the expression that reduces pitch affect these differences.",
+      "best_similarity": 87.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

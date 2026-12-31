@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 map names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 map names; the executable's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; the array positions follow skyrim_shared/forms/BGSListForm_3202f0.h; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSTArrayIterator, BSTArrayWithPositions::Begin and BSTArrayWithPositions::End, from the merged unit skyrim_shared/forms/BGSListForm_3202f0.h (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::AlchemyMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry, ItemChangeEntry, EnchantmentEntry: EXE_RTTI STANDIN; only the members the compared code uses are declared; the bases of the sub menu are left out; declared again because the merged headers name no member of the sub menu

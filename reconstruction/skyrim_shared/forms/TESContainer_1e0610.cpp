@@ -25,7 +25,7 @@ ContainerObject* TESContainer::AddObject(CONTAINER_OBJECT_FILE* a_fileEntry)
         if (!pContainerObjectsA[i].object) {
             pContainerObjectsA[i].object = entry;
             inserted = true;
-            i = uiNumContainerObjects;
+            i = uiNumContainerObjects;  // ends the search
         }
     }
     if (!inserted) {

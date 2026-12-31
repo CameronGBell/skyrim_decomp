@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function9222d0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@_N@Z": {
+      "rva": 9577168,
+      "size": 789
+    },
+    "?g_method1_9222d0@@3QBDB": {
+      "rva": 26689792,
+      "size": null
+    },
+    "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z": {
+      "rva": 13590880,
+      "size": null
+    },
+    "?g_method2_9222d0@@3QBDB": {
+      "rva": 26689808,
+      "size": null
+    },
+    "?Function920fd0@AlchemyMenu@CraftingSubMenus@@QEAAXXZ": {
+      "rva": 9572304,
+      "size": null
+    },
+    "?SelectIngredient_9254b0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@I@Z": {
+      "rva": 9589936,
+      "size": null
+    },
+    "?g_method3_9222d0@@3QBDB": {
+      "rva": 26689832,
+      "size": null
+    },
+    "?UpdateCraftingState_9278f0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@@Z": {
+      "rva": 9599216,
+      "size": null
+    },
+    "?g_method4_9222d0@@3QBDB": {
+      "rva": 26688696,
+      "size": null
+    },
+    "?UpdateIngredientList_918ac0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@AEBV?$BSTArray@UMenuIngredientEntry@AlchemyMenu@CraftingSubMenus@@VBSTArrayHeapAllocator@@@@_N@Z": {
+      "rva": 9538240,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9222d0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@_N@Z",
+        "rva": "0x9222d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_method1_9222d0@@3QBDB",
+        "rva": "0x1974100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "rva": "0xcf6160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_method2_9222d0@@3QBDB",
+        "rva": "0x1974110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function920fd0@AlchemyMenu@CraftingSubMenus@@QEAAXXZ",
+        "rva": "0x920fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SelectIngredient_9254b0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@I@Z",
+        "rva": "0x9254b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_method3_9222d0@@3QBDB",
+        "rva": "0x1974128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCraftingState_9278f0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@@Z",
+        "rva": "0x9278f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_method4_9222d0@@3QBDB",
+        "rva": "0x1973cb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateIngredientList_918ac0@@YAXPEAVAlchemyMenu@CraftingSubMenus@@AEBV?$BSTArray@UMenuIngredientEntry@AlchemyMenu@CraftingSubMenus@@VBSTArrayHeapAllocator@@@@_N@Z",
+        "rva": "0x918ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

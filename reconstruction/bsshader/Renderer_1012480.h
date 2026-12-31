@@ -10,18 +10,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IDXGISwapChain_100a4c0.h"
+
 struct D3D11_RENDER_TARGET_VIEW_DESC;
 struct D3D11_SHADER_RESOURCE_VIEW_DESC;
 struct ID3D11RenderTargetView;
 struct ID3D11ShaderResourceView;
-
-struct D3D11Guid
-{
-    std::uint32_t data1;
-    std::uint16_t data2;
-    std::uint16_t data3;
-    std::uint8_t  data4[8];
-};
 
 struct D3D11_TEXTURE2D_DESC
 {
@@ -56,20 +50,6 @@ struct ID3D11Resource
 struct ID3D11Texture2D : ID3D11Resource
 {
     virtual void GetDesc(D3D11_TEXTURE2D_DESC* a_desc) = 0;  // 10
-};
-
-struct IDXGISwapChain
-{
-    virtual void UnknownSlot0() = 0;
-    virtual void UnknownSlot1() = 0;
-    virtual void UnknownSlot2() = 0;
-    virtual void UnknownSlot3() = 0;
-    virtual void UnknownSlot4() = 0;
-    virtual void UnknownSlot5() = 0;
-    virtual void UnknownSlot6() = 0;
-    virtual void UnknownSlot7() = 0;
-    virtual void UnknownSlot8() = 0;
-    virtual long GetBuffer(std::uint32_t a_buffer, const D3D11Guid& a_riid, void** a_surface) = 0;  // 09
 };
 
 struct ID3D11Device

@@ -1,5 +1,13 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through a merged header; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through a merged header; names of the public Fallout 4 sibling f4_decomp, through a merged header; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing). The resemblance to the Fallout 4 sibling was identified by the origin check.
 // Code origin: written from the pinned image listing; the table walk follows the merged header bsscript/SkyrimVM_9e5540.h, the counted pointer skyrim/ai/combat/CombatGroup_81f390.h and the list insertion bscore/BSSimpleList_2409f0.h, as the Adapted bodies line says.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, the iterator and the shim from reconstruction/bsscript/SkyrimVM_9e5540.h; BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount and the NiPointer constructors, destructor and accessors from reconstruction/skyrim/ai/combat/CombatGroup_81f390.h, which follow CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); BSSimpleList::AddHead from reconstruction/bscore/BSSimpleList_2409f0.h, adapted there from fo4-private@1b765c70 src/BSCore/BSSimpleList.h:112 (author-permission)
 // CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, the part its walks receive. Declared again because the merged views of this set have entries of plain pointers (skyrim_shared/world/ForEachReferenceFunc_1abd40.h, skyrim_shared/world/TESObjectCELL_2c4f50.h) or of an unnamed object that is not a TESObjectREFR (unmapped/support/TESObjectCELL_2db8a0.h, unmapped/support/TESObjectCELL_2dbec0.h); the merged unmapped/support/FreeFunction_2d00d0.h calls the walk at 0x2cf840 through a placeholder without a result
@@ -16,6 +24,9 @@
 // DoorTeleportData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, OBJ_REFR::unk08, g_door31df298: GUESS(low); virtual slots whose names are unknown here, members without a known use, and a door object that the door walk leaves out
 // BSTArray, push_back, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the callee at 0x2d3d80 is declared; declared again because no merged header declares that callee
+// TESObjectREFR::GetVisibleDistant, TESObjectREFR::InitFromLeveledItemBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as labelled in the merged skyrim_shared/refs/TESObjectREFR_180a90.h
+// TESObjectREFR::ResetInventory, a_leveledOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/GameFunctions_364b00.h
+// TESObjectREFR::Function2e3c90, TESObjectREFR::Function2f3830, TESObjectREFR::Function2ee6d0, TESObjectREFR::Slot71 to TESObjectREFR::Slot89: GUESS(low); the first two as in the merged skyrim_shared/actors/Actor_676210.h
 // TESObjectREFR::Function17fcd0, TESObjectREFR::GetNiNode, a_arg1, a_arg2: GUESS(low); two callees, at 0x17fcd0 and 0x2ebce0
 // LoadedReferenceCollector, LinkedDoorCollector, RemovableReferenceFilter, RemovableReferenceCollector, list, removed, accepted, result, filter, pending, a_ref, a_accepted: GUESS(low) STANDIN; the visitors have no names in any source
 // BSSimpleList, m_item, m_pkNext, AddHead, a_item: STANDIN SIBLING(fo4-private@1b765c70, author-permission); declared again because the merged bscore/BSSimpleList_2409f0.h, whose AddHead this one follows without the node factory, allocates through C functions, and the exception data of 0x2ceac0 and 0x2cf380 shows that the allocation may throw
@@ -196,10 +207,23 @@ public:
     virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C();
     virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F();
     virtual NiAVObject* Get3D2() const;  // 70
+    virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74();
+    virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78();
+    virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();
+    virtual void Slot7D(); virtual void Slot7E(); virtual void Slot7F(); virtual void Slot80();
+    virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84();
+    virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88();
+    virtual void Slot89();
+    virtual void ResetInventory(bool a_leveledOnly);  // 8A
 
     bool              IsPersistent() const;                             // callee at 0x2e4ac0
     DoorTeleportData* GetTeleportData();                                // callee at 0x301090
     NiAVObject*       GetNiNode();                                      // callee at 0x2ebce0
+    bool              GetVisibleDistant() const;                        // callee at 0x2e49c0
+    void              InitFromLeveledItemBase();                        // callee at 0x301750
+    bool              Function2e3c90() const;                           // callee at 0x2e3c90; guess: whether an actor starts out dead
+    bool              Function2f3830() const;                           // callee at 0x2f3830; guess: whether it comes back after a reset
+    void              Function2ee6d0();                                 // callee at 0x2ee6d0
     void              Function17fcd0(std::uint32_t a_arg1, bool a_arg2);  // callee at 0x17fcd0
 
     std::uint8_t unk30[0x10];  // 30

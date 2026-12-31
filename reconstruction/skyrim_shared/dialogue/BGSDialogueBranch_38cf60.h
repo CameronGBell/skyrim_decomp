@@ -2,24 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSDialogueBranch, TESTopic, TESQuest: EXE_RTTI
-// BaseFormComponent, TESForm, InitializeData, startingTopic, type, TESTopic::ownerBranch, TESTopic::ownerQuest, flags, ClearData, ClearDataComponent, CopyComponent, InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, InitializeData, startingTopic, type, TESTopic::ownerBranch, TESTopic::ownerQuest, flags, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // BGSDialogueBranch::~BGSDialogueBranch: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::DropBranch3dad50, TESTopic::SetBranch3efd70, unk00, unk08, unk10, unk18, unk28, unk24, unk3C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class BGSDialogueBranch;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                // 00
-    virtual void InitializeDataComponent() = 0;  // 01
-    virtual void ClearDataComponent() = 0;       // 02
-    virtual void CopyComponent(BaseFormComponent* a_dest);  // 03
-};
 
 class TESForm : public BaseFormComponent
 {

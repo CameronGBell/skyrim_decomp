@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2c52d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed the file loop over the form file array with a duplicate per file",
+        "made the IO manager pause a helper that returns whether it paused",
+        "cleared the result flag on a failed seek or load",
+        "changed declaration order and made the flag const",
+        "tried a signed index and a pause class"
+      ],
+      "still_differs": "The result flag and the file count swap two saved registers. This shifts the unwind codes and the compare fails on unwind info, while the align has the right size.",
+      "suspected_cause": "A register allocation tie that no tried spelling moved.",
+      "best_similarity": 89.27,
+      "similarity_basis": "aligned matching bytes of the best compare 391/438 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2c52d0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 forms: order of the locals, a count helper, inverted flags, other loops"
+      ],
+      "still_differs": "other registers hold the counters; about 8% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a conditional update, a success continue, logical AND, and different scopes for the result."
+      ],
+      "still_differs": "The file count and success flag occupy the opposite pair of saved registers.",
+      "suspected_cause": "Logical AND restored the desired register allocation but introduced another test and a write on success. A conditional update removes the extra test and restores the register mismatch.",
+      "best_similarity": 89.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; the list of the included List6b7650.h and bscore/BSTArray_3aa130.h, which draw on sibling game code, run-time type information and community headers; the pointer of the included Reference6b7650.h, from community headers; the memory context of the included bscore/AutoMemContext.h, from sibling source and FO4 symbol names; the spin lock of the included gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, from community headers).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing; 0xbd50a0 adds no code: the merged unit already compiles it.
 // 0x788650 ProcessLists_788650::Function788650
-// Adapted bodies: Add and ConstructItems in List6b7650.h, from repository unit 0x27e540
+// Adapted bodies: Add and ConstructItems in List6b7650.h, from repository unit 0x27e540. 0xbd50a0 is AddUnique of the list that the function of 0x788650 appends to, the body in the merged unmapped/support/List6b7650.h, unchanged.
 // CI hash: 0x788650 ?Function788650@ProcessLists_788650@@QEAAXAEBV?$Reference6b7650@VCountedObject@@@@@Z
+// 0xbd50a0 List6b7650<Reference6b7650<CountedObject>,BSTArrayHeapAllocator>::AddUnique
+// CI hash: 0xbd50a0 ?AddUnique@?$List6b7650@V?$Reference6b7650@VCountedObject@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$Reference6b7650@VCountedObject@@@@@Z
 #include "ProcessLists_788650.h"
 
 // Puts a_object into the queue unless it is there already, under the lock and with the memory context of the queue.

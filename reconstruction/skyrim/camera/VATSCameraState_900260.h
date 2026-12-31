@@ -3,17 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // VATSCameraState, VATSCameraState::GetTranslation, VATSTranslation: SYMBOLS(tesv-2013-map)
 // VATSCameraState::pad00: GUESS(low)
-// NiPoint3: GUESS(low); three floats, x y z
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class VATSCameraState
 {

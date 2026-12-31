@@ -1,9 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, CrashLogger PDB names, RTTI).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, Character, AIProcess, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function6a57e0, Actor::Function6a5540, Unk6a5540, Unk6a5540::Function78fd60, AIProcess::Function6f41d0, unk00: STANDIN GUESS(low)
+// Character, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character::Function6a57e0, Function78fd60, AIProcess::Function6f41d0: STANDIN GUESS(low)
+// ActorMover: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here under the name used in skyrim_shared/actors/Actor_6d32c0.h
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::GetActorMover: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,7 +18,7 @@
 
 class Character;
 
-class Unk6a5540
+class ActorMover
 {
 public:
     void Function78fd60(void* a_arg1, void* a_arg2, void* a_arg3, float a_arg4, void* a_arg5);
@@ -24,14 +30,6 @@ public:
     void Function6f41d0(Character* a_actor, void** a_arg);
 };
 
-class Actor
-{
-public:
-    Unk6a5540* Function6a5540();
-
-    std::uint8_t unk00[0xF8];  // 00
-    AIProcess* currentProcess;  // F8
-};
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
 
 class Character : public Actor

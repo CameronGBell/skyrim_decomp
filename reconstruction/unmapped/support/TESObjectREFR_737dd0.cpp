@@ -7,10 +7,10 @@
 
 #include "TESObjectREFR_737dd0.h"
 
-// Removes this object reference from the global singly linked list, freeing the unlinked node if needed.
-void TESObjectREFR::RemoveFromGlobalList()
+// Removes the supplied object reference from the global singly linked list, freeing the unlinked node if needed.
+void TESObjectREFR::RemoveFromGlobalList(TESObjectREFR* reference)
 {
-    if (!this) {
+    if (!reference) {
         return;
     }
 
@@ -23,7 +23,7 @@ void TESObjectREFR::RemoveFromGlobalList()
     RefListNode_737dd0* prev = &g_refList_737dd0.head;
 
     do {
-        if (cur->item == this) {
+        if (cur->item == reference) {
             break;
         }
         prev = cur;

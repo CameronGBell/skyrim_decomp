@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1555260 Function1555260
+// CI hash: 0x1555260 ?Function1555260@@YAXPEBUOwner_1555260@@I@Z
 // Adapted bodies: none
 #include "FreeFunction_1555260.h"
 

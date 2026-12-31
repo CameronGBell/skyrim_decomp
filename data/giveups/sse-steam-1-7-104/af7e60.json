@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaf7e60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the flag class, loop forms, helpers"
+      ],
+      "still_differs": "one address is kept over the function",
+      "suspected_cause": "the accessor of the flag",
+      "best_similarity": 52.07,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

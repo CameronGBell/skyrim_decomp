@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc30a50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms: the merged local buffer, own buffer classes, plain allocation, three settings"
+      ],
+      "still_differs": "the rounded block size is computed once, not twice, and a zero register is not reused; about 16% of the instructions",
+      "suspected_cause": "form of the local buffer",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

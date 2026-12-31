@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe9aea0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form of the lookup in a paged table"
+      ],
+      "still_differs": "the two floats of an entry are copied as one value; about 70% of the instructions",
+      "suspected_cause": "the entry holds a pair",
+      "best_similarity": 30.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

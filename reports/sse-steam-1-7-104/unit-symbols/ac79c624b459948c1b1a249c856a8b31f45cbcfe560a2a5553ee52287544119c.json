@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?calcStraightJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@0MAEBUWidthsType@123@@Z": {
+      "rva": 15240256,
+      "size": 572
+    },
+    "?addVertex@StrokerAA@Render@Scaleform@@QEAAIMMI@Z": {
+      "rva": 15236080,
+      "size": null
+    },
+    "?addTriangle@StrokerAA@Render@Scaleform@@QEAAXIII@Z": {
+      "rva": 15235968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?calcStraightJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@0MAEBUWidthsType@123@@Z",
+        "rva": "0xe88c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addVertex@StrokerAA@Render@Scaleform@@QEAAIMMI@Z",
+        "rva": "0xe87bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addTriangle@StrokerAA@Render@Scaleform@@QEAAXIII@Z",
+        "rva": "0xe87b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

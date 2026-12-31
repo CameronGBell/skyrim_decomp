@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/373c5b441fa143af3988b1d66b9c1cee74b8b05cfd93e66acdc566478df21b99.json",
+  "versions": [
+    {
+      "sha256": "373c5b441fa143af3988b1d66b9c1cee74b8b05cfd93e66acdc566478df21b99",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?MoveDown@?$BSTBinaryHeap@V?$BSTSmartPointer@VScriptWantsUpdate@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@UScriptUpdateCompare@SkyrimVM@@VBSTArrayHeapAllocator@@@@IEAAII@Z"
+      ]
+    }
+  ]
+}

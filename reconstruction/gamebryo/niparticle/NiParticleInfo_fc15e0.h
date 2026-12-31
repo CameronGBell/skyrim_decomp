@@ -2,18 +2,13 @@
 // Code origin: original reconstruction using cited declarations and stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiParticleInfo, IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // velocity, age, lifeSpan, lastUpdate, generation, code: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class NiParticleInfo

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e9130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "used the shared array find and remove",
+        "used an int child index with minus one",
+        "tried an unsigned less than test against the no index value",
+        "tried a greater or equal zero test"
+      ],
+      "still_differs": "The zero and minus one constants swap saved registers, and both found checks use a different compare form. The size is equal but the compare fails on missing unwind coverage from the prologue saves.",
+      "suspected_cause": "A register allocation swap plus a compare form whose natural source is unknown.",
+      "best_similarity": 72.39,
+      "similarity_basis": "aligned matching bytes of the best compare 367/507 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2e9130.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Unsigned missing-index checks, explicit parent array removal and a separate erase helper."
+      ],
+      "still_differs": "The child search changes registers and the cell count occupies a dedicated address register.",
+      "suspected_cause": "Member addressing in array removal and register allocation for linked scene objects.",
+      "best_similarity": 53.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

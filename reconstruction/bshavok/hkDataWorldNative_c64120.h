@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataWorldNative, hkDataObjectNative: EXE_RTTI STANDIN; only what these functions need is declared
-// NativeVariant, object, type, world, CopyVariant, GetContents, unk10, contents: GUESS(low); offsets and sizes are from the listing
+// NativeVariant, object, type, world, CopyVariant, GetContents, contents: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkDataWorldNative (hkDataWorld)
+// classNameRegistry, vtableClassRegistry, unk20, GetClassNameRegistry, GetVtableClassRegistry: GUESS(low); registry roles follow hkDataWorldNative_c63f80.h
 #pragma once
 
 #include <cstddef>
@@ -46,8 +47,14 @@ class hkDataWorldNative : public hkReferencedObject
 public:
     virtual hkDataObject GetContents() const;
 
-    std::uint8_t  unk10[0x28];  // 10
-    NativeVariant contents;     // 38
+    // The registries used to resolve a native object's class.
+    const hkReferencedObject* GetClassNameRegistry() const { return classNameRegistry; }
+    const hkReferencedObject* GetVtableClassRegistry() const { return vtableClassRegistry; }
+
+    hkReferencedObject* classNameRegistry;    // 10
+    hkReferencedObject* vtableClassRegistry;  // 18
+    std::uint8_t        unk20[0x18];          // 20
+    NativeVariant       contents;             // 38
 };
 
 // A view on an object that already exists.

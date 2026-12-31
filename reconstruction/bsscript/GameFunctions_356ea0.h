@@ -6,11 +6,12 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESObjectREFR, Actor, ExtraDataList, AIProcess, NiPoint3, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor derives from TESObjectREFR (RE/A/Actor.h); only the members the compared code uses are declared
-// TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::unk88, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 with location at 0x14, extraList at 0x70, unk88 at 0x88 (RE/T/TESObjectREFR.h), currentProcess at 0xF8 in this build layout (RE/A/Actor.h)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// TESObjectREFR, Actor, ExtraDataList, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor derives from TESObjectREFR (RE/A/Actor.h); only the members the compared code uses are declared
+// TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::unk88, OBJ_REFR::location, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 with location at 0x14, extraList at 0x70, unk88 at 0x88 (RE/T/TESObjectREFR.h), currentProcess at 0xF8 in this build layout (RE/A/Actor.h)
 // TESObjectREFR::AddChange, a_changeFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0A of TESForm (RE/T/TESForm.h)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot09: GUESS(low); virtual slots whose names are unknown
-// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
 // ObjectRefHandle, ObjectRefHandle::handle, g_invalidHandle219e55c: STANDIN GUESS(low); a reference handle after the CommonLibSSE-NG alias of that name, the handle value and the shared empty handle, spelled as in the merged unit bsscript/GameFunctions_356ff0.h, with a copy constructor so that it is passed and returned through memory as the compared calls do
 // ObjectRefHandle::ObjectRefHandle, a_other: GUESS(low)
 // TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/GameFunctions_3678f0.h (callee at 0x2f60c0)
@@ -24,11 +25,11 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-class TESBoundObject;
 
 extern const std::uint32_t g_invalidHandle219e55c;
 
@@ -44,21 +45,8 @@ public:
     std::uint32_t handle;  // 00
 };
 
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(offsetof(OBJ_REFR, location) == 0x14, "OBJ_REFR::location offset");
 
 class ExtraDataList

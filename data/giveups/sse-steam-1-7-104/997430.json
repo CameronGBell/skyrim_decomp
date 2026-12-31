@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x997430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about eight forms of the closest point on a polyline; the square root as an intrinsic gained most"
+      ],
+      "still_differs": "registers and the first round of the loop; about 73% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 27.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

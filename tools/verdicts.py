@@ -42,7 +42,8 @@ KINDS = {
         'Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats.'),
     'refused_rules': (
         'The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment '
-        'contents, R41 a loop that null-tests its own iterator) and was refused before any compare.',
+        'contents, R41 a loop that null-tests its own iterator, R42 renamed-decompiler placeholder locals) and was '
+        'refused before any compare.',
         'counts only if the rule was in docs/code-rules.md at the PR\'s base; none for a newer rule',
         'Fix the line the finding names and push.'),
     'review_rejected': (
@@ -50,15 +51,19 @@ KINDS = {
         'none',
         'Read the notes under the function, fix the ground they name and push.'),
     'debt': (
-        'The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment.',
+        'The function already failed to match before this PR; it does not block, is not recorded and is not named in '
+        'the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, '
+        'named by the PR or not, and the comment lists it.',
         'none',
-        'Nothing is asked of this PR.'),
+        'Nothing is asked of this PR, unless the comment lists the function as holding it.'),
     'held': (
         'The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged.',
         'none',
         'Read the message above the table, fix what it names and push.'),
 }
-RULE_REFUSAL = re.compile(r'\b(R3[89]|R4[01])\b')
+# Intentionally limited to R38-R42 (not R1/R2/R4/R13/R17/R18) so legacy advisory rows in docs/code-rules.md
+# cannot assign strikes to in-flight PRs when newly enforced at intake.
+RULE_REFUSAL = re.compile(r'\b(R3[89]|R4[012])\b')
 RULE_ROW = re.compile(r'^\|\s*(R\d+)\s*\|', re.M)
 # Categories (pr_bot.host_category and the Mac host's own) that mean no byte comparison happened.
 NOTHING_COMPARED = frozenset({'unbound', 'include', 'compile'})
@@ -66,8 +71,11 @@ MARKERS = ('<!-- verdicts:start -->', '<!-- verdicts:end -->')
 
 
 def rules_in(lines):
-    """The R38-R41 codes a list of finding lines names, sorted."""
-    return sorted({m.group(1) for line in lines for m in RULE_REFUSAL.finditer(line)})
+    """The R38-R42 codes a list of finding lines names, sorted.
+    Excludes `R39 decompiler-name` (newly promoted from advisory) so in-flight PRs whose base
+    already had an R39 row are not assigned strikes for it."""
+    return sorted({m.group(1) for line in lines if 'R39 decompiler-name' not in line
+                   for m in RULE_REFUSAL.finditer(line)})
 
 
 def rules_in_force(text):
@@ -114,7 +122,7 @@ def classify(decision, rva):
             # `host-include`: the host's own include check refused a toolchain header.
             # `layout`: the CI hash job could not compare the relocation shape and host 2 matched; ours (#2778).
             return 'needs_review'
-        if category == 'layout-or-source' and host_category(decision, rva, 'host2') in (None, 'host-include'):
+        if category in ('layout-or-source', 'not-in-run') and host_category(decision, rva, 'host2') in (None, 'host-include'):
             # Neither host compared it and found a difference: no byte difference is shown yet.
             return 'needs_review'
         return 'mismatch'
@@ -154,7 +162,7 @@ def table_lines(decision):
 
 
 def lint_verdict_lines(rules, base_rules):
-    """The sentence a PR held for an R38-R41 refusal ends with; [] when no rule refused it."""
+    """The sentence a PR held for an R38-R42 refusal ends with; [] when no rule refused it."""
     if not rules:
         return []
     counts = refusal_counts(rules, base_rules)

@@ -23,6 +23,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "GASStringManager_cf4dd0.h"
 
 // An interned script string with its own reference count.
 class GASStringNode
@@ -44,16 +45,6 @@ public:
 };
 static_assert(offsetof(GASStringNode, refCount) == 0x10, "refCount offset");
 
-class GASStringManager
-{
-public:
-    // Presumably interns a string of known length (a guess from the call shape).
-    GASStringNode* CreateConstStringNode(const char* a_text, std::size_t a_length, std::uint32_t a_flags);
-
-    // Interns a null-terminated string.
-    GASStringNode* CreateStringNode(const char* a_text);
-};
-
 // A counted handle to an interned string.
 class GASString
 {
@@ -69,15 +60,6 @@ public:
     ~GASString() { node->Release(); }
 
     GASStringNode* node;  // 00
-};
-
-// The reference-counted head of the global context.
-class GRefCountBaseNTS
-{
-public:
-    virtual ~GRefCountBaseNTS();  // 00
-
-    std::int32_t refCount;  // 08
 };
 
 // The table of built-in names, followed by the string manager.
@@ -139,15 +121,6 @@ public:
     void*         __proto__;  // 10
 };
 static_assert(sizeof(GASObjectInterface) == 0x18, "GASObjectInterface size");
-
-// The part of a display character that comes before its object part.
-class GFxCharacter
-{
-public:
-    virtual ~GFxCharacter();  // 00
-
-    std::uint8_t unk08[0x90];  // 08
-};
 
 // A display character; its object part sits at 0x98.
 class GFxASCharacter : public GFxCharacter, public GASObjectInterface

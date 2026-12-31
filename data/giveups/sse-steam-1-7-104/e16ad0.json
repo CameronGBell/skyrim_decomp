@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe16ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a default size and vector intrinsics for the scale"
+      ],
+      "still_differs": "the buffer pointer is read once; about 74% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 26.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

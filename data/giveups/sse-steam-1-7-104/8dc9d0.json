@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8dc9d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the request built as an aggregate and member by member",
+        "early returns",
+        "the table specialization that main has"
+      ],
+      "still_differs": "how the queue is filled and who cleans up",
+      "suspected_cause": "not known",
+      "best_similarity": 69.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf581b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "byte instead of 32 bit priority parameter",
+        "about 14 spellings of the priority select",
+        "interpolator and blend read into locals before the null test",
+        "getters for priority, blend and interpolator",
+        "indexed access without an item reference"
+      ],
+      "still_differs": "The vtable load of the blend interpolator is hoisted above the priority compare.",
+      "suspected_cause": "Instruction scheduling that no source spelling tried has changed.",
+      "best_similarity": 96.35,
+      "similarity_basis": "similar bytes of the best align 422/438",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/f581b0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point; the priority choice as a ternary, a local and a member helper; pointers in locals"
+      ],
+      "still_differs": "the vtable is loaded earlier in the original",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 10.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the project draft with promoted priority, local weight, split dispatch, a blend reference and 113 private variants."
+      ],
+      "still_differs": "Register selection and virtual call placement still differ.",
+      "suspected_cause": "Priority promotion and the point at which the fallback weight is read may affect scheduling.",
+      "best_similarity": 91.32,
+      "similarity_basis": "400 of 438 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the fast floating point recipe"
+      ],
+      "still_differs": "The load of a vtable stands too early.",
+      "suspected_cause": "Scheduling of the vtable load; the object may be reached in another way.",
+      "best_similarity": 96.9,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "other types of the priority"
+      ],
+      "still_differs": "the table is loaded before the comparison instead of after it",
+      "suspected_cause": "the accessor of the priority",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

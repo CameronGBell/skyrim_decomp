@@ -3,26 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructor of TESRegionDataLandscape (unmapped/support/TESRegionDataLandscape_250a90.h of this repository)
 // TESRegionDataLandscape, TESRegionData: EXE_RTTI
-// TESRegionDataLandscape, TESRegionData, TESTexture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
+// TESRegionDataLandscape, TESRegionData, TESTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // TESRegionData::DataHeader, TESRegionData::dataHeader, flags, unk09, priority, unk0B, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataLandscape::icon, TESTexture::textureName, TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, BSFixedString::operator=, a_size, a_other, a_text, text, entry, newIcon, fileName, kFormContext: GUESS(low)
+// TESRegionDataLandscape::TESRegionDataLandscape, TESRegionData::TESRegionData, TESTexture::TESTexture, a_size, a_other, entry, newIcon, fileName, kFormContext: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_c_f4.cpp:113 resembles TESTexture::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_text);  // compared callee: 0xeb1120
-
-    const char* text;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class TESTexture

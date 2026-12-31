@@ -11,6 +11,8 @@
 
 #include "FormTable1f8e80.h"
 
+class WorldTable;
+
 // What is kept for one file.
 class FileForms : public Heap1f8e80
 {
@@ -24,7 +26,7 @@ public:
 
     FormTable1f8e80<std::uint32_t, void*> forms;  // 00
     void*                                 unk30;  // 30
-    void*                                 unk38;  // 38
+    WorldTable*                           unk38;  // 38
     std::uint32_t                         unk40;  // 40
 };
 static_assert(sizeof(FileForms) == 0x48, "FileForms size");

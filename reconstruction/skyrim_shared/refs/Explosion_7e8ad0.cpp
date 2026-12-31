@@ -11,7 +11,7 @@ namespace
     // Returns a null handle when a_ref has no active handle bits, or creates one via CreateRefHandle.
     inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_ref)
     {
-        if (a_ref != nullptr && (a_ref->handleRefCount & 0x3FFU) == 0) {
+        if (a_ref != nullptr && (a_ref->refCount & 0x3FFU) == 0) {
             return kNullHandle;
         }
         ObjectRefHandle handle;

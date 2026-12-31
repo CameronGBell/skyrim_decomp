@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ea050.cpp:159 resembles Iterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ea050.cpp:160 resembles Iterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
 // Entry_cf1200, Group_cf1200, Self_cf1200, Iterator, Functioncf1200, unk00, val08, b0C, flag0D, unk0E, data00, unk08, count10, unk14, ptr, Begin, End, groups60: GUESS(low)
 #pragma once
 

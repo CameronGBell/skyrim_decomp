@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba6a70 hkpFirstPersonGun::hkpFirstPersonGun
 // CI hash: 0xba6a70 ??0hkpFirstPersonGun@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpFirstPersonGun_ba6a70.h"
 
 // Sets a new object to its starting values.

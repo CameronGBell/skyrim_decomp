@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "BSFaceGenKeyframeMultiple_431c90.h"
 
+// Returns true when the other keyframe differs in kind, size or any value.
 bool BSFaceGenKeyframeMultiple::Function431c90(BSFaceGenKeyframeMultiple* a_other)
 {
     if (!a_other) {
@@ -21,9 +22,7 @@ bool BSFaceGenKeyframeMultiple::Function431c90(BSFaceGenKeyframeMultiple* a_othe
         return true;
     }
     for (std::uint32_t i = 0; i < count; ++i) {
-        float a_otherValue = i < a_other->count ? a_other->values[i] : 0.0f;
-        float a_value = i < count ? values[i] : 0.0f;
-        if (a_otherValue != a_value) {
+        if (a_other->GetValue(i) != GetValue(i)) {
             return true;
         }
     }

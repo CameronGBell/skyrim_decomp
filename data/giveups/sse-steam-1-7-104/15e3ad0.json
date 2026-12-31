@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e3ad0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "Typed std::vector of argument pointers with size check, reference-counted object slot, and atomic increment before dispatch",
+        "Passing an empty tag struct by value (fresh, reused, and forwarded from parameter) for the unused first argument of both callees",
+        "Member-function this-pointer formulations and separate local variables for every forwarded argument",
+        "Private diagnosis only: uninitialized local pointer for the unused first argument still emits an extra setup instruction",
+        "Old draft only matched by synthesizing a fake token from the truncated vector pointer and reference count return value (forbidden invented data flow)"
+      ],
+      "still_differs": "Target never initializes the first argument slot before either callee (0x1274b0 and 0x1279d0), leaving stale caller register values; clean typed source emits one extra load for that parameter (123 bytes vs 118).",
+      "suspected_cause": "Likely cross-translation-unit or link-time dead-parameter elimination in the original build where both callees ignore their first parameter, matching the same pattern seen in merged neighbor 0x15e3ac0.",
+      "best_similarity": 67.47,
+      "similarity_basis": "aligned matching bytes against pinned binary",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/15e3ad0.cpp"
+      }
+    }
+  ]
+}

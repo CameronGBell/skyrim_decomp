@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23bd30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two hand searches inlined into the body",
+        "local for the list item with a ternary for the found value",
+        "next read before item in the empty node test"
+      ],
+      "still_differs": "The target computes the left hand flag before the second search and selects the count without branches; the candidate sinks the count and adds branches.",
+      "suspected_cause": "Branch and value placement by the compiler differs from our source shape.",
+      "best_similarity": 88.86,
+      "similarity_basis": "similar bytes of the best align 375/422",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/23bd30.cpp"
+      }
+    }
+  ]
+}

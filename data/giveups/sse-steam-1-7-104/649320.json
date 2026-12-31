@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x649320",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 230 forms: array classes, accessors, a helper for the percent, entries by reference, two index widths"
+      ],
+      "still_differs": "base and index stand in the other order in the first three reads of an entry; about 2% of the instructions",
+      "suspected_cause": "form of the element access",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

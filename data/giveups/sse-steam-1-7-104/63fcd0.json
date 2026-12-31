@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x63fcd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the body of its neighbour 0x63fa50; 24 orders of the declarations; several forms of the insertion"
+      ],
+      "still_differs": "two stack slots and two registers are swapped, and the inlined insertion into the table is laid out another way; about 14% of the instructions",
+      "suspected_cause": "the form of the table insertion",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -17,6 +17,7 @@ bool bhkCollisionBox_10c9ae0::MoveToWorld(bhkWorld* a_world)
 
     if (!disabled) {
         const bool moved = bhkWorldObject::MoveToWorld(a_world);
+        // Apply the debug color only after the phantom has entered the world.
         if (moved) {
             hkReferencedObject* const phantom = referencedObject;
             SetColor_10824a0(phantom, hkColor::rgbFromChars(kRed, kGreen, kBlue, kAlpha));

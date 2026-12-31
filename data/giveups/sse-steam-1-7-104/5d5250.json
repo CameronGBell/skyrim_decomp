@@ -22,6 +22,25 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/5d5250/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "free function with a switch on the reported kind and outer default break",
+        "kind switch moved into an inline helper that stores the code number through a reference",
+        "local spell-type variable with the chosen code assigned by a conditional expression",
+        "conditional expression condition reversed"
+      ],
+      "still_differs": "the draft is ten bytes shorter; it lacks the register copy of the spell type, the extra prefix bytes it needs and the first comparison of the chosen code number",
+      "suspected_cause": "the source shape that keeps the reported spell type and chosen code number in separate registers before the final switch",
+      "best_similarity": 73.1,
+      "similarity_basis": "aligned matching bytes over the task compares",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

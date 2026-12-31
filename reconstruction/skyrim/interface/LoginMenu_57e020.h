@@ -3,7 +3,7 @@
 // Adapted bodies: loginMenu::loginMenu, loginMenu::KeepMovie, loginMenu::operator new, loginMenu::operator delete and loginMenu::Create, after the members of ModManagerMenu in skyrim/interface/ModManagerMenu_5b7f70.h and .cpp of pull request 4577 at 5a0fb00bf7 (same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LoginMenu, LoginMenu::loginMenu: EXE_RTTI STANDIN; the merged unmapped/support/FurnitureCameraState_57b830.h has the destructor of this class under another class name and without its bases
-// loginMenu::loginMenu, loginMenu::Create, loginMenu::KeepMovie, unk40: GUESS(low)
+// loginMenu::loginMenu, loginMenu::Create, loginMenu::KeepMovie, unk40, LoginMenu::Function57c860: GUESS(low)
 // loginMenu::Function57e180: GUESS(low); the merged unmapped/support/MainMenu_57e180.h has this function as a member of MainMenu, after CrashLogger, but here it is called on the login menu
 // GFxMovieView, GFxMovieView::Release, UIMessageQueue, UI_MESSAGE_TYPE, kHide, IUIMessageData, InterfaceStrings, a_menuName, a_type, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -19,86 +19,7 @@
 #include "bscore/BSFixedString.h"
 #include "skyrim/interface/IMenu_929240.h"
 #include "thirdparty/scaleform/GArrayDataBase_e5f480.h"
-
-// The movie of a menu; the slots before Release are listed by number only. Declared again: the merged views do not
-// place Release at slot 0x45 or come with menu bases of their own, and the view in LevelUpMenu_94a920.h has one other call
-// and no virtual functions.
-class GFxMovieView
-{
-public:
-    virtual ~GFxMovieView();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
-    virtual void Slot3C();
-    virtual void Slot3D();
-    virtual void Slot3E();
-    virtual void Slot3F();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Release();  // 45
-
-    void AddRef();  // callee at 0xcf31e0
-};
+#include "GFxMovieView_57c860.h"
 
 // The names of the menus. Declared again: no merged view names this one. CommonLibSSE-NG has the marketplace menu at 1A0;
 // that this build has the login menu there is a guess from its use here.
@@ -138,6 +59,9 @@ constexpr std::uint32_t kMenuMemoryContext = 0x46;
 class LoginMenu
 {
 public:
+    // Lets go of everything the menu keeps between its functions.
+    static void Function57c860();  // compared: 0x57c860
+
     // The menu with the login dialog.
     class loginMenu : public IMenu, public GFxFunctionHandler
     {

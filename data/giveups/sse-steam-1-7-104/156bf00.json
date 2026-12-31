@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156bf00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "28 source forms in a local checker"
+      ],
+      "still_differs": "the register that holds a text length",
+      "suspected_cause": "unknown",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Clamped the end index, handled the remaining-length sentinel and varied the copy length expression. Tested 113 variants."
+      ],
+      "still_differs": "Register selection still differs for the copy length.",
+      "suspected_cause": "The original may have computed the end and length in different helper scopes.",
+      "best_similarity": 94.04,
+      "similarity_basis": "284 of 302 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

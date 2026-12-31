@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import claims  # noqa: E402
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 BUILD = 'sse-steam-1-7-104'
 PR_AT = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
@@ -104,7 +105,8 @@ class ClaimFirstTests(unittest.TestCase):
 class BotGateTests(unittest.TestCase):
     """Bot.claim_first_problems on a stub: the PR is read through the API, the claim issues one by one."""
 
-    def gate(self, number, body, issues, author='alice', maintainers=(), functions=None, timelines=None, title=None):
+    def gate(self, number, body, issues, author='alice', maintainers=(), functions=None, timelines=None, title=None,
+             github_issues=None):
         import json
         import types
         import pr_bot
@@ -124,7 +126,7 @@ class BotGateTests(unittest.TestCase):
             return dict(issues[n])
         root = Path(__file__).resolve().parents[1]
         bot = types.SimpleNamespace(gh_json=gh_json, maintainers=set(maintainers), tree=root, root=root,
-                                    progress_inventory=lambda _t: {'functions': []})
+                                    progress_inventory=lambda _t: {'functions': []}, github_issues=github_issues)
         build = json.loads((root / 'builds/target.json').read_text())['build_id']
         body = body.replace('BUILD', build)
         pr_raw['body'] = body
@@ -150,6 +152,39 @@ class BotGateTests(unittest.TestCase):
         found = self.gate(claims.CLAIM_FIRST_FROM_PR, 'Claim: #5', {5: issue(5, age_min=1, build=self.build())},
                           title='Reconstruct 0x1000')
         self.assertIn('claim must be at least', found[0])
+
+    def closed_claim_gate(self, rivals=(), timeline=(), error=None):
+        """The gate for a PR whose linked claim has closed, with `rivals` as the open claim issues."""
+        import pr_bot
+
+        class Issues(claims.GitHub):
+            def __init__(self):
+                pass
+
+            def api(self, path):
+                if error:
+                    raise error
+                return list(timeline) if '/timeline?' in path else list(rivals)
+
+        linked = dict(issue(5, build=self.build()), state='closed', closed_at=(PR_AT + timedelta(hours=1)).isoformat())
+        return self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, {5: linked}, github_issues=Issues)
+
+    def rival(self, age, login='bob'):
+        at = (datetime.now(timezone.utc) - age).isoformat()
+        return dict(issue(9, login=login, build=self.build()), updated_at=at)
+
+    def test_closed_claim_is_held_only_by_another_authors_live_claim(self):
+        self.assertEqual(self.closed_claim_gate(), [])
+        self.assertIn('claimed it since', self.closed_claim_gate([self.rival(timedelta(hours=1))])[0])
+        self.assertEqual(self.closed_claim_gate([self.rival(timedelta(hours=40))]), [])
+        self.assertEqual(self.closed_claim_gate([self.rival(timedelta(hours=1), login='alice')]), [])
+        takeover = [dict(event='commented', body='<!-- skyrim-claim-takeover-v1 0x1000-0x1001 -->')]
+        self.assertEqual(self.closed_claim_gate([self.rival(timedelta(hours=1))], timeline=takeover), [])
+
+    def test_a_failed_claim_listing_is_a_gh_failure_not_a_bot_bug(self):
+        import pr_bot
+        with self.assertRaises(pr_bot.GhFailure):
+            self.closed_claim_gate(error=RuntimeError('gh: HTTP 502'))
 
     def test_taken_over_range_is_not_covered(self):
         takeover = [dict(event='commented', created_at=PR_AT.isoformat(), updated_at=PR_AT.isoformat(),

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources fnv_decomp and f3_decomp, cited for a resemblance only; the executable's run-time type information; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources fnv_decomp and f3_decomp, cited for a resemblance only; the executable's run-time type information; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing). See TESForm_1e3350.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the tables follow skyrim_shared/forms/TESForm_1e3350.h, the callback of TESFile::RemoveFirst follows unmapped/support/ListNode1d1240.cpp.
 // Adapted bodies: the removal step in TESFile::RemoveFirst from unmapped/support/ListNode1d1240.cpp (ListNode1d1240::RemoveAll, CC0-1.0), with the sibling sources that unit cites
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62

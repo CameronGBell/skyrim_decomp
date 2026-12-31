@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b167f624969b7e3f73c7c10504a2b7c71b0f25b6130077fb8dadb9c9ee43f572.json",
+  "versions": [
+    {
+      "sha256": "b167f624969b7e3f73c7c10504a2b7c71b0f25b6130077fb8dadb9c9ee43f572",
+      "base": null,
+      "added": [
+        "__real@42000000",
+        "?ComputeWidth@Actor@@QEAAMXZ",
+        "?GetScale@TESObjectREFR@@QEBAMXZ"
+      ]
+    }
+  ]
+}

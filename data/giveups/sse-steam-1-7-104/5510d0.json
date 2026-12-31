@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5510d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with plain virtual calls"
+      ],
+      "still_differs": "the class of an object is tested by its table address and a body is inlined; about 61% of the instructions",
+      "suspected_cause": "looks like profile-guided code",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

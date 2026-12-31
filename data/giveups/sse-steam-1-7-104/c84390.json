@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc84390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft for two capsules, as a member that does not use its object, with the point sets in an inner scope"
+      ],
+      "still_differs": "the vector registers of the point transform, and a frame larger by 16 bytes; about 21% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scopes and orders of the arrays, one shared transform, a helper for both bodies"
+      ],
+      "still_differs": "the second transform uses the next vector values",
+      "suspected_cause": "the transform method of the original",
+      "best_similarity": 65.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

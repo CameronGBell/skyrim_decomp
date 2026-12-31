@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4529b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Package comparison wrapper with a local unsigned output and direct return."
+      ],
+      "still_differs": "The compiler reserves a call frame instead of using the argument home area in a tail call.",
+      "suspected_cause": "The address of the local escapes through the output reference.",
+      "best_similarity": 0.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

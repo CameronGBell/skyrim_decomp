@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling decompilation).
+// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 and Fallout New Vegas sibling decompilations).
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_f_f4.cpp:99
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,6 +9,10 @@
 // BGSCameraPath::~BGSCameraPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::ClearData, TESCondition::Clear, NiFormArray, GetFormAt, RemoveAt, Compact: CRASHLOGGER_PDB(59818@2026.10.24)
 // ShotList, RemoveAll, item, next, g_updateCameraPathLinks, RemoveChildPath317590, IsClearingData1c2280, GetRoots3182f0, FindForm24aea0, count, unk08, unk14, TestBit, kInitializedBit, kNotFound, TESDataHandler, CameraPathManager, g_dataHandler219ded8, g_cameraPaths31df558, a_child, a_form, a_index, a_flags, a_bit: GUESS(low)
+// BGSCameraPath::GetCameraPathToPlay, apActionRef, apTargetRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in BGSCameraPathManager_318300.h
+// TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR, BGSCameraPath::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSCameraPath::GetChild, unk39: GUESS(low)
 // parentPath, prevPath, childPaths: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // In the Fallout 4 source parentPath is pParentPath, prevPath is pPrevPath, childPaths is pChildPaths.
 #pragma once
@@ -45,11 +49,14 @@ public:
 };
 static_assert(offsetof(NiFormArray, count) == 0x14, "count offset");
 
+class TESObjectREFR;
+
 class TESCondition
 {
 public:
     ~TESCondition();  // callee at 0x4a6810
     void Clear();     // callee at 0x4a6d90
+    bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;  // external: 0x4a6e20
 
     void* head;  // 00
 };
@@ -89,16 +96,26 @@ public:
 
     ~BGSCameraPath() override;
 
+    // Return the child path at this index, if the list and path exist.
+    BGSCameraPath* GetChild(std::uint32_t a_index)
+    {
+        return childPaths ? dynamic_cast<BGSCameraPath*>(childPaths->GetFormAt(a_index)) : nullptr;
+    }
+
+    BGSCameraPath* GetCameraPathToPlay(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef);  // compared: 0x317050
     void ClearData();
     void RemoveChildPath317590(BGSCameraPath* a_child);
 
     TESCondition   conditions;  // 20
     ShotList       shots;       // 28
-    std::uint8_t   unk38[0x8];  // 38
+    std::uint8_t   data;        // 38
+    std::uint8_t   unk39[0x7];  // 39
     NiFormArray*   childPaths;  // 40
     BGSCameraPath* parentPath;  // 48
     BGSCameraPath* prevPath;    // 50
 };
+static_assert(offsetof(BGSCameraPath, data) == 0x38, "BGSCameraPath::data offset");
+static_assert(sizeof(BGSCameraPath) == 0x58, "BGSCameraPath size");
 static_assert(offsetof(BGSCameraPath, childPaths) == 0x40, "childPaths offset");
 static_assert(offsetof(BGSCameraPath, prevPath) == 0x50, "prevPath offset");
 

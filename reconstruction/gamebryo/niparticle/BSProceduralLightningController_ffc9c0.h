@@ -2,31 +2,15 @@
 // Code origin: original; target observations and community declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSProceduralLightningController, SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStream, SaveLinkID, NiInterpController, NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot00, SavePointRecordA, SavePointRecordB, unk00, unk48, interpolators, unk0E4, link, unk104, unk150, unk158, unk160: GUESS(low)
+// SaveLinkID, NiInterpController, NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// unk00, unk48, interpolators, link, unk150, unk158, unk160: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiStream_f06bd0.h"
 
 class NiObject;
-
-class NiStream
-{
-public:
-    virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot0A() = 0;
-    virtual void Slot0B() = 0;
-    virtual void SaveLinkID(const NiObject*) = 0;
-};
 
 class NiInterpController
 {

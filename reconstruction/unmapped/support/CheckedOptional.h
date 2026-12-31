@@ -25,6 +25,9 @@ template <class T>
 class CheckedOptionalBase
 {
 public:
+    // Starts without a value.
+    CheckedOptionalBase() : hasData(false) {}
+
     // Destroys the value if there is one.
     ~CheckedOptionalBase()
     {
@@ -85,6 +88,8 @@ template <class T>
 class CheckedOptional : public CheckedOptionalBase<T>
 {
 public:
+    CheckedOptional() {}
+
     // The base class destroys the value.
     ~CheckedOptional() {}
 };

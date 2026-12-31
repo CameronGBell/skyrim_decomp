@@ -11,7 +11,8 @@
 unsigned BSWin32KeyboardDevice::RemapNumpadKey(unsigned scanCode)
 {
     unsigned character = 0;
-    if (GetKeyState(0x90) == 1) {
+    constexpr int kNumLockKey = 0x90;
+    if (GetKeyState(kNumLockKey) == 1) {
         switch (scanCode) {
         case 0x52: character = '0'; break;
         case 0x4F: character = '1'; break;
@@ -24,7 +25,7 @@ unsigned BSWin32KeyboardDevice::RemapNumpadKey(unsigned scanCode)
         case 0x48: character = '8'; break;
         case 0x49: character = '9'; break;
         case 0x53: character = '.'; break;
-        case 0xB5: character = '/'; break;
+        case 0xB5: character = 0x2F; break;  // the slash
         }
     }
     return character;

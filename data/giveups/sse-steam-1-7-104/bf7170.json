@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf7170",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Direct lane selection with an unconditional final case, switch returns, an exhaustive enum and in-place shuffles."
+      ],
+      "still_differs": "The branch layout and prologue differ after removing the unreachable lane test.",
+      "suspected_cause": "How the vector component is chosen and broadcast remains uncertain.",
+      "best_similarity": 66.67,
+      "similarity_basis": "140 of 210 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 
 // Keeps the values.
 Owner55a790::Owner55a790(std::uint32_t a_kind, const Vector55a790& a_position, float a_value, const Matrix55a790& a_rotation) :
-    unk00(a_position),
+    unk00{ a_position.unk00, a_position.unk04, a_position.unk08 },
     unk0C(a_kind),
     unk10(a_value),
     unk14(a_rotation)

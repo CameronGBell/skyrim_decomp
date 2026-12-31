@@ -6,19 +6,20 @@
 // Adapted bodies: none
 #include "FreeFunction_227d10.h"
 
-// Calls the reference's virtual slot 0x32 for every object that has a live handle.
+// Calls virtual slot 0x32 (GetFormEditorID in the shared TESForm header) on every object that
+// has a live handle; the result is not used.
 void Function227d10()
 {
     BSReadLockGuard guard(g_handleSlotsLock);
     for (std::uint32_t i = 0; i < kHandleSlotCount; ++i)
     {
-        const HandleSlot227d10& slot = g_handleSlots227d10[i];
+        const HandleEntry& slot = g_handleTable[i];
         if (slot.flags & kHandleInUseBit)
         {
             TESObjectREFR* ref = static_cast<TESObjectREFR*>(slot.ptr);
             if (ref)
             {
-                ref->Unk_32();
+                ref->GetFormEditorID();
             }
         }
     }

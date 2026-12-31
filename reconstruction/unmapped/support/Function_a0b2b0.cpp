@@ -1,18 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of Wave B exemplar 0xa0b230 (unmapped/support/Function_a0b230): source copied, names replaced by placeholders.
-// SPDX-License-Identifier: CC0-1.0
-// Labels: v2
-// 0xa0b2b0 Function_a0b2b0::Function_a0b2b0
-// CI hash: 0xa0b2b0 ??0Function_a0b2b0@@QEAA@PEBD0PEAX@Z
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through NativeFunctionBase_a0b3b0.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0xa0b2b0 BSScript::NativeFunction0<Actor, std::uint32_t>::NativeFunction0
+// CI hash: 0xa0b2b0 ??0?$NativeFunction0@VActor@@I@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z
+// Adapted bodies: none.
 #include "Function_a0b2b0.h"
 
-// guess: same compiled code as exemplar 0xa0b230 apart from relocated fields; its role here is not established.
-Function_a0b2b0::Function_a0b2b0(const char* a_fnName, const char* a_className, void* a_callback) :
-    Base_a0b2b0(a_fnName, a_className, 0, 0),
-    callback(a_callback)
-{
-    AutoMemContext_a0b2b0 memCtx;
-    TypeInfo_a0b2b0 ret;
-    ret.SetType(3);
-    retType = ret;
-}
+// Binds a native callback that a script calls on an actor and that returns an unsigned number.
+template BSScript::NativeFunction0<Actor, std::uint32_t>::NativeFunction0(
+    const char*, const char*, void*, const BSScript::BSTSmartPointer<BSScript::IVirtualMachine>&);

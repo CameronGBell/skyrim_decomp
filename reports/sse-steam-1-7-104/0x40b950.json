@@ -1,0 +1,197 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "63d4366cbb1730210f004dd8026b7aff7b4b683f10b456573ecacaa30b00efa8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp",
+          "reconstruction/skyrim_shared/sky/Atmosphere_40b950.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "66931c2a70b1d6924354e7fcf97edf5b4344a4d4e42a3df302a429fbdda06dcd",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a4d40621712fbc9702b182c299ac247aa42f0124643600aa59783a7c7305248e",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894241581,
+    "rva": "0x40b950",
+    "schema": 2,
+    "source_sha256": "38534cf3dedc8d2c40faa8cabf526b04bc3de54e4283784bf5d17c070a054ef4",
+    "status": "pass",
+    "symbols": [
+      "?Update@Atmosphere@@QEAAXPEAVSky@@M@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "66931c2a70b1d6924354e7fcf97edf5b4344a4d4e42a3df302a429fbdda06dcd",
+      "normalized_sha256": "a4d40621712fbc9702b182c299ac247aa42f0124643600aa59783a7c7305248e",
+      "rva": 4241744,
+      "size": 720
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Gemini 4 Hydrogen in a near-miss study; assembled, relabelled and re-compared by Claude Sonnet 5.5, for Taylor Turner",
+  "function_id": "sse-steam-1-7-104-0x40b950",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "54fcad7e8b28b0890bc4c701bb77e7dba62f9f500d179036c8eba193e1a6ab2b",
+          "code_sections": 1,
+          "object_sha256": "63d4366cbb1730210f004dd8026b7aff7b4b683f10b456573ecacaa30b00efa8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 40,
+          "code_bytes_exact": 680,
+          "code_bytes_total": 720,
+          "eh": {
+            "bytes": 52,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 9,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4241744,
+          "size": 720,
+          "symbol": "?Update@Atmosphere@@QEAAXPEAVSky@@M@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp",
+          "source_revision": "38534cf3dedc8d2c40faa8cabf526b04bc3de54e4283784bf5d17c070a054ef4"
+        },
+        "symbol_map_sha256": "8a56f1101ce5967f8628c3aca1ab16c9104606bdd24ea3ea2d3fb2d2fda5deb6",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x40b950"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp",
+    "digest": "38534cf3dedc8d2c40faa8cabf526b04bc3de54e4283784bf5d17c070a054ef4",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp",
+      "reconstruction/skyrim_shared/sky/Atmosphere_40b950.h"
+    ]
+  },
+  "submitter": "taylorturnerit",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8a56f1101ce5967f8628c3aca1ab16c9104606bdd24ea3ea2d3fb2d2fda5deb6.json",
+    "sha256": "8a56f1101ce5967f8628c3aca1ab16c9104606bdd24ea3ea2d3fb2d2fda5deb6"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

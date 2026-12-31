@@ -8,49 +8,7 @@
 #pragma once
 
 #include <cstdint>
-
-class TESObjectREFR;
-class BGSAction;
-class TESIdleForm;
-class ActorState;
-class BGSAnimationSequencer;
-
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
-
-class ActionInput
-{
-public:
-    ActionInput();
-    virtual ~ActionInput();  // 00
-    virtual ActorState* GetSourceActorState() const;  // 01
-    virtual void Unk_02();  // 02
-    virtual BGSAnimationSequencer* GetSourceSequencer() const;  // 03
-
-    TESObjectREFR* source;  // 08
-    TESObjectREFR* target;  // 10
-    BGSAction* action;  // 18
-    std::uint32_t unk20;  // 20
-    std::uint32_t pad24;  // 24
-};
-static_assert(sizeof(ActionInput) == 0x28, "ActionInput size");
-
-struct ActionOutput
-{
-    BSFixedString animEvent;  // 00
-    BSFixedString targetAnimEvent;  // 08
-    std::int32_t result;  // 10
-    std::uint32_t pad14;  // 14
-    TESIdleForm* sequence;  // 18
-    const TESIdleForm* animObjIdle;  // 20
-    std::uint32_t sequenceIndex;  // 28
-    std::uint32_t pad2C;  // 2C
-};
-static_assert(sizeof(ActionOutput) == 0x30, "ActionOutput size");
+#include "ActionInput_2401f0.h"
 
 class BGSActionData : public ActionInput, public ActionOutput
 {

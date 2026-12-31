@@ -6,7 +6,8 @@
 // CI hash: 0x29e060 ?Resize_29e060@@YA_NPEAUArray29e060@@I@Z
 #include "FreeFunction_29e060.h"
 
-// Gives the array a_newSize items: it gets storage when it needs more, and new items are default-constructed.
+// Gives the array a_newSize items and reports success: it gets storage when it needs more, and new items are
+// default-constructed.
 // The body has the shape of ResizeArray_15a6a00 (unmapped/support/FreeFunction_15a6a00.cpp), for another item type.
 bool Resize_29e060(Array29e060* a_array, std::uint32_t a_newSize)
 {

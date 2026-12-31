@@ -12,6 +12,8 @@
 // g_dialogueHudMode1974a08, g_dialogueMenuFlag32563f9, menuOpenCloseEventSource, menuGap08, gap19, gap1A: GUESS(low)
 // spare24, delegate28, dataBytes, sourceBytes, gap00, gap04, gap0C: GUESS(low)
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DialogueMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DialogueMenu::SkipTextCallback, DialogueMenu::TopicClickedCallback, DialogueMenu::Function92ac00, DialogueMenu::Function92ac70: GUESS(low); the first two are named after the text they are registered under, the other two as in the merged units DialogueMenu_92ac00 and DialogueMenu_92ac70
 #pragma once
 
 #include <cstddef>
@@ -26,6 +28,9 @@ public:
     T* object;
 };
 
+class CallbackProcessor;
+class FxDelegateArgs;
+
 class IMenu
 {
 public:
@@ -38,7 +43,8 @@ public:
     static constexpr std::uint32_t kMenuContext = 1;
 
     IMenu();  // external
-    virtual ~IMenu();
+    virtual ~IMenu();                                     // 00
+    virtual void Accept(CallbackProcessor* a_processor);  // 01
 
     std::uint64_t menuGap08;  // 08
     GPtr<GFxMovieView> uiMovie;  // 10
@@ -152,6 +158,13 @@ public:
     // open and close events.
     DialogueMenu();  // compared: 0x92a450
     ~DialogueMenu() override;
+    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x92a980
+
+    static void SkipTextCallback(const FxDelegateArgs& a_params);  // callee at 0x92ab30
+    static void TopicClickedCallback(const FxDelegateArgs& a_params);  // callee at 0x92ab70
+    static void Function92ac00(const FxDelegateArgs& a_params);  // callee at 0x92ac00
+    static void Function92ac70(const FxDelegateArgs& a_params);  // callee at 0x92ac70
+
     BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event,
         BSTEventSource<MenuOpenCloseEvent>* a_source) override;
 

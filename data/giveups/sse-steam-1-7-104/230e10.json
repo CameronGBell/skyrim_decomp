@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x230e10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the start angle without a test of the owner: 602 of 614 bytes",
+        "with a test of the owner for null: equal bytes, but the owner is read right after, so the test cannot matter"
+      ],
+      "still_differs": "the image tests the owner for null before it takes the angle from it, and reads the cell of the owner without a test",
+      "suspected_cause": "a helper that gives the angle of a reference or zero",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

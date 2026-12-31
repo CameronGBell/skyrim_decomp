@@ -1,4 +1,4 @@
-// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the class and method names come from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // GFxLog, GFxLog::~GFxLog, GFxState, GFxLogBase, GRefCountBase, LogMessageVarg, LogScriptError: CRASHLOGGER_PDB(59818@2026.10.24)

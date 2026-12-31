@@ -40,6 +40,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "4 forms of the thread-local variable and its address"
+      ],
+      "still_differs": "the unused read, and the key stays in a register over the hash call in the original",
+      "suspected_cause": "an inline helper that takes the address of a thread-local variable",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

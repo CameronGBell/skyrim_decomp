@@ -8,8 +8,8 @@
 std::uint32_t Character::Function6a5f80(float speed)
 {
     std::uint32_t result = 0;
-    ActorProcess* process = currentProcess;
-    if (process && process->ProcessLevel == ActorProcess::kHighProcess && speed >= g_landingSpeed20b6a40.floatValue) {
+    AIProcess* process = currentProcess;
+    if (process && process->ProcessLevel == AIProcess::kHighProcess && speed >= g_landingSpeed20b6a40.floatValue) {
         bhkCharacterController* controller = process->GetCharacterController();
         const std::uint32_t farAway = controller && !(g_unitsPerCell18215d4 * g_farLodFraction191c7b0 >= controller->lodDistance);
         if (speed >= g_hardLandingSpeed20b6a28.floatValue) {

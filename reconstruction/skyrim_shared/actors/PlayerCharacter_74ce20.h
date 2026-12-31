@@ -1,10 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing, community declarations, RTTI).
 // Code origin: original; the listing only
-// SPDX-License-Identifier: CC0-1.0
-// PlayerCharacter, Actor: EXE_RTTI
-// Actor::IsOverEncumbered, ShowNotification: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::UpdateEncumbranceNotice74ce20, TESDataHandler::Function1c2280, TESDataHandler, Notices219e5c0, g_dataHandler219ded8, g_notices219e5c0, g_frameSeconds3275608, g_encumbranceNoticeInterval20b76c0, g_encumbranceNoticeText20ac098, encumbranceNoticeTimer, pendingCount, text, soundName, skipIfQueued, immediately, show, gap000, gap160, gap0000: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ShowNotification: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESDataHandler::Function1c2280, TESDataHandler, Notices219e5c0, g_dataHandler219ded8, g_notices219e5c0, g_frameSeconds3275608, g_encumbranceNoticeInterval20b76c0, g_encumbranceNoticeText20ac098, pendingCount, text, soundName, skipIfQueued, immediately, show, gap000: GUESS(low)
+// Actor::IsOverEncumbered: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// PlayerCharacter::UpdateEncumbranceNotice74ce20: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// encumberedTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstdint>
 
@@ -29,20 +34,3 @@ extern const float g_encumbranceNoticeInterval20b76c0;
 extern const char* g_encumbranceNoticeText20ac098;
 
 void ShowNotification(const char* text, const char* soundName, bool skipIfQueued);
-
-class Actor
-{
-public:
-    bool IsOverEncumbered();
-};
-
-class PlayerCharacter : public Actor
-{
-public:
-    // Tells the player they carry too much: at once when asked, otherwise at most once per interval.
-    void UpdateEncumbranceNotice74ce20(bool immediately);
-
-    std::uint8_t gap0000[0x910];
-    // 0x910
-    float encumbranceNoticeTimer;
-};

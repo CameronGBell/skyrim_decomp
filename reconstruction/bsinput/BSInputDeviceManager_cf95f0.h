@@ -8,8 +8,15 @@
 // BSTEventSource, BSTEventSource::SendEvent, BSInputEventQueue, BSInputEventQueue::queueHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSInputEventQueue::ClearInputQueue, BSInputEventQueue::GetSingleton, ControlMap, ControlMap::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Rumble, Rumble::Update: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype gives a camera pointer, the image passes only the frame time
-// BSInputDeviceManager::kDeviceCount, BSInputDeviceManager::unk58, BSInputDeviceManager::unk93, BSInputDeviceManager::unkF0, BSInputDeviceManager::unkF1: GUESS(low)
-// BSInputEventQueue::unk00, BSInputEventQueue::singleton, ControlMap::singleton, ControlMap::ProcessQueuedEvents: GUESS(low)
+// BSInputDeviceManager::kDeviceCount, BSInputDeviceManager::unk93, BSInputDeviceManager::unkF0, BSInputDeviceManager::unkF1: GUESS(low)
+// ButtonEvent, CharEvent, MouseMoveEvent, ThumbstickEvent, DeviceConnectEvent, KinectEvent, BSInputEventQueue::buttonEvents, charEvents, mouseEvents, thumbstickEvents, connectEvents, kinectEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched by the order, number and size of the elements
+// kMaxButtonEvents, kMaxCharEvents, kMaxMouseEvents, kMaxThumbstickEvents, kMaxConnectEvents, kMaxKinectEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in capitals
+// Eventcfa350, BSInputEventQueue::unk000, unk518: GUESS(low)
+// SixaxisEvent, MotionGestureEvent: EXE_RTTI; as in bsinput/SixaxisEvent_7b1740.h and bsinput/MotionGestureEvent_7b1710.h, whose destructors these are
+// BSIInputDevice::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSInputEventQueue::sixaxisEvents, BSInputEventQueue::motionGestureEvents: GUESS(low)
+// BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: from bscore/BSTSingletonSDM.h, labelled there
+// BSInputEventQueue::singleton, ControlMap::singleton, ControlMap::ProcessQueuedEvents: GUESS(low)
 // BSRemoteGamepadEvent::unk00, BSTEventSource::unk00: GUESS(low)
 // Layout note: this build polls six device slots and keeps the remote gamepad source at 0x98, so the members after
 // the devices sit 0x10 later than the community and PDB layouts give; the offsets here are the ones the image reads.
@@ -17,6 +24,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../bscore/BSTSingletonSDM.h"
 
 class InputEvent;
 
@@ -29,6 +38,7 @@ template <class Event>
 class BSTEventSource
 {
 public:
+    ~BSTEventSource();                    // callees at 0xcfa1b0 and 0xcfa270, by event type
     void SendEvent(const Event* a_event);  // external
 
     std::uint8_t unk00[0x58];  // 00
@@ -40,6 +50,80 @@ public:
     virtual ~BSIInputDevice();                   // 00
     virtual void Initialize() = 0;               // 01
     virtual void Process(float a_timeDelta) = 0;  // 02
+    virtual void Release() = 0;                  // 03
+};
+
+// The events that the queue keeps. Only their sizes and destructors are used here.
+class ButtonEvent
+{
+public:
+    ~ButtonEvent();  // callee at 0x7b1690
+
+    std::uint64_t unk00[6];  // 00
+};
+
+class CharEvent
+{
+public:
+    ~CharEvent();  // callee at 0xcfa390
+
+    std::uint64_t unk00[4];  // 00
+};
+
+class MouseMoveEvent
+{
+public:
+    ~MouseMoveEvent();  // callee at 0xcfa3e0
+
+    std::uint64_t unk00[6];  // 00
+};
+
+class ThumbstickEvent
+{
+public:
+    ~ThumbstickEvent();  // callee at 0x972970
+
+    std::uint64_t unk00[6];  // 00
+};
+
+class DeviceConnectEvent
+{
+public:
+    ~DeviceConnectEvent();  // callee at 0xcfa3a0
+
+    std::uint64_t unk00[4];  // 00
+};
+
+class KinectEvent
+{
+public:
+    ~KinectEvent();  // callee at 0xcfa3b0
+
+    std::uint64_t unk00[6];  // 00
+};
+
+class SixaxisEvent
+{
+public:
+    ~SixaxisEvent();  // callee at 0x7b1740
+
+    std::uint64_t unk00[18];  // 00
+};
+
+class MotionGestureEvent
+{
+public:
+    ~MotionGestureEvent();  // callee at 0x7b1710
+
+    std::uint64_t unk00[7];  // 00
+};
+
+class Eventcfa350
+{
+public:
+    ~Eventcfa350();  // callee at 0xcfa350
+
+    std::uint64_t unk00[8];  // 00
 };
 
 class BSInputEventQueue
@@ -54,7 +138,24 @@ public:
 
     static BSInputEventQueue* singleton;  // external
 
-    std::uint8_t unk00[0x558];  // 000
+    // How many events of each kind one frame can have.
+    static constexpr std::size_t kMaxButtonEvents = 10;
+    static constexpr std::size_t kMaxCharEvents = 5;
+    static constexpr std::size_t kMaxMouseEvents = 1;
+    static constexpr std::size_t kMaxThumbstickEvents = 2;
+    static constexpr std::size_t kMaxConnectEvents = 1;
+    static constexpr std::size_t kMaxKinectEvents = 1;
+
+    std::uint64_t      unk000[5];                               // 000
+    ButtonEvent        buttonEvents[kMaxButtonEvents];          // 028
+    CharEvent          charEvents[kMaxCharEvents];              // 208
+    MouseMoveEvent     mouseEvents[kMaxMouseEvents];            // 2A8
+    ThumbstickEvent    thumbstickEvents[kMaxThumbstickEvents];  // 2D8
+    DeviceConnectEvent connectEvents[kMaxConnectEvents];        // 338
+    KinectEvent        kinectEvents[kMaxKinectEvents];          // 358
+    SixaxisEvent       sixaxisEvents[2];                        // 388
+    MotionGestureEvent motionGestureEvents[2];                  // 4A8
+    Eventcfa350        unk518[1];                               // 518
     InputEvent* queueHead;      // 558
 };
 static_assert(offsetof(BSInputEventQueue, queueHead) == 0x558, "BSInputEventQueue::queueHead offset");
@@ -77,14 +178,17 @@ namespace Rumble
     void Update(float a_timeDelta);  // external
 }
 
-class BSInputDeviceManager : public BSTEventSource<InputEvent*>
+class BSInputDeviceManager :
+    public BSTEventSource<InputEvent*>,                                           // 00
+    public BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>  // 58
 {
 public:
+    ~BSInputDeviceManager();  // compared: 0xcf9430
+
     static constexpr std::uint32_t kDeviceCount = 6;
 
     void PollInputDevices(float a_secsSinceLastFrame);  // compared: 0xcf95f0
 
-    std::uint64_t unk58;                                          // 58
     BSIInputDevice* devices[kDeviceCount];                        // 60
     bool queuedGamepadEnableValue;                                // 90
     bool valueQueued;                                             // 91

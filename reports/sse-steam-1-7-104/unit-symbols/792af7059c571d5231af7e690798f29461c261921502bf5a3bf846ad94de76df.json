@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EntityRemovedCallback@BGSAcousticSpaceListener@@UEAAXPEAVhkpEntity@@@Z": {
+      "rva": 4152720,
+      "size": 117
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_cameraOwner31a5478@@3PEAUCameraOwner31a5478@@EA": {
+      "rva": 52057208,
+      "size": null
+    },
+    "?Deactivate@BGSAcousticSpace@@SAXPEAV1@@Z": {
+      "rva": 6199424,
+      "size": null
+    },
+    "?FindCollidableRef@TESHavokUtilities@@YAPEAVTESObjectREFR@@AEBVhkpCollidable@@@Z": {
+      "rva": 4212544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EntityRemovedCallback@BGSAcousticSpaceListener@@UEAAXPEAVhkpEntity@@@Z",
+        "rva": "0x3f5d90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraOwner31a5478@@3PEAUCameraOwner31a5478@@EA",
+        "rva": "0x31a5478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deactivate@BGSAcousticSpace@@SAXPEAV1@@Z",
+        "rva": "0x5e9880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindCollidableRef@TESHavokUtilities@@YAPEAVTESObjectREFR@@AEBVhkpCollidable@@@Z",
+        "rva": "0x404740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

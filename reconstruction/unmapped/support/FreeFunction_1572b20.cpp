@@ -1,15 +1,16 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x1572b20 Function1572b20
-// CI hash: 0x1572b20 ?Function1572b20@@YAXPEAXPEBUVector1572b20@@1MM00@Z
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x1572b20 CreateOrientedBox1572b20
+// CI hash: 0x1572b20 ?CreateOrientedBox1572b20@@YAXPEAXAEBUNiPoint3@@1MM00@Z
 // Adapted bodies: none.
 #include "FreeFunction_1572b20.h"
 
-// Submit a temporary request containing both endpoints and their bounds.
-void Function1572b20(void* receiver, const Vector1572b20* start, const Vector1572b20* end, float lower, float upper, void* first, void* second)
+// Builds a box from the given values around the shared zero point.
+void CreateOrientedBox1572b20(void* a_target, const NiPoint3& a_start, const NiPoint3& a_end, float a_unk20, float a_unk24, void* a_arg3,
+    void* a_arg4)
 {
-    Request1572b20 request{g_table1572b20, {start->x, start->y, start->z},
-        {end->x, end->y, end->z}, lower, upper};
-    submit1572b20(receiver, &request, g_context1572b20, first, second);
+    BSOrientedBoxConstructor box(a_start, a_end, a_unk20, a_unk24);
+    BuildShape1572fd0(a_target, &box, g_zeroPoint331c458, a_arg3, a_arg4);
 }

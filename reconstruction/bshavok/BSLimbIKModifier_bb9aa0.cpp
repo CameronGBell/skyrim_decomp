@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb9aa0 BSLimbIKModifier::BSLimbIKModifier
 // CI hash: 0xbb9aa0 ??0BSLimbIKModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSLimbIKModifier_bb9aa0.h"
 
 // Copies another object.

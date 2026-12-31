@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xed70f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms of the recursive walk and more by a second look"
+      ],
+      "still_differs": "the frame is larger by 0x10 bytes, and the test for a directory uses a shift; about 18% of the instructions",
+      "suspected_cause": "the order of the locals",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

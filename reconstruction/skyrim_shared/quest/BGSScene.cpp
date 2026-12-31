@@ -6,7 +6,7 @@
 // 0x3a93c0 BGSScene::Function3a93c0
 // CI hash: 0x3a93c0 ?Function3a93c0@BGSScene@@QEAAX_N@Z
 // 0x3a7630 BGSScene::Function3a7630
-// CI hash: 0x3a7630 ?Function3a7630@BGSScene@@QEAA_NII@Z
+// CI hash: 0x3a7630 ?Function3a7630@BGSScene@@QEAA_NPEBVTESObjectREFR@@I@Z
 // 0x3a92b0 BGSScene::Function3a92b0
 // CI hash: 0x3a92b0 ?Function3a92b0@BGSScene@@QEAAXXZ
 // 0x3a9170 BGSScene::Revert
@@ -56,9 +56,9 @@ void BGSScene::Function3a93c0(bool a_flag)
 }
 
 // Report whether the flag a_bit is set for the actor Function3a9f60 returns.
-bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
+bool BGSScene::Function3a7630(const TESObjectREFR* a_ref, std::uint32_t a_bit)
 {
-    std::uint32_t value = Function3a9f60();
+    std::uint32_t value = Function3a9f60(a_ref);
     std::uint32_t index = 0xFFFFFFFF;
     for (std::uint32_t i = 0; i < actors.size && index == 0xFFFFFFFF; ++i) {
         if (actors.data[i] == value) {

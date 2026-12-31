@@ -1,14 +1,15 @@
 // Source exposure: mixed (target listings; community declarations; Fallout 4 sibling).
 // Code origin: shared scene and stream declarations from community headers; only the members and slots the including units use are checked on the target.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRTTI, NiRefObject, NiObject, NiObjectNET, NiAVObject, NiTimeController, NiPoint3, NiMatrix3, NiTransform, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiRTTI, NiObject, NiObjectNET, NiAVObject, NiTimeController, NiPoint3, NiMatrix3, NiTransform, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadMultipleLinkIDs, ReadLinkID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in comments of the cited file
 // MatchesRuntimeType: GUESS(low); tests the observed runtime-type ancestor chain
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_3_o2.cpp:656
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "NiPointer.h"
 class BSDynamicTriShape;
 class NiRTTI;
 class NiStream;
@@ -44,13 +45,6 @@ class NiRTTI
 public:
     const char* name;
     const NiRTTI* baseRTTI;
-};
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned refCount;
 };
 class NiObject : public NiRefObject
 {
@@ -103,14 +97,6 @@ public:
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject community size");
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    T* ptr;
-};
 class NiObjectNET;
 class NiTimeController : public NiObject
 {

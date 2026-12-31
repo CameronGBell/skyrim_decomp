@@ -1,5 +1,6 @@
-// Source exposure: mixed (community headers; the executable's run-time type information; sibling declarations through an included header; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community headers; the executable's run-time type information; sibling declarations through an included header; sibling source f3_decomp, cited for a resemblance only; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: original reconstruction from the pinned image listing; the array append is the merged BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h, included.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_8_f4.cpp:171 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleShaderProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged partial view of the class has the switch at 0xD0, and those that reach the emitter array give it another type
 // BSParticleShaderProperty::unk0D0, ::particleEmitters, ::particleEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

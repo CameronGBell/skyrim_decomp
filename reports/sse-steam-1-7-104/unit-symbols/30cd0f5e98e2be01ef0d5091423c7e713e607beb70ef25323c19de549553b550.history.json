@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/30cd0f5e98e2be01ef0d5091423c7e713e607beb70ef25323c19de549553b550.json",
+  "versions": [
+    {
+      "sha256": "30cd0f5e98e2be01ef0d5091423c7e713e607beb70ef25323c19de549553b550",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function1552280@@YA_NPEAXI@Z",
+        "?g_shaderMode_tls_0x9f0@@3IA",
+        "?GetVertexShader_1552280@@YAII@Z",
+        "?GetPixelShader_1552280@@YAII@Z",
+        "?SetupShaders_1552280@@YA_NPEAXIII@Z",
+        "?g_shadowState_1552280@@3URendererShadowState_1552280@@A",
+        "?g_renderTargetMgr_1552280@@3PEAURenderTargetMgr_1552280@@EA"
+      ]
+    }
+  ]
+}

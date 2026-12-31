@@ -3,6 +3,7 @@
 // Main, Main::WorldRootCamera: SIBLING(fo4-private@1b765c70, author-permission)
 // WorldRoot, MainState65b6a0, GetMainState, worldRoot, Function65b6a0, pad, camera, unknown00, flag11D: STANDIN GUESS(low)
 // Main::Function6594f0: GUESS(low)
+// Main::Function655a10: GUESS(low)
 #pragma once
 #include <cstdint>
 
@@ -19,4 +20,5 @@ public:
     void Function6594f0();
     void Function65c460();
     void* Function65c8f0();
+    void Function655a10();
 };

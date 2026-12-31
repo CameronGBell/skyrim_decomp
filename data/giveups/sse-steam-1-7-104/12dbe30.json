@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared allocators",
+        "other character types",
+        "other ways to construct"
+      ],
+      "still_differs": "the original and the draft step through different buffers in the loop that copies the old characters",
+      "suspected_cause": "not known",
+      "best_similarity": 75.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -5,6 +5,7 @@
 // Adapted bodies: TESActorBase::RemoveChange follows momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesactorbase.cpp
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesactorbase.cpp:260
 #include "TESActorBase_3b04e0.h"
+#include "TESDataHandler_1e6010.h"
 
 void TESActorBase::RemoveChange(std::uint32_t a_changeFlags)
 {

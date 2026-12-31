@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
+// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source and the community names of its revision; labelled there: unmapped/support/FreeFunction_1198da0.h, FreeFunction_11a14b0.h).
 // Code origin: adapted from pngwutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // png_do_write_interlace, png_save_int_32, buf, i, png_save_uint_32, png_write_IDAT, png_write_filtered_row, filtered_row, png_write_finish_row: COMMUNITY(pnggroup/libpng@413ed282, Libpng)

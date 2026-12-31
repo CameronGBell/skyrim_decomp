@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb0fd50 hkbGetUpModifier::hkbGetUpModifier
 // CI hash: 0xb0fd50 ??0hkbGetUpModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbGetUpModifier_b0fd50.h"
 
 // Sets a new object to its starting values.

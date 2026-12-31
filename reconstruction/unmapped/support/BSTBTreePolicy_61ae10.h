@@ -3,6 +3,7 @@
 // Adapted bodies: BSTBTreePolicy::ClearNode from PageTree61a820::FreePage (reconstruction/unmapped/support/PageTree61a820.cpp, the matched 0x61a820)
 // SPDX-License-Identifier: CC0-1.0
 // BSTBTreePolicy, BSTBTreePolicy::~BSTBTreePolicy, BSTBTreePolicy::ClearNode, Node, NoOpFunctor, BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAlloc::~BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAlloc::Deallocate: SYMBOLS(tesv-2013-map); that these functions are the ones at these addresses is a guess
+// BSTObjectArenaScrapAlloc::Allocate, a_size: GUESS(low)
 // ScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // Entry61ae10, Key, Value, Entry, Allocator, NodeBytes, Unk, kMaxEntries, entries, children, entryCount, heap, count, nodeCapacity, root, freeNodes, functor, node, next, child, left, unk00, unk08, a_node, a_functor, a_free, a_block, a_slot: GUESS(low)
 #pragma once
@@ -15,7 +16,9 @@ class ScrapHeap;
 // Takes the nodes of one container from a scrap heap.
 struct BSTObjectArenaScrapAlloc
 {
+    BSTObjectArenaScrapAlloc();              // callee at 0xce3f00
     ~BSTObjectArenaScrapAlloc();             // callee at 0xce3f60
+    void* Allocate(std::size_t a_size);    // callee at 0xce3f70
     void Deallocate(void* a_block) const;  // callee at 0xce3f90
 
     ScrapHeap* heap;  // 00

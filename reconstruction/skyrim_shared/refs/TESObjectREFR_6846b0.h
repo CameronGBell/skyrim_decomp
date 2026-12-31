@@ -2,24 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESObjectCELL, TESWorldSpace: EXE_RTTI
-// TESObjectREFR::GetWorldspace, TESObjectREFR::parentCell, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetWorldspace, TESObjectREFR::parentCell, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR::MoveToRef6846b0, TESObjectREFR::MoveToPosition6845f0, OBJ_REFR::baseObject, unk*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectCELL;
 class TESWorldSpace;
-
-struct NiPoint3
-{
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
 
 struct OBJ_REFR
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, offsets and
+// Source exposure: mixed (community declarations, RTTI and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // TESObjectBOOK::GetSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name only, identity rests on the byte match: the spell when flag bit 2 of data is set
@@ -11,19 +11,21 @@
 // TESObject, TESBoundObject: STANDIN EXE_RTTI; empty stand-ins over TESForm, the NG bases are not declared
 // unk20, unk88: GUESS(low); the NG bases TESFullName, TESModelTextureSwap, TESIcon and TESValueForm sit in this range and are kept as bytes
 // LoadBaseSubobject, SaveBaseSubobject: GUESS(low); the image calls them on this+0x88 with the buffer; the names are invented
-// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only IsCrimeToActivate and GetDisplayFullName are declared
-// IsCrimeToActivate, GetDisplayFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_activateVerbPlain, g_activateVerbTake, g_activateVerbSteal, FormatString: GUESS(low); the globals hold string pointers the image selects between, the format helper takes a format and two strings
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// IsCrimeToActivate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// GetDisplayFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
 #include <cstddef>
-#include "TESForm.h"
 
 class BSString;
 class SpellItem;
-class TESObjectREFR;
 class TESObjectSTAT;
 
 // TESObject: STANDIN EXE_RTTI
@@ -36,14 +38,6 @@ public:
 class TESBoundObject : public TESObject
 {
 public:
-};
-
-// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the two members the activate text uses are declared
-class TESObjectREFR
-{
-public:
-    bool        IsCrimeToActivate();  // 0x2f4a50
-    const char* GetDisplayFullName(); // 0x2f08d0
 };
 
 // LoadBaseSubobject, SaveBaseSubobject: GUESS(low); the image calls them with the address of this+0x88 and the buffer

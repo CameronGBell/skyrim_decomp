@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6e0300",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "twelve orders of the clearing steps with inline helpers"
+      ],
+      "still_differs": "the second read of the data pointer and one register",
+      "suspected_cause": "the data pointer is read again after it was cleared",
+      "best_similarity": 78.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a guard as a local and in a helper"
+      ],
+      "still_differs": "the guard stands in another place of the frame, and the target tests a pointer that it has just cleared",
+      "suspected_cause": "the class that owns the data",
+      "best_similarity": 72.53,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

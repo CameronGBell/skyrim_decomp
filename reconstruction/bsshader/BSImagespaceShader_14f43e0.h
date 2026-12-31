@@ -1,22 +1,32 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing, except BSTArray::Add, BSTArray::Reserve and Larger (see Adapted bodies).
+// Source exposure: mixed (sibling symbol map; the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing, except BSTArray::Add, BSTArray::Reserve, BSTArray::ConstructItems, NiTPrimitiveArray::SetAt and Larger (see Adapted bodies).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 BSTArray::Add (may have been open while drafting, so it is credited as adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14271e4b0.cpp:66 BSTArray::Reserve (may have been open while drafting, so it is credited as adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 Larger (may have been open while drafting, so it is credited as adapted; CC0-1.0)
-// Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission); BSTArray::Add, BSTArray::Reserve and Larger, see the f4_decomp lines above
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405e0950.cpp:107 resembles BSTArray::QItems (short helper, reported by the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (reported by the origin check; the body comes from reconstruction/bscore/BSTArray_ce0a20.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b7ac70.cpp:218 resembles BSTArray::Add (short helper, reported by the origin check)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (short helper, reported by the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142860000_c_f4.cpp:15 resembles NiTPrimitiveArray::GetAt (short helper, reported by the origin check)
+// Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission); BSTArray::Add, BSTArray::Reserve and Larger, see the f4_decomp lines above; BSTArray::ConstructItems, from reconstruction/bscore/BSTArray_ce0a20.h (author-permission); NiTPrimitiveArray::SetAt, from reconstruction/bsshader/ImageSpaceManager_150b880.cpp
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niintegersextradata_o2_variant.cpp:205 resembles NiTPrimitiveArray::SetAt (named by the matched 0x150b880, whose body is used here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, ImageSpaceTexture, BSImagespaceShader: EXE_RTTI
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
-// Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; declared in the form of reconstruction/bscore/BSTArray_3aa130.h
+// AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// Add, Reserve, Larger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); Add follows fo4-private@1b765c70 as well (see Adapted bodies), and that it takes its element by reference is a guess
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTPrimitiveArray, effectTextures, Unk_00, unk09, unk88, unk130, unk1A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTPrimitiveArray, effectTextures, Unk_00, unk09, unk88, unk130, unk1A0, a_shape, a_param, a_manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same step of NiTArray there
 // fxpFilename, active, name, originalShaderName, vsConstantNames, psConstantNames, samplerNames, uavNames, computeShader, isComputeShader: CRASHLOGGER_PDB(59818@2026.10.24)
-// data, pBuffer, iAllocSize, iSize, pAllocator, QSize, Reserve, Larger, kNotFound, CreateShaders, SetInput: GUESS(low)
-// unk08, unk10, unk20, unk58, unk134: GUESS(low)
+// ConstructItems: SYMBOLS(tesv-2013-map)
+// Render, Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates, BSTriShape, ImageSpaceEffectParam, ImageSpaceManager: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetAt, GetAt, GetSize, QItems, capacity, size, numElements, growthSize, a_element, a_start, a_count, a_item: GUESS(low)
+// data, pBuffer, iAllocSize, iSize, pAllocator, QSize, kNotFound, CreateShaders, SetInput, Function1564d90, kUnk130Copy, kUnk130LocalMap, a_value: GUESS(low)
+// unk08, unk20, unk58, unk134: GUESS(low)
 // BSImagespaceShaderAlphaBlend, BSImagespaceShaderApplyReflections, BSImagespaceShaderDoubleVision, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderReflectionsDebugSpecMask, BSImagespaceShaderReflectionsRayTracing: EXE_RTTI
 // BSImagespaceShaderRefraction, BSImagespaceShaderVolumetricLighting, BSImagespaceShaderWaterBlendHeightmaps, BSImagespaceShaderWaterFlow, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur: EXE_RTTI
 // kDepthTexture, kMagnitudeConstant, kScaleConstant, kTimeConstant, kColorConstant, kISAlphaBlendShaderName, kAlphaBlendClassName, kColor1Constant: GUESS(low) STANDIN
@@ -118,14 +128,25 @@ public:
         BSTArrayBase::Reserve(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), a_newSize, sizeof(T));
     }
 
+    // The elements of the block.
+    T* QItems() { return static_cast<T*>(A::QBuffer()); }
+
+    // Builds copies of a_item in raw storage.
+    void ConstructItems(std::uint32_t a_start, std::uint32_t a_count, const T& a_item)
+    {
+        T* item = QItems() + a_start;
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            new (item) T(a_item);
+            ++item;
+        }
+    }
+
     // Appends an element built from a_arg; returns its index, or kNotFound when there is no room.
-    template <class U>
-    std::uint32_t Add(U a_arg)
+    std::uint32_t Add(const T& a_arg)
     {
         std::uint32_t index = BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), sizeof(T));
         if (index != kNotFound) {
-            T* item = static_cast<T*>(A::QBuffer()) + index;
-            new (item) T(a_arg);
+            ConstructItems(index, 1, a_arg);
         }
         return index;
     }
@@ -140,8 +161,35 @@ public:
 
     void SetSize(std::uint32_t a_size);  // callee at 0x150b8f0
 
-    T* data;                // 08
-    std::uint64_t unk10;    // 10
+    // The element in a slot.
+    T& GetAt(std::uint32_t a_index) { return data[a_index]; }
+
+    // One past the last slot in use.
+    std::uint32_t GetSize() const { return size; }
+
+    // Puts an element into a slot and keeps the end and the number of used slots up to date.
+    void SetAt(std::uint32_t a_index, const T& a_element)
+    {
+        if (a_index >= GetSize()) {
+            size = static_cast<std::uint16_t>(a_index + 1);
+            if (a_element) {
+                numElements += 1;
+            }
+        } else if (a_element) {
+            if (!GetAt(a_index)) {
+                numElements += 1;
+            }
+        } else if (GetAt(a_index)) {
+            numElements -= 1;
+        }
+        GetAt(a_index) = a_element;
+    }
+
+    T* data;                    // 08
+    std::uint16_t capacity;     // 10
+    std::uint16_t size;         // 12
+    std::uint16_t numElements;  // 14
+    std::uint16_t growthSize;   // 16
 };
 static_assert(sizeof(NiTPrimitiveArray<void*>) == 0x18, "NiTPrimitiveArray size");
 
@@ -178,11 +226,24 @@ static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
 class ImageSpaceTexture;
 
+class BSTriShape;
+class ImageSpaceEffectParam;
+class ImageSpaceManager;
+
 // One full-screen step with its input textures.
 class ImageSpaceEffect
 {
 public:
     virtual ~ImageSpaceEffect();
+    virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param);  // slot 1
+    virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param);  // slot 2
+    virtual void ShutDown();  // slot 3
+    virtual void BorrowTextures(ImageSpaceEffectParam* a_param);  // slot 4
+    virtual void ReturnTextures();  // slot 5
+    virtual bool IsActive();  // slot 6
+    virtual bool UpdateParams(ImageSpaceEffectParam* a_param);  // slot 7
+    virtual bool SetRenderStates(ImageSpaceEffectParam* a_param);  // slot 8
+    virtual bool RestoreRenderStates(ImageSpaceEffectParam* a_param);  // slot 9
 
     // Uses a texture as one of the inputs of the pass.
     void SetInput(std::uint32_t a_index, ImageSpaceTexture* a_texture, std::uint32_t a_filterMode);  // callee at 0x1554640
@@ -195,6 +256,10 @@ public:
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
 
+// The numbers that the copying shaders and the local map put into unk130; what they select is not known.
+constexpr std::uint32_t kUnk130Copy = 2;
+constexpr std::uint32_t kUnk130LocalMap = 3;
+
 // A shader that draws or computes one full-screen step.
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect
 {
@@ -203,6 +268,7 @@ public:
     ~BSImagespaceShader() override;
 
     void CreateShaders();  // callee at 0x1565200
+    void Function1564d90(std::uint32_t a_value);  // callee at 0x1564d90
 
     const char* name;                      // 120
     const char* originalShaderName;        // 128

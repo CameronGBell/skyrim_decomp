@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from local observations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSOcclusionPlane, BuildFrustumPlanes, CopyFrustumPlanes, UpdateCorners, GetCorners, NiFrustumPlanes, NiPlane, NiPoint3, frustumPlanes, corners, edgeFlags, twoSided: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSOcclusionPlane, BuildFrustumPlanes, CopyFrustumPlanes, UpdateCorners, GetCorners, NiFrustumPlanes, NiPlane, frustumPlanes, corners, edgeFlags, twoSided: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TestViewPosition, WhichSide, kNoSide, kPositiveSide, kNegativeSide, unrecovered00: GUESS(low)
 #pragma once
@@ -10,16 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    // Zero-initializes the point components.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct NiPlane

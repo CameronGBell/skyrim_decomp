@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7dd840 PlayerCharacter::Function7dd840
+// CI hash: 0x7dd840 ?Function7dd840@PlayerCharacter@@QEAAXAEBVNiPoint3@@@Z
 // Adapted bodies: none
 #include "PlayerCharacter_7dd840.h"
 
@@ -14,7 +15,7 @@ void PlayerCharacter::Function7dd840(const NiPoint3& a_newPosition)
     // Copied coordinate by coordinate; the image copies the point that way.
     NiPoint3 position;
     position = a_newPosition;
-    bhkCharacterController* const controller = Function675310();
+    bhkCharacterController* const controller = GetCharController();
     const bool noSim = controller ? ((controller->flags >> kNoSimBit) & 1) != 0 : false;
     if (!noSim) {
         bool keepHeight = false;
@@ -23,5 +24,5 @@ void PlayerCharacter::Function7dd840(const NiPoint3& a_newPosition)
             position.z = data.location.z;
         }
     }
-    SetPositionBase(position);
+    TESObjectREFR::SetPosition(position);
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f5fa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a constructor that makes a text element, on the merged text types with a stand-in derived class"
+      ],
+      "still_differs": "registers and the form of the allocation; about 57% of the instructions",
+      "suspected_cause": "the derived text class is not known",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

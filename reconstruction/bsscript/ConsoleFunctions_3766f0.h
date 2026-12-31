@@ -6,7 +6,8 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/GameFunctions.h
 // ImageSpaceBaseData, ImageSpaceBaseData::Cinematic, ImageSpaceBaseData::hdr, ImageSpaceBaseData::cinematic, ImageSpaceBaseData::Cinematic::saturation, ImageSpaceBaseData::Cinematic::brightness, ImageSpaceBaseData::Cinematic::contrast: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); cinematic at 0x24 with saturation, brightness and contrast at 0x0, 0x4 and 0x8 (RE/I/ImageSpaceData.h); hdr is kept as raw bytes
 // Global333d40a0, g_global333d40a0: GUESS(low) STANDIN; named as in the merged unit bsscript/ConsoleFunctions_37bf90.h, reduced to the call this command makes
 // Global333d40a0::Function14eeb20: GUESS(low); presumably returns the image space data the console edits, a guess from the fields this command writes
@@ -15,11 +16,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
+#include "GameFunctions.h"
 
 // Image space base data, reduced to its cinematic settings.
 struct ImageSpaceBaseData
@@ -43,14 +40,6 @@ struct Global333d40a0
 };
 
 extern Global333d40a0* g_global333d40a0;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
 
 class ConsoleFunctions
 {

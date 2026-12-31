@@ -3,22 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementHandlerAgentPlayerControls: EXE_RTTI
 // Func1_1406FC250: CRASHLOGGER_PDB(59818@2026.10.24); the PDB places it on IMovementSetPlayerControls, which this class implements
-// BSReadWriteLock, LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSAutoWriteLock, BSAutoWriteLock::lock, pad00, lock10, value18, pad1C, flag2C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    volatile std::uint32_t _writerThread;  // 0
-    volatile std::uint32_t _lock;          // 4
-};
+#include "../../../bscore/BSReadWriteLock.h"
 
 // Scoped write lock over an optional lock.
 struct BSAutoWriteLock

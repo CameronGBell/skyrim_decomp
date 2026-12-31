@@ -1,0 +1,10 @@
+// Source exposure: mixed (pinned image, RTTI and community declarations).
+// Code origin: static factory definition based on 0x160f0, with this factory's own RTTI arguments.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x1f970 g_TESClassFactory (initialiser)
+// CI hash: 0x1f970 ??__Eg_TESClassFactory@@YAXXZ
+// g_TESClassFactory: GUESS(low); named for the form this factory creates
+// Adapted bodies: none
+#include "ConcreteObjectFormFactory_1f970.h"
+
+static ConcreteObjectFormFactory<TESClass, 10, 49, 5> g_TESClassFactory;

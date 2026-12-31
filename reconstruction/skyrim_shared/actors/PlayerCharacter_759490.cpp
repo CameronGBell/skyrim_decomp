@@ -8,7 +8,7 @@
 std::uint32_t PlayerCharacter::GetCrimeGoldFourthValue759490(const TESFaction* creditor) const
 {
     if (creditor) {
-        CrimeGold759490 gold;
+        CrimeGold759270 gold;
         gold.unk0C = 0;
         crimeGoldMap.Lookup(creditor, gold);
         return gold.unk0C;

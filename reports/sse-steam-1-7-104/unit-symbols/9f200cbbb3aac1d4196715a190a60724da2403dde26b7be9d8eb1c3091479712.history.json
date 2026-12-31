@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f200cbbb3aac1d4196715a190a60724da2403dde26b7be9d8eb1c3091479712.json",
+  "versions": [
+    {
+      "sha256": "9f200cbbb3aac1d4196715a190a60724da2403dde26b7be9d8eb1c3091479712",
+      "base": null,
+      "added": [
+        "?executeHandler@EnableCharacterPitchHandler@@QEAA_NPEAVActor@@@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ"
+      ]
+    }
+  ]
+}

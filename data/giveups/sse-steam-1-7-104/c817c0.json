@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc817c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "seven drafts after the merged neighbour 0xc81990"
+      ],
+      "still_differs": "one lane of a vector comes from a stack slot that is never set, and the frame is smaller; about 47% of the instructions",
+      "suspected_cause": "a read of a value that was not initialized",
+      "best_similarity": 53.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

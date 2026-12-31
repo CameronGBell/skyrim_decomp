@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEffectShaderMaterial: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, BSShaderMaterial, BSShaderMaterial::~BSShaderMaterial, BSShaderMaterial::texCoordOffset, BSShaderMaterial::texCoordScale, BSShaderMaterial::hashKey, BSShaderMaterial::unk30, BSShaderMaterial::unk34, NiPoint2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderMaterial, BSShaderMaterial::~BSShaderMaterial, BSShaderMaterial::texCoordOffset, BSShaderMaterial::texCoordScale, BSShaderMaterial::hashKey, BSShaderMaterial::unk30, BSShaderMaterial::unk34, NiPoint2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // BSEffectShaderMaterial::~BSEffectShaderMaterial, BSEffectShaderMaterial::falloffStartAngle, BSEffectShaderMaterial::falloffStopAngle, BSEffectShaderMaterial::falloffStartOpacity, BSEffectShaderMaterial::falloffStopOpacity, BSEffectShaderMaterial::baseColor, BSEffectShaderMaterial::sourceTexture, BSEffectShaderMaterial::greyscaleTexture, BSEffectShaderMaterial::softFalloffDepth, BSEffectShaderMaterial::baseColorScale, BSEffectShaderMaterial::sourceTexturePath, BSEffectShaderMaterial::greyscaleTexturePath, BSEffectShaderMaterial::effectClampMode, BSEffectShaderMaterial::unk81, NiColorA, NiSourceTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEffectShaderMaterial::Function1556200, MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitMemoryManager1556200, BSEffectShaderMaterial::unk82, BSEffectShaderMaterial::unk84: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSIntrusiveRefCounted.h"
 
 class MemoryManager
 {
@@ -38,12 +40,6 @@ struct NiColorA
 };
 
 class NiSourceTexture;
-
-struct BSIntrusiveRefCounted
-{
-    // volatile: follows the community intrusive reference-count declaration.
-    mutable volatile std::uint32_t _refCount;  // 08 inside the material
-};
 
 // The shader material base; its own virtuals are not used here, only the destructor is declared.
 class BSShaderMaterial : public BSIntrusiveRefCounted

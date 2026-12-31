@@ -7,7 +7,7 @@
 // a_delta, a_forceUpdate, a_type, a_delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::GetSpellType, MagicItem::SetCastingType, MagicItem::GetCastingType, MagicItem::SetDelivery, MagicItem::GetDelivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect::baseEffect, EffectSetting::data, EffectSetting::EffectSettingData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicSystem, kDisease, kAbility, kAddiction, kConcentration, kSelf, kTargetLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, kSpell, kDisease, kPower, kLesserPower, kAbility, kLeveledSpell, kAddiction, kScroll, kConcentration, kSelf, kTargetLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem::SpellType, MagicSystem::CastingType, MagicSystem::Delivery: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copies holding only the enumerators the code uses
 // ActiveEffect::Function5baf80, ActiveEffect::Slot00 to ActiveEffect::Slot04, MagicItem::Slot00 to MagicItem::Slot52: GUESS(low)
 // ActiveEffect::unk08, ActiveEffect::unk50, ActiveEffect::unk78, Effect::unk00, EffectSetting::unk00, EffectSetting::EffectSettingData::unk04: GUESS(low)
@@ -22,9 +22,14 @@ namespace MagicSystem
 {
 enum class SpellType : std::uint32_t
 {
+    kSpell = 0,
     kDisease = 1,
+    kPower = 2,
+    kLesserPower = 3,
     kAbility = 4,
-    kAddiction = 10
+    kLeveledSpell = 9,
+    kAddiction = 10,
+    kScroll = 13
 };
 
 enum class CastingType : std::uint32_t

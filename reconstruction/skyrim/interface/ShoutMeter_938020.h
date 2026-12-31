@@ -1,26 +1,17 @@
 // Source exposure: mixed (class names from the image's RTTI; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ShoutMeter, Actor, PlayerCharacter: EXE_RTTI
-// Actor::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ShoutMeter::ComputeFillPercent, ShoutMeter::unk00, ShoutMeter::longestRecovery, g_player3230778, g_shoutMeterTailSeconds20bad00, kFullPercent, kTailPercent, kRecoveringPercent: GUESS(low)
+// ShoutMeter: EXE_RTTI
+// ShoutMeter::ComputeFillPercent, ShoutMeter::unk00, ShoutMeter::longestRecovery, g_shoutMeterTailSeconds20bad00, kFullPercent, kTailPercent, kRecoveringPercent: GUESS(low)
+// Actor::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "../../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstdint>
 
-class Actor
-{
-public:
-    // Seconds until the actor can shout again.
-    float GetVoiceRecoveryTime();
-};
-
-// The player.
-class PlayerCharacter : public Actor
-{
-};
-
-extern PlayerCharacter* g_player3230778;
 extern float g_shoutMeterTailSeconds20bad00;
 
 class ShoutMeter

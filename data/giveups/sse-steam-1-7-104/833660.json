@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x833660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "result variable or direct return, order of cost and attacker, attacker lock in inner or outer scope, null test forms (about 60 builds)"
+      ],
+      "still_differs": "either the registers of the virtual calls or the register of the counter release differ",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 18.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged combat views with the shared release, and with a destructor of its own for this unit"
+      ],
+      "still_differs": "with the shared release the stack slots differ; a second destructor for one unit is not acceptable source",
+      "suspected_cause": "another inline form of the release in the original",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

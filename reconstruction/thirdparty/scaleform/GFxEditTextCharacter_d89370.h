@@ -5,6 +5,8 @@
 // TextDocument::GetLineOffset_e4d8d0, TextDocument::AppendHtml_e48610: CRASHLOGGER_PDB(59818@2026.10.24); members of DocView there
 // TextFormat::Merge_dffb60, ParagraphFormat::Merge_e00070, GASTextFormatObject::SetTextFormat_dcaa70, GASTextFormatObject::SetParagraphFormat_dca300, GASTextFormatObject::textFormat, GASTextFormatObject::paragraphFormat, StyledText::SetNewTextFormat_e45180, StyledText::SetNewParagraphFormat_e450a0, StyledText::newParagraphFormat, StyledText::newTextFormat, HtmlImageArray::images, HtmlImageArray::size, HtmlImageArray::capacity, HtmlImageArray::heap, TextSelection::GetBegin, TextSelection::GetEnd, TextSelection::Smaller, TextSelection::Larger, TextSelection::anchor, TextSelection::cursor, TextEditor::kRichClipboardBit, TextEditor::UsesRichClipboard, TextEditor::Copy_e51400, TextEditor::Cut_e51570, TextEditor::Paste_e53160, TextEditor::selection, TextEditor::flags, TextDocument::kNotFound, TextDocument::kMeasure, TextDocument::SetNewTextFormat, TextDocument::SetNewParagraphFormat, TextDocument::GetCharIndexAtPoint_e4cb30, TextDocument::text, TextDocument::editor, TextStyle::sheet, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::GetCaretIndex, GFxEditTextCharacter::GetBeginIndex, GFxEditTextCharacter::GetEndIndex, GFxEditTextCharacter::HasStyleSheet, GFxEditTextCharacter::LoadImages_d97610, GFxEditTextCharacter::document, GFxEditTextCharacter::style: GUESS(low)
 // GASTextFormatObject, HtmlImageArray, TextSelection, TextEditor, TextDocument, TextStyle: GUESS(low) STANDIN
+// GStringDH, GStringDH::heap, GColor, GColor::colorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations only, the constructor of GColor is ours
+// TextFormat::kBlack, TextFormat::references, TextFormat::fontList, TextFormat::url, TextFormat::imageDesc, TextFormat::fontHandle, TextFormat::color, TextFormat::unk3C, TextFormat::unk40, TextFormat::presentMask, ParagraphFormat::references, ParagraphFormat::tabStops, ParagraphFormat::unk10, ParagraphFormat::presentMask: GUESS(low)
 // Adapted bodies: none.
 #pragma once
 
@@ -12,33 +14,75 @@
 
 // Views of a text field and its text as the script functions use them.
 
+// A string that names its own heap; it starts empty.
+class GStringDH : public GString
+{
+public:
+    explicit GStringDH(GMemoryHeap* a_heap);  // callee at 0xcfcc30
+
+    GMemoryHeap* heap;  // 08
+};
+static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
+
+// A colour as one number: opacity, red, green and blue.
+struct GColor
+{
+    explicit GColor(std::uint32_t a_data) : colorData(a_data) {}
+
+    std::uint32_t colorData;  // 00
+};
+
 // How characters look. Parts that are not set keep what they were in a merge.
 class TextFormat
 {
 public:
+    static constexpr std::uint32_t kBlack = 0xFF000000;
+
+    // Sets nothing: empty texts from a_heap, no image, an opaque black colour and every other part zero.
+    explicit TextFormat(GMemoryHeap* a_heap) :
+        references(1), fontList(a_heap), url(a_heap), imageDesc(nullptr), fontHandle(nullptr), color(GColor(kBlack)), unk3C(0), unk40(0), presentMask(0)
+    {
+    }
     ~TextFormat();  // callee at 0xd403b0
 
     TextFormat Merge_dffb60(const TextFormat& a_changes) const;
 
-    std::uint8_t unk00[0x48];  // 00
+    std::uint32_t references;   // 00
+    GStringDH     fontList;     // 08
+    GStringDH     url;          // 18
+    void*         imageDesc;    // 28
+    void*         fontHandle;   // 30
+    GColor        color;        // 38
+    std::uint32_t unk3C;        // 3C
+    std::uint8_t  unk40;        // 40
+    std::uint16_t presentMask;  // 42
 };
+static_assert(sizeof(TextFormat) == 0x48, "TextFormat size");
+static_assert(offsetof(TextFormat, presentMask) == 0x42, "TextFormat::presentMask offset");
 
 // How paragraphs look; the same for them.
 class ParagraphFormat
 {
 public:
-    ~ParagraphFormat();  // callee at 0xdfeaf0; the CrashLogger names file calls it FreeTabStops, here it runs where the object ends
+    // Sets nothing: no tab stops and every other part zero.
+    ParagraphFormat() : references(1), tabStops(nullptr), unk10(nullptr), presentMask(0) {}
+    ~ParagraphFormat();  // callee at 0xdfeaf0; it runs where the object ends
 
     ParagraphFormat Merge_e00070(const ParagraphFormat& a_changes) const;
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint32_t references;   // 00
+    void*         tabStops;     // 08
+    void*         unk10;        // 10
+    std::uint32_t presentMask;  // 18
 };
+static_assert(sizeof(ParagraphFormat) == 0x20, "ParagraphFormat size");
 
 // The script TextFormat object.
 class GASTextFormatObject : public GASObject
 {
 public:
-    explicit GASTextFormatObject(GASEnvironment* a_env);  // callee at 0xdc7db0
+    explicit GASTextFormatObject(GASEnvironment* a_env);  // compared: 0xdc7db0
+    ~GASTextFormatObject() override;
 
     void SetTextFormat_dcaa70(GASStringContext* a_context, const TextFormat& a_format);
     void SetParagraphFormat_dca300(GASStringContext* a_context, const ParagraphFormat& a_format);

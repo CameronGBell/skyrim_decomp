@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "397185ad8e74b0efd8b4ad06a0acd0926efe65eb13cdcc20d3870fc3c8176ea4",
+        "object_sha256": "bf04b829eb4cccd8d258f70a39d83b9f0a1b0340eb91cc1bc98fe68ac4720be5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
@@ -42,13 +42,16 @@
           "reconstruction/unmapped/support/FreeFunction_12e0960.h",
           "reconstruction/unmapped/support/FreeFunction_1305bc0.h",
           "reconstruction/unmapped/support/FreeFunction_130a840.h",
+          "reconstruction/unmapped/support/FreeFunction_13821d0.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+          "reconstruction/unmapped/support/Holder1305a60.h",
           "reconstruction/unmapped/support/Obj12d7c70.h",
           "reconstruction/unmapped/support/Obj12d7cb0.h",
           "reconstruction/unmapped/support/Object130a390.h",
           "reconstruction/unmapped/support/ServiceRequest.h",
           "reconstruction/unmapped/support/ServiceRequest_134aa20.h",
           "reconstruction/unmapped/support/ServiceRequest_1351880.h",
+          "reconstruction/unmapped/support/SourcedOperation13af5d0.h",
           "reconstruction/unmapped/support/StdAllocator.h",
           "reconstruction/unmapped/support/UniquePtr.h",
           "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
@@ -57,18 +60,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "603fba1e74f51bb52ef343a5787feb2c87607802",
+    "base_sha": "affe6a3c2a25879fc235f18294aad1fdb4693e21",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "58c2499b9b32b8dfbd8727051c6ffa35e05a0c7e",
+    "head_sha": "fdbacf73e953bea8156babef82b44bf6497145a6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -81,10 +84,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863209155,
+    "run_id": 52930894208,
     "rva": "0x12e0960",
     "schema": 2,
-    "source_sha256": "f3945bc3f52b04f810a8d1f52ab1301aa3edd273a462098ba3d5195de5cf0153",
+    "source_sha256": "091ef9fc21dc5779f02e3dae7dc00e7efcad584d522c2c1d6a88ae6317390e3b",
     "status": "pass",
     "symbols": [
       "?Function12e0960@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@PEBD1AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z"
@@ -113,14 +116,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d6ed8d7e423e0d87c00d05130d597cb624c35edb2189c7b920b074e0a2dd428a",
           "code_sections": 6,
-          "object_sha256": "397185ad8e74b0efd8b4ad06a0acd0926efe65eb13cdcc20d3870fc3c8176ea4"
+          "object_sha256": "bf04b829eb4cccd8d258f70a39d83b9f0a1b0340eb91cc1bc98fe68ac4720be5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -222,7 +225,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_12e0960.cpp",
-          "source_revision": "f3945bc3f52b04f810a8d1f52ab1301aa3edd273a462098ba3d5195de5cf0153"
+          "source_revision": "091ef9fc21dc5779f02e3dae7dc00e7efcad584d522c2c1d6a88ae6317390e3b"
         },
         "symbol_map_sha256": "fe6fc434665fbcd8d540f22bb6542428f418e76df316f241aadfee98c3bf23fd",
         "target": {
@@ -235,7 +238,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_12e0960.cpp",
-    "digest": "f3945bc3f52b04f810a8d1f52ab1301aa3edd273a462098ba3d5195de5cf0153",
+    "digest": "091ef9fc21dc5779f02e3dae7dc00e7efcad584d522c2c1d6a88ae6317390e3b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
@@ -251,13 +254,16 @@
       "reconstruction/unmapped/support/FreeFunction_12e0960.h",
       "reconstruction/unmapped/support/FreeFunction_1305bc0.h",
       "reconstruction/unmapped/support/FreeFunction_130a840.h",
+      "reconstruction/unmapped/support/FreeFunction_13821d0.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+      "reconstruction/unmapped/support/Holder1305a60.h",
       "reconstruction/unmapped/support/Obj12d7c70.h",
       "reconstruction/unmapped/support/Obj12d7cb0.h",
       "reconstruction/unmapped/support/Object130a390.h",
       "reconstruction/unmapped/support/ServiceRequest.h",
       "reconstruction/unmapped/support/ServiceRequest_134aa20.h",
       "reconstruction/unmapped/support/ServiceRequest_1351880.h",
+      "reconstruction/unmapped/support/SourcedOperation13af5d0.h",
       "reconstruction/unmapped/support/StdAllocator.h",
       "reconstruction/unmapped/support/UniquePtr.h",
       "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"

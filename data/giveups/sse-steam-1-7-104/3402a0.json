@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3402a0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "four forms: if chain or switch, smart pointer from a raw pointer or copied, three settings"
+      ],
+      "still_differs": "the null test of the argument comes later; other constants for the type; about 44% of the instructions",
+      "suspected_cause": "the inline type test",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

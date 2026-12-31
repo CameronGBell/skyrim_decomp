@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // RemoveFromGlobalList, RefListNode_737dd0, RefList_737dd0, g_refList_737dd0: GUESS(low)
+// reference: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 struct TESObjectREFR {
-    void RemoveFromGlobalList();
+    static void RemoveFromGlobalList(TESObjectREFR* reference);
 };
 
 struct RefListNode_737dd0 {

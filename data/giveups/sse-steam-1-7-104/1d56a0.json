@@ -22,6 +22,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/1d56a0/1"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "five forms of the filter accessor without the double test, 336 bytes each"
+      ],
+      "still_differs": "the form that matches tests the Havok body twice, first for the address of its member and then for null, which the project does not accept",
+      "suspected_cause": "the accessor of the merged bhkRigidBody",
+      "best_similarity": 72.46,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -8,6 +8,9 @@
 // InternalLegData, groundPosition, footIkSolver, EventProperty, payload: OBSERVED STANDIN; the same source, which calls the first member of the event id
 // eventId, FootIkSolver_b0ad40, FootIkSolver_b0ad40::~FootIkSolver_b0ad40, i: STANDIN GUESS(low); the class of the solver is not known, only that slot 0 of its table deletes it
 // hkVector4: from bshavok/hkVector4.h, labelled there; also used here for the rotations
+// Func5_140A2F100: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_context, a_timeStep: GUESS(low)
+// hkbContext: declared and labelled in bshavok/hkbEventQueue.h
 #pragma once
 
 #include <cstddef>
@@ -15,6 +18,8 @@
 
 #include "bshavok/hkVector4.h"
 #include "bshavok/hkbBlenderGenerator_b01690.h"
+
+class hkbContext;
 
 // The solver of one leg; it is deleted through its table.
 class FootIkSolver_b0ad40
@@ -73,6 +78,7 @@ public:
 
     // Deletes the solvers, then frees the legs.
     ~hkbFootIkModifier() override;  // compared: 0xb0ad40
+    void Func5_140A2F100(const hkbContext& a_context, float a_timeStep);
 
     bool                         enable;                   // 48
     hkVector4                    gains[3];                 // 50

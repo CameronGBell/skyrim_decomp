@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1dcb16ecabdf264e8d5e2f2dc6e2ef31debf12e45fec5a3ec7d6981374f073e.json",
+  "versions": [
+    {
+      "sha256": "f1dcb16ecabdf264e8d5e2f2dc6e2ef31debf12e45fec5a3ec7d6981374f073e",
+      "base": null,
+      "added": [
+        "?ShiftNodesByc11540@@YAXPEAVhkp3AxisSweep@@PEAVhkpBpNode@1@HHPEBH@Z"
+      ]
+    }
+  ]
+}

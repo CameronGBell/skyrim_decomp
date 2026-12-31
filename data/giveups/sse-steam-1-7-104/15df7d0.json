@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15df7d0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "callee as external member function: one more saved register; callee as static function: the local compare passes"
+      ],
+      "still_differs": "nothing with a static callee; the saved register with an external one",
+      "suspected_cause": "the original callee is known to the compiler as file-local, so the caller keeps a register across the call",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x635910",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms on the body of 0x632e60; aligned local buffer"
+      ],
+      "still_differs": "frame pointer, saved registers and the places of the locals",
+      "suspected_cause": "guess: the deflate helper of 0x632e60 is expanded from another form",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

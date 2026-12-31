@@ -1,52 +1,24 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, DeleteThis, NiObject, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, NiNode, NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRTTI, AsNode, AsParticlesGeom, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSParticleSystemManager, BSParticleSystemManager::Functionff0440: GUESS(low); the queue row's name
 // ParticleSystemNode, children, data, size, first, next, target, flag192, g_particlesRTTI, g_impactRTTI: GUESS(low); offsets and the call sequence read from the listing
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class NiRTTI;
+#include "../nimain/NiObject.h"
 
 // g_particlesRTTI, g_impactRTTI: GUESS(low); type tokens compared after the virtual getters (0x331f120, 0x332e418)
 extern const NiRTTI g_particlesRTTI;
 extern const NiRTTI g_impactRTTI;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();    // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "ref object size");
 
-class NiNode;
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override;                              // 00
-    virtual const NiRTTI* GetRTTI() const;              // 02
-    virtual NiNode* AsNode();                          // 03
-    virtual void* AsSwitchNode();                      // 04
-    virtual void* AsFadeNode();                        // 05
-    virtual void* AsMultiBoundNode();                  // 06
-    virtual void* AsGeometry();                        // 07
-    virtual void* AsTriStrips();                       // 08
-    virtual void* AsTriShape();                        // 09
-    virtual void* AsSegmentedTriShape();               // 0A
-    virtual void* AsSubIndexTriShape();                // 0B
-    virtual void* AsDynamicTriShape();                 // 0C
-    virtual void* AsNiGeometry();                      // 0D
-    virtual void* AsNiTriBasedGeom();                  // 0E
-    virtual void* AsNiTriShape();                      // 0F
-    virtual void* AsParticlesGeom();                   // 10
-};
 static_assert(sizeof(NiObject) == 0x10, "object size");
 
 // ParticleSystemNode: GUESS(low); element of the linked list walked after the type check

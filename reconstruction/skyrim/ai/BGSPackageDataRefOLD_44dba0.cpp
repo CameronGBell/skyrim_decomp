@@ -11,7 +11,7 @@ const IAIWorldLocation* BGSPackageDataRefOLD::AllocateLocation(AIWorldLocationCo
 {
     const AutoMemContext    memoryContext(kMemoryContext);
     const IAIWorldLocation* location = nullptr;
-    const ObjectRefHandle   handle(value);
+    const ObjectRefHandle   handle{ value };
     const ObjectRefHandlePtr refr(handle);
     if (refr) {
         location = CreateRefLocation448940(refr, kRadius);

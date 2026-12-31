@@ -4,12 +4,14 @@
 // Adapted bodies: BGSWaterCollisionManager::bhkWaterfall::Update from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_8_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSWaterCollisionManager::bhkWaterfall::Update: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSWaterCollisionManager, BGSWaterCollisionManager::bhkWaterfall, BGSWaterCollisionManager::BGSWaterUpdateI, hkpShape, TESForm, TESObjectREFR: EXE_RTTI
+// BGSWaterCollisionManager, BGSWaterCollisionManager::bhkWaterfall, BGSWaterCollisionManager::BGSWaterUpdateI, hkpShape: EXE_RTTI
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // BGSWaterUpdateI::flags, BGSWaterUpdateI::trackedBodies, BGSWaterUpdateI::trackedBodiesCapacity, BGSWaterUpdateI::trackedBodiesCount, BGSWaterUpdateI::next, BGSWaterUpdateI::waterType, BGSWaterUpdateI::body: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSWaterCollisionManager::RefInWater, BSCurrent::ActionArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSWaterUpdateI::currents: GUESS(low); the Fallout 4 counterpart is current
 // BSTSmallArray, ObjectRefHandle, hkpCollidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // ReferencePointer, ApplyCurrents_526fb0, BGSWaterCollisionManager::WaterBody, WaterBody::collidable, RefInWater::bodies, RefInWater::reference, BSTSmallArray::capacity, BSTSmallArray::heap, BSTSmallArray::local, BSTSmallArray::size, Slot01 to Slot03, unk04 to unk1C: GUESS(low); placeholders for the parts not used here and local names
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd6ed0.cpp:246 resembles BSTSmallArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -20,21 +22,11 @@
 #include <intrin.h>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 class hkpCollidable;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ReferencePointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

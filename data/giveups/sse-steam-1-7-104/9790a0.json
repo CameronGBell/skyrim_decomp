@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9790a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged functor UpdateConstellationAnims, a list of skills as an array, forms of the two loops"
+      ],
+      "still_differs": "same length, 1085 of 1097 bytes; a flag is cleared before the first test of the loop over the perks, in the image after it",
+      "suspected_cause": "two forms give equal bytes but have a test that cannot matter or two names for one object",
+      "best_similarity": 99.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

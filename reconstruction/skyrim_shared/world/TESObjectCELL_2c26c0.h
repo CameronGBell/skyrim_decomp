@@ -1,22 +1,16 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESObjectREFR, formFlags, spinLock, references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2c26c0, Function1b4d80, Function2cbef0, ReferenceTable2c26c0, ReferenceSlot2c26c0, ReferenceSlotBlock2c26c0, ReferenceEntries2c26c0, reference, next, blockHeader, slots, slotCount, freeCount, lastFree, chainEnd, block, entries, ReferenceVisitor2c26c0, VisitorInvoker2c26c0, ForEachReference, ForEachImpl, Visitor, table, target, visitor: GUESS(low)
-// CellLock2c26c0, baseForm, unk00, unk14, unkB8, TESForm: GUESS(low)
+// TESObjectCELL, formFlags, spinLock, references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function2c26c0, Function1b4d80, Function2cbef0, ReferenceTable2c26c0, ReferenceSlot2c26c0, ReferenceSlotBlock2c26c0, ReferenceEntries2c26c0, reference, next, blockHeader, slots, slotCount, freeCount, lastFree, chainEnd, block, entries, ReferenceVisitor2c26c0, VisitorInvoker2c26c0, ForEachReference, ForEachImpl, Visitor, target, visitor: GUESS(low)
+// CellLock2c26c0, unk00, unk14, unkB8: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm;
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk00[0x40];
-    TESForm*     baseForm;
-};
 
 class CellLock2c26c0
 {

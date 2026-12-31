@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbade90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared loop and explicit transpose, vector versus scalar result, mask storage and selector width."
+      ],
+      "still_differs": "319/388. Reuse of the sign mask and shift width differ during the two largest-axis selections.",
+      "suspected_cause": "The helper loads its sign mask once for both selections. The first selector may use a narrower integer type.",
+      "best_similarity": 82.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

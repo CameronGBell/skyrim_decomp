@@ -11,7 +11,7 @@ struct Obje3b7b0
 {
     std::uint8_t unk00[0x20];
     std::uint64_t q20;
-    std::uint8_t b28[0x10];
+    std::uint64_t b28[2];
     std::uint64_t q38;
     std::uint64_t q40;
 };

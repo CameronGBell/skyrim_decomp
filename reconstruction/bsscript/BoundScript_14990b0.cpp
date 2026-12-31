@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header; Fallout 4 PDB names through the included headers).
+// Source exposure: mixed (sibling source; the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header; Fallout 4 PDB names through the included headers; the included leaves/ScopedCtx_147420.h, labelled there).
 // Code origin: adapted from the cited sibling body; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -6,6 +6,7 @@
 // 0x14990b0 BSScript::BoundScript::Create
 // CI hash: 0x14990b0 ?Create@BoundScript@BSScript@@SAXAEAV?$ScriptPointer14990b0@VBoundScript@BSScript@@@@AEBVBSFixedString@@W4DiffType@12@AEAV?$SettingArray14990b0@UPropertySetting@BoundScript@BSScript@@@@@Z
 // Adapted bodies: BoundScript::Create, BoundScript::operator new, the assignment of ScriptPointer14990b0, after BSTSmartPointer there
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 #include "BoundScript_14990b0.h"
 
 #include "../leaves/ScopedCtx_147420.h"
@@ -18,7 +19,8 @@ constexpr std::uint32_t kScriptContext = 0x18;
 
 namespace BSScript
 {
-    // Makes the script while the thread has a memory tag of its own set, and hands it to the result.
+    // Makes the script while the thread has a memory tag of its own set, and hands it to the result. Without values
+    // the script gets no data pointer.
     void BoundScript::Create(ScriptPointer14990b0<BoundScript>& a_result, const BSFixedString& a_type, DiffType a_diffType,
         SettingArray14990b0<PropertySetting>& a_values)
     {

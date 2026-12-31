@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SettingT, Setting: EXE_RTTI
 // Setting::~Setting, Setting::Unk_01, Setting::Data, Setting::data, Setting::name, b, f, i, s, u: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Collection, a_name, a_value, context: GUESS(low)
+// Collection, Value, a_name, a_value, a_default, a_switch, a_number, context: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,8 +17,12 @@
 class Setting
 {
 public:
+    // The value; its type follows from the first letter of the setting's name.
     union Data
     {
+        explicit Data(bool a_switch) : b(a_switch) {}
+        explicit Data(float a_number) : f(a_number) {}
+
         bool          b;
         float         f;
         std::int32_t  i;
@@ -26,14 +30,10 @@ public:
         std::uint32_t u;
     };
 
-    Setting(const char* a_name, bool a_value) : name(a_name)
+    // Starts with the value the game uses when no file changes it.
+    template <class Value>
+    Setting(const char* a_name, Value a_default) : data(a_default), name(a_name)
     {
-        data.b = a_value;
-    }
-
-    Setting(const char* a_name, float a_value) : name(a_name)
-    {
-        data.f = a_value;
     }
 
     virtual ~Setting();     // 00; body at 0xfc2320, declared only

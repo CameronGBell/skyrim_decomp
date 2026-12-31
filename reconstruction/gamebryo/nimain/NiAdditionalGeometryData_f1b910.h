@@ -5,7 +5,7 @@
 // NiAdditionalGeometryData::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::LoadBinary, NiStream, NiBinaryStream, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAGDDataStream, NiAGDDataBlock, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, numVertices, numStreams, dataStreams, dataBlock, dataBlockSize, data, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown0C, unknown10, unknown17: GUESS(low) STANDIN
+// NiAGDDataStream, NiAGDDataBlock, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, numVertices, numStreams, dataStreams, dataBlock, dataBlockSize, data, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown0C, unknown10, unknown11, unknown17, ownsData: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -124,7 +124,8 @@ struct NiAGDDataBlock
     std::uint32_t dataBlockSize;   // 00
     std::uint32_t unknown04;       // 04
     void*         data;            // 08
-    std::uint8_t  unknown10[0x8];  // 10
+    std::uint8_t  ownsData;        // 10
+    std::uint8_t  unknown11[0x7];  // 11
 };
 static_assert(sizeof(NiAGDDataBlock) == 0x18, "NiAGDDataBlock size");
 

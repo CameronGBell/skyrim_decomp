@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe695f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "twelve forms of the sum; all eight fields read before the calls gained most"
+      ],
+      "still_differs": "two of the eight sizes are kept on the stack; about 32% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

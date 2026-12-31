@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x679330",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Restructure sit/sleep state checks",
+        "Adjust switch and branch ordering",
+        "Test helper split"
+      ],
+      "still_differs": "Candidate is two bytes longer with major control-flow divergence around sit/sleep state handling.",
+      "suspected_cause": "Likely matches the sit/sleep state fold wall pattern (rule 41).",
+      "best_similarity": 32.88,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a raw handle output followed by pointer adoption, separate state returns and a shared state accessor."
+      ],
+      "still_differs": "The state mask is shared by the entry test and both fixed comparisons.",
+      "suspected_cause": "The optimizer merges repeated state queries despite separate early returns.",
+      "best_similarity": 76.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Built the full conventional candidate with direct member access, object handle lookup, furniture state checks and matching cleanup.",
+        "Iterated the allowed-state condition through many conventional source shapes while keeping the matched body and return layout.",
+        "No pragma, compiler flag or hand-written intrinsic was needed; the remaining gap is conventional codegen."
+      ],
+      "still_differs": "The best candidate is 275 bytes against the 292-byte target, with 226 of 292 aligned matching bytes. The body, cleanup and return paths match; only the opening flag test differs, testing the raw flags once and masking separately for each allowed value.",
+      "suspected_cause": "The source form that makes the compiler test the raw flags first and repeat the mask for each allowed value has not been found while preserving the matched body and return layout.",
+      "best_similarity": 77.4,
+      "similarity_basis": "226 of 292 aligned matching bytes from the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

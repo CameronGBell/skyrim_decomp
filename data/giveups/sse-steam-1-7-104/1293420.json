@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1293420",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form of the reply handler"
+      ],
+      "still_differs": "the early exit gives up the control block inline; about 57% of the instructions",
+      "suspected_cause": "the shared pointer in the first exit",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a shared pointer by value, then a dynamic cast"
+      ],
+      "still_differs": "the original releases the shared pointer in place in the first exit and by a call at the end; 354 against 375 bytes",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 21.87,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

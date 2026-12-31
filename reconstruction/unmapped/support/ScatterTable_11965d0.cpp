@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11965d0 ScatterTable_11965d0::SetAtImpl
 // CI hash: 0x11965d0 ??$SetAtImpl@UNoOpPreviousValueFunctor_11965d0@@@ScatterTable_11965d0@@QEAA_NAEBUFixedString_11965d0@@0AEAUNoOpPreviousValueFunctor_11965d0@@@Z
+// 0x1196510 BSTranslator::AddTranslation
 // Adapted bodies: ScatterTable_11965d0::SetAtImpl from unmapped/support/ScatterTable_148c720.cpp in this repository; ScatterTable11967a0::GetNewEntry is included, not copied.
 #include "ScatterTable_11965d0.h"
 
@@ -62,3 +63,10 @@ bool ScatterTable_11965d0::SetAtImpl(const FixedString_11965d0& arKey, const Fix
 // The instance whose functor ignores the replaced value.
 template bool ScatterTable_11965d0::SetAtImpl<NoOpPreviousValueFunctor_11965d0>(
     const FixedString_11965d0&, const FixedString_11965d0&, NoOpPreviousValueFunctor_11965d0&);
+
+// Stores the text shown for a key; a text stored earlier under the same key is replaced.
+bool BSTranslator::AddTranslation(const FixedString_11965d0& arKey, const FixedString_11965d0& arTranslation)
+{
+    NoOpPreviousValueFunctor_11965d0 previousValue;
+    return translations.SetAtImpl(arKey, arTranslation, previousValue);
+}

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysSphericalCollider, NiPSysCollider, NiPSysColliderManager, NiPSysSpawnModifier: EXE_RTTI
 // NiPSysSphericalCollider::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // m_fBounce, m_bSpawnOnCollide, m_bDieOnCollide, m_pkSpawnModifier, m_kCollisionPoint, m_fCollisionTime, m_pkManager, m_spNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk40: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
@@ -11,18 +11,11 @@
 
 #include "gamebryo/nianimation/NiInterpolator.h"
 #include "gamebryo/nimain/NiPointer_f15600.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
 // Not used by value here: the modifier that spawns on collision and the manager that owns the collider.
 class NiPSysSpawnModifier;
 class NiPSysColliderManager;
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class NiPSysCollider : public NiObject
 {

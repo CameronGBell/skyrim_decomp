@@ -6,7 +6,7 @@
 // Reply13a2e00: GUESS(low) STANDIN; what the request asks for
 // g_name1b010d0, g_name1b010f0, g_name1b02000, g_path1b02060: GUESS(low); texts of the image, named by address
 // a_amount, a_callback, a_currencyExternalId, a_isGlobal, a_session: GUESS(low)
-// WebRequest, Session, RequestCallback and the functions they declare: labelled in WebRequest_1353b50.h
+// OptionalFlag, WebRequest, Session, RequestCallback and the functions they declare: labelled in WebRequest_1353b50.h
 #pragma once
 
 #include <cstddef>

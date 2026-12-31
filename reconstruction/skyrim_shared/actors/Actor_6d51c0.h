@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Actor::Function6d51c0: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); placeholder name for MagicTarget::Func9; the unit keeps the placeholder class Actor
-// ActiveEffect, ActiveEffect::Function5bb090, ReturnLeaf1539e0, ReturnLeaf1539e0::Invoke, ActorProcess, ActorProcess::Function7271e0: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); callee placeholders, declared as stand-ins
+// ActiveEffect, ActiveEffect::Function5bb090, ReturnLeaf1539e0, ReturnLeaf1539e0::Invoke, ActorProcess::Function7271e0: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); callee placeholders, declared as stand-ins
+// ActorProcess: EXE_RTTI; through skyrim/ai/ActorProcess.h
 // EffectDataLike, ActiveEffect::unk48: GUESS(low); stand-ins for the effect's own data and the member the function tests
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../skyrim/ai/ActorProcess.h"
 
 class EffectDataLike;
 
@@ -23,12 +25,6 @@ public:
 struct ReturnLeaf1539e0
 {
     static std::int32_t Invoke(EffectDataLike* a_data);
-};
-
-class ActorProcess
-{
-public:
-    void Function7271e0();
 };
 
 class Actor

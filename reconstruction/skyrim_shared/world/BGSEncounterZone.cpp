@@ -11,6 +11,8 @@
 // 0x28fbc0 BGSEncounterZone::SaveGame
 // 0x28f850 BGSEncounterZone::InitItemImpl
 #include "BGSEncounterZone.h"
+#include "../forms/BGSSaveFormBuffer_1e5700.h"
+#include "../forms/BGSLoadFormBuffer_1e5770.h"
 
 #include <cstring>
 
@@ -21,7 +23,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// GetChangeFlags: GUESS(low); the save buffer's change-flag dword sits at 0x1b, unaligned, past the byte TESForm.h models (header-gap BGSSaveFormBuffer).
+// GetChangeFlags: GUESS(low); the save buffer's change-flag dword starts at 0x1b, unaligned, and runs past the one byte BGSSaveFormBuffer_1e5700.h models there (header-gap BGSSaveFormBuffer).
 // No address line: both calls are inlined into SaveGame, and no retail address is claimed for a standalone copy.
 static std::uint32_t GetChangeFlags(BGSSaveFormBuffer* a_buf)
 {

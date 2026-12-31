@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceEffectWaterDisplacement, ImageSpaceEffect: CRASHLOGGER_PDB(59818@2026.10.24); names only
@@ -11,11 +11,14 @@
 // Adapted bodies: none. The origin check reports NiPointer::~NiPointer as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "ParamArray_153dc30.h"
 
 class NiRefObject
 {
@@ -51,53 +54,6 @@ public:
 
     T* _ptr;
 };
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
-
-class ParamArray
-{
-public:
-    virtual ~ParamArray();
-
-    void SetAt(std::uint32_t a_index, ImageSpaceEffectParam* a_element)
-    {
-        if (a_index >= _freeIdx) {
-            _freeIdx = static_cast<std::uint16_t>(a_index + 1);
-            if (a_element) {
-                ++_size;
-            }
-        } else if (_data[a_index]) {
-            if (!a_element) {
-                --_size;
-            }
-        } else if (a_element) {
-            ++_size;
-        }
-        _data[a_index] = a_element;
-    }
-
-    ImageSpaceEffectParam** _data;  // 08
-    std::uint16_t _capacity;        // 10
-    std::uint16_t _freeIdx;         // 12
-    std::uint16_t _size;            // 14
-    std::uint16_t _growthSize;      // 16
-};
-
-class ImageSpaceEffect
-{
-public:
-    ImageSpaceEffect();
-    virtual ~ImageSpaceEffect();
-
-    std::uint8_t unk08[0x20];
-    ParamArray params;  // 28
-    std::uint8_t unk40[0x50];
-};
-static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
 
 class ImageSpaceEffectWaterDisplacement : public ImageSpaceEffect
 {

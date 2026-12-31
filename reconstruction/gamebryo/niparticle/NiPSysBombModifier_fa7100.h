@@ -5,23 +5,16 @@
 // NiPSysBombModifier, NiPSysBombModifier::Functionfa7100, NiPSysBombModifier::NiPSysBombModifier: GUESS(low)
 // BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, NiPSysModifier, NiPSysModifier::NiPSysModifier: CRASHLOGGER_PDB(59818@2026.10.24)
 // ORDER, ORDER::kSpawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // linkedObject, bombPosition, field44, field48, field4C, field50, BombPosition, g_vtbl_fa7100: GUESS(low); member meanings guessed from the copies the body makes
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/NiRefObject.h"
 
 class NiAVObject;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint8_t unk08[0x8];
-};
 
 class NiObject : public NiRefObject
 {

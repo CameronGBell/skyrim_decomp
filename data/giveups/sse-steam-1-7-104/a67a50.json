@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa67a50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared external and inline text tests, bounded comparisons and explicit equality loops with both GS options."
+      ],
+      "still_differs": "The shared crosshair lookup aligns with a bounded loop. The switch and the fixed-length comparisons still have different layouts.",
+      "suspected_cause": "The two shorter names may use an inlined comparison specialized on a fixed string array.",
+      "best_similarity": 16.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

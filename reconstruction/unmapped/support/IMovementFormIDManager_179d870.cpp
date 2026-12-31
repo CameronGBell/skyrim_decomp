@@ -5,7 +5,9 @@
 // Adapted bodies: none
 // 0x179d870 g_object20b8040 (teardown)
 // CI hash: 0x179d870 ??__Fg_object20b8040@@YAXXZ
+// The stored table identifies ProcessListMovementInterface. Initializer 0xa7fe0
+// publishes its address at 0x324ea28 and registers this cleanup.
 #include "IMovementFormIDManager_179d870.h"
 
 // Destroys the object when the program ends.
-Object179d870 g_object20b8040;
+ProcessListMovementInterface g_object20b8040;

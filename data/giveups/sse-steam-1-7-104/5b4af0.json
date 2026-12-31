@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5b4af0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "19 forms without the unused script value"
+      ],
+      "still_differs": "agrees only with an empty script value that is never used",
+      "suspected_cause": "an inline helper with a result that this caller ignores",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

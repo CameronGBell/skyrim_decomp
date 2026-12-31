@@ -11,7 +11,7 @@ bool GetAllowWorldInteractions(TESObjectREFR* ref, void*, void*, double* result)
     double value = g_doubleOne;
     *result = 1.0;
     if (ref) {
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
             value = actor->Function674970(9) ? 0.0 : g_doubleOne;
             *result = value;

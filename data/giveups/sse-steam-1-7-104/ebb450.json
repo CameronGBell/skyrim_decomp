@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xebb450",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form with the merged memory context and callee classes"
+      ],
+      "still_differs": "one buffer serves the hardware query and the thread name, and the start; about 32% of the instructions",
+      "suspected_cause": "a shared local buffer",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b51e211d9fb9cb41e21b0e90f65d789186c9d1efffb94f6c695b68e89eb91e49",
+        "object_sha256": "4f563277fa34e9428c19496fbeb95b09de2669474b16629826096137be4ae9d9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/declarations/NiAVObject.h",
+          "reconstruction/declarations/NiObject.h",
+          "reconstruction/declarations/NiObjectNET.h",
+          "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.cpp",
           "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.h"
@@ -39,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52894404806,
     "rva": "0x2da100",
     "schema": 2,
-    "source_sha256": "bee5dd3f01af1d05215753d2e7fab153e9568087638127cee39773ca0777a2cb",
+    "source_sha256": "7a099d2d16a881f8f29775d19e6fa27583040347ff475c79806d0fec77122223",
     "status": "pass",
     "symbols": [
       "?Function2da100@TESObjectCELL@@QEAA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z"
@@ -95,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b73b322083386049031c625f48f37b0e2ccc21024c7e2525cf3e1f6b20b50805",
           "code_sections": 4,
-          "object_sha256": "b51e211d9fb9cb41e21b0e90f65d789186c9d1efffb94f6c695b68e89eb91e49"
+          "object_sha256": "4f563277fa34e9428c19496fbeb95b09de2669474b16629826096137be4ae9d9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.cpp",
-          "source_revision": "bee5dd3f01af1d05215753d2e7fab153e9568087638127cee39773ca0777a2cb"
+          "source_revision": "7a099d2d16a881f8f29775d19e6fa27583040347ff475c79806d0fec77122223"
         },
         "symbol_map_sha256": "6ac2582bf9e90e8ccb341d7aa6f7d3c24659993bb3062969ac7b7ce40d9dfaff",
         "target": {
@@ -212,10 +217,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.cpp",
-    "digest": "bee5dd3f01af1d05215753d2e7fab153e9568087638127cee39773ca0777a2cb",
+    "digest": "7a099d2d16a881f8f29775d19e6fa27583040347ff475c79806d0fec77122223",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/declarations/NiAVObject.h",
+      "reconstruction/declarations/NiObject.h",
+      "reconstruction/declarations/NiObjectNET.h",
+      "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.cpp",
       "reconstruction/skyrim_shared/world/TESObjectCELL_2da100.h"

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1476900",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "argument types and the order of the calculation",
+        "buffer helpers",
+        "other scopes of the formatting"
+      ],
+      "still_differs": "the size agrees; the saved locals and the cleanup differ",
+      "suspected_cause": "not known",
+      "best_similarity": 65.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

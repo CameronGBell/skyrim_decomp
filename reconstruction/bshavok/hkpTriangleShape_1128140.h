@@ -61,6 +61,8 @@ extern float g_degenerateTriangleTolerance;
 class hkpSimpleMeshShape : public hkpShape, public MeshShapeContainer
 {
 public:
+    explicit hkpSimpleMeshShape(float a_radius);  // callee at 0x11280c0, compared in hkpSimpleMeshShape_11280c0.cpp
+
     virtual void    GetAabb(const hkTransform& a_transform, float a_tolerance, hkAabb& a_aabbOut) const;
     std::uint32_t   GetFirstKey() const override;
     std::uint32_t   GetNextKey(std::uint32_t a_key) const override;

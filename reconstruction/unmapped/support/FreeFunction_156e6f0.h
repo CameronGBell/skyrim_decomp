@@ -1,14 +1,14 @@
+// Source exposure: mixed (CrashLogger PDB names and sibling-build symbol names through the included headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function156e6f0, Obj156e6f0, a_obj: GUESS(low)
+// NiString, m_kHandle: from NiString_156e5e0.h, labelled there; StringHeader_156e570, capacity: from FreeFunction_156e570.h, labelled there
+// GetTextCapacity156e6f0: GUESS(low)
 #pragma once
 
-#include <cstdint>
+#include <cstddef>
 
-struct Obj156e6f0
-{
-    const std::uint8_t* ptr00;  // 00
-};
+#include "../../gamebryo/nimain/NiString_156e5e0.h"
+#include "FreeFunction_156e570.h"
 
-const std::uint8_t* Function156e6f0(const Obj156e6f0* a_obj);  // compared: 0x156e6f0
+
+std::size_t GetTextCapacity156e6f0(const NiString& a_string);  // compared: 0x156e6f0

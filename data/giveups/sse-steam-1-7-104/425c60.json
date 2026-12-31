@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x425c60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Signed and unsigned loops, direct float tests, getter returning a float or success with output, slot enum."
+      ],
+      "still_differs": "Success and output matched unroll factor but compiler used a shifted induction variable.",
+      "suspected_cause": "Helper inlining and induction variable simplification.",
+      "best_similarity": 70.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

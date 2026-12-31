@@ -17,6 +17,20 @@ class hkpSimulationIsland;
 
 struct IslandArrays
 {
+    // Revalidate: GUESS(low); reducing constraints may change island membership.
+    // If two active islands become zero and none are inactive, index 0
+    // moves to -1 and the traversal is complete.
+    bool Revalidate(std::int32_t& a_index) const
+    {
+        if (a_index >= active._size) {
+            a_index = active._size - 1;
+            if (a_index < -inactive._size) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // One of the islands.
     hkpSimulationIsland* GetIsland(std::int32_t a_index) const
     {

@@ -1,8 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; locations in the FO3 and FO4 siblings, reported by the origin check and not opened).
 // Code origin: reconstruction written from the pinned image listing; member names from CommonLibSSE-NG; the bodies named under "Adapted bodies" are adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TypeInfo::operator= is similar to CommonLibSSE-NG@b93280e src/RE/T/TypeInfo.cpp and SimpleArray::operator[] to include/RE/M/MemoryManager.h (MIT).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:6400 resembles SimpleArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141330000_8_o2.cpp:92 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141390000_9_o2.cpp:78 resembles TypeInfo::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_2_o2.cpp:962 resembles SimpleArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSScript, NF_util, StaticFunctionTag, NativeFunction0, NativeFunction1, NativeFunction2, NativeLatentFunction1: EXE_RTTI
 // NativeFunctionBase, NativeFunctionBase::NativeFunctionBase, _name, _objName, _stateName, _retType, _descTable, _isStatic, _isCallableFromTasklet, _isLatent, _userFlags, _docString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these constructors use is declared

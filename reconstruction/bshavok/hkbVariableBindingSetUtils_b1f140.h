@@ -7,6 +7,9 @@
 // BindingMemberType, kBool, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kReal, minValues, maxValues, boolChanged: GUESS(low)
 // Clamp, Integer, T, a_state, a_binding, a_variable, a_variableIndex, a_member, a_noteChange, a_clamp, a_toVariable, a_value, a_min, a_max: GUESS(low)
 // number, value, oldValue, member, unk00, unk50: GUESS(low)
+// updateBinding: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_noteChange, a_object: GUESS(low)
+// variableValueSet, characterPropertyValues, variableInfos, characterPropertyInfos, numVariables, numCharacterProperties, numVariableBounds, offsetInObjectPlusOne, unk10, unk18, unk20, unk28, unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,23 +34,40 @@ enum BindingMemberType : std::uint8_t
 
 struct VariableBinding
 {
-    std::uint8_t      unk00[0x22];  // 00
-    BindingMemberType memberType;   // 22
+    std::uint8_t      unk00[0x10];            // 00
+    std::int32_t      offsetInObjectPlusOne;  // 10, a binding without it is skipped
+    std::uint8_t      unk14[0xE];             // 14
+    BindingMemberType memberType;             // 22
+    std::uint8_t      unk23[0x5];             // 23
 };
+static_assert(sizeof(VariableBinding) == 0x28, "VariableBinding size");
 
 struct VariableBindingState
 {
-    std::uint8_t            unk00[0x40];  // 00
-    const hkbVariableValue* minValues;    // 40
-    const hkbVariableValue* maxValues;    // 48
-    std::uint8_t            unk50[0xC];   // 50
-    bool                    boolChanged;  // 5C
+    void*                   variableValueSet;         // 00
+    void*                   characterPropertyValues;  // 08
+    void*                   unk10;                    // 10
+    void*                   unk18;                    // 18
+    void*                   unk20;                    // 20
+    void*                   unk28;                    // 28
+    const void*             variableInfos;            // 30
+    const void*             characterPropertyInfos;   // 38
+    const hkbVariableValue* minValues;                // 40
+    const hkbVariableValue* maxValues;                // 48
+    std::int32_t            numVariables;             // 50
+    std::int32_t            numCharacterProperties;   // 54
+    std::int32_t            numVariableBounds;        // 58
+    bool                    boolChanged;              // 5C
 };
 static_assert(offsetof(VariableBindingState, boolChanged) == 0x5C, "boolChanged offset");
 
 class hkbVariableBindingSetUtils
 {
 public:
+    // Copies one binding between its variable and the member of a_object.
+    static void updateBinding(VariableBindingState& a_state, VariableBinding& a_binding, bool a_noteChange, void* a_object,
+        bool a_toVariable);  // callee at 0xb1ecb0
+
     // Copies between an integer variable and the member it is bound to: into the variable when a_toVariable is set,
     // otherwise into the member. A value for the variable is kept in the variable's range when a_clamp is set.
     // Integer is the type of the variable.

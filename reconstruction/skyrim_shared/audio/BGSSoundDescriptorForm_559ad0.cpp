@@ -6,22 +6,17 @@
 // Adapted bodies: none
 #include "BGSSoundDescriptorForm_559ad0.h"
 
-// Function0ce2240: GUESS(low); helper, writes a 32-bit value through its first argument
-void Function0ce2240(std::uint32_t* a_out, std::uint64_t a_value, std::uint32_t a_seed);
-
-// g_table1e73b0: GUESS(low); global hash table object at the referenced address
-extern HashTable1e73b0 g_table1e73b0;
-
-void BGSSoundDescriptorForm::Function559ad0(std::uint64_t a_value)
+// Index a nonzero value by the hash of a descriptor address.
+void BGSSoundDescriptorForm::Function559ad0(BGSSoundDescriptorForm* a_form, std::uint64_t a_value)
 {
-    if (!this) {
+    if (!a_form) {
         return;
     }
     std::uint32_t key = 0;
     if (!a_value) {
         return;
     }
-    Function0ce2240(&key, reinterpret_cast<std::uint64_t>(this), 1);
+    Function0ce2240(&key, reinterpret_cast<std::uint64_t>(a_form), 1);
     bool replaced;
     g_table1e73b0.Function1e73b0(key, a_value, &replaced);
 }

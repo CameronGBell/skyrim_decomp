@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x940fc0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early returns",
+        "single result with a switch on form type",
+        "extra null-slot local"
+      ],
+      "still_differs": "the target keeps the process pointer as a value and shares one zero across tests; epilogue shape",
+      "suspected_cause": "the original shares one zero between the process test, the equip slot and the result",
+      "best_similarity": 60.06,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried form switch, hand-slot helper, nullable player process accessor and explicit null branches."
+      ],
+      "still_differs": "The initial guard skips the intermediate process pointer check.",
+      "suspected_cause": "The compiler folds a conditional pointer into two short-circuit guards.",
+      "best_similarity": 91.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "Checked 64-bit argument tests against the 32-bit task signature.",
+        "Reviewed the initial guard control flow."
+      ],
+      "still_differs": "The target checks both arguments as 64-bit values while the task symbol takes 32-bit parameters.",
+      "suspected_cause": "The task symbol parameter types differ from the target code.",
+      "best_similarity": 25.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

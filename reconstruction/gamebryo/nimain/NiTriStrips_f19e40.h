@@ -2,8 +2,9 @@
 // Code origin: adapted from the sibling decompilation named in the .cpp; stand-in declarations come from it too.
 // SPDX-License-Identifier: CC0-1.0
 // NiTriStrips, NiTriStrips::~NiTriStrips: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declaration taken from the sibling decompilation, identity with this function unproven
 #pragma once
+
+#include "NiPointer_194880.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* apValue);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* apValue);
@@ -31,34 +32,6 @@ class NiRefObject : public NiMemObject
     {
         if (InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)) == 0)
             DeleteThis();
-    }
-};
-
-template <class T> class NiPointer
-{
-  public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0)
-    {}
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = object;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    operator T*() const
-    {
-        return m_pObject;
-    }
-    T* operator->() const
-    {
-        return m_pObject;
     }
 };
 

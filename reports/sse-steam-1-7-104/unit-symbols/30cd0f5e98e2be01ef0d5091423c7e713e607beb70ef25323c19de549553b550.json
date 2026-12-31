@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Function1552280@@YA_NPEAXI@Z": {
+      "rva": 22356608,
+      "size": 800
+    },
+    "?g_shaderMode_tls_0x9f0@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 2544,
+      "size": null
+    },
+    "?GetVertexShader_1552280@@YAII@Z": {
+      "rva": 22598720,
+      "size": null
+    },
+    "?GetPixelShader_1552280@@YAII@Z": {
+      "rva": 22598736,
+      "size": null
+    },
+    "?SetupShaders_1552280@@YA_NPEAXIII@Z": {
+      "rva": 22516000,
+      "size": null
+    },
+    "?g_shadowState_1552280@@3URendererShadowState_1552280@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?g_renderTargetMgr_1552280@@3PEAURenderTargetMgr_1552280@@EA": {
+      "rva": 53699664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1552280@@YA_NPEAXI@Z",
+        "rva": "0x1552280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderMode_tls_0x9f0@@3IA",
+        "tls_offset": "0x9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVertexShader_1552280@@YAII@Z",
+        "rva": "0x158d440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPixelShader_1552280@@YAII@Z",
+        "rva": "0x158d450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetupShaders_1552280@@YA_NPEAXIII@Z",
+        "rva": "0x1579120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState_1552280@@3URendererShadowState_1552280@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderTargetMgr_1552280@@3PEAURenderTargetMgr_1552280@@EA",
+        "rva": "0x3336450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

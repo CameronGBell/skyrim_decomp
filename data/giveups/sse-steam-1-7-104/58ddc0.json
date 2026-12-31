@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x58ddc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "spellings of the flags, shapes of the entry, a helper for the loop, orders of the declarations"
+      ],
+      "still_differs": "48 lines; the choice of the flags and the spilled values differ",
+      "suspected_cause": "unknown",
+      "best_similarity": 43.2,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

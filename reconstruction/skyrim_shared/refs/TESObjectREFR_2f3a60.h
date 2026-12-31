@@ -1,11 +1,13 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, ExtraStartingPosition, ExtraDataList, BSExtraData: EXE_RTTI
+// TESObjectREFR, ExtraStartingPosition, ExtraDataList: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraDataList::GetExtraDataUnsafe, TESObjectREFR::sub_1402993E0, TESObjectREFR::SetPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList, BSExtraData, ExtraDataType, next, _extraData, _lock, BaseExtraList, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraDataType, _extraData, _lock, BaseExtraList, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, FILE_POS_ROT, pos, rot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FILE_POS_ROT, pos, rot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ExtraStartingPosition, startPosition, location: CRASHLOGGER_PDB(59818@2026.10.24); layout fields
 // TESObjectREFR::SetAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kStartingPositionType, unkNN: GUESS(low)
@@ -13,13 +15,9 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../extradata/BSReadLockGuard_16e240.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../extradata/BSExtraData.h"
 
 struct FILE_POS_ROT
 {
@@ -29,16 +27,6 @@ struct FILE_POS_ROT
 
 enum class ExtraDataType
 {
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual ExtraDataType GetType() const = 0;
-
-    // 08
-    BSExtraData* next;
 };
 
 class BGSLocation;
@@ -53,33 +41,6 @@ public:
 };
 static_assert(offsetof(ExtraStartingPosition, startPosition) == 0x10, "startPosition offset");
 static_assert(offsetof(ExtraStartingPosition, location) == 0x28, "location offset");
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& owner) : held(&owner) { held->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (held) {
-            held->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
 
 class ExtraDataList
 {

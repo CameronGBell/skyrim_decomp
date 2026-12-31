@@ -3,33 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatMember, CombatMember::memberHandle, CombatMember::groupStrengthUpdateTimer, CombatMember::threatValue: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h and CombatMember.h
 // NiTPrimitiveArray_CombatGroup__: CRASHLOGGER_PDB(59818@2026.10.24); the owner it names for the caller at RVA 0x8521a0
-// TESForm, TESObjectREFR, Actor, ActorHandle, BSTArray, BSTArray::clear, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// CombatGroup::Function819730, NiTPrimitiveArray_CombatGroup__::Function852bb0, g_combatGroups3254a78, TESForm::unk08, BSTArray::unk0C, BSTArray::unk14, a_group, a_actor: GUESS(low); the merged unit gamebryo/nimain/NiTPrimitiveArray_CombatGroup___852bb0.h gives the callee the same name
+// ActorHandle, BSTArray, BSTArray::clear, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// CombatGroup::Function819730, NiTPrimitiveArray_CombatGroup__::Function852bb0, g_combatGroups3254a78, BSTArray::unk0C, BSTArray::unk14, a_group, a_actor: GUESS(low); the merged unit gamebryo/nimain/NiTPrimitiveArray_CombatGroup___852bb0.h gives the callee the same name
 // ActorPtr2676c0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x2676c0
-// BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../bsscript/Actor_6c5220.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorPtr2676c0 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

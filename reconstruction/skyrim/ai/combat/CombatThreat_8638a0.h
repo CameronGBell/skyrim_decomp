@@ -4,7 +4,7 @@
 // CombatThreat: EXE_RTTI
 // CombatThreat::SaveGame, AITimeStamp, AITimeStamp::SaveGame, AITimeStamp::timeStamp: CRASHLOGGER_PDB(59818@2026.10.24); CombatThreat::SaveGame is named after the PDB's CombatThreat::LoadGame at 0x8639d0, which reads the same members in the same order
 // BGSSaveGameBuffer, ObjectRefHandle: from the merged header skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // SaveFormID639a80, CombatThreat::Slot00 to CombatThreat::Slot02, CombatThreat::unk08, CombatThreat::formID10, CombatThreat::handle14, CombatThreat::point18, CombatThreat::point24, CombatThreat::unk30, CombatThreat::unk34, CombatThreat::unk38, CombatThreat::unk3C, CombatThreat::time40, CombatThreat::handle44, CombatThreat::unk48, CombatThreat::point58, SavePoint, a_buffer, a_formID, a_flags, a_point: GUESS(low)
 #pragma once
 
@@ -12,13 +12,8 @@
 #include <cstdint>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct AITimeStamp

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: declarations written by hand from the community headers and the local listings; a minimal stand-in layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Declarations derived from powerof3/CommonLibSSE are under GPL-3.0-or-later, as the SPDX line says; GPL-3.0 in the labels is the short form that docs/secondary-research.md gives for this licence.
 // 0x151e2e0 BSShaderAccumulator::StartAccumulating
 // 0x151ef00 BSShaderAccumulator::FinishAccumulatingPostResolveDepth
 // BSShaderAccumulator, NiAccumulator: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI
@@ -12,13 +13,15 @@
 // NiAccumulator::camera: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the pointer the compared code stores at 0x10
 // BSShaderAccumulator::unk150: GUESS(low); the counter the compared code tests against zero
 // Unk_00 through Unk_24, Unk_27 through Unk_2A: GUESS(low); placeholder virtual slots that keep the named slots at slots 0x25, 0x26 and 0x2B
-// pad08, pad18 through pad148: GUESS(low); unexamined 8-byte members that keep camera at 0x10 and unk150 at 0x150
+// pad08, pad18 through pad140: GUESS(low); unexamined 8-byte members that keep camera at 0x10 and unk150 at 0x150
+// ShadowSceneNode, BSShaderAccumulator::activeShadowSceneNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 class NiCamera;
+class ShadowSceneNode;
 
 class NiAccumulator
 {
@@ -116,7 +119,7 @@ public:
     std::uint64_t pad130;
     std::uint64_t pad138;
     std::uint64_t pad140;
-    std::uint64_t pad148;
+    ShadowSceneNode* activeShadowSceneNode;  // 148
     std::uint32_t unk150;  // 150
 };
 

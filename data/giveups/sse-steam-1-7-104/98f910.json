@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x98f910",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the character fields split",
+        "the branches the other way round",
+        "other release helpers"
+      ],
+      "still_differs": "the original expands the cleanup of the buffer and of the strings it owns",
+      "suspected_cause": "the destructor of the save entry is visible there",
+      "best_similarity": 31.9,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

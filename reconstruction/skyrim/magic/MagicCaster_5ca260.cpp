@@ -20,7 +20,7 @@ bool MagicCaster::CastSpell(MagicItem* a_spell, TESObjectREFR* a_desiredTarget, 
     SetDualCasting(GetCasterAsActor() && GetCasterAsActor()->GetIsDualCasting());
     if (GetIsDualCasting()) {
         const Actor* const caster = GetCasterAsActor();
-        currentSpellCost = CalcDualCastCost_4221c0(caster ? caster->GetValueOwner() : nullptr, currentSpellCost);
+        currentSpellCost = CalcDualCastCost_4221c0(caster, currentSpellCost);
     }
     if (a_spell->Function151330()) {
         state = State::kDisabled;

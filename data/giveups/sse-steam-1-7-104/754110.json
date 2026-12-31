@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x754110",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "Tested the community small-array storage accessor",
+        "Tested a shared reference for the final array slot",
+        "Simplified the smart-pointer copy to one store with a direct retain",
+        "Tested accessor address expressions and a scoped array alias",
+        "Tested explicit null-body initialization",
+        "Removed the invariant write-mode test and released-state stores from the lock guard"
+      ],
+      "still_differs": "The remaining source-level cause has not been isolated",
+      "suspected_cause": "Unknown; the current evidence does not establish a causal explanation",
+      "best_distance": 50.35,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/754110.cpp"
+      }
+    }
+  ]
+}

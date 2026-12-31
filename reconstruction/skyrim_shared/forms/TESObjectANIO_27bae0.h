@@ -1,21 +1,15 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectANIO, TESObjectANIO::~TESObjectANIO, ::formEditorID, ::unloadEventName, TESModelTextureSwap, TESModelTextureSwap::~TESModelTextureSwap, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectANIO, TESObjectANIO::~TESObjectANIO, ::formEditorID, ::unloadEventName, TESModelTextureSwap, TESModelTextureSwap::~TESModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseFormComponent, BaseFormComponent::~BaseFormComponent, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, TESForm, TESForm::~TESForm, TESForm::InitializeData, TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk08, TESModelTextureSwap::unk08: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // out of line
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class BaseFormComponent
 {

@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (pinned image, community names, CrashLogger names and sibling symbol map via TESForm_262b20.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
+// Base form: shared header skyrim_shared/forms/TESForm_262b20.h for TESForm.
 // TESPackage, TESPackage::SaveGame, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseData_20, PackageData_30, PackageLocationData_38, PackageTargetData_40, procedureType, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -10,7 +10,7 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 
 class Actor;
 class BGSSaveFormBuffer;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149ca70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "three forms of the set-up of a frame with two smart pointers and a copy for each argument"
+      ],
+      "still_differs": "the order of registers nearly everywhere; about 62% of the instructions",
+      "suspected_cause": "inline smart pointer assignments",
+      "best_similarity": 38.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

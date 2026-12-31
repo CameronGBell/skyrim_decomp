@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing, community declarations and symbol names only
 // 0x28ef00 TESSoulGem::GetSoulLevelName
+// CI hash: 0x28ef00 ?GetSoulLevelName@TESSoulGem@@SAPEBDW4SOUL_LEVEL@@@Z
 // Adapted bodies: none
 #include "TESSoulGem_28ef00.h"
 

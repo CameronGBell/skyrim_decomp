@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x385b40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "3 forms, with and without a holder for the copied locals"
+      ],
+      "still_differs": "registers of the parameters and a frame that is 8 bytes off; about 46% of the instructions",
+      "suspected_cause": "how the pointer to the locals is replaced by a copy",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

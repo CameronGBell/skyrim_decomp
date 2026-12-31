@@ -14,7 +14,7 @@ std::uint32_t Functionecd590(void* /*unused0*/, void* input, QueryObj_ecd590* qu
     MakeKey_ecd590(&key, input);
 
     std::uint32_t status = 0u;
-    if (!TryLookup_ecd590(cache.sub08, &key, outBuf)) {
+    if (!TryLookup_ecd590(&cache.sub08, &key, outBuf)) {
         void* outPtr = nullptr;
         if (input != nullptr) {
             status = queryObj->QueryItem(input, outBuf, &outPtr, false);

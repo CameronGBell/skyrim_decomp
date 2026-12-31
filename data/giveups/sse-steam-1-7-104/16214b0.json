@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16214b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three rounds with the style copied field by field on the first use"
+      ],
+      "still_differs": "registers of the style pointer and of three conversions, order of the constants; about 40% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 60.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

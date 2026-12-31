@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsEqual@BSPSysSimpleColorModifier@@UEAA_NPEAVNiObject@@@Z": {
+      "rva": 22532528,
+      "size": 172
+    },
+    "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z": {
+      "rva": 16388416,
+      "size": null
+    },
+    "??8NiColorA@@QEBA_NAEBV0@@Z": {
+      "rva": 22392512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsEqual@BSPSysSimpleColorModifier@@UEAA_NPEAVNiObject@@@Z",
+        "rva": "0x157d1b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
+        "rva": "0xfa1140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??8NiColorA@@QEBA_NAEBV0@@Z",
+        "rva": "0x155aec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

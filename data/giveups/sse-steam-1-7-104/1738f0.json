@@ -27,8 +27,28 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/1738f0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inline release with _ReadWriteBarrier after the decrement",
+        "local remaining declared at outer scope",
+        "member and static release helpers",
+        "virtual delete call with explicit flag",
+        "direct decrement and exchange-add forms"
+      ],
+      "still_differs": "same length and control flow, but the decrement uses EDX instead of EAX and then reloads EDX with 1; three code bytes differ at the decrement",
+      "suspected_cause": "the register allocator selects EDX for the decrement constant in the inlined release; the target keeps EAX for the decrement result and loads EDX with 1 for the deleting destructor",
+      "best_similarity": 92.07,
+      "similarity_basis": "aligned matching bytes over the task compares",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
       }
     }
   ]

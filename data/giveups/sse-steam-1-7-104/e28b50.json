@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe28b50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a running output pointer with indexed pairs and a helper returning the next output position."
+      ],
+      "still_differs": "The pair helper shares more of the cursor advances but preserves an extra copy of the output pointer across both branches.",
+      "suspected_cause": "The record may expose a separate accessor to the coordinate array and use a local end pointer.",
+      "best_similarity": 62.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

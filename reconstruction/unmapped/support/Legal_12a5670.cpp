@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing, after the merged 0x132b230 (unmapped/support/Function_132b230.cpp), which has the same steps for another request
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12a5670 bnet::Legal::Function12a5670

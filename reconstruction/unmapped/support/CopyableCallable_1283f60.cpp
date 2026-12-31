@@ -14,6 +14,8 @@
 // Adapted bodies: CopyableCallable::CopyTo, after Callable130e350::CopyTo in unmapped/support/Callable130e350.cpp
 #include "CopyableCallable_1283f60.h"
 
+// One function for each kind of reply. The copy goes into the caller's storage when it fits there and on the heap otherwise.
+
 // Copies the callable for the reply with a stored file.
 template bnet::UniquePtr<bnet::DownloadFunction::ICopyableCallable> bnet::DownloadFunction::CopyableCallable<bnet::DownloadHandler1283f60>::CopyTo(void*, std::size_t) const;
 

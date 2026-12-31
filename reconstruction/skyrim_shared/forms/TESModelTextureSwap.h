@@ -1,8 +1,49 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (the pinned image listing; community headers; the Fallout 4 sibling decompilation).
 // TESModelTextureSwap: EXE_RTTI; class name and base from the image RTTI
+// TESModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; pointer and byte widths follow the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392
+// Adapted bodies: TESModel::QueueTextures from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392 (CC0-1.0)
+// TESModel::QueueChildData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESModel::QueueTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESModel::unk23: GUESS(low)
+// BSResource::Location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::unk24: GUESS(low)
+// BSTextureDB::QueuedHandles: EXE_RTTI
+// BSTextureDB::QueuedHandles::QueuedHandles, BSTextureDB::QueuedHandles::~QueuedHandles: GUESS(low)
+// BSTextureDB::QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// abIsCubeMap, auiLoadLevel, abReplicateCubeMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// arLocation: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstdint>
+
+#include "../../bssystem/BSAutoQueuedResourceCollection_262530.h"
+#include "../../bssystem/ID_bea4f0.h"
+
+class QueuedReference;
+
+namespace BSResource
+{
+    class Location;
+}
+
+namespace BSTextureDB
+{
+    struct DBTraits;
+
+    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
+    {
+    public:
+        QueuedHandles(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfd6790
+        ~QueuedHandles() override;
+
+        void AddRequest(BSResource::Location*& arLocation, bool abIsCubeMap, std::uint32_t auiLoadLevel, bool abReplicateCubeMap);  // callee at 0xfd6a60
+    };
+    static_assert(sizeof(QueuedHandles) == 0x88, "layout");
+}
 
 // BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
@@ -39,8 +80,16 @@ public:
 	// TESModel::GetAsModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 6
 	virtual void GetAsModelTextureSwap();  // 06
 
-	// unk08: GUESS(low); members not recovered yet, sized so the static_assert holds
-	std::uint8_t unk08[0x20];  // 08
+	void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t a_loadLevel) const;  // compared: 0x1eb7e0
+	void QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLevel) const;
+
+	void*          model;            // 08
+	BSResource::Location** textures;  // 10; the community header has BSResource::ID here, but the entries are pointers in the pinned code
+	std::uint32_t* addons;           // 18
+	std::uint16_t  numTextures;      // 20
+	std::uint8_t   numAddons;        // 22; the community header has 16 bits here, but the pinned code reads one byte
+	std::uint8_t   unk23;            // 23
+	std::uint32_t  unk24;            // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "layout");
 

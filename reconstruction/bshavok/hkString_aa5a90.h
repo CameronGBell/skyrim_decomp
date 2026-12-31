@@ -14,5 +14,5 @@ class hkString
 {
 public:
 
-    static std::size_t Functionaa5a90(const char* text);
+    static std::size_t Functionaa5a90(const char* text);  // compared: 0xaa5a90
 };

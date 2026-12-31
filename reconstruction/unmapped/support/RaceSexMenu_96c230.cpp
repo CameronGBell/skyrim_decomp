@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
-// Code origin: original clean-room reconstruction.
+// Code origin: original reconstruction from analysis of the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x96c230 RaceSexMenu::ApplyHeadPartVariant

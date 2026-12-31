@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d63d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "the classes of the entries",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the stack array and of the counters"
+      ],
+      "still_differs": "the number is kept where the target keeps the address",
+      "suspected_cause": "the locals of the original",
+      "best_similarity": 73.05,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

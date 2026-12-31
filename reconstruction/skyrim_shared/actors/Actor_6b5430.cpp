@@ -10,9 +10,9 @@ bool Actor::ShouldRespondToActorCollision(void* a_arg1, Actor** a_otherPtr)
 {
     (void)a_arg1;
     if (currentProcess && !currentProcess->unk137 && !g_singleton31df408_6b5430->unkB1 &&
-        !IsRunning() && !Function6756b0() && !SlotE3() && *a_otherPtr &&
+        !IsRunning() && !IsGhost() && !IsInCombat() && *a_otherPtr &&
         (!race || race->size < 2)) {
-        if ((*a_otherPtr)->actorState.DoGetMoveModeBits(0x100) || !IsMoving()) {
+        if ((*a_otherPtr)->DoGetMoveModeBits(0x100) || !IsMoving()) {
             return true;
         }
         return false;

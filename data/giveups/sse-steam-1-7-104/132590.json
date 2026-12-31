@@ -20,6 +20,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/132590/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Placement construction, derived allocator traits, single-element uninitialized copy with and without allocator."
+      ],
+      "still_differs": "48/59. The simplest placement copy retains one fewer parameter in the frame.",
+      "suspected_cause": "Exception state of an enclosing construction helper.",
+      "best_similarity": 81.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

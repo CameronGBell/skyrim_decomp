@@ -1,30 +1,18 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiSkinData, NiObject: EXE_RTTI
+// NiSkinData: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiSkinData::IsEqual, NiSkinData::BoneData, NiSkinData::BoneVertData, rootParentToSkin, boneData, bones, skinToBone, bound, boneVertData, verts, vert, weight, NiObject::IsEqual, NiTransform, NiBound, NiPoint3, center, radius, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown00, unknown08, unknown10, unknown52, unknown5C: GUESS(low)
+// unknown00, unknown10, unknown52, unknown5C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_fe54f0.h"
+#include "NiObject.h"
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* a_object);
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiBound
 {

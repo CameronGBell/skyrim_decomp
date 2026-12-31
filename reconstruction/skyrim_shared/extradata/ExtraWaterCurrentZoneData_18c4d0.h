@@ -1,13 +1,14 @@
 // Source exposure: mixed
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: minimal community declarations with opaque unaccessed storage.
-// ExtraWaterCurrentZoneData, BSExtraData, NiPoint3, angularVelocity, linearVelocity, x, y, z, IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSExtraData, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraWaterCurrentZoneData, BSExtraData, angularVelocity, linearVelocity, IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 #include <cstddef>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSExtraData;
-struct NiPoint3 { float x, y, z; };
 class ExtraWaterCurrentZoneData {
 public:
     // 0x18c4d0 ExtraWaterCurrentZoneData::IsNotEqual

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except BGSSaveLoadManager::operator new, which follows the solved unit ConcreteFormFactory_BGSDualCastData_129__146a80.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSaveLoadManager, BGSSaveLoadManager::unk254, InterfaceStrings, InterfaceStrings::streamingInstallMenu, BSFixedString, BSFixedString::_data, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kHide: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk254 is one byte here and a 32-bit word in that header
+// BGSSaveLoadManager, BGSSaveLoadManager::unk254, InterfaceStrings, InterfaceStrings::streamingInstallMenu, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kHide: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk254 is one byte here and a 32-bit word in that header
 // BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::~BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::CreateSaveDirectory, a_pathName, a_ignoreINI, BSWin32SaveDataSystemUtility::PrepareFileSavePath, a_fileName, a_dst, a_tmpSave, BSWin32SaveDataSystemUtility::Unk_03, BSWin32SaveDataSystemUtility::Unk_04, BSWin32SaveDataSystemUtility::Unk_05, BSWin32SaveDataSystemUtility::Unk_06, BSWin32SaveDataSystemUtility::Unk_07, BSWin32SaveDataSystemUtility::Unk_08, BSWin32SaveDataSystemUtility::Unk_09, BSWin32SaveDataSystemUtility::Unk_0A, BSWin32SaveDataSystemUtility::Unk_0B, BSWin32SaveDataSystemUtility::Unk_0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the object is this class is inferred from the call shapes
 // a_pattern, a_first, a_second: GUESS(low); with the result type, as in the solved unit BGSSaveLoadManager_623870.h
 // GetSaveDataSystemUtility: GUESS(low); named as in the solved unit BGSSaveLoadManager_623870.h
@@ -9,19 +9,14 @@
 // Function116ec00, menu, payload, messageKind: GUESS(low); named as in skyrim/interface/UISaveLoadManager_98f110.h
 // g_saveLoadManager3223e60: GUESS(low); named as in the solved unit BGSSaveLoadFileEntry_6149f0.h
 // BGSSaveLoadManager::BGSSaveLoadManager, BGSSaveLoadManager::operator new, a_size, BGSSaveLoadManager::Function622290, BGSSaveLoadManager::unk000, BGSSaveLoadManager::unk255, InterfaceStrings::unk000, g_interfaceStrings21a05c8, g_text190ad94: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
-
-// Partial view of a pooled string.
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // Partial view of the table of menu names.
 class InterfaceStrings

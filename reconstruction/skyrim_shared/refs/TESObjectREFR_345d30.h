@@ -1,17 +1,15 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// TESObjectREFR, TESObjectREFR::Function345d30, RefListNode, gRefListLock, gRefListBe8, EnterRefListLock, LeaveRefListLock: GUESS(low)
+// RefListNode, gRefListLock, gRefListBe8, EnterRefListLock, LeaveRefListLock: GUESS(low)
+// TESObjectREFR: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// TESObjectREFR::Function345d30: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
 #include <cstddef>
-
-class TESObjectREFR
-{
-public:
-    static bool Function345d30(TESObjectREFR* refr);
-};
 
 struct RefListNode
 {

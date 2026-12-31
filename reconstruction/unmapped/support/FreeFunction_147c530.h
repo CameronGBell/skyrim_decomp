@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function147c530: GUESS(low)
-// helper types, members: GUESS(low)
+// Slot00, Function147c530, Obj147c530, owner08: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,12 +9,15 @@
 
 struct Obj147c530
 {
-	const void* const* vtable00;
-	void*              owner08;
+    Obj147c530(void* a_owner);
+    virtual void Slot00();
+    void*              owner08;
 };
-static_assert(offsetof(Obj147c530, vtable00) == 0x00, "Obj147c530::vtable00 offset");
 static_assert(offsetof(Obj147c530, owner08) == 0x08, "Obj147c530::owner08 offset");
 
-extern const void* const kVtable147c530[];
+inline Obj147c530::Obj147c530(void* a_owner)
+{
+    owner08 = a_owner;
+}
 
-Obj147c530* Function147c530(Obj147c530* a_obj, void* a_owner);
+Obj147c530* Function147c530(Obj147c530* a_storage, void* a_owner);

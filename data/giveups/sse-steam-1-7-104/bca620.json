@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbca620",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "early return on an empty array",
+        "outer size test",
+        "size member"
+      ],
+      "still_differs": "the target reads the count from memory twice; the draft keeps it in a register and holds a base pointer",
+      "suspected_cause": "the shape of the inlined find-and-remove helpers, which the shared small-array header lacks",
+      "best_similarity": 66.54,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "search loop forms, functor, merged array template, inline removal"
+      ],
+      "still_differs": "layout of the search loop and the removal",
+      "suspected_cause": "another array helper than the merged one",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 171.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

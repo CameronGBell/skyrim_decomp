@@ -1,18 +1,20 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (the pinned image, community declarations, New Vegas and Fallout 3 sibling helpers through gamebryo/nimain/NiPointer.h, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MountInteraction, Actor, TESObjectREFR, TESForm, BSHandleRefObject: EXE_RTTI
-// NiPointer, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MountInteraction::Function73cad0, MountInteraction::Function78c890, Actor::Function99, Actor::stateBits, Actor::HasStateBit1, Slot01 to Slot98, pointee, mount, out, flag, gap08, gap30, gap00, tail2C, countBits: GUESS(low)
-// Adapted bodies: none
-// Resembles the BSHandleRefObject reference release of CharmedBaryon/CommonLibSSE-NG@b93280e, for the reference release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, resembled by NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513, resembled by NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// MountInteraction, Actor, TESObjectREFR, TESForm: EXE_RTTI
+// MountInteraction::Function73cad0, MountInteraction::Function78c890, Actor::Function99, Actor::stateBits, Actor::HasStateBit1, Slot01 to Slot98, mount, out, flag, gap08, gap30, gap00: GUESS(low)
+// Adapted bodies: gamebryo/nimain/NiPointer.h supplies the NiPointer destructor adapted from the New Vegas and Fallout 3 siblings credited there. skyrim_shared/refs/BSHandleRefObject.h supplies the original BSHandleRefObject release helper.
+// The former BSHandleRefObject release helper resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, resembled by the former NiPointer::~NiPointer (not opened while drafting)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513, resembled by the former NiPointer::~NiPointer (not opened while drafting)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer.h"
+#include "BSHandleRefObject.h"
 
 class TESForm
 {
@@ -175,25 +177,6 @@ public:
     std::uint8_t gap08[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // the low ten bits hold the count; the object goes when they reach zero
-        if ((_InterlockedDecrement(&countBits) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // 08
-    long          countBits;
-    std::uint32_t tail2C;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
@@ -208,24 +191,6 @@ public:
     std::uint32_t stateBits;
 };
 static_assert(offsetof(Actor, stateBits) == 0x204, "the state bits sit at 0x204");
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() = default;
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    explicit operator bool() const { return pointee != nullptr; }
-    T*       operator->() const { return pointee; }
-
-    T* pointee{ nullptr };
-};
 
 class MountInteraction
 {

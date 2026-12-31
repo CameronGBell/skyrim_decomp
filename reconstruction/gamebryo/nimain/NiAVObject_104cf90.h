@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:1261
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22258 (similar body: hkVector4::hkVector4)
 // NiAVObject, BSXFlags, NiAVObject::GetBSXFlags, NiAVObject::VisitCollisionObjectTree: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, hkVector4, quad, value, a_x, a_y, a_z, a_w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z, hkVector4, quad, value, a_x, a_y, a_z, a_w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // CollisionVisitorData, VisitCallback, bhkWorldObject, current, recurse, command, vector, unk18, unk1C, unk20, unk28, unk00: GUESS(low) STANDIN
 // ApplyVectorToCollisionTree, g_vectorCommandCallback, g_zeroVector, Equals3, kHavokFlag, a_object, a_vector, a_recurse, a_force, a_other, a_data, a_callback: GUESS(low)
 // body shape (flag helper, force or flagged object, context, guarded callback): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -13,16 +14,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiPoint3_f23b90.h"
 
 class bhkWorldObject;
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct hkVector4
 {

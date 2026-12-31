@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function403f20@@YAIPEAUVisitor_403f20@@PEAUSceneNode_403f20@@@Z": {
+      "rva": 4210464,
+      "size": 651
+    },
+    "?g_collisionObjectRTTI_403f20@@3URTTI_403f20@@B": {
+      "rva": 53704336,
+      "size": null
+    },
+    "?g_rigidBodyRTTI_403f20@@3URTTI_403f20@@B": {
+      "rva": 53704312,
+      "size": null
+    },
+    "?LockForWrite@WorldWrapper_403f20@@QEAAXXZ": {
+      "rva": 17104096,
+      "size": null
+    },
+    "?GetContactListeners@PhysicsEntity_403f20@@QEAAPEAU?$ListenerArray_403f20@UContactListenerBase_403f20@@@@XZ": {
+      "rva": 4211120,
+      "size": null
+    },
+    "?AddContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z": {
+      "rva": 11840432,
+      "size": null
+    },
+    "?AddEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z": {
+      "rva": 11841184,
+      "size": null
+    },
+    "?RemoveContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z": {
+      "rva": 11840672,
+      "size": null
+    },
+    "?RemoveEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z": {
+      "rva": 11841344,
+      "size": null
+    },
+    "?UnlockForWrite@WorldWrapper_403f20@@QEAAXXZ": {
+      "rva": 17104128,
+      "size": null
+    },
+    "??1WorldWriteLock_403f20@@QEAA@XZ": {
+      "rva": 1781856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function403f20@@YAIPEAUVisitor_403f20@@PEAUSceneNode_403f20@@@Z",
+        "rva": "0x403f20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_collisionObjectRTTI_403f20@@3URTTI_403f20@@B",
+        "rva": "0x3337690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rigidBodyRTTI_403f20@@3URTTI_403f20@@B",
+        "rva": "0x3337678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@WorldWrapper_403f20@@QEAAXXZ",
+        "rva": "0x104fce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContactListeners@PhysicsEntity_403f20@@QEAAPEAU?$ListenerArray_403f20@UContactListenerBase_403f20@@@@XZ",
+        "rva": "0x4041b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z",
+        "rva": "0xb4abb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z",
+        "rva": "0xb4aea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveContactListener@PhysicsEntity_403f20@@QEAAXPEAUContactListenerBase_403f20@@@Z",
+        "rva": "0xb4aca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveEntityListener@PhysicsEntity_403f20@@QEAAXPEAUEntityListenerBase_403f20@@@Z",
+        "rva": "0xb4af40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@WorldWrapper_403f20@@QEAAXXZ",
+        "rva": "0x104fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WorldWriteLock_403f20@@QEAA@XZ",
+        "rva": "0x1b3060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

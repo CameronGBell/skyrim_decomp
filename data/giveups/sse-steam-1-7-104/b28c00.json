@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb28c00",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one port of the Fallout 4 text with the track numbers of this game, without its flag test and early return"
+      ],
+      "still_differs": "The layout of the locals and the end of the function",
+      "suspected_cause": "The local container types are probably declared differently",
+      "best_similarity": 67.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

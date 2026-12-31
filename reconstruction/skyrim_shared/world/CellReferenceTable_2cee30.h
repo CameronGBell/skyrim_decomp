@@ -1,12 +1,23 @@
-// Source exposure: mixed (community headers; 2013 symbol map names; permitted sibling game code, through a merged header; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community headers; 2013 symbol map names; permitted sibling game code, through a merged header; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the two visitors are written from the pinned image listing; the table walk and the counted pointer are taken from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEachImpl, the iterator, the shim, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, the NiPointer constructors, destructor and accessors and TESForm::HasRecordFlag from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT), which follows the merged headers bsscript/SkyrimVM_9e5540.h and skyrim/ai/combat/CombatGroup_81f390.h (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiPoint3 constructor, NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13 and src/RE/N/NiPoint3.cpp:32 and :133 (MIT); MarkerBases::IsMarkerBase from the merged header skyrim_shared/refs/TESObjectREFR_301a20.h (MIT)
+// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEachImpl, the iterator, the shim, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, the NiPointer constructors, destructor and accessors and TESForm::HasRecordFlag from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT), which follows the merged headers bsscript/SkyrimVM_9e5540.h and skyrim/ai/combat/CombatGroup_81f390.h (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiPoint3 constructor, NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13 and src/RE/N/NiPoint3.cpp:32 and :133 (MIT); MarkerBases::IsMarkerBase from the merged header skyrim_shared/refs/TESObjectREFR_301a20.h (MIT); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, result, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, the same class as in the open unit named above, which is not merged and so cannot be included
 // GetOccupied, BeginImpl, EndImpl, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map); as the merged header bsscript/SkyrimVM_9e5540.h names them
 // CellReferenceTable::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the BSTScatterTable entry
-// BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the shared header skyrim_shared/refs/BSPointerHandleLookup.h has a NiPointer without a copy constructor, and the merged CombatGroup_81f390.h, which has one, also declares TESForm without its flags and type
+// BSContainer, BSContainer::ForEachResult, BSContainer::Continue, BSScrapArray, BSScrapArray::Function2cdac0: from bscore/BSTArray_3c39c0.h, labelled there
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the shared header skyrim_shared/refs/BSPointerHandleLookup.h has a NiPointer without a copy constructor, and the merged CombatGroup_81f390.h, which has one, also declares TESForm without its flags and type
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, NiPointer::Retain, a_object: STANDIN GUESS(low); as in the merged header skyrim/ai/combat/CombatGroup_81f390.h
 // TESForm, TESBoundObject, TESObjectREFR, Actor, OBJ_REFR, FormType, FormType::Door, FormType::ActorCharacter, formFlags, formID, formType, data, objectReference, angle, location, TESForm::RecordFlags, TESForm::RecordFlags::RecordFlag, kDeleted, kDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the shared skyrim_shared/refs/TESObjectREFR.h has a BSHandleRefObject without DeleteThis
 // NiPoint3, NiPoint3::NiPoint3, NiPoint3::operator-, NiPoint3::SqrLength, x, y, z, a_x, a_y, a_z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that hold only this class, gamebryo/nimain/NiPoint3_edbd10.h and unmapped/support/NiPoint3_56f9e0.h, have no subtraction
@@ -20,8 +31,6 @@
 // MarkerBases, MarkerBases::IsMarkerBase, MarkerBases::first, MarkerBases::second, MarkerBases::unk08, gMarkerBases, a_base: STANDIN GUESS(low); declared again because the merged skyrim_shared/refs/TESObjectREFR_301a20.h also defines a TESObjectREFR without a reference count
 // LOADED_CELL_DATA, LOADED_CELL_DATA::activatingRefs, TESObjectCELL, TESObjectCELL::loadedData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged definition types the list at 0xF0
 // LOADED_CELL_DATA::unk000, TESObjectCELL::unk020, TESObjectCELL::Function2d9a90: GUESS(low); the callee is the merged unit skyrim_shared/world/TESObjectCELL_2d9a90.h, which gives its parameter an unnamed type
-// BSScrapArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged header declares the callee at 0x2cdac0
-// BSScrapArray::Function2cdac0, a_value: GUESS(low); the callee at 0x2cdac0 appends the reference and gives back the count it was passed, so it takes the pointer by value
 // NearbyLinkedDoorCollector, center, radiusSquared, doors, ActivatingReferenceCollector, cell, actor, a_ref: GUESS(low) STANDIN; the visitors have no names in any source
 // BSSimpleList: from skyrim/controls/TESDataHandler_1be500.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -34,44 +43,11 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
+#include "bscore/BSTArray_3c39c0.h"
 #include "skyrim/controls/TESDataHandler_1be500.h"
+#include "../refs/BSHandleRefObject.h"
 
-namespace BSContainer
-{
-    enum class ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 // A reference-counting pointer.
@@ -253,13 +229,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, loadedData) == 0x130, "TESObjectCELL::loadedData offset");
 
-template <class T>
-class BSScrapArray
-{
-public:
-    void Function2cdac0(T a_value);  // callee at 0x2cdac0
-};
-
 // The references of a cell: a scatter table of counted pointers without values. An entry is in use when it has a next one.
 class CellReferenceTable
 {
@@ -343,8 +312,8 @@ public:
     {
         ConstIterator it = BeginImpl();
         const ConstIterator last = EndImpl();
-        auto result = BSContainer::ForEachResult::kContinue;
-        while (it != last && result == BSContainer::ForEachResult::kContinue) {
+        auto result = BSContainer::Continue;
+        while (it != last && result == BSContainer::Continue) {
             result = a_visit((*it).key);
             ++it;
         }
@@ -377,7 +346,7 @@ public:
                 doors.Function2cdac0(a_ref);
             }
         }
-        return BSContainer::ForEachResult::kContinue;
+        return BSContainer::Continue;
     }
 
     const NiPoint3&                         center;         // 00
@@ -402,7 +371,7 @@ public:
                 cell->loadedData->activatingRefs.AddHead(a_ref->CreateRefHandle());
             }
         }
-        return BSContainer::ForEachResult::kContinue;
+        return BSContainer::Continue;
     }
 
     TESObjectCELL* cell;  // 00

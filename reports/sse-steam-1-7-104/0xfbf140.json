@@ -1,0 +1,195 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "0193a10b403cd85e6a9a88fd1055c26d4826d2cbcf4510223689848df96c2fd2",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
+          "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.h",
+          "reconstruction/gamebryo/niparticle/NiPSysModifier.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b621bddbaa51cb1126ccceed662ede04b15020e779410fa4aee77530c99443e0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "275095706a7ede37a2aae3669207f94da4d07236dd43f95cdf1ff3b69112b0e9",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894404806,
+    "rva": "0xfbf140",
+    "schema": 2,
+    "source_sha256": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53",
+    "status": "pass",
+    "symbols": [
+      "?IsEqual@BSPSysRecycleBoundModifier@@UEAA_NPEAVNiObject@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b621bddbaa51cb1126ccceed662ede04b15020e779410fa4aee77530c99443e0",
+      "normalized_sha256": "275095706a7ede37a2aae3669207f94da4d07236dd43f95cdf1ff3b69112b0e9",
+      "rva": 16511296,
+      "size": 129
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0xfbf140",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "282eaa6e6cfb0f8fad9634e5c94ac5446a020f7e836de8c590d142aa5a6a7c17",
+          "code_sections": 1,
+          "object_sha256": "0193a10b403cd85e6a9a88fd1055c26d4826d2cbcf4510223689848df96c2fd2"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 125,
+          "code_bytes_total": 129,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16511296,
+          "size": 129,
+          "symbol": "?IsEqual@BSPSysRecycleBoundModifier@@UEAA_NPEAVNiObject@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
+          "source_revision": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53"
+        },
+        "symbol_map_sha256": "c4099fe6fdb302ba5680510ccc67c86674d976cb47ea427580d9bdfc1a691f41",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xfbf140"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
+    "digest": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
+      "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.h",
+      "reconstruction/gamebryo/niparticle/NiPSysModifier.h"
+    ]
+  },
+  "submitter": "whocares66-dev",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c4099fe6fdb302ba5680510ccc67c86674d976cb47ea427580d9bdfc1a691f41.json",
+    "sha256": "c4099fe6fdb302ba5680510ccc67c86674d976cb47ea427580d9bdfc1a691f41"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

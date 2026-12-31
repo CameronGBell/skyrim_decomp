@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4f5fd7fc05d4173358b2439e5f64e98a68ea365ef6bbfd3fef5738ba3090ad0.json",
+  "versions": [
+    {
+      "sha256": "e4f5fd7fc05d4173358b2439e5f64e98a68ea365ef6bbfd3fef5738ba3090ad0",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?GetMultiplier@ExtraLevCreaModifier@@QEBAMXZ",
+        "?pLevCreaModMult@@3PAPEAVSetting@@A"
+      ]
+    }
+  ]
+}

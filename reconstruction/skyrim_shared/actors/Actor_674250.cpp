@@ -7,5 +7,5 @@
 
 bool Actor::QDoubleGravity()
 {
-    return currentProcess ? static_cast<std::uint16_t>(actorState.Function6e14f0() & 0x481) == 0x81 : false;
+    return currentProcess ? static_cast<std::uint16_t>(Function6e14f0() & 0x481) == 0x81 : false;
 }

@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling decompilation f3_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // NiControllerSequence, NiControllerSequence::InterpArrayItem, NiObject, NiPointer, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence::InterpArrayItem::LoadBinary, NiControllerSequence::InterpArrayItem::interpolator, NiControllerSequence::InterpArrayItem::interpCtlr, NiControllerSequence::InterpArrayItem::blendInterp, NiControllerSequence::InterpArrayItem::blendIdx, NiControllerSequence::InterpArrayItem::field19, NiControllerSequence::InterpArrayItem::unk1A, NiObject::IncRefCount, NiObject::DecRefCount, NiObject::DeleteThis, NiObject::refCount, NiObject::unk0C, NiPointer::_ptr, NiStream::ReadLinkID, NiStream::iStr, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn, NiBinaryStream::unk0C: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp:538 resembles NiObject::IncRefCount (not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp:538 resembles NiObject::IncRefCount (not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_7_f4.cpp:22 resembles NiObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiPointer_eeb2d0.h"
 
 class NiObject
 {
@@ -36,28 +38,6 @@ public:
     std::uint32_t unk0C;
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        if (_ptr != a_rhs) {
-            T* old = _ptr;
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            _ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 class NiBinaryStream
 {

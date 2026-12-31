@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleSystemManager, NiNode, NiAVObject: EXE_RTTI
-// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, NiPointer, _ptr, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, _ptr, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // BSParticleSystemManager::FindChildIndex, g_sceneGraphLock332e310, guarded, unk04, unk08: GUESS(low)
 // Adapted bodies: none
 // BSReadLockGuard::BSReadLockGuard and BSReadLockGuard::~BSReadLockGuard resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:116 and :121 (MIT) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -10,6 +11,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPointer_194880.h"
 
 class BSReadWriteLock
 {
@@ -40,13 +42,6 @@ public:
 
 private:
     BSReadWriteLock& guarded;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* _ptr;
 };
 
 template <class T>

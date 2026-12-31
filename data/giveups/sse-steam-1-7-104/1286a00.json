@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1286a00",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "std::string from a character pointer, as a member and through a wrapper class",
+        "returning the record by value"
+      ],
+      "still_differs": "one more stack slot is reserved, or it is reserved and also written",
+      "suspected_cause": "The second text is a string type of its own whose inlined constructor keeps a stack slot",
+      "best_similarity": 95.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: own string class, std::string, helper by value"
+      ],
+      "still_differs": "two saved registers are one home slot lower; about 5% of the instructions",
+      "suspected_cause": "string constructor",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

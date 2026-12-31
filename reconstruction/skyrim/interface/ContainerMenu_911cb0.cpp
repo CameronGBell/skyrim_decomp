@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See SmithingMenu_9270f0.h for F4 sibling comparisons of included definitions.
 // Code origin: reconstruction from the pinned image listing; the value copy and the argument list follow skyrim/interface/FreeFunction_991670.h of pull request 4577 at 5a0fb00bf7 (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

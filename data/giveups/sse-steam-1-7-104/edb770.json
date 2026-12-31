@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xedb770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the function with an inline constructor of the buffer: equal only when the member at 0x10 is volatile",
+        "14 plain orders of the constructor's initialisers without the qualifier (by the reviewer of the draft)"
+      ],
+      "still_differs": "without the qualifier the compiler joins two of the clearing steps that the target keeps apart",
+      "suspected_cause": "the original writes the member at 0x10 in some way that keeps the two apart; nothing but the bytes speaks for volatile",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "internal",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

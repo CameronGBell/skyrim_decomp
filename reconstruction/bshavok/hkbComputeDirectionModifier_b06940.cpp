@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb06940 hkbComputeDirectionModifier::hkbComputeDirectionModifier
 // CI hash: 0xb06940 ??0hkbComputeDirectionModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbComputeDirectionModifier_b06940.h"
 
 // Sets a new object to its starting values.

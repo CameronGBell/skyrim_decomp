@@ -1,6 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: the destructor and its stand-ins follow the merged unit skyrim/interface/FavoritesMenu_92e930, which compares the deleting twin at 0x92e930; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:163 resembles BSTArray::Clear (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // FavoritesMenu, IMenu, MenuEventHandler: STANDIN EXE_RTTI; class names as the image's type descriptors give them; only what the destructor touches is declared
 // MenuControls, MenuControls::UnregisterHandler: CRASHLOGGER_PDB(59818@2026.10.24); names of the callee
 // FavoritesMenu::root, FavoritesMenu::favorites, FavoritesMenu::unk70, FavoritesMenu::Entry, item, entryData, TESForm, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

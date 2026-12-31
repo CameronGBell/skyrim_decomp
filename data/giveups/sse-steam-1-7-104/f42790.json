@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf42790",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared point differences, local vertex copies, component updates and fast and precise floating point."
+      ],
+      "still_differs": "More vertex coordinates stay in memory and the stack frame saves fewer floating point registers.",
+      "suspected_cause": "Temporary point lifetime and cross product scheduling.",
+      "best_similarity": 35.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,14 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementHandlerAgentAnglePassThrough, MovementHandlerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementHandlerAgent, IPipelineStageInterface: EXE_RTTI
+// MovementHandlerAgentAnglePassThrough, MovementHandlerAgent, MovementAgent, IMovementHandlerAgent, IPipelineStageInterface: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
-// IMovementState, IMovementInterface, Unk_01..Unk_04, NiPoint3, x, y, z, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IMovementState, IMovementInterface, Unk_01..Unk_04, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementHandlerAgentAnglePassThrough::ProcessStage, IMovementHandlerAgent::ProcessStage, MovementStageData, MovementStageInput, MovementStageOutput, input, output, maxAngleChange, timeStep, angle, StepAngle120e1e0, current, limit, unk0C, unk00, unk5C: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstdint>
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 struct NiPoint3
 {
@@ -63,12 +65,6 @@ struct MovementStageData
 
 // Applies the per-step limit to one turn angle; its role is guessed from this call site only.
 float StepAngle120e1e0(float current, float limit, float timeStep);
-
-struct BSIntrusiveRefCounted
-{
-    // 00
-    std::uint32_t _refCount;
-};
 
 class IPipelineStageInterface
 {

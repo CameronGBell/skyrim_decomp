@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb5e40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "places of the pointers, helpers for the resize"
+      ],
+      "still_differs": "the values lie at other places in the frame",
+      "suspected_cause": "the array class of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

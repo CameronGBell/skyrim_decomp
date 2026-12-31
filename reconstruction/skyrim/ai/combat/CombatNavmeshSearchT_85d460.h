@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:125 resembles Length (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // CombatNavmeshSearchT, CombatPathingSearchPolicyStandard, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyLocation: EXE_RTTI
 // AddStart, AddNode, SearchNode85d460, NavmeshInfo85d460, GetMeshId, PathLocation85d460, info, triangle, position, GetKey, Point85d460, x, y, z, Length, firstNode, goal: GUESS(low)
 // Unk00, unk000, unk130, unk0A, unk0C: GUESS(low); named by slot or offset, purposes unknown

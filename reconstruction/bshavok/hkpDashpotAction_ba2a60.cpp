@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba2a60 hkpDashpotAction::hkpDashpotAction
 // CI hash: 0xba2a60 ??0hkpDashpotAction@@QEAA@PEAX00@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpDashpotAction_ba2a60.h"
 
 // Builds the object from its arguments.

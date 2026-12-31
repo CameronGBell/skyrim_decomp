@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Functiondd8890@@YAPEAUCharacter_dd8890@@PEAU1@AEBUPoint_dd8890@@AEBUTestParams_dd8890@@@Z": {
+      "rva": 14518416,
+      "size": 723
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?Has3D@Character_dd8890@@QEBA_N_N@Z": {
+      "rva": 13852416,
+      "size": null
+    },
+    "?GetPerspective3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z": {
+      "rva": 13844384,
+      "size": null
+    },
+    "?GetView3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z": {
+      "rva": 13850416,
+      "size": null
+    },
+    "??0Matrix3D_dd8890@@QEAA@XZ": {
+      "rva": 13640528,
+      "size": null
+    },
+    "?GetWorldMatrix3D@Character_dd8890@@QEBAXPEAUMatrix3D_dd8890@@@Z": {
+      "rva": 13850640,
+      "size": null
+    },
+    "?GetWorldPoint@ScreenToWorld_dd8890@@QEAAXPEAUPoint_dd8890@@@Z": {
+      "rva": 14611824,
+      "size": null
+    },
+    "?TransformByInverse@Matrix2D_dd8890@@QEBAXPEAUPoint_dd8890@@AEBU2@@Z": {
+      "rva": 13647584,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondd8890@@YAPEAUCharacter_dd8890@@PEAU1@AEBUPoint_dd8890@@AEBUTestParams_dd8890@@@Z",
+        "rva": "0xdd8890",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Has3D@Character_dd8890@@QEBA_N_N@Z",
+        "rva": "0xd35f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPerspective3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z",
+        "rva": "0xd33fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetView3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z",
+        "rva": "0xd35730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Matrix3D_dd8890@@QEAA@XZ",
+        "rva": "0xd02350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldMatrix3D@Character_dd8890@@QEBAXPEAUMatrix3D_dd8890@@@Z",
+        "rva": "0xd35810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldPoint@ScreenToWorld_dd8890@@QEAAXPEAUPoint_dd8890@@@Z",
+        "rva": "0xdef570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformByInverse@Matrix2D_dd8890@@QEBAXPEAUPoint_dd8890@@AEBU2@@Z",
+        "rva": "0xd03ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

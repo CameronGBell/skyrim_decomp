@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a21acd2cc3205afcf7d54be807989cecadfcd5cb2bb374f21a6b265cfcc73583.json",
+  "versions": [
+    {
+      "sha256": "a21acd2cc3205afcf7d54be807989cecadfcd5cb2bb374f21a6b265cfcc73583",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function69d1f0@Actor_69d1f0@@QEAAX_NH@Z",
+        "??0ArraySize@@QEAA@XZ",
+        "?GetFactionChanges@ExtraDataList@@QEBAPEAVExtraFactionChanges@@XZ",
+        "?CollectWithChanges@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@0@Z",
+        "?Collect@FactionList@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@@@@Z",
+        "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "?AddOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z",
+        "?RemoveOwnerFactionFriendship@PlayerCharacter_69d1f0@@QEAAXPEBVTESFaction@@H@Z",
+        "?Release@FactionList@@QEAAXXZ",
+        "??1ArraySize@@QEAA@XZ",
+        "??1FactionList@@QEAA@XZ"
+      ]
+    }
+  ]
+}

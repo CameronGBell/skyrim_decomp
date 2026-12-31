@@ -4,6 +4,7 @@
 // hkpConvexTransformShape: EXE_RTTI STANDIN; only what these functions need is declared
 // Unk11, unk28, child, unk38, transform: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpConvexTransformShape (hkpConvexTransformShapeBase)
+// GetCollisionSpheres, a_buffer: declared in bshavok/hkpConvexShape_b419f0.h
 #pragma once
 
 #include <cstddef>
@@ -14,6 +15,7 @@
 class hkpConvexTransformShape : public hkpConvexShape
 {
 public:
+    const hkVector4* GetCollisionSpheres(hkVector4* a_buffer) const override;
     void Unk11(hkVector4& a_pointInOut) const override;
 
     std::uint8_t          unk28[0x8];  // 28

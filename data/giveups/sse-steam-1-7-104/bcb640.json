@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcb640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested both float recipes, standard cofactor inversion, looped and unrolled matrix products, and vector snapshots of the root transform."
+      ],
+      "still_differs": "Quaternion normalization and the matrix product use different registers, with a smaller frame even after unrolling.",
+      "suspected_cause": "Matrix temporaries may cross helper boundaries differently, affecting spills during inversion and multiplication.",
+      "best_similarity": 18.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

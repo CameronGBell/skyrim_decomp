@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdatePoints@BSStripPSysData_fbdb20@@QEAAXGMPEAUNiPoint3@@PEAUNiColorA@@@Z": {
+      "rva": 16505632,
+      "size": 1442
+    },
+    "?g_number18d56d0@@3MB": {
+      "rva": 26040016,
+      "size": null
+    },
+    "?PackParticleStripUtil_GetVerts_fbe3d0@@YA_NQEAPEBUNiPoint3@@PEBU1@1MQEAU1@2AEAU1@@Z": {
+      "rva": 16507856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdatePoints@BSStripPSysData_fbdb20@@QEAAXGMPEAUNiPoint3@@PEAUNiColorA@@@Z",
+        "rva": "0xfbdb20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_number18d56d0@@3MB",
+        "rva": "0x18d56d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PackParticleStripUtil_GetVerts_fbe3d0@@YA_NQEAPEBUNiPoint3@@PEBU1@1MQEAU1@2AEAU1@@Z",
+        "rva": "0xfbe3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

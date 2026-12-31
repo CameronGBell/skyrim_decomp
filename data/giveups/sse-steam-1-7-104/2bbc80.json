@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2bbc80",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "typed the interior and exterior data from known layouts",
+        "used a class operator new and no class operator delete",
+        "wrote the interior constructor field by field",
+        "defined the destructor inline or out of class"
+      ],
+      "still_differs": "The target calls the exterior data deleting destructor out of line, while the candidate inlines it or splits the destroy and delete calls. One extra funclet follows and the candidate is 370 bytes against 364.",
+      "suspected_cause": "The visibility of the destructor that gives an out of line deleting call is unknown.",
+      "best_similarity": 87.09,
+      "similarity_basis": "similar bytes of the best align 317/364",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2bbc80.cpp"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the destructor in the class with two owned members"
+      ],
+      "still_differs": "the deleting destructor stays out of line only when a second place in the unit deletes such an object",
+      "suspected_cause": "another function of the original file that deletes exterior data",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

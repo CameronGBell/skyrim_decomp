@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd73eb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared bit fields, separate flag cases, explicit view copies, an emptiness test and a width parser."
+      ],
+      "still_differs": "The view pointer and length use opposite registers, shifting the switch and its trailing table.",
+      "suspected_cause": "The copied view and the search for the decimal point affect register allocation.",
+      "best_similarity": 5.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

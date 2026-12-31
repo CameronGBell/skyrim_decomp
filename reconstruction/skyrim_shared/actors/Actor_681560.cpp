@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x681560 Actor::Function681560
+// CI hash: 0x681560 ?Function681560@Actor@@QEAAXPEAVTESObjectREFR@@PEAVIPackageData@@1@Z
 // Adapted bodies: Actor::Function681560 and the flag helpers in the header follow the merged unit skyrim_shared/actors/Actor_681420.cpp (Actor_681420::Function681420, CC0-1.0).
 #include "Actor_681560.h"
 

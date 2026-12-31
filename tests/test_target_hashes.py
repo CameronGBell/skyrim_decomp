@@ -161,6 +161,38 @@ class TargetHashTest(unittest.TestCase):
         # Padding behind a jump is no path.
         self.assertEqual(fields(lea(0) + jmp(3) + bytes.fromhex('0f1f00') + read), [(3, fx.REL32), (14, fx.ADDR32NB)])
 
+    def test_an_address_the_image_base_is_added_to_afterwards_is_inferred(self):
+        # #5327: `lea rdx, [<image base>]; lea rsi, [rax+<table rva>]; add rsi, rdx; ret`.
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        fields = lambda code: [(a, k) for a, _, k in h.layout(h.target_section(code, 0x1000))]
+        base = bytes.fromhex('488d15') + struct.pack('<i', -0x1007)
+        plain = lambda value: bytes.fromhex('488db0') + struct.pack('<i', value)
+        add, ret = bytes.fromhex('4801d6'), b'\xc3'
+        self.assertEqual(fields(base + plain(0x2000000) + add + ret), [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # The other way round: `add rdx, rsi`.
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4801f2') + ret),
+                         [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # A member offset, a register written in between, no add, and no image base stay exact.
+        self.assertEqual(fields(base + plain(0x2000) + add + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4889c6') + add + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(base + plain(0x2000000) + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(plain(0x2000000) + add + ret), [])
+        # #5826: the sum takes another term before the image base: `add rsi, rcx; add rsi, rdx`.
+        term = bytes.fromhex('4801ce')
+        self.assertEqual(fields(base + plain(0x2000000) + term + add + ret), [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # The sum moved into the other register: `add rcx, rsi; add rcx, rdx`.
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4801f14801d1') + ret),
+                         [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # Without the image base the term stays exact.
+        self.assertEqual(fields(base + plain(0x2000000) + term + ret), [(3, fx.REL32)])
+        # Loaded on one of two paths only: `jz over the lea`.
+        self.assertEqual(fields(base + bytes.fromhex('7407') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
+        # The same with the path that has the `lea` walked first: `jz L1; jmp L2; L1: lea; L2: add`.
+        self.assertEqual(fields(base + bytes.fromhex('7402' 'eb07') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
+
     def test_thread_local_epoch_offset_is_inferred_only_in_the_guard_shape(self):
         try:
             import iced_x86  # noqa: F401
@@ -253,6 +285,36 @@ class TargetHashTest(unittest.TestCase):
         self.assertEqual(fields(table, block, '0f1f8000000000', 'c3'), [])
         # A constant next to the lookup that is never added to the block is not an offset.
         self.assertEqual(fields('b803000000', 'be54020000', table, block, '8a0406', 'c3'), [6])
+
+    def test_the_thread_local_block_is_followed_through_a_stack_slot(self):
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+
+        def fields(*code):
+            return [a for a, _, kind in h.layout(h.target_section(bytes.fromhex(''.join(code)), 0x1000, 0x300))
+                    if kind == compare.SECREL]
+        # mov rax, gs:[58h]; mov rax, [rax+rcx*8]
+        block = '65488b042558000000' '488b04c8'
+        use = 'be54020000' '8b0416' 'c3'  # mov esi, 254h; mov eax, [rsi+rdx]
+        for store, reload in (('4889442440', '488b542440'), ('488945f8', '488b55f8')):  # [rsp+40h], [rbp-8]
+            self.assertTrue(fields(block, store, '31c0', 'ffd7', reload, use))
+            self.assertEqual(fields(block, store, '31c0', reload, '8b8254020000', 'c3')[1:], [])
+        store, reload = '4889442440', '488b542440'
+        self.assertEqual(len(fields(block, store, reload, use)), 1)
+        for lost in ('48894c2440',  # the slot is written again
+                     '894c2444',  # part of it
+                     '0f1144243c',  # a wider store over it
+                     '4883ec20'):  # rsp moves
+            with self.subTest(lost=lost):
+                self.assertEqual(fields(block, store, lost, reload, use), [])
+        # A store next to the slot leaves it.
+        self.assertEqual(len(fields(block, store, '48894c2448', '894c243c', reload, use)), 1)
+        # The callee may write its 32 bytes of home space.
+        self.assertEqual(fields(block, '4889442418', 'ffd7', '488b542418', use), [])
+        # A four-byte load is not the block.
+        self.assertEqual(fields(block, store, '8b542440', use), [])
 
     def test_preparation_reads_blobs_never_executes_pr_and_rejects_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -506,6 +568,75 @@ class SwitchTableTest(unittest.TestCase):
                 ('switch table reference', 0x03, fx.dwords(0x34 - 0x07))):  # through rip: a field would hide which
             with self.subTest(reason), self.assertRaisesRegex(ValueError, reason):
                 h.target_section(data[:at] + blob + data[at + len(blob):], rva)
+
+
+class ParallelCompileRequestsTest(unittest.TestCase):
+    def test_parallel_unique_unit_compiles_preserve_order_out_dirs_and_error_isolation(self):
+        import threading
+        inputs = fx.inputs()
+        _sym, sec = compare.find_function(CoffObject(inputs['object_bytes']), fx.FUNCTION)
+        target_row = dict(rva=0x1000, size=len(sec.data), extraction='linked-reference-inference',
+                          **h.section_hash(sec))
+        target_row2 = dict(target_row, rva=0x2000)
+        recipe_rel = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            work = Path(tmp) / 'work'
+            for name in ('reconstruction/a/One.cpp', 'reconstruction/a/Two.cpp', 'reconstruction/a/Bad.cpp'):
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('int f() { return 0; }\n', encoding='utf-8')
+            recipe_path = root / recipe_rel
+            recipe_path.parent.mkdir(parents=True, exist_ok=True)
+            recipe_bytes = json.dumps({'sdk': '10.0.17763.0', 'flags': ['/O2']}).encode()
+            recipe_path.write_bytes(recipe_bytes)
+            bindir = root / 'vc/VC/Tools/MSVC/14.16/bin/Hostx64/x64'
+            bindir.mkdir(parents=True, exist_ok=True)
+            sdk_inc = root / 'vc/Windows Kits/10/Include/10.0.17763.0/ucrt'
+            sdk_inc.mkdir(parents=True, exist_ok=True)
+
+            manifest = {
+                'recipe_sha256': {recipe_rel: h.digest(recipe_bytes)},
+                'functions': [target_row, target_row2],
+            }
+            refs = [
+                {'unit': 'reconstruction/a/One.cpp', 'rva': 0x1000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                {'unit': 'reconstruction/a/Two.cpp', 'rva': 0x2000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                {'unit': 'reconstruction/a/Bad.cpp', 'rva': 0x1000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                # Duplicate unit/recipe reuses the first compile without invoking the compiler twice.
+                {'unit': 'reconstruction/a/One.cpp', 'rva': 0x2000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+            ]
+
+            barrier = threading.Barrier(3, timeout=5)
+            seen = {}
+            lock = threading.Lock()
+
+            def fake_compile(_ctx, _tree, unit, _recipe, out_dir, _tool):
+                out_dir.mkdir(parents=True, exist_ok=True)
+                with lock:
+                    seen[unit] = out_dir.name
+                barrier.wait()
+                if unit.endswith('Bad.cpp'):
+                    raise ci.contrib.Stop(ci.contrib.COMPILE, 'failed')
+                obj = out_dir / 'candidate.obj'
+                obj.write_bytes(inputs['object_bytes'])
+                return {'object': obj}
+
+            with patch.object(ci.contrib, 'sdk_include_dirs', return_value=(sdk_inc.parents[2], [sdk_inc])), \
+                    patch.object(ci.contrib, 'compile_unit', side_effect=fake_compile):
+                rows = ci.compile_requests(root, root, refs, bindir, work, manifest, jobs=3)
+
+            self.assertEqual(seen, {
+                'reconstruction/a/One.cpp': '0',
+                'reconstruction/a/Two.cpp': '1',
+                'reconstruction/a/Bad.cpp': '2',
+            })
+            self.assertEqual([(r['unit'], r['rva'], r['result']) for r in rows], [
+                ('reconstruction/a/One.cpp', '0x1000', 'hash-match'),
+                ('reconstruction/a/Two.cpp', '0x2000', 'hash-match'),
+                ('reconstruction/a/Bad.cpp', '0x1000', 'mismatch'),
+                ('reconstruction/a/One.cpp', '0x2000', 'hash-match'),
+            ])
 
 
 if __name__ == '__main__':

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; permitted sibling game code and a sibling source, through the included headers; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: written from the pinned image listing; the list and its lock are named as in skyrim_shared/actors/FreeFunction_441fb0 of open pull request 4210 (commit ba18474b9a, same contributor, MIT); names as labelled below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_0_f4.cpp:315 resembles BGSSaveLoadGame::TestFlag (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorCause::~ActorCause: GUESS(low); the callers at 0x441f30 and 0x442750 free the 0x18 bytes of the object right after this call

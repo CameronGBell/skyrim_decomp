@@ -5,12 +5,14 @@
 // ModelReferenceEffect, ReferenceEffect, IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder, BSTSmartPointer, BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleAnimationGraphManagerHolder::PostChangeAnimationManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown38, unknown68, Actor stand-in: GUESS(low) STANDIN
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
 #include "skyrim_shared/tempeffects/BSTempEffect.h"
+#include "../../declarations/BSTEventSink.h"
 
 class BSFixedString;
 class BShkbAnimationGraph;
@@ -28,14 +30,6 @@ enum class BSEventNotifyControl
 {
     kContinue = 0,
     kStop = 1
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() = default;                                                                          // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
 class ReferenceEffectController

@@ -1,26 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IsLockBroken: CRASHLOGGER_PDB(59818@2026.10.24)
 // REFR_LOCK, REFR_LOCK::numTries: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member the compared code reads, at 0x14
 // BGSEntryPoint, BGSEntryPoint::HandleEntryPoint, a_entryPoint, a_perkOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the entry point call is not variadic here
 // ENTRY_POINT, kIgnoreBrokenLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); entry point 16
-// Actor, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base relationship is declared
-// REFR_LOCK::unk00, a_value, a_lock, ignoreBroken, kTriesUntilBroken, kTriesWithPerk, g_player3230778: GUESS(low)
+// REFR_LOCK::unk00, a_value, a_lock, ignoreBroken, kTriesUntilBroken, kTriesWithPerk: GUESS(low)
+// g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
+
+#include "../actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class Actor
-{
-};
-
-class PlayerCharacter : public Actor
-{
-};
-
-extern PlayerCharacter* g_player3230778;
 
 enum ENTRY_POINT : std::uint32_t
 {

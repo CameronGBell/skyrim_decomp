@@ -1,20 +1,12 @@
 // Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, ClearExtraArrows, BSReadWriteLock, UnlockForWrite: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, ClearExtraArrows, UnlockForWrite: CRASHLOGGER_PDB(59818@2026.10.24)
 // ArrowStore, WriteLockGuard, LockForWrite, Function157020, extraArrows, lock: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    std::uint8_t data[0x8];
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 struct ArrowStore
 {

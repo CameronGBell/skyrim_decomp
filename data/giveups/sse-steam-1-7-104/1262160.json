@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "CopyTo as above, DestructItems declared as an outside instantiation"
+      ],
+      "still_differs": "the target expands DestructItems in Clear and calls it in SetSize",
+      "suspected_cause": "how the array clears itself",
+      "best_similarity": 50.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

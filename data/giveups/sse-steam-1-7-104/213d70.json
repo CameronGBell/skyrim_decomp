@@ -22,6 +22,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/213d70/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch forms with a case of its own for land"
+      ],
+      "still_differs": "the original keeps a separate land case that falls into the exterior one; the draft merges it with the default",
+      "suspected_cause": "code in the land case that was folded away",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

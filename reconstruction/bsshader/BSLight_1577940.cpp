@@ -1,13 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x1577940 BSLight::Function1577940
+// CI hash: 0x1577940 ?Function1577940@BSLight@@QEAAXPEAVTargetList@@@Z
 // Adapted bodies: none
+// entry, target, item, next, i: GUESS(low)
 #include "BSLight_1577940.h"
 
-// Callees outside this unit: one normal call and one tail call; both targets come from the pack.
-void sub_1568260(void* a_target, BSLight* a_owner);
-void sub_1568CC0(void* a_field, EntryView* a_entry, void* a_arg);
-
+// Handles the entry the list gives; without one, does the same for every item of the list that has a list of its own.
+// BUG: original goes on to read a_list->count when a_list is null.
 void BSLight::Function1577940(TargetList* a_list)
 {
     if (a_list) {

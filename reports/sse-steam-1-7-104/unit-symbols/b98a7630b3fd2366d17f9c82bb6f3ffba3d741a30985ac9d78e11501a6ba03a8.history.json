@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b98a7630b3fd2366d17f9c82bb6f3ffba3d741a30985ac9d78e11501a6ba03a8.json",
+  "versions": [
+    {
+      "sha256": "b98a7630b3fd2366d17f9c82bb6f3ffba3d741a30985ac9d78e11501a6ba03a8",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function703360@AIProcess@@QEAA_NPEAVActor@@IPEAVTESActionData@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_animationFileManager31e0b30@@3PEAVAnimationFileManagerSingleton@@EA",
+        "?Function6f1190@AIProcess@@QEAAXXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0RunActionAnimationLoadedCallback@@QEAA@PEAVAIProcess@@AEBIAEBVBGSActionData@@PEAPEAXPEA_N_N@Z",
+        "??4?$BSTSmartPointer@VIAnimationSetCallbackFunctor@@@@QEAAAEAV0@PEAVIAnimationSetCallbackFunctor@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?Function7da170@@YAPEAXAEBVBSFixedString@@PEAVActor@@IIPEAVIAnimationSetCallbackFunctor@@PEAVBSSpinLock@@_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,34 +1,24 @@
+// Source exposure: mixed (the pinned image listing, community declarations, sibling names and sibling symbol names through merged headers).
+// Code origin: original reconstruction. The log layout follows BSLog_ff9de0.h and the calls follow skyrim/papyrus/AliasDumpFunctor_a213a0.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9bbca0 Function9bbca0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
-// SPDX-License-Identifier: CC0-1.0
-
+// Adapted bodies: the class allocator follows BSLog::operator new in skyrim/papyrus/AliasDumpFunctor_a213a0.h with the shared memory manager.
 #include "FreeFunction_9bbca0.h"
 
-// Obtains storage from the global memory manager for new-expressions in this unit.
-inline void* operator new(std::size_t size) {
-    if (g_memState_9bbca0 != 2u) {
-        InitMem_9bbca0(&g_memMgr_9bbca0, &g_memState_9bbca0);
-    }
-    return AllocMem_9bbca0(&g_memMgr_9bbca0, size, 0u, false);
-}
-
-// Lazily creates the owner's worker object when enabled and submits an item to it.
-// NOTE: original assumes owner is non-null when g_enabled_9bbca0 is non-zero.
-void Function9bbca0(Owner_9bbca0* owner, void* item, void* /*unused*/) {
-    if (g_enabled_9bbca0 == 0u) {
+// Open the log on first use and write the entry without a timestamp.
+void Function9bbca0(Owner_9bbca0* a_owner, const char* a_text, void*)
+{
+    if (!g_enabled_9bbca0) {
         return;
     }
 
-    WorkerObj_9bbca0* worker = owner->workerA8;
-    if (worker == nullptr) {
-        worker = new WorkerObj_9bbca0(owner->arg98, owner->argA0, true, 4u, 0x800u);
-        owner->workerA8 = worker;
-        if (worker == nullptr) {
+    BSLog_9bbca0* log = a_owner->log;
+    if (!log) {
+        log = new BSLog_9bbca0(a_owner->name, a_owner->folder, true, 4, 0x800);
+        a_owner->log = log;
+        if (!log) {
             return;
         }
     }
-
-    SubmitWork_9bbca0(worker, item, 0u);
+    log->WriteEntry(a_text, false);
 }

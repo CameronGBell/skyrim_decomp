@@ -5,10 +5,11 @@
 // TESRegion, TESRegionDataList, TESRegionPointList, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations adapted from include/RE/T/TESRegion.h and include/RE/T/TESForm.h.
 // Validate, RegionPointNode: GUESS(low); names and signatures remain unverified.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 #pragma once
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 class TESFile;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent {
 public:
     TESFile** sourceFiles;

@@ -1,14 +1,14 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction; names and declarations as labelled.
 // 0x9e1720 SkyrimVM::SendVampirismStateChanged
+// CI hash: 0x9e1720 ?SendVampirismStateChanged@SkyrimVM@@QEAAXPEBUTESForm@@_N@Z
 // Adapted bodies: none known. The origin check reports MemoryContext::MemoryContext, MemoryContext::~MemoryContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:41882
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00ba0000_o2.cpp:15441
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:41883
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:62 resembles MemoryContext::MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140021ea0.cpp:63 resembles MemoryContext::~MemoryContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "SkyrimVM_9e1720.h"
-
-// g_text_19922c8: GUESS(low) STANDIN
-extern const char g_text_19922c8[];
 
 namespace
 {
@@ -32,6 +32,7 @@ namespace
     };
 }
 
+// Sends the vampirism event with the new state to the scripts of a form.
 void SkyrimVM::SendVampirismStateChanged(const TESForm* subject, bool active)
 {
     static ScriptEventName eventName(g_text_19922c8);

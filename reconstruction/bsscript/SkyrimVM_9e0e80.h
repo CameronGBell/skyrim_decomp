@@ -1,33 +1,31 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
-// Code origin: original reconstruction with the labelled declarations below.
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bsscript/SkyrimVMGlobals.h, bscore/BSFixedString.h and bscore/MemoryContextScope.h).
+// Code origin: adapted; SendAndRelayEvent in the .cpp follows the community function named below, the rest is written from the pinned image listing with the labelled declarations below
+// Adapted bodies: SkyrimVM::SendAndRelayEvent in the .cpp, from CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, RelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESPlayerBowShotEvent, BSScript::PlayerBowShotArguments: EXE_RTTI
-// ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, g_player, event, vm, entry, previous, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, event, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk000, unk198: GUESS(low) STANDIN; placeholder names
+// g_player: from bsscript/SkyrimVMGlobals.h, labelled there
 #pragma once
 
 
+#include "../bscore/MemoryContextScope.h"
 #include "SkyrimVMGlobals.h"
 #include <cstdint>
+
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
 class ScriptArgumentArray;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text.
 class ScriptEventName :
     public BSFixedString
 {
@@ -41,21 +39,7 @@ public:
     }
 };
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryContext
-{
-public:
-    ScriptMemoryContext() : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = 0x14;
-    }
-
-    ~ScriptMemoryContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
+constexpr std::uint32_t kScriptMemoryContext = 20;
 
 class TESObjectREFR
 {

@@ -5,12 +5,8 @@
 // Adapted bodies: none
 #include "NiVectorExtraData_f1a3c0.h"
 
-// Constructor: constructs the NiExtraData base, installs the NiVectorExtraData vtable,
-// and zero-initializes the 4-float vector. Returns this.
+// An extra data object that starts with a zero vector.
 NiVectorExtraData::NiVectorExtraData()
 {
-    m_afVector[2] = 0.0f;
-    m_afVector[3] = 0.0f;
-    m_afVector[0] = 0.0f;
-    m_afVector[1] = 0.0f;
+    m_afVector[0] = m_afVector[1] = m_afVector[2] = m_afVector[3] = 0.0f;
 }

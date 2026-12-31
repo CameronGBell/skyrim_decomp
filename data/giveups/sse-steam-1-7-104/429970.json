@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x429970",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one rough draft of trimming a pool without a lock"
+      ],
+      "still_differs": "the start of the function and the registers throughout; about 58% of the instructions",
+      "suspected_cause": "the shape of the retry paths",
+      "best_similarity": 42.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

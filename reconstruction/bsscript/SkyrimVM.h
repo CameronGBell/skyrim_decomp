@@ -11,8 +11,10 @@
 // SkyrimVM::GetProfiler: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it GameVM::GetProfiler
 // BSScript::IForEachScriptObjectFunctor, BSScript::IForEachScriptObjectFunctor::~IForEachScriptObjectFunctor: EXE_RTTI
 // BSIntrusiveRefCounted, BSTSmartPointer, BSScript, SkyrimVM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScript::IVirtualMachine::TasksToJobs, JobList, a_jobList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); JobList is BSJobs::JobList there
+// SkyrimVM::DrainPostRenderQueue, a_budget: GUESS(low); the names of the merged bsscript/SkyrimVM_9d8520.h
 // BSIntrusiveRefCounted::unk04, SkyrimVM::unk000, g_21a36e0: GUESS(low)
-// BSScript::IVirtualMachine::Slot01, BSScript::IVirtualMachine::Slot02, BSScript::IVirtualMachine::Slot03, BSScript::IVirtualMachine::Slot04, BSScript::IVirtualMachine::Slot05, BSScript::IVirtualMachine::Slot06, BSScript::IVirtualMachine::Slot07, BSScript::IVirtualMachine::Slot08, BSScript::IVirtualMachine::Slot09, BSScript::IVirtualMachine::Slot0A, BSScript::IVirtualMachine::Slot0B, BSScript::IVirtualMachine::Slot0C, BSScript::IVirtualMachine::Slot0D, BSScript::IVirtualMachine::Slot0E, BSScript::IVirtualMachine::Slot0F, BSScript::IVirtualMachine::Slot10, BSScript::IVirtualMachine::Slot11, BSScript::IVirtualMachine::Slot12, BSScript::IVirtualMachine::Slot13, BSScript::IVirtualMachine::Slot14, BSScript::IVirtualMachine::Slot15, BSScript::IVirtualMachine::Slot16, BSScript::IVirtualMachine::Slot17, BSScript::IVirtualMachine::Slot18, BSScript::IVirtualMachine::Slot19, BSScript::IVirtualMachine::Slot1A, BSScript::IVirtualMachine::Slot1C, BSScript::IVirtualMachine::Slot1D, BSScript::IVirtualMachine::Slot1E, BSScript::IVirtualMachine::Slot1F, BSScript::IVirtualMachine::Slot20, BSScript::IVirtualMachine::Slot21, BSScript::IVirtualMachine::Slot22, BSScript::IVirtualMachine::Slot23, BSScript::IVirtualMachine::Slot24, BSScript::IVirtualMachine::Slot25, BSScript::IVirtualMachine::Slot26, BSScript::IVirtualMachine::Slot27, BSScript::IVirtualMachine::Slot28, BSScript::IVirtualMachine::Slot29, BSScript::IVirtualMachine::Slot2A, BSScript::IVirtualMachine::Slot2B, BSScript::IVirtualMachine::Slot2C: GUESS(low); virtual slots declared only for their place in the table
+// BSScript::IVirtualMachine::Slot01, BSScript::IVirtualMachine::Slot02, BSScript::IVirtualMachine::Slot03, BSScript::IVirtualMachine::Slot04, BSScript::IVirtualMachine::Slot05, BSScript::IVirtualMachine::Slot06, BSScript::IVirtualMachine::Slot07, BSScript::IVirtualMachine::Slot08, BSScript::IVirtualMachine::Slot09, BSScript::IVirtualMachine::Slot0A, BSScript::IVirtualMachine::Slot0B, BSScript::IVirtualMachine::Slot0C, BSScript::IVirtualMachine::Slot0D, BSScript::IVirtualMachine::Slot0E, BSScript::IVirtualMachine::Slot0F, BSScript::IVirtualMachine::Slot10, BSScript::IVirtualMachine::Slot11, BSScript::IVirtualMachine::Slot13, BSScript::IVirtualMachine::Slot14, BSScript::IVirtualMachine::Slot15, BSScript::IVirtualMachine::Slot16, BSScript::IVirtualMachine::Slot17, BSScript::IVirtualMachine::Slot18, BSScript::IVirtualMachine::Slot19, BSScript::IVirtualMachine::Slot1A, BSScript::IVirtualMachine::Slot1C, BSScript::IVirtualMachine::Slot1D, BSScript::IVirtualMachine::Slot1E, BSScript::IVirtualMachine::Slot1F, BSScript::IVirtualMachine::Slot20, BSScript::IVirtualMachine::Slot21, BSScript::IVirtualMachine::Slot22, BSScript::IVirtualMachine::Slot23, BSScript::IVirtualMachine::Slot24, BSScript::IVirtualMachine::Slot25, BSScript::IVirtualMachine::Slot26, BSScript::IVirtualMachine::Slot27, BSScript::IVirtualMachine::Slot28, BSScript::IVirtualMachine::Slot29, BSScript::IVirtualMachine::Slot2A, BSScript::IVirtualMachine::Slot2B, BSScript::IVirtualMachine::Slot2C: GUESS(low); virtual slots declared only for their place in the table
 #pragma once
 
 #include <cstdint>
@@ -83,6 +85,8 @@ private:
     T* ptr;  // 00
 };
 
+class JobList;
+
 namespace BSScript
 {
     // The base of the functors the script machine calls with each script of a handle.
@@ -113,7 +117,7 @@ namespace BSScript
         virtual void Slot0F();
         virtual void Slot10();
         virtual void Slot11();
-        virtual void Slot12();
+        virtual void TasksToJobs(JobList& a_jobList);  // 12
         virtual void Slot13();
         virtual void Slot14();
         virtual void Slot15();
@@ -148,6 +152,7 @@ class SkyrimVM
 {
 public:
     void* GetProfiler();  // compared callee: 0x9e21c0
+    void  DrainPostRenderQueue(float a_budget);  // compared callee: 0x9d8520
 
     std::uint8_t                                 unk000[0x210];  // 000
     BSTSmartPointer<BSScript::IVirtualMachine>   impl;           // 210

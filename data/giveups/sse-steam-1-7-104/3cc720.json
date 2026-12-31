@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3cc720",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "original null test matched but fresh self-review flagged refused null test on getter; removing null test gave 59/66 B function-size-mismatch on attempt 3"
+      ],
+      "still_differs": "without null test candidate is 59/66 B and missing target null test",
+      "suspected_cause": "target bytes require explicit null test on getter result; rule forbids it",
+      "best_similarity": 74.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

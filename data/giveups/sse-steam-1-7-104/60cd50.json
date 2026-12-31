@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x60cd50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Direct attribute masks, status propagation, a templated visitor with one loop test."
+      ],
+      "still_differs": "The byte match had redundant status handling. A visitor removes it but changes the loop and registers.",
+      "suspected_cause": "The original visitor contract and termination conditions are unclear.",
+      "best_similarity": 70.62,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

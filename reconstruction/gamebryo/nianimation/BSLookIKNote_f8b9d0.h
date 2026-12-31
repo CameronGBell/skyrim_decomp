@@ -1,26 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLookIKNote, BSAnimNote, NiObject, NiRefObject: EXE_RTTI
+// BSLookIKNote, BSAnimNote: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk10, unk18, unk1C, a_candidate: GUESS(low)
+// unk10, unk18, unk1C, a_candidate: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint32_t unk08;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* a_candidate);
-};
+#include "../nimain/NiObject.h"
 
 class BSAnimNote : public NiObject
 {

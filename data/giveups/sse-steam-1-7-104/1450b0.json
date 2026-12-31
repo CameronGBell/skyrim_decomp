@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1450b0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the entry built directly and by a helper",
+        "other constructor parameters"
+      ],
+      "still_differs": "the caption, a temporary string and a rectangle live differently",
+      "suspected_cause": "the constructor of the entry has other parameters",
+      "best_similarity": 40.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ea290",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "flag costs with separate multiplications and an allowed helper: all instructions right",
+        "search as Find, own loop with break, while, bool helper"
+      ],
+      "still_differs": "only the alignment padding of two loops: the original aligns the second loop, the draft the first",
+      "suspected_cause": "different spelling of the search loop in the visited list",
+      "best_distance": 0.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

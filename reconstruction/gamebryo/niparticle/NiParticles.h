@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiParticles, NiParticles::AsParticlesGeom, NiParticles::RegisterStreamables, NiParticles::~NiParticles, NiParticles::GetRTTI, NiParticles::CreateClone, NiParticles::LoadBinary, NiParticles::LinkObject, NiParticles::SaveBinary, NiParticles::IsEqual, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGeometry, BSMultiIndexTriShape, BSSkinnedDecalTriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiParticlesData, NiBound, NiPoint3, NiProperty, NiSkinInstance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiParticlesData, NiProperty, NiSkinInstance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // BSGeometry::modelBound, properties, skinInstance, rendererData, unk20, vertexDesc, type, pad31, pad32, pad34, NiParticles::particleData, NiParticles::unk160: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiParticles::NiParticles, BSGeometry::BSGeometry: EXE_RTTI; the constructors, named for their classes
 // flags02: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiAVObject's byte at 0x109
@@ -14,24 +15,13 @@
 #include <cstdint>
 #include <cstddef>
 #include "declarations/NiAVObject.h"
+#include "../nimain/NiPoint3_331c458.h"
 
 class NiProperty;
 class NiSkinInstance;
 class BSMultiIndexTriShape;
 class BSSkinnedDecalTriShape;
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-struct NiBound
-{
-    NiPoint3 center;  // 00
-    float radius;  // 0C
-};
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 class NiParticlesData : public NiObject

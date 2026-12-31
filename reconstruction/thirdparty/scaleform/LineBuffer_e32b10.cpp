@@ -6,6 +6,7 @@
 // 0xe32b10 Scaleform::Render::Text::LineBuffer::FindLineAtOffset
 // CI hash: 0xe32b10 ?FindLineAtOffset@LineBuffer@Text@Render@Scaleform@@QEAA?AVIterator@1234@AEBUPointe32b10@@@Z
 // Adapted bodies: follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// index, line, firstOffsetY: GUESS(low)
 #include "LineBuffer_e32b10.h"
 
 namespace Scaleform
@@ -26,7 +27,7 @@ LineBuffer::Iterator LineBuffer::FindLineAtOffset(const Pointe32b10& a_point)
         }
         Line* line = Lines[static_cast<std::uint32_t>(index)];
         int   firstOffsetY = line->GetOffsetY();
-        while (line)
+        for (;;)
         {
             if (a_point.y >= line->GetOffsetY() && a_point.y < line->GetOffsetY() + line->GetHeight() + line->GetLeading())
             {

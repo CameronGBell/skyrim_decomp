@@ -1,10 +1,13 @@
-// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; locations in the FO3 and FO4 siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG; the bodies named under "Adapted bodies" are adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkVector4, quad, hkArray, hkRefPtr, _ptr, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what a constructor needs
 // hkEnum8, hkEnum32, _storage: STANDIN GUESS(low); after the CommonLibSSE-NG hkEnum, for one-byte and four-byte enumerators
 // Adapted bodies: the hkVector4 constructors and operator= are similar to CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp, the hkRefPtr constructors to include/RE/H/hkRefPtr.h and the hkArray constructor to include/RE/H/hkArray.h (MIT).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141730000_8_o2.cpp:93 resembles hkRefPtr::hkRefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:4840 resembles hkRefPtr::hkRefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // addReference, a_value: GUESS(low)
 // a_x, a_y, a_z, a_w, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The Havok value types that the constructors of behavior and physics classes start with.

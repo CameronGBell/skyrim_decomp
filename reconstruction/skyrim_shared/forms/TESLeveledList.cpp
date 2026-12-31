@@ -1,5 +1,5 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// Code origin: reconstruction from the pinned image with names as labelled in the header, including GetUseAll from the FNV sibling.
+// Source exposure: mixed (pinned image, community names from CharmedBaryon/CommonLibSSE-NG b93280e (MIT), FNV sibling names).
 // 0x1e88f0 TESLeveledList::GetMultCalc
 // 0x1e8930 TESLeveledList::GetUseAll
 // 0x1e8850 TESLeveledList::InitializeDataComponent

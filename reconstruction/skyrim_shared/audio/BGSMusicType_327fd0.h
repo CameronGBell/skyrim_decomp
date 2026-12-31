@@ -8,21 +8,14 @@
 // BSTArray, BSTArray::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; data, capacity and size read from the listing
 // BSTArray::_data: GUESS(low); the allocator pointer and capacity (with the padding after it); Clear releases the storage and zeroes the count; ::_capacity, ::Clear
 // ReleaseMusicArray: GUESS(low); the allocator release the target calls
-// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a single string pointer
 // BGSMusicType::~BGSMusicType: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name at this RVA reads ctor, the body is the plain destructor
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 
 #include "../forms/TESForm.h"
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const char* a_str);
-
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class BSIMusicTrack {
 public:

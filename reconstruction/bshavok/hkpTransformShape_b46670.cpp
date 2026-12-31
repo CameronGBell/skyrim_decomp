@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb46670 hkpTransformShape::hkpTransformShape
 // CI hash: 0xb46670 ??0hkpTransformShape@@QEAA@PEAVhkReferencedObject@@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpTransformShape_b46670.h"
 
 // Builds the object from its arguments.

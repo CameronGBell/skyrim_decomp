@@ -3,28 +3,23 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_f4.cpp:449 (similar body: IsKindOf, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiLightDimmerController, NiLightDimmerController::Update, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiObject, NiObjectNET, NiTimeController, NiInterpolator, NiLight, NiRTTI, DeleteThis, GetRTTI, ComputeScaledTime, AlwaysUpdate, flags, lastTime, scaledTime, target, fade, ambient, diffuse, Update1, Update3, GetActiveTimeRange, a_beginKeyTime, a_endKeyTime, a_interpTarget, baseRTTI, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET, NiTimeController, NiInterpolator, NiLight, GetRTTI, ComputeScaledTime, AlwaysUpdate, flags, lastTime, scaledTime, target, fade, ambient, diffuse, Update1, Update3, GetActiveTimeRange, a_beginKeyTime, a_endKeyTime, a_interpTarget, baseRTTI, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
+// NiRefObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
 // NiLightDimmerController::interpolator: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiLight::unk10, NiLight::unk128, NiInterpolator::unk14, a_time, a_value: GUESS(low)
 // NiTimeController::ShouldSkipUpdate, g_invalidTime, g_niLightRTTI, NiDynamicCast, HasFlagBit: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:31728 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../nimain/NiQuatTransform.h"
+#include "../nimain/NiObject_150ed00.h"
 
 extern const float g_invalidTime;
-
-class NiRTTI
-{
-public:
-    const char* name;      // 00
-    NiRTTI*     baseRTTI;  // 08
-};
 
 extern NiRTTI g_niLightRTTI;
 
@@ -33,56 +28,8 @@ struct NiUpdateData
     float time;  // 00
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;     // 08
-    std::uint32_t unk0C;        // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;  // 02
-    virtual void Unk_03();                  // 03
-    virtual void Unk_04();                  // 04
-    virtual void Unk_05();                  // 05
-    virtual void Unk_06();                  // 06
-    virtual void Unk_07();                  // 07
-    virtual void Unk_08();                  // 08
-    virtual void Unk_09();                  // 09
-    virtual void Unk_0A();                  // 0A
-    virtual void Unk_0B();                  // 0B
-    virtual void Unk_0C();                  // 0C
-    virtual void Unk_0D();                  // 0D
-    virtual void Unk_0E();                  // 0E
-    virtual void Unk_0F();                  // 0F
-    virtual void Unk_10();                  // 10
-    virtual void Unk_11();                  // 11
-    virtual void Unk_12();                  // 12
-    virtual void Unk_13();                  // 13
-    virtual void Unk_14();                  // 14
-    virtual void Unk_15();                  // 15
-    virtual void Unk_16();                  // 16
-    virtual void Unk_17();                  // 17
-    virtual void Unk_18();                  // 18
-    virtual void Unk_19();                  // 19
-    virtual void Unk_1A();                  // 1A
-    virtual void Unk_1B();                  // 1B
-    virtual void Unk_1C();                  // 1C
-    virtual void Unk_1D();                  // 1D
-    virtual void Unk_1E();                  // 1E
-    virtual void Unk_1F();                  // 1F
-    virtual void Unk_20();                  // 20
-    virtual void Unk_21();                  // 21
-    virtual void Unk_22();                  // 22
-    virtual void Unk_23();                  // 23
-    virtual void Unk_24();                  // 24
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiObjectNET : public NiObject

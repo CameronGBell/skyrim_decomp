@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd015b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 forms: every order of the last row, struct, two-dimensional and restrict arrays, a copy"
+      ],
+      "still_differs": "the order of the factors in three of the 64 products",
+      "suspected_cause": "guess: the source multiplies through another matrix form",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

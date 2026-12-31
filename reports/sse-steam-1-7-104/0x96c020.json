@@ -1,0 +1,228 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "1ac2a01c79fe73d9c2ae0c1664633fd89e18124deb99e25520e9ff5055ed7ecb",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray_3c39c0.h",
+          "reconstruction/skyrim/interface/RaceSexMenu_96c020.cpp",
+          "reconstruction/skyrim/interface/RaceSexMenu_96c020.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "344745af8233644e9f18ae924d7488f2b4e3b4d3",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f163d392a5604cfe2dd58c08790fdd9c4022d9a7",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "545909de9d1aa80e8757e537bf6a1935015e6ce32de2a03f2deff4a003dbf5b8",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a766fd2f643b1fca0cbe85434dfc45cf20d71f7f5f085e1c0906197f75ad3119",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 2,
+    "run_id": 52919485133,
+    "rva": "0x96c020",
+    "schema": 2,
+    "source_sha256": "20b46505ce7bb5784a96cbf3de89aa936e81ba7bb21cb8bb500b29c6bed69216",
+    "status": "pass",
+    "symbols": [
+      "?Function96c020@RaceSexMenu@@QEAAXPEAVBGSTextureSet@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "545909de9d1aa80e8757e537bf6a1935015e6ce32de2a03f2deff4a003dbf5b8",
+      "normalized_sha256": "a766fd2f643b1fca0cbe85434dfc45cf20d71f7f5f085e1c0906197f75ad3119",
+      "rva": 9879584,
+      "size": 515
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/RaceSexMenu_96c020.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "DeepSeek V4.1 Flash",
+  "function_id": "sse-steam-1-7-104-0x96c020",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "a8750b216de00c4ae8dbc6fe16773c8bfa0200ee20b9a06aa3b7e4828e3833e6",
+          "code_sections": 3,
+          "object_sha256": "1ac2a01c79fe73d9c2ae0c1664633fd89e18124deb99e25520e9ff5055ed7ecb"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 48,
+          "code_bytes_exact": 467,
+          "code_bytes_total": 515,
+          "eh": {
+            "bytes": 152,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 16,
+            "ref_fields": 16,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23866297,
+              12
+            ],
+            [
+              23866309,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 14
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9879584,
+          "size": 515,
+          "symbol": "?Function96c020@RaceSexMenu@@QEAAXPEAVBGSTextureSet@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/RaceSexMenu_96c020.cpp",
+          "source_revision": "20b46505ce7bb5784a96cbf3de89aa936e81ba7bb21cb8bb500b29c6bed69216"
+        },
+        "symbol_map_sha256": "0acf175113e140bde190a0b1da533ab36f4ceea010226e4bc76f5304c26232e3",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x96c020"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/RaceSexMenu_96c020.cpp",
+    "digest": "20b46505ce7bb5784a96cbf3de89aa936e81ba7bb21cb8bb500b29c6bed69216",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray_3c39c0.h",
+      "reconstruction/skyrim/interface/RaceSexMenu_96c020.cpp",
+      "reconstruction/skyrim/interface/RaceSexMenu_96c020.h"
+    ]
+  },
+  "submitter": "tobincavanaugh",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0acf175113e140bde190a0b1da533ab36f4ceea010226e4bc76f5304c26232e3.json",
+    "sha256": "0acf175113e140bde190a0b1da533ab36f4ceea010226e4bc76f5304c26232e3"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

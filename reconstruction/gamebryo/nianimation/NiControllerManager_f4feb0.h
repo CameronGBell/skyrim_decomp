@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; a function size from the CrashLogger PDB, no names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiControllerManager, NiControllerSequence, NiTimeController, NiObjectNET, NiObject, NiRefObject: EXE_RTTI
-// NiRefObject, ~NiRefObject, DeleteThis, _refCount, NiObjectNET, NiTimeController, target, name, accumRootName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerManager, NiControllerSequence, NiTimeController, NiObjectNET: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiObjectNET, NiTimeController, target, name, accumRootName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::Copy, BSFixedString::HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSFixedString::value: GUESS(low); CommonLibSSE-NG calls it _data
 // NiControllerManager::Functionf4feb0, AddSequence, SequenceSource, Functionf55640, unk10, unk18, SequenceArray, SequenceSet, SequenceMap, data, capacity, firstFree, count, growBy, unk00, unk08, free, good, sentinel, unk20, entries, unk0E: GUESS(low)
@@ -14,6 +15,7 @@
 #include <cstdint>
 
 #include "../nimain/NiPointer_f15600.h"
+#include "../nimain/NiObject.h"
 
 class BSFixedString
 {
@@ -22,20 +24,6 @@ public:
     bool HasValue() const;
 
     const char* value;
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    volatile std::uint32_t _refCount;  // 08
-    std::uint32_t          unk0C;      // 0C
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET : public NiObject

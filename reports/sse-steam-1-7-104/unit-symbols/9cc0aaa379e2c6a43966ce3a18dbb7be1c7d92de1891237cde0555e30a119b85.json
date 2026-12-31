@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function4d7880@Pathing@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectREFR@@@Z": {
+      "rva": 5077120,
+      "size": 123
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetNavMeshInfoMap1a9290@TES@@QEAAPEAVNavMeshInfoMap@@XZ": {
+      "rva": 1741456,
+      "size": null
+    },
+    "?FindForWorld4c6b60@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESWorldSpace@@I@Z": {
+      "rva": 5008224,
+      "size": null
+    },
+    "?FindForCell4c6ac0@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectCELL@@@Z": {
+      "rva": 5008064,
+      "size": null
+    },
+    "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?GridKey30e860@TESWorldSpace@@SAIAEBVNiPoint3@@@Z": {
+      "rva": 3205216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function4d7880@Pathing@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x4d7880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavMeshInfoMap1a9290@TES@@QEAAPEAVNavMeshInfoMap@@XZ",
+        "rva": "0x1a9290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindForWorld4c6b60@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESWorldSpace@@I@Z",
+        "rva": "0x4c6b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindForCell4c6ac0@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectCELL@@@Z",
+        "rva": "0x4c6ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GridKey30e860@TESWorldSpace@@SAIAEBVNiPoint3@@@Z",
+        "rva": "0x30e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

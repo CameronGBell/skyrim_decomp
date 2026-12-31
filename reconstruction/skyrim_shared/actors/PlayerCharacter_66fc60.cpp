@@ -7,14 +7,14 @@
 
 FormLike* PlayerCharacter::Function66fc60(const std::uint32_t* a_hand)
 {
-    if (unkF8) {
+    if (currentProcess) {
         FormLike* form = nullptr;
         switch (*a_hand) {
         case 0:
-            form = unkF8->GetEquippedLeftHand();
+            form = currentProcess->GetEquippedLeftHand();
             break;
         case 1:
-            form = unkF8->Function6eb4b0();
+            form = currentProcess->Function6eb4b0();
             break;
         default:
             return nullptr;

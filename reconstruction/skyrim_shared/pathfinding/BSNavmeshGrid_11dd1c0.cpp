@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11dd1c0 BSNavmeshGrid::BSNavmeshGrid
 // CI hash: 0x11dd1c0 ??0BSNavmeshGrid@@QEAA@XZ
-// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::NiPoint3 (include/RE/N/NiPoint3.h:13, MIT)
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 #include "BSNavmeshGrid_11dd1c0.h"
 
 #include <cfloat>

@@ -5,8 +5,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-// BSExtraData, next, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, ExtraPackage, unk10, index, target, ExtraOwnership, owner, ExtraDataList, GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
+#include "BSExtraData.h"
+// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, ExtraPackage, unk10, index, target, ExtraOwnership, owner, ExtraDataList, GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraTerminalState, flags, lockLevel, pad12, pad14: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0)
 class ExtraTerminalState : public BSExtraData { public: std::uint8_t flags; std::uint8_t lockLevel; std::uint16_t pad12; std::uint32_t pad14; };
 class TESPackage;

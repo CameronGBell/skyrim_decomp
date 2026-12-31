@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb48e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the Fallout 4 text nearly as it is, on the merged array type, with the fast and the precise float setting",
+        "about 1,000 combinations of spellings",
+        "another order together with the other curve functions in one unit"
+      ],
+      "still_differs": "Same size; the order of the two operands in two array address calculations, and how one address difference is formed in the first loop",
+      "suspected_cause": "Unknown",
+      "best_similarity": 99.3,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

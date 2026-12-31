@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23ef58e7b7e01b28a442fdec44361f179c49e8420218bb3c369ef46f730c93cf.json",
+  "versions": [
+    {
+      "sha256": "23ef58e7b7e01b28a442fdec44361f179c49e8420218bb3c369ef46f730c93cf",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Create@Traits42e280@@SAXAEAV?$BSTSmartPointer@VStream@BSResource@@@@PEBDAEBU?$LoadArgs@UTraits42e280@@@BSResource@@AEAPEAX@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_morphMagic18bea00@@3QBDB",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??0BSResourceFaceGenBinaryFile@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "?Open@BSResourceFaceGenBinaryFile@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAV?$BSTSmartPointer@VStream@BSResource@@@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0FaceMorphs_428120@@QEAA@AEAVBSResourceFaceGenBinaryFile@@PEBXAEBUFaceMorphOptions_428120@@@Z",
+        "??_7BSResourceFaceGenBinaryFile@@6B@",
+        "?Close@BSResourceFaceGenBinaryFile@@QEAAXXZ",
+        "??1FutBinaryFileC@@UEAA@XZ",
+        "?Call_42f0b0@@YAXPEAX@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ",
+        "??1BSResourceFaceGenBinaryFile@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,34 +1,35 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations and CrashLogger names via MemoryContextImpl_d7d810.h).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xe252e0 Functione252e0
+// 0xe252e0 Owner_e252e0::~Owner_e252e0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Adapted bodies: none
 #include "FreeFunction_e252e0.h"
 
-// Destroys both owned element arrays, unregisters from the registry, and deletes the child object.
-void Functione252e0(Owner_e252e0* self)
+// Unregister the owner before deleting its child.
+inline Base_e252e0::~Base_e252e0()
 {
-    // NOTE: original dereferences self, g_allocator_e252e0, and array elements (when counts > 0) without null checks.
-    self->vtable = g_vtableA_e252e0;
-
-    for (std::uint32_t i = 0; i < self->countA; ++i) {
-        DestroyEntryA_e03a50(&self->arrayA[i]);
+    if (registry != nullptr) {
+        Unregister_df1ac0(registry, this);
     }
-    g_allocator_e252e0->Vfunc12(self->arrayA);
+    registry = nullptr;
 
-    for (std::uint32_t i = 0; i < self->countB; ++i) {
-        self->arrayB[i].~EntryB_e252e0();
+    if (child != nullptr) {
+        delete child;
     }
-    g_allocator_e252e0->Vfunc12(self->arrayB);
+    child = nullptr;
+}
 
-    self->vtable = g_vtableB_e252e0;
-    if (self->registry != nullptr) {
-        Unregister_df1ac0(self->registry, self);
+// Destroys both owned element arrays, unregisters from the registry, and deletes the child object.
+Owner_e252e0::~Owner_e252e0()
+{
+    for (std::uint32_t i = 0; i < countA; ++i) {
+        DestroyEntryA_e03a50(&arrayA[i]);
     }
-    self->registry = nullptr;
+    g_globalHeap3275ae0->Free(arrayA);
 
-    if (self->child != nullptr) {
-        delete self->child;
+    for (std::uint32_t i = 0; i < countB; ++i) {
+        arrayB[i].~EntryB_e252e0();
     }
-    self->child = nullptr;
+    g_globalHeap3275ae0->Free(arrayB);
 }

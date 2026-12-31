@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f32463577e20bcafaa368ead1256d1d96f527fe362d89a8c36dcea6cfc8170cb.json",
+  "versions": [
+    {
+      "sha256": "f32463577e20bcafaa368ead1256d1d96f527fe362d89a8c36dcea6cfc8170cb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?HandleState123@BGSProcedureWanderExecState@@QEAAXAEAVBGSProcessContext@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsPathing@Actor@@QEBA_NXZ",
+        "?MountOrDismountHorse@BGSProcedureBase@@SA_NAEAVBGSProcessContext@@_N@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetWaterHeight@TES@@QEAAMAEBVNiPoint3@@PEAVTESObjectCELL@@@Z",
+        "??2BSPathingRequest@@SAPEAX_K@Z",
+        "??0PathingRequest@@QEAA@XZ",
+        "??4?$BSTSmartPointer@VPathingRequest@@@@QEAAAEAV0@PEAVPathingRequest@@@Z",
+        "?BuildRequest@Actor@@QEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@MPEAVBSPathingAvoidNodeArray@@@Z",
+        "?Function674540@Actor@@QEBA_NXZ",
+        "?SetPathfindingGoal@Actor@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingRequest@@@@@Z",
+        "?Function679c80@Actor@@QEAAHXZ",
+        "?Function41d990@@YAMH@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

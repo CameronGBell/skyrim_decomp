@@ -1,21 +1,16 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the merged twin 0xd17930.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESBoundObject, TESActorBase, TESActorBaseData, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, CopyFromTemplateForms, GetIsGhost, GetInvulnerable, Unk_07, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESBoundObject, TESActorBase, TESActorBaseData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size and the slots this function needs, the bases of TESBoundObject are left out
-// Actor::Function673700, unk00, unk08: GUESS(low)
+// Actor, TESActorBase, TESActorBaseData, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, CopyFromTemplateForms, GetIsGhost, GetInvulnerable, Unk_07, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESActorBase, TESActorBaseData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size and the slots this function needs
+// Actor::Function673700, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm_6b3a20.h"
 
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();  // 00
-
-    std::uint8_t unk08[0x28];  // 08
-};
 static_assert(sizeof(TESBoundObject) == 0x30, "TESActorBaseData follows at 0x30");
 
 class BaseFormComponent;

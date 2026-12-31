@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SendTimedRequest@Owner13060a0@@QEAA?AVAsyncOperationProxy@bnet@@AEAURequest13060a0@@@Z": {
+      "rva": 19946656,
+      "size": 332
+    },
+    "??0AsyncOperationProxy@bnet@@QEAA@XZ": {
+      "rva": 19846512,
+      "size": null
+    },
+    "_Query_perf_frequency": {
+      "rva": 22703850,
+      "size": null
+    },
+    "_Query_perf_counter": {
+      "rva": 22703844,
+      "size": null
+    },
+    "?Function12fc5f0@@YAPEAURoot1305b10@@XZ": {
+      "rva": 19908080,
+      "size": null
+    },
+    "?Function12f69f0@@YA?AUOutObj_12f69f0@@PEAX0@Z": {
+      "rva": 19884528,
+      "size": null
+    },
+    "?Clear@Link@WorkHandle_129a080@@QEAAXXZ": {
+      "rva": 19418752,
+      "size": null
+    },
+    "?Acquire@Mutex@WorkHandle_129a080@@QEAAXXZ": {
+      "rva": 19846288,
+      "size": null
+    },
+    "?Release@Mutex@WorkHandle_129a080@@QEAAXXZ": {
+      "rva": 19846304,
+      "size": null
+    },
+    "?Detach@OperationLink13977f0@@QEAAXXZ": {
+      "rva": 19418752,
+      "size": null
+    },
+    "??1AsyncOperationProxy@bnet@@UEAA@XZ": {
+      "rva": 19406720,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?Clear@Link@WorkHandle_129a080@@QEAAXXZ",
+      "?Detach@OperationLink13977f0@@QEAAXXZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendTimedRequest@Owner13060a0@@QEAA?AVAsyncOperationProxy@bnet@@AEAURequest13060a0@@@Z",
+        "rva": "0x1305ca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "rva": "0x12ed570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_frequency",
+        "rva": "0x15a6eea",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_counter",
+        "rva": "0x15a6ee4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12fc5f0@@YAPEAURoot1305b10@@XZ",
+        "rva": "0x12fc5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12f69f0@@YA?AUOutObj_12f69f0@@PEAX0@Z",
+        "rva": "0x12f69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@Link@WorkHandle_129a080@@QEAAXXZ",
+        "rva": "0x1284e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Acquire@Mutex@WorkHandle_129a080@@QEAAXXZ",
+        "rva": "0x12ed490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Mutex@WorkHandle_129a080@@QEAAXXZ",
+        "rva": "0x12ed4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Detach@OperationLink13977f0@@QEAAXXZ",
+        "rva": "0x1284e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AsyncOperationProxy@bnet@@UEAA@XZ",
+        "rva": "0x1281f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

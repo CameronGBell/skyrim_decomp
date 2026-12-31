@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a674cbf6b81cf7b7ad9e96d95bef10bf90d0a70d7b4920132428a6c71079cdc6.json",
+  "versions": [
+    {
+      "sha256": "a674cbf6b81cf7b7ad9e96d95bef10bf90d0a70d7b4920132428a6c71079cdc6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5614a0@@YAXPEAUCombatController_5614a0@@PEAVActor_5614a0@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_5614a0@@@@SA_NAEBV?$BSPointerHandle@VActor_5614a0@@@@AEAV?$NiPointer@VActor_5614a0@@@@@Z",
+        "?RemoveTarget@CombatGroup_5614a0@@QEAAXPEAVActor_5614a0@@@Z",
+        "?g_nullHandle_5614a0@@3V?$BSPointerHandle@VActor_5614a0@@@@A",
+        "?GetActorHandle_5614a0@@YAXPEAV?$BSPointerHandle@VActor_5614a0@@@@PEAVActor_5614a0@@@Z",
+        "?g_fleeManager_5614a0@@3PEAUCombatFleeManager_5614a0@@EA",
+        "?Dispatch@CombatFleeManager_5614a0@@QEAAXPEAUCombatController_5614a0@@II_N@Z",
+        "?GetRefHandle@ObjectRef_5614a0@@QEAAAEBV?$BSPointerHandle@VObjectRef_5614a0@@@@AEAV2@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VObjectRef_5614a0@@@@SA_NAEBV?$BSPointerHandle@VObjectRef_5614a0@@@@AEAV?$NiPointer@VObjectRef_5614a0@@@@@Z",
+        "?GetCombatState@Actor_5614a0@@QEAAIXZ",
+        "?GetScriptEventHolder_5614a0@@YAPEAUScriptEventHolder_5614a0@@XZ",
+        "?SendCombatEvent_5614a0@@YAXPEAUScriptEventHolder_5614a0@@PEAV?$NiPointer@VObjectRef_5614a0@@@@1I@Z",
+        "?AddTarget@CombatGroup_5614a0@@QEAAXPEAVActor_5614a0@@@Z",
+        "?Reset@CombatState_5614a0@@QEAAXXZ",
+        "??1CombatActorLock_5614a0@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VObjectRef_5614a0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor_5614a0@@@@QEAA@XZ",
+        "??1?$NiPointer@VObjectRef_5614a0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

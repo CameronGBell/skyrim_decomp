@@ -10,7 +10,7 @@
 
 namespace DirectX
 {
-// Copies a texture resource back into memory, by way of a staging copy.
+// Reads a texture resource back from the device into a scratch image, by way of a staging copy when one is needed.
 HRESULT CaptureTexture( ID3D11Device* pDevice, ID3D11DeviceContext* pContext, ID3D11Resource* pSource, ScratchImage& result )
 {
     if ( !pDevice || !pContext || !pSource )

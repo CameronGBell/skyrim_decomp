@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3347991603a032a5d11f50ac53f8b55f821152a1c3257b6d9a746c6c55106849.json",
+  "versions": [
+    {
+      "sha256": "3347991603a032a5d11f50ac53f8b55f821152a1c3257b6d9a746c6c55106849",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??RSceneVisitor201d80@@QEAA?AW4WalkResult1061340@@PEAVNiAVObject@@@Z",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?NiRTTI_21a3e10@@3VNiRTTI@@B",
+        "?NiRTTI_31e76d8@@3VNiRTTI@@B",
+        "?ms_BSTriShapeRTTI@@3VNiRTTI@@B",
+        "?g_decalsOnAlphaSurfaces2079300@@3_NA",
+        "??4?$NiPointer@VNiAVObject@@@@QEAAAEAV0@PEAVNiAVObject@@@Z",
+        "?g_maxSkinDecals2079258@@3IA",
+        "?g_maxSkinDecalsPerFrame2079228@@3IA",
+        "?g_decalManager21a3df8@@3PEAVBGSDecalManager@@EA",
+        "?Function1ff3d0@BGSDecalManager@@QEAA_NPEAUDECAL_CREATION_DATA@@@Z",
+        "?g_maxDecalsPerFrame2079210@@3HA",
+        "?AddGeometryDecal@BGSDecalManager@@QEAAHPEAUDECAL_CREATION_DATA@@_N@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

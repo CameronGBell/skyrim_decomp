@@ -27,6 +27,38 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e39d0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Nested switches returning an integer, one byte, a wrapped type and direct return values."
+      ],
+      "still_differs": "Direct returns sink the default type to a common exit. Assigning the result keeps it outside the return register.",
+      "suspected_cause": "Return register allocation in the nested switches.",
+      "best_similarity": 32.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "35 forms: returns, assignments, helpers with a result variable, chains of tests"
+      ],
+      "still_differs": "the original loads the default at the start, the draft at the exit, and the switch uses another register",
+      "suspected_cause": "where the default value of the outer switch is set",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

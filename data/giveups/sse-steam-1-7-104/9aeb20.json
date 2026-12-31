@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9aeb20",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared the shared callback map with the counted registry map, an iterator temporary and a cached lookup result."
+      ],
+      "still_differs": "The callback map reaches the expected size but fails unwind validation. The counted registry has a shorter erase loop.",
+      "suspected_cause": "The retained pointer and returned iterator may use different copy operations.",
+      "best_similarity": 50.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

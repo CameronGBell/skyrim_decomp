@@ -15,7 +15,7 @@ constexpr float kDefaultHeight = -2048.0f;
 // Returns the default land height of the world space of the parent cell, or a fixed height for a land without a cell, in an interior cell or without a world space.
 float TESObjectLAND::Function2aaa10() const
 {
-    float height = kDefaultHeight;
+    auto height = kDefaultHeight;
     if (parentCell && !parentCell->IsInteriorCell() && parentCell->worldSpace) {
         height = parentCell->worldSpace->GetDefaultLandHeight();
     }

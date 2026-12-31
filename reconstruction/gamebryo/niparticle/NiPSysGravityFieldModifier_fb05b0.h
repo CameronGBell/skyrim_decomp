@@ -3,19 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiPSysGravityFieldModifier, NiPSysFieldModifier, NiObject: EXE_RTTI
 // NiPSysFieldModifier::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPSysGravityFieldModifier::Functionfb05b0, NiPSysFieldModifier::pad00, NiPSysGravityFieldModifier::direction, NiPoint3: GUESS(low)
+// NiPSysGravityFieldModifier::Functionfb05b0, NiPSysFieldModifier::pad00, NiPSysGravityFieldModifier::direction: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiObject;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class NiPSysFieldModifier
 {

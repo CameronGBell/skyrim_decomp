@@ -1,15 +1,19 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; community declarations and sibling names, through the included header and by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14038ed20.cpp:698 resembles BSEffectShaderProperty::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSShaderProperty, BSEffectShaderProperty, RenderPassArray: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShaderProperty::~BSShaderProperty, BSShaderProperty::SetFlag, BSShaderProperty::LinkMaterial: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSEffectShaderProperty::ctor, BSEffectShaderProperty::emittanceColor, BSEffectShaderProperty::shadowMapOrMaskRenderPassList: CRASHLOGGER_PDB(59818@2026.10.24)
 // RenderPassArray::head, RenderPassArray::unk08, kZBufferTest, kZBufferWrite: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiColor, BSShaderMaterial, BSRenderPass: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// ShaderFlagBit, defaultEffectMaterial, RenderPassArray::~RenderPassArray: GUESS(low)
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// a_size, ShaderFlagBit, defaultEffectMaterial, RenderPassArray::~RenderPassArray: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bscore/MemoryManager.h"
 
 struct NiColor;
 class BSShaderMaterial;
@@ -58,6 +62,8 @@ static_assert(sizeof(BSShaderProperty) == 0x88, "BSShaderProperty size");
 class BSEffectShaderProperty : public BSShaderProperty
 {
 public:
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     // Starts with the default effect material and depth testing and writing on.
     BSEffectShaderProperty();  // compared: 0x1529a00
 

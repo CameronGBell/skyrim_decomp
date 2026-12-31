@@ -4,11 +4,13 @@
 // CameraShakeHandler, CameraShakeHandler::Handle: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix, slot 1 of the class vftable
 // IHandlerFunctor, IHandlerFunctor::~IHandlerFunctor, a_handler, a_parameter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the handler interface of RE/I/IHandlerFunctor.h, reduced to its slots
 // IHandlerFunctor::Handle: CRASHLOGGER_PDB(59818@2026.10.24); the slot carries the name CrashLogger gives the overrides
-// Actor, TESObjectREFR, OBJ_REFR, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// Actor, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::data, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 with location at 0x14, as in RE/T/TESObjectREFR.h
 // ShakeCamera, a_strength, a_position, a_duration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the free function and its parameters, as INDEX.md lists 0x5584a0
 // atof: OBSERVED; the image imports it from the C runtime
-// TESObjectREFR::unk00, OBJ_REFR::unk00, a_text, strength: GUESS(low)
+// TESObjectREFR::unk00, a_text, strength: GUESS(low)
 // BSFixedString, BSFixedString::HasValue, BSFixedString::value: from bscore/BSFixedString.h, labelled there
 #pragma once
 
@@ -16,21 +18,9 @@
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
-
-struct OBJ_REFR
-{
-    std::uint8_t unk00[0x14];  // 00
-    NiPoint3     location;     // 14
-};
 
 class TESObjectREFR
 {

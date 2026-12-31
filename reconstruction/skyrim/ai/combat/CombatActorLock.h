@@ -1,50 +1,26 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; names from the address library; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // Code origin: original; the handle lookup, CombatActorRef and CombatActorLock are those of the merged CombatActorRef.h, declared again because that header has its own NiPointer and CombatController
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e67e10.cpp:98 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_4_o2.cpp:640 resembles LoadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the handle checks follow the merged CombatActorRef.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the handle checks follow the merged CombatActorRef.h
 // TESForm, TESObjectREFR, Actor, TESObjectWEAP, TESShout, AlchemyItem: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // TESForm::LookupByID, Actor::GetHeading, Actor::DrawWeaponMagicHands, Actor::DrinkPotion, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots and parameters are the ones CommonLibSSE-NG gives
 // Actor::Unk001 to Actor::Unk10E: GUESS(low); the slots of Actor's table that nothing here calls
 // Actor::SetRotationZ, Pathing, Pathing::BuildFollowPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, kPi, kTwoPi, TESForm::~TESForm, TESForm::unk08, TESObjectREFR::unk30, Actor::Function691a10, Actor::Function6a42f0, Actor::Function6a4e10, Actor::Function679590, Actor::Function6cba30, Actor::Function6d9250, Actor::Function86aa30, Actor::Function6a56b0, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleManagerInterface::kIndexMask, BSPointerHandleManagerInterface::kAgeMask, BSPointerHandleManagerInterface::kInUseBit, BSPointerHandleManagerInterface::kIndexShift, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, MakeCombatActorRef, GetAttackerRef, GetTargetRef, CombatActorLock, CombatActorLock::CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, Function80e4c0, g_pathing31df208, LoadForm: GUESS(low); the offsets, sizes, order and constants are from the listing
+// BSHandleRefObject::refCount, kPi, kTwoPi, TESForm::~TESForm, TESForm::unk08, TESObjectREFR::unk30, Actor::Function691a10, Actor::Function6a42f0, Actor::Function6a4e10, Actor::Function679590, Actor::Function6cba30, Actor::Function6d9250, Actor::Function86aa30, Actor::Function6a56b0, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleManagerInterface::kIndexMask, BSPointerHandleManagerInterface::kAgeMask, BSPointerHandleManagerInterface::kInUseBit, BSPointerHandleManagerInterface::kIndexShift, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, MakeCombatActorRef, GetAttackerRef, GetTargetRef, CombatActorLock, CombatActorLock::CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, Function80e4c0, g_pathing31df208, LoadForm: GUESS(low); the offsets, sizes, order and constants are from the listing
 #pragma once
 
 #include "CombatBehaviorTreeNodeObjectBase_879640.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
-// The counted base of what a handle can name. The count shares its word with the object's place in the handle table.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 // Half a turn and a whole turn, in radians.

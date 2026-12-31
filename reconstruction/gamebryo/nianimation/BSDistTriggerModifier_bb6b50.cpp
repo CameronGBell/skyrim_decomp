@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb6b50 BSDistTriggerModifier::BSDistTriggerModifier
 // CI hash: 0xbb6b50 ??0BSDistTriggerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSDistTriggerModifier_bb6b50.h"
 
 // Sets a new object to its starting values.

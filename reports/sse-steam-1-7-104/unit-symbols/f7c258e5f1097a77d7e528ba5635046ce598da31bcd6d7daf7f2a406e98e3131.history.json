@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7c258e5f1097a77d7e528ba5635046ce598da31bcd6d7daf7f2a406e98e3131.json",
+  "versions": [
+    {
+      "sha256": "f7c258e5f1097a77d7e528ba5635046ce598da31bcd6d7daf7f2a406e98e3131",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functionde86b0@Ownerde86b0@@QEAAXXZ",
+        "?Clear@?$GHashSetBase@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@@@@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfea340",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "class operator new, an inline copy helper, allocations written out, default and fpfast recipes"
+      ],
+      "still_differs": "the two heap-instance lookups are not inlined inside the block guarded by a float compare; the image inlines them",
+      "suspected_cause": "the original allocation helper shape; also needs BSGeometry renderer members and a BSTriShape on the shared family",
+      "best_similarity": 54.4,
+      "similarity_basis": "342 of 629 bytes",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

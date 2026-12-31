@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89d6f9dc313c9feaef0fd2e5787e0444ee0587fb76132650f28639428a07110a.json",
+  "versions": [
+    {
+      "sha256": "89d6f9dc313c9feaef0fd2e5787e0444ee0587fb76132650f28639428a07110a",
+      "base": null,
+      "added": [
+        "?ShouldSaveAnimationOnUnloading@TESObjectREFR@@QEBA_NXZ",
+        "?GetAnimationSaveDetails@@YAXAEBVTESObjectREFR@@AEA_N11@Z"
+      ]
+    }
+  ]
+}

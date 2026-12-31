@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec8d594f5a0e1e421d556b6ee2791a62d1c607c5bf65f3d76ac3674c1bd9f413.json",
+  "versions": [
+    {
+      "sha256": "ec8d594f5a0e1e421d556b6ee2791a62d1c607c5bf65f3d76ac3674c1bd9f413",
+      "base": null,
+      "added": [
+        "?Functione7bd10@@YA?AW4PadResult@@H_N@Z",
+        "?g_isStarted32768f6@@3_NA",
+        "?Lockea4a00@@YAHXZ",
+        "?CheckHandleea3c80@@YAHH@Z",
+        "?Unlockea4a30@@YAXXZ",
+        "?GetMotionFilterea4b80@@YAHHPEAI@Z",
+        "?Functionea4c10@@YAHHI@Z",
+        "?SetMotionFilterea4be0@@YAHHI@Z"
+      ]
+    }
+  ]
+}

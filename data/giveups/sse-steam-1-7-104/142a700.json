@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x142a700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a standard vector with an element destructor and allocator hook."
+      ],
+      "still_differs": "Compiled output differs in the vector cleanup and return copy.",
+      "suspected_cause": "The compiler may leave the list destructor outside the caller.",
+      "best_similarity": 21.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

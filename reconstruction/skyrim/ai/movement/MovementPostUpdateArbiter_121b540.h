@@ -1,15 +1,16 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling source f3_decomp, cited for a resemblance only; sibling-build symbol names through the included shared header).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling sources f3_decomp and f4_decomp, cited for resemblances only; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations and the constructor are written from the pinned image listing and the image's run-time type information, and MovementArbiter follows the merged skyrim/ai/movement/MovementArbiter.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPostUpdateArbiter, IMovementQueryDeltas: EXE_RTTI STANDIN; partial views, only the destructor slots are declared
 // MovementPostUpdateArbiter::MovementPostUpdateArbiter: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementArbiter, movementState, IMovementState, refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, only the destructor slot is declared
 // IMovementInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the destructor is declared
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the copies are declared
-// PostUpdateDeltas, InterfaceRegistry, registry, g_zeroPoint331c458, a_source, a_size: GUESS(low) STANDIN; the registry has the name the merged unmapped/support/MovementTweenerArbiter_1232e90.h gives this kind of member
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// PostUpdateDeltas, InterfaceRegistry, registry, g_zeroPoint331c458, a_size: GUESS(low) STANDIN; the registry has the name the merged unmapped/support/MovementTweenerArbiter_1232e90.h gives this kind of member
 // deltas, unk00, unk0C, unk10, unk1C, unk28, unk34, PostUpdateDeltas::PostUpdateDeltas, PostUpdateDeltas::Clear: GUESS(low)
 // MemoryManager, BSTDerivedCreator: from bscore/MemoryManager.h and bssystem/BSTDerivedCreator.h, labelled there
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 #pragma once
 
 #include <cstddef>
@@ -17,34 +18,11 @@
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class IMovementState;
 class InterfaceRegistry;
 
-class NiPoint3
-{
-public:
-    // Copies the coordinates one by one.
-    NiPoint3(const NiPoint3& a_source) :
-        x(a_source.x),
-        y(a_source.y),
-        z(a_source.z)
-    {
-    }
-
-    // Copies the coordinates one by one.
-    NiPoint3& operator=(const NiPoint3& a_source)
-    {
-        x = a_source.x;
-        y = a_source.y;
-        z = a_source.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 // The origin point.

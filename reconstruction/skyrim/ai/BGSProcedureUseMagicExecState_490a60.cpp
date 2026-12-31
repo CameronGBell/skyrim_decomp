@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged header; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source names through the included merged header; the image's run-time type information; the pinned image listing). See SandBoxActorPackageData_7bf6b0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the class layout follows skyrim/ai/BGSProcedureUseMagicExecState_490860.h (open pull request 4546 at commit ec0ebcb349, same contributor, MIT); the load steps follow BGSProcedureShoutExecState_484e30, whose header credits its own models.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x490a60 BGSProcedureUseMagicExecState::LoadGame

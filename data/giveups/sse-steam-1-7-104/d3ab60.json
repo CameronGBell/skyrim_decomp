@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3ab60",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the name helper for all four lookups"
+      ],
+      "still_differs": "agrees only when two of the four name lookups are written out by hand",
+      "suspected_cause": "not known",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

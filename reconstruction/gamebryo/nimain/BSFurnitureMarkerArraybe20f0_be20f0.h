@@ -7,6 +7,7 @@
 #pragma once
 
 #include <cstdint>
+#include "BSTArrayAllocatorFunctor_29bc20.h"
 
 
 // One entry of the array; only its size is used here.
@@ -15,56 +16,6 @@ struct Elementbe20f0
     std::uint64_t unk00;  // 00
 };
 static_assert(sizeof(Elementbe20f0) == 0x8, "Elementbe20f0 size");
-
-class BSTArrayBase
-{
-public:
-    struct IAllocatorFunctor
-    {
-        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemBytes) = 0;
-        virtual bool Reallocate(std::uint32_t a_wanted, std::uint32_t a_have, std::uint32_t a_from, std::uint32_t a_moved, std::uint32_t a_itemBytes) = 0;
-        virtual void Deallocate() = 0;
-        virtual ~IAllocatorFunctor() {}
-    };
-
-    void Functionce0c10(IAllocatorFunctor& a_helper, std::uint32_t a_have, std::uint32_t a_wanted, std::uint32_t a_itemBytes);
-
-    std::uint32_t usedCount;
-};
-
-class BSTArrayHeapAllocator
-{
-public:
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemBytes);
-    bool Reallocate(std::uint32_t a_wanted, std::uint32_t a_have, std::uint32_t a_from, std::uint32_t a_moved, std::uint32_t a_itemBytes);
-    void Deallocate();
-
-    void*         markers;
-    std::uint32_t slotCount;
-};
-
-template <class Allocator>
-struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor
-{
-    explicit BSTArrayAllocatorFunctor(Allocator* a_items) :
-        owner(a_items)
-    {}
-
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemBytes) override
-    {
-        return owner->Allocate(a_count, a_itemBytes);
-    }
-    bool Reallocate(std::uint32_t a_wanted, std::uint32_t a_have, std::uint32_t a_from, std::uint32_t a_moved, std::uint32_t a_itemBytes) override
-    {
-        return owner->Reallocate(a_wanted, a_have, a_from, a_moved, a_itemBytes);
-    }
-    void Deallocate() override
-    {
-        owner->Deallocate();
-    }
-
-    Allocator* owner;
-};
 
 // A heap array; the class name and folder are inherited from the matched twin only.
 class BSFurnitureMarkerArraybe20f0 : public BSTArrayHeapAllocator, public BSTArrayBase

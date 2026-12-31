@@ -1,11 +1,12 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information; community declarations through BSReadWriteLock.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI
+// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // MovementAgent::LoadGame, MovementAgent::movementState, MovementAvoidBoxQuery, MovementAvoidBoxQuery::Read: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMovementPathManagerAgent::Func2_1411197B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // AvoidBoxResult, state, path, radius, request, result, lock, Function122fb60: GUESS(low)
-// LoadPathManagerState, ReadFloat, ReadState, ReadStateInto, field, ReadBool, ReadIndex, readIndex, ReadOwnerLink, ReadTargetLink, avoidState, avoidRadius, query, ownerLink, targetLink, avoidEnabled, stream, readState, readValue, readFlag, link, refCount, unk*, Slot*: GUESS(low)
+// LoadPathManagerState, ReadFloat, ReadState, ReadStateInto, field, ReadBool, ReadIndex, readIndex, ReadOwnerLink, ReadTargetLink, avoidState, avoidRadius, query, ownerLink, targetLink, avoidEnabled, stream, readState, readValue, readFlag, link, unk*, Slot*: GUESS(low)
 // AvoidBoxOwnerLink, AvoidBoxTargetLink: STANDIN GUESS(low)
 #pragma once
 
@@ -14,6 +15,7 @@
 
 #include "../../../bscore/BSReadWriteLock.h"
 #include "../../../skyrim_shared/pathfinding/Unlock11b6ae0.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 class BSPathingStreamRead
 {
@@ -78,12 +80,6 @@ struct AvoidBoxResult
     float radius;
 };
 static_assert(offsetof(AvoidBoxResult, radius) == 0x38, "AvoidBoxResult::radius offset");
-
-struct BSIntrusiveRefCounted
-{
-    // 00
-    std::uint32_t refCount;
-};
 
 class MovementAgent
 {

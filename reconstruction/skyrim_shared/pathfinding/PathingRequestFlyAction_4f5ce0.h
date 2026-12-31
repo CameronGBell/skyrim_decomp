@@ -9,31 +9,25 @@
 // PathingRequestFlyAction::Read, PathingRequestFly::Read, BSPathingStreamRead::ReadFloat, BSPathingStreamRead::ReadUnsigned, BSPathingStreamRead::ReadBool, BSPathingStreamRead::ReadFormID, AsIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestFlyAction::eActionType, PathingRequestFlyAction::hTarget, PathingRequestFlyAction::TargetLocation, PathingRequestFlyAction::pFormEntry, PathingRequestFlyAction::pFormAction, PathingRequestFlyAction::pFormActionFailed, PathingRequestFlyAction::bDisableCollisionChecks, PathingRequestFlyAction::uiTargetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base is declared
-// NiPoint3, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gNullHandle_219e55c: STANDIN GUESS(low); the 32-bit null reference handle; the list of meh321/AddressLibraryDatabase has it as gNullHandle_*, id 400312, the address is added here
 // LookupFormByID, CreateRefHandle: STANDIN GUESS(low); the names the merged units skyrim/ai/BGSProcedureShoutExecState_484a40.h and skyrim_shared/pathfinding/PathingDoor_4e0f60.h use
 // GetReferenceHandle, kIdleFormType, ReadPoint3, BSPathingStreamRead::Slot02, BSPathingStreamRead::Slot03, BSPathingStreamRead::Slot05, BSPathingStreamRead::Slot06, BSPathingStreamRead::Slot07, BSPathingStreamRead::Slot08, BSPathingStreamRead::Slot09, BSPathingStreamRead::Slot0B, PathingRequestFly::Slot01, PathingRequestFly::Slot02, PathingRequestFly::Slot03, PathingRequestFly::unk08: GUESS(low)
-// TESForm, FormType: from skyrim_shared/forms/TESForm.h, labelled there
-// BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// FormType: from skyrim_shared/forms/TESForm.h, labelled there
+// BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../forms/TESForm.h"
 #include "../refs/BSPointerHandleLookup.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-static_assert(sizeof(TESObjectREFR) == 0x30, "size of the declared part of TESObjectREFR");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 

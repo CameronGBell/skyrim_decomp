@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1388310",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one rough draft: the release of a shared pointer and the store of a size"
+      ],
+      "still_differs": "a log path, a lock and the drop of a reference; about 90% of the instructions",
+      "suspected_cause": "the owner type",
+      "best_similarity": 10.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

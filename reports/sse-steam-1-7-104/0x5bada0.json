@@ -27,11 +27,16 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4f7c146f0c539486575533bfb8360a4c4599605ed1daf91f1ad4548f8a63dd90",
+        "object_sha256": "f6cf0628b2026245100f01b14b96e065ad25deac78037979f3f2749134ebe614",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bsscript/ActiveEffect_5bada0.cpp",
           "reconstruction/bsscript/ActiveEffect_5bada0.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/Effect_153790.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
         ]
@@ -39,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 52876103914,
     "rva": "0x5bada0",
     "schema": 2,
-    "source_sha256": "58275867c9a4ef202a83a16d2284c2fd02a15afe84778971250324132c865a2f",
+    "source_sha256": "1d54e9f98c942d7ef97f2ecc33e98a4c243f55b883ce97215d8d68d95eb256e1",
     "status": "pass",
     "symbols": [
       "?SetEffectiveness@ActiveEffect@@QEAAXM_N@Z"
@@ -102,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "08f539e99e4742897e27d467369504058f1f42351e47fff84a7367051cb7bc56",
           "code_sections": 1,
-          "object_sha256": "4f7c146f0c539486575533bfb8360a4c4599605ed1daf91f1ad4548f8a63dd90"
+          "object_sha256": "f6cf0628b2026245100f01b14b96e065ad25deac78037979f3f2749134ebe614"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ActiveEffect_5bada0.cpp",
-          "source_revision": "58275867c9a4ef202a83a16d2284c2fd02a15afe84778971250324132c865a2f"
+          "source_revision": "1d54e9f98c942d7ef97f2ecc33e98a4c243f55b883ce97215d8d68d95eb256e1"
         },
         "symbol_map_sha256": "9fac41c6a98bac1bb7ac02a640133331a462866054a8b11b226a6dcba82aa3e7",
         "target": {
@@ -179,11 +184,16 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ActiveEffect_5bada0.cpp",
-    "digest": "58275867c9a4ef202a83a16d2284c2fd02a15afe84778971250324132c865a2f",
+    "digest": "1d54e9f98c942d7ef97f2ecc33e98a4c243f55b883ce97215d8d68d95eb256e1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bsscript/ActiveEffect_5bada0.cpp",
       "reconstruction/bsscript/ActiveEffect_5bada0.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/Effect_153790.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
     ]

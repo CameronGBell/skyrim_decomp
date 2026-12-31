@@ -1,21 +1,15 @@
-// Source exposure: mixed (community declarations and the pinned image).
+// Source exposure: mixed (community declarations and the pinned image, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESWorldSpace, formFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::CanUseWorldSpace, unk00: GUESS(low)
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::CanUseWorldSpace: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
 
 class TESWorldSpace;
-
-class TESObjectREFR
-{
-public:
-    static bool CanUseWorldSpace(const TESObjectREFR* a_ref, const TESWorldSpace* a_world);
-    TESWorldSpace* GetWorldSpace() const;
-
-    std::uint8_t unk00[0x10];
-    std::uint32_t formFlags;
-};

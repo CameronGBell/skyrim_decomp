@@ -1,44 +1,19 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiAdditionalGeometryData, NiObject: EXE_RTTI
+// NiAdditionalGeometryData: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiAdditionalGeometryData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::SaveBinary, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAGDDataStream, NiAGDDataBlock, NiStreamSaveBinary, WriteCallback, WriteValues, WriteBytes, numVertices, numStreams, dataStreams, dataBlock, dataBlockSize, data, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown0C, unknown10, unknown17: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_9_o2.cpp:705 resembles NiStreamSaveBinary (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiBinaryStream
-{
-public:
-    using WriteCallback = std::uint32_t(NiBinaryStream* a_stream, const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-
-    virtual ~NiBinaryStream();
-
-    template <class T>
-    bool WriteValues(const T* a_data, std::uint32_t a_count = 1)
-    {
-        std::uint32_t size = sizeof(T);
-        std::uint32_t toWrite = a_count * size;
-        std::uint32_t bytesWritten = WriteBytes(a_data, toWrite, &size);
-        return bytesWritten == toWrite;
-    }
-
-    std::uint32_t WriteBytes(const void* a_buffer, std::uint32_t a_totalBytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents = 1)
-    {
-        std::uint32_t bytesWritten = _writeFn(this, a_buffer, a_totalBytes, a_componentSizes, a_numComponents);
-        _absoluteCurrentPos += bytesWritten;
-        return bytesWritten;
-    }
-
-    std::uint32_t  _absoluteCurrentPos;  // 08
-    std::uint32_t  unknown0C;            // 0C
-    void*          unknown10;            // 10
-    WriteCallback* _writeFn;             // 18
-};
+#include "NiBinaryStream_efa1d0.h"
+#include "NiObject.h"
 
 class NiStream
 {
@@ -55,14 +30,6 @@ inline void NiStreamSaveBinary(NiStream& a_stream, const T* a_values, std::uint3
     a_stream.oStr->WriteValues(a_values, a_count);
 }
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream& a_stream);
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiAGDDataStream

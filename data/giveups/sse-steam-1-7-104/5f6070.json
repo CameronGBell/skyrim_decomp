@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5f6070",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "several forms of the shared pointer copy"
+      ],
+      "still_differs": "the clearing of the copied pointer",
+      "suspected_cause": "the copy of the shared pointer has another form",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the class header shared with 0x5f6220"
+      ],
+      "still_differs": "the same clearing of the copied shared pointer; 430 against 421 bytes, 4 lines",
+      "suspected_cause": "another release of the standard library headers",
+      "best_similarity": 96.44,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

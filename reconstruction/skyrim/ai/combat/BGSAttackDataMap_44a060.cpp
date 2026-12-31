@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x44a060 BGSAttackDataMap::BGSAttackDataMap
 // CI hash: 0x44a060 ??0BGSAttackDataMap@@QEAA@XZ
-// Adapted bodies: BSTHashMap::BSTHashMap is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT).
+// Adapted bodies: BSTHashMap::BSTHashMap is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
 #include "BGSAttackDataMap_44a060.h"
 
 // Sets a new object to its starting values.

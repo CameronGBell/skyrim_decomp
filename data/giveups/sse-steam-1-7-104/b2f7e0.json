@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2f7e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reconstructed the type cases and recursive class-member traversal. Tested case order, a named size, an enum and a pointer to the class."
+      ],
+      "still_differs": "The default shape has the expected size but a case is one byte longer. Unwind ranges and the class lookup binding do not align.",
+      "suspected_cause": "The pointer-size argument is read from the incoming register instead of its saved copy. Switch alignment stops at the indirect jump.",
+      "best_similarity": 16.15,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

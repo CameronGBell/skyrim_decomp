@@ -21,6 +21,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms without a second test of the rest"
+      ],
+      "still_differs": "one register",
+      "suspected_cause": "a shared helper for moving bytes",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

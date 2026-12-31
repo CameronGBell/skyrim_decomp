@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26f4c5b50b45c9ce3b166809e5195533422eb3691d46d88997e8db954e99d3c1.json",
+  "versions": [
+    {
+      "sha256": "26f4c5b50b45c9ce3b166809e5195533422eb3691d46d88997e8db954e99d3c1",
+      "base": null,
+      "added": [
+        "?HasFunction@ObjectTypeInfo@BSScript@@QEBA_NAEBVBSFixedString@@_N@Z",
+        "?FindGlobalFunction@ObjectTypeInfo@BSScript@@QEBAPEBUGlobalFuncInfo@12@PEBD@Z"
+      ]
+    }
+  ]
+}

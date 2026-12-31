@@ -9,6 +9,8 @@
 // ReleaseReference_1104330, ReleaseReferences_1104330: GUESS(low); the release steps of the counted pointer and of an array of them; the merged hkRefPtr.h and hkHeapArray_b96a60.h have no destructors
 // hkStringPtr_1104330: STANDIN GUESS(low); a view of hkStringPtr with its one word; the merged views bring other bases or members with them
 // PointerMap_1104330, PointerMap_1104330::~PointerMap_1104330, PointerMap_1104330::ClearAndDeallocate, PointerMap_1104330::operator delete: STANDIN GUESS(low); a hash table of the merged layout that is allocated on its own
+// AddReference, RemoveReference: from bshavok/hkReferencedObject_aa26b0.h, labelled there
+// hkBlockSource_1104330, hkThreadHeap_1104330, Slot00, BlockAlloc, heap, a_numBytes, a_size, a_other, a_characterId, router, block, GetText: GUESS(low)
 // unk00, unk0C, a_reference, a_array, a_allocator, a_object, elements, index, stateMap: GUESS(low)
 // hkHeapArray, hkRefPtr, hkReferencedObject, hkBaseObject, hkQsTransform, PooledBlock, Objaa6680, Allocator20bce08, Functionaa77d0: from bshavok/hkHeapArray_b96a60.h, bshavok/hkRefPtr.h, bshavok/hkReferencedObject_aa26b0.h, bshavok/hkQsTransform.h, bshavok/PooledBlock_bd96a0.h, unmapped/support/Objaa6680.h, unmapped/support/Global20bce08.h and unmapped/support/FreeFunction_aa77d0.h, labelled there
 #pragma once
@@ -46,6 +48,11 @@ inline void ReleaseReferences_1104330(hkHeapArray<hkRefPtr<hkReferencedObject>>&
 // A string; only its one word is declared.
 struct hkStringPtr_1104330
 {
+    hkStringPtr_1104330& operator=(const hkStringPtr_1104330& a_other);  // callee at 0xaa7820
+
+    // The text without the lowest bit of the word, which is a flag.
+    const char* GetText() const { return reinterpret_cast<const char*>(unk00 & ~std::uint64_t{ 1 }); }
+
     std::uint64_t unk00;  // 00
 };
 static_assert(sizeof(hkStringPtr_1104330) == 0x8, "hkStringPtr_1104330 size");
@@ -72,14 +79,42 @@ public:
     std::uint16_t memSizeAndFlags;  // 08
     std::int16_t  referenceCount;   // 0A
     std::uint32_t unk0C;            // 0C
+
+    void AddReference();     // callee at 0xaa26b0
+    void RemoveReference();  // callee at 0xaa2770
 };
 static_assert(sizeof(hkReferencedObject_1104330) == 0x10, "hkReferencedObject_1104330 size");
+
+// The heap of the calling thread as far as taking a block from it. The merged headers that name hkMemoryAllocator and
+// hkMemoryRouter here declare no slot that takes one.
+class hkBlockSource_1104330
+{
+public:
+    virtual void  Slot00();
+    virtual void* BlockAlloc(std::int32_t a_numBytes);  // 01
+};
+
+struct hkThreadHeap_1104330
+{
+    std::uint8_t           unk00[0x58];  // 00
+    hkBlockSource_1104330* heap;         // 58
+};
 
 // What a remote client knows of one character; the classes of the objects it refers to are not modelled.
 class hkbClientCharacterState : public hkReferencedObject_1104330
 {
 public:
-    ~hkbClientCharacterState() override;  // compared: 0x1104330
+    // A block from the heap of the calling thread, which notes its own size.
+    static void* operator new(std::size_t a_size)
+    {
+        auto* router = static_cast<hkThreadHeap_1104330*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+        auto* block = static_cast<hkReferencedObject_1104330*>(router->heap->BlockAlloc(static_cast<std::int32_t>(a_size)));
+        block->memSizeAndFlags = static_cast<std::uint16_t>(a_size);
+        return block;
+    }
+
+    explicit hkbClientCharacterState(std::uint64_t a_characterId);  // callee at 0x1104170
+    ~hkbClientCharacterState() override;                            // compared: 0x1104330
 
     hkHeapArray<std::uint64_t>                deformableSkinIds;          // 10
     hkHeapArray<std::uint64_t>                rigidSkinIds;               // 20

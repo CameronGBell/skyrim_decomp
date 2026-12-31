@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xcc3720 hkpGskfAgent::hkpGskfAgent
 // CI hash: 0xcc3720 ??0hkpGskfAgent@@QEAA@PEAX00@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpGskfAgent_cc3720.h"
 
 // Builds the object from its arguments.

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15bf5f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "a compare helper tests a name for null although the name has a default text, a test that cannot matter",
+      "suspected_cause": "a string compare helper with a null test, inlined",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

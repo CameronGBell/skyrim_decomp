@@ -2,6 +2,7 @@
 // Code origin: original; the listing and the CrashLogger name only
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorContextFlee::StartFlee: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorContextFlee::Function89edc0: GUESS(low); a member of this class by the type name of the node that takes it
 // CombatBehaviorContextFlee, CombatTlsContext, CombatTlsSubobject, g_combatFleeContext_tls_0x6a0, g_combatFleeManager, FleeDispatch: GUESS(low); names invented for the measured offsets and callee
 #pragma once
 
@@ -33,4 +34,5 @@ class CombatBehaviorContextFlee
 {
 public:
     bool StartFlee();  // compared: 0x89ef40
+    bool Function89edc0();  // callee at 0x89edc0
 };

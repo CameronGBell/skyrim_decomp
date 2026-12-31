@@ -10,7 +10,7 @@ bool CombatController::CheckCombatArea(Actor* a_actor) const
 {
     bool inside = true;
     if (combatArea) {
-        if (!combatArea->CheckLocation(a_actor->pos, a_actor->GetBoundRadius())) {
+        if (!combatArea->CheckLocation(a_actor->data.location, a_actor->GetBoundRadius())) {
             inside = false;
         }
     }

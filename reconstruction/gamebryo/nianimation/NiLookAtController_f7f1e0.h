@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiLookAtController: EXE_RTTI
 // NiLookAtController::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiLookAtController::CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // GetFlip, GetAxis, SetBit, GetBit, SetField, GetField: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -38,6 +39,7 @@ public:
     }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;
+    void CopyMembers(NiLookAtController* a_dest, NiCloningProcess& a_cloning);  // 0xf7f300, compared in NiLookAtController_f7f300.cpp
 
     // Accessors for the two settings packed into lookAtFlags. The axis is passed
     // as 32 bits, unlike in the sibling; its values are not known here.

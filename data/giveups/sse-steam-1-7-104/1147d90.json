@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1147d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Sorted linked triangles with adjacent swaps using scaled normal lengths."
+      ],
+      "still_differs": "Compiled output differs in normal evaluation and link updates.",
+      "suspected_cause": "The optimizer may retain more vertex coordinates between comparisons.",
+      "best_similarity": 26.01,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,31 +1,18 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSPSysSimpleColorModifier, BSPSysSimpleColorModifier::IsEqual, NiPSysModifier, NiObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiColorA, colors, fadeInPercent, fadeOutPercent, color1EndPercent, color1StartPercent, color2EndPercent, color2StartPercent, unknown08: GUESS(low)
+// BSPSysSimpleColorModifier, BSPSysSimpleColorModifier::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiColorA, colors, fadeInPercent, fadeOutPercent, color1EndPercent, color1StartPercent, color2EndPercent, color2StartPercent: GUESS(low)
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
+#include "NiPSysModifier.h"
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* a_object);
-};
-
-class NiPSysModifier : public NiObject
-{
-public:
-    bool IsEqual(NiObject* a_object) override;
-
-    std::uint8_t unknown08[0x28];
-};
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 
-struct NiColorA
+class NiColorA
 {
+public:
     bool operator==(const NiColorA& a_rhs) const;
 
     float r;

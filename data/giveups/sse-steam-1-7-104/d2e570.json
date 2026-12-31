@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2e570",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about three forms; the widths of two fields and the handling of the stack top gained most"
+      ],
+      "still_differs": "the place of the result local; about 36% of the instructions",
+      "suspected_cause": "types of the locals",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

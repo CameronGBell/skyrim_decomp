@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44bc01317e692312d4a2a73a9229d9431c273020a696a49ba2d8c073d420e38f.json",
+  "versions": [
+    {
+      "sha256": "44bc01317e692312d4a2a73a9229d9431c273020a696a49ba2d8c073d420e38f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Run@Owner1398c10@@QEAA?AUResult1399470@@V?$shared_ptr@UTarget1399470@@@std@@AEB_KPEAUFactory1399470@@@Z",
+        "?GetContext12fc5f0@@YAPEAUContext1399470@@XZ",
+        "?shared_from_this@?$enable_shared_from_this@UStdElement139cb90@@@std@@QEAA?AV?$shared_ptr@UStdElement139cb90@@@2@XZ",
+        "?MakeResult1418040@@YA?AUResult1399470@@V?$shared_ptr@UStdElement139cb90@@@std@@UCounterRef1399470@@@Z",
+        "?GetPayload1418010@@YA_KPEBUResult1399470@@@Z",
+        "??0Item1399470@@QEAA@V?$shared_ptr@UTarget1399470@@@std@@_KAEB_KPEAUFactory1399470@@@Z",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "?PushBack@ItemList139c330@@QEAAX$$QEAUItem1399470@@@Z",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "??1?$shared_ptr@UTarget1399470@@@std@@QEAA@XZ",
+        "??1Result1399470@@QEAA@XZ",
+        "??1Item1399470@@QEAA@XZ",
+        "??1LockGuard_12f9b10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

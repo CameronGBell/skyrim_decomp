@@ -26,6 +26,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/4d08b0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "15 forms: ternary, if and else, helper with early return, copied index"
+      ],
+      "still_differs": "the physics object and the layer have each other's register; about 18% of the instructions",
+      "suspected_cause": "layer helper",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

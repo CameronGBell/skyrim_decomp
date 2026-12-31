@@ -1,18 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESForm, TESValueForm, TESWeightForm, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESValueForm, TESWeightForm, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESForm::sub_140193D00: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger PDB names TESWaterForm as `this`, while the source RTTI descriptor is TESForm
 // TESHealthForm, TESAttackDamageForm: STANDIN EXE_RTTI; dynamic_cast target classes, names from the descriptors in the image
 #pragma once
 
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESForm : public BaseFormComponent
 {

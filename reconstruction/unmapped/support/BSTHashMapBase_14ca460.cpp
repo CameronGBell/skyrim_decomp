@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; names from the 2013 linker map; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: from the pinned image listing; the template body comes from the merged BSTHashMapBase_bddec0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14ca460 BSTHashMapBase<std::uint64_t, BSTSmartPointer<BSScript::Object>>::GetAt

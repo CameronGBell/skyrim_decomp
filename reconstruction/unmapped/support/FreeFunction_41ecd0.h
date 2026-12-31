@@ -1,10 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations, RTTI).
 // Code origin: original reconstruction from the pinned image listing; declarations narrowed to the fields the body reads
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectWEAP, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::RangedData, rangedData, speed, animationAttackMult, animationType, flags, unk04, numProjectiles, IsMelee, kAutomatic, ActorValueOwner, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectWEAP, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::RangedData, rangedData, speed, animationAttackMult, animationType, flags, unk04, numProjectiles, IsMelee, kAutomatic, ActorValueOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WEAPON_TYPE::kTwoHandAxe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); held here as a constant of the class
 // Function41ecd0, kNoType, gap00, gap08, gap19, gap0C, gap1C, owner, weapon, rate, g_defaultShotRate207b160, g_shotMult207b170: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -13,12 +16,6 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-};
-
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
 };
 
 class TESObjectWEAP

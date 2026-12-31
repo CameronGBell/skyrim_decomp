@@ -9,6 +9,7 @@
 #pragma once
 
 #include "TESObjectREFR.h"
+#include "../inventory/InventoryChanges.h"
 
 // The merged InventoryChanges lacks this member.
 class InventoryChanges_2e8690 : public InventoryChanges

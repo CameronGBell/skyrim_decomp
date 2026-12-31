@@ -1,46 +1,24 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; compared functions from the pinned image, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; TestBit follows the docs/matching-cookbook.md rule 16 helper)
 // Community source: ExtraDataList::HasType resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraDataList.cpp:76 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it).
-// Character, Actor, TESObjectREFR, ExtraDataList, BaseExtraList, BSReadWriteLock: EXE_RTTI
-// BaseExtraList::HasType, ExtraDataList::HasType, ExtraDataList::_extraData, ExtraDataList::_lock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead, BSReadLockGuard, Actor::boolFlags, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function6acc10, TestBit, kIsAMountBit, kExtraType6acc10, guarded, unread00, unread90, writerThread, lockState: GUESS(low)
+// Character, Actor, TESObjectREFR, ExtraDataList, BaseExtraList: EXE_RTTI
+// BaseExtraList::HasType, ExtraDataList::HasType, ExtraDataList::_extraData, ExtraDataList::_lock, Actor::boolFlags, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character::Function6acc10, TestBit, kIsAMountBit, kExtraType6acc10, unread00, unread90: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSReadWriteLock.h"
 
 // TestBit: a flag-word bit test by bit index, taking the word by value.
 inline bool TestBit(std::uint32_t flags, std::uint32_t bit)
 {
     return ((flags >> bit) & 1) != 0;
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t writerThread;
-    std::uint32_t lockState;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& target) : guarded(&target) { guarded->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (guarded) {
-            guarded->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* guarded;
-};
 
 class BaseExtraList
 {

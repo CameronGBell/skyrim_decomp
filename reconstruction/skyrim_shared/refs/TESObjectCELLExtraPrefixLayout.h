@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "../extradata/ExtraDataList.h"
+#include "../../bscore/BSSpinLock.h"
 namespace ResearchLayouts {
 class TESObjectCELLExtraPrefixLayout : public TESForm, public TESFullName {
 public:

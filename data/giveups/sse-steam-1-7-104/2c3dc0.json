@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2c3dc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused ReferenceTable, varied captured flags, area checks and elapsed-time local, and tried both a zone override and a conditional result."
+      ],
+      "still_differs": "The iteration aligns, but the result and expiry flags occupy different slots or are combined in another order.",
+      "suspected_cause": "The expiry test may be an inlined helper whose result serves as the fallback when the zone is absent.",
+      "best_similarity": 86.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

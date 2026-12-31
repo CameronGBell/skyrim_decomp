@@ -10,15 +10,15 @@ bool GetFactionRelation(TESObjectREFR* ref, TESObjectREFR* other, void*, double*
 {
     *result = 0.0;
     if (ref) {
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
             Actor* target = nullptr;
             if (other) {
-                target = (other->formType == 0x3E) ? static_cast<Actor*>(other) : nullptr;
+                target = (other->formType == FormType::ActorCharacter) ? static_cast<Actor*>(other) : nullptr;
             }
             double value = 0.0;
             if (target) {
-                value = static_cast<double>(static_cast<float>(actor->Function69ca50(target)));
+                value = static_cast<double>(static_cast<float>(actor->GetFactionFightReaction(target)));
                 *result = value;
             }
             if (Script_tls_0x600) {

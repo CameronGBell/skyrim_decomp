@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x107c220",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one form that applies a paged queue to bone slots"
+      ],
+      "still_differs": "large parts of the structure; about 83% of the instructions",
+      "suspected_cause": "probably another walk through the queue",
+      "best_similarity": 17.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

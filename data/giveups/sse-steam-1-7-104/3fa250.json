@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3fa250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared vector helpers for dot and cross products, comparing early and deferred parallel tests and two toolsets."
+      ],
+      "still_differs": "The tests for nearly parallel directions are scheduled separately, and some temporary float vectors live across both tests.",
+      "suspected_cause": "A quaternion helper might prepare both comparison masks together before handling the limiting cases.",
+      "best_similarity": 71.73,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

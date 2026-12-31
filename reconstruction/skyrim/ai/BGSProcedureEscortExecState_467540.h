@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the load steps, the factory lookup, the pathing stream and the smart pointer follow skyrim/ai/BGSProcedureDialogueActivateExecState_4634d0 (open pull request 4687 at commit bab1302e4c, same contributor, MIT), LoadActorHandle follows the merged unit unmapped/support/FreeFunction_442b40.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141380000_1_o2.cpp:529 resembles BSTSmartPointer::operator= (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureEscortExecState: EXE_RTTI STANDIN; the compared function is slot 7 of the vftable; declared again because the merged headers of the class have no load function
 // BGSProcedureEscortExecState::LoadGame, loc08, actors10, pathRequest, unk30, unk34, unk35, unk36, unk38, unk3C, hasLocation, stream, request, typeName, count, i, a_buffer, a_context: GUESS(low)

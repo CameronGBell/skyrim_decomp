@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3af760",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "roll as a local before the comparison"
+      ],
+      "still_differs": "the original shares one epilogue for the null result, the draft duplicates it",
+      "suspected_cause": "a single return",
+      "best_distance": 1.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

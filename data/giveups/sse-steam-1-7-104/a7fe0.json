@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa7fe0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "Compared an initializer list, assignment and explicit reference constructor for shared storage."
+      ],
+      "still_differs": "Compiled output differs in the compiler generated initializer.",
+      "suspected_cause": "The shared storage reference or object type may be unresolved.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

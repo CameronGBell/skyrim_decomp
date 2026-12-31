@@ -1,7 +1,7 @@
-// Source exposure: mixed (binary-analysis, community headers, sibling symbol data).
+// Source exposure: mixed (the pinned image listing; community headers; sibling symbol data, names from the Fallout 4 PDB; a sibling decompilation resemblance).
 // Code origin: original reconstruction; dispatch steps follow the project unit EventSourceSendInl_01; names follow the sources below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTEventSource, SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource, SendEvent, RemoveEventSink, a_sink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEventNotifyControl, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock, pLock: SYMBOLS(fo4-pdb)
 // BSTArrayHeapAllocator, QBuffer, pBuffer, iAllocSize, BSTArrayBase, QSize, QEmpty, iSize: SYMBOLS(fo4-pdb)
@@ -11,6 +11,17 @@
 // event_source_send, pCurrent: GUESS(low) STANDIN
 // Adapted bodies: BSTArray::begin and BSTArray::end follow include/RE/B/BSTArray.h in CommonLibSSE-NG@b93280e (MIT). None other. The next line records a resemblance that the origin check requires; it is not reuse.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00600000_o2.cpp:40497 resembles BSMIN (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a30000_4_o2.cpp:558 resembles BSAutoLock::~BSAutoLock (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:48 resembles BSMIN (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403969c0.cpp:41 resembles BSTArrayIterator::operator* (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:182 resembles BSTArrayIterator::operator++ (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140317520.cpp:55 resembles BSTArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:149 resembles BSTArray::begin (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:150 resembles BSTArray::end (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b76b0.cpp:31 resembles BSTArray::Clear (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_7_o2.cpp:123 resembles Find (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_a_o2_mbstarrayheap.cpp:50 resembles Find (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include "../bscore/BSSpinLock.h"
@@ -136,6 +147,7 @@ template <class Event>
 class BSTEventSource {
 public:
     void SendEvent(const Event* a_event);
+    void RemoveEventSink(BSTEventSink<Event>* a_sink);  // defined in BSTEventSource_9f8f30.h
 
     event_source_send::BSTArray<BSTEventSink<Event>*> sinks;
     event_source_send::BSTArray<BSTEventSink<Event>*> pendingRegisters;

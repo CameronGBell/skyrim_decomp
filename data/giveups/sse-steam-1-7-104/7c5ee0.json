@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c5ee0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "three forms of the lock guard; counted temporaries"
+      ],
+      "still_differs": "the target releases the counted pointer that came in as the argument; about 37% of the instructions",
+      "suspected_cause": "the counted object is the parameter itself, not a copy",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "callee-missing",
+      "tried": [
+        "any body of the callee 0x7c6330 that the compiler can see, with which the code agrees"
+      ],
+      "still_differs": "needs the real body of 0x7c6330 in the same unit, a heap insert of counted pointers",
+      "suspected_cause": "0x7c6330 has to be reconstructed first",
+      "best_similarity": 69.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

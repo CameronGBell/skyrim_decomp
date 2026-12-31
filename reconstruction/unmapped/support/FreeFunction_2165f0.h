@@ -1,6 +1,6 @@
-// Source exposure: mixed (the executable's run-time type information; the 2013 map; the pinned image listing).
-// Code origin: written from the pinned image listing; NiTMap comes from unmapped/support/FreeFunction_1d6d50.h (0x1d6d50, same change), and the function follows that unit.
-// Adapted bodies: the compared body, from its twin 0x1d6d50 (unmapped/support/FreeFunction_1d6d50).
+// Source exposure: mixed (pinned image listing and RTTI, 2013 map, CommonLibSSE-NG declarations and FNV and F3 sibling code via FreeFunction_1d6d50.h).
+// Code origin: unwit1 (#3800) adapted the accessor from its twin at 0x1d6d50 using the pinned image listing.
+// Adapted bodies: QTextureTracker from QDestructibleObjects. FreeFunction_1d6d50.h credits the included NiTMap constructor and destructor.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTexture: EXE_RTTI; only named here
 // TextureTrack, QTextureTracker, TextureTracker: SYMBOLS(tesv-2013-map)

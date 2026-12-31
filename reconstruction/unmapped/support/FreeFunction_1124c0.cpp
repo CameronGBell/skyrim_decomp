@@ -4,14 +4,12 @@
 // 0x1124c0 Function1124c0
 // Adapted bodies: none
 #include "FreeFunction_1124c0.h"
+#include <new>
 
-// Initializes a_node's vtable, ptr08, and self-pointer when *a_ptr is non-null.
-// NOTE: original dereferences a_ptr and a_node without null checks.
+// Leave the destination untouched when the source pointer is empty.
 void Function1124c0(Node_1124c0* a_node, void* const* a_ptr)
 {
-    if (*a_ptr != nullptr) {
-        a_node->vtable00 = gVtable_1b58078;
-        a_node->ptr08 = *a_ptr;
-        a_node->self38 = a_node;
+    if (*a_ptr) {
+        a_node->self38 = new (a_node->storage) Target1124c0(*a_ptr);
     }
 }

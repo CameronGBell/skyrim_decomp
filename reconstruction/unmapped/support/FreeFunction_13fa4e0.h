@@ -1,18 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function13fa4e0, Triple_13fa4e0: GUESS(low)
+// bnet::impl::StdAllocator: EXE_RTTI; from StdAllocator.h, labelled there
+// char as the element type: GUESS(low); the function shows three pointers only, and the merged texts of this library keep their heap block in such a vector
+// MoveTextBuffer: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include <vector>
 
-struct Triple_13fa4e0
-{
-    void* first00;   // 00
-    void* second08;  // 08
-    void* third10;   // 10
-};
-static_assert(sizeof(Triple_13fa4e0) == 0x18, "Triple_13fa4e0 size");
+#include "StdAllocator.h"
 
-Triple_13fa4e0* Function13fa4e0(Triple_13fa4e0* a_dst, Triple_13fa4e0* a_src);  // compared: 0x13fa4e0
+using TextBuffer = std::vector<char, bnet::impl::StdAllocator<char>>;
+
+TextBuffer* MoveTextBuffer(void* a_storage, TextBuffer&& a_source);  // compared: 0x13fa4e0

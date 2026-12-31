@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba2f80 hkpReorientAction::hkpReorientAction
 // CI hash: 0xba2f80 ??0hkpReorientAction@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpReorientAction_ba2f80.h"
 
 // Sets a new object to its starting values.

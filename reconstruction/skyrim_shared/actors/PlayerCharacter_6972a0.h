@@ -1,29 +1,19 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing, community declarations and CrashLogger PDB names only
-// PlayerCharacter, Character, Actor, TESObjectREFR, NiAVObject, NiNode, ActorProcess: EXE_RTTI
+// PlayerCharacter, Character, Actor, TESObjectREFR, ActorProcess: EXE_RTTI
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
+// NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
 // Get3D2, currentProcess, parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetDamageNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::DamageNodeIndexOf6972a0, kDamageNodeCount, kNoDamageNode, hitNode, root, index, gap08, gap100, gap00, gap38, Slot00 to Slot6F: GUESS(low)
+// PlayerCharacter::DamageNodeIndexOf6972a0, kDamageNodeCount, kNoDamageNode, hitNode, root, index, gap08, gap100, Slot00 to Slot6F: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiAVObject.h"
 
 class NiNode;
-
-class NiAVObject
-{
-public:
-    std::uint8_t gap00[0x30];
-    // 0x30
-    NiNode* parent;
-    std::uint8_t gap38[0x8];
-};
-
-class NiNode : public NiAVObject
-{
-};
 
 class ActorProcess
 {

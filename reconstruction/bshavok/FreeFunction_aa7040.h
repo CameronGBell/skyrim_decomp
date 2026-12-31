@@ -7,6 +7,8 @@
 // hkOstream::~hkOstream, hkErrStream::~hkErrStream, writer, a_text, a_buffer, a_size: GUESS(low); the callee at 0xaaeed0 ends the stream object, so it is presumably its destructor
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial form of the declaration in bshavok/bhkRigidBody.h
 // hkError::Message, g_hkError, a_message, a_id, a_description, a_file, a_line: GUESS(low); as in bshavok/bhkRigidBody.h
+// hkError::SetEnabled, hkError::IsEnabled, hkError::EnableAll, hkError::SectionBegin, hkError::SectionEnd, a_enabled, a_name: GUESS(low); slots 04 to 06 as in bshavok/bhkRigidBody.h
+// hkStringBuf: declared and labelled in bshavok/hkStringBuf_aad370.h
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
 #pragma once
 
@@ -16,6 +18,7 @@
 #include "hkReferencedObject.h"
 
 class hkStreamWriter;
+class hkStringBuf;
 
 // A text stream; only what the function calls is declared.
 class hkOstream : public hkReferencedObject
@@ -23,6 +26,7 @@ class hkOstream : public hkReferencedObject
 public:
     ~hkOstream() override;                      // callee at 0xaaeed0
     hkOstream& operator<<(const char* a_text);  // callee at 0xaaf000
+    hkOstream& operator<<(const hkStringBuf& a_text);  // callee at 0xaaf2f0
 
     hkStreamWriter* writer;  // 10, given up by the destructor
 };
@@ -41,6 +45,12 @@ class hkError : public hkReferencedObject
 {
 public:
     virtual std::int32_t Message(std::int32_t a_message, std::int32_t a_id, const char* a_description, const char* a_file, std::int32_t a_line);  // 03
+    virtual void SetEnabled(std::uint32_t a_id, bool a_enabled);                     // 04
+    virtual bool IsEnabled(std::uint32_t a_id);                                      // 05
+    virtual void EnableAll();                                                        // 06
+    // Opens and closes a group of reports.
+    virtual void SectionBegin(std::int32_t a_id, const char* a_name);                // 07
+    virtual void SectionEnd();                                                       // 08
 };
 
 extern hkError* g_hkError;  // rva: 0x325a898

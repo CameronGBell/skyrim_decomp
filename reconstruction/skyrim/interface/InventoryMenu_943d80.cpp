@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x943d80 InventoryMenu::Function943d80
+// CI hash: 0x943d80 ?Function943d80@InventoryMenu@@SAXAEBVFxDelegateArgs@@@Z
 // Adapted bodies: the compared function, from BarterMenu::Function9013c0 (skyrim/interface/BarterMenu_9013c0)
 #include "InventoryMenu_943d80.h"
 

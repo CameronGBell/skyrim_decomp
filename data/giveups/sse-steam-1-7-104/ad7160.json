@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xad7160",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "normalising the first three lanes, then the flip for a negative fourth lane in seven forms"
+      ],
+      "still_differs": "our compiler copies the store and the return into the negative case",
+      "suspected_cause": "the sign flip is probably an inline helper that works in place",
+      "best_similarity": 89.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

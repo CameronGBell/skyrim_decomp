@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1cee60",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft"
+      ],
+      "still_differs": "43 bytes too short; the image tests the result of inflate for four errors and then for the end, both with the same outcome, a test that cannot matter",
+      "suspected_cause": "a switch over the result whose cases do the same",
+      "best_similarity": 33.39,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

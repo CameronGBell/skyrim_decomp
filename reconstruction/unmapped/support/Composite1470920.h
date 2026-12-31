@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // Composite1470920, Part1470920: GUESS(low) STANDIN; the original classes are unknown and the view is partial
+// a_context, a_type, a_callback: GUESS(low)
+// bnet::Callback, bnet::HttpResponseInfo, bnet_std::void_t: from unmapped/support/Callback.h, labelled there
+// SessionContext1303b60: from unmapped/support/FreeFunction_13199c0.h, labelled there
 // unk148, part, unk180, unk188, flag190, unk194, flag198, unk1A0: GUESS(low)
 // bnet::UniquePtr: declared and labelled in UniquePtr.h
 // BufferedComposite130a390, CompositeBase130a390, Node130a390, Slot03, Slot04, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low) STANDIN; declared in the included header Object130a390.h
@@ -12,16 +15,20 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "Callback.h"
 #include "Object130a390.h"
 #include "UniquePtr.h"
 
 class Part1470920;
+class SessionContext1303b60;  // FreeFunction_13199c0.h
 
 // A composite that is also an operation. Tables: 0x1b1e0f0, 0x1b1e140 and 0x1b1e150. The merged Host1470910 is a view of it
 // from slot 4, and Obj1470d70 one from the second slot of its last base.
 class Composite1470920 : public BufferedComposite130a390, public Node130a390
 {
 public:
+    Composite1470920(const SessionContext1303b60& a_context, std::int32_t a_type,
+        bnet::UniquePtr<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>>&& a_callback);  // callee at 0x1470200
     void Slot03() override;        // 03, 0x1470940
     void Slot04() override;        // 04, 0x1470910
     bool Slot06() override;        // 06, compared: 0x1470920

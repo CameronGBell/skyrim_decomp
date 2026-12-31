@@ -5,7 +5,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngwrite.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, comments about the build configuration left out.
 // 0x119afd0 png_write_row
+// CI hash: 0x119afd0 ?png_write_row@@YAXPEAUpng_struct_def@@PEAE@Z
 // 0x119b2a0 png_write_rows
+// CI hash: 0x119b2a0 ?png_write_rows@@YAXPEAUpng_struct_def@@PEAPEAEK@Z
 // png_write_row, png_write_rows: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // i, rp: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 #include "FreeFunction_119afd0.h"

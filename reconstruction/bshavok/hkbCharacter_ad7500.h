@@ -14,6 +14,7 @@
 // A queue of events in a ring of memory.
 struct EventQueue
 {
+    EventQueue();   // callee at 0xad18a0
     ~EventQueue();  // callee at 0xad18d0
 
     std::uint64_t unk00[3];  // 00
@@ -22,6 +23,7 @@ struct EventQueue
 // What the character queues up for its behavior.
 struct CharacterEvents : EventQueue
 {
+    CharacterEvents() : unk18(nullptr), unk20(false) {}
     ~CharacterEvents()
     {
         unk18 = nullptr;
@@ -39,6 +41,7 @@ static_assert(sizeof(CharacterEvents) == 0x28, "CharacterEvents size");
 class hkbCharacter : public hkReferencedObject
 {
 public:
+    hkbCharacter();  // compared: 0xad72f0
     ~hkbCharacter() override;
 
     void functionad80f0();                             // callee at 0xad80f0

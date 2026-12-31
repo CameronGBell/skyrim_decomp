@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99a680",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "an array of stand-in entries, by reference and by pointer"
+      ],
+      "still_differs": "stack layout, and a handle that is copied before its use; about 59% of the instructions",
+      "suspected_cause": "the element type of the array",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the naming inside the constructor of the entry, which settles the exception states",
+        "reference, pointer and index forms"
+      ],
+      "still_differs": "the original adds the array storage after the index is scaled, the draft loads it first; same length but for 3 bytes",
+      "suspected_cause": "the append of the array",
+      "best_similarity": 84.2,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

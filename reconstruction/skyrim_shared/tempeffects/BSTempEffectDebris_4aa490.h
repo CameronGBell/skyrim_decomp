@@ -1,19 +1,28 @@
-// Source exposure: mixed (community headers; sibling decompilation code through NiPointer_f15600.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code through NiPointer_f15600.h; the pinned image listing; type information of the executable through bscore/BSList_874e0.h; the FO4 sibling).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiNode, NiAVObject, NiRTTI, GetRTTI, AsNode, BSGeometry, CreateClone, NiCloningProcess, a_cloning, LoadBinary, NiStream, a_stream, LinkObject, RegisterStreamables, SaveBinary, IsEqual, a_object, ProcessClone, a_group, UpdateControllers, NiUpdateData, a_data, parent, DetachChild2, a_child, TaskQueueInterface, BSTempEffectDebris, debris3D, debrisFileName, NiSwitchNode, BSMultiBoundNode, NiTriStrips, BSTriShape, BSSegmentedTriShape, BSSubIndexTriShape, BSDynamicTriShape, NiGeometry, NiTriBasedGeom, NiTriShape, NiParticles, BSLines, NiObjectGroup, GetGroup, bhkNiCollisionObject, bhkBlendCollisionObject, bhkAttachmentCollisionObject, bhkRigidBody, bhkLimitedHingeConstraint, NiControllerManager, BSFadeNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_target, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, unk10, Unk_35, Unk_36, Unk_37, Function668480, g_taskQueue3242650, inList: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// NiMatrix3, NiPoint3, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// BSTempEffectDebris::BSTempEffectDebris: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's constructor takes a rotation instead of a direction
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_f_f2.cpp:230; parameters only
+// Function4aaa60, unk41, a_direction, a_fileName, a_source, a_position, a_rotation, a_linearVelocity, a_angularVelocity, a_scale, a_useCache, a_inList: GUESS(low); the parameters after those of the sibling
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSList_874e0.h"
+#include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/BSTempEffect_4a98e0.h"
 #include "gamebryo/nimain/NiPointer_f15600.h"
 
+class NiMatrix3;
 class NiNode;
+class TESObjectCELL;
+class TESObjectREFR;
+class NiPoint3;
 
 // The part of a scene object its owner uses to take it out of the scene.
 class NiAVObject : public NiObject
@@ -96,11 +105,22 @@ extern TaskQueueInterface* g_taskQueue3242650;  // 0x3242650
 class BSTempEffectDebris : public BSTempEffect
 {
 public:
+    // Makes the effect for a model that flies in a direction.
+    BSTempEffectDebris(TESObjectCELL* a_cell, float a_lifetime, const char* a_fileName, TESObjectREFR* a_source, const NiPoint3& a_position,
+        const NiPoint3& a_direction, const NiPoint3& a_linearVelocity, const NiPoint3& a_angularVelocity, float a_scale, bool a_useCache,
+        bool a_inList);  // compared: 0x4aa290
     ~BSTempEffectDebris() override;  // 00
+
+    // Effects come from the game heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    void Function4aaa60(TESObjectREFR* a_source, const NiPoint3& a_position, const NiMatrix3& a_rotation, const NiPoint3& a_linearVelocity,
+        const NiPoint3& a_angularVelocity, float a_scale, bool a_useCache);  // callee at 0x4aaa60, loads the model and sets it going
 
     NiPointer<NiAVObject> debris3D;        // 30
     const char*           debrisFileName;  // 38
     bool                  inList;          // 40, whether the list of all debris holds this effect
+    bool                  unk41;           // 41
 };
 static_assert(offsetof(BSTempEffectDebris, debris3D) == 0x30, "BSTempEffectDebris::debris3D offset");
 static_assert(sizeof(BSTempEffectDebris) == 0x48, "BSTempEffectDebris size");

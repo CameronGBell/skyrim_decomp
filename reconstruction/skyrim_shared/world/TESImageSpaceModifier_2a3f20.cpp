@@ -10,10 +10,6 @@
 // Takes every running instance of this modifier out of the active list.
 inline void TESImageSpaceModifier::Remove()
 {
-    // NOTE: original tests the modifier for null here, before it walks the list
-    if (!this) {
-        return;
-    }
     auto* node = &g_TES->modifiers;
     while (node) {
         ImageSpaceModifierInstance* active = node->m_item.get();
@@ -31,5 +27,7 @@ void TESImageSpaceModifier::Function2a3f20(const BSFixedString& a_editorID)
 {
     EditorIDFinder finder{ &a_editorID, nullptr };
     VisitImageSpaceModifiers(finder);
-    finder.found->Remove();
+    if (finder.found) {
+        finder.found->Remove();
+    }
 }

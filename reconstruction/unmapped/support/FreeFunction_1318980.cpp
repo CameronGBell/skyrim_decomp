@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x1318980 Function1318980
+// CI hash: 0x1318980 ?Function1318980@@YAPEBDH@Z
 // Adapted bodies: none
 #include "FreeFunction_1318980.h"
 

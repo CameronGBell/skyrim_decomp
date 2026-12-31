@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the image's run-time type information; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: from the pinned image listing and the image's run-time type information; the destructor is the body of the merged unmapped/support/MovementPlannerArbiter_1226d10.cpp, the deleting destructor of the same class; the array and pointer names are the community ones.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12247c0 MovementPlannerArbiter::MovementPlannerArbiter

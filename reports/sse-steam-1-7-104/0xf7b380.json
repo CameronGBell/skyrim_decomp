@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,31 +27,32 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "350ea8a6e554657c9e56335f5eb2ef092a19b1dea363ab47ae739f70dd471eaf",
+        "object_sha256": "59a9a3a096ec267dc0ff7327d624384b619fa3af12ed963f3726a1e1e8e19270",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/NiStream_19e930.h",
           "reconstruction/gamebryo/nianimation/NiBSplineInterpolator_f77f50.h",
           "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
           "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.h",
-          "reconstruction/gamebryo/nianimation/NiInterpolator.h"
+          "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "69356eb68c91818ca2ed9a2c968636f052ca3a7a",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851655197,
+    "run_id": 52894241581,
     "rva": "0xf7b380",
     "schema": 2,
-    "source_sha256": "c60ca65bdd1e03e3346f0415a955e41dd25237577fc7852d94e6f3cfc31aee73",
+    "source_sha256": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8",
     "status": "pass",
     "symbols": [
       "?LoadBinary@NiBSplineTransformInterpolator@@UEAAXAEAVNiStream@@@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "634601dd1580c711c5f1cf19ed55308c5463357c541713a0f69dd7787f2d6775",
           "code_sections": 1,
-          "object_sha256": "350ea8a6e554657c9e56335f5eb2ef092a19b1dea363ab47ae739f70dd471eaf"
+          "object_sha256": "59a9a3a096ec267dc0ff7327d624384b619fa3af12ed963f3726a1e1e8e19270"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
-          "source_revision": "c60ca65bdd1e03e3346f0415a955e41dd25237577fc7852d94e6f3cfc31aee73"
+          "source_revision": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8"
         },
         "symbol_map_sha256": "c448808b1f99ea0838ace8c3ceba51a803cd53d745a31c0fe17289017de25e1d",
         "target": {
@@ -179,14 +180,15 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
-    "digest": "c60ca65bdd1e03e3346f0415a955e41dd25237577fc7852d94e6f3cfc31aee73",
+    "digest": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/NiStream_19e930.h",
       "reconstruction/gamebryo/nianimation/NiBSplineInterpolator_f77f50.h",
       "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
       "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.h",
-      "reconstruction/gamebryo/nianimation/NiInterpolator.h"
+      "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
     ]
   },
   "submitter": "staff-member",

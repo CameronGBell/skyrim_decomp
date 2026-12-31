@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1552e30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch with returns and with a result variable"
+      ],
+      "still_differs": "the target splits one case from the table",
+      "suspected_cause": "guess: one case is written apart from the others",
+      "best_similarity": 0.17,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 80 forms of the choice with two compilers"
+      ],
+      "still_differs": "the original splits one case from the table, 3 instructions in the nearest plain form",
+      "suspected_cause": "one case written apart",
+      "best_similarity": 8.97,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "other orders of the cases",
+        "nested switches",
+        "separate guards"
+      ],
+      "still_differs": "the first case of the technique branches in another way",
+      "suspected_cause": "not known",
+      "best_similarity": 24.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

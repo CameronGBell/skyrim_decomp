@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12f6440",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the answer by value, by reference and through a second helper",
+        "the callback as a member and as a base class"
+      ],
+      "still_differs": "two registers are swapped and one more stack slot is reserved",
+      "suspected_cause": "The answer is a by-value parameter of an inlined function",
+      "best_similarity": 57.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

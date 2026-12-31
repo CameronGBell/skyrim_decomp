@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling decompilation f3_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction and declaration view.
 // Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
@@ -12,16 +12,24 @@
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, QBuffer, QAllocSize, BSTArrayConstIterator, BSTArrayIterator, their operators, BSTArray::Begin, End, GetAt, RemoveFast, SkyrimVM::LOSEventData: SYMBOLS(tesv-2013-map)
 // LOSEventData handle and form IDs, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::ptr, BSTArrayHeapAllocator fields, iterator member, BSTArrayConstIterator::operator!= taking its operand by value (the map lists a const reference), LOSEventData::refCount, LOSEventData::operator delete, SkyrimVM::UnregisterForAllLOS: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:467 resembles BSTSmartPointerIntrusiveRefCount::Acquire (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:473 resembles BSTSmartPointerIntrusiveRefCount::Release (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:166 resembles BSTSmartPointer::BSTSmartPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:169 resembles BSTSmartPointer::~BSTSmartPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:91 resembles BSTSmartPointer::operator= (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:158 resembles BSTArrayIterator::operator= (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-enum : std::uint32_t { ScriptRegistryContext = 20 };
+#include "BSSpinLock_336600.h"
 
 class AutoMemContext
 {
@@ -42,35 +50,6 @@ private:
     }
 
     std::uint32_t previous;
-};
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() noexcept;
-
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t pauseCount) noexcept;
-
-    void Unlock() noexcept
-    {
-        // Order the ownership check after earlier loads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Publish the cleared owner before the release.
-                _mm_mfence();
-                // Release the last recursive hold atomically.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // Drop one recursive hold atomically.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
 };
 
 class ScopedSpinLock

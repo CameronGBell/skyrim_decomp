@@ -41,6 +41,14 @@ class hkpMalleableConstraintData : public hkpConstraintData
 {
 public:
     explicit hkpMalleableConstraintData(hkpConstraintData* a_constraintData);
+
+    // A constraint that wraps nothing yet, at a hundredth of its strength.
+    hkpMalleableConstraintData()
+    {
+        m_constraintData = nullptr;
+        m_bridge.init(this);
+        m_strength = 0.01f;
+    }
     ~hkpMalleableConstraintData() override;
 
     hkpConstraintData*      m_constraintData;  // 18

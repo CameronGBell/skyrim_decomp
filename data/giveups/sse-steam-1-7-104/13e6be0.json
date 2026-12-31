@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13e6be0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms of the lookup of a path that is split at points"
+      ],
+      "still_differs": "the shape of the loop, and a count that is kept; about 72% of the instructions",
+      "suspected_cause": "the node type is a guess",
+      "best_similarity": 28.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

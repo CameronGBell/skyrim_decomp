@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3b010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "A separate size, nested entries, a named item pointer, factored search and a bounded permutation run."
+      ],
+      "still_differs": "List and item pointer registers are exchanged in the depth search.",
+      "suspected_cause": "The original array representation and helper inlining are uncertain.",
+      "best_similarity": 96.02,
+      "similarity_basis": "314 of 327 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

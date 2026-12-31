@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ApplyLinkStyles_d9e360@@YAXPEAUTextField_d9e360@@@Z": {
+      "rva": 14279520,
+      "size": 812
+    },
+    "?g_tagA_d9e360@@3QBDB": {
+      "rva": 27440072,
+      "size": null
+    },
+    "?LookupStyle@StyleManager_d9e360@@QEBAPEBUStyle_d9e360@@IPEBD_K@Z": {
+      "rva": 14898016,
+      "size": null
+    },
+    "?g_tagALink_d9e360@@3QBDB": {
+      "rva": 27461096,
+      "size": null
+    },
+    "?g_globalHeap_d9e360@@3PEAUMemoryHeap_d9e360@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??0StringDH_d9e360@@QEAA@PEAUMemoryHeap_d9e360@@@Z": {
+      "rva": 13618224,
+      "size": null
+    },
+    "?Merge@TextFormat_d9e360@@QEBA?AU1@AEBUStyle_d9e360@@@Z": {
+      "rva": 14678880,
+      "size": null
+    },
+    "??4TextFormat_d9e360@@QEAAAEAU0@AEBU0@@Z": {
+      "rva": 14214144,
+      "size": null
+    },
+    "?Release@FontHandle_d9e360@@QEAAXXZ": {
+      "rva": 13958016,
+      "size": null
+    },
+    "?Release@RefNTSObj_d9e360@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?SetTextFormat@DocView_d9e360@@QEAAXAEBUTextFormat_d9e360@@_K1@Z": {
+      "rva": 15007792,
+      "size": null
+    },
+    "?CaptureFormat@DocBuffer_d9e360@@QEAAPEAURefNTSObj_d9e360@@_K0@Z": {
+      "rva": 14932672,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ApplyLinkStyles_d9e360@@YAXPEAUTextField_d9e360@@@Z",
+        "rva": "0xd9e360",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tagA_d9e360@@3QBDB",
+        "rva": "0x1a2b3c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupStyle@StyleManager_d9e360@@QEBAPEBUStyle_d9e360@@IPEBD_K@Z",
+        "rva": "0xe35360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tagALink_d9e360@@3QBDB",
+        "rva": "0x1a305e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_d9e360@@3PEAUMemoryHeap_d9e360@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StringDH_d9e360@@QEAA@PEAUMemoryHeap_d9e360@@@Z",
+        "rva": "0xcfcc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Merge@TextFormat_d9e360@@QEBA?AU1@AEBUStyle_d9e360@@@Z",
+        "rva": "0xdffb60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4TextFormat_d9e360@@QEAAAEAU0@AEBU0@@Z",
+        "rva": "0xd8e400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@FontHandle_d9e360@@QEAAXXZ",
+        "rva": "0xd4fb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@RefNTSObj_d9e360@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTextFormat@DocView_d9e360@@QEAAXAEBUTextFormat_d9e360@@_K1@Z",
+        "rva": "0xe50030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CaptureFormat@DocBuffer_d9e360@@QEAAPEAURefNTSObj_d9e360@@_K0@Z",
+        "rva": "0xe3dac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb74e0 BSEventOnDeactivateModifier::BSEventOnDeactivateModifier
 // CI hash: 0xbb74e0 ??0BSEventOnDeactivateModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSEventOnDeactivateModifier_bb74e0.h"
 
 // Sets a new object to its starting values.

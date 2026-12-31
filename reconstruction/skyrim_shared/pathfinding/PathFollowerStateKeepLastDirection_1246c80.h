@@ -1,18 +1,13 @@
 // Source exposure: mixed (names from the community PDB table; the pinned image listing).
 // Code origin: original; written from the listing and community PDB names.
 // PathFollowerStateKeepLastDirection, PathFollowerStateKeepLastDirection::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingStreamWrite, IPathingRefSaver, NiPoint3, Unk_00, WriteFloat, Unk_02, Unk_03, WriteUInt32, GetRefId, x, y, z, vtable, direction, unk14, unk18: GUESS
+// BSPathingStreamWrite, IPathingRefSaver, Unk_00, WriteFloat, Unk_02, Unk_03, WriteUInt32, GetRefId, vtable, direction, unk14, unk18: GUESS
+// NiPoint3::x, NiPoint3::y, NiPoint3::z: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSPathingStreamWrite
 {

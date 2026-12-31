@@ -7,7 +7,7 @@
 
 bool PlayerCharacter::Function75d3c0()
 {
-    if (!unkE3()) {
+    if (!IsInCombat()) {
         float threshold = gThreshold;
         if (GetValue679b50() > threshold) {
             return true;

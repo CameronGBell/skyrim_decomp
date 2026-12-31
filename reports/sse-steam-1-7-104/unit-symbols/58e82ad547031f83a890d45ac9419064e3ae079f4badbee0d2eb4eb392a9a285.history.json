@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58e82ad547031f83a890d45ac9419064e3ae079f4badbee0d2eb4eb392a9a285.json",
+  "versions": [
+    {
+      "sha256": "58e82ad547031f83a890d45ac9419064e3ae079f4badbee0d2eb4eb392a9a285",
+      "base": null,
+      "added": [
+        "__imp_atoi",
+        "?Function55b7c0@@YAXPEAUManager_55b7c0@@IPEAVNode_55b7c0@@@Z",
+        "?g_memMgrState_55b7c0@@3IA",
+        "?g_memMgrInst_55b7c0@@3PAEA",
+        "?MemMgrEnsure_55b7c0@@YAXPEAXPEAI@Z",
+        "?MemMgrAlloc_55b7c0@@YAPEAXPEAX_KI_N@Z",
+        "memset",
+        "?Update@Object_55b7c0@@QEAAXAEAUUpdateData_55b7c0@@@Z",
+        "__xmm@80000000800000008000000080000000",
+        "?ToAxisAngle@Matrix3_55b7c0@@QEBA_NAEAM000@Z",
+        "?SetAtImpl@Table_55b7c0@@QEAA_NAEBIAEBUBlock_55b7c0@@AEAUNoOpFunctor_55b7c0@@@Z"
+      ]
+    }
+  ]
+}

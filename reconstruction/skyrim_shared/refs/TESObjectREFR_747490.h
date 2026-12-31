@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// TESObjectREFR, Function747490: GUESS(low); queue name, layout read from the listing
 // Event747490, Data747490: GUESS(low); offsets read from the listing
 // g_table747490, g_global747490: GUESS(low); globals read from the listing
-// Obj747490: GUESS(low); offsets read from the listing
 // Function69dcd0, Function3a4e00, Function530990, Function36dc90, Function5339b0, Function76f150: GUESS(low); callees read from the listing
+// TESObjectREFR: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// Function747490: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -37,9 +39,3 @@ void*       Function36dc90();
 std::uint32_t Function5339b0(void* manager, std::uint32_t value, Event747490* event);
 void*       Function76f150();
 void*       Function76cb10(void* object, Data747490* data);
-
-class TESObjectREFR
-{
-public:
-    void Function747490(void* second, std::uint32_t third);  // compared: 0x747490
-};

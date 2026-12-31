@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb0f810 hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier
 // CI hash: 0xb0f810 ??0hkbGetHandleOnBoneModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbGetHandleOnBoneModifier_b0f810.h"
 
 // Sets a new object to its starting values.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the header).
 // Code origin: written from the pinned listing of this one function; no upstream body adapted.
 // SPDX-License-Identifier: CC0-1.0
 // 0x617030 BGSSaveLoadGame::ClearChanges

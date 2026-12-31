@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1294f80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms with stand-ins for the parsed record; asking for the text by its size was better"
+      ],
+      "still_differs": "a range is copied in one move in the target; one register; about 30% of the instructions",
+      "suspected_cause": "form of the range object",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

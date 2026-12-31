@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc95760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several thousand source forms scored with a direct compile",
+        "vector steps as objects",
+        "two vector classes",
+        "the sign as a step"
+      ],
+      "still_differs": "a few instructions of the transpose stand in another order",
+      "suspected_cause": "the inverse rotation method",
+      "best_similarity": 95.57,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,33 +1,21 @@
 // Source exposure: mixed (community headers; permitted sibling source; the pinned image listing and its RTTI).
-// Code origin: original reconstruction from the pinned image listing, except NiPoint3::operator= (sibling shape, cited); names and prototypes as labelled below
+// Code origin: original reconstruction from the pinned image listing, with the shared NiPoint3 assignment; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::operator=, the same memberwise shape as the cited sibling body
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; former NiPoint3 assignment
 // PlayerCharacter: EXE_RTTI; the function sits in its vtable for the subobject at 0xC0, where NG places ActorState from runtime 1.6.629 on
 // PlayerCharacter::Unk_04: OBSERVED; the compared function sits in slot 04 of that vtable
-// IMovementState, Unk_01, Unk_02, Unk_03, Unk_04, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial vtable
-// TESObjectREFR, OBJ_REFR::angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); angle is data (0x40) plus 0x08, after objectReference
+// IMovementState, Unk_01, Unk_02, Unk_03, Unk_04: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial vtable
+// TESObjectREFR, TESObjectREFR::angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); angle is data (0x40) plus 0x08, after objectReference
 // TESObjectREFR::unk08, TESObjectREFR::unk54: GUESS(low)
-// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); credit for the former assignment. The current body comes from gamebryo/nimain/NiPoint3_2dfa60.h.
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class IMovementState
 {

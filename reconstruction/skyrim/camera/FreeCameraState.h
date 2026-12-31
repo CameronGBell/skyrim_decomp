@@ -5,7 +5,7 @@
 // Fields and helper types: STANDIN GUESS(low)
 #pragma once
 #include <cstdint>
-struct NiPoint3 { float x, y, z; };
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 class FreeCameraState
 {
 public:

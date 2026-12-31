@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1086a70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one form with each compiler"
+      ],
+      "still_differs": "lanes are loaded through a helper, and one lane is spread before the comparison; about 60% of the instructions",
+      "suspected_cause": "a vector class with its own load helpers",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

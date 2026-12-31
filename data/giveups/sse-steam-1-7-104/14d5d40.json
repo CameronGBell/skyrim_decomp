@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14d5d40",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "fast floating point, the merged type tests"
+      ],
+      "still_differs": "how two inlined tests read the type again; 437 of 456 bytes, 16 instructions",
+      "suspected_cause": "the inline type tests",
+      "best_similarity": 46.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

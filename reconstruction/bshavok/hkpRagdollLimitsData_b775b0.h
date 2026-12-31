@@ -5,6 +5,7 @@
 // Atoms, atoms, twistLimit, coneLimit, planesLimit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
 // setConeLimitStabilization: CRASHLOGGER_PDB(59818@2026.10.24)
 // rotations, a_enable: GUESS(low)
+// SetInWorldSpace, SetInBodySpace, a_bodyA, a_bodyB, a_twistAxis, a_planeAxis, a_planeAxisA, a_planeAxisB, a_twistAxisA, a_twistAxisB: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,10 @@ public:
     hkpRagdollLimitsData();
     ~hkpRagdollLimitsData() override;
 
+    // The two axes of the limits, given in the world and turned into the space of each body.
+    void SetInWorldSpace(const hkTransform& a_bodyA, const hkTransform& a_bodyB, const hkVector4& a_twistAxis, const hkVector4& a_planeAxis);  // compared: 0xb776f0
+    // The same axes, given in the space of each body.
+    void SetInBodySpace(const hkVector4& a_planeAxisA, const hkVector4& a_planeAxisB, const hkVector4& a_twistAxisA, const hkVector4& a_twistAxisB);  // compared: 0xb778e0
     void setConeLimitStabilization(bool a_enable);  // callee at 0xb77b20
 
     Atoms atoms;  // 20

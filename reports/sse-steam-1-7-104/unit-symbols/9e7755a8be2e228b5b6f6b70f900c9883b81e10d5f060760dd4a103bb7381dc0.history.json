@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e7755a8be2e228b5b6f6b70f900c9883b81e10d5f060760dd4a103bb7381dc0.json",
+  "versions": [
+    {
+      "sha256": "9e7755a8be2e228b5b6f6b70f900c9883b81e10d5f060760dd4a103bb7381dc0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function448540@BGSAIWorldLocationRefRadius@@QEBA_NXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_markerBase31df270@@3PEAVTESBoundObject@@EA",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

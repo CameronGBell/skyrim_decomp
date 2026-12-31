@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x439ea0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms of the loop of 17 entries; more labels in front of the default did not give the table"
+      ],
+      "still_differs": "a jump table where the draft has a chain of comparisons; about 69% of the instructions",
+      "suspected_cause": "the case labels are not known",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

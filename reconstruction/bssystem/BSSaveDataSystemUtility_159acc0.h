@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSSaveDataSystemUtility, BSSaveDataSystemUtility::Entry: EXE_RTTI
 // BSSaveDataSystemUtility::Entry::Entry, BSSaveDataSystemUtility::Entry::~Entry, Buffer, Buffer::data, Buffer::length, Buffer::Buffer, unk008, unk110, unk160, unk168, unk170, unk178, unk17C, unk180, unk184, unk188, unk18A, unk190, unk198: GUESS(low)
+// isModded: CRASHLOGGER_PDB(59818@2026.10.24); the name that CharacterKey has in BGSSaveLoadManager.h; that this byte holds the same is a guess
 // Owner: the constructor installs the BSSaveDataSystemUtility::Entry vtable (run-time type information).
 #pragma once
 
@@ -42,7 +43,8 @@ public:
         std::uint32_t unk17C;       // 17C
         std::uint32_t unk180;       // 180
         std::uint32_t unk184;       // 184
-        std::uint16_t unk188;       // 188
+        std::uint8_t unk188;        // 188
+        std::uint8_t isModded;      // 189; guess: goes into the word that CharacterKey of BGSSaveLoadManager.h calls so
         std::uint8_t unk18A;        // 18A
         std::uint64_t unk190;       // 190
         std::uint32_t unk198;       // 198

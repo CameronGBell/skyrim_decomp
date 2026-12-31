@@ -2,31 +2,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing, CrashLogger PDB names and community declarations
 // BSFadeNode, NiNode, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiMatrix3, NiTransform, NiUpdateData, x, y, z, entry, rotate, translate, scale, time, flags, UpdateTransformAndBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MoveWithOffset, OffsetMoveData, offset, targetTransform, destination, node, offsetX, offsetY, offsetZ, update, px, py, pz, source, Function1534830: GUESS(low)
+// NiTransform, NiUpdateData, rotate, translate, scale, time, flags, UpdateTransformAndBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// MoveWithOffset, OffsetMoveData, offset, targetTransform, destination, node, offsetX, offsetY, offsetZ, update, Function1534830: GUESS(low)
 // Slot01 to Slot30: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiMatrix3_ede280.h"
+#include "NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3() = default;
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    NiPoint3(const NiPoint3& source) : x(source.x), y(source.y), z(source.z) {}
-
-    float x;
-    float y;
-    float z;
-
-};
 static_assert(0xC == sizeof(NiPoint3), "point size");
 
-struct NiMatrix3
-{
-    float entry[3][3];
-};
 static_assert(0x24 == sizeof(NiMatrix3), "matrix size");
 
 struct NiTransform

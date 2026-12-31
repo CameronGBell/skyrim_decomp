@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x22b060 TESObjectREFR::InitInventoryIfRequired
+// CI hash: 0x22b060 ?InitInventoryIfRequired@TESObjectREFR@@QEAA_N_N@Z
 // Adapted bodies: none.
 #include "TESObjectREFR_22b060.h"
 

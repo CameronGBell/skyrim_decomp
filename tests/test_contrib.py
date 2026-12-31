@@ -36,7 +36,11 @@ MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['f
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or ''))
 
 
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
+
 class FakeGitHub:
+    one_short_try = contextlib.nullcontext
+
     def __init__(self, items=None, me='me', offline=False, can_create=True, after_create=None):
         self.items, self.me, self.offline, self.can_create = items or {}, me, offline, can_create
         self.repo, self.created, self.comments, self.closed = contrib.UPSTREAM, [], [], []
@@ -104,7 +108,89 @@ class Base(unittest.TestCase):
         return contrib.Ctx(**kw)
 
 
+class PdbWarningTests(Base):
+    def warnings(self, source, **fields):
+        unit = 'Widget.cpp'
+        (self.tmp / unit).write_text(source, encoding='utf-8')
+        fn = dict(rva='0x1000', size=32, **fields)
+        task = dict(compiled=unit, functions=[fn])
+        facts = {'crashlogger': {'name': 'Widget::Poke', 'prototype': 'bool (Widget*, int)', 'size': 32}}
+        with unittest.mock.patch('pdb_facts.committed_facts', return_value=facts):
+            return contrib.pdb_warnings(self.ctx(), task, self.tmp)
+
+    def test_compare_uses_the_draft_name_for_both_symbol_forms(self):
+        source = '// 0x1000 Widget::Poke(int)\nbool Widget::Poke(int x) { return x > 0; }'
+        for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(self.warnings(source, symbol=symbol, community_name='Widget::OldName'), [])
+
+    def test_compare_reports_a_real_rename_even_when_the_task_name_matches(self):
+        source = '// 0x1000 Widget::Probe\nbool Widget::Probe(int x) { return x > 0; }'
+        self.assertEqual(self.warnings(source, name='Widget::Poke'),
+                         ['0x1000: name Widget::Probe differs from the CrashLogger PDB name Widget::Poke'])
+
+    def test_compare_checks_the_signature_with_only_a_community_name(self):
+        source = 'bool Widget::Poke(int x, float y) { return x > y; }'
+        self.assertEqual(self.warnings(source, community_name='Widget::Poke', symbol='unbound:Widget::Poke'),
+                         ['0x1000: Widget::Poke takes 2 parameters; the CrashLogger PDB prototype has 1'])
+
+    def test_symbol_only_task_falls_back_to_a_readable_name(self):
+        with unittest.mock.patch('bind.header_declarations', side_effect=OSError):
+            for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+                with self.subTest(symbol=symbol):
+                    self.assertEqual(self.warnings('', symbol=symbol), [])
+
+
 class LocalDirectoryTests(Base):
+    def test_config_update_locks_before_reading_shared_settings(self):
+        import flow_state
+
+        ctx = self.ctx()
+        contrib.save_config(ctx, msvc='synthetic compiler')
+        read = contrib.load_config
+
+        def read_under_lock(context):
+            self.assertIsNotNone(flow_state.inherited_lock())
+            return read(context)
+
+        write = flow_state.atomic_write
+
+        def write_under_lock(path, blob):
+            self.assertIsNotNone(flow_state.inherited_lock())
+            write(path, blob)
+
+        with unittest.mock.patch.object(contrib, 'load_config', side_effect=read_under_lock), \
+                unittest.mock.patch.object(flow_state, 'atomic_write', side_effect=write_under_lock):
+            contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(read(ctx), {'msvc': 'synthetic compiler', 'profile': 'cheap'})
+
+    def test_interrupted_config_replace_preserves_previous_settings(self):
+        ctx = self.ctx()
+        before = contrib.save_config(ctx, msvc='synthetic compiler')
+        with unittest.mock.patch.object(os, 'replace', side_effect=OSError('write interrupted')):
+            with self.assertRaisesRegex(OSError, 'write interrupted'):
+                contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(contrib.load_config(ctx), before)
+
+    def test_config_read_and_replace_retry_a_busy_file(self):
+        ctx = self.ctx()
+        contrib.save_config(ctx, msvc='synthetic compiler')
+
+        def busy_twice(real):
+            refusals = [PermissionError('busy'), PermissionError('busy')]
+
+            def call(*args, **kwargs):
+                if refusals:
+                    raise refusals.pop()
+                return real(*args, **kwargs)
+            return call
+
+        with unittest.mock.patch.object(Path, 'read_text', autospec=True,
+                                        side_effect=busy_twice(Path.read_text)), \
+                unittest.mock.patch.object(os, 'replace', side_effect=busy_twice(os.replace)):
+            contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(contrib.load_config(ctx), {'msvc': 'synthetic compiler', 'profile': 'cheap'})
+
     def test_default_and_shared_worktree_storage(self):
         shared = (self.tmp / 'shared').resolve()
         shared.mkdir()
@@ -423,6 +509,9 @@ class ClaimTests(Base):
 
     def test_old_open_pull_request_is_not_lapsed(self):
         pr = dict(item('someone', 72, 7), pull_request=True)
+        for owner in ('me', 'other'):
+            idle = dict(pr, author=owner, assignees=[owner], draft=True, updated_at='2020-01-01T00:00:00Z')
+            self.assertEqual(contrib.claim_state([idle], 'me'), ([], [], []))
         mine, fresh, stale = contrib.claim_state([pr], 'me')
         self.assertEqual((mine, fresh, stale), ([], [pr], []))
 
@@ -896,6 +985,28 @@ class CompareTests(Base):
             with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [dict(row, status=status)]}):
                 self.assertEqual(contrib.uncompared_claims(self.repo, task), want)
 
+    def test_compare_warns_about_a_function_marker_below_the_leading_block(self):
+        task = json.loads((self.private / 'tasks/contrib-synthetic/task.json').read_text())
+        unit = self.repo / task['compiled']
+        rva = task['functions'][0]['rva']
+        marker = f'// {rva} Synthetic::Lookup\n'
+        source = unit.read_text() + marker + '// 0x7f0010 Synthetic::Other\n'
+        unit.write_text(source)
+        code, data, _ = contrib.run_compare(self.ctx_)
+        self.assertEqual(code, contrib.OK, data)
+        notices = [line for line in self.ctx_.log if 'outside the leading comment block' in line]
+        self.assertEqual(len(notices), 1)
+        self.assertIn(rva, notices[0])
+        self.assertNotIn('0x7f0010', notices[0])
+        self.assertEqual(unit.read_text(), source)
+
+        for declaration in (marker, f'// compared at RVA {rva}\n'):
+            with self.subTest(declaration=declaration):
+                unit.with_suffix('.h').write_text(declaration + '#pragma once\n')
+                self.ctx_.log.clear()
+                contrib.run_compare(self.ctx_)
+                self.assertFalse(any('outside the leading comment block' in line for line in self.ctx_.log))
+
     def test_exception_table_numbers_are_shown_on_the_screen_only(self):
         real = contrib.compare_function
 
@@ -928,6 +1039,37 @@ class CompareTests(Base):
             self.assertEqual(data['functions'][0]['attempts'], 1)
         self.assertEqual(data['run'], 2)
 
+    def test_compare_explains_changed_code_with_an_unchanged_function_body(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        unit = self.repo / 'reconstruction/forms/Synthetic.cpp'
+        unit.write_text('#include "Synthetic.h"\nint SyntheticSum() { return helper(); }\n')
+        obj = self.tmp / 'candidate.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(obj)
+        for value, as_json, explain in ((2, True, False), (3, True, True), (4, False, True),
+                                        (4, True, False), (1, True, False)):
+            with self.subTest(value=value, as_json=as_json):
+                unit.with_suffix('.h').write_text(f'inline int helper() {{ return {value}; }}\n')
+                candidate = bytearray(sp.CODE)
+                candidate[0x17] = value  # the synthetic increment, originally 1
+                obj.write_bytes(sp.coff_object(code=bytes(candidate)))
+                self.ctx_.as_json = as_json
+                self.ctx_.log.clear()
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    code = contrib.main(['compare', '--no-retry'], ctx=self.ctx_)
+                self.assertEqual(code, contrib.OK if value == 1 else contrib.FAILED)
+                if as_json:
+                    result = json.loads(output.getvalue())
+                    self.assertEqual(result['functions'][0]['attempts'], 1)
+                    self.assertEqual(result['progress'][rva]['no_improvement'], 0)
+                    messages = result['messages']
+                else:
+                    messages = output.getvalue().splitlines()
+                notes = [line for line in messages if 'No attempt counted' in line]
+                self.assertEqual(len(notes), int(explain))
+                if explain:
+                    self.assertIn(rva, notes[0])
+                    self.assertIn('function body', notes[0])
+                    self.assertIn('helper', notes[0])
 
     def test_a_model_without_a_give_up_record_is_refused(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])
@@ -1244,6 +1386,27 @@ class TaskRoutingTests(Base):
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual((task['compiled'], [f['rva'] for f in task['functions']]), (self.large, ['0x33']))
 
+    def test_start_reports_only_the_extra_functions_retained_from_an_earlier_task(self):
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        functions = [{'id': f'toy-{rva}', 'build_id': 'toy', 'rva': rva, 'size': 1,
+                      'name': name, 'status': 'mapped'}
+                     for rva, name in [(0x22, 'Owner::Large'), (0x33, 'Owner::Other')]]
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': functions}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})):
+            for rva in ('0x22', '0x22', '0x33'):
+                args = contrib.parser().parse_args(['start', rva, '--unit', self.large, '--compare-only'])
+                _, result, _ = contrib.start(self.ctx_, args)
+        notices = [line for line in self.ctx_.log if 'retained from an earlier start' in line]
+        self.assertEqual(len(notices), 1)
+        self.assertIn('0x22', notices[0])
+        self.assertNotIn('0x33', notices[0])
+        task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
+        self.assertEqual([f['rva'] for f in task['functions']], ['0x22', '0x33'])
+
     def test_start_compare_only_refuses_a_unit_that_is_not_written(self):
         fn = {'id': 'toy-new', 'build_id': 'toy', 'rva': 0x44, 'size': 1, 'name': 'Widget::Spin', 'status': 'mapped'}
         args = contrib.parser().parse_args(['start', '0x44', '--no-branch', '--compare-only', '--area', 'skyrim/ai'])
@@ -1495,6 +1658,46 @@ class SubmitTests(Base):
     def state(self):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
+
+    def test_an_open_own_pull_request_is_updated_after_its_claim_closed(self):
+        self.assertEqual(self.submit()[0], 0)
+        body = (self.tdir / 'pr-body.md').read_text()
+        self.assertIn('Claim: #7', body)
+        now = datetime.now(timezone.utc)
+        claim = {'number': 7, 'title': 'claim: x', 'state': 'closed', 'user': {'login': 'me'}, 'assignees': [],
+                 'body': f'```text\nskyrim-claim-v1 {TARGET["build_id"]}\n0x{self.RVA:x}\n```',
+                 'created_at': (now - timedelta(hours=40)).isoformat(),
+                 'closed_at': (now - timedelta(hours=16)).isoformat()}
+        pr = {'number': 3, 'state': 'open', 'title': 't', 'body': body, 'user': {'login': 'me'},
+              'created_at': (now - timedelta(hours=30)).isoformat(),
+              'head': {'ref': 'contrib/synthetic', 'sha': 'a' * 40,
+                       'repo': {'full_name': 'contributor/skyrim-research'}},
+              'base': {'ref': 'main', 'repo': {'full_name': contrib.UPSTREAM}}}
+
+        class Gh(FakeGitHub):
+            def api(self, path):
+                if '/pulls?' in path:
+                    return [pr]
+                if path == 'user':
+                    return {'login': 'me'}
+                return claim if path.endswith('/issues/7') else super().api(path)
+
+        self.fake = lambda gh=None: gh
+        code, out = self.submit(Gh())
+        self.assertEqual((code, out['blockers']), (0, []), out)
+        self.assertIn('Claim: #7', (self.tdir / 'pr-body.md').read_text())
+        pr['body'] = 'no claim line'
+        self.assertNotEqual(self.submit(Gh())[0], 0)
+
+    def test_the_preview_runs_the_edited_header_check(self):
+        # #7455: preflight refused this header, submit did not, and the bot held the pull request.
+        cpp = self.repo / self.unit[1]
+        lines = [line for line in cpp.read_text().splitlines() if 'Source exposure:' not in line]
+        cpp.write_text('\n'.join(['// Source exposure: mixed (community headers; the pinned image listing).',
+                                  '// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/Example.cpp:1 (resemblance)',
+                                  *lines]) + '\n')
+        _code, out = self.submit()
+        self.assertTrue(any('Source exposure omits the sibling' in line for line in out['blockers']), out['blockers'])
 
     def test_a_hand_written_virtual_table_blocks(self):
         with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:
@@ -1824,6 +2027,61 @@ class FollowUpTests(Base):
         with unittest.mock.patch.object(contrib.os.path, 'samefile', return_value=False):
             self.assertEqual(contrib.fold_case_includes([exact], root, ['reconstruction/forms/X.h'], []), [exact])
         self.assertFalse(contrib.same_file(exact, other / 'X.h'))
+
+    def test_case_folded_include_on_linux_accepts_nonexistent_lower_case_closure_path(self):
+        root = self.tmp / 'Projects' / 'repo'
+        (root / 'reconstruction/forms').mkdir(parents=True)
+        (root / 'reconstruction/forms/X.h').write_text('// closure file\n')
+        lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/X.h')
+        if os.path.lexists(lowered):
+            self.skipTest('case-insensitive file system: lowered path exists')
+        repo_files = []
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            rest = contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], repo_files)
+        self.assertEqual(rest, [])
+        self.assertEqual(repo_files, ['reconstruction/forms/X.h'])
+        # Still rejected on darwin when samefile fails, and when the closure file itself is missing.
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'darwin'):
+            self.assertEqual(contrib.fold_case_includes([lowered], root, ['reconstruction/forms/X.h'], []), [lowered])
+        missing_lowered = str(self.tmp / 'projects' / 'repo' / 'reconstruction/forms/Missing.h')
+        with unittest.mock.patch.object(contrib.sys, 'platform', 'linux'):
+            self.assertEqual(
+                contrib.fold_case_includes([missing_lowered], root, ['reconstruction/forms/Missing.h'], []),
+                [missing_lowered],
+            )
+
+    def test_compile_unit_folds_a_lower_cased_closure_include_on_linux(self):
+        root = (self.tmp / 'Unit-Repo').resolve()
+        (root / 'reconstruction/forms').mkdir(parents=True)
+        (root / 'reconstruction/forms/Unit.cpp').write_text('#include "Head.h"\n')
+        (root / 'reconstruction/forms/Head.h').write_text('#pragma once\n')
+        (root / 'recipe.json').write_text(json.dumps({'flags': ['/O2']}))
+        ctx = contrib.Ctx(repo=root, platform='linux', env={}, interactive=False)
+
+        def compile_with(name):
+            printed = (root / 'reconstruction/forms').as_posix().lower() + '/' + name
+
+            def run(command, **_options):
+                Path(next(word[3:] for word in command if word.startswith('/Fo'))).write_bytes(b'object')
+                return subprocess.CompletedProcess(command, 0, f'Note: including file: {printed}\n', '')
+            with unittest.mock.patch.object(ctx, 'run', run):
+                return contrib.compile_unit(ctx, root, 'reconstruction/forms/Unit.cpp', 'recipe.json', root / 'out',
+                                            dict(status='override', command=['cl']))
+        self.assertIn('reconstruction/forms/Head.h', compile_with('head.h')['closure'])
+        with self.assertRaisesRegex(contrib.Stop, 'outside the repository'):
+            compile_with('other.h')
+
+    def test_redaction_ignores_case_and_wine_backslashes_on_linux(self):
+        repo = self.tmp / 'Some-Repo'
+        lowered = repo.as_posix().lower() + '/reconstruction/x.h'
+        for text in (lowered, 'z:' + lowered.replace('/', '\\')):
+            ctx = contrib.Ctx(repo=repo, platform='linux', env={}, interactive=False)
+            ctx.redact = True
+            scrubbed = ctx.scrub(f'opened {text}')
+            self.assertIn('<repo>', scrubbed)
+            self.assertNotIn('some-repo', scrubbed.lower())
+        # A path outside every private one is left alone.
+        self.assertEqual(ctx.scrub('opened /opt/msvc/include/x.h'), 'opened /opt/msvc/include/x.h')
 
     def test_manifest_hash_mismatch_stops_before_any_licence_or_download(self):
         pins = contrib.recipe_constants(ROOT)
@@ -2190,6 +2448,24 @@ class FollowUpTests(Base):
         code, data, _ = contrib.cmd_release(self.ctx(github=gh), contrib.parser().parse_args(['release', f'0x{MAPPED:x}']))
         self.assertEqual(gh.closed, [3])
         self.assertNotIn(f'0x{MAPPED:x}', contrib.local_claims(self.ctx()))
+
+    def test_release_checks_live_claims_when_the_cache_predates_creation(self):
+        gh = FakeGitHub(after_create={MAPPED: [item('me', 0, 99)]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        _, data, _ = contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [99])
+        self.assertEqual(data['closed'], ['https://github.com/x/y/issues/99'])
+
+    def test_release_leaves_a_single_claim_that_has_since_become_a_batch_open(self):
+        old = item('me', 0, 99)
+        batch = dict(old, entries=[(MAPPED, MAPPED + 2)])
+        gh = FakeGitHub({MAPPED: [old]}, after_create={MAPPED: [batch]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [])
+        self.assertTrue(any('claim --trim 99' in line for line in ctx.log))
 
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))

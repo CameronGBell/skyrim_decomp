@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x108afc0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "12 forms: separate locals, an array, a struct, a loop, by-value helpers"
+      ],
+      "still_differs": "the original keeps one stack slot for each read value; every form here shares one",
+      "suspected_cause": "a read helper whose local is not shared between its inlined copies",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -12,11 +12,11 @@
 // Passes the call on to the third function in the row for this kind of job.
 std::int32_t JobHandlerQueue::Functionbf9f90(JobHandlerQueue* a_queue, hkJobQueue__DynamicData* a_data, JobHeader* a_job, void* a_out)
 {
-    return a_queue->handlers[a_job->jobType].unk10(a_queue, a_data, a_job, a_out);
+    return a_queue->handlers[a_job->jobType.Get()].unk10(a_queue, a_data, a_job, a_out);
 }
 
 // Passes the call on to the fourth function in the row for this kind of job.
 std::int32_t JobHandlerQueue::Functionbf9fb0(JobHandlerQueue* a_queue, hkJobQueue__DynamicData* a_data, JobHeader* a_job, void* a_out)
 {
-    return a_queue->handlers[a_job->jobType].unk18(a_queue, a_data, a_job, a_out);
+    return a_queue->handlers[a_job->jobType.Get()].unk18(a_queue, a_data, a_job, a_out);
 }

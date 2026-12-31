@@ -1,30 +1,27 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe095a0 GFxStaticTextCharacter::GetSubString
 // Adapted bodies: none
 #include "GFxStaticTextCharacter.h"
 
-// Copies decoded characters from [start, end) into out, optionally preserving newlines.
-GFxStaticTextString* GFxStaticTextCharacter::GetSubString(
-    GFxStaticTextString* out,
-    std::size_t start,
-    std::size_t end,
-    bool includeNewlines)
+// Returns the first (end - start) characters of the text. Line ends are not counted and are copied only on request.
+// BUG: the original never skips to start: it uses it only to count, so the result always begins at the first character.
+GString GFxStaticTextCharacter::GetSubString(std::size_t start, std::size_t end, bool includeNewlines) const
 {
-    GFxStaticTextStringInit(out);
-    const GFxStaticTextData* textData = reinterpret_cast<const GFxStaticTextData*>(unk18 & ~std::uintptr_t(3));
-    const std::uint8_t* cursor = textData->data;
+    GString result;
+    const char* cursor = GetText();
     while (start < end) {
         const std::uint32_t ch = GFxStaticTextDecodeUtf8(&cursor);
         if (ch == 0) {
             break;
         }
         if (ch != '\n') {
-            GFxStaticTextStringAppend(out, ch);
+            GFxStaticTextStringAppend(&result, ch);
             ++start;
         } else if (includeNewlines) {
-            GFxStaticTextStringAppend(out, '\n');
+            GFxStaticTextStringAppend(&result, '\n');
         }
     }
-    return out;
+    return result;
 }

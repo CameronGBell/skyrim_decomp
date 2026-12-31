@@ -9,6 +9,8 @@
 // PlayerSkills::Function78dc60, PlayerSkills::Function78e250, a_experience, a_nextExperience, PlayerCharacter::GetSkills, PlayerCharacter::unk000: GUESS(low)
 // g_calendar21a05d0, g_player3230778, g_string1981970: GUESS(low)
 // IMenu, FxResponseArgs, GFxValue, Function117a9d0: from skyrim/interface/IMenu.h, skyrim/interface/FxDelegateArgs_988710.h and skyrim/interface/GFxValue_9187f0.h, labelled there
+// TweenMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TweenMenu::OpenHighlightedMenu, TweenMenu::HighlightMenu, TweenMenu::StartCloseMenu, TweenMenu::CloseMenu, TweenMenu::OpenAnimFinished: GUESS(low); named after the text each callback is registered under
 #pragma once
 
 #include <cstddef>
@@ -64,7 +66,14 @@ constexpr std::uint32_t kTextSize = 0x200;
 class TweenMenu : public IMenu
 {
 public:
+    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x988290
     void Function988710();  // compared: 0x988710
+
+    static void OpenHighlightedMenu(const FxDelegateArgs& a_params);  // callee at 0x988440
+    static void HighlightMenu(const FxDelegateArgs& a_params);  // callee at 0x988460
+    static void StartCloseMenu(const FxDelegateArgs& a_params);  // callee at 0x988480
+    static void CloseMenu(const FxDelegateArgs& a_params);  // callee at 0x9884a0
+    static void OpenAnimFinished(const FxDelegateArgs& a_params);  // callee at 0x9884d0
 
     std::uint8_t unk030[0x20];  // 30
 };

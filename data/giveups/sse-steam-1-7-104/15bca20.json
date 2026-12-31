@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15bca20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with an array of strings"
+      ],
+      "still_differs": "the target keeps a null test that the draft's compiler folds away, and the frame differs; about 42% of the instructions",
+      "suspected_cause": "the comparison helper",
+      "best_similarity": 58.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

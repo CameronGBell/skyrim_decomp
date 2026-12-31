@@ -9,7 +9,7 @@
 // the name member and returns true; otherwise it returns false.
 bool NiTextKeyMatch::IsKeyMatch(const BSFixedString& a_key)
 {
-    if (a_key.entry == keyEntry) {
+    if (a_key.value == keyEntry) {
         name10.Copy(a_key);
         return true;
     }

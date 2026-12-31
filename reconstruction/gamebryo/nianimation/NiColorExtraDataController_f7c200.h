@@ -12,16 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class MemoryManager
-{
-public:
-    void* Allocate(std::uint32_t byteCount, std::int32_t alignment, bool alignmentRequired);
-};
-// The engine memory manager and its once-init state; each unit declares only the members it uses.
-extern MemoryManager g_memoryManager369a810;
-extern std::uint32_t g_memoryManagerState369ac98;
-void InitNiMemoryManager(MemoryManager* manager, std::uint32_t* state);
+#include "NiRefObject_f103c0.h"
 
 struct NiColorA
 {
@@ -31,24 +22,6 @@ struct NiColorA
     float alpha;
 };
 static_assert(0x10 == sizeof(NiColorA), "four float channels");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    // Gamebryo objects come from the engine's heap rather than the C runtime's.
-    static void* operator new(std::size_t byteCount)
-    {
-        if (g_memoryManagerState369ac98 != 2) {
-            InitNiMemoryManager(&g_memoryManager369a810, &g_memoryManagerState369ac98);
-        }
-        return g_memoryManager369a810.Allocate(static_cast<std::uint32_t>(byteCount), 0, false);
-    }
-
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
 
 class NiExtraData : public NiRefObject
 {

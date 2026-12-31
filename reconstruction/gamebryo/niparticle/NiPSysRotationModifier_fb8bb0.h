@@ -2,23 +2,14 @@
 // Code origin: original reconstruction from the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysRotationModifier, NiPSysModifier: EXE_RTTI
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotationSpeed, rotationSpeedVar, rotationAngle, rotationAngleVar, axis, randomAxis, randomRotSpeedSign: GUESS(low); the offsets a sibling unit compares
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// An interned string; the constructor and destructor are out of line in the image.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // A three-float vector, read through a pointer and copied into the modifier.
 struct NiPoint3

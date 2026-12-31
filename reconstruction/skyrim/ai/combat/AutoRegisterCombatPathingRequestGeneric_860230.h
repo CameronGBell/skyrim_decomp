@@ -1,5 +1,6 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the managers follow BSTCreateFactoryManager in the merged unmapped/support/FreeFunction_46d710.h, the registrations follow AutoRegisterFactory in the merged skyrim/ai/combat/AutoRegisterCombatMagicCaster_84a8c0.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_b_o2.cpp:939 resembles AutoRegisterFactory::AutoRegisterFactory (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FactoryMap860230 and GetSingleton, after BSTCreateFactoryManager in the merged unmapped/support/FreeFunction_46d710.h; AutoRegisterFactory and Register, after the merged skyrim/ai/combat/AutoRegisterCombatMagicCaster_84a8c0.h
 // AutoRegisterCombatPathingRequestGeneric, AutoRegisterSmartPtrDerivedPathingType, AutoRegisterPathBuilderFactory, AutoRegisterCombatObject, AutoRegisterCreator, IPathBuilderFactoryBase, CombatPathingRequestBuilder, BSPathingRequest, CombatObject: EXE_RTTI

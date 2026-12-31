@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10aa110",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Explicit destruction, class-specific delete, template deallocation and an early return."
+      ],
+      "still_differs": "All aligned code bytes agree but the exception table is missing an empty state.",
+      "suspected_cause": "A cleanup scope or destructor boundary may be different.",
+      "best_similarity": 100.0,
+      "similarity_basis": "178 of 178 aligned bytes, exception metadata differs",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the form of the merged function at 0x10ae640",
+        "a settings record that derives from the class with the called destructor, or holds it as a member"
+      ],
+      "still_differs": "the exception data has one more cleanup state, without an action, than the candidate",
+      "suspected_cause": "An inlined clean-up that the compiler removed after it had given it a state",
+      "best_similarity": 100.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

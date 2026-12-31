@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xae98b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms: index forms, order of declarations, forms of the resize; VS2017 was better than VS2015"
+      ],
+      "still_differs": "only registers of counters and offsets; about 55% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

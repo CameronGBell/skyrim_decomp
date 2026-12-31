@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7883624f74eda82ba827efdd1e751eb7ec220d22eaf7804ae067bc590a7a09a0.json",
+  "versions": [
+    {
+      "sha256": "7883624f74eda82ba827efdd1e751eb7ec220d22eaf7804ae067bc590a7a09a0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetApparelWorn9711f0@RaceSexMenu@@QEAAX_N@Z",
+        "?g_playerCharacter@@3PEAVPlayerCharacter@@EA",
+        "?g_actorEquipManager@@3PEAVActorEquipManager@@EA",
+        "?EquipObject@ActorEquipManager_9711f0@@QEAAXPEAVPlayerCharacter@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z",
+        "?CastPermanentMagic@PlayerCharacter@@QEAAX_N000@Z",
+        "?GetInventoryChanges@PlayerCharacter@@QEAAPEAVInventoryChangesOwner@@XZ",
+        "??_7ApparelUnequipper@@6B@",
+        "?VisitWornItems@InventoryChangesOwner@@QEAAXAEAVIItemChangeVisitor@InventoryChanges@@@Z",
+        "?DoReset3D@PlayerCharacter@@QEAAX_N@Z",
+        "??1ApparelUnequipper@@UEAA@XZ"
+      ]
+    }
+  ]
+}

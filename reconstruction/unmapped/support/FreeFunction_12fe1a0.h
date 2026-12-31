@@ -2,17 +2,29 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Data_12fe1a0, unknown, first, second, Reset_12fe1a0, Listener_12fe1a0, notify, State_12fe1a0, prefix, listener, ready, reserved, data, release, Detach_12fe1a0, state, Finish_12fe1a0, Function12fe1a0: GUESS(low)
+// Section_12fe1a0, handle: GUESS(low)
 #pragma once
 
 #include <intrin.h>
 
+struct Section_12fe1a0 {
+    void* unk00;
+    void* handle;
+    char unk10[0x2058];
+};
+static_assert(sizeof(Section_12fe1a0) == 0x2068, "section stride");
+
 struct Data_12fe1a0 {
     char unknown[0xb938];
-    char first[0x2068];
-    char second[1];
+    Section_12fe1a0 first;
+    Section_12fe1a0 second;
 };
 
-void Reset_12fe1a0(void*);
+void Reset_12fe1a0(Section_12fe1a0*);
+inline void Reset_12fe1a0(Section_12fe1a0& section)
+{
+    Reset_12fe1a0(&section);
+}
 
 struct Listener_12fe1a0 {
     virtual ~Listener_12fe1a0();

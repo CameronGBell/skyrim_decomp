@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x6a7740 Function6a7740
+// CI hash: 0x6a7740 ?Function6a7740@@YAIH@Z
 // Adapted bodies: none
 #include "FreeFunction_6a7740.h"
 

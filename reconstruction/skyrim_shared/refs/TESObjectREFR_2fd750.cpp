@@ -2,7 +2,7 @@
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// Function2fd750, Function2fe580, TESForm, BSHandleRefObject, BSTEventSink2fd750, IAnimationGraphManagerHolder, GraphManager2fd750, GraphPointer2fd750, EventSource2fd750, eventSource, a_graph: GUESS(low); provisional names and shapes
+// Function2fd750, Function2fe580, TESForm, BSTEventSink2fd750, IAnimationGraphManagerHolder, GraphManager2fd750, GraphPointer2fd750, EventSource2fd750, eventSource, a_graph: GUESS(low); provisional names and shapes
 // 0x2fd750 TESObjectREFR::Function2fd750
 #include "TESObjectREFR_2fd750.h"
 

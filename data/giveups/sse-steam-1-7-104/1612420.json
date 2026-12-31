@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1612420",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two forms of the page call"
+      ],
+      "still_differs": "the page number and the last flag of the page call are set here; the original leaves them unset",
+      "suspected_cause": "whole-program optimization: arguments that the callee never reads are left unset",
+      "best_similarity": 91.3,
+      "similarity_basis": "matching code bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

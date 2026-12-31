@@ -2,7 +2,8 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementParametersFixed, IMovementParameters: EXE_RTTI STANDIN; named by the type descriptors of the creator and of the class's virtual table, partial views that declare only the destructor slot
-// BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
 // speed10, speed14, speed18, speed1C, speed20, actorHandle: GUESS(low); named as in the merged unit of the class's getters
 // kUnsetSpeed, unk0C, a_size: GUESS(low)
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
@@ -14,15 +15,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
+#include "../../../bscore/BSTSmartPointer_73cb60.h"
 
-// The reference count of a shared object.
-struct BSIntrusiveRefCounted
-{
-    // Starts without holders.
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
-    std::uint32_t _refCount;  // 00
-};
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
 // The interface the movement system reads an actor's speeds through.

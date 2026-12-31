@@ -3,11 +3,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGeneratorChild: EXE_RTTI
 // generator, boneWeights, weight, worldFromModelWeight, unk48, a_other: GUESS(low)
+// Vfunc03, NodeVisitorb01840, a_visitor: GUESS(low); slot 03 of the table, which 0xb01840 calls for every child
+// hkbBindable: from bshavok/hkbNode.h, labelled there
+// hkRefPtr, hkbGenerator, hkbBoneWeightArray: from bshavok/hkRefPtr.h, bshavok/hkbGenerator.h and bshavok/hkbBoneWeightArray.h, labelled there
 #pragma once
 
 #include "hkbBoneWeightArray.h"
 #include "hkbGenerator.h"
 #include "hkRefPtr.h"
+
+class NodeVisitorb01840;
 
 // One of the generators that a blender generator mixes.
 class hkbBlenderGeneratorChild : public hkbBindable
@@ -15,6 +20,8 @@ class hkbBlenderGeneratorChild : public hkbBindable
 public:
     hkbBlenderGeneratorChild() : generator{ nullptr }, boneWeights{ nullptr }, weight(1.0f), worldFromModelWeight(1.0f) {}
     hkbBlenderGeneratorChild(const hkbBlenderGeneratorChild& a_other);
+
+    virtual void Vfunc03(NodeVisitorb01840* a_visitor);  // 03
 
     hkRefPtr<hkbGenerator>       generator;             // 30
     hkRefPtr<hkbBoneWeightArray> boneWeights;           // 38

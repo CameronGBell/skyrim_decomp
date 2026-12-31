@@ -1,12 +1,15 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the visitor is written from the pinned image listing; the table walk is taken from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT), the handle lookup from the included header.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEachImpl, the iterator and TESForm::HasRecordFlag from skyrim_shared/world/CellReferenceTable_2ceac0.h (pull request 4603 at b1d25081d4, same contributor, MIT), whose walk follows the merged header bsscript/SkyrimVM_9e5540.h; BGSSaveGameBuffer::SaveValue from the merged header skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h (MIT)
 // AliasReferenceTable, AliasReferenceTable::Entry, AliasReferenceTable::Entry::key, AliasReferenceTable::Entry::value, capacity, entries, current, end, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, result, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the counters and entries of the table that CommonLibSSE-NG calls TESQuest::refAliasMap: the only caller found passes the address 0x78 of a quest. Declared again because the merged skyrim_shared/quest/TESQuest_332260.h leaves the entries untyped
 // GetOccupied, BeginImpl, EndImpl, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map); as the merged header bsscript/SkyrimVM_9e5540.h names them
 // AliasReferenceTable::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the BSTScatterTable entry
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESBoundObject, TESObjectREFR, OBJ_REFR, ExtraDataList, BGSLocation, BGSLocationRefType, ObjectRefHandle, formFlags, formID, data, objectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, which has the save calls and the handle, declares forms and references without members, and skyrim_shared/world/CellReferenceTable_2cee30.h has its own NiPointer
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESBoundObject, TESObjectREFR, ExtraDataList, BGSLocation, BGSLocationRefType, ObjectRefHandle, formFlags, formID, data, objectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, which has the save calls and the handle, declares forms and references without members, and skyrim_shared/world/CellReferenceTable_2cee30.h has its own NiPointer
 // TESObjectREFR::GetLocationRefType: GUESS(low); as in the merged header skyrim_shared/refs/TESObjectREFRExtraPrefixLayout.h
 // TESForm::HasRecordFlag, a_bit, kTemporaryBit: GUESS(low); a flag test by bit number, and the number of the flag that CommonLibSSE-NG calls kTemporary
 // ExtraDataList::Function16a1f0: GUESS(low); the placeholder of the merged header skyrim_shared/refs/TESObjectREFR_2e7200.h
@@ -16,7 +19,7 @@
 // BGSSaveGameBuffer::SaveValue, a_form, a_flags, a_swapSize, a_value: GUESS(low)
 // a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefrPointer17ebe0: GUESS(low); a smart pointer filled through the lookup at 0x17ebe0
-// AliasReferenceSaver, buffer, a_aliasID, a_handle, reference, temporary, location, startLocation, refType, TESForm::unk08, TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk60, OBJ_REFR::unk08: GUESS(low) STANDIN; the visitor has no name in any source
+// AliasReferenceSaver, buffer, a_aliasID, a_handle, reference, temporary, location, startLocation, refType, TESForm::unk08, TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk60: GUESS(low) STANDIN; the visitor has no name in any source
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -24,6 +27,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -61,12 +65,6 @@ class ExtraDataList
 public:
     BGSLocation* Function16a1f0();  // callee at 0x16a1f0
     BGSLocation* Function16a340();  // callee at 0x16a340
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint64_t   unk08[3];         // 08
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

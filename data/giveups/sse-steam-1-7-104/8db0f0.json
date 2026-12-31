@@ -23,6 +23,38 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/8db0f0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 16 forms, fast floating point"
+      ],
+      "still_differs": "one float is not stored to the stack; about 4% of the instructions",
+      "suspected_cause": "a further local",
+      "best_similarity": 96.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared counted pointer, a grouped setup method, direct handle copy and a two-sided radius test."
+      ],
+      "still_differs": "122/159. Setup reloads the request and the radius test and reference release use different branches.",
+      "suspected_cause": "The ownership wrapper and the floating point comparison affect liveness and cleanup.",
+      "best_similarity": 76.73,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

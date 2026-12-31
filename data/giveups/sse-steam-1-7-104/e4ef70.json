@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms on 0xe4f520: declaration order, loop kinds, order of the last conditions"
+      ],
+      "still_differs": "the registers of this and of the length are swapped; about 22% of the instructions",
+      "suspected_cause": "form of the loop",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

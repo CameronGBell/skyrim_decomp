@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10f47a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three forms on the merged hull accessors; the vector of the callee used again as the widths"
+      ],
+      "still_differs": "the frame is larger by 0x20 bytes, and one vector register more is saved in the draft; about 59% of the instructions",
+      "suspected_cause": "how sorting and scaling are written",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

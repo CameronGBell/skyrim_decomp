@@ -253,14 +253,16 @@ def load_task(task_dir, repo=REPO):
             'max_attempts': max_attempts, 'record_notes': notes}
 
 
-def unit_manifest(task, repo=REPO):
+def unit_manifest(task, repo=REPO, *, materialize_evidence=True):
     """({copy path: local path}, closure) for everything a verifier host needs for this unit."""
     repo = Path(repo)
     try:
         closure = include_closure(repo, task['compiled'])
     except (ValueError, OSError) as exc:
         raise PipelineError(f'translation unit of {task["compiled"]}: {exc}') from None
-    sparse.source_evidence(repo, closure)
+    # Lint reads cited reports, but they never travel to the host. A cache lookup can stay read-only.
+    if materialize_evidence:
+        sparse.source_evidence(repo, closure)
     recipe = repo / task['recipe']
     if not recipe.is_file():
         raise PipelineError(f'recipe not found: {task["recipe"]}')

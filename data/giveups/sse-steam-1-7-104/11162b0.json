@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11162b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms: a temporary for the sphere, early return for four points, pointer or index loop"
+      ],
+      "still_differs": "three parameters stay in memory in the target; about 54% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

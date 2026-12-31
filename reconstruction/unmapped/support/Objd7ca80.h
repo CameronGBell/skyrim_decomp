@@ -1,31 +1,72 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations following thirdparty/scaleform/GFxResource.h, the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Objd7ca80, Objd7ca80::Functiond7ca80, Calleecfd1f0, Calleed077d0, Calleed07fb0, a_arg1, Objd7ca80::unk00, Objd7ca80::unk08, Objd7ca80::unk0C, Objd7ca80::unk10, DataAd7ca80, DataAd7ca80::unk00, DataAd7ca80::unk08, DataAd7ca80::unk0C, DataAd7ca80::unk10: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Objd7ca80, ResourceHandle_d7ca80: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor> and Scaleform::GFx::ResourceHandle there
+// GString, GString::copy, GFxResource, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// GFxResource::AddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged thirdparty/scaleform/GFxResource.h
+// first, second, type, resource, kPointer, HandleType, bits, a_other: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct DataAd7ca80
-{
-    std::uint64_t unk00;  // 00
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-    void* unk10;  // 10
-};
-
-void Calleecfd1f0();  // callee at 0xcfd1f0, declared only
-void Calleed077d0(void*);  // callee at 0xd077d0, declared only
-void Calleed07fb0(void*);  // callee at 0xd07fb0, declared only
-
-// A partial view of the class that owns the function.
-class Objd7ca80
+// A partial view of the merged GString: one tagged pointer.
+class GString
 {
 public:
-    Objd7ca80& Functiond7ca80(DataAd7ca80* a_arg1);
+    GString& operator=(const GString& a_other)
+    {
+        copy(a_other);
+        return *this;
+    }
 
-    std::uint64_t unk00;  // 00
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-    void* unk10;  // 10
+    void copy(const GString& a_other);  // callee at 0xcfd1f0
+
+    std::uintptr_t bits;  // 00
 };
+static_assert(sizeof(GString) == 0x8, "GString size");
+
+class GFxResource
+{
+public:
+    int  AddRef();   // callee at 0xd077d0
+    void Release();  // callee at 0xd07fb0
+};
+
+// A resource, or the number under which it is found later.
+class ResourceHandle_d7ca80
+{
+public:
+    enum HandleType : std::uint32_t
+    {
+        kPointer = 0
+    };
+
+    // Takes a use of the new resource before giving up the one held.
+    ResourceHandle_d7ca80& operator=(const ResourceHandle_d7ca80& a_other)
+    {
+        if (a_other.type == kPointer && a_other.resource) {
+            a_other.resource->AddRef();
+        }
+        if (type == kPointer && resource) {
+            resource->Release();
+        }
+        type = a_other.type;
+        resource = a_other.resource;
+        return *this;
+    }
+
+    HandleType   type;      // 00
+    GFxResource* resource;  // 08
+};
+static_assert(sizeof(ResourceHandle_d7ca80) == 0x10, "ResourceHandle_d7ca80 size");
+
+// One entry of a table from names to resources.
+struct Objd7ca80
+{
+    Objd7ca80& operator=(const Objd7ca80& a_other);  // compared: 0xd7ca80
+
+    GString               first;   // 00
+    ResourceHandle_d7ca80 second;  // 08
+};
+static_assert(offsetof(Objd7ca80, second) == 0x08, "second offset");

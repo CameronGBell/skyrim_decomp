@@ -36,7 +36,11 @@
 // CI hash: 0xeb8aa0 ?UnkEB8AA0@Archive@@QEAA_N_KAEBUBSHash@@PEBD@Z
 // 0xeb8b10 Archive::UnkEB8B10
 // CI hash: 0xeb8b10 ?UnkEB8B10@Archive@@QEAA_NAEBUBSHash@@0PEBD@Z
+// 0xeb59e0 FindFileEntryByType
+// CI hash: 0xeb59e0 ?FindFileEntryByType@@YAPEAUBSFileEntry@@HAEBUBSHash@@0PEBD@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_d_o2.cpp:551 resembles Archive::FindDirectory (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #include "Archive_eb4ba0.h"
+#include "Archive_e4980.h"
 
 // Returns the first listed archive whose file name equals a_archiveName, ignoring case, or null.
 Archive* ArchiveManager::GetArchive(const char* a_archiveName)
@@ -307,4 +311,25 @@ const char* Archive::UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash
         }
     }
     return nullptr;
+}
+
+// The open archive for a type: the one of the first list, else the one of the second.
+inline Archive* GetArchiveByType(std::int32_t a_type)
+{
+    Archive* archive = g_archivesByType33017f0[0][a_type];
+    if (!archive) {
+        archive = g_archivesByType33017f0[1][a_type];
+    }
+    return archive;
+}
+
+// Finds the entry of a file in the archive that is open for a type.
+BSFileEntry* FindFileEntryByType(std::int32_t a_type, const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path)
+{
+    BSFileEntry*             entry = nullptr;
+    const NiPointer<Archive> archive(GetArchiveByType(a_type));
+    if (archive) {
+        entry = archive->UnkEB8A00(a_dirHash, a_fileHash, a_path);
+    }
+    return entry;
 }

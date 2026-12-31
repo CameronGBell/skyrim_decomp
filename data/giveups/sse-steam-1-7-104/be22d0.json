@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe22d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft: filters names by a prefix and appends them to a list, with a stand-in list"
+      ],
+      "still_differs": "the exception frame and everything after the start; about 70% of the instructions",
+      "suspected_cause": "the list type is not known",
+      "best_similarity": 30.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

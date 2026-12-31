@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f93c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used typed coordinate selectors and computed both triangle projections before interpolation.",
+        "Sorted the first interval before testing the second for coplanarity and varied endpoint selection."
+      ],
+      "still_differs": "Second interval branches share an edge calculation, and both plane and interval calculations still differ.",
+      "suspected_cause": "How long endpoint values stay live appears to affect whether the compiler shares the two paths.",
+      "best_similarity": 34.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6.3-astra+claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

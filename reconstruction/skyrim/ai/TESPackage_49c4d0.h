@@ -9,7 +9,7 @@
 // PACKAGE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); packData at 0x20, packType at 0x4 inside it; the image reads packType as a signed byte where CommonLibSSE-NG stores it as an unsigned byte
 // PACKAGE_PROCEDURE_TYPE, kActivate, kAlarm, kFlee, kTrespass, kSpectator, kReactToDead, kDoNothing, kInGameDialogue, kSurface, kAvoidPlayer, kReactToDestroyedObject, kReactToGrenadeOrMine, kStealWarning, kPickPocketWarning, kMovementBlocked, kVampireFeed, kCannibal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the procedure type enumerators (RE/T/TESPackage.h)
-// TESPackage::unk2C: GUESS(low)
+// TESPackage::unk28: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -68,7 +68,7 @@ public:
     bool IsInterruptPackage() const;  // compared: 0x49c4d0
 
     PACKAGE_DATA packData;      // 20
-    std::uint8_t unk2C[0xB4];   // 2C
+    std::uint8_t unk28[0xB8];   // 28
 };
 static_assert(offsetof(TESPackage, packData) == 0x20, "TESPackage::packData offset");
 static_assert(offsetof(PACKAGE_DATA, packType) == 0x4, "PACKAGE_DATA::packType offset");

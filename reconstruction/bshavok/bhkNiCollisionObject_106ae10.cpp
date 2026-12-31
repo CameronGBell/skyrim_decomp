@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x106ae10 bhkNiCollisionObject::bhkNiCollisionObject
 // CI hash: 0x106ae10 ??0bhkNiCollisionObject@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "bhkNiCollisionObject_106ae10.h"
 
 // Builds the object from its arguments.

@@ -65,7 +65,7 @@ inline static float SquaredRGBA(const LDRColorA& x, const LDRColorA& y)
     return SquaredRGB(x, y) + SquaredAlpha(x, y);
 }
 
-// Unpacks the block into 16 colours.
+// Decodes this BC7 block into 16 floating-point RGBA colours written to pOut.
 void D3DX_BC7::Decode(HDRColorA* pOut) const
 {
     std::size_t uFirst = 0;

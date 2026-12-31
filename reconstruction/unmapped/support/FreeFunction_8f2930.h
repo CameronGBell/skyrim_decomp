@@ -8,5 +8,5 @@ extern const float g_zero20a19a8_8f2930;
 extern const float g_one20a19c0_8f2930;
 
 float Helper8f1b50_8f2930(void* a_self);
-void Helper8f1b70_8f2930(float a_value, float a_min, float a_max);
-void Function8f2930(void* a_self);  // compared: 0x8f2930
+float Helper8f1b70_8f2930(float a_value, float a_min, float a_max);
+float Function8f2930(void* a_self);  // compared: 0x8f2930

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12932f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the operator defined in the source file: 268 bytes",
+        "the operator defined in the class and written out by an instantiation of the call of the stored callback: equal bytes, but refused in review"
+      ],
+      "still_differs": "the image calls the destructor of the parameters out of line on one path",
+      "suspected_cause": "a lambda in the function that starts the download",
+      "best_similarity": 84.48,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

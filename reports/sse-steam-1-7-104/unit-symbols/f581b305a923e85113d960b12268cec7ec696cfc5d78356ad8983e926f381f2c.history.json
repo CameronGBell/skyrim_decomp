@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f581b305a923e85113d960b12268cec7ec696cfc5d78356ad8983e926f381f2c.json",
+  "versions": [
+    {
+      "sha256": "f581b305a923e85113d960b12268cec7ec696cfc5d78356ad8983e926f381f2c",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functiondd8890@@YAPEAUCharacter_dd8890@@PEAU1@AEBUPoint_dd8890@@AEBUTestParams_dd8890@@@Z",
+        "__security_cookie",
+        "?Has3D@Character_dd8890@@QEBA_N_N@Z",
+        "?GetPerspective3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z",
+        "?GetView3D@Character_dd8890@@QEBAPEBUMatrix3D_dd8890@@_N@Z",
+        "??0Matrix3D_dd8890@@QEAA@XZ",
+        "?GetWorldMatrix3D@Character_dd8890@@QEBAXPEAUMatrix3D_dd8890@@@Z",
+        "?GetWorldPoint@ScreenToWorld_dd8890@@QEAAXPEAUPoint_dd8890@@@Z",
+        "?TransformByInverse@Matrix2D_dd8890@@QEBAXPEAUPoint_dd8890@@AEBU2@@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

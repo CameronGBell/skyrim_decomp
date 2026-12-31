@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2b1a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "matches with a test for new names around the loop over them, which never matters; a loop in a helper does not match"
+      ],
+      "still_differs": "nothing with the outer test",
+      "suspected_cause": "guess: a message left out of the shipped build",
+      "best_similarity": 1.0,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the loop alone"
+      ],
+      "still_differs": "the target tests the counts before the loop as well, which can have no effect in the source",
+      "suspected_cause": "the array method of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

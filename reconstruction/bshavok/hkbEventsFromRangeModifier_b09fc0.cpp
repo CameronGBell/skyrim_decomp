@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb09fc0 hkbEventsFromRangeModifier::hkbEventsFromRangeModifier
 // CI hash: 0xb09fc0 ??0hkbEventsFromRangeModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbEventsFromRangeModifier_b09fc0.h"
 
 // Copies another object.

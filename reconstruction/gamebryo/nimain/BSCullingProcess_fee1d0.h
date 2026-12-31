@@ -2,24 +2,21 @@
 // Code origin: reconstructed from the contributor-owned image with adapted community spinlock helpers below.
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCullingProcess, AccumulateGeometry, FlushAlphaGroupQueue, BSShaderAccumulator, AccumulateObject, BSGraphics::GetThreadRenderContextLock, BSGeometry, NiAVObject, NiBound, alphaGroups, alphaGroupIndex: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCullingProcess, AccumulateGeometry, FlushAlphaGroupQueue, BSShaderAccumulator, AccumulateObject, BSGraphics::GetThreadRenderContextLock, BSGeometry, NiAVObject, alphaGroups, alphaGroupIndex: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, RenderContextGuard, lock, StartAlphaGroup, EndAlphaGroup, Unk_01, AlphaGroupChunk, AlphaGroupQueue, AlphaGroupArray, CollectedGeometryArray, collectedGeometry, Data, Iterator, Begin, End, GetBoundOwner, center, radius, worldBound, data, capacity, unk0C, size, unk14, items, next, chunk, cursor, head, tailNext, tail, freeChunks, writeCursor, readCursor, count, unrecovered000, unrecovered00000, unrecovered00140: GUESS(low) STANDIN
+// owningThread, lockCount, RenderContextGuard, lock, StartAlphaGroup, EndAlphaGroup, Unk_01, AlphaGroupChunk, AlphaGroupQueue, AlphaGroupArray, CollectedGeometryArray, collectedGeometry, Data, Iterator, Begin, End, GetBoundOwner, worldBound, data, capacity, unk0C, size, unk14, items, next, chunk, cursor, head, tailNext, tail, freeChunks, writeCursor, readCursor, count, unrecovered000, unrecovered00000, unrecovered00140: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiPoint3_331c458.h"
 
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 }
-
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject {
     std::uint8_t unrecovered000[0xE4];

@@ -1,7 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source through bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: adapted; the body and the flag helpers follow the merged unit skyrim_shared/actors/Actor_681420, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, AIProcess, TESPackage, TESCustomPackageData, TESObjectREFR, IPackageData, NiPoint3, x, y, z, ownerQuest, currentPackage, a_target, a_type, a_package, a_tempPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406ca460.cpp:61 resembles TESPackage::TestFlag (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Actor, AIProcess, TESPackage, TESCustomPackageData, TESObjectREFR, IPackageData, ownerQuest, currentPackage, a_target, a_type, a_package, a_tempPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // PutCreatedPackage, currentProcess, GetCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24); PutCreatedPackage as in the merged unit skyrim_shared/actors/Actor_67fc60.h
 // Actor::Function681560, AIProcess::Function6fe6b0, Function496a80, TESPackage::Function497810, TESPackage::Function498830, TESCustomPackageData::Function49f360, TESCustomPackageData::Function49f440, AIProcess::Function6f6690, flags20, subdata, unk00, unk08, unk24, unk54, unk60, unk78, unkD8, Slot01 to SlotDE, TestFlag, AssignFlag, kKeepAnEyeOnPackage, kKeepAnEyeOnProcedure, kFlagBit1, kFlagBit2, kFlagBit23, kPackageMemory: GUESS(low)
 // a_firstData, a_secondData, a_quest, a_first, a_second, a_firstSide, a_place, a_isACreatedPackage, a_bit, a_value, context, process, previousPackage, package: GUESS(low)
@@ -13,16 +15,9 @@
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class IPackageData;
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class TESObjectREFR
 {

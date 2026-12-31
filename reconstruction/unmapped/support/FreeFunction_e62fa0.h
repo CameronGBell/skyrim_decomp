@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Point_e62fa0, PointList_e62fa0, x, y, size, blocks, at, Functione62fa0: GUESS(low)
+// Point_e62fa0, PointList_e62fa0, x, y, size, blocks, at, Functione62fa0, PointBounds_e62ed0, points, unk28, minX, minY, maxX, maxY, Update: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,3 +27,17 @@ struct PointList_e62fa0
 };
 
 void Functione62fa0(const PointList_e62fa0& points, float& minX, float& minY, float& maxX, float& maxY);
+
+// A list of points and the box around them.
+struct PointBounds_e62ed0
+{
+    void Update();  // compared: 0xe62ed0
+
+    PointList_e62fa0 points;    // 00
+    std::uint64_t    unk28[6];  // 28
+    float            minX;      // 58
+    float            minY;      // 5C
+    float            maxX;      // 60
+    float            maxY;      // 64
+};
+static_assert(offsetof(PointBounds_e62ed0, minX) == 0x58, "PointBounds_e62ed0::minX offset");

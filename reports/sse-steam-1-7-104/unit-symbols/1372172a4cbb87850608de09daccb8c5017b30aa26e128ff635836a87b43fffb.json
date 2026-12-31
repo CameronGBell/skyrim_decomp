@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?QueueArmorForSlot@BipedAnim@@QEAAXIPEAVQueuedFile@@H@Z": {
+      "rva": 2210976,
+      "size": 163
+    },
+    "?g_modelLoader219e5e8@@3PEAVModelLoader@@EA": {
+      "rva": 35251688,
+      "size": null
+    },
+    "?QueueBipedArmor@ModelLoader@@QEAAXAEBV?$BSTSmartPointer@VBipedAnim@@@@AEAV?$NiPointer@VQueuedFile@@@@IPEAVQueuedFile@@H@Z": {
+      "rva": 1661312,
+      "size": null
+    },
+    "?Release@?$BSTSmartPointerIntrusiveRefCount@VBipedAnim@@@@SAXPEAVBipedAnim@@@Z": {
+      "rva": 2227440,
+      "size": null
+    },
+    "??1?$NiPointer@VQueuedFile@@@@QEAA@XZ": {
+      "rva": 1683280,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBipedAnim@@@@QEAA@XZ": {
+      "rva": 1682976,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueArmorForSlot@BipedAnim@@QEAAXIPEAVQueuedFile@@H@Z",
+        "rva": "0x21bca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelLoader219e5e8@@3PEAVModelLoader@@EA",
+        "rva": "0x219e5e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueBipedArmor@ModelLoader@@QEAAXAEBV?$BSTSmartPointer@VBipedAnim@@@@AEAV?$NiPointer@VQueuedFile@@@@IPEAVQueuedFile@@H@Z",
+        "rva": "0x195980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@?$BSTSmartPointerIntrusiveRefCount@VBipedAnim@@@@SAXPEAVBipedAnim@@@Z",
+        "rva": "0x21fcf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VQueuedFile@@@@QEAA@XZ",
+        "rva": "0x19af50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBipedAnim@@@@QEAA@XZ",
+        "rva": "0x19ae20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

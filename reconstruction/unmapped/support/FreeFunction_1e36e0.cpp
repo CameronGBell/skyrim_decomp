@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x1e36e0 Function1e36e0
+// CI hash: 0x1e36e0 ?Function1e36e0@@YAXPEAUForm_1e36e0@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1e36e0.h"
 

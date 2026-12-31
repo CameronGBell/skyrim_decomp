@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__real@42652ee0": {
+      "rva": 25315340,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function41fda0@@YAMPEAVActorValueOwner@@PEBVTESObjectWEAP@@MM_N222@Z": {
+      "rva": 4324768,
+      "size": 431
+    },
+    "?fGunSpreadSkillMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240152,
+      "size": null
+    },
+    "?fGunSpreadSkillBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240128,
+      "size": null
+    },
+    "?fGunSpreadCondMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240104,
+      "size": null
+    },
+    "?fGunSpreadCondBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240080,
+      "size": null
+    },
+    "?GetClampedActorValue@ActorValueOwner@@QEAAMW4ActorValue@@@Z": {
+      "rva": 4485504,
+      "size": null
+    },
+    "?fGunSpreadDriftMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240344,
+      "size": null
+    },
+    "?fGunSpreadArmMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240176,
+      "size": null
+    },
+    "?fGunSpreadHeadMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240272,
+      "size": null
+    },
+    "?fGunSpreadArmBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240200,
+      "size": null
+    },
+    "?fGunSpreadHeadBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240296,
+      "size": null
+    },
+    "?fGunSpreadDriftBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240320,
+      "size": null
+    },
+    "?fGunSpreadIronSightsMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240392,
+      "size": null
+    },
+    "?fGunSpreadIronSightsBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240368,
+      "size": null
+    },
+    "?fGunSpreadCrouchMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240440,
+      "size": null
+    },
+    "?g_player31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?fGunSpreadCrouchBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240416,
+      "size": null
+    },
+    "?fGunSpreadWalkMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240488,
+      "size": null
+    },
+    "?fGunSpreadWalkBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240464,
+      "size": null
+    },
+    "?fGunSpreadRunMult@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240536,
+      "size": null
+    },
+    "?fGunSpreadRunBase@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34240512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42652ee0",
+        "rva": "0x182480c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function41fda0@@YAMPEAVActorValueOwner@@PEBVTESObjectWEAP@@MM_N222@Z",
+        "rva": "0x41fda0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadSkillMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadSkillBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadCondMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7668",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadCondBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetClampedActorValue@ActorValueOwner@@QEAAMW4ActorValue@@@Z",
+        "rva": "0x447180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadDriftMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7758",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadArmMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a76b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadHeadMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadArmBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a76c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadHeadBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7728",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadDriftBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadIronSightsMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadIronSightsBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadCrouchMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a77b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadCrouchBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a77a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadWalkMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a77e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadWalkBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a77d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadRunMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGunSpreadRunBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a7800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

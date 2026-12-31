@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling decompilation f3_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction and declaration view.
 // Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
@@ -12,15 +12,15 @@
 // VMHandle, VMTypeID, BSScript::IObjectHandlePolicy and its virtual declarations, SkyrimScript::HandlePolicy, SkyrimVM::handlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleSet and its table, fields and helpers: GUESS(low)
 // SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(tesv-2013-map)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-enum : std::uint32_t { ScriptRegistryContext = 20 };
+#include "BSSpinLock_336600.h"
 
 class AutoMemContext
 {
@@ -41,35 +41,6 @@ private:
     }
 
     std::uint32_t previous;
-};
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() noexcept;
-
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t pauseCount) noexcept;
-
-    void Unlock() noexcept
-    {
-        // Load fence orders the lock state reads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Full fence publishes the released owner.
-                _mm_mfence();
-                // Atomic exchange releases the lock word.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // The atomic release updates the shared count.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
 };
 
 class ScopedSpinLock

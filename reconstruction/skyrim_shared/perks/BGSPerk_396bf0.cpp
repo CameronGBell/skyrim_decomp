@@ -9,7 +9,7 @@
 // BGSPerk: GUESS(low); declared without bodies, bound by RVA in bind-hints.json.; Callees of the compared member below
 // ConditionInitItem: GUESS(low); the condition head at +0x58 is initialised against this form, which is the
 // statement that opens this method in the sibling decompilation too; no body is copied from it.
-void        ConditionInitItem(void* a_condition, BGSPerk* a_owner);   // RVA 0x4a6940
+void        ConditionInitItem(TESCondition* a_condition, BGSPerk* a_owner);   // RVA 0x4a6940
 TESFile*    GetFile(const TESForm* a_form, std::int32_t a_index);     // RVA 0x1e5ae0
 void        AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);    // RVA 0x1e6d00
 TESForm*    LookupByID(std::uint32_t a_formID);                       // RVA 0x1e5860
@@ -30,6 +30,9 @@ public:
     virtual void SetParent(BGSPerk* a_parent);
 };
 
+// BGSProcedureTreeProcedure::Unk_02, BSPathingDoor_a00b2e51: CRASHLOGGER_PDB(59818@2026.10.24); conflicting name and parameter type at this RVA.
+// The condition, entry array and resolved perk occupy the three consecutive fields of
+// the community BGSPerk layout. The cast to BGSPerk also supports that interpretation.
 // TestBit: GUESS(low); tests one bit of a word by value.
 static inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 {
@@ -41,9 +44,8 @@ static inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 // entry that has one, then re-resolves the stored next-perk pointer into a form.
 void BGSPerk::InitItemImpl()
 {
-    auto* base = reinterpret_cast<std::uint8_t*>(this);
     if (!TestBit(formFlags, 3)) {
-        ConditionInitItem(base + 0x58, this);
+        ConditionInitItem(&perkConditions, this);
 
         if (perkEntries.size != 0) {
             // PerkEntryListLocals: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the iterator and its
@@ -65,7 +67,7 @@ void BGSPerk::InitItemImpl()
             }
         }
 
-        std::uint32_t formID = *reinterpret_cast<std::uint32_t*>(base + 0x78);  // RULE-EXCEPTION: R4, target computes address offset directly
+        std::uint32_t formID = nextPerkID;
         if (formID != 0) {
             AddCompileIndex(formID, GetFile(this, -1));
             nextPerk = dynamic_cast<BGSPerk*>(LookupByID(formID));

@@ -1,71 +1,30 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image, community declarations, New Vegas and Fallout 3 sibling helpers through gamebryo/nimain/NiPointer.h, CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, Actor, TESObjectREFR: EXE_RTTI
 // GetMountedBy: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, BSHandleRefObject, DecRefCount, DeleteThis, boolFlags, kIsAMount, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// boolFlags, kIsAMount, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess::Function6ea800, Actor::Function675520, Actor::Function6d3660, Actor::Function677370, TestBit: GUESS(low)
-// Slot00 to SlotA3, gap00, gap08, gap30, gap68, refCount, worldPosition, middleProcess, GetFacingAngle, ProcessData, TESObjectCELL, TESWorldSpace, NiPoint3: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Slot00 to SlotA3, gap00, gap08, gap30, gap68, worldPosition, middleProcess, GetFacingAngle, ProcessData, TESObjectCELL, TESWorldSpace: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); former NiPointer destructor
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); former NiPointer destructor
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: gamebryo/nimain/NiPointer.h supplies the NiPointer destructor adapted from the cited New Vegas and Fallout 3 siblings.
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiPointer.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 // A flag-word bit test by bit index, taking the word by value (cookbook rule 16).
 inline bool TestBit(std::uint32_t word, std::uint32_t bit)
 {
     return ((word >> bit) & 1u) != 0;
 }
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // atomic decrement of the shared reference count
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // 08
-    // volatile: updated with interlocked operations in DecRefCount above
-    volatile long refCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        pointee(nullptr)
-    {
-    }
-
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return pointee; }
-
-    T* pointee;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectCELL;
 class TESWorldSpace;

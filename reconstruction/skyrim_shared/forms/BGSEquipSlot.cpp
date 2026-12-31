@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and community declarations).
+// Source exposure: mixed (pinned image and community declarations; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image and community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x38f480 BGSEquipSlot::InitializeData
@@ -7,6 +7,7 @@
 // CI hash: 0x38f490 ?ClearData@BGSEquipSlot@@UEAAXXZ
 #include "BGSEquipSlot.h"
 
+// Starts without any flag.
 void BGSEquipSlot::InitializeData()
 {
     flags = 0;

@@ -16,7 +16,7 @@ TESRegionDataLandscape::TESRegionDataLandscape(const TESRegionDataLandscape& a_o
 {
     TESTexture* const newIcon = new TESTexture();
     icon = newIcon;
-    const char* const fileName = a_other.icon->textureName.text;
+    const char* const fileName = a_other.icon->textureName.value;
     AutoMemContext context(kFormContext);
     newIcon->textureName = fileName;
 }

@@ -6,6 +6,7 @@
 // 0x8195c0 CombatGroup8195c0::StopCombat
 // CI hash: 0x8195c0 ?StopCombat@CombatGroup8195c0@@QEAAXXZ
 // Adapted bodies: the function and the scratch array members follow the cited sibling file (CC0-1.0).
+// members, actor: GUESS(low)
 #include "CombatGroup8195c0.h"
 
 // Takes every member out of combat, over a copy of the member list. guess: a copy because the group can change meanwhile.

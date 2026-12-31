@@ -1,19 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB; community declarations).
+// Source exposure: mixed (2013 linker map; the pinned image listing; CrashLogger PDB; community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Pathing, GetPotentialNavMeshInfoForLocation, NavMeshInfoMap: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map)
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NavMeshInfoMapProvider, GetNavMeshInfoMap, GetPotentialNavMeshInfo, g_navMeshInfoMapProvider: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESWorldSpace {
 public:

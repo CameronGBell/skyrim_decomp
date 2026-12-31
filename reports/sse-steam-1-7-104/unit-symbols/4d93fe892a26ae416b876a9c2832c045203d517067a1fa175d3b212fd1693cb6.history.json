@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d93fe892a26ae416b876a9c2832c045203d517067a1fa175d3b212fd1693cb6.json",
+  "versions": [
+    {
+      "sha256": "4d93fe892a26ae416b876a9c2832c045203d517067a1fa175d3b212fd1693cb6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function34d090@@YA_NPEBUSCRIPT_PARAMETER_34d090@@PEAVScriptData_34d090@@PEAVTESObjectREFR@@2PEAVScript_34d090@@PEAVScriptLocals_34d090@@AEANAEAI@Z",
+        "?ParseParameters_34d090@@YA_NPEBUSCRIPT_PARAMETER_34d090@@PEAVScriptData_34d090@@AEAIPEAVTESObjectREFR@@3PEAVScript_34d090@@PEAVScriptLocals_34d090@@ZZ",
+        "?GetCalcLevel@TESObjectREFR@@QEBAG_N@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??0ContainerItemExtra@@QEAA@XZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?AddCalcedObject@TESLeveledList@@SAXAEAV?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@PEAVTESBoundObject@@HPEBUContainerItemExtra@@@Z",
+        "?CalcFormList_34d090@@YAXPEAVTESLeveledList@@GGAEAV?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@I_N@Z",
+        "?AddItemsTo_34d090@@YAXPEAV?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@PEAVTESObjectREFR@@_N@Z",
+        "?g_player_34d090@@3PEAVActor@@EA",
+        "?Function6ae1c0@Actor@@QEAAXXZ",
+        "?SendInventoryUpdateMessage_34d090@@YAXPEAVTESObjectREFR@@PEAVTESBoundObject@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

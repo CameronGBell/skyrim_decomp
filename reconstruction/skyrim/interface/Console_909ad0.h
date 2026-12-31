@@ -2,64 +2,25 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Console, LoadingMenu, MessageBoxMenu, StatsMenu, TrainingMenu, TutorialMenu, ContainerMenu, HUDMenu, LockpickingMenu, MistMenu, RaceSexMenu, MapMenu: EXE_RTTI; partial views with only what the functions here use, their own members are left out
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CallbackProcessor, FxDelegateArgs, MethodName, IMenu, GMemory, pGlobalHeap, GMemoryHeap::Alloc, GMemoryHeap::Free: from CallbackProcessor.h, skyrim/interface/IMenu.h, thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
+// Accept, a_processor, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
-// MethodName: GUESS(low); Scaleform's GString by its layout
+// a_menu: GUESS(low)
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
-// MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
+// HUDMenu::RegisterHUDComponents, HUDMenu::GetButtonFromUserEvent, HUDMenu::MyLog: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
+// Console::Function90aeb0, a_reference: GUESS(low); the class is the one of its caller, 0x90b9d0
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../thirdparty/scaleform/GArrayDataBase_e5f480.h"
+#include "CallbackProcessor.h"
 #include "IMenu.h"
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
-
-// A shared Scaleform string.
-class MethodName
-{
-public:
-    // The low two bits of the descriptor word carry the heap kind.
-    static constexpr std::uintptr_t kHeapTypeBits = 0x3;
-
-    struct DataDesc
-    {
-        // The last string to let go frees the descriptor.
-        void Release()
-        {
-            // Descriptors are shared between threads, so the count drops atomically.
-            if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-                GMemory::pGlobalHeap->Free(this);
-            }
-        }
-
-        std::size_t   capacity;  // 00
-        // volatile: changed only through the interlocked intrinsics
-        volatile long refCount;  // 08
-    };
-
-    MethodName(const char* a_text);  // callee at 0xcfc860
-    ~MethodName() { reinterpret_cast<DataDesc*>(descriptor & ~kHeapTypeBits)->Release(); }
-
-    std::uintptr_t descriptor;  // 00
-};
-
-class FxDelegateArgs;
-
-// Collects the functions a menu's movie may call, each under the name the movie uses.
-class CallbackProcessor
-{
-public:
-    using Callback = void (*)(const FxDelegateArgs& a_params);
-
-    virtual ~CallbackProcessor();                                             // 00
-    virtual void Process(const MethodName& a_methodName, Callback a_method) = 0;  // 01
-};
 
 // The names the movies use.
 extern const char g_executeCommandName1970d58[];  // 0x1970d58
@@ -75,6 +36,9 @@ extern const char g_exitName18a7274[];  // 0x18a7274
 extern const char g_getButtonFromUserEventName19769d8[];  // 0x19769d8
 extern const char g_closeMenuName196f4b0[];  // 0x196f4b0
 
+class TESObjectREFR;
+template <class T> class NiPointer;
+
 class Console : public IMenu
 {
 public:
@@ -82,6 +46,7 @@ public:
 
     static void ExecuteCommand(const FxDelegateArgs& a_params);  // callee at 0x909e00
     static void HideComplete(const FxDelegateArgs& a_params);  // callee at 0x90a610
+    void Function90aeb0(const NiPointer<TESObjectREFR>& a_reference);  // compared: 0x90aeb0
 };
 
 class LoadingMenu : public IMenu
@@ -96,11 +61,20 @@ public:
 class MessageBoxMenu : public IMenu
 {
 public:
+    // Loads the box's movie; when the device manager's test fails it also asks for the cursor to be updated, and it records the new menu.
+    MessageBoxMenu();
+    // The menu lives in Scaleform's global heap.
+    static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
+    // Gives the menu back to that heap; the new expression in CreateMenu calls it when the constructor throws.
+    static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
     void Accept(CallbackProcessor* a_processor) override;  // 01
 
     static void ButtonPress(const FxDelegateArgs& a_params);  // callee at 0x962f50
     static void PlayMenuSound(const FxDelegateArgs& a_params);  // callee at 0x991e00
+
+    std::uint8_t unk30;  // 30
 };
+static_assert(sizeof(MessageBoxMenu) == 0x38, "the size its creator allocates");
 
 class StatsMenu : public IMenu
 {
@@ -157,6 +131,11 @@ public:
     HUDMenu();
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
+    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x934cc0
+
+    static void RegisterHUDComponents(const FxDelegateArgs& a_params);  // callee at 0x934e20
+    static void GetButtonFromUserEvent(const FxDelegateArgs& a_params);  // callee at 0x991e30
+    static void MyLog(const FxDelegateArgs& a_params);  // callee at 0x934f80
 
     std::uint64_t unk30;  // 30
     std::uint64_t unk38[12];  // 38

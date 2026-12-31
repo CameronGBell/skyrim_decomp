@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1495ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about nine forms of the sort on the merged exchange helper: loop shapes, inlined copies, 32-bit counts"
+      ],
+      "still_differs": "the width of the count, registers, the layout of temporaries and the end of the loop; about 21% of the instructions",
+      "suspected_cause": "how the exchange is inlined",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

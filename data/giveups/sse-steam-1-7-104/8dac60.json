@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8dac60",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the request built as an aggregate and in another order",
+        "other lifetimes of the temporaries",
+        "other access to the manager"
+      ],
+      "still_differs": "the request and the solution are cleaned up in another way",
+      "suspected_cause": "not known",
+      "best_similarity": 53.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

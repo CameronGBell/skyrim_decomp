@@ -10,10 +10,11 @@
 // TESObjectREFR, BGSProjectile, ExtraDataList, ObjectRefHandle, Explosion, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // BGSProjectile::Function2661b0, TESObjectREFR::Function1e6b60, TESObjectREFR::AsActor, TESForm::kUnk21, LogLoadGameError_614100, HandleEntry and its members, g_handleTable, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, CreateRefHandle_17e640, kFlagUnk0, kFlagPersists, kFlagUnk2, kFlagUnk3, Slot01 to Slot83, unk00 to unk88: GUESS(low); placeholders for the parts not used here and local names
 // the handle lookup, its table and the handle classes repeat skyrim_shared/refs/BSPointerHandleLookup.h; the pointer class here releases through a local copy
-// BSHandleRefObject, BSHandleRefObject::kRefCountMask, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::reset, NiPointer::get, BSPointerHandle, FormType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::reset, NiPointer::get, BSPointerHandle, FormType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, NiPointer::ptr, BSPointerHandle::handle: GUESS(low); CommonLibSSE-NG has the same members with a leading underscore
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:10320 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,35 +28,11 @@
 #include <cstdint>
 
 #include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
 
 class TESBoundObject;
 class TESObjectREFR;
 
-class BSHandleRefObject
-{
-public:
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 struct HandleEntry

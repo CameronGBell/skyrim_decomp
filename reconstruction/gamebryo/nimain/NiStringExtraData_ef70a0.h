@@ -3,13 +3,11 @@
 // NiStringExtraData: EXE_RTTI
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
-#include <cstdint>
-// NiRefObject, NiObject, NiExtraData, NiStringExtraData, BSFixedString, name, value, _refCount, _pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "NiObject_eeae90.h"
+// NiStringExtraData, BSFixedString, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
 // Functionef70a0, CopyBase, CopyString, ptr: GUESS(low)
-class NiRefObject { public: virtual ~NiRefObject(); volatile std::uint32_t _refCount; std::uint32_t _pad0C; };
-class NiObject : public NiRefObject {};
 class BSFixedString { public: const char* ptr; };
-class NiExtraData : public NiObject { public: BSFixedString name; };
 class NiStringExtraData : public NiExtraData {
 public:
  void Functionef70a0(NiStringExtraData* target);

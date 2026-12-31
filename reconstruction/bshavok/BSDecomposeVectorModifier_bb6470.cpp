@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb6470 BSDecomposeVectorModifier::BSDecomposeVectorModifier
 // CI hash: 0xbb6470 ??0BSDecomposeVectorModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSDecomposeVectorModifier_bb6470.h"
 
 // Copies another object.

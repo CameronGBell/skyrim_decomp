@@ -43,6 +43,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Range-for over begin/end with size-guarded pointers",
+        "Explicit for, while, and do-while iterator loops",
+        "ForEach template helper",
+        "void* backing storage and const cached count"
+      ],
+      "still_differs": "Range-for and cached-end loops lower to a counted loop (233-249 bytes), while uncached end re-reads size every iteration (191 bytes); target keeps a pointer-compare loop (228 bytes).",
+      "suspected_cause": "An inline array loop or destructor wrapper that keeps pointer end comparison without re-reading size.",
+      "best_similarity": 27.63,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "claude-sonnet-5.5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

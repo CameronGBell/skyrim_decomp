@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd694e23a1d5cf3d557f9df6c9f5fa26f609528adfe9012a65188b918f80c57c.json",
+  "versions": [
+    {
+      "sha256": "fd694e23a1d5cf3d557f9df6c9f5fa26f609528adfe9012a65188b918f80c57c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0CombatSearchInfo@@QEAA@PEAVCombatController@@IMM@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetBoundRadius@Actor@@QEBAMXZ",
+        "?GetHeight@Actor@@QEBAMXZ",
+        "?UsesEyeHeight685bc0@Actor@@QEBA_NXZ",
+        "?GetEyeHeight685b30@Actor@@QEBAM_N@Z",
+        "?GetCoverLevel@@YAIM_N0@Z",
+        "__real@40a00000",
+        "?BuildTargetLastSeenLocationArray@CombatGroup@@QEBAXAEAV?$BSTArray@UNiPoint3@@VBSTArrayHeapAllocator@@@@M@Z",
+        "?Function80a280@CombatAimController@@QEAAXXZ",
+        "??1?$BSTArray@UNiPoint3@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$NiPointer@VCombatAimController@@@@QEAA@XZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

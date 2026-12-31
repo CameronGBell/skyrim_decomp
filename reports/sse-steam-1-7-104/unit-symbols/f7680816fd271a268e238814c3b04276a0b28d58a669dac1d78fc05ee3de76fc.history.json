@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7680816fd271a268e238814c3b04276a0b28d58a669dac1d78fc05ee3de76fc.json",
+  "versions": [
+    {
+      "sha256": "f7680816fd271a268e238814c3b04276a0b28d58a669dac1d78fc05ee3de76fc",
+      "base": null,
+      "added": [
+        "?Function6a01c0@Character@@QEAAX_N0@Z",
+        "?gPlayerCharacter@@3PEAVPlayerCharacter@@EA",
+        "?Function757ed0@PlayerCharacter@@QEAAXXZ",
+        "?IncreaseTeammatesCount@PlayerCharacter@@QEAAXXZ"
+      ]
+    }
+  ]
+}

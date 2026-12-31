@@ -2,20 +2,14 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectACTI, TESObjectACTI::~TESObjectACTI, TESBoundAnimObject, TESBoundAnimObject::~TESBoundAnimObject, TESFullName, TESFullName::~TESFullName, TESFullName::fullName, TESModelTextureSwap, TESModelTextureSwap::~TESModelTextureSwap, TESMagicTargetForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDestructibleObjectForm, BGSDestructibleObjectForm::~BGSDestructibleObjectForm, BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm, BGSKeywordForm, BGSKeywordForm::~BGSKeywordForm, BSFixedString, BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDestructibleObjectForm, BGSDestructibleObjectForm::~BGSDestructibleObjectForm, BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm, BGSKeywordForm, BGSKeywordForm::~BGSKeywordForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseFormComponent, BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESForm, TESForm::InitializeData, TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::data, TESForm::unk08, TESBoundAnimObject::unk20, TESModelTextureSwap::unk08, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8: GUESS(low); sizes only, as in skyrim_shared/world/TESFlora_26dc90.h in this repository
+// TESForm::unk08, TESBoundAnimObject::unk20, TESModelTextureSwap::unk08, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8: GUESS(low); sizes only, as in skyrim_shared/world/TESFlora_26dc90.h in this repository
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // out of line
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class BaseFormComponent
 {

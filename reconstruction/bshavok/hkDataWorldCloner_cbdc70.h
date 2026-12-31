@@ -4,11 +4,20 @@
 // hkDataWorld: SYMBOLS(fo4-pdb)
 // m_dstWorld, m_srcWorld, m_copied: SYMBOLS(fo4-pdb)
 // CopiedMap, unk00, unk08, unk0C: GUESS(low); unknown fields named by their offsets
+// CloneObject: GUESS(low)
+// CopyClass, CopyMemberClasses, a_name, a_members, a_dstClass, a_srcClass: GUESS(low)
+// Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
 #pragma once
 
 #include <cstdint>
 
 class hkDataWorld;
+class hkDataClassImpl;
+class DataClass_c70790;
+struct MemberInfo;
+template <class T>
+class hkTempArray;
+struct Node_cbd1f0;
 
 // Storage at offset 0x10 of the cloner: a pointer and a count, and a -1 at offset 0x0C.
 struct CopiedMap
@@ -25,6 +34,10 @@ class hkDataWorldCloner
 {
 public:
     hkDataWorldCloner(hkDataWorld& a_dstWorld, hkDataWorld& a_srcWorld);
+    Node_cbd1f0 CloneObject(const Node_cbd1f0&);  // callee at 0xcbea60
+    hkDataClassImpl* CopyClass(const char* a_name);  // callee at 0xcbe460
+    void             CopyMemberClasses(hkTempArray<MemberInfo>& a_members, const DataClass_c70790& a_dstClass,
+                                       const DataClass_c70790& a_srcClass);  // compared: 0xcbe730
 
     hkDataWorld& m_dstWorld;  // 00
     hkDataWorld& m_srcWorld;  // 08

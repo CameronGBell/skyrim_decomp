@@ -13,7 +13,7 @@ bool SendTrespassAlarm(void* arg1, void* arg2, TESObjectREFR* arg3, void* arg4, 
     }
     Actor* actor = dynamic_cast<Actor*>(arg3);
     if (target && actor) {
-        target->Function683c70(actor, actor->fldobjectReference, -1);
+        target->Function683c70(actor, actor->data.objectReference, -1);
     }
     return true;
 }

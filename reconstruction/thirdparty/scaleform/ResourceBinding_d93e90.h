@@ -6,6 +6,7 @@
 // ResourceBinding::Functiond93e90, ResourceBinding::ReportBadIndex, ResourceBinding::count, ResourceBinding::entries, ResourceBinding::valid: GUESS(low)
 // GFxResource, GFxResource::GetResourceTypeCode, GFxResource::AddRef, GFxResource::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResource::Unk_01, ResourceHandle::SetResource, ResourceHandle::resource, ResourceHandle::binding: GUESS(low)
+// ResourceBinding::owner: GUESS(low); what holds the table, such as the movie file
 // ResourceReference::GetDirectResource, ResourceReference::kind, ResourceReference::resource, ResourceReference::index, kDirect, kBound: GUESS(low)
 // unk00, unk0C, unk18, unk04, out, reference, newResource, entry, result: GUESS(low)
 #pragma once
@@ -110,7 +111,9 @@ public:
     std::uint8_t unk18[0x28];  // 18
     // volatile: as in the merged unit ResourceBinding_d80f00; that loading threads share the field is that unit's claim, not checked here
     volatile bool valid;                // 40
+    GFxResource* owner;                 // 48
 };
 static_assert(offsetof(ResourceBinding, count) == 0x8, "count sits at 0x8");
 static_assert(offsetof(ResourceBinding, entries) == 0x10, "entries sit at 0x10");
 static_assert(offsetof(ResourceBinding, valid) == 0x40, "valid sits at 0x40");
+static_assert(offsetof(ResourceBinding, owner) == 0x48, "owner sits at 0x48");

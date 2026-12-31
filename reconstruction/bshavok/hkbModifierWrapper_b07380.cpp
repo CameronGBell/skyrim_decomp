@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb07380 hkbModifierWrapper::hkbModifierWrapper
 // CI hash: 0xb07380 ??0hkbModifierWrapper@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbModifierWrapper_b07380.h"
 
 // Copies another object.

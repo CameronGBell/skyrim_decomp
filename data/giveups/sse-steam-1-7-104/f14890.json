@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf14890",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the resize as a free helper and as a member"
+      ],
+      "still_differs": "the address of the index array is computed at the start; 579 against 577 bytes",
+      "suspected_cause": "the resize of the array",
+      "best_similarity": 79.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2c41b7f0f63b9358dbc73982fa3053299c26bd4553de46cedfe73f14eb15ca87.json",
+  "versions": [
+    {
+      "sha256": "2c41b7f0f63b9358dbc73982fa3053299c26bd4553de46cedfe73f14eb15ca87",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@43340000",
+        "__CxxFrameHandler3",
+        "?CheckPath@CombatPathCheck@@QEAA_NAEAVBSPathingLocation@@0@Z",
+        "?Set@LineSegment@CombatMathUtilities@@QEAAXAEBUNiPoint3@@0@Z",
+        "?g_value32049a0@@3IA",
+        "?Function565530@@YA_NAEBULineSegment@CombatMathUtilities@@AEBUSphere@2@@Z",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??_7CheckNavmeshPathFilter@?A0x39312acc@@6B@",
+        "?SetRequest@FilterRequest8e4470@@QEAAXPEAUBSPathingRequest@@@Z",
+        "?g_instance31ec8d8@@3PEAVPathing@@EA",
+        "?Function11bb220@Pathing@@QEAA_NAEAVBSPathingLocation@@0M0PEAUCheckLineOfSightFilter@BSPathing@@1@Z",
+        "??_7CheckLineOfSightFilter@BSPathing@@6B@",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??1CheckNavmeshPathFilter@?A0x39312acc@@UEAA@XZ",
+        "??1CheckLineOfSightFilter@BSPathing@@UEAA@XZ"
+      ]
+    }
+  ]
+}

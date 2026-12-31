@@ -78,10 +78,11 @@ Numbers are stable identifiers; new rules take the next free number.
 | R35 | free / checked | One statement per line, braces on every block, no state change hidden in an expression. |
 | R36 | free | Label the original's quirks (`// BUG:`, `// NOTE: original ...`); never fix them silently. |
 | R37 | checked | `#if` only for builds the original had. No parked alternatives. |
-| R38 | match | No codegen steering: no `#pragma optimize`, `intrinsic` or `function`, no `_ReadWriteBarrier`, no `__declspec(noinline)` without a `// noinline: <evidence>` comment. A `noexcept` helper backed by a terminate state is not steering (below). |
-| R39 | match | No decompiler leftovers: no `undefined`, `undefined1/2/4/8`, `CONCAT`, `SUB`, `ZEXT`, `SEXT`, `CARRY`, `SBORROW`. The name shapes `param_N`, `iVar`, `local_N`, `in_`, `extraout_`, `unaff_` are advisory. |
+| R38 | match | No codegen steering: no `#pragma optimize`, `intrinsic` or `function`, no `_ReadWriteBarrier`, no `__declspec(noinline)` without a `// noinline: <evidence>` comment. A `noexcept` helper backed by a terminate state, or a declaration-only `noexcept` backed by exception data and a callee that cannot throw, is not steering (below). |
+| R39 | match | No decompiler leftovers: no `undefined`, `undefined1/2/4/8`, `CONCAT`, `SUB`, `ZEXT`, `SEXT`, `CARRY`, `SBORROW`, and no Ghidra placeholder names (`param_N`, `iVar`, `local_<hex>`, `in_<reg>`, `extraout_`, `unaff_`). |
 | R40 | match | Clean comments: no model, tool or pipeline name, checkpoint id, host path or e-mail address in a comment. Label lines stay legitimate. |
 | R41 | match | No null test of a loop's own iterator: a pointer stepped through a range is never null. The test belongs to an inline helper (placement new, or one that destroys one element). |
+| R42 | match | No renamed-decompiler dumps: no functions filled with sequential numbered placeholder locals (`var1..var3`, `v1..v5`, or `v1..v3` paired with byte/integer pointer casts). |
 
 A `noexcept` boundary is evidence, not steering, when the target's own exception data shows it: a
 terminate state (an unwind state whose action is `__std_terminate`, which the comparator reports as an
@@ -90,9 +91,32 @@ when source had a `noexcept` boundary around a call that may throw, so a unit ma
 small inline `noexcept` helper. The helper carries a `// noexcept: <evidence>` comment on the same or
 the previous line (for example `// noexcept: the target's exception data has a terminate state
 covering this call`), and its name is labelled `GUESS(low)`: the state proves a boundary existed, not
-where it was or what it was called. Nothing else extends from this: an attribute that changes only
+where it was or what it was called.
+
+`noexcept` on a function that a unit only declares and calls is evidence too, not steering, when all of this
+holds (#6891): a cleanup is live at the call; a later call must have the exception-table entry; and nothing in
+the callee's own code can throw. A skipped entry alone is not enough, and it may not be used for a code-only
+difference. Its `// noexcept:` comment gives that evidence and says that the callee cannot throw, never that
+the original declared it `noexcept`.
+
+Nothing else extends from these two cases: an attribute that changes only
 code bytes, such as `noinline` with no own body at its own RVA, is still steering
 ([matching-cookbook rule 27](matching-cookbook.md#rule-27)).
+
+A function whose match needs a dead test, branch, read or statement is set aside until the end (#5164); a
+`// BUG:` or `// NOTE: original ...` comment does not change that. R41's element helpers are unchanged. Rulings on
+single forms (#5827):
+
+- A second, unused request with no effect of its own, and an unused local object that nothing fills and whose
+  construction and destruction do nothing when it is empty: set aside.
+- A self-test whose comparisons the release build dropped: plain calls with one `// NOTE: original ...` where each
+  call does something observable, never an invented assertion macro. If the calls only compute answers that nobody
+  uses, set aside.
+- A shared null-tolerant count helper is allowed, also where the callers pass a member. It takes only the pointer
+  and reads the count itself (for example `return a ? a->size : 0;`, with overloads for the other array classes).
+  A helper that is also given the count is refused: the caller reads the size before the null test, so the test
+  can never matter. The test written directly on a member is still refused.
+- A null test on a getter that only returns the address of a member is that test on a member: refused.
 
 Human idioms of the code's era are not fakes: `*dst++ = *src++`, `while (--n)`, one `goto fail`
 cleanup label, a long `switch`, `x = y = 0` for related state, a bug the original shipped (R36).
@@ -111,9 +135,10 @@ by intent: genuine code passes, and so can a determined fake, which stays the Re
 | R17 | `volatile` on a local, or elsewhere without a `// volatile: <evidence>` comment; an empty `if` or `else` body; a bare `;` statement (empty loop bodies and `case X: ;` pass); `do { } while (0)` outside a macro; self-assignment; `+ 0`; `* 1`; a member named `pad...` |
 | R18 | the inline-assembly tokens |
 | R38 | `#pragma optimize`, `#pragma intrinsic`, `#pragma function`; `_ReadWriteBarrier`; `noinline` with no `// noinline: <evidence>` comment on the same or previous line |
-| R39 | an identifier that is exactly `undefined`, `undefined1/2/4/8`, `CONCAT<nn>`, `SUB<nn>`, `ZEXT<nn>`, `SEXT<nn>`, `CARRY<n>` or `SBORROW<n>` (comments and literals skipped); advisory: `param_<n>`, `<u/i/p/l/c/b>Var<n>`, `local_<hex>`, `in_*`, `extraout_*`, `unaff_*` |
+| R39 | an identifier that is exactly `undefined`, `undefined1/2/4/8`, `CONCAT<nn>`, `SUB<nn>`, `ZEXT<nn>`, `SEXT<nn>`, `CARRY<n>`, `SBORROW<n>`, or a Ghidra placeholder name (`param_<n>`, `<u/i/p/l/c/b>Var<n>`, `local_<hex-with-digit>`, `in_<reg>`, `in_stack_<hex>`, `extraout_*`, `unaff_*`; comments and literals skipped) |
 | R40 | in a comment: `Claude`, `GPT`, `Codex`, `Sonnet`, `Opus`, `Haiku`, `Gemini`, `ChatGPT`, `Copilot`, `DeepSeek` (any letter case), `generated by`, `chk_*`, `/Users/`, `C:\Users\`, `.local/`, an e-mail address. Removed before the test: `COMMUNITY(...)`, `SIBLING(...)`, `SYMBOLS(...)`, `CRASHLOGGER_PDB(...)`, the SPDX line, `Sibling source:`, `CI hash:` |
 | R41 | a `for` whose step increments `x` and whose body starts with `if (x)`, `if (!x)` or a comparison of `x` with null, when the source shows `x` is a pointer or iterator: its nearest declaration in the function says so (`auto x = y` follows `y`; `auto` from `&y`, a pointer cast, `begin()`, `data()` or a member named `begin` or `first` counts), or the loop body uses `x->`, `*x`, `x[` or `new (x)` (also with `x` cast to `void*`). A counter of any type passes |
+| R42 | a function body containing a dense sequential run of placeholder locals for one prefix (`>= 3` from `var/tmp/val/ptr/reg<n>`, `>= 5` from `v/r/n<n>`, or `>= 3` from `v/r/n<n>` paired with a byte-pointer or integer-pointer `reinterpret_cast`/C-cast; function parameters, member/qualified accesses, and sparse or zero-padded offset-style field names are excluded) |
 
 The checker skips `reconstruction/generated/`. Those files are machine-generated declarations, not
 reconstructed units, and are not scored.
@@ -127,12 +152,15 @@ slot the file already had wrong at the PR's base is not refused. Only a class de
 a line is judged: an indented one (as in an indented `namespace` block), or one with `alignas` or
 `__declspec` before its name, is not. It does not change the totals.
 
-R38-R41 differ from the other [match] rows in one way: contributor intake also refuses them
-(`tools/contrib_validation.py`, through `check_code_rules.refusals`) in every file the change
-touches, with a message that names the rule, file, line, offending text and the fix. Headers that
-a changed unit only includes are not checked, so existing debt blocks no unrelated PR. A comment
-that the changed file already had at the PR's base is not refused either (R40), nor is a loop it
-already had (R41), also when its function or iterator is renamed: they are not that PR's to fix. For R38 and R39 a PR that touches a file with debt fixes that debt in the same change.
+Contributor intake refuses per-file [match] rows (`tools/contrib_validation.py`, through
+`check_code_rules.refusals`) in every file the change touches — R1 (locally redefining a type
+already defined differently in a quoted include), R2, R4, R13, R17, R18, and R38-R42 — with a
+message that names the rule, file, line, offending text and the fix. Headers that a changed unit
+only includes are not checked for their own debt, so existing debt blocks no unrelated PR. For
+edits to an existing file, pre-existing findings already present at the PR's base are excused for
+R1, R13 `vtable-slot` and R40 (exact match), and for R2, R4, R13 `pad-virtual`, R17, R18, R39
+`decompiler-name`, R41 and R42 (including when renamed); for R38 and R39 `decompiler-type`, a PR
+that touches a file with debt fixes that debt in the same change.
 `tools/lint_reconstruction.py` already refuses `#pragma` words other than `once`, `pack`
 and `warning` for the whole tree, so R38's pragma row has no debt; its `noinline` row is stricter
 than that lint (a named `noinline:` note instead of any three-word comment), and
@@ -187,11 +215,11 @@ which over-reports for functions that never touch the flagged declaration.
   `--strict <files>` to fail on a [match] finding, no argument for the totals.
   Symbol evidence: `python3 tools/symbol_corroboration.py --source LABEL=PATH`, with files you
   hold, kept outside the repository.
-- **Rule changes.** None. No rule is tightened into the acceptance rule and none is relaxed.
-  Stand-ins and `extern` declarations in a `.cpp` are how units compile today
-  (`reconstruction/README.md`, "Stand-ins"); they stay reported as R1 and R2 so the count says
-  how much shared-header work is left, which that section already schedules ("it moves to one
-  shared header").
+- **Rule changes.** Per-file [match] rows (R1 redefined included types, R2, R4, R13, R17, R18,
+  R38-R42) are refused at intake on newly added occurrences (with pre-existing debt at the PR's base
+  excused on edits, except R38 and R39 `decompiler-type`). Existing stand-ins and `extern`
+  declarations already on `main` stay reported as debt in the totals; new `extern` declarations go
+  in a header rather than a `.cpp`.
 
 ### Naming style
 

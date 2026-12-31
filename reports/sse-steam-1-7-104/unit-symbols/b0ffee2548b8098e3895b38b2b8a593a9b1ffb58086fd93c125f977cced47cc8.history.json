@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0ffee2548b8098e3895b38b2b8a593a9b1ffb58086fd93c125f977cced47cc8.json",
+  "versions": [
+    {
+      "sha256": "b0ffee2548b8098e3895b38b2b8a593a9b1ffb58086fd93c125f977cced47cc8",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3c23d70a",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function419150@@YA_NPEAUSky_419150@@PEAUSkyStaticRefData_419150@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR_419150@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR_419150@@@@AEAV?$NiPointer@VTESObjectREFR_419150@@@@@Z",
+        "??_7SkyStaticFindFunctor_419150@@6B@",
+        "?SetMaterialAlpha_419150@@YAXPEAUNiAVObject_419150@@M_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR_419150@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR_419150@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

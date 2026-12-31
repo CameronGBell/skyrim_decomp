@@ -16,6 +16,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms: operand orders, temporaries, accessors, scalar forms, result by value"
+      ],
+      "still_differs": "the order of the two loads of the first addition, for the x part only",
+      "suspected_cause": "the inline operators of the point class",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared point arithmetic with a constructed center, a copied offset, per-component adjustments and alternate floating-point modes."
+      ],
+      "still_differs": "88/98. Changing how the center is built moves the final operand reversal between the horizontal and vertical sums.",
+      "suspected_cause": "Inlining the point constructor changes the order of the first addition.",
+      "best_similarity": 89.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

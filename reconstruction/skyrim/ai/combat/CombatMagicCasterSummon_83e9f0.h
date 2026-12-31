@@ -12,69 +12,7 @@
 
 #include <cstdint>
 #include <intrin.h>
-
-class MagicItem;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRef()
-    {
-        // hot path: atomic reference release on smart pointer destruction
-        if (_InterlockedExchangeAdd(&_refCount, -1) == 1)
-        {
-            DeleteThis();
-        }
-    }
-
-    // volatile: intrusive reference count updated atomically across threads
-    volatile long _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class CombatObject : public NiRefObject
-{
-public:
-    CombatObject();
-    ~CombatObject() override;
-};
-static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
-
-class CombatInventoryItemMagic : public NiRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (ptr)
-        {
-            ptr->DecRef();
-        }
-    }
-
-    T* ptr;  // 00
-};
-
-class CombatMagicCaster : public CombatObject
-{
-public:
-    CombatMagicCaster();
-    ~CombatMagicCaster() override {}
-
-    NiPointer<CombatInventoryItemMagic> inventoryItem;  // 10
-    MagicItem*                          magicItem;      // 18
-};
-static_assert(sizeof(CombatMagicCaster) == 0x20, "CombatMagicCaster size");
+#include "NiRefObject_83def0.h"
 
 class CombatMagicCasterSummon : public CombatMagicCaster
 {

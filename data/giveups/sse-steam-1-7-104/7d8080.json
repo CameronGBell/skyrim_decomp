@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7d8080",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Bound entry vs indexed reloads, direct lookup vs scoped smart pointer, early returns, Resolve by value."
+      ],
+      "still_differs": "403/544 best. Stack slot for smart pointer and loop size caching shifted lock and cleanup offsets.",
+      "suspected_cause": "Inlined handle lookup and array access affect MSVC home slot reuse.",
+      "best_similarity": 74.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x965710",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 10 forms"
+      ],
+      "still_differs": "the read of the global, the test of the flag and the two stack slots",
+      "suspected_cause": "another inline helper with its own temporary",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

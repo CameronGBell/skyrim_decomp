@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/297ef57ac48d4d175270dcbed6645526175a703fc91fbf248ef327b9e1ea0325.json",
+  "versions": [
+    {
+      "sha256": "297ef57ac48d4d175270dcbed6645526175a703fc91fbf248ef327b9e1ea0325",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetPooledClone@ClonePools@@QEAAPEAVNiAVObject@@PEBV2@@Z",
+        "?Add@CloneArray_222540@@QEAAIPEAVNiAVObject@@@Z",
+        "??1?$BSAutoLock@VBSNonReentrantSpinLock@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

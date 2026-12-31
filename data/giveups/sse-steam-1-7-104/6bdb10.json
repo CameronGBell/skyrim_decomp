@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6bdb10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed output, aligned position, flag setter, fast float recipe and both node assignment forms."
+      ],
+      "still_differs": "The retained node and alternate node lookup have different reloads.",
+      "suspected_cause": "Aliasing between the scene data and the owning pointer may alter register lifetimes.",
+      "best_similarity": 66.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

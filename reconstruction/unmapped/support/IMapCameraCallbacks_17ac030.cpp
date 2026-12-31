@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (pinned image, RTTI and CrashLogger table declarations).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,4 +8,4 @@
 #include "IMapCameraCallbacks_17ac030.h"
 
 // Destroys the object when the program ends.
-Object17ac030 g_object20bc368;
+IMapCameraCallbacks g_object20bc368;

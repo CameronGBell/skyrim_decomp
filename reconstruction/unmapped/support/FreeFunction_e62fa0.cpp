@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
+// 0xe62ed0 PointBounds_e62ed0::Update
 // 0xe62fa0 Functione62fa0
 #include "FreeFunction_e62fa0.h"
 
@@ -31,4 +32,10 @@ void Functione62fa0(const PointList_e62fa0& points, float& minX, float& minY, fl
             }
         }
     }
+}
+
+// Computes the box around the listed points.
+void PointBounds_e62ed0::Update()
+{
+    Functione62fa0(points, minX, minY, maxX, maxY);
 }

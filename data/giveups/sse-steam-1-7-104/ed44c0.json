@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xed44c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "main has that function with a bool result, for which the third way cannot be reached",
+      "suspected_cause": "the result of 0xedbb80 has more than two values",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,6 +9,6 @@
 // Returns how well the group detects the target, or the lowest level when the actor is no target.
 std::int32_t CombatGroup::GetDetectLevel(Actor* a_actor) const
 {
-    const CombatTarget* const target = FindTarget(a_actor->CreateHandle687400());
+    const CombatTarget* const target = FindTarget(a_actor->GetHandle());
     return target ? target->GetDetectLevel() : kNoDetectLevel;
 }

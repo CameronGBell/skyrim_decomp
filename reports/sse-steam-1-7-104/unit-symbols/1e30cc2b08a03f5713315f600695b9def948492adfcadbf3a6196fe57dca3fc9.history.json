@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e30cc2b08a03f5713315f600695b9def948492adfcadbf3a6196fe57dca3fc9.json",
+  "versions": [
+    {
+      "sha256": "1e30cc2b08a03f5713315f600695b9def948492adfcadbf3a6196fe57dca3fc9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function68a980@Actor@@QEAAPEAXXZ",
+        "?GetTargType@PackageTarget@@QEBAHXZ",
+        "?GetCurrentPackage@AIProcess@@QEAAPEAVActorPackage@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function2e88f0@@YAPEAXPEAUOwner_2e88f0@@PEAXI@Z",
+        "?GetInventoryChanges@ExtraDataList@@QEAAPEAVInventoryChanges@@XZ",
+        "?GetTargObjectType@PackageTarget@@QEBAHXZ",
+        "?FindObjectOfType@InventoryChanges@@QEAAPEAVTESBoundObject@@IAEAH@Z",
+        "?GetTargObject@PackageTarget@@QEBAPEAVTESForm@@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

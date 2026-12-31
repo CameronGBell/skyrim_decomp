@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information). See BSMultiBoundRoom_fcdc20.h for F4 sibling comparisons of included definitions.
 // Code origin: the destructor and the list class follow the merged unit for the deleting twin at 0xfce500 (unmapped/support/BSMultiBoundRoom_fce500); the array class follows the merged bscore/BSTArray.h, with an accessor for its elements.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfcdc20 BSMultiBoundRoom::~BSMultiBoundRoom

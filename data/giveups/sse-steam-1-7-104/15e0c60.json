@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e0c60",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two forms"
+      ],
+      "still_differs": "how strings are built, and the layout of the locals; about 55% of the instructions",
+      "suspected_cause": "the string type",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

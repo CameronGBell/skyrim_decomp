@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13e4560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "forms with the neighbouring peer hub types and stand-ins for the texts"
+      ],
+      "still_differs": "a branch picks the start pointer where the draft has a conditional move; about 23% of the instructions",
+      "suspected_cause": "how the two ends of the text are computed",
+      "best_similarity": 77.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

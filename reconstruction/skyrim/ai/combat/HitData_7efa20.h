@@ -1,20 +1,23 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB class name and size; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; public Fallout 4 sibling; CommonLibSSE-NG declarations; CrashLogger PDB class name and size; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HitData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::hitPosition, hitDirection, aggressor, target, sourceRef, attackData, weapon, criticalEffect, attackDataSpell, VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::totalDamage, physicalDamage, targetedLimbDamage, percentBlocked, resistedPhysicalDamage, resistedTypedDamage, stagger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::sneakAttackBonus, bonusHealthDamageMult, pushBack, reflectedDamage, criticalDamageMult, flags, equipIndex, skill, damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::Reset, g_zeroPoint331c458, unk24: GUESS(low)
 // HitData size: CRASHLOGGER_PDB(59818@2026.10.24); 0x90 bytes, as in the generated layout
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSAttackData, MagicItem, SpellItem, TESObjectWEAP: EXE_RTTI
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class BGSAttackData;
 class TESObjectWEAP;
@@ -22,28 +25,6 @@ class MagicItem;
 class SpellItem;
 class VATSCommand;
 
-class NiPoint3
-{
-public:
-    NiPoint3() :
-        x(0.0f), y(0.0f), z(0.0f)
-    {}
-
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "three floats");
 
 // The origin point, read when a hit is cleared.

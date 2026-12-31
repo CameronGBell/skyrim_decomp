@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x942090",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "forms of the two switches"
+      ],
+      "still_differs": "all instructions are equal, but two jumps of the switches have the long form in the image",
+      "suspected_cause": "unknown",
+      "best_similarity": 80.44,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2a3af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "2 measured drafts and 9 measured variants"
+      ],
+      "still_differs": "one saved register sits one slot higher in the original",
+      "suspected_cause": "a second temporary iterator",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared constant iterator with a local search lambda and read the modifier by value and by reference."
+      ],
+      "still_differs": "The loop agrees with a copied pointer but the function saves more registers on entry.",
+      "suspected_cause": "A different iterator representation may change register lifetimes.",
+      "best_similarity": 78.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

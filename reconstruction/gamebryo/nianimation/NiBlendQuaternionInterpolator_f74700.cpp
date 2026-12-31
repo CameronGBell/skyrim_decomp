@@ -14,18 +14,21 @@
 extern const NiQuaternion gDefaultValue;
 extern const float gInvalidTime;
 
+// Starts with no rotation of its own.
 NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator(bool managerControlled, std::uint8_t capacity, float weightThreshold) :
     NiBlendInterpolator(managerControlled, capacity, weightThreshold), value(gDefaultValue)
 {
 
 }
 
+// Starts with no rotation of its own.
 NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator() :
     value(gDefaultValue)
 {
 
 }
 
+// Compares the base class and the four parts of the kept rotation.
 bool NiBlendQuaternionInterpolator::IsEqual(NiObject* object)
 {
     if (!NiBlendInterpolator::IsEqual(object)) {
@@ -47,6 +50,8 @@ bool NiBlendQuaternionInterpolator::IsEqual(NiObject* object)
     return true;
 }
 
+// Asks the source for the rotation at a time and keeps it. Without a valid one, both the result and the kept value become
+// the default and the return value is false.
 bool NiBlendQuaternionInterpolator::UpdateRotation(float time, NiObjectNET* target, NiQuaternion& result)
 {
     if ((flags & 1) != 0) {

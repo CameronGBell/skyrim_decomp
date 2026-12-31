@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::KnockExplosion, AIProcess::ClearMuzzleFlashes, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, MiddleLowProcessData, MiddleHighProcessData, MiddleHighProcessData::penetrationDetectUtil, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, BSFixedString, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorState::actorState1, ActorState::actorState2, ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, SIT_SLEEP_STATE::kNormal, KNOCK_STATE_ENUM::kExplodeLeadIn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiAVObject, NiAVObject::SetCollisionLayer, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, COL_LAYER::kDeadBip, MotionType::kDynamic, hkVector4, bhkWorld, bhkCharacterController, bhkCharacterController::GetPositionImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::KnockExplosion, Actor::GetCollisionFilterInfo, NiAVObject::SetMotionType, NiAVObject::UpdateObjectUpwards, TESHavokUtilities::AddExplosionImpulse: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -29,6 +29,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_8_f2.cpp:20 resembles NiPoint3::Unitize (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (CC0-1.0), NiPoint3::operator* as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:43 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (CC0-1.0), NiPoint3::operator*= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:90 (MIT) and momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:44 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:23 (CC0-1.0), NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:129 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenelight.cpp:477 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 (CC0-1.0), NiPoint3::Unitize as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16762 (CC0-1.0), hkVector4::hkVector4 as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22258 (CC0-1.0), and TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing.
+// a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::UpdateMovementDirection, ActorState::Function11d5f80, a_direction, a_flag, FixedStrings::unk4A0: GUESS(low)
+// FixedStrings::movementDirection, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body was written from the listing
+// IAnimationGraphManagerHolder::SetGraphVariable: GUESS(medium); an overload named after its neighbours in the CrashLogger PDB
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -36,6 +43,8 @@
 
 #include <cmath>
 #include <intrin.h>
+#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../bscore/BSFixedString.h"
 
 class hkVector4;
 
@@ -43,6 +52,9 @@ class NiPoint3
 {
 public:
     explicit NiPoint3(const hkVector4& vector);
+    NiPoint3() :
+        x(0.0f), y(0.0f), z(0.0f)
+    {}
     NiPoint3(float px, float py, float pz) :
         x(px), y(py), z(pz)
     {}
@@ -171,12 +183,6 @@ public:
     void Function105e8f0(NiAVObject* root, std::uint16_t group);
 };
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
-
 class FixedStrings
 {
 public:
@@ -184,7 +190,11 @@ public:
     static FixedStrings* GetSingleton();
 
     // 000
-    std::uint8_t unk000[0x590];
+    std::uint8_t unk000[0x498];
+    // 498
+    BSFixedString movementDirection;
+    // 4A0
+    std::uint8_t unk4A0[0xF0];
     // 590
     BSFixedString iGetUpType;
 };
@@ -203,84 +213,6 @@ extern Setting g_setting20aae90;
 extern Setting g_setting20aaef0;
 extern Setting g_setting20aaf08;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-
-    // 08
-    std::uint64_t sourceFiles;
-    // 10
-    std::uint32_t formFlags;
-    // 14
-    std::uint32_t formID;
-    // 18
-    std::uint16_t inGameFormFlags;
-    // 1A
-    std::uint8_t formType;
-    // 1B
-    std::uint8_t unk1B;
-    // 1C
-    std::uint32_t unk1C;
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm spans 0x20 bytes");
 
 class BSHandleRefObject
@@ -322,6 +254,7 @@ public:
     void Function6b7d50(bool& result);
     void Function734b90(bool& result);
     bool SetGraphVariableInt(const BSFixedString& name, std::int32_t value);
+    bool SetGraphVariable(const BSFixedString& name, const NiPoint3& value);  // callee at 0x5535c0
 };
 
 class NiAVObject;
@@ -400,6 +333,12 @@ enum class SIT_SLEEP_STATE : std::uint32_t
     kNormal = 0
 };
 
+enum class FLY_STATE : std::uint32_t
+{
+    kNone = 0,
+    kPerching = 5
+};
+
 enum class KNOCK_STATE_ENUM : std::uint32_t
 {
     kExplodeLeadIn = 2
@@ -409,7 +348,7 @@ struct ActorState1
 {
     std::uint32_t    unk00 : 14;
     SIT_SLEEP_STATE  sitSleepState : 4;
-    std::uint32_t    flyState : 3;
+    FLY_STATE        flyState : 3;
     std::uint32_t    lifeState : 4;
     KNOCK_STATE_ENUM knockState : 3;
     std::uint32_t    meleeAttackState : 4;
@@ -471,6 +410,12 @@ public:
     void SetKnockState(KNOCK_STATE_ENUM state) { actorState1.knockState = state; }
 
     SIT_SLEEP_STATE GetSitSleepState() const { return actorState1.sitSleepState; }
+
+    // Whether the actor is in the air. A perching one is not.
+    bool IsFlying() const { return actorState1.flyState != FLY_STATE::kNone && actorState1.flyState != FLY_STATE::kPerching; }
+
+    // Presumably works out the direction in which the actor moves.
+    void Function11d5f80(NiPoint3& a_direction, bool a_flag);  // callee at 0x11d5f80
 
     // 08
     ActorState1 actorState1;
@@ -624,6 +569,7 @@ class AIProcess
 {
 public:
     void KnockExplosion(Actor* actor, const NiPoint3& location, float magnitude);  // compared: 0x7237c0
+    void UpdateMovementDirection(Actor* a_actor);  // compared: 0x700e00
     void ClearMuzzleFlashes();
     void UpdateTimeBits();
     std::int32_t Function6f6470();

@@ -1,16 +1,18 @@
-// Source exposure: mixed (community headers; the 2013 map; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the 2013 map; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode, NiCollisionObject, bhkNiCollisionObject, bhkWorldObject, bhkRigidBody: EXE_RTTI
-// NiRTTI, NiPointer, NiTArray, BSVisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetRTTI, AsNode, AsBhkBlendCollisionObject, GetCollisionObject, name, baseRTTI, _ptr, body, children, _data, _capacity, _freeIdx, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI, NiTArray, BSVisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRTTI, AsNode, AsBhkBlendCollisionObject, GetCollisionObject, name, baseRTTI, body, children, _data, _capacity, _freeIdx, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetCollisionObject: SYMBOLS(tesv-2013-map)
 // NiAVObject::VisitRigidBodies1061220, RigidBodyVisitor1061220, ApplyToBody1061c50, IsKindOf, rigidBodyRtti3337678, sceneData, firstArgument, secondArgument, arrayVtable, Slot01, Slot04..Slot12, gap08, gap10, gap14, gap18: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:13697 (resembles this unit; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPointer_194880.h"
 
 class NiNode;
 class NiAVObject;
@@ -32,15 +34,6 @@ inline bool IsKindOf(const NiRTTI* rtti, const NiRTTI* type)
     }
     return false;
 }
-
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-
-    T* _ptr;
-};
 
 // An engine array; its used length is kept in _freeIdx.
 template <class T>

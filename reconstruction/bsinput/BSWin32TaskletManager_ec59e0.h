@@ -4,6 +4,9 @@
 // BSTaskletManager, BSWin32TaskletManager: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTaskletManager::~BSTaskletManager, ::unk08, BSWin32TaskletManager::criticalSection, ::unk20, ::unkA8, ::unk4B0, ::handle, object, section: GUESS(low)
 // _RTL_CRITICAL_SECTION, ::DebugInfo, ::LockCount, ::RecursionCount, ::OwningThread, ::LockSemaphore, ::SpinCount, DeleteCriticalSection, CloseHandle: the Windows API
+// BSWin32TaskletManager::BSWin32TaskletManager, a_taskletCount: GUESS(low)
+// BSWin32TaskletManager::GetSingleton: from bsinput/BSWin32TaskletManager_ec3870.h, labelled there
+// 0xec4f30, 0xAB0: OBSERVED; the constructor that GetSingleton at 0xec3870 calls, and the size the deleting destructor at 0xec59e0 frees
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -37,7 +40,10 @@ static_assert(sizeof(BSTaskletManager) == 0x20, "BSTaskletManager size");
 class BSWin32TaskletManager : public BSTaskletManager
 {
 public:
+    explicit BSWin32TaskletManager(std::uint32_t a_taskletCount);  // external: 0xec4f30
     ~BSWin32TaskletManager() override;
+
+    static BSWin32TaskletManager* GetSingleton();  // compared: 0xec3870
 
     std::uint8_t unk20[0x60];               // 20
     _RTL_CRITICAL_SECTION criticalSection;  // 80

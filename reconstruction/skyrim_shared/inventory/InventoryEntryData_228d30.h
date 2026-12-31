@@ -1,19 +1,15 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB; meh321's address library).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryEntryData, IsWorn, extraLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList, ExtraDataList::IsWorn: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // ExtraListNode, item, next, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class ExtraDataList
-{
-public:
-	bool IsWorn(bool a_checkRight, bool a_checkLeft) const;
-};
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class InventoryEntryData
 {

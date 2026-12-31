@@ -3,39 +3,30 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_6_f4_mbsuntypedpointerhandle-nipoint3copy-nipoint3.cpp:479
 // Adapted bodies: SummonCreatureEffect::SaveGame from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_6_f4_mbsuntypedpointerhandle-nipoint3copy-nipoint3.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SummonCreatureEffect, ActiveEffect, SummonPlacementEffect, TESForm, TESObjectREFR, Actor: EXE_RTTI
-// SummonCreatureEffect::SaveGame, SummonCreatureEffect::location, SummonCreatureEffect::rotation, SummonCreatureEffect::commandedActor, SummonCreatureEffect::summonPlacementEffect, ActiveEffect::SaveGame, SummonPlacementEffect::SaveGame, BGSSaveGameBuffer, NiPoint3, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// SummonCreatureEffect, ActiveEffect, SummonPlacementEffect: EXE_RTTI
+// SummonCreatureEffect::SaveGame, SummonCreatureEffect::location, SummonCreatureEffect::rotation, SummonCreatureEffect::commandedActor, SummonCreatureEffect::summonPlacementEffect, ActiveEffect::SaveGame, SummonPlacementEffect::SaveGame, BGSSaveGameBuffer, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // SummonCreatureEffect::placement, SummonCreatureEffect::summonStarted, SummonCreatureEffect::summonVisualPlaced: GUESS(low); bPlacement, bSummonStarted and bSummonVisualPlaced in the Fallout 4 body
 // SummonCreatureEffect::unkAC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // HandleManager18ff80, ActorPointer18ff80, BGSSaveGameBuffer::SaveFormID: names from the merged units that call the same functions
 // Slot00 to Slot2C, unk08: GUESS(low); placeholders for the parts not used here
+// TESForm: EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSPointerHandle, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 
@@ -59,13 +50,6 @@ class BGSSaveGameBuffer
 public:
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_endianSize, std::uint32_t a_flags);  // callee at 0x639f00, declared only
     void SaveFormID(const TESForm* a_form, std::uint32_t a_flags);                                                      // callee at 0x639b00, declared only
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 class SummonPlacementEffect

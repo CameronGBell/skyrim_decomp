@@ -7,18 +7,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharRigidBodyController, bhkCharRigidBodyController::sub_14061E990: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // bhkCharRigidBodyController::sub_14061E990: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, Vector4, x, y, z, w, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, kHavokScale: GUESS(low)
+// Vector4, x, y, z, w, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, kHavokScale: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct Vector4

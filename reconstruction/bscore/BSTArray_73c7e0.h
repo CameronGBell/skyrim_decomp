@@ -2,12 +2,16 @@
 // Code origin: original declarations; the constructors are written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_b_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:196 (similar body: BSTArray::BSTArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140276080.cpp:109 (similar body: BSTArray::begin, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b05740.cpp:93 (similar body: BSTArray::AddUninitialized, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // AppendIndex: GUESS(medium); named as in the merged BSTArrayAppendBase.h
-// _allocator, a_allocator, a_functor, a_count, functor, Allocator: GUESS(low)
+// BSTArray::AddUninitialized: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArray::begin, BSTArray::push_back, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _allocator, a_allocator, a_functor, a_count, functor, index, Allocator: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -87,6 +91,25 @@ public:
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
         InitialReserve(functor, a_capacity, sizeof(T));
+    }
+
+    // The first element.
+    T* begin() { return static_cast<T*>(this->_data); }
+
+    // Appends a copy of a_value; leaves the array as it is when there is no room.
+    void push_back(const T& a_value)
+    {
+        const std::uint32_t index = AddUninitialized();
+        if (index != static_cast<std::uint32_t>(-1)) {
+            begin()[index] = a_value;
+        }
+    }
+
+    // Makes room for one more element; returns its index, or -1 when that fails.
+    std::uint32_t AddUninitialized()
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        return AppendIndex(functor, this->_capacity, sizeof(T));
     }
     ~BSTArray();
 };

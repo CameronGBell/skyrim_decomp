@@ -6,22 +6,18 @@
 // Adapted bodies: none
 #include "BGSKeywordForm_1d8600.h"
 
+// The game's array delete. operator delete[], a_memory: GUESS(low); that it hands the memory to the memory manager is read from the image
+inline void operator delete[](void* a_memory) noexcept
+{
+    MemoryManager::Instance().Deallocate(a_memory, false);
+}
+
 inline BaseFormComponent::~BaseFormComponent() {}
 
-namespace
-{
-// ReclaimKeywordStorage: GUESS(low); the initialized heap owns the keyword-pointer array.
-inline void ReclaimKeywordStorage(void* keywordArray)
-{
-    if (g_memoryManagerGuard != 2)
-        g_memoryManager.EnsureInit(&g_memoryManagerGuard);
-    g_memoryManager.Deallocate(keywordArray, false);
-}
-}
-
+// The form owns the array of keywords, but not the keywords.
 BGSKeywordForm::~BGSKeywordForm()
 {
-    BGSKeyword** keywordArray = keywords;
-    if (keywordArray != nullptr)
-        ReclaimKeywordStorage(keywordArray);
+    if (keywords) {
+        delete[] keywords;
+    }
 }

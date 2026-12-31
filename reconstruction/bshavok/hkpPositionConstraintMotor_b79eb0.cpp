@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb79eb0 hkpPositionConstraintMotor::hkpPositionConstraintMotor
 // CI hash: 0xb79eb0 ??0hkpPositionConstraintMotor@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpPositionConstraintMotor_b79eb0.h"
 
 // Sets a new object to its starting values.

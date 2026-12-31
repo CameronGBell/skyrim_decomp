@@ -1,10 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0x636c80 Obj636c80::Function636c80
-// CI hash: 0x636c80 ?Function636c80@Obj636c80@@QEAAXXZ
+// 0x636c80 Obj636c80::DoNothing
+// CI hash: 0x636c80 ?DoNothing@Obj636c80@@QEAAXXZ
 // Adapted bodies: none.
+// The refreshed inventory identifies a complete no-op entry.
+// No known caller or virtual slot establishes its signature. The member form is provisional.
 #include "Obj636c80.h"
-void Obj636c80::Function636c80()
+
+// Leaves the object unchanged.
+void Obj636c80::DoNothing()
 {
 }

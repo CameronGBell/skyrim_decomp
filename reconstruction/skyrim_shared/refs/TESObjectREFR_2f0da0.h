@@ -1,32 +1,20 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community declarations, CrashLogger PDB names and the pinned image, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting; nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: EXE_RTTI
-// TESObjectREFR::data, TESObjectREFR::loadedData, TESObjectREFR::parentCell, TESObjectREFR::AddChange, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x0A, data 0x40, loadedData 0x68
+// TESObjectREFR::data, TESObjectREFR::loadedData, TESObjectREFR::parentCell, TESObjectREFR::AddChange, OBJ_REFR::angle, NiPoint3::y, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x0A, data 0x40, loadedData 0x68
 // TESObjectREFR::SetRotationY, LOADED_REF_DATA::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::ResetStartingPosition2e7310, TESObjectREFR::Slot000 to TESObjectREFR::Slot009, TESObjectREFR::unk08, LOADED_REF_DATA::head00, LOADED_REF_DATA::unk2A, kLoadedRefChangedFlag, kLoadedRefChangedBit: GUESS(low)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 #pragma once
 
 #include <cstdint>
+#include "OBJ_REFR_2e1810.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-class TESBoundObject;
 class TESObjectCELL;
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;
-    NiPoint3        angle;
-    NiPoint3        location;
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 struct LOADED_REF_DATA

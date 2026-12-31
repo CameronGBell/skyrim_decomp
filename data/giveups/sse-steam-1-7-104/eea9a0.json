@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeea9a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "swapped declaration order of the two index arrays, an array of two, combined declaration, late construction (best)"
+      ],
+      "still_differs": "the image builds both local index arrays before the first loop with the first at the lower stack address; no order gave that and its destruction order",
+      "suspected_cause": "needs NiTPrimitiveArray with inline constructor, destructor and a visible SetAtGrow (0xeebd60) in NiTPrimitiveArray_eee3f0.h, which an open PR changes",
+      "best_similarity": 65.8,
+      "similarity_basis": "346 of 526 bytes",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

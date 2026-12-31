@@ -9,13 +9,9 @@
 
 #include <utility>
 
-// Compiled in bssystem/WebRequest_1353b50.cpp.
-extern template WebRequest<Reply137f7f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply137f7f0>&&, bool, bool);  // callee at 0x137f7f0
-
 // Starts the request with the path made from a_input, sets the usual headers and passes a_source on, which is required.
 Request137f980::Request137f980(std::shared_ptr<Holder1305930> a_source, const Input137f980& a_input, RequestCallback<Reply137f7f0>&& a_callback) :
-    // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply137f7f0>(kMethod12, const_cast<char*>(MakePath1380320(a_input).text.Get()), kPriority0, std::move(a_callback), false, false)
+    WebRequest<Reply137f7f0>(kMethod12, MakePath1380320(a_input).GetPath(), kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
     SetSource13d48b0(this, a_source, false);

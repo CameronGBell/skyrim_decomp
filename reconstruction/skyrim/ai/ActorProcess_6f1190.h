@@ -16,6 +16,7 @@
 // Functionbe7920, request, item, g_unk31e0b30: GUESS(low); names as in the merged units, where the global has no type yet
 // IAnimationSetCallbackFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the target type of the pointer in RE/H/HighProcessData.h; declared again because the merged headers of the class add a second virtual function or an inline destructor
 // BSPathingLocation: from skyrim_shared/pathfinding/BSPathingNode.h; BSSpinLock, BSSpinLockGuard, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSSpinLock.h, bscore/BSSpinLockGuard_199fa0.h and bscore/BSTSmartPointer.h, labelled there
+// ActorProcess::Function6f2c20, ActorProcess::Function701cf0, a_actor, a_weaponDrawn: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,6 +25,8 @@
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSTSmartPointer.h"
 #include "skyrim_shared/pathfinding/BSPathingNode.h"
+
+class Actor;
 
 class TESForm
 {
@@ -93,6 +96,9 @@ public:
     void Function6f1190();               // compared: 0x6f1190
     bool Function6f2b20(bool a_always);  // compared: 0x6f2b20
     void Function703260();               // compared: 0x703260
+
+    void Function6f2c20(Actor* a_actor, bool a_weaponDrawn);  // callee at 0x6f2c20
+    void Function701cf0(Actor* a_actor);                      // compared: 0x701cf0
 
     TESForm* GetEquippedLeftHand() const;   // callee at 0x6eb4a0
     TESForm* GetEquippedRightHand() const;  // callee at 0x6eb4b0

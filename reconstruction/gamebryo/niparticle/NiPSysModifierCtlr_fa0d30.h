@@ -2,14 +2,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // NiPSysModifierCtlr, InterpTargetIsCorrectType: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRTTI, name, baseRTTI, NiRefObject, DeleteThis, NiObject, GetRTTI, NiObjectNET, NiParticleSystem, NiRTTI_NiParticleSystem, modifierList, NiTListItem, next, prev, element, NiTListBase, head, tail, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the modifier list is reduced to its list base
+// name, baseRTTI, GetRTTI, NiObjectNET, NiParticleSystem, NiRTTI_NiParticleSystem, modifierList, NiTListItem, next, prev, element, NiTListBase, head, tail, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the modifier list is reduced to its list base
+// NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
 // BSFixedString, empty, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image calls empty out of line
 // NiTimeController, target: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// modifierName, refCount, unknown*: GUESS(low); the interned name the controller looks up and unresolved storage
+// modifierName, unknown*: GUESS(low); the interned name the controller looks up and unresolved storage
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiObject_150ed00.h"
 
 class BSFixedString
 {
@@ -21,29 +24,7 @@ public:
     const char* data;  // 00
 };
 
-class NiRTTI
-{
-public:
-    const char*   name;      // 00
-    const NiRTTI* baseRTTI;  // 08
-};
-
 extern const NiRTTI NiRTTI_NiParticleSystem;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;  // 02
-};
 
 class NiObjectNET : public NiObject
 {

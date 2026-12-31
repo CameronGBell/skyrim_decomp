@@ -1,20 +1,16 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
+// Code origin: reconstruction from the pinned image with community names and declarations.
+// Source exposure: mixed (community headers, executable RTTI and the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAttackDataForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BaseFormComponent: STANDIN EXE_RTTI
 // BGSAttackDataForm::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent::~BaseFormComponent, unknown08: GUESS(low)
+// unknown08: GUESS(low)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through declarations/BaseFormComponent.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../../declarations/BaseFormComponent.h"
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() = default;
-};
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 class BGSAttackDataForm : public BaseFormComponent

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb06ba0 hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier
 // CI hash: 0xb06ba0 ??0hkbComputeRotationFromAxisAngleModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbComputeRotationFromAxisAngleModifier_b06ba0.h"
 
 // Sets a new object to its starting values.

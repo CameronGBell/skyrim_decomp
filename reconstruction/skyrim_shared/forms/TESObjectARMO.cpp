@@ -8,6 +8,7 @@
 // 0x27ef6c TESObjectARMO::dtor
 // 0x27ef00 TESObjectARMO::dtor
 // 0x27ef0c TESObjectARMO::dtor
+// The three secondary bases at 0x1D8, 0x1F0 and 0xB0 share the deleting destructor.
 // TESObjectARMO::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // CI hash: 0x27ef00 ??_ETESObjectARMO@@WBNI@EAAPEAXI@Z
 // CI hash: 0x27ef0c ??_ETESObjectARMO@@WBPA@EAAPEAXI@Z

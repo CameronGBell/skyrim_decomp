@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d2660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared actor and scratch array, then compared copied and borrowed matrices, marker order, and a shifted flag test."
+      ],
+      "still_differs": "354/638. The separate rotation buffer enlarges the frame and the skip flag is tested directly.",
+      "suspected_cause": "Rotation likely returns a matrix by value through the member call.",
+      "best_similarity": 55.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

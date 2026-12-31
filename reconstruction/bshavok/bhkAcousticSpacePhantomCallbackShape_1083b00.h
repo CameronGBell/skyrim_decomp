@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// bhkAcousticSpacePhantomCallbackShape::NotifyCollidableEntered, BGSAcousticSpaceListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkAcousticSpacePhantomCallbackShape, AcousticSpaceEvent, AcousticWorldOwner, PhysicsWorldData, CollidableRef, unk00, unk28, unk430, listener, ownerOffset, world, collidableA, collidableB, OnCollidableEntered: GUESS(low)
+// bhkAcousticSpacePhantomCallbackShape::NotifyCollidableEntered, bhkAcousticSpacePhantomCallbackShape::NotifyCollidableExited, BGSAcousticSpaceListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkAcousticSpacePhantomCallbackShape, AcousticSpaceEvent, AcousticWorldOwner, PhysicsWorldData, CollidableRef, unk00, unk28, unk430, listener, ownerOffset, world, collidableA, collidableB, OnCollidableEntered, OnCollidableExited, AcousticWorldOwner::GetData: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -31,6 +31,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void OnCollidableEntered(const AcousticSpaceEvent* a_event);  // 38
+    virtual void OnCollidableExited(const AcousticSpaceEvent* a_event);   // 40
 };
 
 struct PhysicsWorldData
@@ -42,6 +43,8 @@ static_assert(offsetof(PhysicsWorldData, listener) == 0xC5C8, "PhysicsWorldData:
 
 struct AcousticWorldOwner
 {
+    PhysicsWorldData* GetData() const { return unk430; }
+
     std::uint8_t unk00[0x430];  // 000
     PhysicsWorldData* unk430;   // 430
 };
@@ -65,4 +68,5 @@ class bhkAcousticSpacePhantomCallbackShape
 {
 public:
     void NotifyCollidableEntered(const CollidableRef* a_collidableA, const CollidableRef* a_collidableB);  // compared: 0x1083b00
+    void NotifyCollidableExited(const CollidableRef* a_collidableA, const CollidableRef* a_collidableB);   // compared: 0x1083b50
 };

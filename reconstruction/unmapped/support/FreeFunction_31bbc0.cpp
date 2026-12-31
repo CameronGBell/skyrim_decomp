@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_31bbc0.h"
 
-// Returns a pointer to the entry at index in g_entries31bbc0.
-Entry31bbc0* Function31bbc0(std::uint32_t index)
+// Returns the table entry with that index.
+const Entry31bbe0* Function31bbc0(std::uint32_t a_index)
 {
-    return &g_entries31bbc0[index];
+    return &g_table31bbe0[a_index];
 }

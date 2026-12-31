@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionc41800, Function110b650, Functionc1a790, JobQueuec41680::Functionbf9980: GUESS(low); placeholder names
 // Jobc41680, JobQueuec41680, Thread110b450, StepWorld110b450, Jobc41800, Job110b650: STANDIN GUESS(low); partial views, only what the code reads is declared
-// hkpSolverInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only its size is declared
+// hkpSolverInfo: declared and labelled in hkpSolverInfo_10d9d10.h
 // solverInfo: CRASHLOGGER_PDB(59818@2026.10.24); the PDB layout of hkpWorld places it at 0x2C0, inside dynamicsStepInfo
 // hkbWorld: EXE_RTTI STANDIN; only the function called here is declared
 // hkbWorld::updateCharacter: CRASHLOGGER_PDB(59818@2026.10.24); static here because no caller passes a this pointer
@@ -18,6 +18,7 @@
 
 #include "hkbCharacter_b17330.h"
 #include "hkpWorld_b5a190.h"
+#include "hkpSolverInfo_10d9d10.h"
 
 extern const char g_timerList19f5970[];
 extern const char g_timerList1a128c0[];
@@ -37,12 +38,6 @@ public:
     // callee at 0xbf9980; a guess: marks a_done as finished and writes the next job to a_next
     std::int32_t Functionbf9980(const Jobc41680* a_done, Jobc41680* a_next, std::uint32_t a_mode);
 };
-
-struct hkpSolverInfo
-{
-    std::uint8_t unk00[0x130];  // 000
-};
-static_assert(sizeof(hkpSolverInfo) == 0x130, "hkpSolverInfo size");
 
 // hkpWorld up to the solver settings of the current step.
 class StepWorld110b450 : public hkpWorld

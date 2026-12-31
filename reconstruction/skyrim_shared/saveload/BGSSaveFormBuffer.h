@@ -1,47 +1,24 @@
+// Code origin: reconstruction from the pinned image with community names and declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
+// Source exposure: mixed (community headers, executable RTTI and the pinned image).
 // BGSSaveFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSSaveGameBuffer: STANDIN EXE_RTTI
 // BGSSaveFormBuffer::GetActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offset 0x1A matches NG
-// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); underlying type uint8 as NG declares
 // FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); value 0x3E as NG declares
-// BGSSaveGameBuffer::~BGSSaveGameBuffer, unknown08, unknown18, TESForm::unknown08: GUESS(low)
+// BGSSaveGameBuffer::~BGSSaveGameBuffer, unknown08, unknown18: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bsscript/Actor_6c5220.h"
 
-class Actor;
-class TESObjectREFR;
-class TESForm;
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E,
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm() = default;
-    std::uint8_t unknown08[0x12];  // 08
-    FormType     formType;         // 1A
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-
-class TESObjectREFR : public TESForm
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 class BGSSaveGameBuffer
 {

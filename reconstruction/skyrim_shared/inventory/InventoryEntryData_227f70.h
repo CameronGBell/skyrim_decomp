@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names through an included shared header; sibling source fnv_decomp through the merged unit that Append follows; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names through an included shared header; sibling source fnv_decomp through the merged unit that Append follows; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the list class follows the merged InventoryEntryData_227ef0.h and the append step the merged bsscript/Script_344620.h; the copy itself is written from the pinned image listing; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager: from bscore/MemoryManager.h; labelled there
 // InventoryEntryData, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged InventoryEntryData_227ef0.h has neither the copy constructor nor a node that starts with an item

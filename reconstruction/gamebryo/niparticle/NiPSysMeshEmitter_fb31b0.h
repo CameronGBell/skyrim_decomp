@@ -1,19 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// NiPSysMeshEmitter, NiPSysMeshEmitter::IsEqual, NiPSysEmitter, NiObject, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysMeshEmitter, NiPSysMeshEmitter::IsEqual, NiPSysEmitter, NiObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::IsEqual, NiPSysEmitter::IsEqual, MeshEmitterArray, Unk_00..Unk_1B, fields, parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class NiObject

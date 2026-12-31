@@ -1,34 +1,32 @@
-// Source exposure: mixed (CrashLogger name, sibling shape and the pinned image listing).
-// Code origin: adapted from the cited sibling shape; layout checked against the pinned image listing
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// BuildInstructionOffsetMapFunctor: CRASHLOGGER_PDB(59818@2026.10.24); the class whose deleting destructor this is
+// FunctorBase14dc860, unk08, unk18: GUESS(low) STANDIN; a base whose destructor is called, and the table
+// ScatterTable_14dc490: from the included header, labelled there
 // SPDX-License-Identifier: CC0-1.0
-// BuildInstructionOffsetMapFunctor: CRASHLOGGER_PDB(59818@2026.10.24); the class owning the deleting destructor, read from the PDB's destructor name
-// FunctorBase, FunctorMember, member, unknown20: GUESS(low); stand-ins for a base with an out-of-line destructor and a member with one
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-class FunctorBase
+#include "../support/ScatterTable_14dc490.h"
+
+class FunctorBase14dc860
 {
 public:
-    virtual ~FunctorBase();  // 00
+    FunctorBase14dc860();
+    virtual ~FunctorBase14dc860();  // 00, callee at 0x14a33f0
 
-    std::uint8_t unknown08[0x10];  // 08
+    std::uint8_t unk08[0x10];  // 08
 };
-static_assert(sizeof(FunctorBase) == 0x18, "FunctorBase size");
+static_assert(sizeof(FunctorBase14dc860) == 0x18, "FunctorBase14dc860 size");
 
-struct FunctorMember
-{
-    ~FunctorMember();
-
-    void* data;  // 00
-};
-
-class BuildInstructionOffsetMapFunctor : public FunctorBase
+class BuildInstructionOffsetMapFunctor : public FunctorBase14dc860
 {
 public:
-    BuildInstructionOffsetMapFunctor();
+    BuildInstructionOffsetMapFunctor();  // emission helper, not compared
 
-    FunctorMember member;  // 18
-    std::uint8_t unknown20[0x20];  // 20
+    ScatterTable_14dc490 unk18;  // 18
 };
-static_assert(sizeof(BuildInstructionOffsetMapFunctor) == 0x40, "BuildInstructionOffsetMapFunctor size");
+static_assert(offsetof(BuildInstructionOffsetMapFunctor, unk18) == 0x18, "unk18 offset");
+static_assert(sizeof(BuildInstructionOffsetMapFunctor) == 0x40, "the size the deleting destructor frees");

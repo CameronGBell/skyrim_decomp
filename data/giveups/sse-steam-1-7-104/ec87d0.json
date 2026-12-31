@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec87d0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "six forms on the merged stream classes; an inline base constructor gained most, a placement new loses the cleanup"
+      ],
+      "still_differs": "the pointer of the allocation is kept for the cleanup; about 10% of the instructions",
+      "suspected_cause": "an operator new of the class",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

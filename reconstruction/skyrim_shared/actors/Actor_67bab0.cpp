@@ -7,5 +7,5 @@
 // Forwards the call to the table entry at slot 287 of this object's dispatch table.
 void Actor::Function67bab0()
 {
-    return vtable->slot287(this);
+    UpdateActor3DPosition();
 }

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x53c370",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "visible and hidden destructors",
+        "several forms of delete",
+        "other forms of the map lookup"
+      ],
+      "still_differs": "destruction and release of the array are two steps here",
+      "suspected_cause": "the original joins destruction and release",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

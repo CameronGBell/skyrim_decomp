@@ -2,19 +2,14 @@
 // Code origin: original reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator, NiBlendInterpolator::NiBlendInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiInterpolator, NiObject, NiRefObject, lastTime, _refCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator, NiObject, lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // flags, arraySize, interpolatorCount, singleIndex, highPriority, nextHighPriority, interpArray, singleInterpolator, weightThreshold, singleTime, highWeightSum, nextHighWeightSum, highEaseSpinner: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include "../../declarations/NiRefObject.h"
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    std::uint32_t _refCount;
-};
 class NiObject : public NiRefObject
 {
 public:

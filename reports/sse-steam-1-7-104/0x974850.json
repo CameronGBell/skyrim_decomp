@@ -26,12 +26,15 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "11a9d1eda559e3a6b22839d6d5353b04b89840391e823d85b9f818da093f4f76",
+        "object_sha256": "2957346e621ed5be00df4c5649cdc2c0cceb52287ad0379b26a291d7584fb6ce",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_3aa130.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/interface/ApparelUnequipper_974850.cpp",
           "reconstruction/skyrim/interface/ApparelUnequipper_974850.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
           "reconstruction/skyrim_shared/forms/TESForm_39de90.h",
           "reconstruction/skyrim_shared/inventory/IItemChangeVisitor_974850.h"
         ]
@@ -39,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "ac3eaa19ba87aee8f4931f7e270fcb378f5b6818",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "a7955830697dfb1e802abf24b0a5bce2e71f8e6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 52865680246,
     "rva": "0x974850",
     "schema": 2,
-    "source_sha256": "12ee8c79cb87dfcc48f6d6c9daa3f5c70091ddd7faf312dbffbd283a46d49549",
+    "source_sha256": "c357ac174e00ca2f171313a7f6d622f1200bcc11ad1155add8d284f127c54ab3",
     "status": "pass",
     "symbols": [
       "?Visit@ApparelUnequipper@@UEAAIPEAVInventoryEntryData@@@Z"
@@ -102,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "aa78e2ead3b0f48b05be4209a89376f118683bf4c77489c75ce3243b9fe7f648",
           "code_sections": 3,
-          "object_sha256": "11a9d1eda559e3a6b22839d6d5353b04b89840391e823d85b9f818da093f4f76"
+          "object_sha256": "2957346e621ed5be00df4c5649cdc2c0cceb52287ad0379b26a291d7584fb6ce"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/ApparelUnequipper_974850.cpp",
-          "source_revision": "12ee8c79cb87dfcc48f6d6c9daa3f5c70091ddd7faf312dbffbd283a46d49549"
+          "source_revision": "c357ac174e00ca2f171313a7f6d622f1200bcc11ad1155add8d284f127c54ab3"
         },
         "symbol_map_sha256": "fdb8aa1744b002165695651c2eaa0f6aec0fe80298325c83400e65492d587b56",
         "target": {
@@ -195,12 +198,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/ApparelUnequipper_974850.cpp",
-    "digest": "12ee8c79cb87dfcc48f6d6c9daa3f5c70091ddd7faf312dbffbd283a46d49549",
+    "digest": "c357ac174e00ca2f171313a7f6d622f1200bcc11ad1155add8d284f127c54ab3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_3aa130.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/interface/ApparelUnequipper_974850.cpp",
       "reconstruction/skyrim/interface/ApparelUnequipper_974850.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
       "reconstruction/skyrim_shared/forms/TESForm_39de90.h",
       "reconstruction/skyrim_shared/inventory/IItemChangeVisitor_974850.h"
     ]

@@ -6,6 +6,7 @@
 // RayCastInput, normal, hitFraction, extraInfo, unk18, unk1C, shapeKeys, shapeKeyIndex, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpBoxShape (hkpConvexShape, hkpSphereRepShape)
+// radius, halfExtents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in hkpBoxShape_b37030.h
 #pragma once
 
 #include <cstddef>
@@ -56,4 +57,8 @@ public:
     virtual void   Unk07();
     virtual hkBool CastRay(const RayCastInput& a_input, RayCastOutput& a_output) const;
     virtual void   CastRayWithCollector(const RayCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector) const;
+
+    float radius;           // 20
+    hkVector4 halfExtents;  // 30
 };
+static_assert(offsetof(hkpBoxShape, halfExtents) == 0x30, "half extents offset");

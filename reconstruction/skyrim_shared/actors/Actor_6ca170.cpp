@@ -8,7 +8,7 @@
 EnchantmentItem* Actor::GetEquippedWeaponEnchantment(bool a_leftHand)
 {
     EnchantmentItem* result = nullptr;
-    InventoryEntryData* entry = GetEquippedWeaponEntry(a_leftHand);
+    InventoryEntryData* entry = (currentProcess ? currentProcess->GetCurrentlyEquippedWeapon(a_leftHand) : nullptr);
     if (entry) {
         result = entry->object->GetEnchantment(entry->GetFirstExtraList());
     }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1195e10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "five forms: destination in a local, order of the minimum, the index written in other ways"
+      ],
+      "still_differs": "two registers are swapped, and one index is computed with 32 bits; about 35% of the instructions",
+      "suspected_cause": "types of the counts",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (local pinned-image analysis and community declarations).
+// Source exposure: mixed (local pinned-image analysis and community declarations; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from local observations.
 // Adapted bodies: AutoMemContext ctor/dtor match sibling shape (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
@@ -8,12 +8,16 @@
 // NiRefObject, DeleteThis, IAllocatorFunctor, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // CommitAlwaysRenderChildAdd, ChildRef, AddRef, ReleaseRef, g_memoryContext, savedContext, AllocateSlot, Append, EntryAt, ptr, storage, allocCount, itemCount, targetAlloc, unrecovered00, unrecovered0C: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_f4.cpp:61 resembles AutoMemContext::~AutoMemContext (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "NiRefObject_fda600.h"
 
 extern __declspec(thread) std::uint32_t g_memoryContext;
 
@@ -30,31 +34,6 @@ struct AutoMemContext
 
     std::uint32_t savedContext;
 };
-
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void AddRef()
-    {
-        // Reference counts are updated concurrently across threads.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    void ReleaseRef()
-    {
-        // Reference counts are updated concurrently across threads.
-        const std::uint32_t remaining = _InterlockedDecrement(&_refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-
-    long _refCount;              // 08
-    std::uint32_t unrecovered0C; // 0C
-};
-static_assert(offsetof(NiRefObject, _refCount) == 0x08, "NiRefObject::_refCount offset");
 
 struct NiAVObject : NiRefObject
 {

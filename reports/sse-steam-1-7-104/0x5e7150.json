@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,30 +26,38 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1f0e0ebf7ff7fca7129532f3b8aa5d797c874044cad19f97d87119f4f3664223",
+        "object_sha256": "e2a83cbbb12dbc2b10ad66c2f8ca0cba05dea004c6bba1a417c4e1d0610b2494",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.cpp",
           "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.h",
           "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52885960046,
     "rva": "0x5e7150",
     "schema": 2,
-    "source_sha256": "4f3c4aa724969c97063080cb77984752960f3834813509f65cd0abcfb06105bb",
+    "source_sha256": "fea178e5eef6c9e6b08e3d2c323deacc61890f72b268b12b58fc9842fa05c284",
     "status": "pass",
     "symbols": [
       "?Function5e7150@ValueModifierEffect_5e7150@@QEAAPEAVActor@@XZ"
@@ -94,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3aac33d976436942eee4a33203d3bae755500eb6172ed86f1050b1ce88dcee68",
           "code_sections": 1,
-          "object_sha256": "1f0e0ebf7ff7fca7129532f3b8aa5d797c874044cad19f97d87119f4f3664223"
+          "object_sha256": "e2a83cbbb12dbc2b10ad66c2f8ca0cba05dea004c6bba1a417c4e1d0610b2494"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.cpp",
-          "source_revision": "4f3c4aa724969c97063080cb77984752960f3834813509f65cd0abcfb06105bb"
+          "source_revision": "fea178e5eef6c9e6b08e3d2c323deacc61890f72b268b12b58fc9842fa05c284"
         },
         "symbol_map_sha256": "037f31cdd032c06dadf2b378e01a1e041149bd5c059de919883068cad856524a",
         "target": {
@@ -177,13 +185,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.cpp",
-    "digest": "4f3c4aa724969c97063080cb77984752960f3834813509f65cd0abcfb06105bb",
+    "digest": "fea178e5eef6c9e6b08e3d2c323deacc61890f72b268b12b58fc9842fa05c284",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.cpp",
       "reconstruction/skyrim/magic/ValueModifierEffect_5e7150.h",
       "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "unwit1",

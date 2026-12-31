@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb40690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "other forms of the child test and of the filter call"
+      ],
+      "still_differs": "a temporary of the child test takes room that the target does not have",
+      "suspected_cause": "the small result class of the child test",
+      "best_similarity": 57.63,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms: one loop, and two loops with a helper for the bit test, which gained most"
+      ],
+      "still_differs": "the registers of the three parameters, and one is kept in its home slot; about 51% of the instructions",
+      "suspected_cause": "the shape of the loop over the children",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

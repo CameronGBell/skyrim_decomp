@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3b870",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared scoped counted pointers with explicit retain and release around a depth swap and reinsert."
+      ],
+      "still_differs": "143/500 best. Holding a counted pointer adds exception cleanup and changes register choices in both branches.",
+      "suspected_cause": "The list entry ownership and whether removal can throw remain uncertain.",
+      "best_similarity": 28.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

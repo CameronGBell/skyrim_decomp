@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0x1127ec0 Record1127ec0::Record1127ec0
 // Adapted bodies: none
+// Sets the integer sentinel and copies the shared initial vector. The other fields are untouched.
 #include "Record1127ec0.h"
 
 // Sets the number at 0x0C to -1 and the vector at 0x50 to a global vector; the other members stay unset.

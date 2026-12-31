@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the buffer creation steps follow Renderer::CreateTriShapeRendererData in bsshader/Renderer.cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_9_f4.cpp:265 resembles TriShape::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: Renderer::CreateTriShapeRendererData (bsshader/Renderer.cpp, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -8,7 +8,7 @@
 std::uint32_t Actor::GetSoulLevel()
 {
     if (currentProcess && !currentProcess->Function728580()) {
-        std::uint8_t flag = Function6acad0();
+        std::uint8_t flag = OwnerIsNPC();
         return TESSoulGem::GetSoulLevel(GetLevel(), flag);
     }
     return 0;

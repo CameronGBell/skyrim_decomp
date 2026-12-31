@@ -28,8 +28,8 @@
 
 #pragma once
 #include <cstdint>
-// NiRefObject, _refCount, _pad0C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiRefObject { public: virtual ~NiRefObject(); volatile std::uint32_t _refCount; std::uint32_t _pad0C; };
+#include "../../declarations/NiRefObject.h"
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class NiStream;
 class NiObject : public NiRefObject { public: void SaveBinary(NiStream&); void CopyTo(NiObject*); };

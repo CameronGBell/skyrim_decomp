@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a010d16a6e72ef0aaa29632946b059e1b408bd5dc7f9e7bf756ad0bc30dda5a9.json",
+  "versions": [
+    {
+      "sha256": "a010d16a6e72ef0aaa29632946b059e1b408bd5dc7f9e7bf756ad0bc30dda5a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13045f0@@YA?AV?$shared_ptr@VPlayer_13045f0@@@std@@PEBDII@Z",
+        "??$allocate_shared@VPlayer_13045f0@@V?$HookAllocator1303660@VPlayer_13045f0@@@@$$V@std@@YA?AV?$shared_ptr@VPlayer_13045f0@@@0@AEBV?$HookAllocator1303660@VPlayer_13045f0@@@@@Z",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?g_overflowMsg_13045f0@@3QBDB",
+        "?Wrap125a220@GuardedLogEmitters1@@SAXPEAX_NPEBD@Z",
+        "?Copy@CheckedCopy1307420@@SAHPEAX_KPEBX1@Z",
+        "?GetPlayerLock_13045f0@@YAPEAULock13821d0@@XZ",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "?g_nextPlayerId_13045f0@@3_KA",
+        "?GetPlayerMap_13045f0@@YAPEAV?$map@_KV?$shared_ptr@VPlayer_13045f0@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@@@@std@@XZ",
+        "?piecewise_construct@std@@3Upiecewise_construct_t@1@B",
+        "??$_Buynode@AEBUpiecewise_construct_t@std@@V?$tuple@AEB_K@2@V?$tuple@$$V@2@@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VPlayer_13045f0@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@PEAX@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@AEB_K@1@$$QEAV?$tuple@$$V@1@@Z",
+        "??$_Insert_hint@AEAU?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@VPlayer_13045f0@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@@@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@@std@@@std@@@1@AEAU?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@1@PEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VPlayer_13045f0@@@std@@@std@@PEAX@1@@Z",
+        "?Start@Player_13045f0@@QEAA?AUAsyncProxy_13045f0@@XZ",
+        "?Release@AsyncHandle_13045f0@@QEAAXXZ",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "gLogChannel_20d5040",
+        "?LogFilter_13045f0@@YA_NIH@Z",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_emptyUuidMsg_13045f0@@3QBDB",
+        "?Function12d7c70@Obj12d7c70@@SAXIPEBDZZ",
+        "LogSinkEn_128c1a0",
+        "?Function12d7cb0@Obj12d7cb0@@SAXIPEBDZZ",
+        "??1?$shared_ptr@VPlayer_13045f0@@@std@@QEAA@XZ",
+        "??1LockGuard_12f9b10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

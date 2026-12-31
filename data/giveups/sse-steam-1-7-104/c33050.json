@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc33050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft: timer, shape lookups, one of two calls and the release of the stack block"
+      ],
+      "still_differs": "the names of the saved registers and the instruction order; about 35% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "other timer forms"
+      ],
+      "still_differs": "the target keeps one more value over the loop",
+      "suspected_cause": "the timer helper",
+      "best_similarity": 58.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

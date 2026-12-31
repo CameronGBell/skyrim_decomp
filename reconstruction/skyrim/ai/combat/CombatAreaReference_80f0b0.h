@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; one name from fo4-private through a merged unit).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; one name from fo4-private through a merged unit). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: from the pinned image listing; the parts that follow merged units are listed under Adapted bodies
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_2_o2.cpp:352 resembles BGSLoadGameBuffer::LoadFormID (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: CombatArea::LoadGame, BGSLoadGameBuffer::ReadForm and BGSLoadGameBuffer::LoadValue follow the merged skyrim/ai/combat/CombatArea_80e7f0; BGSLoadGameBuffer::LoadFormID follows the merged skyrim/ai/BGSAIWorldLocationInteriorCell_449430; MakeHandle follows the merged bscore/BSPointerHandleManagerInterface (GetHandle)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (similar body: NiRefObject::DecRefCount; found by the similarity scan, nothing was adapted; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (similar body: NiRefObject::IncRefCount; found by the similarity scan, nothing was adapted; CC0-1.0)
@@ -16,7 +19,7 @@
 // ReadSavedFormID, ReadForm, LoadValue, wantedID, savedID, loaded, destination, byteCount, swapSize, saveBuffer: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
 // CombatArea::LoadGame, CombatAreaRadius::LoadGame, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::LoadGame, CombatAreaReference::reference, CombatAreaReference::unk54, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, AreaLocation::LoadGame: GUESS(low); the members carry the names of the merged save function in CombatAreaReference_80ef80.h
 // MakeHandle, a_ref, a_out, invalid, result, g_invalidHandle219e55c: GUESS(low); the global keeps the name most merged units give it
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
@@ -25,6 +28,7 @@
 #include <intrin.h>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The merged CombatAreaReference_80ef80.h and CombatArea_80e7f0.h declare these classes for one function each: the first
 // has no load functions, the second has a TESForm without a function table, which a checked cast needs.
@@ -91,14 +95,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // A position and the space that holds it.

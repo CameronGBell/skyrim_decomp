@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; Skyrim LE symbol map; the pinned image listing).
 // Code origin: original implementation written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GASGlobalFunctions::parseFloat, GASGlobalFunctions::isNaN, GASGlobalFunctions::isFinite: OBSERVED; the names of native functions in the tables of the image
+// GASGlobalFunctions::parseInt, GASGlobalFunctions::parseFloat, GASGlobalFunctions::isNaN, GASGlobalFunctions::isFinite: OBSERVED; the names of native functions in the tables of the image
 // NotANumber_d0b210, StringToDouble_cfc330, GASGlobalFunctions::kExponentBits, GASGlobalFunctions::kFractionBits, GASGlobalFunctions::kNegativeInfinityBits, GASGlobalFunctions::GetBits, GASGlobalFunctions::IsNaN, GASGlobalFunctions::IsNegativeInfinity, GASGlobalFunctions::IsPositiveInfinity: GUESS(low)
 // GASGlobalFunctions: GUESS(low) STANDIN
 // Adapted bodies: none.
@@ -16,6 +16,7 @@ double StringToDouble_cfc330(const char* a_text, char** a_end);
 class GASGlobalFunctions
 {
 public:
+    static void parseInt(const GASFnCall& a_call);
     static void parseFloat(const GASFnCall& a_call);
     static void isNaN(const GASFnCall& a_call);
     static void isFinite(const GASFnCall& a_call);

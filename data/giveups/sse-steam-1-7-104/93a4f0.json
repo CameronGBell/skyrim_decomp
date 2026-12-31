@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x93a4f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft of the line intersection, with the precise and the fast floating point setting"
+      ],
+      "still_differs": "all four numbers of the edge are loaded first and stay in registers; about 86% of the instructions",
+      "suspected_cause": "the local variables for the points",
+      "best_similarity": 14.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

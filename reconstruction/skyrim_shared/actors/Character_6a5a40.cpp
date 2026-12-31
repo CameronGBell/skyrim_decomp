@@ -6,11 +6,11 @@
 // Adapted bodies: none
 #include "Character_6a5a40.h"
 
-// Runs a call on the actor's Function6a5540 object while the thread's allocation context is switched.
+// Runs a call on the actor's mover while the thread's allocation context is switched.
 // The arguments and return type follow the observed callers and uses; the community prototype records none.
 void Character::Function6a5a40(void* a_arg1, float a_arg2, float a_arg3, void* a_arg4)
 {
     AutoMemContext context(0x4E);
     currentProcess->Function6f41d0(this, &a_arg4);
-    Function6a5540()->Function790180(a_arg1, a_arg2, a_arg3, a_arg4);
+    GetActorMover()->Function790180(a_arg1, a_arg2, a_arg3, a_arg4);
 }

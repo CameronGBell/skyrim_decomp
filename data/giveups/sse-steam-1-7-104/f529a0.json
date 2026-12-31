@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf529a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "48 forms: index loops over the sequences that deactivate each one and remove it into a smart pointer",
+        "smart pointers with four release forms, and a helper that returns the removed sequence"
+      ],
+      "still_differs": "the size of the frame and the assignment of the saved registers",
+      "suspected_cause": "one more local or temporary that leaves no other trace",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "internal",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

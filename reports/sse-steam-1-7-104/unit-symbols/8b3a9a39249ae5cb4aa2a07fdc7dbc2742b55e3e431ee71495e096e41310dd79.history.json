@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8b3a9a39249ae5cb4aa2a07fdc7dbc2742b55e3e431ee71495e096e41310dd79.json",
+  "versions": [
+    {
+      "sha256": "8b3a9a39249ae5cb4aa2a07fdc7dbc2742b55e3e431ee71495e096e41310dd79",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "?GetMaxWardPower@Actor@@QEBAMXZ",
+        "?Function727fa0@AIProcess@@QEBAMXZ"
+      ]
+    }
+  ]
+}

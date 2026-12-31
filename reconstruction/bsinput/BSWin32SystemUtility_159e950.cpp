@@ -13,7 +13,7 @@
 // Asks Steam for an encrypted ticket, or reports at once that none can be had.
 void BSWin32SystemUtility::RequestEncryptedAppTicket()
 {
-    if (steamAPIInitialized && SteamUser() && !gUnk143699EE0) {
+    if (steamAPIInitialized && SteamUser() && !gUnk143699EE0[0]) {
         std::uint32_t data = 0;
         encryptedTicketResult.Set(SteamUser()->RequestEncryptedAppTicket(&data, sizeof(data)), this,
             &BSWin32SystemUtility::OnEncryptedAppTicket);

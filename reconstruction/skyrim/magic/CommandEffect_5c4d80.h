@@ -1,42 +1,30 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing, sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CommandEffect, CommandEffect::Finish, CommandEffect::commandedActor, ActiveEffect, ActiveEffect::Finish, ActiveEffect::caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 15 and the members of RE/C/CommandEffect.h and RE/A/ActiveEffect.h; the RTTI of the vftable holding 0x5c4d80 agrees
-// ActiveEffect::Slot00 to ActiveEffect::Slot14, ActiveEffect::unk08, ActiveEffect::unk38, Actor::Function6d8ac0, a_effect: STANDIN GUESS(low)
+// ActiveEffect::Slot00 to ActiveEffect::Slot14, ActiveEffect::unk08, ActiveEffect::unk38: STANDIN GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the image looks the commanded actor up through 0x18ff80, a third copy of the lookup; the names of the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h
-// TESForm, TESObjectREFR, ObjectRefHandle, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
+// ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
-// BSPointerHandleManagerInterface, BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// Actor::Function6d8ac0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSPointerHandleManagerInterface, NiPointer, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleLookup: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
 class ActiveEffect;
-
-class Actor : public TESObjectREFR
-{
-public:
-    void Function6d8ac0(ActiveEffect* a_effect);  // compared callee: 0x6d8ac0
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

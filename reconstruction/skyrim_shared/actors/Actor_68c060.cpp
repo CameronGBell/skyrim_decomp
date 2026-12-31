@@ -16,7 +16,7 @@ bool Actor::CanAttackActor(Actor* a_target)
             (this == g_actor31df300 || TestFlagBit(boolBits, 26) || TestFlagBit(a_target->boolBits, 26))) {
             return true;
         }
-        const auto aggression = static_cast<std::int32_t>(actorValueOwner.GetActorValue(0));
+        const auto aggression = static_cast<std::int32_t>(GetActorValue(ActorValue::kAggression));
         return Function68c170(a_target, aggression, true);
     }
     return false;

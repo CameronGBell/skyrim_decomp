@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x367610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 8 forms with fast floats, the merged scoped array and the merged scale function"
+      ],
+      "still_differs": "order of the argument stores and of three products; about 13% of the instructions",
+      "suspected_cause": "two vectors share a stack slot",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

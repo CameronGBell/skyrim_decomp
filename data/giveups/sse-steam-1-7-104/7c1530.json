@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c1530",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a search for the pair, then the grown vector; about 30 forms of the loop"
+      ],
+      "still_differs": "the loop keeps a byte offset in the original and a pointer here",
+      "suspected_cause": "another iterator over the entries",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

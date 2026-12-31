@@ -1,18 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::SetCriticalStage: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
-// FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h)
-// Actor::SetCriticalStage: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix; declared with the stage parameter as in the merged unit skyrim_shared/actors/Actor_6939e0.h
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, actor: GUESS(low)
+// actor: GUESS(low)
 // stage: GUESS(low); the parameter name of the merged unit skyrim_shared/actors/Actor_6939e0.h
+// FormType::ActorCharacter, TESForm::formType, TESForm, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor::SetCriticalStage: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,39 +24,10 @@ struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class Actor;
-
-class TESObjectREFR : public TESForm
-{
-public:
-    Actor* AsActor();
-
-    std::uint8_t unk20[0x80];  // 20
-};
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class Actor : public TESObjectREFR
-{
-public:
-    void SetCriticalStage(unsigned stage);  // compared callee: 0x6939e0
-};
 
 // Returns this reference as an Actor when its form type says it is one, otherwise null.
 inline Actor* TESObjectREFR::AsActor()

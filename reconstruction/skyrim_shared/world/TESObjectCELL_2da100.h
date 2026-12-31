@@ -4,26 +4,16 @@
 // LOADED_CELL_DATA, decalRefs: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Get3D2 at slot 0x70 of the vtable
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESObjectCELL::Function2da100, HandlePushArray2da100, Function17e070, NiAVObject, Function18, unk00, TESForm::unk08: GUESS(low)
+// TESObjectCELL::Function2da100, HandlePushArray2da100, Function17e070, unk00, TESForm::unk08: GUESS(low)
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiAVObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../declarations/NiAVObject.h"
 
-// NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiRTTI;
-
-// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the result of TESObjectREFR::Get3D2.
-class NiAVObject
-{
-public:
-    virtual void N00();                          // 00
-    virtual void N01();                          // 01
-    virtual const NiRTTI* GetRTTI() const;       // 02
-    virtual void*          Function18();         // 03
-};
 
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 112 slots precede Get3D2.
 class TESForm

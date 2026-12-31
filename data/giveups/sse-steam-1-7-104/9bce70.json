@@ -17,6 +17,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other places of the visitor",
+        "other lifetimes of the lock and of the allocation context",
+        "other ways to clean the array"
+      ],
+      "still_differs": "the size agrees; the policy and the saved allocation context are kept the other way round",
+      "suspected_cause": "not known",
+      "best_similarity": 61.1,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

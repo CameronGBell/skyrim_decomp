@@ -98,7 +98,7 @@ class ExtraPackage : public BSExtraData
 public:
     static constexpr ExtraDataType kType = ExtraDataType::kPackage;
 
-    ExtraPackage(TESPackage* a_package, std::int32_t a_index, ObjectRefHandle a_target, bool a_actionComplete, bool a_activated, bool a_doneOnce);  // callee at 0x181a20
+    ExtraPackage(TESPackage* a_package, std::int32_t a_index, ObjectRefHandle a_target, bool a_actionComplete, bool a_activated, bool a_doneOnce);  // compared: 0x181a20
 
     TESPackage* package;       // 10
     ObjectRefHandle target;    // 18

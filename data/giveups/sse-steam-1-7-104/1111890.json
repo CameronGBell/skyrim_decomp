@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1111890",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft of the constructor, without exception handling"
+      ],
+      "still_differs": "the addressing of the loop, the saved registers and a signed comparison; about 64% of the instructions",
+      "suspected_cause": "the array of arrays",
+      "best_similarity": 36.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

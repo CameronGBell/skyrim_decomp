@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations and function bodies; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations and function bodies; CrashLogger PDB names). See NiTArray_2d6180.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the array of scene objects comes from gamebryo/nimain/NiTArray_2d6180.h, which adapts merged and sibling code named there.
 // Adapted bodies: MeshPoolList::SetAt follows NiTArray::SetAt of the merged gamebryo/nimain/NiNode_ee1330.h (sibling source below, CC0-1.0); NiTObjectArray::NiTObjectArray follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h (MIT); the included headers name theirs.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespaceeffect.cpp:195 (similar body: NiTArray::SetAt)

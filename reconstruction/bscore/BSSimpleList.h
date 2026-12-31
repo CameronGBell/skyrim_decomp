@@ -2,17 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing, except the adapted bodies named below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::AddHead, BSSimpleList::RemoveAll and BSSimpleList::~BSSimpleList from fo4-private@1b765c70 src/BSCore/BSSimpleList.h:112, :66 and :49 (author-permission), as in the merged bscore/BSSimpleList_2409f0.h and bscore/BSSimpleList_18ea50.h; BSSimpleList::IsEmpty, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTList.h:232 (MIT)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:69 resembles BSSimpleList::IsEmpty (:69), RemoveAll (:78), ~BSSimpleList (:91), AddHead (:97) and RemoveHead (:114) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:69 resembles BSSimpleList::IsEmpty (:69), RemoveAll (:78), ~BSSimpleList (:91), AddHead (:97), RemoveHead (:114) and AddTail (:39) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5557 resembles BSSimpleList::~BSSimpleList (:5557) and RemoveAll (:5561) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:34843 resembles BSSimpleList::AddHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:32965 resembles BSSimpleList::RemoveHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404812d0.cpp:120 resembles BSSimpleList::RemoveAll (:120) and AddHead (:134) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:114 resembles BSSimpleList::~BSSimpleList (:114) and RemoveHead (:162) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles the class operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; partial views, other headers declare their own
 // BSSimpleList::BSSimpleList, BSSimpleList::~BSSimpleList, BSSimpleList::AddHead, BSSimpleList::RemoveAll, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
-// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_size, a_ptr, a_item, a_create, a_data, node, a_delete, next, previous: GUESS(low)
+// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove, BSSimpleList::AddTail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_size, a_ptr, a_item, a_create, a_data, node, a_delete, next, previous, last: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,6 +60,22 @@ public:
                 m_item = a_item;
             } else {
                 m_item = a_item;
+            }
+        }
+    }
+
+    // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored.
+    void AddTail(const T& a_item)
+    {
+        if (a_item) {
+            BSSimpleList* last = this;
+            while (last->m_pkNext) {
+                last = last->m_pkNext;
+            }
+            if (last->m_item) {
+                last->m_pkNext = new BSSimpleList(a_item);
+            } else {
+                last->m_item = a_item;
             }
         }
     }

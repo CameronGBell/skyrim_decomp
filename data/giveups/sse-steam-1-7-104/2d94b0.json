@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d94b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared pointer maps with named keys, lookup by constructor or returned holder, raw adoption and nested checks."
+      ],
+      "still_differs": "The two map insertions align in outline. The lookup temporary and the saved thread context change the frame size.",
+      "suspected_cause": "Adopting a raw result extends the lifetime of an independent local beyond lookup.",
+      "best_similarity": 58.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

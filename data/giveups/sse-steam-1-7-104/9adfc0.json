@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9adfc0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "two forms of the walk over the variables; callees returning a number instead of a bool scored lower"
+      ],
+      "still_differs": "the start of the function, and where the locals are kept; about 75% of the instructions",
+      "suspected_cause": "the return types of the callees and the guard type are not known",
+      "best_similarity": 25.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the functor of the merged Owner9aed60_9aed60.cpp, which matches",
+        "eight functors without the repeated test, one byte short; ranges over two merged arrays"
+      ],
+      "still_differs": "the form that matches keeps testing a flag that is always set there, because the walk stops at the first failure",
+      "suspected_cause": "the original functor has that test",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ea560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms with the older compiler, one with the newer"
+      ],
+      "still_differs": "the address of the first array is not kept, and the base index stays a full integer; about 45% of the instructions",
+      "suspected_cause": "the array may belong to another class",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

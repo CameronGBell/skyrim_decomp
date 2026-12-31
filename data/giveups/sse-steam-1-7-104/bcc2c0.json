@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcc2c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one result variable with if and else if instead of early returns",
+        "several spellings of the lod select",
+        "several spellings of the step loop"
+      ],
+      "still_differs": "The object pointer is kept in a different register, so the saved registers differ, and the lod select in the step loop is scheduled differently.",
+      "suspected_cause": "Register allocation and scheduling.",
+      "best_similarity": 81.93,
+      "similarity_basis": "similar bytes of the best align 399/487",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/bcc2c0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 60 forms: minimum and maximum by value, by reference and written out, the bone transform inline and as members"
+      ],
+      "still_differs": "this, the output pointer and the root node sit in other registers",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 79.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used both FP recipes, a transform accessor, narrow and wide skeleton counts, early returns and standard min/max."
+      ],
+      "still_differs": "The fallback transform is close but the graph, root and active output use other registers.",
+      "suspected_cause": "Which count is narrowed first and when the active output is stored may govern the first allocations.",
+      "best_similarity": 43.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

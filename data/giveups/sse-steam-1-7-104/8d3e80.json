@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8d3e80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "forms of the timer test, with and without the time in a local"
+      ],
+      "still_differs": "the test of the attack timer leads to a later block, and the time is read again; about 50% of the instructions",
+      "suspected_cause": "another order of the blocks",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

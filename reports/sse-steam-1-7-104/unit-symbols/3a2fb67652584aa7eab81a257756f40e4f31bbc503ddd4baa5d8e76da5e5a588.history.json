@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a2fb67652584aa7eab81a257756f40e4f31bbc503ddd4baa5d8e76da5e5a588.json",
+  "versions": [
+    {
+      "sha256": "3a2fb67652584aa7eab81a257756f40e4f31bbc503ddd4baa5d8e76da5e5a588",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Start@CombatPathRequestMultiGoal@@QEAA_NAEBV?$CombatPathT_85e8c0@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VCombatPathActor_85e8c0@@@@SA_NAEBV?$BSPointerHandle@VCombatPathActor_85e8c0@@@@AEAV?$NiPointer@VCombatPathActor_85e8c0@@@@@Z",
+        "?AcceptPath@CombatPathActor_85e8c0@@QEAA_NAEBVCombatPathRef_85e8c0@@@Z",
+        "??1CombatPathActorPtr_85e8c0@@QEAA@XZ",
+        "??1CombatPathRef_85e8c0@@QEAA@XZ",
+        "??1?$NiPointer@VCombatPathActor_85e8c0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

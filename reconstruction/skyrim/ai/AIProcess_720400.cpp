@@ -32,20 +32,12 @@
 #include "AIProcess_720400.h"
 
 #include <cstddef>
+#include "../../bscore/BSSpinLock.h"
 
 // ActorPackage, packageLock, package, data, target, currentProcedureIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock, Lock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock, Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // niPointZero, padding: STANDIN GUESS(low)
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t pauseAttempts);
-
-private:
-    std::uint32_t _owningThread;
-    std::uint32_t _lockCount;
-};
 
 struct ActorPackage
 {

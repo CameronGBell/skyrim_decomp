@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollisionDispatcher, hkpWorld, hkpEntityEntityBroadPhaseListener: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::collisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BroadPhaseHandle, id, type, ownerOffset, hkpBroadPhaseHandlePair, a, b, EntityCollidable, unk00, objectQualityType, CollisionQualityInfo, createContactMode, unk04, unk0000, collisionQualityTable, unk2744, collisionQualityInfo, ProcessCollisionInput, dispatcher, unk08, AddAgent, GetOwner, AddCollisionPair, world: GUESS(low); offsets and sizes are from the listing
+// BroadPhaseHandle, id, type, ownerOffset, hkpBroadPhaseHandlePair, a, b, EntityCollidable, unk00, objectQualityType, CollisionQualityInfo, createContactMode, unk14, unk0000, collisionQualityTable, unk2744, collisionQualityInfo, ProcessCollisionInput, dispatcher, unk08, AddAgent, GetOwner, AddCollisionPair, world: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCollisionDispatcher (hkReferencedObject); hkpWorld (hkReferencedObject); hkpEntityEntityBroadPhaseListener (hkReferencedObject, hkpBroadPhaseListener)
 #pragma once
 
@@ -33,8 +33,9 @@ struct EntityCollidable
 
 struct CollisionQualityInfo
 {
-    std::int32_t createContactMode;  // 00
-    std::uint8_t unk04[0x3C];        // 04
+    std::uint8_t unk00[0x10];
+    std::int32_t createContactMode;  // 10
+    std::uint8_t unk14[0x2C];        // 14
 };
 
 class hkpCollisionDispatcher
@@ -42,8 +43,9 @@ class hkpCollisionDispatcher
 public:
     std::uint8_t         unk0000[0x26E0];             // 0000
     std::int8_t          collisionQualityTable[10][10];  // 26E0
-    std::uint8_t         unk2744[0x1C];               // 2744
-    CollisionQualityInfo collisionQualityInfo[1];     // 2760
+    std::uint8_t         unk2744[0x0C];               // 2744
+    // Array start and extent inferred from hkpContinuousSimulation_10d5be0.h.
+    CollisionQualityInfo collisionQualityInfo[8];     // 2750
 };
 
 struct ProcessCollisionInput

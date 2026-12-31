@@ -5,11 +5,13 @@
 // Adapted bodies: hkbVariableBindingSet_aff980::removeBindingsByType, from src/f4staging/f4blk_1419b0000_6_o2.cpp (0x1419b6500) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // i, BindingType, BINDING_TYPE_VARIABLE, BINDING_TYPE_CHARACTER_PROPERTY, m_memberPath, m_memberClass, m_offsetInObjectPlusOne, m_offsetInArrayPlusOne, m_rootVariableIndex, m_variableIndex, m_bitIndex, m_bindingType, m_memberType, m_variableType, m_flags, m_data, m_size, m_capacityAndFlags, removeAt, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // hkbVariableBindingSet_aff980::removeBindingsByType, bindingType, m_stringAndFlag, Binding, BindingArray, m_bindings, m_indexOfBindingToEnable, m_hasOutputBinding, m_initializedOffsets: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// src, dst, k, unk25: GUESS(low); names chosen here
+// src, dst, k: GUESS(low); names chosen here
 // hkStringPtr_aff980: STANDIN GUESS(low); partial view of hkStringPtr (bshavok/hkbNode.h), which lacks the destructor
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there
 // hkbVariableBindingSet_aff980: STANDIN GUESS(low); partial view of hkbVariableBindingSet (bshavok/hkbVariableBindingSet_adfdb0.h), which lacks the members and removeBindingsByType
+// a_text, a_other, a_memberPath: GUESS(low)
+// hkbVariableBindingSet_aff980::addBinding, memberPath, variableIndex, bitIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -22,6 +24,9 @@ class hkStringPtr_aff980
 {
   public:
     const char* m_stringAndFlag;  // 00
+    // Constructors of the string: from a text and as a copy.
+    hkStringPtr_aff980(const char* a_text);                  // callee at 0xaa76e0
+    hkStringPtr_aff980(const hkStringPtr_aff980& a_other);  // callee at 0xaa7740
     // Passes itself to Functionaa77d0. The target's exception records cover this call, so it may throw.
     ~hkStringPtr_aff980() noexcept(false)
     {
@@ -52,8 +57,10 @@ class hkbVariableBindingSet_aff980 : public hkReferencedObject
         std::uint8_t m_memberType;
         std::int8_t m_variableType;
         std::int8_t m_flags;
-        std::uint8_t unk25[3];
+        // Starts a binding of the member at a_memberPath; the other members are set by the caller.
+        explicit Binding(const char* a_memberPath) : m_memberPath(a_memberPath) {}
     };
+    static_assert(sizeof(Binding) == 0x28, "Binding size");
     // The array of bindings.
     struct BindingArray
     {
@@ -83,4 +90,6 @@ class hkbVariableBindingSet_aff980 : public hkReferencedObject
     // Sets m_indexOfBindingToEnable to -1 when the binding it names has bindingType, then removes the bindings of that type.
     // NOTE: original the binding moved into a gap is not looked at again, and the enable index does not follow it.
     void removeBindingsByType(Binding::BindingType bindingType);
+    // Appends a binding of memberPath; compared in the unit of 0xaff6c0.
+    void addBinding(const char* memberPath, std::int32_t variableIndex, std::int32_t bindingType, std::int32_t bitIndex);
 };

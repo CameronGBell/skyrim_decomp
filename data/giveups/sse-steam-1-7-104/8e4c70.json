@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "callee-missing",
+      "tried": [
+        "the template with 0x8e5cd0 declared only, and with it defined as a member of the builder (matches)"
+      ],
+      "still_differs": "without the body of 0x8e5cd0 in the unit the registers around the call differ",
+      "suspected_cause": "the merged 0x8e5cd0 has other classes in its signature, and its accepted symbol cannot change",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

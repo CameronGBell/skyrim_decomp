@@ -1,4 +1,4 @@
-// Source exposure: mixed
+// Source exposure: mixed (community headers; anonymous FO4 sibling).
 // Origin: independently decoded target and anonymous sibling; declarations adapted from community headers.
 // names: GUESS(low); names and signatures are hypotheses.
 // TESObjectREFR::SetActorCause: SIBLING(fo4-private@1b765c70, author-permission); adapted behavior.
@@ -7,7 +7,10 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESObjectREFR_Animation.cpp:71
 // TESForm, TESObjectREFR: COMMUNITY(Ryan-rsm-McKenzie/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declarations from include/RE/T/TESForm.h, include/RE/T/TESObjectREFR.h and include/RE/B/BaseFormComponent.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESForm;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void CopyComponent(BaseFormComponent*); };
 class TESForm : public BaseFormComponent { public:
@@ -18,7 +21,6 @@ class TESBoundObject : public TESForm {};
 class BSHandleRefObject { public: virtual ~BSHandleRefObject(); unsigned int refCount; };
 class BSTEventSink { public: virtual ~BSTEventSink(); };
 class BSAnimationGraphManager; struct AnimationGraphPointer { BSAnimationGraphManager* ptr; }; class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); void GetAnimationGraphManager(AnimationGraphPointer&) const; };
-struct NiPoint3 { float x,y,z; };
 struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle; NiPoint3 location; };
 class BGSDialogueBranch; class ActorCause; class TESTopic;
 class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };

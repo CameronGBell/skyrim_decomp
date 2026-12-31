@@ -1,16 +1,18 @@
-// Source exposure: mixed
+// Source exposure: mixed (sibling sources and community declarations)
 // Origin: authorized sibling and community declarations
 // MagicCaster::FinishLoadGame: SIBLING(fo4-private@1b765c70, author-permission); adapted using target evidence
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/MagicCaster.cpp:379
 // MagicCaster, MagicCaster::PrepareSound, MagicCaster::currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declarations adapted from include/RE/M/MagicCaster.h
 // names: GUESS(low); signature and local iteration are provisional
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 #pragma once
 #include <cstdint>
+#include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../../bscore/BSScrapArray.h"
 class MagicItem; class Actor; class ActiveEffect; class TESObjectREFR; class NiNode; class BGSSaveGameBuffer; class BGSLoadGameBuffer;
 namespace MagicSystem { enum class SoundID : int {}; enum class CannotCastReason : int {}; enum class CastingSource : int {}; }
-struct BSSoundHandle { std::uint32_t soundID; bool assumeSuccess; std::uint32_t state; };
-template<class T> struct BSTArray { T* data; std::uint32_t capacity; std::uint32_t pad; std::uint32_t size; std::uint32_t pad2; };
 class MagicCaster {
 public:
  virtual ~MagicCaster();

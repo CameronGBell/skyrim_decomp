@@ -9,29 +9,14 @@
 // InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CLASS_DATA, unk00, teaches, maximumTrainingLevel, skillWeights, bleedoutDefault, voicePoints, attributeWeights: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the weights are kept as byte arrays in the community order
 // unk23, unk74: GUESS(low); the community header treats both as padding
-// Setting, name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting::Data, f, i, u, s: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// f, i: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_defaultBleedout20a13a0, g_defaultVoicePoints20a1298: GUESS(low); the two settings the defaults are read from, named after the members they fill
 #pragma once
 
 #include "BGSColorForm_31b4c0.h"
+#include "../../skyrim/ai/combat/Setting.h"
 
-class Setting
-{
-public:
-    union Data
-    {
-        float f;
-        std::int32_t i;
-        std::uint32_t u;
-        char* s;
-    };
-
-    virtual ~Setting();  // 00
-
-    Data data;   // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_defaultBleedout20a13a0;

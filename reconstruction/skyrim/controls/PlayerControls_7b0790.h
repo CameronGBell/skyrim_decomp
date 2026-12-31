@@ -1,10 +1,14 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// PlayerControls, PlayerCharacter, PlayerCamera, AIProcess: EXE_RTTI
-// PlayerControlsData, data, lookInputVec, NiPoint2, x, y, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerControls::Function7b0790, AIProcess::Function7234b0, PlayerCamera::Function8f8ff0, g_playerCharacter3230778, g_playerCamera31a5478, kPi, gap00, unk00, unk08, unk10, a_turn: GUESS(low)
+// PlayerControls, PlayerCamera, AIProcess: EXE_RTTI
+// PlayerControlsData, data, lookInputVec, NiPoint2, x, y: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerControls::Function7b0790, AIProcess::Function7234b0, PlayerCamera::Function8f8ff0, g_playerCharacter3230778, g_playerCamera31a5478, kPi, unk00, unk08, unk10, a_turn: GUESS(low)
+// currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "../../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstdint>
 
@@ -18,14 +22,6 @@ class AIProcess
 {
 public:
     void Function7234b0(float a_turn);
-};
-
-class PlayerCharacter
-{
-public:
-    std::uint8_t gap00[0xF8];
-    // F8
-    AIProcess*   currentProcess;
 };
 
 class PlayerCamera

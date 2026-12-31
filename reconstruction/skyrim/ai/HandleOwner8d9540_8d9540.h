@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorState, MagicTarget, ActorValueOwner, Setting, Setting::GetFloat, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base offsets are those RE/A/Actor.h gives for builds after 1.6.629 (ActorState at 0xC0), the same as the merged unit skyrim/ai/movement/MovementParametersFixed_78f560.h; Setting::data is a union there and only its float is declared
+// ActorState, MagicTarget, ActorValueOwner, Setting::GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base offsets are those RE/A/Actor.h gives for builds after 1.6.629 (ActorState at 0xC0), the same as the merged unit skyrim/ai/movement/MovementParametersFixed_78f560.h
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // ActorState::Function11d6ac0, a_value: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim/ai/movement/MovementParametersFixed_78f560.h uses the same name
-// HandleOwner8d9540, HandleOwner8d9540::Function8d9540, HandleOwner8d9540::unk00, HandleOwner8d9540::actor, TESObjectREFR::unk30, MagicTarget::unk08, ActorState::unk08, Setting::unk00, g_settings20b9f58, a_index: GUESS(low); the owning class is unknown and nothing in the image calls the function directly
+// HandleOwner8d9540, HandleOwner8d9540::Function8d9540, HandleOwner8d9540::unk00, HandleOwner8d9540::actor, TESObjectREFR::unk30, MagicTarget::unk08, ActorState::unk08, g_settings20b9f58, a_index: GUESS(low); the owning class is unknown and nothing in the image calls the function directly
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
 // TESForm::unk08: GUESS(low)
 // TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases and their sizes are declared
@@ -15,6 +16,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "combat/Setting.h"
 
 class TESForm
 {
@@ -64,15 +66,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, 
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
-
-class Setting
-{
-public:
-    float GetFloat() const { return data; }
-
-    std::uint8_t unk00[0x08];  // 00
-    float        data;         // 08
-};
 
 extern Setting* g_settings20b9f58[];
 

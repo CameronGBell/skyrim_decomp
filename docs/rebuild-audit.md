@@ -40,6 +40,11 @@ On each runner itself, from its scratch root (all paths below are placeholders):
   --msvc <installed-toolchain> --image <local-target> --jobs <parallelism>
 ```
 
+`--msvc` is the default compiler. Give each other compiler the host has as
+`--toolchain <version>=<folder>` (repeatable; the versions are the pin files in
+`tools/verifier/pinned/`). A unit whose compiler was not given is not built with another one:
+it stays pending, and a resume with that `--toolchain` builds it.
+
 Use each host's privately configured compiler environment and parallelism.
 The native worker requires Python 3.11+ and the standard library only; Python 3.12 is supported.
 Start the worker detached on its own host so closing an SSH session does not interrupt it.

@@ -25,7 +25,7 @@ def row(kind='ordinary', size=40, verdict='supported'):
 
 
 class OnDemandSelectionTests(unittest.TestCase):
-    TABLE = {0x2000: row(), 0x2100: row(kind='thunk'), 0x2200: row(size=0), 0x2300: row(verdict='unsupported'),
+    TABLE = {0x2000: row(), 0x2100: row(kind='eh-funclet'), 0x2200: row(size=0), 0x2300: row(verdict='unsupported'),
              0x2400: row(verdict='caution')}
 
     def test_only_real_ordinary_supported_function_starts_are_accepted(self):
@@ -36,15 +36,24 @@ class OnDemandSelectionTests(unittest.TestCase):
                                    0x2200: 'not-an-ordinary-function', 0x2300: 'locally-unsupported',
                                    0x2500: 'already-recorded', 0x10: 'not-a-function-start'})
 
-    def test_supported_static_initializers_and_teardowns_are_accepted(self):
+    def test_supported_static_initializers_teardowns_and_thunks_are_accepted(self):
         table = {0x2000: row(kind='static-initializer'), 0x2100: row(kind='teardown', verdict='caution'),
                  0x2200: row(kind='eh-funclet'), 0x2300: row(kind='internal'),
-                 0x2400: row(kind='teardown', verdict='unsupported')}
-        expected = [0x2000, 0x2100]
+                 0x2400: row(kind='teardown', verdict='unsupported'),
+                 0x2500: {'rva': 0x2500, 'size': 5, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['thunk']}},
+                 0x2600: {'rva': 0x2600, 'size': 16, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['thunk', 'split-body']}},
+                 0x2700: {'rva': 0x2700, 'size': 5, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': []}},
+                 0x2800: {'rva': 0x2800, 'size': 6, 'kind': 'import-thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['import-thunk', 'thunk']}}}
+        expected = [0x2000, 0x2100, 0x2500, 0x2800]
         got, refused = offers.select_on_demand(table, set(), table)
         self.assertEqual(got, expected)
         self.assertEqual(refused, {0x2200: 'not-an-ordinary-function', 0x2300: 'not-an-ordinary-function',
-                                   0x2400: 'locally-unsupported'})
+                                   0x2400: 'locally-unsupported', 0x2600: 'locally-unsupported',
+                                   0x2700: 'locally-unsupported'})
         self.assertEqual(offers.select_on_demand(table, set(), [], retained=table), (expected, {}))
 
     def test_a_claim_beyond_the_cap_publishes_the_rest_on_the_next_run(self):
@@ -203,6 +212,43 @@ class BotRowsTests(unittest.TestCase):
         self.ensure()
         self.assertEqual([c for c in self.calls if c[0] == 'regenerate'], [('regenerate', rvas)])
         self.assertEqual(self.bot.dropped_claims(self.files), [])
+
+    def unnamed(self, cpp, old=None, files=None, accepted=()):
+        (self.bot.tree / f'{self.UNIT}.cpp').write_text(cpp, encoding='utf-8')
+        self.asked = []
+        rows = [{'rva': r, 'status': 'matched'} for r in accepted]
+        self.bot.progress_inventory = lambda tree=None: {'functions': rows}
+
+        def blob_texts(ref, names):
+            self.asked.append((ref, list(names)))
+            return dict.fromkeys(names, old)
+        self.bot.blob_texts = blob_texts
+        return self.bot.unnamed_functions('base', files or self.files)
+
+    def test_a_bound_function_no_header_line_names_is_found_wherever_its_own_line_stands_below_the_includes(self):
+        late = '#include "U.h"\n// 0x1200 U::k\n// CI hash: 0x1200 ?k@U@@QEAAXXZ\n// CI hash: 0x1000 ?f@U@@QEAAXXZ\n'
+        self.assertEqual(self.unnamed(late), {f'{self.UNIT}.cpp': [0x1200]})
+        text = pr_bot.unnamed_functions_text({f'{self.UNIT}.cpp': [0x1200]})
+        self.assertIn(f'`{self.UNIT}.cpp`: 0x1200', text)
+        self.assertIn('at the very top of the unit', text)
+
+    def test_a_named_function_an_accepted_one_and_a_line_main_already_had_are_no_finding(self):
+        named = '// 0x1200 U::k\n// CI hash: 0x1200 ?k@U@@QEAAXXZ\n#include "U.h"\n'
+        self.assertEqual(self.unnamed(named), {})
+        self.assertEqual(self.asked, [])
+        late = '#include "U.h"\n// CI hash: 0x1200 ?k@U@@QEAAXXZ\n'
+        self.assertEqual(self.unnamed(late, old=late), {})
+        self.assertEqual(self.unnamed(late, accepted=[0x1200]), {})
+
+    def test_a_renamed_unit_is_compared_with_its_old_file(self):
+        late = '#include "U.h"\n// CI hash: 0x1200 ?k@U@@QEAAXXZ\n'
+        files = [{'filename': f'{self.UNIT}.cpp', 'previous_filename': 'reconstruction/a/Old.cpp', 'status': 'renamed'}]
+        self.assertEqual(self.unnamed(late, old=late, files=files), {})
+        self.assertEqual(self.asked, [('base', ['reconstruction/a/Old.cpp'])])
+
+    def test_a_ci_hash_line_is_read_in_every_spacing_the_ci_job_reads(self):
+        for line in ('// CI hash:0x1200 ?k@U@@QEAAXXZ', '// CI hash:  0x1200\t?k@U@@QEAAXXZ'):
+            self.assertEqual(self.unnamed(f'\ufeff#include "U.h"\n{line}\n'), {f'{self.UNIT}.cpp': [0x1200]}, line)
 
     def test_publication_happens_once_per_head(self):
         self.ensure()

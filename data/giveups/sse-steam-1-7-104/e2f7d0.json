@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2f7d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two forms that build a local result and copy it"
+      ],
+      "still_differs": "the result is built in place and copied field by field; about 93% of the instructions",
+      "suspected_cause": "the iterator type",
+      "best_similarity": 7.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,21 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IngredientItem::InitFromChunk, TESFile::ReadData: CRASHLOGGER_PDB(59818@2026.10.24)
-// IngredientItem, TESFile, TESFile::isBigEndian, IngredientItem::GetData2, IngredientItem::GetDataSize, IngredientItem::InitChunk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot positions from the listing
-// IngredientItem::Slot01 to IngredientItem::Slot6C, TESFile::unk00: GUESS(low)
+// IngredientItem, IngredientItem::GetData2, IngredientItem::GetDataSize, IngredientItem::InitChunk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot positions from the listing
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESFile_262b20.h
+// IngredientItem::Slot01 to IngredientItem::Slot6C: GUESS(low)
+// TESFile::isBigEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESFile_262b20.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESFile_262b20.h"
 
-class TESFile
-{
-public:
-    bool ReadData(void* a_buffer, std::uint32_t a_size);
-
-    std::uint8_t unk00[0x2E9];
-    bool         isBigEndian;
-};
 static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "endian flag offset");
 
 class IngredientItem

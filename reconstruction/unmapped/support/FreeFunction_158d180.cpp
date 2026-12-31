@@ -4,6 +4,7 @@
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x158d180 Function158d180
+// CI hash: 0x158d180 ?Function158d180@@YAPEBDI@Z
 #include "FreeFunction_158d180.h"
 
 // Maps an enumeration index in [0, 6] to its corresponding static label string.

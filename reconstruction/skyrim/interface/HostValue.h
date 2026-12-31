@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_DialogMessage: EXE_RTTI
-// HostValue, a_text, text, a_number, number, HostEvent, kHostEvent_PlaySound, kHostEvent_14, kHostEvent_ResetText, kHostEvent_CloseText, kHostEvent_PageBack, kFocusSound, kAcceptSound, kCancelSound, HostCallback, a_event, a_values, g_hostCallback, SendHostEvent, a_value, g_shownDialog, ShowMessage, Localize, a_key: GUESS(low)
+// HostValue, a_text, text, a_number, number, HostEvent, kHostEvent_PlaySound, kHostEvent_14, kHostEvent_ResetText, kHostEvent_CloseText, kHostEvent_PageBack, kHostEvent_41, kFocusSound, kAcceptSound, kCancelSound, HostCallback, a_event, a_values, g_hostCallback, SendHostEvent, a_value, g_shownDialog, ShowMessage, Localize, a_key: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -33,7 +33,8 @@ enum HostEvent : std::uint32_t
     kHostEvent_14 = 0x14,
     kHostEvent_ResetText = 0x16,
     kHostEvent_CloseText = 0x17,
-    kHostEvent_PageBack = 0x1B
+    kHostEvent_PageBack = 0x1B,
+    kHostEvent_41 = 0x41
 };
 
 // The menu's sounds.

@@ -1,19 +1,16 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing)
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through SaveGameListener_931940.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSSaveGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function991910, Function9873a0, Function9a2950, Function9a3a80, Function9ad0e0, SaveGameListener, Function931940, g_saveGameListener, unk00: GUESS(low)
+// Function991910, Function9873a0, Function9a2950, Function9a3a80, Function9ad0e0, g_saveGameListener, unk00: GUESS(low)
+// SaveGameListener, Function931940: from SaveGameListener_931940.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-class BGSSaveGameBuffer;
+#include "SaveGameListener_931940.h"
 
-class SaveGameListener
-{
-public:
-    void Function931940(BGSSaveGameBuffer* a_buffer);
-};
+class BGSSaveGameBuffer;
 
 extern SaveGameListener* g_saveGameListener;
 

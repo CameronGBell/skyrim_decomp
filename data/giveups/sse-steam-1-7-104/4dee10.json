@@ -22,6 +22,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared Find helper with a cached array reference and inline growth.",
+        "Read the array at each use with a slot-returning helper for growth.",
+        "Tried the alternative accessor, separate FindEntry, and combined AppendUnique."
+      ],
+      "still_differs": "The append sequence agrees, but the lookup uses different registers for the index, count and missing-index value.",
+      "suspected_cause": "The lookup may keep the buffer and count live for different intervals. Preserve the slot-returning helper while testing the lookup separately.",
+      "best_similarity": 63.75,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/4dee10.cpp"
+      }
     }
   ]
 }

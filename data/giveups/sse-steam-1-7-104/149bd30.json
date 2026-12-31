@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149bd30",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "one path needs a size that equals itself less six, a test that can never hold",
+      "suspected_cause": "a size helper that is expanded with a constant",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

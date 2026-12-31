@@ -13,11 +13,13 @@
 
 #include "skyrim/ai/combat/CombatController_562800.h"
 
+// Says which actor is meant: a number, not a pointer.
 struct ActorHandle7a57b0
 {
     std::uint32_t bits;  // 00
 };
 
+// A partial view: only the list of actors and the lock behind it.
 class PlayerControls
 {
 public:

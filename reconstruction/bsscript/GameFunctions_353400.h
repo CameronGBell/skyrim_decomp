@@ -7,7 +7,8 @@
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESForm, TESBoundObject, TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESBoundObject, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h), data at 0x40 with objectReference first (RE/T/TESObjectREFR.h)
 // FormTypeEntry, gFormTypeTable, FormTypeEntry::name, FormTypeEntry::unk08, FormTypeEntry::unk10: STANDIN GUESS(low); declared as in the merged unit skyrim_shared/forms/TESForm_1e5c60.h (the form-type name table at 0x2078218)
 // g_format183e2c0: GUESS(low); the message that prints the result
@@ -21,6 +22,7 @@
 #include <cstring>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -50,11 +52,6 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
 };
 
 class TESObjectREFR : public TESForm

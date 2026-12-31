@@ -9,7 +9,7 @@
 // Tells whether the group lost the target; an actor that is no target counts as lost.
 bool CombatGroup::IsTargetLost(Actor* a_actor) const
 {
-    const CombatTarget* const target = FindTarget(a_actor->CreateHandle687400());
+    const CombatTarget* const target = FindTarget(a_actor->GetHandle());
     if (!target) {
         return true;
     }

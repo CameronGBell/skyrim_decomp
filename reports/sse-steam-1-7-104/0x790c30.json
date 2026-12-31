@@ -1,0 +1,242 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "826c63d65d31335f93e471cea64a59160249f2589fb522c5ff2973c111c89845",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/ai/combat/Setting.h",
+          "reconstruction/skyrim/ai/movement/ActorMover_790c30.cpp",
+          "reconstruction/skyrim/ai/movement/ActorMover_790c30.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "554577affdbdecc73b6f02612f2d0e054d552eab931f583cd171d9bccb0c9c16",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "f3a67e4237bd0ac40e579fb422633c82790a33373285a68ea285a5f08a864fd2",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52876103914,
+    "rva": "0x790c30",
+    "schema": 2,
+    "source_sha256": "769b8ba339ffe59fb1d616b7c272eafa4e9fdf9094fab01f0ba850e7a52f3183",
+    "status": "pass",
+    "symbols": [
+      "?RequestRotateActor@ActorMover@@QEAA_NMM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "554577affdbdecc73b6f02612f2d0e054d552eab931f583cd171d9bccb0c9c16",
+      "normalized_sha256": "f3a67e4237bd0ac40e579fb422633c82790a33373285a68ea285a5f08a864fd2",
+      "rva": 7932976,
+      "size": 690
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/movement/ActorMover_790c30.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x790c30",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1cfb0ded1095e89be3ab8e807eb37fca13c9a99f8f184d7d5d41da2292e98b11",
+          "code_sections": 7,
+          "object_sha256": "826c63d65d31335f93e471cea64a59160249f2589fb522c5ff2973c111c89845"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 136,
+          "code_bytes_exact": 554,
+          "code_bytes_total": 690,
+          "eh": {
+            "bytes": 220,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 23,
+            "ref_fields": 23,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 11,
+              "unwind_map_entry": 6
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 24,
+          "funclet_bytes_exact": 68,
+          "funclet_bytes_total": 92,
+          "funclet_end_evidence": {
+            "compared-code": 4,
+            "funclet-entry": 1,
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23715159,
+              32
+            ],
+            [
+              23715191,
+              12
+            ],
+            [
+              23715203,
+              12
+            ],
+            [
+              23715215,
+              12
+            ],
+            [
+              23715227,
+              12
+            ],
+            [
+              23715239,
+              12
+            ]
+          ],
+          "funclet_sections": 6,
+          "relocations_by_type": {
+            "REL32": 39,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 7932976,
+          "size": 690,
+          "symbol": "?RequestRotateActor@ActorMover@@QEAA_NMM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/movement/ActorMover_790c30.cpp",
+          "source_revision": "769b8ba339ffe59fb1d616b7c272eafa4e9fdf9094fab01f0ba850e7a52f3183"
+        },
+        "symbol_map_sha256": "9b8bdad9fff789b1eea95cb1fcc4a266d377c2bd92ea446394ab4934e0550f06",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x790c30"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/movement/ActorMover_790c30.cpp",
+    "digest": "769b8ba339ffe59fb1d616b7c272eafa4e9fdf9094fab01f0ba850e7a52f3183",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/ai/combat/Setting.h",
+      "reconstruction/skyrim/ai/movement/ActorMover_790c30.cpp",
+      "reconstruction/skyrim/ai/movement/ActorMover_790c30.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
+    ]
+  },
+  "submitter": "redwatchwanderer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/9b8bdad9fff789b1eea95cb1fcc4a266d377c2bd92ea446394ab4934e0550f06.json",
+    "sha256": "9b8bdad9fff789b1eea95cb1fcc4a266d377c2bd92ea446394ab4934e0550f06"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

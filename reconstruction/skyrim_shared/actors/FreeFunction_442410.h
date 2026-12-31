@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: written from the pinned image listing; the lock guard follows the merged unit skyrim_shared/actors/PlayerCharacter_75b510, and the globals are named as in skyrim_shared/actors/ActorCause_441af0 of open pull request 4546 (commit ec0ebcb349, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSSpinLockGuard, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FreeFunction_442410, SaveActor, a_buffer, a_handle, lock, saved, position, node, cause, pointer, g_nextCauseID31e7738, g_lock31e7750, g_list31e7740: GUESS(low); that the items are actor causes and that the first global is the next free id are guesses from the members written here
 // BeginBlock639c70, PatchVariable639de0, a_value, a_position: GUESS(low); BGSSaveGameBuffer::BeginBlock and BGSSaveGameBuffer::PatchVariable in the merged header BGSSaveGameBuffer.h
@@ -15,15 +16,7 @@
 #include "../../bscore/BSSimpleList_442c60.h"
 #include "../../bscore/ZeroOverheadHeap.h"
 #include "../saveload/HandleManager18ff80_442be0.h"
-
-// A point. Declared again: the merged headers with this class also bring the classes of their own units.
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // Who caused something, with the place it came from. Shared by count. Declared again: the merged Explosion.h and Projectile.h
 // leave the first three members out, and ExtraActorCause_17c180.h has no members at all.

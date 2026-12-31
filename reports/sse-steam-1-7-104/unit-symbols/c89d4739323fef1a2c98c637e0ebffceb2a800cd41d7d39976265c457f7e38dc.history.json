@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c89d4739323fef1a2c98c637e0ebffceb2a800cd41d7d39976265c457f7e38dc.json",
+  "versions": [
+    {
+      "sha256": "c89d4739323fef1a2c98c637e0ebffceb2a800cd41d7d39976265c457f7e38dc",
+      "base": null,
+      "added": [
+        "?Function861e80@CombatTargetSelector@@QEAAXPEAUArg636ab0@@@Z",
+        "?Function853f90@CombatTargetSelector@@QEAAXXZ",
+        "?ReadFormID@Arg636ab0@@QEAA_NAEAI@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?kNullHandle@@3IA",
+        "?Function17d4b0@@YAXPEAULocal17d4b0@@PEAX@Z",
+        "?LoadDataEndian@Arg636ab0@@QEAAXPEAXII@Z",
+        "?LookupFormById@TESForm@@SAPEAV1@I@Z"
+      ]
+    }
+  ]
+}

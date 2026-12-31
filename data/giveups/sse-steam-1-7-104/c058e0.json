@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc058e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "four forms: switch, if chain, copy in a loop, copy through an array helper"
+      ],
+      "still_differs": "the jump table and the copy of a 16-byte element; about 57% of the instructions",
+      "suspected_cause": "form of the element copy",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

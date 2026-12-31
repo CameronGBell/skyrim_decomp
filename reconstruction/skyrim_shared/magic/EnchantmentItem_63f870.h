@@ -154,7 +154,7 @@ public:
     Outer63f870*  field58;           // 58
     std::uint64_t unk60;  // 60
     std::uint32_t field68;           // 68
-    std::uint64_t unk6C_q[10];
+    std::uint8_t unk6C[0x50];
     std::uint32_t unkBC;
 };
 static_assert(sizeof(EnchantmentItem) == 0xC0, "EnchantmentItem size");

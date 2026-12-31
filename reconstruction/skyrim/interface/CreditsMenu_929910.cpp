@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See GFxValue_9187f0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the stream stand-ins and the reading loop follow skyrim/interface/CreditsMenu_929a80.h and .cpp of pull request 4687 at bab1302e4c (same contributor, MIT), where the stream layout is a declaration from CommonLibSSE-NG; names as labelled in the header
 // Adapted bodies: NiBinaryStream::IsGood and CreditsMenu::Function929910, after NiBinaryStream::IsGood and CreditsMenu::Function929a80 in skyrim/interface/CreditsMenu_929a80.h and .cpp of pull request 4687 at bab1302e4c (same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

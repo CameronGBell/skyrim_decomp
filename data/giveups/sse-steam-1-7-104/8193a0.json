@@ -25,6 +25,23 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/8193a0/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the typed member array under a read guard with a borrowed handle and a pointer to the current entry."
+      ],
+      "still_differs": "The search keeps the array count in a local instead of reading it on each pass.",
+      "suspected_cause": "The lifetime of the count through the direct member search may affect register allocation. The shorter element stride alone did not remove the difference.",
+      "best_similarity": 51.49,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/8193a0-combat-members.md"
+      }
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc2be10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "not drafted"
+      ],
+      "still_differs": "an option that is true by default is set to true again under a flag test, which can never matter",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reconstructed tagfile serialization option dispatch to the XML and binary writers",
+        "Verified clean compilation against existing Havok serializer types at 175 versus 212 bytes"
+      ],
+      "still_differs": "Candidate is 37 bytes shorter than the 212-byte target with unwind mismatch and missing redundant option-flag setup observed in prior notes",
+      "suspected_cause": "Option structure initialization and writer selection branch layout differ from the original Havok utility",
+      "best_similarity": 26.42,
+      "similarity_basis": "exact byte match (38.21 percent aligned shape)",
+      "model": "gemini-4-neon-xhigh",
+      "harness": "antigravity",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/c2be10.cpp"
+      }
+    }
+  ]
+}

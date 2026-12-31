@@ -1,0 +1,215 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "8117fe095d17dd9e14f99c31d215701004db244d7cffea2f2f084549d62e771b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_301750.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
+          "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.cpp",
+          "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "4ab8a7af29ab40964e50d2448e90a9a4b2c8fc2ac70a68ac5c70bf9c7139363d",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "89ca8d34603d89d431e6f8cdce861477f4fab448ff9152fee0c05b819326b901",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894404806,
+    "rva": "0x556dd0",
+    "schema": 2,
+    "source_sha256": "613f74b4f57301793074fd18990a5c9c0cee3227b23500b81cca8e37d70219f0",
+    "status": "pass",
+    "symbols": [
+      "?TakeGraphStateFrom@WeaponAnimationGraphManagerHolder@@QEAAXAEAVIAnimationGraphManagerHolder@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "4ab8a7af29ab40964e50d2448e90a9a4b2c8fc2ac70a68ac5c70bf9c7139363d",
+      "normalized_sha256": "89ca8d34603d89d431e6f8cdce861477f4fab448ff9152fee0c05b819326b901",
+      "rva": 5598672,
+      "size": 154
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x556dd0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ad3130019908170961d6207cd48ede9aa08bc2b73383c6ce68362f1eee28ac1f",
+          "code_sections": 3,
+          "object_sha256": "8117fe095d17dd9e14f99c31d215701004db244d7cffea2f2f084549d62e771b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 150,
+          "code_bytes_total": 154,
+          "eh": {
+            "bytes": 88,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23571572,
+              12
+            ],
+            [
+              23571584,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5598672,
+          "size": 154,
+          "symbol": "?TakeGraphStateFrom@WeaponAnimationGraphManagerHolder@@QEAAXAEAVIAnimationGraphManagerHolder@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.cpp",
+          "source_revision": "613f74b4f57301793074fd18990a5c9c0cee3227b23500b81cca8e37d70219f0"
+        },
+        "symbol_map_sha256": "c5ab54dfbeacbde61411a9b5161461ad73826f04926d38b52d09de843b3c2caf",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x556dd0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.cpp",
+    "digest": "613f74b4f57301793074fd18990a5c9c0cee3227b23500b81cca8e37d70219f0",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray_301750.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
+      "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.cpp",
+      "reconstruction/gamebryo/nianimation/WeaponAnimationGraphManagerHolder_556dd0.h"
+    ]
+  },
+  "submitter": "alphatech-development",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c5ab54dfbeacbde61411a9b5161461ad73826f04926d38b52d09de843b3c2caf.json",
+    "sha256": "c5ab54dfbeacbde61411a9b5161461ad73826f04926d38b52d09de843b3c2caf"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

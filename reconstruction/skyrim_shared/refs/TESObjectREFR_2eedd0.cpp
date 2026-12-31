@@ -2,7 +2,8 @@
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// NiMatrix3, NiPoint3, SetEulerAngles: GUESS(low); provisional names and shapes
+// NiMatrix3, SetEulerAngles: GUESS(low); provisional names and shapes
+// NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // 0x2eedd0 TESObjectREFR::GetRotationMatrix
 // CI hash: 0x2eedd0 ?GetRotationMatrix@TESObjectREFR@@QEAAPEAVNiMatrix3@@AEAV2@@Z
 #include "TESObjectREFR_2eedd0.h"

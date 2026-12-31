@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17b31f6fa1567c289e6fbce5b0f3240a4e8eaedbb90ee692e9b07ab0cc111707.json",
+  "versions": [
+    {
+      "sha256": "17b31f6fa1567c289e6fbce5b0f3240a4e8eaedbb90ee692e9b07ab0cc111707",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functiondc2040@@YAXPEAUFnCall_dc2040@@@Z",
+        "__security_cookie",
+        "?GetMovieRoot_d27d70@Environment_dc2040@@QEAAPEAUMovieRoot_dc2040@@XZ",
+        "??0ScopeGuard_dc2040@@QEAA@PEAXIII@Z",
+        "?Arg_d0c7f0@FnCall_dc2040@@QEAAPEAUGASValue_dc2040@@I@Z",
+        "?ToString_d0ead0@GASValue_dc2040@@QEAA?AUGASString_dc2040@@PEAUEnvironment_dc2040@@H_N@Z",
+        "?ReleaseNode_d0a7e0@StringNode_dc2040@@QEAAXXZ",
+        "?ASValueToGFxValue_cf3700@MovieRoot_dc2040@@QEAAXPEAUEnvironment_dc2040@@PEAUGASValue_dc2040@@PEAUGFxValue_dc2040@@@Z",
+        "?DropRefs_d0cd70@GASValue_dc2040@@QEAAXXZ",
+        "?Assign_d0be80@GASValue_dc2040@@QEAAXPEBU1@@Z",
+        "?ObjectRelease_cf6890@ObjectInterface_dc2040@@QEAAXPEAUGFxValue_dc2040@@PEAX@Z",
+        "?g_memoryHeap_dc2040@@3PEAVMemoryHeap_dc2040@@EA",
+        "??1ScopeGuard_dc2040@@QEAA@XZ",
+        "?g_warnNoHandler_dc2040@@3QBDB",
+        "?LogError_dc2d80@FnCall_dc2040@@QEAAXPEBD@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

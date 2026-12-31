@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a00c7dbb2663b73169ccaf948f22f4f0ab9f4f8185db85122eb7364628347e5f.json",
+  "versions": [
+    {
+      "sha256": "a00c7dbb2663b73169ccaf948f22f4f0ab9f4f8185db85122eb7364628347e5f",
+      "base": null,
+      "added": [
+        "?Func167_1405D3B50@Actor@@QEAA_NXZ",
+        "?Function1064570@ProcessController@@QEAAXI@Z",
+        "?actorRegistry@@3PEAVActorRegistry@@EA",
+        "?Function54a560@ActorRegistry@@QEAAXPEAVActor@@@Z",
+        "?Function722110@AIProcess@@QEAAPEAVProcessController@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e4b413ed09f91c43dae3b7153c64d2527ad0940535082f7c35d802b7c926c5b.json",
+  "versions": [
+    {
+      "sha256": "7e4b413ed09f91c43dae3b7153c64d2527ad0940535082f7c35d802b7c926c5b",
+      "base": null,
+      "added": [
+        "?LoadGame@Owner442350@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?LoadFormID_637ab0@BGSLoadGameBuffer@@QEAAXPEAI@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_emptyHandle219e55c@@3IA",
+        "?CreateHandle17e4b0@@YAXAEAUObjectRefHandle@@PEAVActor@@@Z",
+        "?LookupFormById@TESForm@@SAPEAV1@I@Z"
+      ]
+    }
+  ]
+}

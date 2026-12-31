@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1377730",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "for, while, break, a ForEach member, /Os and /O1"
+      ],
+      "still_differs": "75 bytes too long; the four loops over the fields test at the bottom, those of the image at the top",
+      "suspected_cause": "a loop form that is not rotated",
+      "best_similarity": 78.41,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,5 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the constant groups, the element store and the shape of Setup follow bsshader/ImageSpaceEffectGetHit_1582c10, NiTPrimitiveArray::SetSize follows unmapped/support/FreeFunction_150b8f0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_2_o2.cpp:89 resembles NiTPrimitiveArray::GetAt (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_f_o2.cpp:422 resembles NiTPrimitiveArray::SetAt (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ImageSpaceShaderParam::ResizeConstantGroup and NiTPrimitiveArray::SetAt, from reconstruction/bsshader/ImageSpaceEffectGetHit_1582c10.h (MIT); NiTPrimitiveArray::SetSize, from reconstruction/unmapped/support/FreeFunction_150b8f0.cpp (CC0-1.0), shaped like the fnv_decomp body cited below; the f3_decomp lines are cited for a resemblance only.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00bc0000_o2.cpp:7759 (NiTPrimitiveArray::SetSize)

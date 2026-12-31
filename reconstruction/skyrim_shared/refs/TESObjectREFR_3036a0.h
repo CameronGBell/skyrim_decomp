@@ -1,34 +1,24 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV and Fallout 3 sibling resemblances, neither opened while drafting; community headers; CrashLogger PDB names; the pinned image and its RTTI; public Fallout 4 sibling helpers through the shared header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, TESObjectCELL, NiAVObject, NiNode, ExtraDataList: EXE_RTTI
 // TESObjectREFR::GetRotationMatrix, TESObjectCELL::AttachReference3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Get3D2, TESObjectREFR::GetScale, ::data, ::parentCell, ::extraList, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiMatrix3, NiMatrix3::entry, NiTransform, rotate, translate, scale, NiAVObject::parent, NiAVObject::local, NiNode::DetachChild2, NiPointer, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function3036a0, ExtraDataList::Function165bb0, NiPointer::pointee, refWord, source, linked, rotation, root, placedRef, deferred, SlotNN, unkNN: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (resembles this unit's NiPoint3::operator=; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resembles this unit's NiPointer::~NiPointer; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resembles this unit's NiPointer::~NiPointer; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESObjectREFR::Get3D2, TESObjectREFR::GetScale, ::data, ::parentCell, ::extraList, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiMatrix3, NiMatrix3::entry, NiTransform, rotate, translate, scale, NiAVObject::parent, NiAVObject::local, NiNode::DetachChild2, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function3036a0, ExtraDataList::Function165bb0, refWord, linked, rotation, root, placedRef, deferred, SlotNN, unkNN: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (resembles the former NiPoint3::operator=; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resembles the former NiPointer::~NiPointer; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resembles the former NiPointer::~NiPointer; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG. gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 struct NiMatrix3
 {
@@ -153,28 +143,6 @@ public:
             DeleteThis();
         }
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        pointee(nullptr)
-    {
-    }
-
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return pointee; }
-    explicit operator bool() const { return pointee != nullptr; }
-
-    T* pointee;
 };
 
 class TESObjectREFR;

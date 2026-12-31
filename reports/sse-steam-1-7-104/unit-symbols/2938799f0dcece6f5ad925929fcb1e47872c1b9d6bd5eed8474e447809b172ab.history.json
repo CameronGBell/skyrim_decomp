@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2938799f0dcece6f5ad925929fcb1e47872c1b9d6bd5eed8474e447809b172ab.json",
+  "versions": [
+    {
+      "sha256": "2938799f0dcece6f5ad925929fcb1e47872c1b9d6bd5eed8474e447809b172ab",
+      "base": null,
+      "added": [
+        "?CreateMovementController_1406B6690@PlayerCharacter@@QEAAXXZ",
+        "?kMovementKey75e410@@3UMovementKey75e410@@B",
+        "__real@3e800000",
+        "?CreateMovementController@Actor@@UEAAXXZ",
+        "?QMovementControllerNPC@Actor@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@@@XZ"
+      ]
+    }
+  ]
+}

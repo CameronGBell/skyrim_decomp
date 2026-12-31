@@ -16,6 +16,7 @@
 // hkpBroadPhase base hkReferencedObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkContainerTempAllocator, s_alloc, getAllocator, kDontDeallocate, kElementSize, capacityAndFlags, hkInplaceArray, hkTempArray: GUESS(low)
 // getOwningObject, querySingleAabb, hasTrees, value, hkpTreeQueryAabbFunc, g_aabbTreeQueryAabb, g_kdTreeQueryAabb: GUESS(low)
+// getPenetrations: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -307,6 +308,7 @@ class hkpCollisionFilter : public hkReferencedObject, public hkpCollidableCollid
 };
 
 struct hkpCollisionInput;
+class hkpCdBodyPairCollector;
 
 struct hkpCollisionDispatcher
 {
@@ -351,6 +353,7 @@ class hkpWorld
 {
 public:
     void getClosestPoints(const hkpCollidable* a_collidable, const hkpCollisionInput* a_input, void* a_collector) noexcept;  // compared: 0xb5a190
+    void getPenetrations(const hkpCollidable* a_collidable, const hkpCollisionInput& a_input, hkpCdBodyPairCollector& a_collector) noexcept;  // compared: 0xb5a960
 
     std::uint8_t unknown00[0x88];  // 00
     hkpBroadPhase* broadPhase;  // 88

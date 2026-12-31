@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a93b88a117b87ecade41ea9c1af02f1059605e39c4f7e9d29c944134599fd46.json",
+  "versions": [
+    {
+      "sha256": "8a93b88a117b87ecade41ea9c1af02f1059605e39c4f7e9d29c944134599fd46",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadBinary@NiMeshPSysData@@UEAAXAEAVNiStream@@@Z",
+        "?LoadBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
+        "?Functionfa3800@NiMeshPSysData@@QEAAXI@Z",
+        "?SetSize@Objfa4080@@QEAAXI@Z",
+        "??_7?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?NewArray@?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@SAPEAV?$NiPointer@VNiAVObject@@@@I@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "?LoadLinkID@NiStream@@QEAAXXZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

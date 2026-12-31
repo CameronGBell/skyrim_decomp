@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; the layout agrees with the merged constructor 0x159fbf0.
 // SPDX-License-Identifier: CC0-1.0
 // FutBinaryFileC: STANDIN EXE_RTTI; the merged class of this name does not declare the function the destructor calls

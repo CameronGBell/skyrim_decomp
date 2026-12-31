@@ -1,34 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, IFreezeQuery, IStackCallbackSaveInterface, BSTEventSink, BSTEventSource, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, StatsEvent, SkyrimScript, BSScript, the event types: EXE_RTTI
+// SkyrimVM, IFreezeQuery, IStackCallbackSaveInterface, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, StatsEvent, SkyrimScript, BSScript, the event types: EXE_RTTI
+// BSTEventSource: EXE_RTTI STANDIN; through bscore/BSTEventSource_2e1810.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSource_2e1810.h
 // objectBindPolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSEventNotifyControl, kContinue, ProcessEvent, ObjectBindPolicy, IVMSaveLoadInterface, CleanupSave, saveLoadInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource::unk00, SkyrimVM::unk210, eventData, eventSource, ObjectBindPolicy::Function9bc370, unk00, IVMSaveLoadInterface::Slot01 to Slot04, Slot06, SkyrimVM::Function9e1ac0, Function9e27f0, Function9daee0, unk220, unk288, unk338, flag: GUESS(low)
+// ObjectBindPolicy, IVMSaveLoadInterface, CleanupSave, saveLoadInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::unk210, ObjectBindPolicy::Function9bc370, unk00, IVMSaveLoadInterface::Slot01 to Slot04, Slot06, SkyrimVM::Function9e1ac0, Function9e27f0, Function9daee0, unk220, unk288, unk338, flag: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    // 00
-    std::uint8_t unk00[0x58];
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event* eventData, BSTEventSource<Event>* eventSource) = 0;
-};
+#include "../bscore/BSTEventSource_2e1810.h"
 
 template <class Owner>
 struct BSTSingletonSDMOpStaticBuffer

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UISaveLoadManager, IUIMessageData, BSUIMessageData: EXE_RTTI
@@ -7,60 +7,12 @@
 // FxDelegateArgs, _responseID, _handler, _movieView, _args, _numArgs, GFxValue, _objectInterface, _type, _value, GetNumber, GetType, IsNumber, kNumber, kTypeMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::PostSlotRequest9913c0, CreateMessageData, g_uiSaveLoadManager31e0140, g_uiMessageQueue21a05c0, g_messageDataName3258b70, g_slotText3258b30, callbackOwner, ownerMenu: GUESS(low)
 // request, targetMenu, payload, typeName, field08, managerHead, stringData: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_c_o2.cpp:42 resembles GFxValue::GetType (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-
-    const char* stringData;
-};
-
-enum class UI_MESSAGE_TYPE : std::uint32_t
-{
-    kUpdate = 0,
-};
-
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();
-
-    std::uint64_t field08;
-};
-
-class BSUIMessageData : public IUIMessageData
-{
-public:
-    union Data
-    {
-        bool b;
-        std::uint32_t u;
-        float f;
-        void* p;
-    };
-
-    // 10
-    void* str;
-    // 18
-    BSFixedString fixedStr;
-    // 20
-    Data data;
-};
-static_assert(0x28 == sizeof(BSUIMessageData), "string message payload size");
-
-class UIMessageQueue
-{
-public:
-    void AddMessage(const BSFixedString& targetMenu, UI_MESSAGE_TYPE type, IUIMessageData* payload);
-};
-
-// Makes an empty message payload of the type registered under typeName.
-IUIMessageData* CreateMessageData(const BSFixedString& typeName);
+#include "BSUIMessageData_98e450.h"
 
 extern UIMessageQueue* g_uiMessageQueue21a05c0;
 extern BSFixedString g_messageDataName3258b70;
@@ -113,5 +65,3 @@ public:
     // 48
     BSFixedString ownerMenu;
 };
-
-extern UISaveLoadManager* g_uiSaveLoadManager31e0140;

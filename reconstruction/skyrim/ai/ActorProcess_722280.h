@@ -5,13 +5,16 @@
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraDataList.cpp:76, src/RE/B/BSAtomic.cpp:114 and src/RE/B/BSAtomic.cpp:120 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ActorProcess, Actor, TESObjectREFR: EXE_RTTI
 // Actor::StopInteractingQuick: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList, HasType, _lock, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, MiddleHighProcessData, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::StopInteractingIfAllowed722280, ExtraDataList::HasTypeUnlocked1573e0, IsBitSet722280, flags204, kInteractionFlagBit, kBlockingExtraType, guarded, locker, gap00, gap90, word, bit, extraType, quick, actor, lockState: GUESS(low)
+// ExtraDataList, HasType, _lock, MiddleHighProcessData, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// ActorProcess::StopInteractingIfAllowed722280, ExtraDataList::HasTypeUnlocked1573e0, IsBitSet722280, flags204, kInteractionFlagBit, kBlockingExtraType, locker, gap00, gap90, word, bit, extraType, quick, actor: GUESS(low)
 // middleHigh: GUESS(low); the community header declares a member of this name and offset in AIProcess, the community name of this class
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class MiddleHighProcessData;
 
@@ -19,34 +22,6 @@ inline bool IsBitSet722280(std::uint32_t word, std::uint32_t bit)
 {
     return ((word >> bit) & 1) != 0;
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint64_t lockState;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& lock) :
-        guarded(&lock)
-    {
-        guarded->LockForRead();
-    }
-
-    ~BSReadLockGuard()
-    {
-        if (guarded) {
-            guarded->UnlockForRead();
-        }
-    }
-
-    BSReadWriteLock* guarded;
-};
 
 class ExtraDataList
 {

@@ -1,60 +1,27 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; sibling symbol map).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the included bscore/BSStaticStringT_2fc9e0.h, leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there; the image's run-time type information).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
-// ScopedCtx_147420: declared in leaves/ScopedCtx_147420.h
-// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
+// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // IAnimationGraphManagerHolder: EXE_RTTI
-// IAnimationGraphManagerHolder::CreateAnimationGraphManager, BSStaticStringT, cBuffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSStringT::Set: SYMBOLS(tesv-2013-map); here a member of the string itself
-// kMemoryContext3A, ScrapStorage553620, ArrayBase553620, ScrapArray553620, ProjectPath553620, ScrapFunctor553620, GetText, InitialReserve, Reserve, AddUninitialized, Add, Deallocate, allocator, data, capacity, size: GUESS(low) STANDIN
-// Adapted bodies: BSStaticStringT is treated as adapted; the sources below have a body of the same shape.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b62250.cpp:118
+// IAnimationGraphManagerHolder::CreateAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSStaticStringT: from bscore/BSStaticStringT_2fc9e0.h, labelled there
+// kMemoryContext3A, ScrapStorage553620, ArrayBase553620, ScrapArray553620, ProjectPath553620, ScrapFunctor553620, InitialReserve, Reserve, AddUninitialized, Add, Deallocate, allocator, data, capacity, size: GUESS(low) STANDIN
+// Adapted bodies: the array helpers follow the cited body of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the string is that of the included header.
+// a_capacity, a_count, a_functor, a_item, a_itemSize, a_projectFile, a_projectFiles, count, i, index, item: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
+#include "../../bscore/BSStaticStringT_2fc9e0.h"
 #include "../../leaves/ScopedCtx_147420.h"
 #include "../../unmapped/represented/BSTArrayReserve.h"
 
-// A string that keeps its characters in the object, as long as they fit.
-template <std::uint32_t N>
-class BSStaticStringT
-{
-public:
-    explicit BSStaticStringT(const char* a_text) :
-        pString(nullptr), sLen(0), sMaxLen(0)
-    {
-        Set(a_text, 0);
-    }
-    BSStaticStringT(const BSStaticStringT& a_other) :
-        pString(nullptr), sLen(0), sMaxLen(0)
-    {
-        Set(a_other.GetText(), 0);
-    }
-    ~BSStaticStringT()
-    {
-        if (pString)
-        {
-            pString = nullptr;
-        }
-    }
-
-    // noexcept: the target's exception data has no entry at either call, although a temporary is alive there.
-    bool        Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
-    const char* GetText() const { return pString ? pString : ""; }
-
-    char          cBuffer[N];  // 000
-    char*         pString;     // 108
-    std::uint16_t sLen;        // 110
-    std::uint16_t sMaxLen;     // 112
-};
-
 using ProjectPath553620 = BSStaticStringT<260>;
 static_assert(sizeof(ProjectPath553620) == 0x118, "ProjectPath553620 size");
-static_assert(offsetof(ProjectPath553620, pString) == 0x108, "pString offset");
 
 // The storage of a scratch array, which keeps the heap it came from.
 class ScrapStorage553620
@@ -98,6 +65,7 @@ public:
     {
         Reserve(a_count);
     }
+    // Destroys the items and gives the storage back.
     ~ScrapArray553620()
     {
         if (data)
@@ -142,7 +110,8 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();
 
-    // Creates the graph manager from one project file.
+    // Creates the graph manager from one project file: puts it into a list of one and returns what the overload that
+    // takes a list makes of it.
     bool CreateAnimationGraphManager(const char* a_projectFile);
     bool CreateAnimationGraphManager(const ScrapArray553620<ProjectPath553620>& a_projectFiles);  // callee at 0x5537e0
 

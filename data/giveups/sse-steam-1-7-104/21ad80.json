@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x21ad80",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "the merged types of 0x21bfa0 with the body of 0x21ad20 in place"
+      ],
+      "still_differs": "the part that names the node is missing or in another order; about 46% of the instructions",
+      "suspected_cause": "members of the body parts that are not known",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

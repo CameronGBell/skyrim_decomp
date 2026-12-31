@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x951650",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms: the merged sort step inlined, one shared id local, a pointer to the second array"
+      ],
+      "still_differs": "one pointer register and the swap temporary of the inlined partition; about 8% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -30,6 +30,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/7c4de0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a status accessor and a local flag snapshot refreshed after a virtual call, with and without a separate skip path."
+      ],
+      "still_differs": "15/69. The status address and flag updates stay live across different paths.",
+      "suspected_cause": "The narrow flag test may belong to a reusable state helper.",
+      "best_similarity": 21.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

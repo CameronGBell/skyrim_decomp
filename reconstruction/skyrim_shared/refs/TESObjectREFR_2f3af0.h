@@ -1,7 +1,10 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, BSExtraData, ExtraStartingPosition, FILE_POS_ROT, NiPoint3, ExtraDataType::kStartingPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, ExtraStartingPosition, FILE_POS_ROT, ExtraDataType::kStartingPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSReadWriteLock, BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectREFR::Function2f3af0, unk00: GUESS(low)
@@ -11,33 +14,18 @@
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../extradata/BSExtraData.h"
 
 enum class ExtraDataType : std::uint32_t
 {
     kStartingPosition = 0x0E
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct FILE_POS_ROT
 {
     NiPoint3 pos;
     NiPoint3 rot;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual std::uint32_t GetType() const;
-
-    // 08
-    BSExtraData* next;
 };
 
 // The record kept under extra data type 0x0E.

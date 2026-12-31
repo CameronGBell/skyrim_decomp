@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3b88c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations and forms of the clearing"
+      ],
+      "still_differs": "the image keeps the constant 0 in a saved register, ours keeps 1; 6 bytes too long",
+      "suspected_cause": "unknown",
+      "best_similarity": 73.28,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

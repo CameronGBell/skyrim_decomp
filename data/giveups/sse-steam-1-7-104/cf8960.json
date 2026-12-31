@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms: release helpers, named or unnamed text, own stand-in classes"
+      ],
+      "still_differs": "with the merged text class the value and its text have each other's register; it matches with another release form, which three merged functions do not take; about 15% of the instructions",
+      "suspected_cause": "the release helper of the text class",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

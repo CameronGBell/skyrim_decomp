@@ -7,24 +7,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Free(void* a_ptr);  // 0C (0x60)
-};
+#include "GMemoryHeap_908a10.h"
 
 extern GMemoryHeap* gGlobalHeap;
 

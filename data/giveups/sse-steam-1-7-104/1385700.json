@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1385700",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 25 forms of the wide text, its base and its constructor; the instructions are all the same"
+      ],
+      "still_differs": "only one boundary in the exception table, one instruction earlier than in the target. No instruction differs",
+      "suspected_cause": "the constructor of the wide text, or where the text's release begins",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

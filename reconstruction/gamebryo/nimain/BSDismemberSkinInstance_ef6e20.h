@@ -2,19 +2,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // BSDismemberSkinInstance, NiSkinInstance, numPartitions, partitions, unk98: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, Deallocate, g_memoryManager, g_memoryManagerGuard, InitMemoryManager: GUESS(low)
+// Deallocate, g_memoryManager, g_memoryManagerGuard, InitMemoryManager: GUESS(low)
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSDismemberPartition: GUESS(low)
 // unk00, unk08, unk8C, unk99: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/MemoryManager.h"
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* a_memory, bool a_aligned);
-};
 extern MemoryManager   g_memoryManager;
 extern std::int32_t    g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);

@@ -127,7 +127,7 @@ milestone coordinator and reviewer contact.
 
 1. **Claim per class.** Run `./sr claim --class <ClassName> --skip-conflicts` for the classes you start. Each class belongs
    to one workstream (the tables below); do not claim another workstream's class without a comment on its task issue.
-   A claim lapses after 24 hours without activity and anyone may take it over, so keep a PR or comment moving.
+   A claim lapses after 24 hours without activity (from January 2, 2027: 24 hours after it was opened) and anyone may take it over.
 2. **General rounds skip claimed classes.** `./sr next`, `claim --skip-conflicts` and the project's own queue read the same
    claim issues, so a claimed function is not offered to anyone else. Claims are advisory, not locks; staying inside
    your own classes is what avoids duplicated work.
@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 368 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 277 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 492 | 467 | 94.9% | 5 | 0 | 20 | 0 | 8970 |
-| B: Shaders and materials | 534 | 454 | 85.0% | 36 | 1 | 43 | 0 | 50354 |
-| C: Batching, passes, camera, culling | 371 | 332 | 89.5% | 13 | 1 | 25 | 0 | 20584 |
-| D: Image space, sky, water system | 848 | 801 | 94.5% | 22 | 1 | 24 | 0 | 32754 |
-| E: Shadows | 133 | 110 | 82.7% | 3 | 0 | 20 | 0 | 40071 |
-| **Total A-E** | 2378 | 2164 | 91.0% | 79 | 3 | 132 | 0 | 152733 |
-| Adjacent, not assigned | 1302 | 1193 | 91.6% | 64 | 3 | 42 | 0 | 69047 |
+| A: Foundation | 523 | 502 | 96.0% | 3 | 0 | 18 | 0 | 7887 |
+| B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
+| C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
+| D: Image space, sky, water system | 875 | 845 | 96.6% | 9 | 0 | 21 | 0 | 31925 |
+| E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
+| **Total A-E** | 2476 | 2375 | 95.9% | 34 | 0 | 67 | 0 | 69459 |
+| Adjacent, not assigned | 1391 | 1335 | 96.0% | 28 | 0 | 28 | 0 | 44444 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -165,24 +165,24 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| A1 BSGraphics renderer and state | 71 | 61 | 1 | 0 | 9 | 0 | absent from the ready queue (5) | bsshader |
+| A1 BSGraphics renderer and state | 74 | 66 | 1 | 0 | 7 | 0 | absent from the ready queue (5) | bsshader |
 | A2 Render targets, buffers and depth-stencil | 9 | 9 | 0 | 0 | 0 | 0 |  | bsshader |
-| A3 Shader manager, shader resources and textures | 77 | 75 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| A4 Lights | 90 | 85 | 0 | 0 | 5 | 0 | give-up record, register-schedule (3) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 245 | 237 | 4 | 0 | 4 | 0 | give-up record, register-schedule (4) | gamebryo |
+| A3 Shader manager, shader resources and textures | 79 | 77 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
+| A4 Lights | 93 | 88 | 0 | 0 | 5 | 0 | give-up record, register-schedule (3) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 268 | 262 | 2 | 0 | 4 | 0 | give-up record, register-schedule (4) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSGraphics::Renderer | A1 | 65 | 57 | 1 | 0 | 7 | 0 | 0 |
+| BSGraphics::Renderer | A1 | 68 | 62 | 1 | 0 | 5 | 0 | 0 |
 | BSGraphics::State | A1 | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | BSScaleformExternalTexture | A3 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | BSShaderManager | A3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
-| BSLight | A4 | 20 | 16 | 0 | 0 | 4 | 0 | 105 |
+| BSLight | A4 | 23 | 19 | 0 | 0 | 4 | 0 | 105 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | BSGeometry | A5 | 29 | 27 | 1 | 0 | 1 | 0 | 52 |
-| BSTriShape | A5 | 20 | 17 | 2 | 0 | 1 | 0 | 13 |
+| BSTriShape | A5 | 21 | 20 | 0 | 0 | 1 | 0 | 13 |
 | NiGeometryData | A5 | 13 | 11 | 1 | 0 | 1 | 0 | 84 |
 | BSMeshLODTriShape | A5 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
 
@@ -194,47 +194,28 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 65 | 49 | 7 | 0 | 9 | 0 | absent from the ready queue (8) | bsshader |
-| B2 Shader properties and their controllers | 228 | 191 | 14 | 0 | 23 | 0 | absent from the ready queue (19) | bsshader |
-| B3 Shader materials and texture sets | 181 | 164 | 11 | 0 | 6 | 0 | absent from the ready queue (4) | bsshader |
-| B4 Sky and water shaders, properties and materials | 60 | 50 | 4 | 1 | 5 | 0 | absent from the ready queue (4) | bsshader |
+| B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 76 | 73 | 1 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
+| B2 Shader properties and their controllers | 241 | 229 | 2 | 0 | 10 | 0 | absent from the ready queue (9) | bsshader |
+| B3 Shader materials and texture sets | 183 | 177 | 2 | 0 | 4 | 0 | absent from the ready queue (3) | bsshader |
+| B4 Sky and water shaders, properties and materials | 61 | 59 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSLightingShader | B1 | 13 | 11 | 1 | 0 | 1 | 0 | 70 |
-| BSUtilityShader | B1 | 9 | 6 | 1 | 0 | 2 | 0 | 25 |
-| BSEffectShader | B1 | 7 | 4 | 1 | 0 | 2 | 0 | 26 |
-| BSComputeShader | B1 | 6 | 5 | 0 | 0 | 1 | 0 | 5 |
-| BSGrassShader | B1 | 6 | 3 | 2 | 0 | 1 | 0 | 24 |
-| BSDistantTreeShader | B1 | 5 | 4 | 0 | 0 | 1 | 0 | 34 |
-| BSParticleShader | B1 | 5 | 3 | 2 | 0 | 0 | 0 | 0 |
+| BSLightingShader | B1 | 20 | 19 | 0 | 0 | 1 | 0 | 70 |
+| BSComputeShader | B1 | 7 | 6 | 1 | 0 | 0 | 0 | 5 |
 | GetLightingShaderDefines | B1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| BSEffectShaderProperty | B2 | 64 | 41 | 7 | 0 | 16 | 0 | 55 |
-| BSLightingShaderProperty | B2 | 32 | 26 | 3 | 0 | 3 | 0 | 97 |
-| BSShaderProperty | B2 | 19 | 17 | 0 | 0 | 2 | 0 | 83 |
+| BSEffectShaderProperty | B2 | 66 | 57 | 0 | 0 | 9 | 0 | 55 |
+| BSLightingShaderProperty | B2 | 39 | 38 | 0 | 0 | 1 | 0 | 97 |
 | BSGrassShaderProperty | B2 | 15 | 14 | 1 | 0 | 0 | 0 | 23 |
-| BSDistantTreeShaderProperty | B2 | 13 | 12 | 1 | 0 | 0 | 0 | 18 |
-| BSShaderPropertyLightData | B2 | 5 | 2 | 2 | 0 | 1 | 0 | 0 |
-| OnLoadTextureSet | B2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| OnLoadTextureSet | B2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | BSLightingShaderMaterialEnvmap | B3 | 14 | 13 | 0 | 0 | 1 | 0 | 9 |
-| BSLightingShaderMaterialBase | B3 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
 | BSLightingShaderMaterialMultiLayerParallax | B3 | 13 | 12 | 1 | 0 | 0 | 0 | 9 |
-| BSLightingShaderMaterialSnow | B3 | 11 | 10 | 1 | 0 | 0 | 0 | 0 |
-| BSLightingShaderMaterialFacegen | B3 | 10 | 8 | 0 | 0 | 2 | 0 | 0 |
-| BSLightingShaderMaterialLODLandscape | B3 | 10 | 9 | 1 | 0 | 0 | 0 | 10 |
-| BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 0 | 0 | 2 | 0 | 0 |
-| BSShaderMaterial | B3 | 10 | 9 | 1 | 0 | 0 | 0 | 12 |
-| BSEffectShaderMaterial | B3 | 9 | 8 | 1 | 0 | 0 | 0 | 13 |
-| BSLightingShaderMaterialFacegenTint | B3 | 9 | 7 | 2 | 0 | 0 | 0 | 3 |
-| BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 1 | 0 | 1 | 0 | 5 |
-| BSTextureSet | B3 | 5 | 3 | 2 | 0 | 0 | 0 | 0 |
-| BSWaterShaderProperty | B4 | 22 | 19 | 1 | 0 | 2 | 0 | 24 |
-| BSSkyShaderProperty | B4 | 14 | 13 | 1 | 0 | 0 | 0 | 24 |
-| BSWaterShaderMaterial | B4 | 14 | 13 | 0 | 1 | 0 | 0 | 9 |
-| BSWaterShader | B4 | 7 | 3 | 1 | 0 | 3 | 0 | 39 |
-| BSSkyShader | B4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
+| BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
+| BSLightingShaderMaterialFacegenTint | B3 | 9 | 8 | 0 | 0 | 1 | 0 | 3 |
+| BSLightingShaderMaterialHairTint | B3 | 8 | 7 | 0 | 0 | 1 | 0 | 5 |
+| BSWaterShader | B4 | 7 | 5 | 0 | 0 | 2 | 0 | 39 |
 
 </details>
 
@@ -244,29 +225,21 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 139 | 124 | 7 | 0 | 8 | 0 | absent from the ready queue (4) | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 232 | 208 | 6 | 1 | 17 | 0 | absent from the ready queue (15) | gamebryo |
+| C1 Render passes, batch renderer, accumulators | 144 | 138 | 5 | 0 | 1 | 0 | give-up record, inline-set (1) | bsshader |
+| C2 Camera, frustum, culling, occlusion and portals | 236 | 226 | 3 | 0 | 7 | 0 | absent from the ready queue (5) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSShaderAccumulator | C1 | 49 | 46 | 2 | 0 | 1 | 0 | 145 |
-| BSBatchRenderer | C1 | 37 | 28 | 3 | 0 | 6 | 0 | 0 |
-| NiAlphaAccumulator | C1 | 12 | 11 | 1 | 0 | 0 | 0 | 12 |
+| BSShaderAccumulator | C1 | 49 | 48 | 1 | 0 | 0 | 0 | 145 |
+| BSBatchRenderer | C1 | 41 | 37 | 3 | 0 | 1 | 0 | 0 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
-| CullJob_SetupDeferredAppend | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiCamera | C2 | 35 | 31 | 0 | 0 | 4 | 0 | 36 |
-| BSCullingProcess | C2 | 30 | 28 | 0 | 0 | 2 | 0 | 0 |
-| BSCompoundFrustum | C2 | 29 | 22 | 2 | 1 | 4 | 0 | 0 |
-| BSPortalGraph | C2 | 23 | 21 | 1 | 0 | 1 | 0 | 0 |
-| BSOcclusionPlane | C2 | 18 | 17 | 1 | 0 | 0 | 0 | 30 |
-| BSOcclusionBox | C2 | 17 | 14 | 0 | 0 | 3 | 0 | 19 |
+| NiCamera | C2 | 36 | 32 | 0 | 0 | 4 | 0 | 36 |
+| BSCullingProcess | C2 | 31 | 30 | 0 | 0 | 1 | 0 | 0 |
+| BSCompoundFrustum | C2 | 29 | 26 | 2 | 0 | 1 | 0 | 0 |
 | BSPortalGraphEntry | C2 | 12 | 11 | 1 | 0 | 0 | 0 | 19 |
-| BSCubeMapCamera | C2 | 7 | 6 | 0 | 0 | 1 | 0 | 11 |
 | BSGeometryListCullingProcess | C2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
-| NiFrustumPlanes | C2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
-| PruneFrustumPlanes | C2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 
 </details>
 
@@ -276,43 +249,30 @@ Scope: image space, sky, weather, fog, water.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| D2 Image space: manager, effects and image-space shaders | 698 | 676 | 13 | 1 | 8 | 0 | absent from the ready queue (8) | bsshader |
-| D3 Sky, sun, clouds, weather and fog | 102 | 84 | 7 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim_shared |
-| D4 Water system, displacement and reflections | 48 | 41 | 2 | 0 | 5 | 0 | absent from the ready queue (5) | skyrim_shared |
+| D2 Image space: manager, effects and image-space shaders | 709 | 701 | 1 | 0 | 7 | 0 | absent from the ready queue (6) | bsshader |
+| D3 Sky, sun, clouds, weather and fog | 116 | 101 | 6 | 0 | 9 | 0 | absent from the ready queue (7) | skyrim_shared |
+| D4 Water system, displacement and reflections | 50 | 43 | 2 | 0 | 5 | 0 | absent from the ready queue (3) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSImagespaceShader | D2 | 28 | 27 | 0 | 0 | 1 | 0 | 29 |
-| TESImageSpaceModifier | D2 | 15 | 14 | 1 | 0 | 0 | 0 | 0 |
-| ImageSpaceEffect | D2 | 11 | 10 | 1 | 0 | 0 | 0 | 0 |
 | ImageSpaceModifierInstanceForm | D2 | 10 | 7 | 0 | 0 | 3 | 0 | 19 |
-| ImageSpaceEffectNoise | D2 | 8 | 6 | 2 | 0 | 0 | 0 | 0 |
-| TESImageSpace | D2 | 8 | 7 | 1 | 0 | 0 | 0 | 0 |
-| ImageSpaceEffectDepthOfField | D2 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
-| BSImagespaceShaderWaterFlow | D2 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | TESImagespaceManager | D2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
-| ImageSpaceEffectRefraction | D2 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
-| BSImagespaceShaderISLightingCompositeMenu | D2 | 4 | 3 | 0 | 1 | 0 | 0 | 0 |
 | ImageSpaceEffectHDR | D2 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
-| ImageSpaceEffectMap | D2 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
 | ImageSpaceEffectVolumetricLighting | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectWaterDisplacement | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-| ImageSpaceEffectWorldMap | D2 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
-| ImageSpaceEffectParam | D2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
-| ImageSpaceEffectRadialBlur | D2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
-| Sky | D3 | 45 | 36 | 3 | 0 | 6 | 0 | 145 |
-| Sun | D3 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
-| Clouds | D3 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
-| Precipitation | D3 | 6 | 2 | 1 | 0 | 3 | 0 | 0 |
-| TESWeather | D3 | 6 | 4 | 2 | 0 | 0 | 0 | 0 |
+| Sky | D3 | 50 | 42 | 4 | 0 | 4 | 0 | 145 |
+| Sun | D3 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
+| Clouds | D3 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
+| Precipitation | D3 | 7 | 4 | 0 | 0 | 3 | 0 | 0 |
+| TESWeather | D3 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | Stars | D3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
-| TESWaterSystem | D4 | 19 | 16 | 1 | 0 | 2 | 0 | 0 |
-| TESWaterForm | D4 | 17 | 16 | 0 | 0 | 1 | 0 | 134 |
-| TESWaterDisplacement | D4 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
+| TESWaterSystem | D4 | 20 | 17 | 1 | 0 | 2 | 0 | 0 |
+| TESWaterForm | D4 | 18 | 17 | 0 | 0 | 1 | 0 | 134 |
+| TESWaterDisplacement | D4 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterReflections | D4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
-| TESWaterNormals | D4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
+| TESWaterNormals | D4 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 
 </details>
 
@@ -322,21 +282,18 @@ Scope: shadow lights, shadow scene node, shadow-map setup and shadow passes.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| E1 Shadow lights, scene node, maps and passes | 133 | 110 | 3 | 0 | 20 | 0 | give-up record, register-schedule (14) | bsshader |
+| E1 Shadow lights, scene node, maps and passes | 137 | 126 | 9 | 0 | 2 | 0 | give-up record, layout-unknown (1) | bsshader |
 
 <details><summary>Classes of workstream E with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ShadowSceneNode | E1 | 62 | 53 | 1 | 0 | 8 | 0 | 120 |
-| BSShadowLight | E1 | 19 | 18 | 0 | 0 | 1 | 0 | 55 |
-| BSShadowDirectionalLight | E1 | 18 | 13 | 0 | 0 | 5 | 0 | 10 |
-| BSShadowParabolicLight | E1 | 12 | 9 | 0 | 0 | 3 | 0 | 9 |
-| BSShadowFrustumLight | E1 | 7 | 6 | 0 | 0 | 1 | 0 | 10 |
-| BSTArray_ShadowmapDescriptor_ | E1 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
-| CalculateActiveShadowCasterLights | E1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| CalculateAndDrawShadowCasterLights | E1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| RenderVolumetricLightingShadowMaps | E1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| ShadowSceneNode | E1 | 64 | 60 | 2 | 0 | 2 | 0 | 120 |
+| BSShadowLight | E1 | 21 | 20 | 1 | 0 | 0 | 0 | 55 |
+| BSShadowDirectionalLight | E1 | 18 | 15 | 3 | 0 | 0 | 0 | 10 |
+| BSShadowParabolicLight | E1 | 12 | 11 | 1 | 0 | 0 | 0 | 9 |
+| BSShadowFrustumLight | E1 | 7 | 6 | 1 | 0 | 0 | 0 | 10 |
+| CalculateAndDrawShadowCasterLights | E1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 </details>
 
@@ -346,63 +303,42 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 795 | 763 | 27 | 0 | 5 | 0 | absent from the ready queue (5) | gamebryo |
-| X2 Scaleform UI renderer | 49 | 38 | 4 | 2 | 5 | 0 | absent from the ready queue (5) | thirdparty |
-| X3 Game cameras and camera states | 173 | 144 | 11 | 1 | 17 | 0 | absent from the ready queue (17) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 285 | 248 | 22 | 0 | 15 | 0 | absent from the ready queue (14) | skyrim_shared |
+| X1 Particle systems and emitters | 838 | 824 | 10 | 0 | 4 | 0 | give-up record, register-schedule (2) | gamebryo |
+| X2 Scaleform UI renderer | 49 | 43 | 4 | 0 | 2 | 0 | absent from the ready queue (2) | thirdparty |
+| X3 Game cameras and camera states | 191 | 177 | 3 | 0 | 11 | 0 | absent from the ready queue (8) | skyrim |
+| X4 Render-related forms, decals, effects, grass and LOD | 313 | 291 | 11 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| NiPSysEmitterCtlr | X1 | 28 | 24 | 4 | 0 | 0 | 0 | 30 |
-| NiParticleSystem | X1 | 26 | 22 | 3 | 0 | 1 | 0 | 0 |
-| BSParticleSystemManager | X1 | 22 | 17 | 3 | 0 | 2 | 0 | 0 |
-| NiPSysGravityModifier | X1 | 16 | 15 | 1 | 0 | 0 | 0 | 0 |
-| NiParticles | X1 | 15 | 14 | 1 | 0 | 0 | 0 | 24 |
-| BSPSysInheritVelocityModifier | X1 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
-| NiPSysMeshEmitter | X1 | 14 | 11 | 2 | 0 | 1 | 0 | 33 |
-| NiPSysAgeDeathModifier | X1 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
-| BSPSysMultiTargetEmitterCtlr | X1 | 12 | 11 | 1 | 0 | 0 | 0 | 0 |
-| NiParticleMeshes | X1 | 12 | 11 | 1 | 0 | 0 | 0 | 0 |
-| BSPSysArrayEmitter | X1 | 9 | 7 | 2 | 0 | 0 | 0 | 23 |
-| NiPSysVolumeEmitter | X1 | 9 | 8 | 1 | 0 | 0 | 0 | 0 |
-| NiPSysUpdateCtlr | X1 | 8 | 7 | 1 | 0 | 0 | 0 | 0 |
-| NiPSysPlanarCollider | X1 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
-| NiPSysResetOnLoopCtlr | X1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
+| NiPSysEmitterCtlr | X1 | 29 | 27 | 2 | 0 | 0 | 0 | 30 |
+| BSParticleSystemManager | X1 | 25 | 21 | 3 | 0 | 1 | 0 | 0 |
+| NiPSysMeshEmitter | X1 | 16 | 14 | 2 | 0 | 0 | 0 | 33 |
+| BSPSysInheritVelocityModifier | X1 | 14 | 13 | 0 | 0 | 1 | 0 | 0 |
+| BSPSysMultiTargetEmitterCtlr | X1 | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
+| BSPSysArrayEmitter | X1 | 9 | 8 | 1 | 0 | 0 | 0 | 23 |
+| NiPSysPlanarCollider | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | NiParticleMeshesData | X1 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | BGSShaderParticleGeometryData | X1 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
-| BSParticleShaderCollisionEmitter | X1 | 3 | 2 | 1 | 0 | 0 | 0 | 4 |
-| Scaleform::Render::Text::DocView | X2 | 15 | 12 | 2 | 0 | 1 | 0 | 0 |
-| Scaleform::Render::Text | X2 | 6 | 2 | 1 | 1 | 2 | 0 | 0 |
-| Scaleform::Render::Text::Paragraph | X2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
-| Scaleform::Render::GradientData | X2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Scaleform::Render::Text::DocView | X2 | 15 | 12 | 3 | 0 | 0 | 0 | 0 |
+| Scaleform::Render::Text | X2 | 6 | 4 | 1 | 0 | 1 | 0 | 0 |
 | Scaleform::Render::Text::LineBuffer | X2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| PlayerCamera | X3 | 59 | 47 | 5 | 0 | 7 | 0 | 144 |
-| DragonCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 0 |
-| HorseCameraState | X3 | 13 | 11 | 0 | 0 | 2 | 0 | 6 |
+| PlayerCamera | X3 | 72 | 67 | 1 | 0 | 4 | 0 | 144 |
+| DragonCameraState | X3 | 15 | 13 | 1 | 0 | 1 | 0 | 0 |
+| HorseCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 6 |
 | LocalMapCamera | X3 | 12 | 10 | 0 | 0 | 2 | 0 | 0 |
-| FreeCameraState | X3 | 10 | 9 | 0 | 0 | 1 | 0 | 0 |
-| TweenMenuCameraState | X3 | 9 | 7 | 2 | 0 | 0 | 0 | 0 |
-| VATSCameraState | X3 | 9 | 7 | 1 | 0 | 1 | 0 | 0 |
-| BleedoutCameraState | X3 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
-| PlayerCameraTransitionState | X3 | 7 | 4 | 1 | 1 | 1 | 0 | 0 |
-| RaceSexCamera | X3 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
-| BGSLightingTemplate | X4 | 22 | 20 | 1 | 0 | 1 | 0 | 67 |
-| BSTerrainEffect | X4 | 21 | 15 | 4 | 0 | 2 | 0 | 0 |
-| ShaderReferenceEffect | X4 | 18 | 16 | 1 | 0 | 1 | 0 | 0 |
-| TESEffectShader | X4 | 16 | 15 | 1 | 0 | 0 | 0 | 83 |
-| TESLandTexture | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
-| BGSTextureSet | X4 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
-| BSTempEffectGeometryDecal | X4 | 13 | 10 | 3 | 0 | 0 | 0 | 0 |
-| BSTempEffectSimpleDecal | X4 | 13 | 11 | 1 | 0 | 1 | 0 | 36 |
-| BSTempEffectParticle | X4 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
-| GrassManager | X4 | 10 | 2 | 0 | 0 | 8 | 0 | 0 |
-| BGSDecalNode | X4 | 8 | 6 | 2 | 0 | 0 | 0 | 20 |
-| BGSMaterialType | X4 | 8 | 6 | 1 | 0 | 1 | 0 | 0 |
-| BGSReferenceEffect | X4 | 7 | 5 | 2 | 0 | 0 | 0 | 0 |
-| BGSVolumetricLighting | X4 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
-| BSDecalPlacementVectorExtraData | X4 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
+| VATSCameraState | X3 | 9 | 8 | 0 | 0 | 1 | 0 | 0 |
+| PlayerCameraTransitionState | X3 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
+| ShaderReferenceEffect | X4 | 24 | 23 | 1 | 0 | 0 | 0 | 0 |
+| BSTerrainEffect | X4 | 22 | 17 | 3 | 0 | 2 | 0 | 0 |
+| TESLandTexture | X4 | 19 | 18 | 1 | 0 | 0 | 0 | 0 |
+| BGSTextureSet | X4 | 15 | 14 | 1 | 0 | 0 | 0 | 0 |
+| BSTempEffectGeometryDecal | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
+| BSTempEffectSimpleDecal | X4 | 14 | 13 | 0 | 0 | 1 | 0 | 36 |
+| BSTempEffectParticle | X4 | 13 | 11 | 1 | 0 | 1 | 0 | 0 |
+| GrassManager | X4 | 10 | 3 | 0 | 0 | 7 | 0 | 0 |
+| BGSDecalNode | X4 | 9 | 7 | 2 | 0 | 0 | 0 | 20 |
 
 </details>
 
@@ -417,19 +353,16 @@ Scope: listed for context, owned by the general rounds.
 
 | RVA | Name | Size | State | Callers unlocked |
 |---|---|---:|---|---:|
-| `0x11f0490` | BSWaterShaderMaterial::GetDefault | 241 | ready | 0 |
 
 **Workstream C entry points** (names are CrashLogger-derived, CRASHLOGGER_PDB(59818@2026.10.24))
 
 | RVA | Name | Size | State | Callers unlocked |
 |---|---|---:|---|---:|
-| `0xff7790` | BSCompoundFrustum::Process | 552 | ready | 0 |
 
 **Workstream D entry points** (names are CrashLogger-derived, CRASHLOGGER_PDB(59818@2026.10.24))
 
 | RVA | Name | Size | State | Callers unlocked |
 |---|---|---:|---|---:|
-| `0x150a7e0` | BSImagespaceShaderISLightingCompositeMenu::Unk_0D | 50 | ready | 0 |
 
 **Workstream E entry points** (names are CrashLogger-derived, CRASHLOGGER_PDB(59818@2026.10.24))
 

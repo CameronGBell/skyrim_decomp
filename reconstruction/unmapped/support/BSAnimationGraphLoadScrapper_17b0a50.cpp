@@ -5,7 +5,9 @@
 // Adapted bodies: none
 // 0x17b0a50 g_object20c5c80 (teardown)
 // CI hash: 0x17b0a50 ??__Fg_object20c5c80@@YAXXZ
+// The preinitialized table at 0x20c5c80 identifies the complete creator and manager
+// specialization. Startup at 0xde320 registers this object and schedules its teardown.
 #include "BSAnimationGraphLoadScrapper_17b0a50.h"
 
 // Destroys the object when the program ends.
-Object17b0a50 g_object20c5c80;
+ScrapperFactory g_object20c5c80;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing; locations in the Fallout 4 sibling named in the included GString_cff530.h, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xd5a890 GASValueStack::~GASValueStack

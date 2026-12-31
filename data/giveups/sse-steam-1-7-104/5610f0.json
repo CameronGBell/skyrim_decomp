@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5610f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other branches for the dialogue",
+        "event helpers and separate handles",
+        "early exits"
+      ],
+      "still_differs": "who owns the target and when the references are released",
+      "suspected_cause": "not known",
+      "best_similarity": 80.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

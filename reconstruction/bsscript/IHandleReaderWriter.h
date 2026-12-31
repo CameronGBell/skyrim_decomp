@@ -1,11 +1,14 @@
-// Source exposure: mixed (local observations, names from the 2013 linker map).
+// Source exposure: mixed (local observations, community declarations, names from the 2013 linker map).
 // Code origin: original reconstruction with the labelled declarations below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same alias as in IObjectHandlePolicy.h
 // BSScript, IHandleReaderWriter, GetHandleVersion, WriteHandle, ReadHandle, BSStorage: SYMBOLS(tesv-2013-map)
 // local and parameter names: GUESS(low)
 #pragma once
 
-#include "bsscript/IObjectHandlePolicy.h"
+#include <cstdint>
+
+using VMHandle = std::uint64_t;
 
 class BSStorage;
 

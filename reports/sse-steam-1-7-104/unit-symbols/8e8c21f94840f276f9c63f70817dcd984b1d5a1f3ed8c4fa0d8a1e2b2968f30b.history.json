@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e8c21f94840f276f9c63f70817dcd984b1d5a1f3ed8c4fa0d8a1e2b2968f30b.json",
+  "versions": [
+    {
+      "sha256": "8e8c21f94840f276f9c63f70817dcd984b1d5a1f3ed8c4fa0d8a1e2b2968f30b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5716f0@ContentMenu@@QEAAXXZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_requests32049c0@@3PEAUOwner_5f6bc0@@EA",
+        "?Function5f6bc0@@YA_NPEAUOwner_5f6bc0@@IPEAX@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "?Function5773c0@Table571400@@QEAAXPEBD@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@V?$shared_ptr@UItem5716f0@@@std@@@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

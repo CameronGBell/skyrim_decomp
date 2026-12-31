@@ -5,6 +5,7 @@ Never run PR tools or resulting objects. Raw compiler output remains in scratch.
 needs no image input, acceptance record or network credential.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -24,6 +25,7 @@ import bind
 import draft_bundle
 import giveup
 import pdb_types
+import leakgrep
 import lint_reconstruction as lint
 import compare
 from pecoff import SCN_CNT_CODE, SCN_MEM_EXECUTE, STORAGE_STATIC, CoffObject, Reject
@@ -53,7 +55,8 @@ NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,6
 # pr_bot.LAYOUT_DIFFERS repeats it (a test keeps them equal; the bot does not import this module).
 LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
-             'tools/verifier/vs2015', 'tools/verifier/pinned/',
+             'tools/verifier/vs2015', 'tools/verifier/vs2005',
+             'tools/verifier/pinned/',
              'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')
@@ -553,6 +556,24 @@ def matching_symbols(blob, target, claim=None):
     return found
 
 
+def claimed_definitions(blob, claim):
+    """The object's definitions, matching or not, that carry the name `claim` declares."""
+    names = sorted(s.name for s in CoffObject(blob).symbols.values() if s.section > 0)
+    demangler = bind.Names(bind.find_undname())
+    demangler.load(names)
+    return [name for name in names if bind.matches_claim(name, claim, demangler)]
+
+
+def plain_destructor_of(name, symbol):
+    """Whether `name` is the plain destructor (`??1`) of the class whose deleting destructor is `symbol`.
+
+    A header writes both as `X::~X`, which demangles from the plain one only.
+    """
+    plain = re.fullmatch(r'\?\?1(.+@)[A-Z]EAA@XZ', name)
+    deleting = re.fullmatch(r'\?\?_[GE](.+@)[A-Z]EAAPEAXI@Z', symbol)
+    return bool(plain and deleting and plain[1] == deleting[1])
+
+
 def defines(blob, name):
     """Whether the object defines `name` in one of its sections."""
     try:
@@ -635,11 +656,68 @@ def needed_toolsets(root, refs, base_recipes=()):
     return sorted(ids, key=lambda i: (i != toolsets.DEFAULT, i))
 
 
-def compile_requests(root, tree, requests_, bindir, work, manifest):
+def _compile_jobs(jobs=None):
+    if jobs is None:
+        raw = os.environ.get('SR_HASH_JOBS', '').strip()
+        if raw.isdigit() and int(raw) > 0:
+            return int(raw)
+        return max(1, min(4, os.cpu_count() or 1))
+    return max(1, int(jobs))
+
+
+def _compile_one_request(root, tree, unit, recipe_rel, out_dir, tool):
     ctx = contrib.Ctx(repo=root, platform='win32', interactive=False)
+    try:
+        recipe = json.loads((root / recipe_rel).read_text())
+        _, includes = contrib.sdk_include_dirs(ctx, tool['root'], recipe['sdk'])
+        if not includes or includes[0].parent.name != recipe['sdk']:
+            raise ValueError('pinned SDK missing')
+        return contrib.compile_unit(ctx, tree, unit, recipe_rel, out_dir, tool)['object'].read_bytes(), None
+    except (ValueError, OSError, Reject, contrib.Stop, subprocess.TimeoutExpired) as exc:
+        tail = (diagnostic_tail(out_dir / 'compile.log', tree)
+                if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
+        if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
+            tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
+        return None, '\n'.join(['compile-failed', *tail])
+
+
+def compile_requests(root, tree, requests_, bindir, work, manifest, jobs=None):
     bindirs = as_bindirs(bindir)
     targets = {row['rva']: row for row in manifest['functions']}
+    plan = []
+    toolset_by_key = {}
+    for ref in requests_:
+        if ref['recipe'] not in manifest['recipe_sha256']:
+            continue
+        key = ref['unit'], ref['recipe']
+        toolset = toolsets.toolset_of_recipe(root, ref['recipe'])
+        if toolset not in bindirs:
+            # A missing compiler is an infrastructure fault, not a verdict on the source.
+            raise toolsets.ToolsetMissing(toolset)
+        if key not in toolset_by_key:
+            toolset_by_key[key] = toolset
+            tool = dict(status='ok', flavour='native', bin=str(bindirs[toolset]),
+                        root=str(bindirs[toolset].parents[6]))
+            plan.append((key, work / str(len(plan)), tool))
+
     built, failed = {}, {}
+    workers = min(_compile_jobs(jobs), len(plan)) if plan else 1
+    if workers > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [(key, pool.submit(_compile_one_request, root, tree, key[0], key[1], out_dir, tool))
+                       for key, out_dir, tool in plan]
+            for key, future in futures:
+                blob, error = future.result()
+                built[key] = blob
+                if error is not None:
+                    failed[key] = error
+    else:
+        for key, out_dir, tool in plan:
+            blob, error = _compile_one_request(root, tree, key[0], key[1], out_dir, tool)
+            built[key] = blob
+            if error is not None:
+                failed[key] = error
+
     rows = []
     for ref in requests_:
         target = targets.get(ref['rva'])
@@ -649,27 +727,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
             rows.append(row)
             continue
         key = ref['unit'], ref['recipe']
-        toolset = toolsets.toolset_of_recipe(root, ref['recipe'])
-        if toolset not in bindirs:
-            # A missing compiler is an infrastructure fault, not a verdict on the source.
-            raise toolsets.ToolsetMissing(toolset)
-        tool = dict(status='ok', flavour='native', bin=str(bindirs[toolset]), root=str(bindirs[toolset].parents[6]))
-        if key not in built:
-            out_dir = work / str(len(built))
-            try:
-                recipe = json.loads((root / ref['recipe']).read_text())
-                _, includes = contrib.sdk_include_dirs(ctx, tool['root'], recipe['sdk'])
-                if not includes or includes[0].parent.name != recipe['sdk']:
-                    raise ValueError('pinned SDK missing')
-                built[key] = contrib.compile_unit(ctx, tree, ref['unit'], ref['recipe'],
-                                                out_dir, tool)['object'].read_bytes()
-            except (ValueError, OSError, Reject, contrib.Stop, subprocess.TimeoutExpired) as exc:
-                built[key] = None
-                tail = (diagnostic_tail(out_dir / 'compile.log', tree)
-                        if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
-                if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
-                    tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
-                failed[key] = '\n'.join(['compile-failed', *tail])
+        toolset = toolset_by_key[key]
         if built[key] is None:
             row['result'], row['reason'] = 'mismatch', failed[key]
         elif target is None or (ref['symbol'] is None and ref['rva'] is None) \
@@ -681,6 +739,13 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 # its own definition when other definitions have the same hash.
                 claim = ref.get('claim')
                 symbol = ref['symbol']
+                # A header line may write a name without the suffixes that the unit's stand-in classes carry,
+                # or `X::~X` for a deleting destructor. Such a claim names nothing here, or the plain destructor
+                # only, and selects nothing: the record's symbol is compared (#5265).
+                if claim and symbol and claim != symbol and not claim.startswith('?') \
+                        and defines(built[key], symbol) \
+                        and all(plain_destructor_of(n, symbol) for n in claimed_definitions(built[key], claim)):
+                    claim = None
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
                         row['result'] = candidate(built[key], claim, target)
@@ -713,12 +778,12 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
     return rows
 
 
-def sample(root, bindir, work, manifest):
+def sample(root, bindir, work, manifest, jobs=None):
     rvas = json.loads((root / 'data/target-hashes/determinism-sample.json').read_text())['rvas']
     refs = [dict(public.reference(root, rva), rva=rva) for rva in rvas]
     requests_ = [dict(unit=r['unit'], rva=r['rva'], symbol=r['symbol'], recipe=r['recipe']) for r in refs]
-    first = compile_requests(root, root, requests_, bindir, work / 'first', manifest)
-    second = compile_requests(root, root, requests_, bindir, work / 'second', manifest)
+    first = compile_requests(root, root, requests_, bindir, work / 'first', manifest, jobs=jobs)
+    second = compile_requests(root, root, requests_, bindir, work / 'second', manifest, jobs=jobs)
     return [dict(row, deterministic=row['result'] == other['result'] == 'hash-match')
             for row, other in zip(first, second)]
 
@@ -747,13 +812,13 @@ def classify(head_rows, base_rows):
     return rows
 
 
-def regress(root, tree, refs, bindir, work, manifest):
-    head = compile_requests(root, tree, refs, bindir, work / 'head', manifest)
+def regress(root, tree, refs, bindir, work, manifest, jobs=None):
+    head = compile_requests(root, tree, refs, bindir, work / 'head', manifest, jobs=jobs)
     # Units absent from the base tree are new; compiling them there would only add noise.
     base_recipes = {unit: unit_recipe((root / unit).read_text(encoding='utf-8-sig'))
                     for unit in {r['unit'] for r in refs} if (root / unit).is_file()}
     old = [dict(r, recipe=base_recipes[r['unit']]) for r in refs if r['unit'] in base_recipes]
-    base = compile_requests(root, root, old, bindir, work / 'base', manifest) if old else []
+    base = compile_requests(root, root, old, bindir, work / 'base', manifest, jobs=jobs) if old else []
     return classify(head, base)
 
 
@@ -773,6 +838,32 @@ def summary_text(report):
     return '\n'.join(lines) + '\n'
 
 
+# The bot reads the error of a failed job from the annotation with this title (tools/pr_bot.py).
+ERROR_TITLE = 'hash check could not complete'
+
+
+def error_line(exc, folders=()):
+    """The error itself on one line, for a public log: its words are kept and only what must not be published is
+    censored. `folders` are (path, name) pairs written by name; any other absolute path becomes <path>."""
+    text = str(exc)
+    stderr = getattr(exc, 'stderr', None)
+    if stderr:  # a failed command: its own words say why, the exception only that it failed
+        stderr = stderr.decode(errors='replace') if isinstance(stderr, bytes) else str(stderr)
+        # First: the command in the exception can be long enough to push them past the cut.
+        text = '\n'.join(stderr.strip().splitlines()[-3:]) + '\n' + text
+    for folder, name in (*folders, (Path.home(), '~')):
+        for spelled in {str(folder), Path(folder).as_posix(), str(folder).replace('\\', '\\\\')}:
+            text = text.replace(spelled, name)
+    lines = []
+    for line in text.splitlines():
+        line = re.sub(r'(?<![\w.~<>/\\-])(?:[A-Za-z]:)?[\\/]+[^\s\'",;:)]+', '<path>', line.strip())
+        if line:
+            lines.append(leakgrep.censor_line(line))
+    # Each line was censored alone, before the type name, so line-anchored rules see its start. A cut can
+    # leave a new hit, so the cut text is scanned once more.
+    return leakgrep.censor_line(f'{type(exc).__name__}: {" | ".join(lines)}'[:500])
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('command', choices=('prepare', 'check', 'regress', 'sample'))
@@ -784,6 +875,8 @@ def main(argv=None):
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--map-out', type=Path, help='regress: write {rva-or-unit: status} for the PR bot')
+    p.add_argument('--jobs', type=int, default=None,
+                   help='parallel unique-unit compiles (default: SR_HASH_JOBS or min(4, cpu_count))')
     a = p.parse_args(argv)
     report = dict(schema=1, kind='target-hash-check', head_sha=a.head,
                   base_sha=a.base, normalization_version=hashes.VERSION, acceptance='not-evaluated')
@@ -820,28 +913,35 @@ def main(argv=None):
                     raise ValueError('compiler pin mismatch')
             report['toolset'] = 'MATCH'
             if a.command == 'sample':
-                report['functions'] = sample(trusted, bins, a.work, manifest)
+                report['functions'] = sample(trusted, bins, a.work, manifest, jobs=a.jobs)
             else:
                 prepared = json.loads(request_file.read_text())
                 if (prepared['base'], prepared['head']) != (a.base, a.head):
                     raise PrepareRevisionError('prepared revisions differ; run prepare with the requested base and head')
                 refs = prepared['refs']
                 if a.command == 'regress':
-                    report['functions'] = regress(trusted, a.work / 'source', refs, bins, a.work / 'objects', manifest)
+                    report['functions'] = regress(trusted, a.work / 'source', refs, bins, a.work / 'objects',
+                                                  manifest, jobs=a.jobs)
                     if a.map_out:
                         a.map_out.parent.mkdir(parents=True, exist_ok=True)
                         a.map_out.write_text(json.dumps({r['rva'] or r['unit']: r['status'] for r in report['functions']},
                                                         indent=2, sort_keys=True) + '\n')
                 else:
                     report['functions'] = compile_requests(trusted, a.work / 'source', refs, bins,
-                                                           a.work / 'objects', manifest)
+                                                           a.work / 'objects', manifest, jobs=a.jobs)
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-        report['error'] = type(exc).__name__
         if isinstance(exc, (PrepareRevisionError, DeletionRefused, toolsets.ToolsetMissing)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
+            report['error'] = type(exc).__name__
             report['findings'] = exc.findings
+        else:
+            report['error'] = error_line(exc, ((a.work.resolve(), 'work'), (a.work, 'work'), (ROOT, '.')))
+        if os.environ.get('GITHUB_ACTIONS'):
+            line = ' | '.join([report['error'], *(leakgrep.censor_line(f) for f in report.get('findings', [])[:1])])
+            line = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+            print(f'::error title={ERROR_TITLE}::{line}')
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))

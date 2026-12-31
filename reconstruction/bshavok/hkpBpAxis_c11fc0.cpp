@@ -4,11 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // Recipe reason: Havok is built with the older compiler and without exceptions.
 // 0xc11fc0 hkp3AxisSweep::hkpBpAxis::Functionc11fc0<1>
-// CI hash: 0xc11fc0 ??$Functionc11fc0@$00@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@2@HPEBVhkpBpEndPoint@2@H@Z
+// CI hash: 0xc11fc0 ??$Functionc11fc0@$00@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@1@HPEBVhkpBpEndPoint@1@H@Z
 // 0xc120b0 hkp3AxisSweep::hkpBpAxis::Functionc11fc0<2>
-// CI hash: 0xc120b0 ??$Functionc11fc0@$01@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@2@HPEBVhkpBpEndPoint@2@H@Z
+// CI hash: 0xc120b0 ??$Functionc11fc0@$01@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@1@HPEBVhkpBpEndPoint@1@H@Z
 // 0xc121a0 hkp3AxisSweep::hkpBpAxis::Functionc11fc0<0>
-// CI hash: 0xc121a0 ??$Functionc11fc0@$0A@@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@2@HPEBVhkpBpEndPoint@2@H@Z
+// CI hash: 0xc121a0 ??$Functionc11fc0@$0A@@hkpBpAxis@hkp3AxisSweep@@QEAAXPEAVhkpBpNode@1@HPEBVhkpBpEndPoint@1@H@Z
 // Adapted bodies: none
 // target, oldPoint, newPoint, oldValue, newValue, position: GUESS(low)
 #include "hkpBpAxis_c11fc0.h"

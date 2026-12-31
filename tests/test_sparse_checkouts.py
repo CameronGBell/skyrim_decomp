@@ -86,6 +86,61 @@ class SparseCheckouts(unittest.TestCase):
         sparse.ensure(self.tree, [self.report])
         self.assertEqual(json.loads((self.tree / self.map).read_text()), {'edited': True})
 
+    def test_sparse_packed_reports_and_symbol_dependencies(self):
+        import record_store
+        folder = self.tree / 'reports/synthetic'
+        symbol = 'unit-symbols/' + 'a' * 64 + '.json'
+        history = symbol[:-5] + '.history.json'
+        report = 'reports/synthetic/0x20.json'
+        mapping = 'reports/synthetic/' + symbol
+        record = {'symbol_map': {'path': mapping}}
+        for name, entries in [('0x20.json', {'0x20.json': json.dumps(record), '0x10.json': '{"old": true}'}),
+                              (symbol, {symbol: '{"symbols": {}}', history: '{"versions": []}'})]:
+            pack = record_store.pack_path(folder, name)
+            pack.parent.mkdir(exist_ok=True)
+            pack.write_bytes(record_store.encode(entries))
+        sparse.git(self.tree, 'add', 'reports')
+        sparse.git(self.tree, 'commit', '--quiet', '-m', 'pack synthetic records')
+        sparse.set_patterns(self.tree, '/*\n!/reports/\n')
+        original = json.loads((self.root / self.report).read_text())
+        missing = 'reports/synthetic/0x30.json'
+        names = [report, self.report, mapping, missing, report]
+        values = [record, original, {'symbols': {}}, None, record]
+        self.assertEqual(list(sparse.reports(self.tree, names)), list(zip(names, values)))
+        self.assertFalse((folder / 'packs').exists())
+
+        sparse.ensure(self.tree, [report])
+        for name, value in [(report, record), (mapping, {'symbols': {}}),
+                            ('reports/synthetic/' + history, {'versions': []})]:
+            self.assertEqual(json.loads(record_store.read_text(self.tree / name)), value)
+        self.assertFalse((self.tree / self.report).exists())
+        self.assertEqual(dict(sparse.reports(self.tree, [self.report]))[self.report], original)
+        self.assertFalse((folder / 'unrelated.json').exists())
+        self.assertEqual(sparse.git(self.tree, 'status', '--porcelain'), b'')
+
+    def test_cone_keeps_report_directory_and_packed_dependencies(self):
+        import record_store
+        folder = self.tree / 'reports/synthetic'
+        pack = record_store.pack_path(folder, '0x20.json')
+        pack.parent.mkdir(exist_ok=True)
+        pack.write_bytes(record_store.encode({'0x20.json': json.dumps({'symbol_map': self.map})}))
+        symbol = 'unit-symbols/' + 'b' * 64 + '.json'
+        symbol_pack = record_store.pack_path(folder, symbol)
+        symbol_pack.write_bytes(record_store.encode({symbol: '{"symbols": {}}'}))
+        sparse.git(self.tree, 'add', 'reports')
+        sparse.git(self.tree, 'commit', '--quiet', '-m', 'add packed report')
+        sparse.git(self.tree, 'sparse-checkout', 'set', '--cone', 'tools')
+        self.assertFalse(symbol_pack.exists())
+        sparse.ensure(self.tree, ['reports/synthetic/' + symbol])
+        self.assertTrue(symbol_pack.is_file())
+
+        sparse.git(self.tree, 'sparse-checkout', 'set', '--cone', 'tools')
+        self.assertFalse(pack.exists())
+        sparse.ensure(self.tree, ['reports/synthetic/0x20.json'])
+        self.assertTrue(pack.is_file())
+        self.assertTrue((self.tree / self.map).is_file())
+        self.assertEqual(sparse.git(self.tree, 'status', '--porcelain'), b'')
+
     def test_batch_reads_pinned_index_without_populating_or_following_shared_main(self):
         original = json.loads((self.root / self.report).read_text())
         self.write(self.report, '{"moving_main": true}')

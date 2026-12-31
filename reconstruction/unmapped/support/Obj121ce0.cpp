@@ -11,5 +11,5 @@
 // Builds the empty vector in its fixed storage and returns its address.
 std::vector<Element121570*>* Obj121ce0::Construct()
 {
-    return ::new (static_cast<void*>(&Global369adc8::unk)) std::vector<Element121570*>();
+    return ::new (g_vectorStorage369adc8) std::vector<Element121570*>();
 }

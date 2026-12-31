@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5452a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a lookup in the merged map types followed by the call"
+      ],
+      "still_differs": "the registers of the chain and of the hash, and an argument that points into the outgoing arguments; about 21% of the instructions",
+      "suspected_cause": "the signature of 0x544050",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a by-value search pair, then its copy constructor, aligned record storage, a named search and a separate lookup helper."
+      ],
+      "still_differs": "111/197. The stack frame stays smaller, and the hash mask and chain use different registers.",
+      "suspected_cause": "The search pair may be an inlined functor passed through more than one call.",
+      "best_similarity": 56.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14ad1e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helpers that return a TypeInfo by value and by reference, a ternary, writes to the union"
+      ],
+      "still_differs": "39 lines; the image keeps a temporary TypeInfo on the stack and has a larger frame",
+      "suspected_cause": "a temporary that is copied to the result",
+      "best_similarity": 32.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

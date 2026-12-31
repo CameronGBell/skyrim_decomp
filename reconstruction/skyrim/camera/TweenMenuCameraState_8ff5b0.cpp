@@ -7,7 +7,9 @@
 // Adapted bodies: none
 #include "TweenMenuCameraState_8ff5b0.h"
 
-void TweenMenuCameraState::GetRotation(NiQuaternion& a_rotation)
+// Apply the current camera offsets to the initial orientation. The inline quaternion
+// product follows the pinned build even though the community size hint is smaller.
+void TweenMenuCameraState::GetRotation(NiQuaternion& a_rotation) const
 {
     NiQuaternion rotation;
     rotation.FromEulerAnglesXYZ(currentAddedRotX, 0.0F, currentAddedRotY);

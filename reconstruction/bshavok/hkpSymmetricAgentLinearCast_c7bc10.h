@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkArray.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; sibling declarations through Globals_c9a310.h; CommonLibSSE-NG declarations here and through hkArray.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollisionAgent, hkpIterativeLinearCastAgent, hkpBvAgent, hkpBvTreeAgent, hkpBvTreeStreamAgent, hkpShapeCollectionAgent, hkpMoppAgent, hkpSphereCapsuleAgent, hkpSphereTriangleAgent, hkpCapsuleTriangleAgent, hkpSphereBoxAgent, hkpMultiSphereTriangleAgent, hkpMultiRayConvexAgent, hkpTransformAgent, hkpListAgent, hkpConvexListAgent, hkpMultiSphereAgent, hkpHeightFieldAgent, hkpSymmetricAgent, hkpSymmetricAgentLinearCast, hkpCdPointCollector, hkpSymmetricAgentFlipCastCollector: EXE_RTTI; partial views with only the slots and members used here, and bases may be left out
 // hkpCdBody, AgentVector4, hkpCollisionInput, hkpLinearCastCollisionInput, hkContactPoint, hkpProcessCdPoint, hkpClosestFeatures, hkpProcessCollisionOutput: GUESS(low) STANDIN
 // Slot01, Slot02, Slot03, Slot04, linearCast, processCollision, staticLinearCast, addCdPoint, reset, earlyOutDistance, kNoEarlyOut, kSignBits, kSignBitsXyz, quad, setNeg4, setNeg3, addMul, flip: GUESS(low)
@@ -11,6 +11,8 @@
 // AgentTriangleShape: GUESS(low) STANDIN; partial view of the shape
 // TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, kInlineCapacity, i: GUESS(low)
 // staticLinearCast has no vtable slot: the agent of each one is inferred from the function it calls and from the code that registers it.
+// hkpConvexListFilter, convexListFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in hkpWorld_b59d80.h
+// unk28, unk40Set, unk40Track, unk4C, unk90, unk98: GUESS(low); list agent members from hkpConvexListAgent_c8c820.h
 #pragma once
 
 #include <cstddef>
@@ -18,6 +20,8 @@
 #include <intrin.h>
 
 #include "hkArray.h"
+#include "Globals_c9a310.h"
+#include "../unmapped/support/Objc7f480.h"
 
 // The sign bits of all four lanes, and of the first three.
 alignas(16) static const std::uint32_t kSignBits[4] = { 0x80000000, 0x80000000, 0x80000000, 0x80000000 };
@@ -55,11 +59,14 @@ struct hkpCdBody
     const hkpShape* shape;  // 00
 };
 
+class hkpConvexListFilter;
+
 struct hkpCollisionInput
 {
     AgentVector4 unk00;  // 00
     AgentVector4 unk10;  // 10
-    AgentVector4 unk20;  // 20
+    const hkpConvexListFilter* convexListFilter;  // 20
+    std::uint64_t unk28;  // 28
     AgentVector4 unk30;  // 30
     AgentVector4 unk40;  // 40
     AgentVector4 unk50;  // 50
@@ -460,7 +467,19 @@ public:
         hkpProcessCollisionOutput& a_output) override;
     static void staticLinearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input,
         hkpCdPointCollector& a_collector, hkpCdPointCollector* a_startCollector);
+
+    std::uint64_t unk18[5];  // 18, only keeps the offsets
+    union  // The two share their storage; unk98 says which one is in use.
+    {
+        S_00dad640_Set unk40Set;    // 40
+        Member0_c7f480 unk40Track;  // 40
+    };
+    std::uint32_t unk4C[17];  // 4C, only keeps the offsets
+    void*         unk90;      // 90
+    std::uint8_t  unk98;      // 98
 };
+
+static_assert(sizeof(hkpConvexListAgent) == 0xA0, "hkpConvexListAgent size");
 
 class hkpMultiSphereAgent : public hkpCollisionAgent
 {

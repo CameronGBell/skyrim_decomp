@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc08250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Per-endpoint ordering, an alternate compiler and named conversion values under fast floating point."
+      ],
+      "still_differs": "Vector register assignment differs during three-axis bounds conversion.",
+      "suspected_cause": "The lifetimes of the converted endpoints may affect the vector calculation.",
+      "best_similarity": 52.88,
+      "similarity_basis": "55 of 104 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

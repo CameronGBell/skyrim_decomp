@@ -4,23 +4,10 @@
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
-// BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
-class BaseFormComponent
-{
-public:
-	// BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0
-	virtual ~BaseFormComponent();  // 00
-	// BaseFormComponent::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 1
-	virtual void InitializeDataComponent();  // 01
-	// BaseFormComponent::ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 2
-	virtual void ClearDataComponent();  // 02
-	// BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3
-	virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
 static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
-
 
 // TESWeightForm: EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 class TESWeightForm : public BaseFormComponent

@@ -8,7 +8,7 @@
 // Tells whether the name is one of the three magic node names: head, left hand or right hand.
 bool IsMagicNodeName(const BSFixedString& a_nodeName)
 {
-    return HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcHeadMagicNode.data) ||
-           HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcLMagicNode.data) ||
-           HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcRMagicNode.data);
+    return HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcHeadMagicNode.value) ||
+           HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcLMagicNode.value) ||
+           HoldsPooledText(a_nodeName, FixedStrings::GetSingleton()->npcRMagicNode.value);
 }

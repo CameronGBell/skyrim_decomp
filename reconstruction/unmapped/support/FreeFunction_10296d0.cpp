@@ -16,7 +16,7 @@ inline std::uint32_t IsCubemap(const TexMetadata& metadata)
     return metadata.miscFlags & TEX_MISC_TEXTURECUBE;
 }
 
-// Tells whether the device can take a texture of this format, kind and size.
+// Returns whether the device supports a texture with the format, dimension, size, mip count and array size in metadata.
 bool IsSupportedTexture( ID3D11Device* pDevice, const TexMetadata& metadata )
 {
     if ( !pDevice )

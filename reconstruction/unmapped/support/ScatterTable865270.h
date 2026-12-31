@@ -2,6 +2,7 @@
 // Code origin: reconstruction from the pinned image listing; it follows 0x3c9b90 (ScatterTable3c9b90.cpp), with a four-byte key and the entry copy in a helper of its own.
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:118 resembles AlwaysMatchExtractValueFunctor::operator() (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ConditionalRemoveAt, AlwaysMatchExtractValueFunctor: SYMBOLS(tesv-2013-map); members of BSTScatterTableKernel there, with these parameters
 // ScatterTable865270, Traits865270, Key865270: GUESS(low) STANDIN; the two instantiations differ only in the held type
 // CountedObject865270, CountedObjectcd10d0: GUESS(low) STANDIN

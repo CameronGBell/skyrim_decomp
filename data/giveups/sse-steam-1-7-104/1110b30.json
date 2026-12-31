@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1110b30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 25 loop and helper forms"
+      ],
+      "still_differs": "The loop that copies the plain index array walks the source and the destination in another way",
+      "suspected_cause": "Another copy helper for plain elements; the two array assignment helpers have to be forced inline",
+      "best_similarity": 95.8,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

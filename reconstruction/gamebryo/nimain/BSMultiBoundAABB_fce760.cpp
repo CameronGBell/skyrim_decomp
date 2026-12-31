@@ -10,6 +10,7 @@
 // CI hash: 0xfcef10 ?WithinFrustum@BSMultiBoundAABB@@UEBA_NAEBUNiFrustumPlanes@@@Z
 #include "BSMultiBoundAABB_fce760.h"
 
+// Makes a box of the same size at the same place.
 NiObject* BSMultiBoundAABB::CreateClone(NiCloningProcess& a_cloning)
 {
     BSMultiBoundAABB* copy = new BSMultiBoundAABB();
@@ -54,6 +55,8 @@ void BSMultiBoundAABB::Functionfcead0(NiPoint3* a_vertices) const
     a_vertices[7].z = minZ;
 }
 
+// Says whether any part of the box may be inside: false when one active plane has all corners behind it. A flat box is
+// tested with four corners.
 bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& a_planes) const
 {
     bool result = true;

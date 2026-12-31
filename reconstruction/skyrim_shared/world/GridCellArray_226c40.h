@@ -7,6 +7,9 @@
 // TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::Function2bfb10: GUESS(low)
 // TESObjectCELL::QueueAddCellGrassTask: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL::GetCell3D, GridCellArray::ForEachCell, a_startCell, LocalMapCellVisitor: GUESS(low); declared here for LocalMapCellVisitor_249690
+// NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSContainer, ForEachResult: from bscore/ForEachResult.h, labelled there
 // TESObjectCELL::cellFlags, TESObjectCELL::worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2bcbf0, TESObjectCELL::Function2bf910, TESObjectCELL::Function2c18e0, TESObjectCELL::Function2cb270, GridCellArray::Function227aa0, TESObjectLAND, TESWorldSpace: GUESS(low) STANDIN
 #pragma once
@@ -15,6 +18,12 @@
 
 class TESObjectLAND;
 class TESWorldSpace;
+class NiNode;
+struct LocalMapCellVisitor;
+namespace BSContainer
+{
+    enum class ForEachResult : int;  // bscore/ForEachResult.h
+}
 
 // Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL
@@ -32,6 +41,7 @@ public:
     std::uint8_t unknown45[0xE3];
     TESWorldSpace* worldSpace;   // 128
 
+    NiNode* GetCell3D() const;
     void Function2bfb10();
     bool IsReferenceListLocked();
     TESObjectLAND* Function2bcbf0();
@@ -51,10 +61,13 @@ struct GridCenter
 class GridCellArray : public GridArray
 {
 public:
+    static void* operator new(std::size_t a_size);  // guess: takes the memory from the game heap
+    GridCellArray();
     void ResetCenter();
     TESObjectCELL** GetCellSlot(std::uint32_t x, std::uint32_t y) const;
     bool SetCenter(std::int32_t x, std::int32_t y) override;
     void Function227aa0(TESObjectCELL* a_cell);
+    BSContainer::ForEachResult ForEachCell(LocalMapCellVisitor* a_visitor, TESObjectCELL* a_startCell);  // compared: 0x2492f0
 
     // These operations require coordinates inside the current grid.
     bool IsCellAttached(std::uint32_t x, std::uint32_t y) const;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7213dd00780ea4e1f168b37cf4b2b58236a8201042e293c7abe6df1b0760fb2.json",
+  "versions": [
+    {
+      "sha256": "c7213dd00780ea4e1f168b37cf4b2b58236a8201042e293c7abe6df1b0760fb2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RunFade@FaderMenu@@QEAAXPEAVFaderData@@_N@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_fadeMethod1974c70@@3QBDB",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?SetPausesGame116b5f0@UI@@QEAAXAEBVBSFixedString@@_N@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z"
+      ]
+    }
+  ]
+}

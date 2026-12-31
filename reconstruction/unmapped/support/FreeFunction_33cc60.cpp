@@ -11,13 +11,13 @@ bool GetCrimeGoldNonviolent(TESObjectREFR* ref, void* faction, void*, double* re
     *result = 0.0;
     if (ref) {
         double value = 0.0;
-        Actor* actor = (ref->formType == 0x3E) ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = (ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(ref) : nullptr;
         if (actor) {
             std::uint32_t gold;
             if (faction) {
                 gold = g_goldSource->GetGoldNonviolent(faction);
             } else {
-                void* crimeFaction = actor->Function67ea40();
+                auto* crimeFaction = actor->GetCrimeFaction();
                 gold = g_goldSource->GetGoldNonviolent(crimeFaction);
             }
             value = static_cast<double>(gold);

@@ -2,24 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESWorldSpace, TESObjectREFR: EXE_RTTI
-// NiPoint3, x, y, z, NiPoint3::NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESWorldSpace::FindNearest310470, TESWorldSpace::Function313520, NearestSearch310470, origin, firstDistance, firstFound, secondDistance, secondFound, option, search, position, wantFirst, wantSecond, pointX, pointY, pointZ, nearest: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// TESWorldSpace::FindNearest310470, TESWorldSpace::Function313520, NearestSearch310470, origin, firstDistance, firstFound, secondDistance, secondFound, option, search, position, wantFirst, wantSecond, nearest: GUESS(low)
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectREFR;
-
-struct NiPoint3
-{
-    NiPoint3(float pointX, float pointY, float pointZ) : x(pointX), y(pointY), z(pointZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // Guess: what the world's search fills in, the closest match of two kinds around a point.
 struct NearestSearch310470

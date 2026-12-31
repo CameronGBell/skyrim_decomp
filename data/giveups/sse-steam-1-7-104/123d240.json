@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x123d240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms, the first without growing the pool"
+      ],
+      "still_differs": "registers and the order of two loads; about 75% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 25.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

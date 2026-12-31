@@ -1,41 +1,32 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function4f6840, Payload_4f6840, data_4f6840, Record_4f6840, first_4f6840, payload_4f6840, Payload_4f6840::operator=, last_4f6840, List_4f6840, entries_4f6840, count_4f6840, capacity_4f6840, allocator_4f6840, g_base_4f6840, g_list_4f6840, Adapter_4f6840, table_4f6840, list_4f6840, reserve_4f6840: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Function4f6840, a_places, List_4f6840, Record_4f6840, unk00, unk04, unk08, unk0C, location, unk40, unk44, unk48, a_place: GUESS(low)
+// BSTArray, BSTArrayHeapAllocator, BSPathingLocation: declared and labelled in the included headers
+// Adapted bodies: none.
 #pragma once
 
-struct Payload_4f6840
-{
-    unsigned long long data_4f6840[6];
-    Payload_4f6840& operator=(const Payload_4f6840&);
-};
+#include <cstddef>
 
+#include "../../bscore/BSTArray_3aa130.h"
+#include "../../skyrim_shared/pathfinding/BSPathingNode.h"
+
+// A place on the navigation meshes with some values about it.
 struct Record_4f6840
 {
-    unsigned first_4f6840[4];
-    Payload_4f6840 payload_4f6840;
-    unsigned last_4f6840[3];
+    std::uint32_t     unk00;     // 00
+    std::uint32_t     unk04;     // 04
+    std::uint32_t     unk08;     // 08
+    std::uint32_t     unk0C;     // 0C
+    BSPathingLocation location;  // 10
+    std::uint32_t     unk40;     // 40
+    std::uint32_t     unk44;     // 44
+    std::uint32_t     unk48;     // 48
 };
+static_assert(offsetof(Record_4f6840, unk40) == 0x40, "Record_4f6840::unk40 offset");
+static_assert(sizeof(Record_4f6840) == 0x50, "Record_4f6840 size");
 
-struct List_4f6840
-{
-    Record_4f6840* entries_4f6840;
-    unsigned count_4f6840;
-    unsigned capacity_4f6840;
-    unsigned allocator_4f6840;
-};
+using List_4f6840 = BSTArray<Record_4f6840, BSTArrayHeapAllocator>;
 
-extern const void* const g_base_4f6840[];
-extern const void* const g_list_4f6840[];
-
-struct Adapter_4f6840
-{
-    const void* table_4f6840;
-    List_4f6840* list_4f6840;
-
-    ~Adapter_4f6840() { table_4f6840 = g_base_4f6840; }
-};
-
-unsigned reserve_4f6840(unsigned*, Adapter_4f6840*, unsigned, unsigned);
-
-unsigned Function4f6840(List_4f6840* list, const Record_4f6840* source);  // compared: 0x4f6840
+// Appends a copy of a place; returns its index, or 0xFFFFFFFF when there is no room.
+std::uint32_t Function4f6840(List_4f6840* a_places, const Record_4f6840* a_place);  // compared: 0x4f6840

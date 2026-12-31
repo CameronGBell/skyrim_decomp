@@ -5,15 +5,16 @@
 // TESObjectREFR, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager18ff80: declared in skyrim_shared/saveload/HandleManager18ff80_442be0.h and the headers it includes
 // ActorProcess: EXE_RTTI
 // IsTalking: GUESS(low); after AIProcess::IsTalking of the cited sibling
-// ActorProcess::GetPackageThatIsRunning, Actor6f70a0::IsInDialogue, BSSoundHandle, BSSoundHandle::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
-// soundID, state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor6f70a0, HighProcessData6f70a0, PackageType6f70a0, kDialogue, DialoguePackage6f70a0, voiceSound, assumedSource, type, target, middleLow, middleHigh, high, greetingPlayer, unk000, unk308, unk00, unk25: GUESS(low) STANDIN
+// ActorProcess::GetPackageThatIsRunning, Actor6f70a0::IsInDialogue, BSSoundHandle::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// Actor6f70a0, HighProcessData6f70a0, PackageType6f70a0, kDialogue, DialoguePackage6f70a0, voiceSound, type, target, middleLow, middleHigh, high, greetingPlayer, unk000, unk308, unk00, unk25: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 // An actor as this unit uses it.
 class Actor6f70a0 : public TESObjectREFR
@@ -39,16 +40,6 @@ public:
 };
 static_assert(offsetof(DialoguePackage6f70a0, target) == 0xE0, "target offset");
 
-// Names a playing sound.
-class BSSoundHandle
-{
-public:
-    bool IsValid() const;  // callee at 0xcc9730
-
-    std::uint32_t soundID;        // 00
-    bool          assumedSource;  // 04
-    std::uint32_t state;          // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 // The part of the process data that an actor has only while it is near the player.

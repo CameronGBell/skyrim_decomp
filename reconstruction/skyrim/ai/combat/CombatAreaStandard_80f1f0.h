@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the Fallout 3 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the Fallout 3 and Fallout 4 siblings, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaStandard, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
@@ -9,6 +9,8 @@
 // gCombatAreaStandardRadius, AreaLocation, position, space, location, radius, refCount, unk0C, unk10, areaForm, unk20, unk28, unk2C, unk2D, a_owner, a_location, a_radius: GUESS(low)
 // CombatObject, CombatArea, CombatAreaRadius, CombatAreaStandard: STANDIN GUESS(low); inline constructors no shared header has
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -32,6 +34,14 @@ struct NiPoint3
     float x;  // 00
     float y;  // 04
     float z;  // 08
+
+    NiPoint3() = default;
+    NiPoint3(const NiPoint3& a_rhs) :
+        x(a_rhs.x),
+        y(a_rhs.y),
+        z(a_rhs.z)
+    {
+    }
 
     // Copies one component at a time.
     inline NiPoint3& operator=(const NiPoint3& a_rhs)
@@ -60,6 +70,12 @@ public:
     {
         // the global object count is shared between threads
         _InterlockedIncrement(&niRefObjectTotalCount);
+    }
+
+    // A copy starts with a count of its own.
+    NiRefObject(const NiRefObject&) :
+        NiRefObject()
+    {
     }
 
     virtual ~NiRefObject();     // 00

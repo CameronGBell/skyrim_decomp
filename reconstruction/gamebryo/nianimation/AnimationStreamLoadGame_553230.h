@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationStreamLoadGame, IAnimationStreamRead, BSAnimationGraphManager: EXE_RTTI
 // BSAnimationGraphManager::BSAnimationGraphManager, BSAnimationGraphManager::~BSAnimationGraphManager: CRASHLOGGER_PDB(59818@2026.10.24); the manager's size (0xB8) too
-// BSIntrusiveRefCounted, BSTArray, BSTSmallArray, BSSpinLock, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BShkbAnimationGraph, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); array and lock layouts reduced to plain words
+// BSIntrusiveRefCounted, BSTArray, BSTSmallArray, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BShkbAnimationGraph, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); array layouts reduced to plain words
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, dependentManagerLock, activeGraph, generateDepth, animationGraph, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AnimationStreamLoadGame::LoadGraphManager, IAnimationStreamRead::ReadFlag, IAnimationStreamRead::Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, BSAnimationGraphManager::Restore, BSAnimationGraphEventSink, BSTSmartPointer::held, refCount, owningThread, lockCount, unknown20, unk0C, unk14, manager, present, scratch: GUESS(low)
+// AnimationStreamLoadGame::LoadGraphManager, IAnimationStreamRead::ReadFlag, IAnimationStreamRead::Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, BSAnimationGraphManager::Restore, BSAnimationGraphEventSink, BSTSmartPointer::held, refCount, unknown20, unk0C, unk14, manager, present, scratch: GUESS(low)
 // The community layout is for an older runtime; on this build the variable cache has a second lock word before its graph pointer (the community getters place it there), and the run-time block starts at 0xA0.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 
 class IAnimationStreamRead
 {
@@ -55,12 +57,6 @@ struct BSTSmallArray
     std::uint32_t unk14;
 };
 static_assert(sizeof(BSTSmallArray<void*>) == 0x18, "small array size");
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
-};
 
 class BSAnimationGraphChannel;
 class BShkbAnimationGraph;

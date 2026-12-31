@@ -1,21 +1,21 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EnchantmentItem, MagicItem, TESBoundObject, TESObject, TESForm, TESFullName, BGSKeywordForm, BaseFormComponent: EXE_RTTI
+// EnchantmentItem, MagicItem, TESBoundObject, TESObject, TESFullName, BGSKeywordForm: EXE_RTTI
 // EnchantmentItem::GetCharge, MagicItem::CalculateCost, MagicFormulas, GetEnchantmentCharge: CRASHLOGGER_PDB(59818@2026.10.24)
-// Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, pad1C, baseEnchantment, wornRestrictions, EnchantmentFlag, kCostOverride, SkillUsageData, effects, hostileCount, pad74, avEffectSetting, preloadCount, pad84, preloadedItem, keywords, numKeywords, pad14, fullName, boundData, pad2C, sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, FormID, FormType, ActorValue, MagicSystem, SpellType, CastingType, Delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); so are the virtual function names and parameters declared below
+// Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, pad1C, baseEnchantment, wornRestrictions, EnchantmentFlag, kCostOverride, SkillUsageData, effects, hostileCount, pad74, avEffectSetting, preloadCount, pad84, preloadedItem, keywords, numKeywords, pad14, fullName, boundData, pad2C, ActorValue, MagicSystem, SpellType, CastingType, Delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); so are the virtual function names and parameters declared below
 // a_baseCost, cost, ItemArray, ItemArray::data, ItemArray::capacity, ItemArray::size, ItemArray::pad0C, ItemArray::pad14, BOUND_DATA::bytes: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
 #pragma once
 
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class Actor;
 class BGSKeyword;
 class BGSListForm;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class BGSVoiceType;
-class BSFixedString;
 class BSString;
 class EffectSetting;
 class NiAVObject;
@@ -23,11 +23,7 @@ class TESFile;
 class TESBoundObject;
 class TESObjectREFR;
 class TESWaterForm;
-struct FORM;
-struct FORM_GROUP;
 
-using FormID = std::uint32_t;
-enum class FormType : std::uint8_t;
 enum class ActorValue : std::int32_t;
 
 namespace MagicSystem
@@ -51,83 +47,6 @@ struct ItemArray
     std::uint32_t pad0C;     // 0C
     std::uint32_t size;      // 10
     std::uint32_t pad14;     // 14
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void CopyComponent(BaseFormComponent* a_rhs);
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* a_mod);
-    virtual bool LoadPartial(TESFile* a_mod);
-    virtual bool LoadEdit(TESFile* a_mod);
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_arg2);
-    virtual bool AddChange(std::uint32_t a_changeFlags);
-    virtual void RemoveChange(std::uint32_t a_changeFlags);
-    virtual bool FindInFileFast(TESFile* a_mod);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* a_buf);
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf);
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* a_buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* a_buf);
-    virtual void Revert(BGSLoadFormBuffer* a_buf);
-    virtual void InitItemImpl();
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual FormType GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen);
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable() const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool a_set);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool a_set);
-    virtual void SetAltered(bool a_set);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile* a_mod);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* AsReference1();
-    virtual const TESObjectREFR* AsReference2() const;
-    virtual std::uint32_t GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& a_tag) const;
-    virtual void Copy(TESForm* a_srcForm);
-    virtual bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);
-    virtual void CreateGroupData(FORM* a_form, FORM_GROUP* a_group);
-    virtual const char* GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char* a_str);
-    virtual bool IsParentForm();
-    virtual bool IsParentFormTree();
-    virtual bool IsFormTypeChild(FormType a_type);
-    virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);
-    virtual void SetFormID(FormID a_id, bool a_updateFile);
-    virtual const char* GetObjectTypeName() const;
-    virtual bool QAvailableInGame() const;
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    FormID        formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  pad1B;            // 1B
-    std::uint32_t pad1C;            // 1C
 };
 
 class TESObject : public TESForm

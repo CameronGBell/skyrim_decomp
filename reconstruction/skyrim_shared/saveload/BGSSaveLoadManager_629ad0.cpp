@@ -16,7 +16,7 @@ void BGSSaveLoadManager::FormatPlayTime(char (&buffer)[0x104])
 {
     PlayerCharacter* player = g_player3230778;
     player->UpdatePlayTime();
-    std::uint64_t total = player->totalPlayTime;
+    std::uint64_t total = player->totalPlayingTime;
     const std::uint64_t days = total / kMsPerDay;
     total -= days * kMsPerDay;
     const std::uint64_t hours = total / kMsPerHour;

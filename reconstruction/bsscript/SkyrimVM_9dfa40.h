@@ -1,35 +1,33 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, TESTrackedStatsEvent, BSTEventSink, BSTEventSource, ProcessEvent, BSFixedString, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredStatsEventsLock, stat, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, TESTrackedStatsEvent, BSTEventSink, BSTEventSource, ProcessEvent, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredStatsEventsLock, stat, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TrackedStatsEventFunctor: EXE_RTTI
-// SkyrimVM: GUESS(low); Spin-lock fields, registered handle view, argument members and remaining declaration names
+// owner, count, entries, capacity, Entry, Iterator, FirstOccupied: GUESS(low); also the argument members and the remaining declaration names
 // ScriptEventName, ReportMissingEventName: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles Iterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
+// begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
+// Adapted bodies: BSSpinLock::Unlock has the branches of the community body; no other is known
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSFixedString.h"
 
 // g_text_19929b8: GUESS(low) STANDIN
 extern const char g_text_19929b8[];
 
 using VMHandle = std::uint64_t;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
@@ -134,7 +132,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the unwind tables of the target have no entry for this call.
     void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;
 
     void Unlock()
@@ -196,16 +194,13 @@ public:
         {
             bool occupied = false;
             const auto* current = a_start;
-            do {
-                if (current >= a_end) {
-                    break;
-                }
+            while (!occupied && current < a_end) {
                 if (current->next) {
                     occupied = true;
                 } else {
                     ++current;
                 }
-            } while (!occupied);
+            }
             return current;
         }
 

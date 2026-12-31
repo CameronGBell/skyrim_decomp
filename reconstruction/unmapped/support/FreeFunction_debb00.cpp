@@ -1,4 +1,5 @@
 // 0xdebb00 Functiondebb00
+// CI hash: 0xdebb00 ?Functiondebb00@@YAXPEAXUMetricKey_debb00@@HPEAUMetricCounters_debb00@@@Z
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none

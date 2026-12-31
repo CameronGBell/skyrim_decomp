@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASAsBroadcaster, GASAsBroadcaster::BroadcastMessage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// GASEnvironment::GetMovieRoot_d27d70: CRASHLOGGER_PDB(59818@2026.10.24)
 // ImeListenerCall, ImeListenerCall::Tell, ImeListenerCall::Broadcast, ValueStack, ValueStack::current, ValueStack::pageStart, ValueStack::pageEnd, ValueStack::pages, ValueStack::pageCount, ValueStack::kPageSize, ValueStack::Push, ValueStack::PushNull, ValueStack::Pop, ValueStack::TopIndex, ValueStack::NextPagecf6b80, ValueStack::PreviousPagecf69d0, valueStack, stringContext, unk00, unk18, unk40, EventName, Size: GUESS(low) STANDIN
 // kSystemName1a291f4, kImeEvent1a388f8, kImeEvent1a38988, kImeEvent1a38958, kImeEvent1a38978, kImeEvent1a38940, kImeEvent1a38928, kImeEvent1a38910: GUESS(low) STANDIN; names that script code uses, read-only text
 #pragma once
@@ -70,6 +71,8 @@ private:
 class GASEnvironment
 {
 public:
+    GFxMovieRoot* GetMovieRoot_d27d70() const;  // callee at 0xd27d70
+
     std::uint64_t    unk00[2];        // 000
     ValueStack       valueStack;      // 010
     std::uint64_t    unk40[22];       // 040

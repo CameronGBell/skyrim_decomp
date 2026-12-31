@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names through the included hkpSphereShape.h; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names through the included shape declarations; the pinned image listing).
 // Code origin: written from the pinned image listing; the loop follows the merged 0xcc7520 (unmapped/support/FreeFunction_cc7520)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xb45490 hkpConvexListShape::GetNumCollisionSpheresImpl

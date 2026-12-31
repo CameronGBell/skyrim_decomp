@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6d9fa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Handle resolution via an output parameter and an owner constructor, 32- and 64-bit slot searches."
+      ],
+      "still_differs": "The slot and empty-owner registers differ. The two event owners swap stack positions.",
+      "suspected_cause": "Object lifetimes across selection notifications change register assignment.",
+      "best_similarity": 38.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

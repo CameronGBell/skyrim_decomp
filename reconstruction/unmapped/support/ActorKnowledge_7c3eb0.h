@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ActorKnowledge, Target7c3eb0, ThresholdPair7c3eb0, TimeStamp7c3eb0, g_clock324430c, g_sentinel17F4248, g_thresholds20B8AB8, Target7c3eb0::unk00, Target7c3eb0::stamp38, ThresholdPair7c3eb0::first, ThresholdPair7c3eb0::second, TimeStamp7c3eb0::value, ActorKnowledge::unk00, ActorKnowledge::target20, ActorKnowledge::unk28, ActorKnowledge::field44, ActorKnowledge::Func7C4580, a_index, a_time: GUESS(low)
 // ActorKnowledge::sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
+// Target7c3eb0::unk15, Target7c3eb0::unk16: GUESS(low); unk15 is a flag of one byte that Actor::InitiateDialogue (0x68ed00) tests
 #pragma once
 
 #include <cstddef>
@@ -10,7 +11,9 @@
 
 struct Target7c3eb0
 {
-    std::uint8_t unk00[0x38];  // 00
+    std::uint8_t unk00[0x15];  // 00
+    bool         unk15;        // 15
+    std::uint8_t unk16[0x22];  // 16
     float stamp38;             // 38
 };
 static_assert(offsetof(Target7c3eb0, stamp38) == 0x38, "stamp38 offset");

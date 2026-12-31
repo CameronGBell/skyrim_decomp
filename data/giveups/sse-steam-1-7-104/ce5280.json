@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xce5280",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "three forms of the push to the queue of the thread, or under a lock to the common one"
+      ],
+      "still_differs": "a pair of object and base stays alive over the push with a cleanup of its own; the lock stays in a register; about 42% of the instructions",
+      "suspected_cause": "the holder type",
+      "best_similarity": 58.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,7 +4,8 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESBoundObject, TESBoundObject::GetActivateText, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, BSString, NiAVObject, BGSVoiceType, Actor, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, ExtraDataList, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this body reads are declared
+// TESObjectREFR, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this body reads are declared
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsCrimeToActivate, GetDisplayFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the addresses come from the listing, the names from the sibling unit
 // g_activateVerbTake, g_activateVerbSteal, FormatString: GUESS(low); the globals hold string pointers the image selects between, the format helper takes the destination, a format and variadic arguments
@@ -14,6 +15,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class BSString;
 class NiAVObject;
@@ -68,13 +70,6 @@ public:
     std::uint8_t unknown20[0x10];  // 20
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
-
-// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class ExtraDataList
-{
-public:
-    std::int16_t GetCount() const;  // 0x1648f0
-};
 
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the
 // activate text reads are declared, the rest of the object is kept as bytes

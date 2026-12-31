@@ -5,6 +5,7 @@
 // CI hash: 0x612d50 ?Function612d50@@YA_NPEATSaveChangeFlags612d50@@PEAVTESForm@@@Z
 // Adapted bodies: none
 #include "FreeFunction_612d50.h"
+#include "../../skyrim_shared/forms/TESDataHandler_1e6010.h"
 
 // Keeps only the change flags that still matter for this form and says whether anything is left to save.
 bool Function612d50(SaveChangeFlags612d50* a_flags, TESForm* a_form)

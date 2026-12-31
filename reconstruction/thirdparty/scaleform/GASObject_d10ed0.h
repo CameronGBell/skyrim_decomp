@@ -6,6 +6,10 @@
 // GRefCountBaseGC::GRefCountBaseGC, GASObjectInterface::GASObjectInterface, GASObject::GASObject, collector, a_collector, unk61: GUESS(low)
 // CollectableReference, node, a_node, held, ScriptFunctionReference, scriptFunction, localFrame, functionFlags, resolver: GUESS(low) STANDIN; what the fields hold is a guess from the order in which they are cleared
 // GCNode, GASRefCountCollector: from GASRefCountCollector.h, labelled there
+// GASEnvironment, GASStringContext: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// GASObjectInterface::Set__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GASValue.h, which declares it virtual in slot 0D
+// a_stringContext, a_object, a_environment: GUESS(low)
+// MemberTable, MemberTable::entries: GUESS(low)
 #pragma once
 
 #include "GASRefCountCollector.h"
@@ -58,6 +62,10 @@ public:
 };
 
 // The script-facing base, which holds the prototype.
+struct GASStringContext;
+class GASEnvironment;
+class GASObject;
+
 class GASObjectInterface
 {
 public:
@@ -65,6 +73,8 @@ public:
     GASObjectInterface() : unk08(nullptr) {}
 
     virtual ~GASObjectInterface();  // 00
+
+    void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object);  // callee at 0xcf8630
 
     void*                unk08;      // 08
     CollectableReference __proto__;  // 10
@@ -89,6 +99,15 @@ struct ScriptFunctionReference
 };
 static_assert(sizeof(ScriptFunctionReference) == 0x18, "ScriptFunctionReference size");
 
+// Guess: the members that scripts have given the object, a hash table behind one pointer.
+struct MemberTable
+{
+    // Starts without a table.
+    MemberTable() : entries(nullptr) {}
+
+    void* entries;  // 00
+};
+
 // The base of the script objects. The shared GASObject.h declares these classes without constructors, so they are
 // declared again here with the constructors this unit compares.
 class GASObject : public GRefCountBaseGC, public GASObjectInterface
@@ -96,9 +115,11 @@ class GASObject : public GRefCountBaseGC, public GASObjectInterface
 public:
     explicit GASObject(GASRefCountCollector* a_collector);  // compared: 0xd10ed0
     GASObject();                                            // compared: 0xd11120
+    explicit GASObject(GASEnvironment* a_environment);      // compared: 0xd10f50
+    explicit GASObject(GASStringContext* a_stringContext);  // its own copy is at 0xd10ff0; defined in GASObjectProto_d11220.h
     ~GASObject() override;
 
-    void*                   unk38;     // 38
+    MemberTable             unk38;     // 38
     ScriptFunctionReference resolver;  // 40
     void*                   unk58;     // 58
     bool                    unk60;     // 60

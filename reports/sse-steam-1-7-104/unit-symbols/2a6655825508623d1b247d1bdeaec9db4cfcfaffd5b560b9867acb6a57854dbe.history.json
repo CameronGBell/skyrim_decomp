@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a6655825508623d1b247d1bdeaec9db4cfcfaffd5b560b9867acb6a57854dbe.json",
+  "versions": [
+    {
+      "sha256": "2a6655825508623d1b247d1bdeaec9db4cfcfaffd5b560b9867acb6a57854dbe",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@UNameMapVisitor_ff3ea0@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUNameMapVisitor_ff3ea0@@@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor_f004d0@@@ScatterTable_f004d0@@QEAA_NAEBUFixedString_f004d0@@AEBQEAXAEAUNoOpPreviousValueFunctor_f004d0@@@Z"
+      ]
+    }
+  ]
+}

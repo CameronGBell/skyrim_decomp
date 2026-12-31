@@ -9,20 +9,7 @@
 #include <cstdint>
 #include <cstddef>
 
-struct TriShapeLike;
-struct DynLike;
-
-// TriShapeLike: GUESS(low); returned by the AsTriShape slot call
-struct TriShapeLike
-{
-    DynLike* Function43b2e0();
-};
-
-// DynLike: GUESS(low); result of Function43b2e0
-struct DynLike
-{
-    void Function438370(std::uint32_t a_arg2, std::uint32_t a_arg3, TriShapeLike* a_tri, float a_arg4);
-};
+#include "DynLike.h"
 
 struct ChildObj;
 

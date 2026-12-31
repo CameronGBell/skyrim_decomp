@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a7390",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "default member values",
+        "a cleared block",
+        "member classes with constructors",
+        "an explicit order of stores"
+      ],
+      "still_differs": "the place where the flag bytes are cleared",
+      "suspected_cause": "inline constructor of a condition item with bit fields",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "not drafted"
+      ],
+      "still_differs": "the function creates an object and tests a flag bit of the new object at once; no natural form is known for it",
+      "suspected_cause": "a base constructor with an inlined flag test",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried separate flag writes and a combined clear in the condition constructor."
+      ],
+      "still_differs": "Withheld the exact version because the flag test follows unconditional initialization.",
+      "suspected_cause": "The original may use a shared setter for both new and existing conditions. A redundant check is not suitable.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

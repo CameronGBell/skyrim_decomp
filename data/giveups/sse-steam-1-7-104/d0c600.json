@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0c600",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Modeled primitive conversion and concatenation with shared counted strings and scoped temporary values."
+      ],
+      "still_differs": "144/493. Extra exception cleanup and different temporary placement on the string path.",
+      "suspected_cause": "The shared string destructor needs cleanup around nested conversions under this recipe.",
+      "best_similarity": 29.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

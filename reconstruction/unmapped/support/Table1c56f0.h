@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through MemoryManager.h, community headers and public symbol names).
+// Source exposure: mixed (community declarations; the pinned image listing; through MemoryManager.h, community headers and public symbol names; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; the clearing loop follows the merged 0x9eb710 (bsscript/SkyrimVM_9eb710).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_a_f4.cpp:656 resembles Entry::~Entry (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Table1c56f0, Entry, Entry::~Entry, key, value, Teardown, Clear, ResetCounters, slotCount, freeCount, lastFree, entries, a_teardown, a_freeStorage, entry, remaining, unk00, unk10, unk18: GUESS(low) STANDIN
 // next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Name1c56f0, Name1c56f0::~Name1c56f0, text: GUESS(low) STANDIN; its destructor is the string release at 0xeb1100

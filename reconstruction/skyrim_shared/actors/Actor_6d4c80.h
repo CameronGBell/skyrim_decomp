@@ -1,9 +1,13 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, CrashLogger PDB names).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
-// ActorMagicCaster, Actor, Actor::magicCasters, Actor::sub_1406302B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_threadState_tls_0x768, ThreadStateScope6d4c80, Actor::unk00: GUESS(low)
+// ActorMagicCaster: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_threadState_tls_0x768, ThreadStateScope6d4c80: GUESS(low)
+// Actor, Actor::magicCasters: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// Actor::sub_1406302B0: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -26,12 +30,4 @@ public:
     virtual ~ActorMagicCaster() noexcept;
 };
 
-class Actor
-{
-public:
-    void sub_1406302B0();
-
-    std::uint8_t      unk00[0x1a8];
-    ActorMagicCaster* magicCasters[4];  // 0x1a8
-};
 static_assert(offsetof(Actor, magicCasters) == 0x1a8, "Actor::magicCasters offset");

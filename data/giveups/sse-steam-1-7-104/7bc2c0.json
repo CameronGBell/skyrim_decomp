@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7bc2c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the extra list through a pointer that can be null, which matches",
+        "the direct form, 562 of 573 bytes"
+      ],
+      "still_differs": "the form that matches makes a null pointer choice and tests it again, which the project does not accept",
+      "suspected_cause": "the accessor of the extra list",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

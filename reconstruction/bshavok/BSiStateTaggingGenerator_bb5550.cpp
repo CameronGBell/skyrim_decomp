@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb5550 BSiStateTaggingGenerator::BSiStateTaggingGenerator
 // CI hash: 0xbb5550 ??0BSiStateTaggingGenerator@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSiStateTaggingGenerator_bb5550.h"
 
 // Sets a new object to its starting values.

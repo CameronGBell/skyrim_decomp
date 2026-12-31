@@ -1,67 +1,37 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; sibling source f4_decomp, cited for a resemblance only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; sibling source f4_decomp, cited for a resemblance only, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53; BSHandleRefObject::IncRefCount resembles it (CC0-1.0; found by the project's origin check during review)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18; BSHandleRefObject::DecRefCount resembles it (CC0-1.0; found by the project's origin check during review)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902; NiPointer::NiPointer resembles it (CC0-1.0; found by the project's origin check during review)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963; NiPointer::~NiPointer resembles it (CC0-1.0; found by the project's origin check during review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53; the former BSHandleRefObject::IncRefCount resembles it (CC0-1.0; found by the project's origin check). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18; the former BSHandleRefObject::DecRefCount resembles it (CC0-1.0; found by the project's origin check). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902; NiPointer::NiPointer resembles it (CC0-1.0; found by the project's origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963; NiPointer::~NiPointer resembles it (CC0-1.0; found by the project's origin check)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; NiPointer::~NiPointer resembles it (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ScriptEventSourceHolder, ScriptEventSourceHolder::SendOpenCloseEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_ref, a_activeRef, a_isOpened: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of SendOpenCloseEvent in RE/S/ScriptEventSourceHolder.h, which also gives the base order and the event type names
 // ScriptEventSourceHolder::ScriptEventSourceHolder, ScriptEventSourceHolder::~ScriptEventSourceHolder: GUESS(low)
 // TESOpenCloseEvent, TESOpenCloseEvent::ref, TESOpenCloseEvent::activeRef, TESOpenCloseEvent::opened: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESOpenCloseEvent.h
-// BSTEventSource, BSTEventSink, BSTArray, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ScriptEventSourceHolder_1da8f0.h, which does not declare the callee
+// BSTEventSource, BSTEventSink, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ScriptEventSourceHolder_1da8f0.h, which does not declare the callee
 // BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESForm, TESForm::~TESForm, TESObjectREFR, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// owningThread, lockCount, unk0C, unk14, unk51, unk52, unk54, TESForm::unk08, BSHandleRefObject::refCount, next, event: GUESS(low)
+// NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0C, unk14, unk51, unk52, unk54, next, event: GUESS(low)
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSpinLock.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::refCount: GUESS(low); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "../bscore/BSSpinLock.h"
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // Adds one reference; the count is shared across threads.
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);  // other threads change the count too, so it is updated atomically
-    }
-
-    // Gives one reference back and deletes the object with the last one.
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {  // other threads change the count too, so it is updated atomically
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    volatile long refCount;  // volatile: changed only through the interlocked intrinsics
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -163,12 +133,6 @@ struct BSTArray
     std::uint32_t unk0C;
     std::uint32_t size;
     std::uint32_t unk14;
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
 };
 
 // One event source: its registered sinks, the sinks waiting to be added or removed while an event

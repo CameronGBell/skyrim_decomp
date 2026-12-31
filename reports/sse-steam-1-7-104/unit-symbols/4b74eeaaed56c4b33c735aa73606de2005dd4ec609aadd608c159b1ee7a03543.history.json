@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b74eeaaed56c4b33c735aa73606de2005dd4ec609aadd608c159b1ee7a03543.json",
+  "versions": [
+    {
+      "sha256": "4b74eeaaed56c4b33c735aa73606de2005dd4ec609aadd608c159b1ee7a03543",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SendAnimationEvent@SkyrimVM@@QEAAX_KIAEBVBSFixedString@@@Z",
+        "_Init_thread_epoch",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_7AnimationEventArguments@BSScript@@6B@",
+        "??0EntryRef@BSFixedString@@QEAA@AEBU01@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "?g_text_1992258@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "atexit",
+        "_Init_thread_footer",
+        "??1ScriptMemoryContext@@QEAA@XZ",
+        "??1AnimationEventArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_abort",
+        "?$TSS0@?1??GetAnimationEventName@?A0xd4155374@@YAAEBVBSFixedString@@XZ@4HA",
+        "?name@?1??GetAnimationEventName@?A0xd4155374@@YAAEBVBSFixedString@@XZ@4VScriptEventName@@B",
+        "??__Fname@?1??GetAnimationEventName@?A0xd4155374@@YAAEBVBSFixedString@@XZ@YAXXZ"
+      ]
+    }
+  ]
+}

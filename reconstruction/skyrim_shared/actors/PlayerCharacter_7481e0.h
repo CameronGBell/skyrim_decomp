@@ -1,12 +1,14 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, NiAVObject, ExtraDataList, ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, NiAVObject, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess: EXE_RTTI; through skyrim/ai/ActorProcess.h
 // PlayerCharacter::Function7481e0, GetExtraDataList, VirtualSlot01 to VirtualSlot6E, Function1519b70, Function164010, Function7270f0, Get3D1, extraList, currentProcess: GUESS(low)
 // a_enable, a_power, enable, enabled, power, a_object, a_value, a_passOn, a_firstPerson: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../skyrim/ai/ActorProcess.h"
 
 class NiAVObject
 {
@@ -20,12 +22,6 @@ public:
     void Function164010(bool a_enable, float a_value);
 
     std::uint8_t unknown00[0x88]; // 00
-};
-
-class ActorProcess
-{
-public:
-    float Function7270f0() const;
 };
 
 class PlayerCharacter

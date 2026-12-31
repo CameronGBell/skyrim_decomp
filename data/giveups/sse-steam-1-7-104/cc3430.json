@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc3430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a timed step like the merged 0xafe840 with vector intrinsics"
+      ],
+      "still_differs": "the order of the loads of the two bounds, and a comparison without a test for unordered numbers; about 34% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

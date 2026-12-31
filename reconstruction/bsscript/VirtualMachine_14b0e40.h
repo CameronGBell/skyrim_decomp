@@ -13,9 +13,9 @@
 // IVirtualMachine::SetPropertyValue, IVirtualMachine::GetPropertyValue, IVirtualMachine::GetVariableValue1, IVirtualMachine::GetVariableValue2, IVirtualMachine::SendEvent, IVirtualMachine::SendEventAll, IVirtualMachine::DispatchStaticCall, IVirtualMachine::DispatchMethodCall1, IVirtualMachine::DispatchMethodCall2, IVMObjectBindInterface, IVMObjectBindInterface::~IVMObjectBindInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVMObjectBindInterface::GetBoundHandle, IVMObjectBindInterface::TypeCanBeBound, IVMObjectBindInterface::BindObject, IVMObjectBindInterface::HandleLoadedBinding, IVMObjectBindInterface::RemoveAllBoundObjects, IVMObjectBindInterface::RemoveAllDiskLoadedBoundObjects, IVMObjectBindInterface::HandleCObjectDeletion, IVMObjectBindInterface::UnbindObject, IVMObjectBindInterface::CreateObjectWithProperties: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVMObjectBindInterface::InitObjectProperties, ObjectBindPolicy, ObjectBindPolicy::~ObjectBindPolicy, ObjectBindPolicy::BindObject, ObjectBindPolicy::vm, ObjectBindPolicy::bindInterface, IVMSaveLoadInterface, IVMSaveLoadInterface::~IVMSaveLoadInterface, IVMSaveLoadInterface::SaveGame, IVMSaveLoadInterface::LoadGame, IVMSaveLoadInterface::MarkSaveInvalid, IVMSaveLoadInterface::GetSaveGameVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IVMSaveLoadInterface::CleanupSave, IVMSaveLoadInterface::Unk_06, IVMSaveLoadInterface::DropAllRunningData, IVMSaveLoadInterface::Unk_08, IVMSaveLoadInterface::Unk_09, IVMSaveLoadInterface::Unk_0A, IVMDebugInterface, IVMDebugInterface::~IVMDebugInterface, IVMDebugInterface::DumpRunningStacksToLog, FunctionMessage, FunctionMessage::Type, FunctionMessage::Type::kInvalid, FunctionMessage::Type::kCall: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IVMSaveLoadInterface::CleanupSave, IVMSaveLoadInterface::Unk_06, IVMSaveLoadInterface::DropAllRunningData, IVMSaveLoadInterface::Unk_09, IVMSaveLoadInterface::Unk_0A, IVMDebugInterface, IVMDebugInterface::~IVMDebugInterface, IVMDebugInterface::DumpRunningStacksToLog, FunctionMessage, FunctionMessage::Type, FunctionMessage::Type::kInvalid, FunctionMessage::Type::kCall: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FunctionMessage::Type::kReturn, FunctionMessage::~FunctionMessage, FunctionMessage::type, FunctionMessage::pad04, FunctionMessage::stack, FunctionMessage::funcQuery, SuspendedStack, SuspendedStack::~SuspendedStack, SuspendedStack::stack, SuspendedStack::funcCallQuery, AttachedScript, AttachedScript::AttachedScript, AttachedScript::~AttachedScript, AttachedScript::get, VirtualMachine, VirtualMachine::TraceStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VirtualMachine::GetScriptObjectType2, VirtualMachine::GetScriptObjectTypeNoLoad1, VirtualMachine::GetScriptObjectTypeNoLoad2, VirtualMachine::CreateArray1, VirtualMachine::CreateArray2, VirtualMachine::ForEachBoundObject, VirtualMachine::ResetAllBoundObjects, VirtualMachine::GetVariableValue1, VirtualMachine::GetVariableValue2, VirtualMachine::SendEvent, VirtualMachine::SendEventAll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VirtualMachine::GetScriptObjectType2, VirtualMachine::GetScriptObjectTypeNoLoad1, VirtualMachine::GetScriptObjectTypeNoLoad2, VirtualMachine::CreateArray1, VirtualMachine::CreateArray2, VirtualMachine::BindNativeMethod, VirtualMachine::ForEachBoundObject, VirtualMachine::ResetAllBoundObjects, VirtualMachine::GetVariableValue1, VirtualMachine::GetVariableValue2, VirtualMachine::SendEvent, VirtualMachine::SendEventAll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VirtualMachine::DispatchMethodCall2, VirtualMachine::TypeCanBeBound, VirtualMachine::BindObject, VirtualMachine::HandleLoadedBinding, VirtualMachine::RemoveAllBoundObjects, VirtualMachine::RemoveAllDiskLoadedBoundObjects, VirtualMachine::CreateObjectWithProperties, VirtualMachine::InitObjectProperties, VirtualMachine::errorLogger, VirtualMachine::memoryPagePolicy, VirtualMachine::handlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VirtualMachine::objectBindPolicy, VirtualMachine::freezeQuery, VirtualMachine::stackCallbackSaveInterface, VirtualMachine::profilePolicy, VirtualMachine::savePatcherInterface, VirtualMachine::typeInfoLock, VirtualMachine::linker, VirtualMachine::objectTypeMap, VirtualMachine::typeIDToObjectType, VirtualMachine::objectTypeToTypeID, VirtualMachine::typesToUnload, VirtualMachine::funcQueueLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VirtualMachine::funcMsgPool, VirtualMachine::funcMsgQueue, VirtualMachine::overflowFuncMsgs, VirtualMachine::vmTasks, VirtualMachine::uiWaitingFunctionMessages, VirtualMachine::overstressed, VirtualMachine::initialized, VirtualMachine::pad827E, VirtualMachine::suspendQueue1, VirtualMachine::suspendQueue2, VirtualMachine::overflowSuspendArray1, VirtualMachine::overflowSuspendArray2, VirtualMachine::suspendQueueLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,6 +26,12 @@
 // a_callback, a_str, a_stackID, a_severity, a_message, a_budget, a_set, a_typeID, a_className, a_outTypeInfoPtr, a_typeInfoPtr, a_jobList, a_property, a_objPtr, a_result, a_typeInfo, a_size, a_arrayPtr, a_fn, a_stateName, a_fnName, a_callable, a_handle, a_functor, a_from, a_to, a_fromObjPtr, a_toTypeInfoPtr, a_toObjPtr, a_obj, a_propertyName, a_setVal, a_getVal, a_index, a_out, a_variableIndex, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_conditional, a_numProperties, a_arg3, a_objectPtr, a_wrapper, a_storage, a_rhs, a_stack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_results, a_unk, a_array, a_outFunction, a_type, a_exactClass, a_tasklet, a_elementType: GUESS(low); parameters
+// VirtualMachine::SaveFunctionMessages: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in VirtualMachine_14c1780.cpp
+// BSStorage: from bscore/BSStorage.h, labelled there
+// AttachedScript::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VirtualMachine::SaveRunningStacks: GUESS(low)
+// IVMSaveLoadInterface::GetHandleForObject, a_object: GUESS(low)
+// IVMSaveLoadInterface::Unk_0C, IVMSaveLoadInterface::Unk_0D, IVMSaveLoadInterface::Unk_0E, IVMSaveLoadInterface::GetStackByID, IVMSaveLoadInterface::GetWritableStringTable, WritableStringTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "bsscript/LinkerProcessor_14de860.h"
@@ -117,6 +123,8 @@ namespace BSScript
         IVMObjectBindInterface* bindInterface;  // 10
     };
 
+    class WritableStringTable;
+
     class IVMSaveLoadInterface
     {
     public:
@@ -128,11 +136,17 @@ namespace BSScript
         virtual void CleanupSave() = 0;                                                                                                 // 05
         virtual void Unk_06() = 0;                                                                                                      // 06
         virtual void DropAllRunningData() = 0;                                                                                          // 07
-        virtual void Unk_08(void* a_unk) = 0;                                                                                           // 08
+        // The object table stores the handle returned for each attached script.
+        virtual VMHandle GetHandleForObject(const Object* a_object) = 0;                                                                // 08
         virtual void Unk_09() = 0;                                                                                                      // 09
         virtual void Unk_0A(VMHandle a_handle, Object** a_out) = 0;                                                                     // 0A
         // NOTE: CommonLibSSE-NG gives slot 0B no result; 0x149c130 prints what it returns as the number of the array.
         virtual std::uint64_t GetHandleForArray(const Array* a_array) = 0;                                                              // 0B
+        virtual void Unk_0C() = 0;                                                                                                      // 0C
+        virtual void Unk_0D(VMHandle a_handle, Array** a_out) = 0;                                                                      // 0D
+        virtual bool Unk_0E(const BSStorage* a_storage, VMHandle& a_handle) = 0;                                                        // 0E
+        virtual bool GetStackByID(std::uint32_t a_stackID, BSTSmartPointer<Stack>& a_stack) = 0;                                        // 0F
+        virtual const WritableStringTable& GetWritableStringTable() const = 0;                                                          // 10
     };
 
     class IVMDebugInterface
@@ -233,6 +247,7 @@ namespace BSScript
             bool GetScriptObjectTypeNoLoad2(VMTypeID a_typeID, BSTSmartPointer<ObjectTypeInfo>& a_outTypeInfoPtr) const override;       // 0C, compared: 0x14b1050
             bool CreateArray1(const TypeInfo& a_typeInfo, std::uint32_t a_size, BSTSmartPointer<Array>& a_arrayPtr) override;           // 16, compared: 0x14b1f00
             bool CreateArray2(TypeInfo::RawType a_typeID, const BSFixedString& a_className, std::uint32_t a_size, BSTSmartPointer<Array>& a_arrayPtr) override;  // 17, compared: 0x14b1de0
+            bool BindNativeMethod(IFunction* a_fn) override;                                                                            // 18, compared: 0x14b1ff0
             void ForEachBoundObject(VMHandle a_handle, IForEachScriptObjectFunctor* a_functor) override;                                // 1B, compared: 0x14b2600
             void ResetAllBoundObjects(VMHandle a_handle) override;                                                                      // 1E, compared: 0x14b2a80
             bool GetVariableValue1(const BSTSmartPointer<Object>& a_objPtr, std::uint32_t a_index, Variable& a_out) const override;     // 22, compared: 0x14b3730
@@ -257,6 +272,10 @@ namespace BSScript
             void AddFrozenStack(Stack* a_stack);  // compared: 0x14b9dc0
             bool AreAllStacksFrozen() const;  // compared: 0x14bd7d0
             bool PopFunctionMessage(FunctionMessage* a_message);  // compared: 0x14bd970
+            // Writes the number of waiting function messages and the two message queues to the storage.
+            bool SaveFunctionMessages(BSStorage& a_storage);  // compared: 0x14c1780
+            // guess: writes the next stack ID, the number of running stacks and the stacks to the storage (bsscript/VirtualMachine_14c0040.h).
+            bool SaveRunningStacks(BSStorage& a_storage);  // compared: 0x14c0040
 
             // The slots of the binding interface.
             bool TypeCanBeBound(const BSFixedString& a_className, VMHandle a_handle) override;                                          // 02, compared: 0x14b4e00
@@ -264,6 +283,7 @@ namespace BSScript
             void HandleLoadedBinding(BSTSmartPointer<Object>& a_objPtr, VMHandle a_handle, bool a_conditional) override;                // 04
             void RemoveAllBoundObjects(VMHandle a_handle) override;                                                                     // 05, compared: 0x14b54d0
             void RemoveAllDiskLoadedBoundObjects(VMHandle a_handle) override;                                                           // 06, compared: 0x14b5680
+            void HandleCObjectDeletion(VMHandle a_handle) override;                                                                     // 07, compared: 0x14b5820
             bool CreateObjectWithProperties(const BSFixedString& a_className, std::uint32_t a_numProperties, BSTSmartPointer<Object>& a_objPtr) override;  // 09, compared: 0x14b5e10
             bool InitObjectProperties(BSTSmartPointer<Object>& a_objPtr, void* a_property, bool a_arg3) override;                       // 0A
 

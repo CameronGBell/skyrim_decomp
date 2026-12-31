@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e5520",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the call with four results; the same with an unused holder"
+      ],
+      "still_differs": "nothing, but only with an unused local object that the code rules do not allow; about 0% of the instructions",
+      "suspected_cause": "a smart pointer or reference in the original that is not identified",
+      "best_similarity": 100.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

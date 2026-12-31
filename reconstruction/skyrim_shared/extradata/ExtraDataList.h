@@ -7,6 +7,7 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 namespace ResearchLayouts {
 class BGSScene; class BGSLocation; class TESGlobal; class BGSAcousticSpace;
 class REFR_LIGHT; class MapMarkerData; class REFR_LOCK; class BGSLocationRefType;
@@ -94,7 +95,6 @@ struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle; NiPoint3 loca
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR prefix");
 struct BSFixedString { const char* data; };
 class TESFullName { public: virtual ~TESFullName(); BSFixedString fullName; };
-class BSSpinLock { public: volatile std::uint32_t owningThread; volatile std::uint32_t lockCount; };
 class BSReadWriteLock { public: volatile std::uint32_t writerThread; volatile std::uint32_t lock; };
 class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
 class ExtraDataList { public:

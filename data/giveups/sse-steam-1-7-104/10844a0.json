@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10844a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lane by lane and as a whole"
+      ],
+      "still_differs": "the corners are put together in another way",
+      "suspected_cause": "the conversion of a point",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,6 +1,11 @@
-// Source exposure: mixed (executable RTTI; community headers; the pinned image listing).
+// Source exposure: mixed (executable RTTI; community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: from the pinned image listing; the reference-count and smart-pointer helpers follow the merged unmapped/wrappers/BSTSmartPointerCreate.h (0xa50e60); the two classes sit in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141327e20.cpp:31 resembles BSIntrusiveRefCounted::IncRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140521830.cpp:26 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_a_f4.cpp:112 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_0_f4.cpp:101 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: BSIntrusiveRefCounted::DecRef and the BSTSmartPointer helpers, after the merged unmapped/wrappers/BSTSmartPointerCreate.h
 // SkyrimScript::DelayFunctorFactory, SkyrimScript::ConcreteDelayFunctorFactory, SkyrimScript::SetScaleFunctor: STANDIN EXE_RTTI; class names and bases as the image gives them
 // SkyrimScript::DelayFunctor, BSIntrusiveRefCounted: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image agrees on the names and the bases

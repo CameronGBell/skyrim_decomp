@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; FO4 PDB layout; pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; layouts from the PDB hints.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSIOStreamTraits, BSIOStreamTraits::Read: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSIOStreamTraits, BSIOStreamTraits::Read, BSIOStreamTraits::Write: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSIOStreamTraits::spStream, BSIOStreamTraits::bValid, BSIOStreamTraits::FileName: SYMBOLS(fo4-pdb)
 // BSResource::StreamBase, BSResource::StreamBase::totalSize, BSResource::StreamBase::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResource::StreamBase::kWritable, BSResource::StreamBase::DoOpen, BSResource::StreamBase::DoClose: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -58,6 +58,7 @@ class BSIOStreamTraits
 {
 public:
     std::uint64_t Read(void* a_buffer, std::uint32_t a_size);  // compared: 0xfe45a0
+    std::uint64_t Write(const void* a_buffer, std::uint32_t a_size);  // compared: 0xfe4600
 
     BSResource::Stream* spStream;      // 00
     bool bValid;                       // 08

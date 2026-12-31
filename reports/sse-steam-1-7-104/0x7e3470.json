@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,12 +26,18 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5c9d6945e33621eecaf5f05dc33dad3dc854e58a07aa54e4d595e282daea76f1",
+        "object_sha256": "f0c1af2d688062b60f7bad52371126dd57ea852c75bb1c1bdf2e75abe9f3be3b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/generated/crashlogger_pdb/types/AssumedState.h",
           "reconstruction/generated/crashlogger_pdb/types/BSSoundHandle.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESContainer.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR.h",
           "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.cpp",
           "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h"
@@ -40,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8708564288e8c26d0f354837a585e850acd3a18e",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51859116156,
+    "run_id": 52876103914,
     "rva": "0x7e3470",
     "schema": 2,
-    "source_sha256": "a690a9fd2a3ac3a79211e8f93059d85ffb1ff095d1912d16c386f6ee9518e87d",
+    "source_sha256": "341b15c68456dc15d2ece233c0523a8b586f0a458beef0a08ea27392437cac18",
     "status": "pass",
     "symbols": [
       "?Create@?$ConcreteExplosionFactory@VExplosion@@$0A@@@UEAAPEAVExplosion@@AEBUExplosionData7e3470@@@Z"
@@ -96,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "09d4fbbd30c10a2c3b0883c6bf02ac5c7f92529549ab66d2bc537f6feba61b38",
           "code_sections": 2,
-          "object_sha256": "5c9d6945e33621eecaf5f05dc33dad3dc854e58a07aa54e4d595e282daea76f1"
+          "object_sha256": "f0c1af2d688062b60f7bad52371126dd57ea852c75bb1c1bdf2e75abe9f3be3b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.cpp",
-          "source_revision": "a690a9fd2a3ac3a79211e8f93059d85ffb1ff095d1912d16c386f6ee9518e87d"
+          "source_revision": "341b15c68456dc15d2ece233c0523a8b586f0a458beef0a08ea27392437cac18"
         },
         "symbol_map_sha256": "f04e1cace1619b0c21bea57fc79d0f504acff2002ff2c99eb05f00adb1fd946b",
         "target": {
@@ -193,12 +199,18 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.cpp",
-    "digest": "a690a9fd2a3ac3a79211e8f93059d85ffb1ff095d1912d16c386f6ee9518e87d",
+    "digest": "341b15c68456dc15d2ece233c0523a8b586f0a458beef0a08ea27392437cac18",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/generated/crashlogger_pdb/types/AssumedState.h",
       "reconstruction/generated/crashlogger_pdb/types/BSSoundHandle.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESContainer.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR.h",
       "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.cpp",
       "reconstruction/skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h"

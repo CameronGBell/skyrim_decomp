@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d6810",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "the classes of the entries",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helper forms for the quality"
+      ],
+      "still_differs": "one index uses another place",
+      "suspected_cause": "the accessor of the quality table",
+      "best_similarity": 88.19,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -25,8 +25,8 @@ struct BSTriShape_ff22e0;
 // Partial view of NiPoint3: x, y and z.
 struct NiPoint3_ff22e0
 {
-    // Leaves the coordinates unset.
-    NiPoint3_ff22e0()
+    // Sets all three coordinates to zero.
+    NiPoint3_ff22e0() : x(0), y(0), z(0)
     {}
     // Stores the three coordinates.
     NiPoint3_ff22e0(float px, float py, float pz) : x(px), y(py), z(pz)

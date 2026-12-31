@@ -8,7 +8,7 @@
 void MapCamera::HidePlayerModel(bool restoring)
 {
     if (g_player3230778) {
-        NiAVObject* const model = g_player3230778->Fetch3D(true);
+        NiAVObject* const model = g_player3230778->Get3D1(true);
         if (model) {
             if (!restoring) {
                 playerWasHidden = (model->flags & NiAVObject::kHidden) != 0;

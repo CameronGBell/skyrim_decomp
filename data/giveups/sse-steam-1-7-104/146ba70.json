@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x146ba70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an override on a second base class; about 14 forms of the maker"
+      ],
+      "still_differs": "two registers, the order of the guard slots and one spot after the base constructor",
+      "suspected_cause": "another order of the locals",
+      "best_similarity": 77.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

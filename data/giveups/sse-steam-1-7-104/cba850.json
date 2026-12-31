@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcba850",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "three forms, with and without exception handling; unnamed temporaries give only the first half"
+      ],
+      "still_differs": "no exception frame, and a flag bit decides about the second temporary; about 56% of the instructions",
+      "suspected_cause": "the cleanup of the temporary type",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "forms of the temporaries"
+      ],
+      "still_differs": "the draft tests a flag for the first temporary too",
+      "suspected_cause": "the smart pointer of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

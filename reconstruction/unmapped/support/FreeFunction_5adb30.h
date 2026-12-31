@@ -1,23 +1,22 @@
-// Source exposure: binary-analysis.
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function5adb30, Function125ac80, Vec5adb30, Elem5adb30, data00: GUESS(low)
+// ItemArray_5adb30, ConstructItems, items, a_start, a_count, item: GUESS(low) STANDIN; a partial view of the engine array
+// Content125ac80: from Content125ac80.h, labelled there; its constructor is the callee at 0x125ac80 and its size is the step of the loop
+// ConstructItems: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
+#include <new>
 
-struct Elem5adb30
+#include "Content125ac80.h"
+
+static_assert(sizeof(Content125ac80) == 0x28, "Content125ac80 size");
+
+// Partial view of a heap array: only the pointer to the elements.
+struct ItemArray_5adb30
 {
-    std::uint8_t unk00[0x28];
+    Content125ac80* items;
 };
-static_assert(sizeof(Elem5adb30) == 0x28, "Elem5adb30 size");
 
-struct Vec5adb30
-{
-    Elem5adb30* data00;
-};
-static_assert(offsetof(Vec5adb30, data00) == 0x00, "Vec5adb30::data00 offset");
-
-void Function125ac80(Elem5adb30* a_elem);
-void Function5adb30(Vec5adb30* a_vec, std::uint32_t a_start, std::uint32_t a_count);
+void ConstructItems(ItemArray_5adb30& a_array, std::uint32_t a_start, std::uint32_t a_count);  // compared: 0x5adb30

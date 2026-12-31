@@ -4,7 +4,8 @@
 // Adapted bodies: ShaderReferenceEffect::Init from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ShaderReferenceEffect, ReferenceEffect, BSTempEffect, ReferenceEffectController, BGSSoundDescriptorForm, BSISoundDescriptor: EXE_RTTI
-// ShaderReferenceEffect::Init, ReferenceEffect::Init, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, BSTempEffect::age, ReferenceEffectController::HandleEvent, GetElapsedTime, GetNoInitialFlare, GetEffectPersists, GetDoParticles, ShaderReferenceEffect::soundHandle, ShaderReferenceEffect::particleShaderTexture, ShaderReferenceEffect::particlePaletteTexture, ShaderReferenceEffect::fillTexture, ShaderReferenceEffect::holesTexture, ShaderReferenceEffect::paletteTexture, ShaderReferenceEffect::lastRootNode, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::targetRoot, ShaderReferenceEffect::alphaTimer, TESEffectShader::fillTexture, TESEffectShader::particleShaderTexture, TESEffectShader::holesTexture, TESEffectShader::membranePaletteTexture, TESEffectShader::particlePaletteTexture, TESObjectREFR::Get3D2, BSSoundHandle, BSSoundHandle::Play, BSSoundHandle::SetObjectToFollow, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ShaderReferenceEffect::Init, ReferenceEffect::Init, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, BSTempEffect::age, ReferenceEffectController::HandleEvent, GetElapsedTime, GetNoInitialFlare, GetEffectPersists, GetDoParticles, ShaderReferenceEffect::soundHandle, ShaderReferenceEffect::particleShaderTexture, ShaderReferenceEffect::particlePaletteTexture, ShaderReferenceEffect::fillTexture, ShaderReferenceEffect::holesTexture, ShaderReferenceEffect::paletteTexture, ShaderReferenceEffect::lastRootNode, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::targetRoot, ShaderReferenceEffect::alphaTimer, TESEffectShader::fillTexture, TESEffectShader::particleShaderTexture, TESEffectShader::holesTexture, TESEffectShader::membranePaletteTexture, TESEffectShader::particlePaletteTexture, TESObjectREFR::Get3D2, BSSoundHandle::Play, BSSoundHandle::SetObjectToFollow, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // ShaderReferenceEffect::RequestTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESForm::formFlags, TESObjectREFR, ObjectRefHandle, TESTexture, TESEffectShader, NiAVObject, NiSourceTexture, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // TESEffectShader::ambientSound: GUESS(low); the counterpart in CommonLibSSE-NG is ambientSound of EffectShaderData, the type of the member data
@@ -20,9 +21,9 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class BSFixedString;
-class NiAVObject;
 class NiSourceTexture;
 
 // Whether the numbered bit is set.
@@ -175,16 +176,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 };
 
-class BSSoundHandle
-{
-public:
-    bool Play();                                      // callee at 0xcc95d0, declared only
-    void SetObjectToFollow(NiAVObject* a_object);  // callee at 0xcc9bb0, declared only
-
-    std::uint32_t soundID;        // 00
-    bool          assumedSource;  // 04
-    std::uint32_t state;          // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 class BSAudioManager

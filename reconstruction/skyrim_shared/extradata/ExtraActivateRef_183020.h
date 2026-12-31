@@ -5,7 +5,7 @@
 // ExtraActivateRef, ExtraActivateRef::~ExtraActivateRef, ExtraActivateRef::GetType, ExtraActivateRef::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList, Node, item, next, _listHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-in reduced to what the body walks.
 // parents, activateFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActivateEntryStand, BSPointerHandle, handle, ExtraDataType: GUESS(low); names from the target's decorated symbol and the listing.
+// ActivateEntryStand, BSPointerHandle, handle: GUESS(low); names from the target's decorated symbol and the listing.
 // Function183020: GUESS(low)
 #pragma once
 
@@ -16,7 +16,6 @@
 class TESObjectREFR;
 struct ActivateEntryStand;
 struct BSPointerHandle;
-enum class ExtraDataType : std::uint32_t;
 
 template <class T>
 class BSSimpleList
@@ -36,7 +35,7 @@ class ExtraActivateRef : public BSExtraData
 {
 public:
     virtual ~ExtraActivateRef() ;  // 00
-    virtual ExtraDataType GetType() const ;  // 01
+    virtual std::uint32_t GetType() const ;  // 01
     virtual bool IsNotEqual(const BSExtraData* a_rhs) const ;  // 02
     ActivateEntryStand* Function183020(TESObjectREFR* a_ref);  // compared: 0x183020
 

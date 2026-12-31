@@ -6,7 +6,8 @@
 // Adapted bodies: GetFormID is the accessor of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h (MIT); TESObjectCELL::IsInteriorCell makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140 (MIT); TESObjectREFR::GetBaseObject is the accessor of src/RE/T/TESObjectREFR.cpp and GetParentCell that of include/RE/T/TESObjectREFR.h there (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESFullName, TESFullName::fullName, TESModel, model, TESObject, TESBoundObject, TESWorldSpace, TESObjectCELL, TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the virtual functions are left out
-// IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // Actor, MagicTarget, SpellDispelData, postUpdateDispelList, ActorValueOwner, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the bases of the image's type information
 // ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN EXE_RTTI; partial views
 // boolBits, updateTargetTimer, criticalStage, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -30,6 +31,7 @@
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 #include "BSPathingLocation.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 class AIProcess;
 struct BSAnimationGraphEvent;
@@ -112,12 +114,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // The part of a reference that its record holds.
 struct OBJ_REFR

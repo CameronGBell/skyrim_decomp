@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,28 +26,31 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d1feec4f5ba5106d6c958989ed3c5429673b16b1922590e80aca7bd1ef75f04e",
+        "object_sha256": "7fef8982386d8ffcaf7df3c3d240a255da72e08f3fe1f6db68a2b0bc057fbcc7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim/ai/AIProcess_7237c0.cpp",
-          "reconstruction/skyrim/ai/AIProcess_7237c0.h"
+          "reconstruction/skyrim/ai/AIProcess_7237c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3f07ae003a07a00afec7e7f1f79caae00be5a065",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "65dfa046b47657084d3b12052d7022809423d126",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51663735862,
+    "run_id": 52876103914,
     "rva": "0x7237c0",
     "schema": 2,
-    "source_sha256": "7a21af483c863dcb076bde5f753d93c377a659dab59f17904a9c2d9d785bfe14",
+    "source_sha256": "4aa473296244cf44498cc5c7f075163387fe699779650406dba6aad15fc993ab",
     "status": "pass",
     "symbols": [
       "?KnockExplosion@AIProcess@@QEAAXPEAVActor@@AEBVNiPoint3@@M@Z"
@@ -92,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e376388de8950cd53bab950181d1bff7254d3f3f3506b2982f7d09b6016301e3",
           "code_sections": 1,
-          "object_sha256": "d1feec4f5ba5106d6c958989ed3c5429673b16b1922590e80aca7bd1ef75f04e"
+          "object_sha256": "7fef8982386d8ffcaf7df3c3d240a255da72e08f3fe1f6db68a2b0bc057fbcc7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/AIProcess_7237c0.cpp",
-          "source_revision": "7a21af483c863dcb076bde5f753d93c377a659dab59f17904a9c2d9d785bfe14"
+          "source_revision": "4aa473296244cf44498cc5c7f075163387fe699779650406dba6aad15fc993ab"
         },
         "symbol_map_sha256": "9edd738c6a1af21ee7a786d767d8e433956c47c7a0cfa6ae6e084eb8708a3eac",
         "target": {
@@ -175,11 +178,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/AIProcess_7237c0.cpp",
-    "digest": "7a21af483c863dcb076bde5f753d93c377a659dab59f17904a9c2d9d785bfe14",
+    "digest": "4aa473296244cf44498cc5c7f075163387fe699779650406dba6aad15fc993ab",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim/ai/AIProcess_7237c0.cpp",
-      "reconstruction/skyrim/ai/AIProcess_7237c0.h"
+      "reconstruction/skyrim/ai/AIProcess_7237c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "alphatech-development",

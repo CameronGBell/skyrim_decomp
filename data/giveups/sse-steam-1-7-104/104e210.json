@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x104e210",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "36 forms of the loop, the signs and the batch"
+      ],
+      "still_differs": "agrees only with a second test of the count that has no effect",
+      "suspected_cause": "an inline batch helper with its own test for zero",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

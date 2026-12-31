@@ -4,9 +4,10 @@
 // 0x5f2370 Obj5f2370::operator++
 // CI hash: 0x5f2370 ??EObj5f2370@@QEAAAEAV0@XZ
 // Adapted bodies: none.
+// An increment advances the cursor to the preceding eight-byte record.
 #include "Obj5f2370.h"
 Obj5f2370& Obj5f2370::operator++()
 {
-    unk00 += 0xFFFFFFFFFFFFFFF8;
+    cursor -= 8;
     return *this;
 }

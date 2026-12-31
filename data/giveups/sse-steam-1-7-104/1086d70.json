@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1086d70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms of the inner loop; an unused first parameter and small packed element types gained most"
+      ],
+      "still_differs": "the thread-local access and the inner loop, which counts where the draft walks a pointer; about 20% of the instructions",
+      "suspected_cause": "form of the loop over the strip lengths",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

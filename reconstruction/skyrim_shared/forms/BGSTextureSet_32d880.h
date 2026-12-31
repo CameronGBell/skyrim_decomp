@@ -6,15 +6,17 @@
 // BSTextureSet, BSTextureSet::~BSTextureSet, BSTextureSet::GetTexturePath, BSTextureSet::SetTexture, BSTextureSet::SetTexturePath: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Texture, kDiffuse, kNormal, kEnvironmentMask, kGlowMap, kHeight, kEnvironment, kMultilayer, kBacklightMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTextureSet::SetTexturePath: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESBoundObject, TESBoundObject::~TESBoundObject, TESTexture, TESTexture::~TESTexture, TESTexture::textureName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTexture, TESTexture::~TESTexture, TESTexture::textureName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // NiSourceTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
-// TESBoundObject::unk08, TESTexture::SetTextureName, BGSTextureSet::unk0C8, kTexturePathContext: GUESS(low)
+// TESTexture::SetTextureName, BGSTextureSet::unk0C8, kTexturePathContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "declarations/NiObject.h"
+#include "TESForm_6b3a20.h"
 
 class NiSourceTexture;
 
@@ -34,13 +36,6 @@ enum Texture : std::int32_t
 // Allocation context that a new texture path is stored under.
 constexpr std::uint32_t kTexturePathContext = 0x65;
 
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    std::uint8_t unk08[0x28];  // 08
-};
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class BSTextureSet : public NiObject

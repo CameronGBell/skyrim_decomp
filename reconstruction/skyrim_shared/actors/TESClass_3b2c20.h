@@ -1,24 +1,19 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; layers modelled on the repository unit TESEyes.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::data, BaseFormComponent, BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent, BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::~TESForm, TESForm::InitializeData, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFullName, TESFullName::~TESFullName, TESFullName::fullName, TESDescription, TESDescription::~TESDescription, TESDescription::fileOffset, TESTexture, TESTexture::~TESTexture, TESTexture::textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription::chunkOffset: GUESS(low)
 // TESClass, TESClass::~TESClass, TESClass::InitializeData, TESClass::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C, TESClass::unk74: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
 // Component base whose empty destructor the target inlines into the layers.

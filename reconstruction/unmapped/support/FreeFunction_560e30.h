@@ -1,39 +1,23 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, Actor: STANDIN EXE_RTTI
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Owner_560e30, HandleOrPtr_560e30, ActorLookup_560e30: GUESS(low) STANDIN
 // Function560e30, Call856160, Call81aef0: GUESS(low)
-// TESForm::unk08, Owner_560e30::Prep_562740, Owner_560e30::GetActor, Owner_560e30::field00, Owner_560e30::field08, Owner_560e30::unk10, Owner_560e30::handle28, Owner_560e30::unk2C, Owner_560e30::flagC8, Owner_560e30::actorD0: GUESS(low)
+// Owner_560e30::Prep_562740, Owner_560e30::GetActor, Owner_560e30::field00, Owner_560e30::field08, Owner_560e30::unk10, Owner_560e30::handle28, Owner_560e30::unk2C, Owner_560e30::flagC8, Owner_560e30::actorD0: GUESS(low)
 // HandleOrPtr_560e30::handle, HandleOrPtr_560e30::ptr, ActorLookup_560e30::ref, ActorLookup_560e30::raw: GUESS(low)
+// TESForm: STANDIN EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm stand-in size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    ~TESObjectREFR() override;
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    ~Actor() override;
-};
 
 struct HandleOrPtr_560e30
 {

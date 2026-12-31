@@ -4,7 +4,7 @@
 // MarketplaceEvent, MarketplaceEvent::make_EventHandlerEnabler: EXE_RTTI
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_memoryManager369a810, g_memoryManagerState369ac98, operator new: GUESS(low)
-// type, handler, MakeHandlerEnabler: GUESS(low)
+// type, handler, MakeHandlerEnabler, make_EventHandlerEnabler::~make_EventHandlerEnabler: GUESS(low)
 // a_state, a_size, a_alignment, a_alignedBlock: GUESS(low)
 #pragma once
 
@@ -44,7 +44,7 @@ struct MarketplaceEvent
             type = 0;
             handler = nullptr;
         }
-        ~make_EventHandlerEnabler();
+        ~make_EventHandlerEnabler();  // compared: 0x15e45a0
 
         std::int32_t type;              // 00
         std::function<void()> handler;  // 08

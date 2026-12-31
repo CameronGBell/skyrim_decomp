@@ -1,117 +1,37 @@
-// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to the sibling bodies cited below (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and this body was written from the pinned image listing.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
+// Code origin: original; the listing and community declarations only
+// Draft: published near miss drafts/sse-steam-1-7-104/7015e0.cpp of this project, finished here
+// ActorProcess, ActorProcess::GetReanimator: CRASHLOGGER_PDB(59818@2026.10.24)
 // HighProcessData, reanimateCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorHandle, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer, BSPointerHandleManagerInterface::GetSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetReanimator: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSHandleRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// gap08, gap000, gap00: GUESS(low)
+// high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there, the community name of this class
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header below
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        // Handle reference counts are shared across threads.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    void DecRefCount()
-    {
-        // Handle reference counts are shared across threads.
-        if ((_InterlockedDecrement(&_refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-    // The interlocked operations take a Windows long; the handle check reads its bits as unsigned.
-    long _refCount;      // 08
-    std::uint32_t unk0C; // 0C
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    std::uint8_t unk08[0x18];
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t unk30[0x10]; // 0x30
-    std::uint8_t data[0x20];  // 0x40
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : _ptr(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    T* get() const
-    {
-        return _ptr;
-    }
-
-private:
-    T* _ptr;
-};
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t _handle; // 00
-};
-using ActorHandle = BSPointerHandle<Actor>;
-
-template <class T>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_smartPointerOut);
-};
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 struct HighProcessData
 {
-    std::uint8_t padding000[0xE0];
-    ActorHandle reanimateCaster; // 0xE0
+    std::uint8_t gap000[0xE0];
+    // 0xE0
+    BSPointerHandle<Actor> reanimateCaster;
 };
 
 class ActorProcess
 {
 public:
+    // The actor that raised this one from the dead, if it still exists.
     Actor* GetReanimator();
 
-private:
-    std::uint8_t padding[0x10];
+    std::uint64_t gap00;
+    std::uint64_t gap08;
+    // 0x10
     HighProcessData* high;
 };
+static_assert(0x10 == offsetof(ActorProcess, high), "high data at 0x10");

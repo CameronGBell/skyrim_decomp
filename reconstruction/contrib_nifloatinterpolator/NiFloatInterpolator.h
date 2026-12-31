@@ -7,55 +7,20 @@
 // NiFloatInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiFloatInterpolator::IsEqual, NiFloatInterpolator::IsFloatValueSupported, NiFloatInterpolator::GetKeyType,
 // NiFloatInterpolator::floatValue, NiFloatInterpolator::floatData, NiFloatInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObject, NiObject::IsEqual, NiFloatData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject::IsEqual, NiFloatData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // KeyType, KeyType::kNoInterp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_00 through Unk_2B, Unk_2D through Unk_3B: GUESS(low); placeholder virtual slots that keep the named slots at slots 0x2C and 0x3C
-// NiObject::Unk_00 through NiObject::Unk_1B: GUESS(low); placeholder virtual slots that keep NiObject::IsEqual at slot 0x1C
 // unknown08, unknown0C, unknown14, unknown1C: GUESS(low); fields the listing does not read, kept so the read fields sit at their observed offsets
 // NiFloatInterpolator::IsEqualBase: GUESS(low); the base-class comparison that NiFloatInterpolator::IsEqual chains to
 #pragma once
 
 #include <cstdint>
+#include "../gamebryo/nimain/NiObject.h"
 
 enum class KeyType : std::uint32_t
 {
     kNoInterp = 0
-};
-
-// The object interface of the data a key-based interpolator points at. Only its vtable slot 0x1C is called here;
-// no member of it is read, so the stand-in represents that interface and not its whole layout.
-class NiObject
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual bool IsEqual(NiObject* a_object);  // 1C
 };
 
 class NiFloatData : public NiObject

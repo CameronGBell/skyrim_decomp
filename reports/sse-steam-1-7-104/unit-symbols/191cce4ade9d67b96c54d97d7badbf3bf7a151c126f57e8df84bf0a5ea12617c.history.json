@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/191cce4ade9d67b96c54d97d7badbf3bf7a151c126f57e8df84bf0a5ea12617c.json",
+  "versions": [
+    {
+      "sha256": "191cce4ade9d67b96c54d97d7badbf3bf7a151c126f57e8df84bf0a5ea12617c",
+      "base": null,
+      "added": [
+        "__imp__strnicmp",
+        "__imp_atoi",
+        "__real@358637bd",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?ParseDecalPlacementVectorGroupEntry@@YAIPEAUDecalGroupArgs1001190@@PEAVNiNode@@@Z",
+        "?g_decalGroupName20cfbd0@@3PEBDEB",
+        "??2@YAPEAX_K@Z",
+        "??0BSDecalPlacementVectorExtraData@@QEAA@H@Z",
+        "?AddExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@PEAVNiExtraData@@@Z",
+        "??0Decals_1001390@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

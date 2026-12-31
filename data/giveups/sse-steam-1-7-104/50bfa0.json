@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/50bfa0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 90 forms: release with the count in a local, destroy helper with pointer and count"
+      ],
+      "still_differs": "the constant -1 and the count of the second loop have each other's register; about 8% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

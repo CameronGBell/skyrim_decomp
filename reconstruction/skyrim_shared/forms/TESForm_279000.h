@@ -1,19 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, BaseFormComponent: EXE_RTTI
-// BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESForm::GetMeshNameWithoutPrefix: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name carries an address suffix, left out here
 // TESForm::HasLodMeshFile, TESForm::unk08, MeshFileExists1d1610, kMeshFolderPrefix17efaf8, kLodMeshSuffix1814e58: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESForm : public BaseFormComponent
 {

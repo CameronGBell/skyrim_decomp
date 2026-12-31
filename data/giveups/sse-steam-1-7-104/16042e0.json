@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16042e0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "virtual calls, which keep the overrides",
+        "qualified calls, which score higher but skip the overrides"
+      ],
+      "still_differs": "the original has special forms of the common drawing paths",
+      "suspected_cause": "the drawing functions were specialized for the usual class",
+      "best_similarity": 14.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

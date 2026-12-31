@@ -94,6 +94,7 @@
 // Script::IsSprintingConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::GetWantBlockingConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::IsBlockingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetSleepingConditionFunction, Script::GetSittingConditionFunction: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include "../../skyrim/interface/ConsoleLog_90f1b0.h"
@@ -111,6 +112,8 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
 class Script
 {
 public:
+    static bool GetSleepingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetSittingConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetDiseaseConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetClothingValueConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool SameRaceConditionFunction(TESObjectREFR*, void*, void*, double&);

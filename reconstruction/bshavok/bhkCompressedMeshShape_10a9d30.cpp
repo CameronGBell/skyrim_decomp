@@ -6,6 +6,7 @@
 // CI hash: 0x10a9d30 ?Unk_2F@bhkCompressedMeshShape@@UEAAPEAUbhkCinfo@@AEA_N@Z
 // kShapeMemoryContext, kScrapAlignment, context, info, storage: GUESS(low)
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "bhkCompressedMeshShape_10a9d30.h"
 
 #include "bscore/AutoMemContext.h"

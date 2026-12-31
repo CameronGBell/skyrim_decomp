@@ -7,7 +7,7 @@
 
 void TESObjectREFR::Function2e3b30(bool a_set)
 {
-    TESObjectREFR* actor = formType == 0x3E ? this : nullptr;
+    TESObjectREFR* actor = formType == FormType::ActorCharacter ? this : nullptr;
     if (actor) {
         return;
     }

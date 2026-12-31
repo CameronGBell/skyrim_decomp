@@ -1,8 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the executable's RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// MovementControllerAI, IMovementControllerRegisterInterface, BSIntrusiveRefCounted: EXE_RTTI; the interface at 0 and the reference count base at 8
-// MovementControllerAI::dtor_deleting, MovementControllerAI::arbiters, MovementControllerAI::agents, _refCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// MovementControllerAI, IMovementControllerRegisterInterface: EXE_RTTI; the interface at 0 and the reference count base at 8
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// MovementControllerAI::dtor_deleting, MovementControllerAI::arbiters, MovementControllerAI::agents: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementControllerAI size: CRASHLOGGER_PDB(59818@2026.10.24); 0x120 bytes, as in the generated layout
 // MovementArbiterArray, MovementAgentArray, MovementControllerState48, MovementControllerAI::Shutdown1215690, MovementControllerAI::state48, storage, unk0C: GUESS(low)
 // Adapted bodies: none
@@ -10,16 +11,12 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface() {}
-};
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t _refCount;
 };
 
 // The arbiter list; its destructor is out of line.

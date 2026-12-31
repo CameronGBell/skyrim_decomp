@@ -1,33 +1,18 @@
-// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack).
+// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedPromoteReferencesTask, QueuedPromoteReferencesTask::~QueuedPromoteReferencesTask, BSTask, BSTask::~BSTask: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTask::unk08, QueuedPromoteReferencesTask::unk18, ::unk30, ::unk48: GUESS(low); the two arrays are the ones the listing releases
 // BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, ::pad0C, BSTArrayBase::pad04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unknown0C, BSTArrayBase::unknown04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a26f60.cpp:122 resembles BSTArray::clear (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
+#include "../bsshader/BSTArrayHeapAllocator_17cdf0.h"
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

@@ -4,17 +4,17 @@
 // Function1318a60, g_label0_1318a60, g_label1_1318a60, g_label2_1318a60, g_label3_1318a60, g_label4_1318a60, g_label5_1318a60, g_label6_1318a60, g_label7_1318a60, g_label8_1318a60, g_label9_1318a60, g_label10_1318a60, g_label11_1318a60: GUESS(low)
 #pragma once
 
-extern "C" const char g_label0_1318a60[];
-extern "C" const char g_label1_1318a60[];
-extern "C" const char g_label2_1318a60[];
-extern "C" const char g_label3_1318a60[];
-extern "C" const char g_label4_1318a60[];
-extern "C" const char g_label5_1318a60[];
-extern "C" const char g_label6_1318a60[];
-extern "C" const char g_label7_1318a60[];
-extern "C" const char g_label8_1318a60[];
-extern "C" const char g_label9_1318a60[];
-extern "C" const char g_label10_1318a60[];
-extern "C" const char g_label11_1318a60[];
+extern "C" const char g_label0_1318a60[];  // data at 0x1909270
+extern "C" const char g_label1_1318a60[];  // data at 0x1ae9f18
+extern "C" const char g_label2_1318a60[];  // data at 0x1ae9ee0
+extern "C" const char g_label3_1318a60[];  // data at 0x1ae9f20
+extern "C" const char g_label4_1318a60[];  // data at 0x1ae9f48
+extern "C" const char g_label5_1318a60[];  // data at 0x1ae9f58
+extern "C" const char g_label6_1318a60[];  // data at 0x1ae9f68
+extern "C" const char g_label7_1318a60[];  // data at 0x1ae9f78
+extern "C" const char g_label8_1318a60[];  // data at 0x1ae9f88
+extern "C" const char g_label9_1318a60[];  // data at 0x1ae9fa0
+extern "C" const char g_label10_1318a60[];  // data at 0x1ae9fb8
+extern "C" const char g_label11_1318a60[];  // data at 0x1ad26f8
 
 const char* Function1318a60(int code);

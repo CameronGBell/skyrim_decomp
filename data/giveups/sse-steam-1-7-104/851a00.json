@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x851a00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft on the merged combat types, with two forms of the first half"
+      ],
+      "still_differs": "the target reads the array's pointer again between statements, and a float comparison has another form; about 48% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 52.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

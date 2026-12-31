@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd483d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Varied queue count updates and head wrapping with a saved index or saved event pointer."
+      ],
+      "still_differs": "271/286 best. The final head increment and returned pointer calculation use a different order.",
+      "suspected_cause": "The lifetime of the old head through the wrap test changes register allocation.",
+      "best_similarity": 94.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

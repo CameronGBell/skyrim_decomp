@@ -1,24 +1,17 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; the declarations follow the pinned image listing, names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// EntryTable, EntryTable::~EntryTable, Clear66c880, Visit66cc40, Visitor, a_visitor, a_flag, a_left, a_right, unk00: GUESS(low) STANDIN; the table type is unknown
+// EntryTable, EntryTable::~EntryTable, Visit66cc40: GUESS(low); layout from the table cleared at 0x66c880
 #pragma once
 
-#include <cstdint>
+#include "FreeFunction_66c880.h"
 
-// Called for each entry before it is released; does nothing. The function at 0x66cc40, not compared here.
-void Visit66cc40(void* a_left, void* a_right);
+// Called for each entry before it is released.
+void Visit66cc40(Entry_66c880* left, Entry_66c880* right);
 
-// A table of sixteen byte entries, each with a counted object.
-class EntryTable
+// Owns the counted entries until process exit.
+class EntryTable : public Table_66c880
 {
 public:
-    using Visitor = void (*)(void* a_left, void* a_right);
-
-    ~EntryTable() { Clear66c880(Visit66cc40, true); }
-
-    // Releases every entry; the callee at 0x66c880, not compared here.
-    void Clear66c880(Visitor a_visitor, bool a_flag);
-
-    std::uint8_t unk00[0x30];  // 00
+    ~EntryTable() { ClearEach(Visit66cc40, true); }
 };

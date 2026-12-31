@@ -10,7 +10,7 @@ void MovementPlannerAgentWarp::SaveGame(BSPathingStreamWrite& a_stream) const
     LastFailureLocation.Write(a_stream);
     WarpLocation.Write(a_stream);
     a_stream.DoWrite(fWarpTimer);
-    a_stream.DoWriteNumericID(pActor ? pActor->iFormID : 0);
+    a_stream.DoWriteNumericID(pActor ? pActor->formID : 0);
     a_stream.DoWrite(eState);
     a_stream.DoWrite(uiPathFailureCount);
 }

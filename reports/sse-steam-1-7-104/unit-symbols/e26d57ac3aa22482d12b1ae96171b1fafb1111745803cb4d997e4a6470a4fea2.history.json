@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e26d57ac3aa22482d12b1ae96171b1fafb1111745803cb4d997e4a6470a4fea2.json",
+  "versions": [
+    {
+      "sha256": "e26d57ac3aa22482d12b1ae96171b1fafb1111745803cb4d997e4a6470a4fea2",
+      "base": null,
+      "added": [
+        "?Function751460@PlayerCharacter@@QEAAXM@Z",
+        "?GetWeapon@Actor@@QEBAPEAVTESObjectWEAP@@_N@Z"
+      ]
+    }
+  ]
+}

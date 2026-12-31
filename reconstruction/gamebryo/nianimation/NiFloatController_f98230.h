@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling decompilations f3_decomp and fnv_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFloatController, NiTimeController, NiObject, NiStream, NiFloatData: EXE_RTTI
@@ -9,10 +9,13 @@
 // Adapted bodies: NiRefObject::IncRefCount resembles the sibling bodies cited below (CC0-1.0), which were not opened; the reference-count helpers follow the merged unit gamebryo/niparticle/BSPSysScaleModifier_1003860.h and the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiRefObject.h:49 resembles NiRefObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../niparticle/NiPointer_f98230.h"
 
 class NiRefObject
 {
@@ -43,28 +46,6 @@ class NiObject : public NiRefObject
 
 class NiFloatData : public NiObject
 {
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        T* const old = _ptr;
-        if (old != a_rhs) {
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            _ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;  // 0
 };
 
 class NiStream

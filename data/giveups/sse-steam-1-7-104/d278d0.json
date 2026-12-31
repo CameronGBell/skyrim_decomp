@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd278d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "seven forms of the index without a conversion; the best of them has the score below"
+      ],
+      "still_differs": "the whole function agrees only with a conversion to eight bits that changes nothing",
+      "suspected_cause": "not known",
+      "best_similarity": 98.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

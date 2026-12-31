@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13b8d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the library's growth with the merged element; two argument kinds and two header variants"
+      ],
+      "still_differs": "the constructor in the loop is called here; a saved argument",
+      "suspected_cause": "an allocator class of its own",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

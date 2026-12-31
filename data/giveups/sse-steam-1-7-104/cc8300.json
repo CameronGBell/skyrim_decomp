@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc8300",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "other loop forms"
+      ],
+      "still_differs": "the tolerance is kept over the loop",
+      "suspected_cause": "the class of the face",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

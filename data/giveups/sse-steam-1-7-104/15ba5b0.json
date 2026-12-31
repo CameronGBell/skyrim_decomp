@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15ba5b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "four forms of the direction flags"
+      ],
+      "still_differs": "two zeros stay alive over the stores, and conditional moves for the result; about 57% of the instructions",
+      "suspected_cause": "locals that stay alive",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "member order, constants and locals"
+      ],
+      "still_differs": "the original clears wide fields with constants and keeps two narrow zeros; 199 of 213 bytes long",
+      "suspected_cause": "locals that stay alive",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

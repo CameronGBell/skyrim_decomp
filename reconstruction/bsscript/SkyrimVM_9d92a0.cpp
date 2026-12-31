@@ -1,9 +1,9 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d92a0 SkyrimVM::RegisterForUpdate
 // CI hash: 0x9d92a0 ?RegisterForUpdate@SkyrimVM@@QEAAXM_KW4UpdateType@@@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; those of the header are named there
 #include "SkyrimVM_9d92a0.h"
 
 // Queues or reschedules a real-time OnUpdate event for a script handle.

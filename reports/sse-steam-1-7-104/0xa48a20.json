@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,29 +27,38 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0b34cef8ab5a4f49fae21549535904935cc0892bdd705397295e4494d0cdca5e",
+        "object_sha256": "43dff53201d8b22699fbe8c0e22ed07630ff043ab7b1147c2c935eaac99e53d4",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/papyrus/ObjectReference_a48a20.cpp",
-          "reconstruction/skyrim/papyrus/ObjectReference_a48a20.h"
+          "reconstruction/skyrim/papyrus/ObjectReference_a48a20.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ba528e983b5aab0192eeceed98464514c94a28f6",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "38c4e393b8f65e82352c413b079f7192b5d21966",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51862121206,
+    "run_id": 52897243518,
     "rva": "0xa48a20",
     "schema": 2,
-    "source_sha256": "edf35e5821df189840ec081350dfc371d27a83c0534a563cae27b79ee2284031",
+    "source_sha256": "df795b733d03b750a62a0d5668ace86eb5b45590b9be1a824ed24fdfcdbd25c6",
     "status": "pass",
     "symbols": [
       "?SetActorCause@ObjectReference@papyrus@@SAXPEAXIPEAVTESObjectREFR@@PEAVActor@@@Z"
@@ -94,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "11a3c9681d76062861971a3c600a37eaf833e5c59f4564ffd39ef150a8cf78d0",
           "code_sections": 2,
-          "object_sha256": "0b34cef8ab5a4f49fae21549535904935cc0892bdd705397295e4494d0cdca5e"
+          "object_sha256": "43dff53201d8b22699fbe8c0e22ed07630ff043ab7b1147c2c935eaac99e53d4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/ObjectReference_a48a20.cpp",
-          "source_revision": "edf35e5821df189840ec081350dfc371d27a83c0534a563cae27b79ee2284031"
+          "source_revision": "df795b733d03b750a62a0d5668ace86eb5b45590b9be1a824ed24fdfcdbd25c6"
         },
         "symbol_map_sha256": "f88081d06c4531b15e9fb3f027c29847cdbbc637786a0939194591cb6b8e0eef",
         "target": {
@@ -192,12 +201,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/ObjectReference_a48a20.cpp",
-    "digest": "edf35e5821df189840ec081350dfc371d27a83c0534a563cae27b79ee2284031",
+    "digest": "df795b733d03b750a62a0d5668ace86eb5b45590b9be1a824ed24fdfcdbd25c6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/papyrus/ObjectReference_a48a20.cpp",
-      "reconstruction/skyrim/papyrus/ObjectReference_a48a20.h"
+      "reconstruction/skyrim/papyrus/ObjectReference_a48a20.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "camerongbell",

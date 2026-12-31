@@ -18,6 +18,52 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "24 spellings in 4 rounds with 3 recipes"
+      ],
+      "still_differs": "the draft loads the text pointer again after every store",
+      "suspected_cause": "the called function was in the same source file",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Typed local node for a converted string, shorter local lifetime and explicit return."
+      ],
+      "still_differs": "The final call is not a tail call.",
+      "suspected_cause": "The lifetime of the local string or its node may prevent tail-call optimization.",
+      "best_similarity": 74.68,
+      "similarity_basis": "59 of 79 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a local for the node, setters by value and by reference"
+      ],
+      "still_differs": "the target reads the node once and ends with a jump",
+      "suspected_cause": "the setter of the value class",
+      "best_similarity": 55.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

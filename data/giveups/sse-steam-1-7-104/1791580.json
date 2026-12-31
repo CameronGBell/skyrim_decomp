@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1791580",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a global map of strings and its destructor"
+      ],
+      "still_differs": "two registers for the arguments of the erase call; about 24% of the instructions",
+      "suspected_cause": "the library's tree code",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1454ef9caa0ac6b40c2b7d922d9b101c74fb7dc0a2dda17c114a63d44eac0287",
+        "object_sha256": "b5d3c1cbb8e7e2a87feee2f6a8e6ed9462c4d8d8953705166e2f5a4392741561",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESContainer.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.cpp",
           "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.h"
         ]
@@ -38,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dadcc48d6d1cc52e8a4490eb627cafad0ffc0b44",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "114effe102b59486f3f41011986d6b835d1acd0d",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51870564248,
+    "run_id": 52876103914,
     "rva": "0x2e7c40",
     "schema": 2,
-    "source_sha256": "34aac6317f4937e9a42291ff28f1658dfb7cf24e136afd195def2128a9c076b4",
+    "source_sha256": "e55b7f2599510cd22b57565619bf384ae7cda8e13b41a987b9004e8b3fff0135",
     "status": "pass",
     "symbols": [
       "?ChangeItem@TESObjectREFR_2e7c40@@QEAAXPEAX0H0@Z"
@@ -94,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b3c3333ce62d30abf8a34a4fd35f85198106d01cac5824f78f24762c58d579e3",
           "code_sections": 1,
-          "object_sha256": "1454ef9caa0ac6b40c2b7d922d9b101c74fb7dc0a2dda17c114a63d44eac0287"
+          "object_sha256": "b5d3c1cbb8e7e2a87feee2f6a8e6ed9462c4d8d8953705166e2f5a4392741561"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.cpp",
-          "source_revision": "34aac6317f4937e9a42291ff28f1658dfb7cf24e136afd195def2128a9c076b4"
+          "source_revision": "e55b7f2599510cd22b57565619bf384ae7cda8e13b41a987b9004e8b3fff0135"
         },
         "symbol_map_sha256": "46801d8966aae4c89caf3f7a8133133270b0d53690a24e4cb0750d234c91a8d6",
         "target": {
@@ -178,10 +180,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.cpp",
-    "digest": "34aac6317f4937e9a42291ff28f1658dfb7cf24e136afd195def2128a9c076b4",
+    "digest": "e55b7f2599510cd22b57565619bf384ae7cda8e13b41a987b9004e8b3fff0135",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESContainer.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.cpp",
       "reconstruction/skyrim_shared/refs/TESObjectREFR_2e7c40.h"
     ]

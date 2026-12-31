@@ -136,7 +136,7 @@ inline static HRESULT _DecodeTGAHeader( LPCVOID pSource, std::size_t size, TexMe
     return S_OK;
 }
 
-// Loads a picture from a TGA file on disk.
+// Loads a TGA file from disk into image, releasing what it held; fails with a HRESULT if the file cannot be read.
 HRESULT LoadFromTGAFile( LPCWSTR szFile, TexMetadata* metadata, ScratchImage& image )
 {
     if ( !szFile )

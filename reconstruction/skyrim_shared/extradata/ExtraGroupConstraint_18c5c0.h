@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraGroupConstraint: EXE_RTTI
 // ExtraGroupConstraint::constraintType, ExtraGroupConstraint::entityB, ExtraGroupConstraint::attachNodeNameA, ExtraGroupConstraint::attachNodeNameB, ExtraGroupConstraint::constraintOffsetA, ExtraGroupConstraint::constraintOffsetB, ExtraGroupConstraint::originalCollisionGroupB, ExtraGroupConstraint::dynamicMassScaleB: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSExtraData, BSExtraData::next, BSExtraData::GetType, BSExtraData::IsNotEqual, BSFixedString, BSFixedString::_data, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData, BSExtraData::next, BSExtraData::GetType, BSExtraData::IsNotEqual, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_type, a_entityB, a_nameA, a_nameB, a_offsetA, a_offsetB, a_collisionGroup, a_massScale: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class BSExtraData
 {
@@ -19,16 +21,6 @@ public:
     virtual bool IsNotEqual(const BSExtraData* a_other) const;
 
     BSExtraData* next;  // 08
-};
-
-// The pooled string; its copy constructor is a separate routine at 0xeb1040.
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-    ~BSFixedString();
-
-    const char* _data;  // 00
 };
 
 struct NiPoint3

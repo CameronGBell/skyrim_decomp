@@ -2,14 +2,24 @@
 // Code origin: original reconstruction from the pinned image listing; declarations follow the community headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header thirdparty/scaleform/GFxASCharacter.h for GFxASCharacter.
-// GFxSprite, GFxSprite::Functiond5de10, GFxSprite::~GFxSprite, GFxSprite::Unk_02, GFxSprite::GASObjectInterface_02, GFxSprite::Unk_03, GFxSprite::GASObjectInterface_04, GFxSprite::GASObjectInterface_06, GFxSprite::GASObjectInterface_08, GFxSprite::Unk_0A, GFxSprite::GASObjectInterface_0A, GFxSprite::GASObjectInterface_0B, GFxSprite::Unk_0D, GFxSprite::Unk_0E, GFxSprite::Unk_0F, GFxSprite::Unk_10, GFxSprite::Unk_11, GFxSprite::Unk_12, GFxSprite::Unk_13, GFxSprite::Unk_14, GFxSprite::Unk_15, GFxSprite::Unk_16, GFxSprite::Unk_17, GFxSprite::Unk_18, GFxSprite::Unk_19, GFxSprite::Unk_1A, GFxSprite::Unk_1B, GFxSprite::GetEnvironment, GFxSprite::Unk_1D, GFxSprite::Unk_1E, GFxSprite::Unk_1F, GFxSprite::Unk_20, GFxSprite::Unk_21, GFxSprite::Unk_22, GFxSprite::Unk_23, GFxSprite::Unk_24, GFxSprite::Unk_25, GFxSprite::Unk_28, GFxSprite::Unk_29, GFxSprite::Unk_2C, GFxSprite::Unk_2E, GFxSprite::Unk_33, GFxSprite::Unk_35, GFxSprite::Unk_37, GFxSprite::Unk_39, GFxSprite::Unk_3B, GFxSprite::Unk_3C, GFxSprite::Unk_3D, GFxSprite::Unk_3E, GFxSprite::Unk_40, GFxSprite::GetMovieClip, GFxSprite::Unk_42, GFxSprite::Unk_43, GFxSprite::Unk_46, GFxSprite::Unk_47, GFxSprite::Unk_48, GFxSprite::Unk_49, GFxSprite::Unk_4A, GFxSprite::Unk_4B, GFxSprite::Unk_4C, GFxSprite::Unk_4D, GFxSprite::Unk_4E, GFxSprite::Unk_4F, GFxSprite::Unk_50, GFxSprite::Unk_51, GFxSprite::Unk_52, GFxSprite::Unk_53, GFxSprite::Unk_54, GFxSprite::Unk_57, GFxSprite::Unk_58, GFxSprite::Unk_59, GFxSprite::Unk_5A, GFxSprite::Unk_5B, GFxSprite::Unk_5C, GFxSprite::Unk_5D, GFxSprite::Unk_5E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxSprite, GFxSprite::~GFxSprite, GFxSprite::Unk_02, GFxSprite::GASObjectInterface_02, GFxSprite::Unk_03, GFxSprite::GASObjectInterface_04, GFxSprite::GASObjectInterface_06, GFxSprite::GASObjectInterface_08, GFxSprite::Unk_0A, GFxSprite::GASObjectInterface_0A, GFxSprite::GASObjectInterface_0B, GFxSprite::Unk_0D, GFxSprite::Unk_0E, GFxSprite::Unk_0F, GFxSprite::Unk_10, GFxSprite::Unk_11, GFxSprite::Unk_12, GFxSprite::Unk_13, GFxSprite::Unk_14, GFxSprite::Unk_15, GFxSprite::Unk_16, GFxSprite::Unk_17, GFxSprite::Unk_18, GFxSprite::Unk_19, GFxSprite::Unk_1A, GFxSprite::Unk_1B, GFxSprite::GetEnvironment, GFxSprite::Unk_1D, GFxSprite::Unk_1E, GFxSprite::Unk_1F, GFxSprite::Unk_20, GFxSprite::Unk_21, GFxSprite::Unk_22, GFxSprite::Unk_23, GFxSprite::Unk_24, GFxSprite::Unk_25, GFxSprite::Unk_28, GFxSprite::Unk_29, GFxSprite::Unk_2C, GFxSprite::Unk_2E, GFxSprite::Unk_33, GFxSprite::Unk_35, GFxSprite::Unk_37, GFxSprite::Unk_39, GFxSprite::Unk_3B, GFxSprite::Unk_3C, GFxSprite::Unk_3D, GFxSprite::Unk_3E, GFxSprite::Unk_40, GFxSprite::Unk_42, GFxSprite::Unk_43, GFxSprite::Unk_46, GFxSprite::Unk_47, GFxSprite::Unk_48, GFxSprite::Unk_49, GFxSprite::Unk_4A, GFxSprite::Unk_4B, GFxSprite::Unk_4C, GFxSprite::Unk_4D, GFxSprite::Unk_4E, GFxSprite::Unk_4F, GFxSprite::Unk_50, GFxSprite::Unk_51, GFxSprite::Unk_52, GFxSprite::Unk_53, GFxSprite::Unk_54, GFxSprite::Unk_57, GFxSprite::Unk_58, GFxSprite::Unk_59, GFxSprite::Unk_5A, GFxSprite::Unk_5B, GFxSprite::Unk_5C, GFxSprite::Unk_5D, GFxSprite::Unk_5E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASMovieClipObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown110: GUESS(low)
+// GFxSprite::Functiond5de10, GFxSprite::IsUsedAsMask, GFxSprite::SetMask, a_mask, state: GUESS(low)
+// SpriteState_d5ac40, LoadState_d5ac40, ClipData_d5ac40: GUESS(low) STANDIN
+// spriteDef, movieRoot, scaleBounds, displayList, unk148, frameData, unk158, environment, unk308, loadState, movieClip, drawing, maskLink, hitArea, unk338, clipData, unk348: GUESS(low)
+// GFxResource, MovieRoot_d66070, GRefCountNTSImpl, GPtr: from GFxResource_d07fb0.h, GFxSprite_d66070.h and GPtr_df3430.h, labelled there
+// GFxDisplayList, HeapBuffer, NodeReference, HandleReference, GASEnvironment: from GFxDisplayList_d3aec0.h, HeapBuffer_dcd060.h, ScriptCallbackd40430_d40430.h and GASObject.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "thirdparty/scaleform/GFxASCharacter.h"
+#include "thirdparty/scaleform/GFxDisplayList_d3aec0.h"
+#include "thirdparty/scaleform/GFxResource_d07fb0.h"
+#include "thirdparty/scaleform/GFxSprite_d66070.h"
+#include "thirdparty/scaleform/GPtr_df3430.h"
+#include "thirdparty/scaleform/HeapBuffer_dcd060.h"
+#include "thirdparty/scaleform/ScriptCallbackd40430_d40430.h"
 
 class GASMovieClipObject
 {
@@ -17,10 +27,38 @@ public:
     void SetEnvironment(GASEnvironment* a_env);  // 0xd1f430
 };
 
+struct LoadState_d5ac40;
+struct ClipData_d5ac40;
+
+// The state owned by a movie clip, following the scriptable character base.
+struct SpriteState_d5ac40
+{
+    ~SpriteState_d5ac40();
+
+    GPtr<GFxResource>        spriteDef;         // 110
+    MovieRoot_d66070*        movieRoot;         // 118
+    void*                    scaleBounds;       // 120
+    GFxDisplayList           displayList;       // 128
+    std::uint64_t            unk148;            // 148
+    HeapBuffer               frameData;         // 150
+    std::uint8_t             unk158[0x10];      // 158
+    GASEnvironment           environment;       // 168
+    std::uint64_t            unk308;            // 308
+    LoadState_d5ac40*        loadState;         // 310
+    NodeReference            movieClip;         // 318
+    GPtr<GRefCountNTSImpl>   drawing;           // 320
+    GFxSprite*               maskLink;          // 328
+    HandleReference          hitArea;           // 330
+    std::uint64_t            unk338;            // 338
+    ClipData_d5ac40*         clipData;          // 340
+    std::uint64_t            unk348;            // 348
+};
+static_assert(sizeof(SpriteState_d5ac40) == 0x240, "sprite state size");
+
 class GFxSprite : public GFxASCharacter
 {
 public:
-    virtual ~GFxSprite() ;  // 00
+    ~GFxSprite() override;  // 00, compared: 0xd5ac40
     virtual void Unk_02(void) ;  // 02
     virtual void GASObjectInterface_02(void) ;  // 02
     virtual void Unk_03(void) ;  // 03
@@ -70,7 +108,7 @@ public:
     virtual void Unk_3D(void) ;  // 3D
     virtual void Unk_3E(void) ;  // 3E
     virtual void Unk_40(void) ;  // 40
-    virtual GASMovieClipObject* GetMovieClip() ;  // 41
+    virtual bool IsUsedAsMask() const;  // 2D, external: 0xd360f0
     virtual void Unk_42(void) ;  // 42
     virtual void Unk_43(void) ;  // 43
     virtual void Unk_46(void) ;  // 46
@@ -98,6 +136,8 @@ public:
     virtual void Unk_5E(void);  // 5E
     bool Functiond5de10(GASMovieClipObject* a_object);  // compared: 0xd5de10
 
-    std::uint8_t unknown110[0x240];  // 110
+    void SetMask(GFxSprite* a_mask);  // external: 0xd66070
+
+    SpriteState_d5ac40 state;  // 110
 };
 static_assert(sizeof(GFxSprite) == 0x350, "GFxSprite size");

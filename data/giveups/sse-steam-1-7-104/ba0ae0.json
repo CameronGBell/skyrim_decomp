@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba0ae0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a blend by distance with a limit"
+      ],
+      "still_differs": "two numbers are kept in memory between the calls; about 38% of the instructions",
+      "suspected_cause": "a helper that returns through memory",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helpers for the length"
+      ],
+      "still_differs": "one step that has no effect is left out by the compiler",
+      "suspected_cause": "the square root method of the original",
+      "best_similarity": 78.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xafc530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form of the pose blending, with both compilers"
+      ],
+      "still_differs": "the start and the registers of the parameters; about 67% of the instructions",
+      "suspected_cause": "not found",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the set-up"
+      ],
+      "still_differs": "the pointers and the count are cleared in another order",
+      "suspected_cause": "the pose class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

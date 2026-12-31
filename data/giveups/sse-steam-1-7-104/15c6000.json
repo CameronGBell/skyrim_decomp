@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c6000",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the forms of the same function at 0x15c5da0"
+      ],
+      "still_differs": "a smaller stack frame, and when the string is set up; about 32% of the instructions",
+      "suspected_cause": "inline construction of the callbacks",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLookIKNote, BSAnimNote, NiObject, NiStream, NiBinaryStream: EXE_RTTI
+// BSLookIKNote, BSAnimNote, NiStream, NiBinaryStream: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSAnimNote::SaveBinary, BSLookIKNote::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteToStream, NiBinaryStream::position, NiBinaryStream::writer, Writer, sourceBytes, elementSizes, elementCount, value18, value1C, unk*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiObject.h"
 
 class NiBinaryStream
 {
@@ -45,15 +47,6 @@ inline void WriteToStream(NiBinaryStream* output, const T& value)
     std::uint32_t elementSize = sizeof(T);
     output->position += output->writer(output, &value, sizeof(T), &elementSize, 1);
 }
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    // 08
-    std::uint8_t unk08[0x8];
-};
 
 class BSAnimNote : public NiObject
 {

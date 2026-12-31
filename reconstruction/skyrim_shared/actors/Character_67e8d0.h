@@ -2,18 +2,15 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, BSHandleRefObject, BSTEventSink, TESObjectREFR, Character: STANDIN EXE_RTTI
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl2, BSFixedString, Character::currentProcess, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl2, Character::currentProcess, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::Function67e8d0, IAnimationGraphManagerHolder::AnimGraphUnk_NN, Character::unkCC, FixedStrings1544f0, FixedStrings1544f0::GetSingleton, FixedStrings1544f0::unk388, FixedStrings1544f0::unk390, AIProcess, AIProcess::Function6ffeb0, BGSEquipSlot, EquipSource38f910, EquipSource38f910::Function38f910, BGSDefaultObjectManager::GetLeftHandEquip, BGSDefaultObjectManager::GetRightHandEquip, unk00, unk08, unk40, unkD0: STANDIN GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "BSHandleRefObject_67e8d0.h"
+#include "../../bscore/BSFixedString.h"
 
 class IAnimationGraphManagerHolder
 {
@@ -69,28 +66,6 @@ class AIProcess
 {
 public:
     void Function6ffeb0(std::int32_t index, std::uint16_t value);
-};
-
-class TESForm
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[8];  // 08
-};
-
-class BSTEventSink
-{
-public:
-    virtual void Unk_00();  // 00
 };
 
 class TESObjectREFR :

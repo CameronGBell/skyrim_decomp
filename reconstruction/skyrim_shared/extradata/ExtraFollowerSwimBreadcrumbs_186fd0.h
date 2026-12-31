@@ -1,21 +1,13 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ExtraFollowerSwimBreadcrumbs, BSExtraData, NiPoint3, leaderState, leaderLocation, leaderNavMeshID, crumbs: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraFollowerSwimBreadcrumbs, BSExtraData, leaderState, leaderLocation, leaderNavMeshID, crumbs: CRASHLOGGER_PDB(59818@2026.10.24)
 // CrumbList, gZeroPoint, next, item, nextNode: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern const NiPoint3 gZeroPoint;
 

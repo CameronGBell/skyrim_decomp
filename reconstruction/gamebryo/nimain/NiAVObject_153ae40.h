@@ -1,46 +1,23 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; CrashLogger PDB names; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiNode, BSGeometry: EXE_RTTI
-// AsNode, AsGeometry, NiPoint3, operator+, operator=, NiTransform, NiBound, world, previousWorld, worldBound, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AsNode, AsGeometry, operator+, operator=, NiTransform, NiBound, world, previousWorld, worldBound, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAVObject::MoveTreeTranslations, Slot01..Slot02, Slot04..Slot06, gap08, gapF8, gap110, ChildAt, childList, childrenCapacity, childrenSize, kMovedFlag, px, py, pz, source, addend: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 (resemblance only; file not opened)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 (resemblance only; file not opened)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (resemblance only; file not opened)
+// NiAVObject::MoveTreeTranslations, Slot01..Slot02, Slot04..Slot06, gap08, gapF8, gap110, ChildAt, childList, childrenCapacity, childrenSize, kMovedFlag: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 (resembles the former NiPoint3::operator+; file not opened)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 (resembles the former NiPoint3::operator+; file not opened)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (resemblance only; file not opened); former NiPoint3 assignment
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_2dfa60.h"
 
 class NiNode;
 class BSGeometry;
-
-struct NiPoint3
-{
-    NiPoint3() = default;
-
-    NiPoint3(float px, float py, float pz) :
-        x(px), y(py), z(pz)
-    {}
-
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& addend) const
-    {
-        return NiPoint3(x + addend.x, y + addend.y, z + addend.z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct NiTransform
 {

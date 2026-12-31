@@ -1,13 +1,14 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiStream, NiRefObject, NiObject, NiCollisionObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiStream, NiObject, NiCollisionObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream::ReadLinkID, NiObject::LinkObject, NiCollisionObject::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::unk00, NiCollisionObject::sceneObject: GUESS(low)
+// NiCollisionObject::sceneObject: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/NiRefObject.h"
 
 class NiObject;
 
@@ -17,11 +18,6 @@ public:
     NiObject* ReadLinkID();
 };
 
-class NiRefObject
-{
-public:
-    std::uint8_t unk00[0x10];
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiObject : public NiRefObject

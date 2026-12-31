@@ -130,6 +130,31 @@ class SummaryTests(unittest.TestCase):
         quoted = comment(body='> ' + sticky(HEAD[:8], '- 0x1000: x'))
         self.assertFalse(summary(comments=[quoted])['issue_comments'][0]['intake_bot'])
 
+    def test_tooling_notice_keeps_function_checks_visible_as_history(self):
+        import pr_bot
+        body = sticky(HEAD[:8], pr_bot.TOOLING_COMMENT + f'\n<!-- pr-state head={HEAD} kind=tooling -->')
+        checks = [dict(name=name, conclusion='failure', completed_at=NEW) for name in ('scope', 'hash')]
+        row = summary(comments=[comment(body=body)], checks=checks)
+        self.assertFalse(row['needs_action'])
+        self.assertEqual([c['name'] for c in row['failing_checks']], ['scope', 'hash'])
+        self.assertFalse(feedback.parse_sticky(body)['what_needs_changing'])
+        checks.append(dict(name='check', conclusion='failure', completed_at=NEW))
+        row = summary(comments=[comment(body=body), comment()], checks=checks, threads=[thread()])
+        self.assertEqual(row['action_count'], 3)
+        self.assertEqual([c['needs_action'] for c in row['failing_checks']], [False, False, True])
+
+    def test_tooling_exemption_requires_current_maintainer_notice(self):
+        import pr_bot
+        current = sticky(HEAD[:8], pr_bot.TOOLING_COMMENT)
+        check = dict(name='scope', conclusion='failure', completed_at=NEW)
+        outsider = comment('other-bot', body=current, association='NONE')
+        outsider['user']['type'] = 'Bot'
+        for notice in [comment(body=sticky(OLD[:8], pr_bot.TOOLING_COMMENT)), outsider,
+                       comment(body=sticky(HEAD[:8], pr_bot.SCOPE_COMMENT))]:
+            self.assertTrue(summary(comments=[notice], checks=[check])['failing_checks'][0]['needs_action'])
+        extra = current + '\n\nPlease update the test.'
+        self.assertTrue(summary(comments=[comment(body=extra)])['needs_action'])
+
     def test_parse_sticky_fields(self):
         body = sticky(HEAD[:8], 'Not accepted yet:\n- 0x1000: the review did not approve it\n  - Note A.\n'
                                 '- 0x2000: did not byte-match', batch=True)
@@ -212,7 +237,7 @@ class GhTests(unittest.TestCase):
             value = None
         else:
             self.assertEqual(argv[1], 'api', 'feedback must be read-only')
-            self.assertEqual(kw['timeout'], 20)
+            self.assertIn(kw['timeout'], feedback.gh_reads.TIMEOUTS)
             path = argv[2]
             if path == 'user':
                 value = dict(login='contributor')
@@ -301,6 +326,59 @@ class GhTests(unittest.TestCase):
         code, data = self.invoke()
         self.assertEqual(code, contrib.NETWORK)
         self.assertIn('install GitHub CLI', data['error'])
+
+    def test_a_slow_answer_is_asked_for_again_with_a_longer_limit(self):
+        # #7327: one page of open pull requests took 25 seconds on a slow link.
+        answer, limits = self.ctx.runner, []
+
+        def slow(argv, **kw):
+            if argv[1:2] == ['api'] and '/pulls?state=open' in argv[2]:
+                limits.append(kw['timeout'])
+                if kw['timeout'] < 40:
+                    raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return answer(argv, **kw)
+        self.ctx.runner, self.prs = slow, []
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.OK, data)
+        self.assertEqual(limits, list(feedback.gh_reads.TIMEOUTS))
+
+    def test_a_timeout_is_not_reported_as_a_sign_in_failure(self):
+        answer = self.ctx.runner
+
+        def lost(argv, **kw):
+            if argv[1:2] == ['api']:
+                raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return answer(argv, **kw)
+        self.ctx.runner = lost
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.NETWORK)
+        self.assertIn('timed out', data['error'])
+
+    def hang(self):
+        limits = []
+
+        def lost(argv, **kw):
+            if argv[0] != 'git':
+                limits.append(kw['timeout'])
+                raise subprocess.TimeoutExpired(argv, kw['timeout'])
+            return self.run_gh(argv, **kw)
+        self.ctx.runner = lost
+        return limits
+
+    def test_a_sign_in_check_that_times_out_says_so(self):
+        self.hang()
+        code, data = self.invoke()
+        self.assertEqual(code, contrib.NETWORK)
+        self.assertIn('timed out', data['error'])
+        self.assertNotIn('gh auth', data['error'])
+        self.assertTrue(data['next'].startswith('retry later'), data['next'])
+
+    def test_the_hint_tries_once_and_leaves_gh_on(self):
+        limits = self.hang()
+        contrib.feedback_hint(self.ctx)
+        self.assertEqual(limits, list(feedback.gh_reads.TIMEOUTS[:1]))
+        self.assertIsNone(self.ctx.github()._gh)
+        self.assertEqual(self.ctx.github().limits, feedback.gh_reads.TIMEOUTS)
 
     def test_explicit_offline_does_not_call_gh(self):
         self.ctx.env['SR_CONTRIB_OFFLINE'] = '1'

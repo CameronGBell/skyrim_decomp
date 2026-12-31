@@ -1,14 +1,15 @@
 // Source exposure: mixed (community declarations; local target observations).
 // Code origin: original reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declaration using the base declaration kit.
-// NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiNode.h
+// NiNode::DetachChildAt1, NiNode::DetachChildAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceCountStorage, ReferenceCountStorage members, NiPointer::pointer: GUESS(low) STANDIN; reference-count prefix observed in the target.
 #pragma once
 #include <cstddef>
 #include <intrin.h>
 #include "declarations/NiAVObject.h"
+#include "../../declarations/NiNode.h"
 
 struct ReferenceCountStorage
 {
@@ -36,15 +37,4 @@ public:
         }
     }
     T* pointer;
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject* child, bool firstAvailable = false);
-    virtual void InsertChildAt(std::uint32_t index, NiAVObject* child);
-    virtual void DetachChild1(NiAVObject* child, NiPointer<NiAVObject>& detached);
-    virtual void DetachChild2(NiAVObject* child);
-    virtual void DetachChildAt1(std::uint32_t index, NiPointer<NiAVObject>& detached);
-    virtual void DetachChildAt2(std::uint32_t index);
 };

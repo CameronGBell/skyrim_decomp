@@ -5,8 +5,9 @@
 // lock, unk38, unk3C, unk40, unk48, unk50, unk54, unk58, unk5C, unk60, unk90, unk98: GUESS(low)
 // FlightPtr40, FlightPtr48, object: STANDIN GUESS(low); owning pointers, which the unwinding releases
 // ArrayPair15741d0, ArrayPair15741d0::unk00, ArrayPair15741d0::unk18: STANDIN GUESS(low); two arrays in a row
-// MovementAgent, movementState, IMovementState, refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, only the constructor and the destructor slot are declared
-// IMovementPathManagerAgent, BSIntrusiveRefCounted: EXE_RTTI STANDIN; MovementPathManagerAgentLoadedAreaMonitor_12273f0.h also declares them, with a placeholder first slot and without the out-of-line MovementAgent constructor
+// MovementAgent, movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, only the constructor and the destructor slot are declared
+// IMovementPathManagerAgent: EXE_RTTI STANDIN; MovementPathManagerAgentLoadedAreaMonitor_12273f0.h also declares them, with a placeholder first slot and without the out-of-line MovementAgent constructor
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // refCounted: GUESS(low)
 // BSTArray, BSReadWriteLock: from the included headers, labelled there
 #pragma once
@@ -16,13 +17,9 @@
 
 #include "bscore/BSReadWriteLock.h"
 #include "bscore/BSTArray.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 class IMovementState;
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
-};
 
 class MovementAgent
 {

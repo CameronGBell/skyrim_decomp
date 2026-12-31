@@ -18,6 +18,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the neighboring constructor layout and grouped deactivation fields before and after position and orientation resets."
+      ],
+      "still_differs": "The first position reset still precedes the counters and orientation reset.",
+      "suspected_cause": "The compiler may schedule independent stores differently after the damping conversions.",
+      "best_similarity": 96.57,
+      "similarity_basis": "197 of 204 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 330 orders of the member stores and three forms of the rotation"
+      ],
+      "still_differs": "the store of type and counters comes before the first damping conversion, not after the second; about 2% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

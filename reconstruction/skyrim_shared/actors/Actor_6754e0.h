@@ -1,17 +1,21 @@
 // Source exposure: mixed
 // Origin: original reconstruction from independently decoded target and anonymous sibling.
-// Declarations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); adapted from include/RE/A/Actor.h, ActorState.h, ActorValueOwner.h, RE/T/TESObjectREFR.h, TESForm.h, RE/E/ExtraDataList.h, RE/M/MagicTarget.h, RE/B/BSHandleRefObject.h, BSAtomic.h, BSTEvent.h, RE/A/AIProcess.h, ActorPackage.h, RE/P/ProcessLists.h and RE/I/IAnimationGraphManagerHolder.h.
+// Declarations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); adapted from include/RE/A/Actor.h, ActorState.h, ActorValueOwner.h, RE/T/TESObjectREFR.h, TESForm.h, RE/E/ExtraDataList.h, RE/M/MagicTarget.h, RE/B/BSHandleRefObject.h, BSAtomic.h, BSTEvent.h, RE/A/AIProcess.h, ActorPackage.h and RE/P/ProcessLists.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // names: GUESS(low); helper and globals inferred from target; unknown AIProcess fields follow community declarations.
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
+
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 class TESFileArray; class TESBoundObject; class TESObjectCELL; class LOADED_REF_DATA; class BSExtraData; class SpellDispelData; class AIProcess;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent { public: TESFileArray* sourceFiles; unsigned formFlags, formID; unsigned short inGameFormFlags; unsigned char formType; unsigned char pad1B; unsigned pad1C; };
 class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount; };
 class BSHandleRefObject : public NiRefObject {};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-struct NiPoint3 { float x,y,z; }; struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle, location; };
+struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle, location; };
 class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; void* presence; };
 struct BSReadWriteLock { unsigned writerThread, lock; }; struct ExtraDataList { BaseExtraList extraData; BSReadWriteLock rwlock; };
 class BSAnimationGraphEvent; class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder { public: OBJ_REFR data; TESObjectCELL* parentCell; LOADED_REF_DATA* loadedData; ExtraDataList extraList; unsigned long long unknownRuntime; unsigned short refScale; signed char modelState; bool preDestroyed; };

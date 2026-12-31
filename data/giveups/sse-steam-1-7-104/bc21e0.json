@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbc21e0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the search as a member of the channel array that main has"
+      ],
+      "still_differs": "the function itself agrees; it was not sent because of its source",
+      "suspected_cause": "the shared header declares the search noexcept, which its accepted caller 0xbc0680 needs; the exception data of the function itself does not allow it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1c2e00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "other assignments of the smart pointer",
+        "other forms of the lookup",
+        "the stream in a local"
+      ],
+      "still_differs": "who owns the stream while the archive is removed",
+      "suspected_cause": "not known",
+      "best_similarity": 38.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

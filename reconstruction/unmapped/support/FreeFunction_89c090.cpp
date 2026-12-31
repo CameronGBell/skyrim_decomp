@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x89c090 Function89c090
+// CI hash: 0x89c090 ?Function89c090@@YAXPEBUTable89c090@@PEAUDestWrapper89c090@@@Z
 // Adapted bodies: none
 #include "FreeFunction_89c090.h"
 

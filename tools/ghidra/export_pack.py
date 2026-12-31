@@ -294,28 +294,38 @@ def next_boundary(img, end):
     return img.pdata_begins[i] if i < len(img.pdata_begins) else end + 0x10000
 
 
-def switch_tables(img, rva, code_end, referenced):
+def switch_tables(img, rva, code_end, referenced, following=False):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
     the next 4-byte boundary after int3 or nop alignment. A byte index table follows it when the function
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
-    length is not encoded anywhere, so it runs to int3 padding or the next .pdata entry.
+    length is not encoded anywhere, so it runs to int3 padding, a referenced aligned address or the next
+    .pdata entry. A function with several switches has the next dword table behind that, at an aligned
+    address it references (#5326); `following` takes those too, for a caller that needs the size and not
+    one contiguous table. Returns (end, number of dword entries).
     """
     limit = next_boundary(img, code_end)
-    start = (code_end + 3) & ~3
-    if start + 8 > limit or not is_table_alignment(img.read(code_end, start - code_end)):
-        return code_end, 0
-    pos, entries = start, 0
-    while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
-        pos += 4
-        entries += 1
-    if entries < 2:
-        return code_end, 0
-    if pos in referenced:
-        while pos < limit and img.read(pos, 1)[0] < entries:
-            pos += 1
-    return pos, entries
+    end, total = code_end, 0
+    while True:
+        start = (end + 3) & ~3
+        if start + 8 > limit or total and start not in referenced or not is_table_alignment(img.read(end, start - end)):
+            return end, total
+        pos, entries = start, 0
+        while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
+            pos += 4
+            entries += 1
+        if entries < 2:
+            return end, total
+        total += entries
+        if pos in referenced:
+            first = pos
+            while (pos < limit and img.read(pos, 1)[0] < entries
+                    and not (pos > first and not pos & 3 and pos in referenced)):
+                pos += 1
+        end = pos
+        if not following:
+            return end, total
 
 
 def tables_in_range(img, rva, end, referenced):
@@ -912,7 +922,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
     data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
-    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs},
+                                      following=True)
     if not tables:
         tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva
@@ -975,7 +986,11 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
         t = r['target']
         if inside(t):
             continue
-        if r['target_entry'] == rva and r['ref_type'] not in ('DATA', 'READ', 'WRITE', 'READ_WRITE'):
+        # A function with .pdata has all its code covered by it. A jump to a chunk that the analysis
+        # merged into the body and that has no entry is a tail call to a separate leaf (#6437).
+        tail = bool(entry) and r['mnemonic'] == 'JMP' and any(t == a for a, _ in ranges) \
+            and not img.pdata_intersecting(t, t + 1)
+        if r['target_entry'] == rva and r['ref_type'] not in ('DATA', 'READ', 'WRITE', 'READ_WRITE') and not tail:
             # A branch into this function's own code past the primary .pdata range: no relocation,
             # and the range problem itself is already reported (multiple-pdata, split-body).
             continue
@@ -1009,7 +1024,7 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
         elif execsec and r['target_entry'] == -1 and t not in img.pdata_at:
             ref['resolution'] = 'code-no-function'
             cautions.append('code address 0x%x lies in no analysed function (unwind-less leaf or lambda?)' % t)
-        elif execsec and r['target_entry'] != t and t not in img.pdata_at:
+        elif execsec and r['target_entry'] != t and t not in img.pdata_at and not tail:
             ref['resolution'] = 'mid-function'
             reasons.append('unresolvable-reference')
         elif sec.name == '.rdata' and constant_symbol(img, t, r['mnemonic']):
@@ -1826,8 +1841,18 @@ def shared_unit_functions(root=None, *, functions=None, units=None, symbol_maps=
     return out
 
 
-def regression_symbols(shared, build_id, root=None, *, symbol_maps=None):
-    """Keep each regression's reference namespace and explicit alias declarations."""
+CONSTANT_PREFIXES = ('__real@', '__xmm@')
+
+
+def regression_symbols(shared, build_id, root=None, *, symbol_maps=None, constants=None):
+    """Keep each regression's reference namespace and explicit alias declarations.
+
+    A constant's name is made from its value, so the image can hold it at several addresses (a named
+    global, a table element, the compiler's own literal). `constants` holds {name: addresses} as the
+    packs of the task give them; the maps' addresses are added to it, and a name with two or more stays
+    out of the result, so that bind places it by position.
+    """
+    constants = {} if constants is None else constants
     root = Path(root or REPO)
     paths = []
     for fn in shared:
@@ -1839,28 +1864,31 @@ def regression_symbols(shared, build_id, root=None, *, symbol_maps=None):
         path = path or f'reports/{build_id}/symbol-map.json'
         if path not in paths:
             paths.append(path)
-    symbols, folds, provenance, ambiguous_vftables = {}, [], [], set()
+    symbols, folds, provenance, ambiguous = {}, [], [], set()
     for path in paths:
         payload = json.loads(record_store.read_text(root / path))
         for name, entry in payload['symbols'].items():
             previous = symbols.get(name)
-            if previous is not None and {k: v for k, v in previous.items() if k != 'size'} != {
+            if name.startswith(CONSTANT_PREFIXES):
+                constants.setdefault(name, set()).add(entry['rva'])
+            elif previous is not None and {k: v for k, v in previous.items() if k != 'size'} != {
                     k: v for k, v in entry.items() if k != 'size'}:
                 if not name.startswith('??_7'):
                     raise ValueError(f'regression symbol {name} has conflicting bindings')
                 # A vftable can have multiple image copies. Resolve its address from each function's references.
-                ambiguous_vftables.add(name)
+                ambiguous.add(name)
             if previous is None or previous.get('size') is None:
                 symbols[name] = entry
             provenance.append({'name': name, 'from': path})
         for group in payload.get('folds', []):
             if not any(set(group) == set(known) for known in folds):
                 folds.append(group)
-    for name in ambiguous_vftables:
-        symbols.pop(name)
-    folds = [[name for name in group if name not in ambiguous_vftables] for group in folds]
+    ambiguous.update(name for name, addresses in constants.items() if len(addresses) > 1)
+    for name in ambiguous:
+        symbols.pop(name, None)
+    folds = [[name for name in group if name not in ambiguous] for group in folds]
     return symbols, [group for group in folds if len(group) > 1], [
-        entry for entry in provenance if entry['name'] not in ambiguous_vftables]
+        entry for entry in provenance if entry['name'] not in ambiguous]
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
@@ -1900,7 +1928,7 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
     if (tdir / 'task.json').is_file():
         # Re-exporting must not discard symbols a Drafter already bound.
         old = {f['rva']: f.get('symbol') for f in json.loads((tdir / 'task.json').read_text())['functions']}
-    functions, symbols, provenance = [], {}, []
+    functions, symbols, provenance, constants = [], {}, [], {}
     for p in packs:
         ident = p['identity']
         functions.append({
@@ -1910,10 +1938,16 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
             'name_origin': ident['name_origin'], 'verdict': p['verdict'],
             'pack': f'.local/packs/{p["build_id"]}/{p["rva_hex"]}'})
         for r in p['references']:
+            if r['symbol'] and r['symbol'].startswith(CONSTANT_PREFIXES):
+                constants.setdefault(r['symbol'], set()).add(r['target_rva'])
             if r['symbol'] and r['symbol'] not in symbols:
                 symbols[r['symbol']] = {'rva': r['target_rva'], 'size': None}
                 provenance.append({'name': r['symbol'], 'rva': hex(r['target_rva']), 'from': r['resolution']})
-    regression, folds, origins = regression_symbols(shared, target['build_id'], symbol_maps=symbol_maps)
+    regression, folds, origins = regression_symbols(shared, target['build_id'], symbol_maps=symbol_maps,
+                                                    constants=constants)
+    ambiguous = {name for name, addresses in constants.items() if len(addresses) > 1}
+    symbols = {name: entry for name, entry in symbols.items() if name not in ambiguous}
+    provenance = [entry for entry in provenance if entry['name'] not in ambiguous]
     # A unit's accepted records can use private reference names frozen in immutable unit maps.
     # A global map alone loses those names and their explicitly declared aliases.
     symbols.update(regression)
@@ -1947,6 +1981,9 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
     smap_path = tdir / 'symbols.json'
     if smap_path.is_file():
         smap = json.loads(smap_path.read_text())
+        # An earlier export may have left one address of an ambiguous constant; bind places it again.
+        for name in ambiguous:
+            smap['symbols'].pop(name, None)
         for k, v in symbols.items():
             smap['symbols'].setdefault(k, v)
         for group in folds:

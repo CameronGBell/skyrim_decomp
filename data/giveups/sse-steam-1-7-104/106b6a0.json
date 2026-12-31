@@ -35,6 +35,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct conversion, list initialization and returning the name from a helper tied. Passing the name by value through a helper made a copy.",
+        "A conditional lookup lengthened the cleanup path. One bounded search exhausted its pool without a gain."
+      ],
+      "still_differs": "As at 0x106b620 the candidate uses 119 bytes instead of 116. The lookup takes the address of the temporary again.",
+      "suspected_cause": "The two component tests share the same lifetime issue at the name lookup.",
+      "best_similarity": 93.97,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/106b6a0.cpp"
+      }
     }
   ]
 }

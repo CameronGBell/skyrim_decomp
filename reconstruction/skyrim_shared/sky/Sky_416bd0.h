@@ -1,12 +1,14 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky, Sky::currentClimate, TES, TES::interiorCell, TESObjectCELL, TESClimate, TESClimate::weatherList, TESWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sky, Sky::currentClimate, TES::interiorCell, TESObjectCELL, TESClimate, TESClimate::weatherList, TESWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TES: GUESS(low); through bsmain/TES.h
 // Sky::Function416bd0, WeatherSource, ClimateWeatherList, SkyHelper21a36f0, Function2bf310, Function24f7c0, Function30a500, g_tes32303b8, g_skyHelper21a36f0, weatherSource, kind, source, cell, unknown00, unknown08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsmain/TES.h"
 
 class TESWeather;
 
@@ -24,12 +26,6 @@ public:
     WeatherSource* Function2bf310();
 };
 
-class TES
-{
-public:
-    std::uint8_t   unknown00[0xC0];
-    TESObjectCELL* interiorCell;
-};
 static_assert(offsetof(TES, interiorCell) == 0xC0, "the interior cell sits at 0xC0");
 
 struct SkyHelper21a36f0

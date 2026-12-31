@@ -2,19 +2,29 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // KeyObj_ecd590, CacheObj_ecd590, sub08, QueryObj_ecd590, QueryItem, MakeKey_ecd590, TryLookup_ecd590, StoreEntry_ecd590, Functionecd590: GUESS(low)
+// value, tag, Lookup_ecd590, slots, indices, count, current: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 struct KeyObj_ecd590 {
-    std::uint8_t unk00[0x10];
+    std::uint64_t value;
+    std::uint32_t tag;
 };
 static_assert(sizeof(KeyObj_ecd590) == 0x10, "KeyObj_ecd590 size");
 
+struct Lookup_ecd590 {
+    void* slots[16];
+    std::uint32_t indices[8];
+    std::uint32_t count;
+    void* current;
+    std::uint64_t unkB0;
+};
+
 struct CacheObj_ecd590 {
     std::uint64_t unk00;
-    std::uint8_t sub08[0xB8];
+    Lookup_ecd590 sub08;
 
     CacheObj_ecd590();
     ~CacheObj_ecd590();
@@ -30,7 +40,7 @@ struct QueryObj_ecd590 {
 };
 
 void MakeKey_ecd590(KeyObj_ecd590* outKey, void* input);
-bool TryLookup_ecd590(void* cacheSub, const KeyObj_ecd590* key, void* outBuf);
+bool TryLookup_ecd590(Lookup_ecd590* cacheSub, const KeyObj_ecd590* key, void* outBuf);
 void StoreEntry_ecd590(CacheObj_ecd590* cache, const KeyObj_ecd590* key, void* outBuf);
 
 std::uint32_t Functionecd590(void* unused0, void* input, QueryObj_ecd590* queryObj, void* outBuf);

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd3e10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two exits, each with its own result"
+      ],
+      "still_differs": "the whole function agrees only when a success flag is set before the path is prepared and returned at one exit; the flag repeats the outcome of the test of the state",
+      "suspected_cause": "not known",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,16 +1,16 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (pinned image, community names, CrashLogger names and sibling symbol map via TESForm_262b20.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
-// TESObjectARMA, TESObjectARMA::Function27cf80, TESObjectARMA::~TESObjectARMA, TESObjectARMA::InitializeData, TESObjectARMA::ClearData, TESObjectARMA::Load, TESObjectARMA::InitItemImpl, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Base form: shared header skyrim_shared/forms/TESForm_262b20.h for TESForm.
+// TESObjectARMA, TESObjectARMA::~TESObjectARMA, TESObjectARMA::InitializeData, TESObjectARMA::ClearData, TESObjectARMA::Load, TESObjectARMA::InitItemImpl, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESWaterForm, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown20: GUESS(low)
-// TESRaceForm: GUESS(low)
+// TESObjectARMA::Function27cf80, Model27cf80, models, name, unk00, unk10, unkC0: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 
 // TESObjectARMA view local to this unit.
 class TESWaterForm;
@@ -40,6 +40,15 @@ public:
 };
 static_assert(sizeof(TESObject) == 0x20, "TESObject size");
 
+// The selected model has a name at offset 08 and a stride of 38.
+struct Model27cf80
+{
+    std::uint64_t unk00;
+    void* name;
+    std::uint8_t unk10[0x28];
+};
+static_assert(sizeof(Model27cf80) == 0x38, "model stride");
+
 class TESObjectARMA : public TESObject
 {
 public:
@@ -48,10 +57,10 @@ public:
     virtual void ClearData() ;  // 05
     virtual bool Load(TESFile* a_mod) ;  // 06
     virtual void InitItemImpl() ;  // 13
-    void* Function27cf80(TESObjectREFR* a_ref);  // compared: 0x27cf80
+    static void* Function27cf80(TESForm* a_candidate, TESObjectREFR* a_ref);  // compared: 0x27cf80
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown20[0x158];  // 20
+    std::uint8_t unknown20[0x30];
+    Model27cf80 models[2];  // 50
+    std::uint8_t unkC0[0xB8];
 };
 static_assert(sizeof(TESObjectARMA) == 0x178, "TESObjectARMA size");

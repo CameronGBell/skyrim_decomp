@@ -1,29 +1,17 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// CombatController, CombatController::CheckCombatArea, Actor, Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, CombatAreaBase, CheckLocation, pos, combatArea, unknown00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CombatController, CombatController::CheckCombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatAreaBase, CheckLocation, combatArea, unknown00: GUESS(low)
+// Actor: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// TESObjectREFR::data, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-class Actor
-{
-public:
-    float GetBoundRadius() const;
-
-    std::uint8_t unknown00[0x54];
-    NiPoint3 pos;  // 54
-};
-static_assert(offsetof(Actor, pos) == 0x54, "pos offset");
 
 class CombatAreaBase
 {

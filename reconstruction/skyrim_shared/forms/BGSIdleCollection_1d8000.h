@@ -2,10 +2,11 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401400c0.cpp:1
-// BGSIdleCollection::RemoveIdleAtIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSIdleCollection::InitComponent, BGSIdleCollection::RemoveIdleAtIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSIdleCollection, idleFlags, idleCount, idles, timerCheckForIdle, TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kIdleListContext, unk00, a_index, a_size, a_memory: GUESS(low) STANDIN
+// kIdleListContext, unk00, a_owner, a_index, a_size, a_memory: GUESS(low) STANDIN
 // AutoMemContext, MemoryManager: declared in the included headers
+// BGSIdleCollection::InsertIdleAtIndex: GUESS(low); after RemoveIdleAtIndex
 #pragma once
 
 #include <cstddef>
@@ -14,6 +15,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/MemoryManager.h"
 
+class TESForm;
 class TESIdleForm;
 
 // The game's global array new and delete.
@@ -30,8 +32,12 @@ inline void operator delete[](void* a_memory) noexcept
 class BGSIdleCollection
 {
 public:
+    // Turns the form IDs of the data file into idles.
+    void InitComponent(TESForm* a_owner);  // compared: 0x1d7900
     // Takes one idle out of the list; a list that becomes empty is given back.
     void RemoveIdleAtIndex(std::uint32_t a_index);
+    // Puts an idle into the list at a place, or at its end when the place is behind it.
+    void InsertIdleAtIndex(TESIdleForm* a_idle, std::uint32_t a_index);  // compared: 0x1d7e60
 
     std::uint64_t unk00;              // 00
     std::uint8_t  idleFlags;          // 08

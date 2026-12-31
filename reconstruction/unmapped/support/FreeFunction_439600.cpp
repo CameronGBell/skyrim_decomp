@@ -1,14 +1,15 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations and the other sources of the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0x439600 Function439600
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x439600 SetBaseRotation
 // Adapted bodies: none
 #include "FreeFunction_439600.h"
 
-// Copies *a_data to +0x128, sets bit 3 in flags160, and mirrors the copy to +0x48.
-void Function439600(Owner_439600* a_owner, const Data_439600* a_data)
+// Keeps a rotation as the base rotation of the face and turns the node to it.
+void SetBaseRotation(BSFaceGenNiNode& a_owner, const NiMatrix3& a_rotation)
 {
-    a_owner->data128 = *a_data;
-    a_owner->flags160 |= 8u;
-    a_owner->data48 = a_owner->data128;
+    a_owner.baseRotation = a_rotation;
+    a_owner.flags |= kBaseRotationSet;
+    a_owner.local.rotate = a_owner.baseRotation;
 }

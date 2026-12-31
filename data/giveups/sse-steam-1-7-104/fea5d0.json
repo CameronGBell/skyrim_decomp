@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfea5d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "triage only: the skin-partition twin of 0xfea340"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "same allocation inline wall as 0xfea340, three times; needs NiSkinInstance and NiSkinPartition members on BSGeometry.h",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

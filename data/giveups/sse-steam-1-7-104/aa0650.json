@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaa0650",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one form with both compilers: a pose update over a hierarchy with quaternions"
+      ],
+      "still_differs": "nearly everything after the start; about 80% of the instructions",
+      "suspected_cause": "the helper that joins two transforms is another one",
+      "best_similarity": 20.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

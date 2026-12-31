@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x130d620",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a draft compared in a local checker"
+      ],
+      "still_differs": "about 39% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "accessors, locals, an atomic flag, helpers"
+      ],
+      "still_differs": "the flag is loaded into another register; 382 against 385 bytes, 3 instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 87.53,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

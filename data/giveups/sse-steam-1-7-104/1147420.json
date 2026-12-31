@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1147420",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "three forms of the static in a search around a face"
+      ],
+      "still_differs": "the target has a function-local static that is set up at run time; about 46% of the instructions",
+      "suspected_cause": "why that static is not a constant",
+      "best_similarity": 54.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatObject, NiPointer, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// CombatObject, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatTargetLocationSearchResult, Function85a9d0, unk00, unk10, unk18, sub_855090: GUESS(low); the base subobject at 0x00 and the two held pointers at 0x10 and 0x18 follow CombatTargetLocationSearchResult_85a990.h.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPointer.h"
 
 class CombatObject
 {
@@ -30,28 +32,6 @@ public:
 
     volatile long refCount;  // 08
     std::uint32_t pad0C;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        if (_ptr != a_rhs) {
-            T* old = _ptr;
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            _ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr{ nullptr };
 };
 
 class CombatTargetLocationSearchResult

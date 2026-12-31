@@ -2,17 +2,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// CI hash: 0xcd26f0 ?Functioncd26f0@@YAXPEAUObjcd26f0@@@Z
 // 0xcd26f0 Functioncd26f0
 // Adapted bodies: none
 #include "FreeFunction_cd26f0.h"
 
-#include <intrin.h>
-
-// Restores the vtable, decrements g_countcd26f0 atomically, and continues in Functionfc79a0.
-void Functioncd26f0(Objcd26f0* a_obj)
+// Decrement the live count before base cleanup.
+void Functioncd26f0(Objcd26f0* a_object)
 {
-    a_obj->vtable00 = g_vtablecd26f0;
-    // Atomically decrement the active instance counter.
-    _InterlockedDecrement(&g_countcd26f0);
-    Functionfc79a0(a_obj);
+    a_object->~Objcd26f0();
 }

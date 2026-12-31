@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9cd41f654c0b0c42ad69c22d4c74d98936f8d272b7cf083289e10dca3fb72b04.json",
+  "versions": [
+    {
+      "sha256": "9cd41f654c0b0c42ad69c22d4c74d98936f8d272b7cf083289e10dca3fb72b04",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?SocketError13e3200@@YA_KH@Z",
+        "?g_logChannel_13e3000@@3IA",
+        "?IsLogFiltered_13e3000@@YA_NIH@Z",
+        "?IsConsoleLogOn_13e3000@@YA_NXZ",
+        "?ConsoleLogLevel_13e3000@@YAHI@Z",
+        "?g_unhandledErrorText_13e3200@@3QBDB",
+        "?WriteConsoleLog_13e3000@@YAXHPEBDZZ",
+        "?IsSinkLogOn_13e3000@@YA_NHI@Z",
+        "?WriteSinkLog_13e3000@@YAXHPEBDZZ",
+        "?g_connectionLostText_13e3200@@3QBDB",
+        "?g_internalServiceText_13e3200@@3QBDB",
+        "?g_notInitialisedText_13e3200@@3QBDB",
+        "?g_unexpectedErrorText_13e3200@@3QBDB"
+      ]
+    }
+  ]
+}

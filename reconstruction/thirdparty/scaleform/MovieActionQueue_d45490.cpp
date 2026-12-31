@@ -1,14 +1,16 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; locations in the Fallout 4 sibling named in the included GString_cff530.h, not opened while drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // 0xd45490 MovieActionQueue::Clear
 // 0xd46b60 GFxMovieRoot::RunActions
 // 0xd4aca0 MovieActionQueue::AddAction
+// 0xd53280 GFxMovieRoot::SetViewport
 // 0xd55490 MovieActionQueue::Iterator::GetNext
 // CI hash: 0xd45490 ?Clear@MovieActionQueue@@QEAAXXZ
 // CI hash: 0xd46b60 ?RunActions@GFxMovieRoot@@QEAAXXZ
 // CI hash: 0xd4aca0 ?AddAction@MovieActionQueue@@QEAAPEAUQueuedAction@@H@Z
 // CI hash: 0xd55490 ?GetNext@Iterator@MovieActionQueue@@QEAAPEAUQueuedAction@@XZ
+// CI hash: 0xd53280 ?SetViewport@GFxMovieRoot@@QEAAXAEBUGViewport@@@Z
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "MovieActionQueue_d45490.h"
@@ -109,6 +111,37 @@ void GFxMovieRoot::RunActions()
                 break;
             default:
                 break;
+            }
+        }
+    }
+}
+
+// Takes over a new viewport. The Stage object hears of it when the visible part changes, or when the scale mode lets scripts see the new size.
+void GFxMovieRoot::SetViewport(const GViewport& a_viewport)
+{
+    // What the movie shows until the new viewport is stored below.
+    const GViewport&   current = viewport;
+    const std::int32_t oldLeft = current.left;
+    const std::int32_t oldTop = current.top;
+    const std::int32_t oldWidth = current.width;
+    const std::int32_t oldHeight = current.height;
+    const float        oldScale = current.scale;
+    const float        oldAspectRatio = current.aspectRatio;
+
+    dirtyFlags |= kViewportChanged;
+    viewport = a_viewport;
+
+    const GRectF oldRect(visibleRect);
+    UpdateViewport_d54c00();
+
+    if (oldRect.left != visibleRect.left || oldRect.right != visibleRect.right || oldRect.top != visibleRect.top || oldRect.bottom != visibleRect.bottom ||
+        (scaleMode == kNoScale && (oldWidth != viewport.width || oldHeight != viewport.height || oldLeft != viewport.left || oldTop != viewport.top ||
+                                      oldScale != viewport.scale || oldAspectRatio != viewport.aspectRatio)) ||
+        (scaleMode != kExactFit && (oldWidth != viewport.width || oldHeight != viewport.height || oldAspectRatio != viewport.aspectRatio))) {
+        if (GetLevelMovie(0)) {
+            QueuedAction* const action = actionQueue.AddAction(4);
+            if (action) {
+                action->SetNativeCall(GetLevelMovie(0), NotifyStageResize_db1060);
             }
         }
     }

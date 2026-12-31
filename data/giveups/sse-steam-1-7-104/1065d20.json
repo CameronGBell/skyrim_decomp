@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1065d20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one form of the change of a capsule's radius, with three settings"
+      ],
+      "still_differs": "large parts of the structure; about 82% of the instructions",
+      "suspected_cause": "probably other branches",
+      "best_similarity": 18.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

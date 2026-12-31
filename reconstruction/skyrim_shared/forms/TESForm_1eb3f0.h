@@ -1,22 +1,15 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, BaseFormComponent, TESModel, TESObjectREFR, TESNPC: EXE_RTTI
-// BaseFormComponent::~BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESModel::GetModel, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESModel, TESObjectREFR, TESNPC: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// TESModel::GetModel, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetMeshNameWithoutPrefix: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name carries an address suffix, left out here
-// TESForm::unk08, TESForm::unk1B, TESForm::unk1C, TESForm::kNPCFormType, TESNPC::Function3be2a0, FindReferenceModel1df810, kEmptyMeshName1b58020, rhs, queried: GUESS(low)
+// TESForm::unk08, TESForm::unk1B, TESForm::unk1C, TESForm::kNPCFormType, TESNPC::Function3be2a0, FindReferenceModel1df810, kEmptyMeshName1b58020, queried: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void CopyComponent(BaseFormComponent* rhs);
-};
+#include "../../declarations/BaseFormComponent.h"
 
 class TESModel : public BaseFormComponent
 {

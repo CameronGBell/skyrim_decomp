@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // IOManager, Functionfc70d0, ShouldInvokeCallback, callback: GUESS(low)
+// Functionfc6be0, a_option, unkE8, unkEC: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +13,7 @@ public:
 
     bool ShouldInvokeCallback();
     void Functionfc70d0();
+    void Functionfc6be0(std::uint32_t a_option);  // callee at 0xfc6be0
 
     std::uint64_t unk00;
     std::uint64_t unk08;
@@ -42,7 +44,8 @@ public:
     std::uint64_t unkD0;
     std::uint64_t unkD8;
     std::uint64_t unkE0;
-    std::uint64_t unkE8;
+    std::uint32_t unkE8;
+    std::uint32_t unkEC;
     std::uint64_t unkF0;
     std::uint64_t unkF8;
     std::uint64_t unk100;

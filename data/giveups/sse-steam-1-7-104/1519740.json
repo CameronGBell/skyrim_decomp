@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1519740",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "wtseq-style early return",
+        "bool local for the RTTI match",
+        "ternary select on the RTTI match",
+        "dynamic_cast",
+        "other-side-first comparisons"
+      ],
+      "still_differs": "the RTTI match local and the selected pointer take different registers than the target, branch polarity differs, and the float tests carry a NaN branch the target does not have",
+      "suspected_cause": "the exact source phrasing of the RTTI match and float compare is not yet found",
+      "best_similarity": 36.17,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

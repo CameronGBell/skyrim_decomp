@@ -26,18 +26,27 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e498cdc5c75ffd6b4de42c80f81c464288514c994c85f1c3a085abb9f8b54b04",
+        "object_sha256": "5cf4412c7adc06220a8e5549f9f8f0149d48e849c76c5980571f1b46d7e60ea8",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.cpp",
           "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "90f7f1dd46bdbbdfdbba84fe2cdda1f5eb70138e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "11a44ad9af92febae76afa5f85b443543c52937e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52948582415,
     "rva": "0x448430",
     "schema": 2,
-    "source_sha256": "35681fdd19f28acc0bda1c3475201e8eeb6fa2ff4a07cdbdeb5be52d56c1f9f0",
+    "source_sha256": "ff89f1cbab09bb761bc5997ae022809a19ff7ce142f1a056283721f23789aeee",
     "status": "pass",
     "symbols": [
       "?Function448430@BGSAIWorldLocationRefRadius@@QEBAPEAVTESWorldSpace@@XZ"
@@ -100,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "5bffd7ee731a6d0c41ae2348f876b94684acfcc69ae65867b0041552ef88d05b",
           "code_sections": 3,
-          "object_sha256": "e498cdc5c75ffd6b4de42c80f81c464288514c994c85f1c3a085abb9f8b54b04"
+          "object_sha256": "5cf4412c7adc06220a8e5549f9f8f0149d48e849c76c5980571f1b46d7e60ea8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.cpp",
-          "source_revision": "35681fdd19f28acc0bda1c3475201e8eeb6fa2ff4a07cdbdeb5be52d56c1f9f0"
+          "source_revision": "ff89f1cbab09bb761bc5997ae022809a19ff7ce142f1a056283721f23789aeee"
         },
         "symbol_map_sha256": "3684a48626d8f79da122a278d873da6ecf4be90015fbf9fe7498c94ec8b5d631",
         "target": {
@@ -204,12 +213,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.cpp",
-    "digest": "35681fdd19f28acc0bda1c3475201e8eeb6fa2ff4a07cdbdeb5be52d56c1f9f0",
+    "digest": "ff89f1cbab09bb761bc5997ae022809a19ff7ce142f1a056283721f23789aeee",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.cpp",
       "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_448430.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "computergiraffics",

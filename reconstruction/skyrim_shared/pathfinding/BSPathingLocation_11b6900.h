@@ -1,27 +1,15 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, BSPathingCell, BSNavmeshInfo, BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingCell, BSNavmeshInfo, BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingCell::unk00, BSPathingCell::refCount, BSPathingCell::IncRef, BSTSmartPointer, BSTSmartPointer::_ptr, BSNavmeshInfo::unk00, BSNavmeshInfo::pathingCell, BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) :
-        x(a_rhs.x),
-        y(a_rhs.y),
-        z(a_rhs.z)
-    {}
-
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSPathingCell
 {

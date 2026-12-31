@@ -20,6 +20,8 @@ public:
 struct ResourceReference
 {
     static constexpr std::int32_t kCounted = 0;
+    // Holds nothing.
+    inline ResourceReference() : type(kCounted), resource(nullptr) {}
 
     // Copies both and counts the resource.
     ResourceReference(const ResourceReference& a_src)

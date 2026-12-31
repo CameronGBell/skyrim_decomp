@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). See FreeFunction_406cd0.h for F4 sibling comparisons of included definitions.
 // Code origin: follows the merged unmapped/support/FreeFunction_407750 (0x407750); written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x406cd0 FreeFunction406cd0

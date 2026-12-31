@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b5200",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "analysis of the listing"
+      ],
+      "still_differs": "the spell pointer is tested again after a virtual call on it, for both hands; only a test that cannot matter is known to give that",
+      "suspected_cause": "a cast helper with a null test",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/082633ebdb40285b9e3acda82c988ac0882c1ca8527f76ddbdd6d4381ed77ee0.json",
+  "versions": [
+    {
+      "sha256": "082633ebdb40285b9e3acda82c988ac0882c1ca8527f76ddbdd6d4381ed77ee0",
+      "base": null,
+      "added": [
+        "?Begin@IronSightsState@@QEAAXXZ",
+        "?player@@3PEAVPlayerCharacter@@EA",
+        "?Show1stPerson@PlayerCharacter@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

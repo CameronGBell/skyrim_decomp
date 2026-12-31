@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources fnv_decomp and f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources fnv_decomp and f3_decomp and the public Fallout 4 sibling decompilation f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: written from the pinned image listing; the handle lookup follows the merged unit skyrim/magic/MagicCaster and the release of the table entry is that of the included bssystem/FreeFunction_99a280.h, which names its sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSPointerHandle::get follows skyrim/magic/MagicCaster.cpp (0x5d03f0), and ReleaseHandle99a280, from the included bssystem/FreeFunction_99a280.h, follows Function3df5c0 (bssystem/FreeFunction_3df5c0.cpp, pull request 4172 at 718529bc42, same contributor, MIT) and BSPointerHandleManager::FreeHandle (bssystem/BSPointerHandleManager_1c7bb0.cpp).
@@ -6,11 +6,14 @@
 // ReferencePointer803ec0: GUESS(low) STANDIN; the shared header skyrim_shared/refs/BSPointerHandleLookup.h has the same kind of pointer, but its handle table has another type than the one the included header declares
 // TESForm, TESObjectREFR, NiPointer, NiPointer::_ptr, NiPointer::operator=, NiPointer::get, a_rhs, BSPointerHandle, BSPointerHandle::get, BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); get is named as in the merged skyrim/magic/MagicCaster.h, and only what the code uses is declared
 // TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in the merged skyrim_shared/forms/TESForm.h
-// TESForm::unk08: GUESS(low)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles and formType have simpler types here
+// unk1B, unk1C: GUESS(low)
 // ReleaseHandle99a280: from bssystem/FreeFunction_99a280.h, labelled there
 // HandleTargetObject: from bssystem/BSPointerHandleManager_1c7bb0.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resembles NiPointer::~NiPointer; found by the origin check after drafting, nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resembles NiPointer::~NiPointer; found by the origin check after drafting, nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_3_f4.cpp:200 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -33,7 +36,13 @@ public:
 
     bool IsPersistent() const;  // callee at 0x2e4ac0
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -90,7 +99,6 @@ public:
     BSPointerHandle(const BSPointerHandle& a_rhs);
 
     // Points the output at the object the handle names; an empty or stale handle gives nothing, a stale one is cleared.
-    // The body is visible here so that the compiler knows the address of the output is not kept.
     // noinline: own body at 0x5d03f0, compared in skyrim/magic/MagicCaster.cpp; the image calls it out of line
     __declspec(noinline) bool get(NiPointer<T>& a_refOut)
     {

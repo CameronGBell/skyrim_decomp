@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e0760",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one rough form"
+      ],
+      "still_differs": "the prologue, the frame and the whole second half; about 60% of the instructions",
+      "suspected_cause": "the member layout is a guess",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,11 +9,11 @@
 // Moves the matching item one position closer to the head of the singly linked list.
 void Function258ac0(List258ac0* a_list, void* a_item)
 {
-    Node258ac0* head = a_list ? &a_list->head : nullptr;
+    SimpleList258ac0* list = a_list;
     if (a_item == nullptr) {
         return;
     }
-    // NOTE: original reads count and walks head without checking a_list for null.
+    // NOTE: original reads count and walks head without testing a_list for null.
     if (a_list->count < 2) {
         return;
     }
@@ -27,31 +27,17 @@ void Function258ac0(List258ac0* a_list, void* a_item)
     if (scan == nullptr) {
         return;
     }
-    if (head->item == a_item) {
+    if (list->head.item == a_item) {
         return;
     }
     Node258ac0* prevPrev = nullptr;
     Node258ac0* prev = nullptr;
-    Node258ac0* cur = head;
-    void* curItem = nullptr;
+    Node258ac0* cur = &list->head;
     do {
         prevPrev = prev;
         prev = cur;
         cur = cur->next;
-        curItem = cur->item;
-    } while (curItem != a_item);
+    } while (cur->item != a_item);
 
-    if (prevPrev != nullptr) {
-        prevPrev->next = cur;
-        prev->next = cur->next;
-        cur->next = prev;
-    } else if (prev != nullptr) {
-        void* prevItem = prev->item;
-        if (curItem != nullptr) {
-            prev->item = curItem;
-        }
-        if (prevItem != nullptr) {
-            cur->item = prevItem;
-        }
-    }
+    SimpleList258ac0::MoveForward(prevPrev, prev, cur);
 }

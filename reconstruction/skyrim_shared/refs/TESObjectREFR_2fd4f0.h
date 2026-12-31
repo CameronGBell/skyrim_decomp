@@ -1,16 +1,20 @@
 // Source exposure: mixed (community headers; sibling symbol names; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, BSTArrayAllocatorFunctor, BSScrapArrayAllocator, NiAVObject: EXE_RTTI
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// TESObjectREFR, TESForm, BSAnimationGraphEvent, IAnimationGraphManagerHolder, BSTArrayAllocatorFunctor, BSScrapArrayAllocator, NiAVObject: EXE_RTTI
 // TESObjectREFR::PopulateGraphNodesToTarget: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Get3D2, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSScrapArray, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::AppendIndex: GUESS(low); the name the merged callee unit's users give it
 // data, slotCount, push_back: GUESS(low); NG uses these words on its BSTArray and scrap allocator, the push_back body is our own
-// Slot02, Slot03, Slot01, unread08, unread28, heap, unk14, unk04, functor::array, BSScrapArray::sizeField: GUESS(low)
+// Slot02, Slot03, Slot01, unread08, heap, unk14, unk04, functor::array, BSScrapArray::sizeField: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSTEventSink.h"
+#include "BSHandleRefObject.h"
 
 class NiAVObject;
 class BSFixedString;
@@ -91,21 +95,6 @@ public:
     virtual ~TESForm();
 
     std::uint8_t unread08[0x18];
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    std::uint8_t unread28[0x8];
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
 };
 
 class IAnimationGraphManagerHolder

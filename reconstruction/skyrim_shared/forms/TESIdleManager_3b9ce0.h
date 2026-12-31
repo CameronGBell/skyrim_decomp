@@ -24,13 +24,7 @@ class IdleFileEntry
 public:
     // Makes room in both arrays; each grows by one place at a time.
     // NOTE: that is the step of a new array already. The original sets it again.
-    IdleFileEntry(const BSFixedString& a_name) : name(a_name)
-    {
-        idles.Reallot(g_nextActionIndex31e0170);
-        idles.SetGrowStep(1);
-        looseIdles.Reallot(1);
-        looseIdles.SetGrowStep(1);
-    }
+    IdleFileEntry(const BSFixedString& a_name);  // compared: 0x3b82f0
 
     // Entries come from the engine's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }

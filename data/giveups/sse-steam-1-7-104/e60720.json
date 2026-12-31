@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe60720",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft with stand-ins for the stream and the table"
+      ],
+      "still_differs": "the target has an aligned iterator and another frame; about 61% of the instructions",
+      "suspected_cause": "the hash table and its iterator",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -26,6 +26,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/4b5300/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "attach helpers",
+        "operand order",
+        "local copies and getter helpers"
+      ],
+      "still_differs": "two node pointers change registers, 12 lines",
+      "suspected_cause": "the accessor of the node",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

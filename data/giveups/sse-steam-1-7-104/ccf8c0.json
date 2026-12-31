@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xccf8c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two forms with local stand-ins, as the merged sound headers cannot be included together"
+      ],
+      "still_differs": "the first call is missing in mine; about 80% of the instructions",
+      "suspected_cause": "the draft is probably not finished",
+      "best_similarity": 20.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

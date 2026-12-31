@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb39ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms of a recursive quicksort over elements of 12 bytes, with a comparison object"
+      ],
+      "still_differs": "fewer saved registers, and the 64-bit indices are kept on the stack; about 69% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged sort template"
+      ],
+      "still_differs": "the results lie in the slot of a parameter in the draft and in locals in the target",
+      "suspected_cause": "the comparison functor",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,11 +13,11 @@
 class NiStreamLoader_f55880 : public NiStream
 {
 public:
-    NiStreamLoader_f55880();
-    ~NiStreamLoader_f55880();
+    NiStreamLoader_f55880();  // callee at 0xee3980
+    ~NiStreamLoader_f55880();  // callee at 0xee3be0
 
-    bool Load(const char* a_path);
-    bool Extract(void* a_out);
+    bool Load(const char* a_path);  // callee at 0xee4030
+    bool Extract(void* a_out);  // callee at 0xf55900
 };
 
 bool LoadFromFile_f55880(const char* a_path, void* a_out);

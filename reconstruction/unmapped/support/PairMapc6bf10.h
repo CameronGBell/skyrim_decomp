@@ -1,11 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: reconstruction from the pinned image listing; a twin of 0xc670b0 (unmapped/support/PairMapc670b0.cpp)
 // SPDX-License-Identifier: CC0-1.0
-// PairMapc6bf10, PairMapc6bf10::Functionc6bf10, PairMapc6bf10::Key, PairMapc6bf10::Entry, first, second, key, value, entries, numEntries, hashMod, Hash, IsValid, IsEqual, a_key, a_default, a_hashMod, a_left, a_right: GUESS(low)
+// PairMapc6bf10, PairMapc6bf10::Functionc6bf10, PairMapc6bf10::Key, PairMapc6bf10::Entry, first, second, key, value, entries, numEntries, hashMod, Hash, IsValid, IsEqual, Insert, a_allocator, a_value, a_key, a_default, a_hashMod, a_left, a_right: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+class hkMemoryAllocator;
 
 // An open-addressed hash table from a pair of words to a number, with a power-of-two number of slots.
 class PairMapc6bf10
@@ -39,6 +41,9 @@ public:
 
     // Reads the value stored for a key, or a_default when the key is missing.
     std::uint32_t Functionc6bf10(Key a_key, std::uint32_t a_default) const;  // compared: 0xc6bf10
+
+    // Stores the value for a key.
+    int Insert(hkMemoryAllocator& a_allocator, Key a_key, std::uint32_t a_value);  // callee at 0xc6c060, compared as PairKeyMap_c6c060::Insert
 
     Entry* entries;           // 00
     std::int32_t numEntries;  // 08

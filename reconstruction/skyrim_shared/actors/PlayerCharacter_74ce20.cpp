@@ -15,14 +15,14 @@ void PlayerCharacter::UpdateEncumbranceNotice74ce20(bool immediately)
         if (g_notices219e5c0->pendingCount > 0) {
             return;
         }
-        encumbranceNoticeTimer += g_frameSeconds3275608;
-        if (encumbranceNoticeTimer >= g_encumbranceNoticeInterval20b76c0) {
-            encumbranceNoticeTimer = 0.0f;
+        encumberedTimer += g_frameSeconds3275608;
+        if (encumberedTimer >= g_encumbranceNoticeInterval20b76c0) {
+            encumberedTimer = 0.0f;
             show = IsOverEncumbered();
         }
     }
     if (show) {
         ShowNotification(g_encumbranceNoticeText20ac098, nullptr, true);
-        encumbranceNoticeTimer = 0.0f;
+        encumberedTimer = 0.0f;
     }
 }

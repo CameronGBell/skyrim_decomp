@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb450e0 hkpConvexListShape::hkpConvexListShape
 // CI hash: 0xb450e0 ??0hkpConvexListShape@@QEAA@PEAXH@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpConvexListShape_b450e0.h"
 
 // Builds the object from its arguments.

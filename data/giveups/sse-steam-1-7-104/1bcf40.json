@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1bcf40",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the search helper with plain inline: the function is 454 bytes long, 644 in the image",
+        "forced inline: 607 bytes long",
+        "a create parameter as in 0x1bb4e0: 609 bytes long, but the test of it is dead for this caller"
+      ],
+      "still_differs": "the helper is expanded at both places in the image",
+      "suspected_cause": "unknown",
+      "best_similarity": 19.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

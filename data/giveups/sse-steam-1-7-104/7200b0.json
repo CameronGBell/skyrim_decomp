@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7200b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "raw references in locals",
+        "handle helpers",
+        "other places for the return"
+      ],
+      "still_differs": "the target is passed by reference, which changes its life and its cleanup",
+      "suspected_cause": "not known",
+      "best_similarity": 51.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x733c90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "do-while, counter declared first, signed counter"
+      ],
+      "still_differs": "one operand: the pre-test of the loop compares with the zero register instead of the counter",
+      "suspected_cause": "initialisation order of the loop",
+      "best_distance": 0.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

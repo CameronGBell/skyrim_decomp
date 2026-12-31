@@ -1,12 +1,14 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only; the pool release follows NiPSysData_f14ca0.h in this repository
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFaceGenBaseMorphExtraData, BSFaceGenBaseMorphExtraData::~BSFaceGenBaseMorphExtraData, NiExtraData, NiExtraData::~NiExtraData, NiExtraData::name, NiRefObject, NiRefObject::~NiRefObject, BSFixedString, BSFixedString::data, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFaceGenBaseMorphExtraData, BSFaceGenBaseMorphExtraData::~BSFaceGenBaseMorphExtraData, NiExtraData, NiExtraData::~NiExtraData, NiExtraData::name, NiRefObject, NiRefObject::~NiRefObject, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSFaceGenBaseMorphExtraData::vertexData, ::modelVertexCount, ::vertexCount, NiRefObject::m_uiRefCount, ::pad0C, g_memoryManagerState369ac98, g_memoryManager369a810, EnsurePoolReadycde810, FreeToPoolcde6a0, ReleaseBlockToPool: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern std::uint32_t g_memoryManagerState369ac98;
 // The engine memory manager and its once-init state; each unit declares only the members it uses.
@@ -50,13 +52,6 @@ public:
     ~NiExtraData() override;  // out of line
 
     BSFixedString name;  // 10
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 class BSFaceGenBaseMorphExtraData : public NiExtraData

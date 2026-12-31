@@ -5,18 +5,12 @@
 // TESLoadScreen::Owner341730, Owner341730::Owner341730: GUESS(low); the owner of this constructor is unknown, so it sits on a placeholder class
 // Owner341730::unk00, Owner341730::scale, Owner341730::unk0C, Owner341730::unk0E, Owner341730::tint, Owner341730::offsetX, Owner341730::offsetY, Owner341730::offsetZ, Owner341730::list28, unk16, unk24: GUESS(low)
 // LoadScreenList28, LoadScreenList28::LoadScreenList28, g_defaultTranslation331c458: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern NiPoint3 g_defaultTranslation331c458;
 

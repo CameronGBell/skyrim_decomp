@@ -2,37 +2,14 @@
 // Code origin: original; the listing, CommonLibSSE-NG declarations and CrashLogger PDB declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMovementQueryPathFollowing, MovementAgentPathFollowerStandard: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PathData11ceb40, Helper11ceb40, Function11ceb40, kStepSeed11ceb40, kStepScale11ceb40, unk00, unk04, unkA0, unkD8, unkE8, unkF0: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// PathData11ceb40, Helper11ceb40, Function11ceb40, kStepSeed11ceb40, kStepScale11ceb40, unk00, unkA0, unkD8, unkE8, unkF0: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t unk00;
-    std::uint32_t unk04;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* lock;
-};
+#include "../../../bscore/BSReadWriteLock.h"
 
 // Path data whose flag at 0xA0 gates the step call.
 struct PathData11ceb40

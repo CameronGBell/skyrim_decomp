@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe48480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Inserted a missing key after locating its lower bound and moving the suffix."
+      ],
+      "still_differs": "Compiled output differs in the key comparison and insertion tail.",
+      "suspected_cause": "The entry constructor and the shift may use a different allocation convention.",
+      "best_similarity": 42.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

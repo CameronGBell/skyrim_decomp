@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8371b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "slot 7 of the magic caster armor class with the distance proxy of the combat controller"
+      ],
+      "still_differs": "the two scratch registers of the first handle lookup",
+      "suspected_cause": "an inlined actor lookup of a slightly different form",
+      "best_similarity": 93.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

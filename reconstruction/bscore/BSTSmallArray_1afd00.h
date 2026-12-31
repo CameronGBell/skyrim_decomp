@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the template is the merged one of the included header
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Handle1afd00, Element1afd00, entry, data, handle, name: GUESS(low)
+// Handle1afd00, Element1afd00, entry, handle, name: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include "BSTSmallArray_19aa30.h"
+#include "../bscore/BSFixedString.h"
 
 template <class T, std::size_t Count>
 class BSTSmallArray;  // the template of the included header
@@ -17,13 +18,6 @@ struct Handle1afd00
     ~Handle1afd00();  // callee at 0x19adc0
 
     void* entry;  // 00
-};
-
-struct BSFixedString
-{
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
 };
 
 // guess: a resource handle and its name; two of them fit into the array itself.

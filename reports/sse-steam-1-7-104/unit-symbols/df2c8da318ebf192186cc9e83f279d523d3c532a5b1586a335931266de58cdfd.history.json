@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df2c8da318ebf192186cc9e83f279d523d3c532a5b1586a335931266de58cdfd.json",
+  "versions": [
+    {
+      "sha256": "df2c8da318ebf192186cc9e83f279d523d3c532a5b1586a335931266de58cdfd",
+      "base": null,
+      "added": [
+        "??_GGFxSpriteDef_d5b400@@UEAAPEAXI@Z",
+        "??_7GFxSpriteDef_d5b400@@6B@",
+        "?DestroyTags@TagList_e03140@@QEAAXXZ",
+        "?g_globalHeap_3275ae0@@3PEAUGlobalHeap_d5b400@@EA",
+        "??_7SpriteBase_d5b400@@6B@",
+        "?__global_delete@@YAXPEAX_K@Z",
+        "??1?$GHashSetBase@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@VLocalHeapString@@IUNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

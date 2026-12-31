@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1499f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other tests of the severity",
+        "other access to the map",
+        "other updates of the counters"
+      ],
+      "still_differs": "the counters of the errors are kept differently",
+      "suspected_cause": "not known",
+      "best_similarity": 44.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

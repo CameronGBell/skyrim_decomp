@@ -1,29 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, NiPoint3, x, y, z, BSTriShape, BSShaderProperty, BSShaderPropertyLightData, lodDimmer, light, lightData, normal, constant, activePlanes, camera, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, BSTriShape, BSShaderProperty, BSShaderPropertyLightData, lodDimmer, light, lightData, normal, constant, activePlanes, camera, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSLight::UpdateLODFadeAndCull, luminance, shaderProperty, lodFade: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, NiPoint3, BSTriShape, BSShaderProperty, BSShaderPropertyLightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, BSTriShape, BSShaderProperty, BSShaderPropertyLightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShapeListItem, BSTriShapeList, g_lightLODStartFadeSq, g_lightLODEndFadeSq, planes, frustumPlanes, shapeList, worldTranslate, head, tail, frustumCull, dirty, IsActivePlane, SignedDistance, GetNext, next, prev, element, count, fenceItem, unknown00, unknown14, unknown20, unknown38, unknown50, unknown60, unknown64, unknownAC: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include "declarations/NiRefObject.h"
-
-struct NiPoint3
-{
-    NiPoint3() = default;
-    NiPoint3(const NiPoint3& a_rhs)
-        : x(a_rhs.x)
-        , y(a_rhs.y)
-        , z(a_rhs.z)
-    {
-    }
-
-    float x;                                 // 00
-    float y;                                 // 04
-    float z;                                 // 08
-};
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct NiPlane
 {

@@ -10,7 +10,7 @@
 // Nothing is found yet, so any distance is closer.
 hkbClosestLocalFrameCollector::hkbClosestLocalFrameCollector(void* a_target) :
     unk40(3.40282e+38f),
-    unk78(0),
+    unk78(0.0f),
     unk80(a_target),
     unk88(nullptr)
 {

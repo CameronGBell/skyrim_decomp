@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xad11d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a pointer, a number and a handle as iterator"
+      ],
+      "still_differs": "two values change places and the frame is a little larger",
+      "suspected_cause": "the iterator class of the map",
+      "best_similarity": 58.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

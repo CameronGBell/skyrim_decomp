@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, hkpCollisionDispatcher_b62590.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations through hkpCollisionDispatcher_b62590.h and hkpCdBody_b3fce0.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimpleShapePhantom: EXE_RTTI; declared in hkpCollisionDispatcher_b62590.h
 #pragma once
 

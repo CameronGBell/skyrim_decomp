@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing; names and declarations from the community headers
 // Adapted bodies: none
 // 0x1565d0 BSExtraData::IsNotEqual
 // 0x156400 BSExtraData::~BSExtraData

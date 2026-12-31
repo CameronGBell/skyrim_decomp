@@ -3,12 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFurnitureMarkerNode: GUESS(low)
 // BSFurnitureMarkerNode::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStream, NiBinaryStream, oStr, WriteValue, _writeFn, _absoluteCurrentPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WriteValue: GUESS(low); through gamebryo/nimain/NiStream_f06bd0.h
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // Marker, markers, markerCount, unk0C, unk10, sub_edc070, unk08, MarkerNodeBase: GUESS(low); offsets read from the listing
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "NiStream_f06bd0.h"
 
 // One queue entry written to the stream; 20 bytes, two fields serialized.
 struct Marker
@@ -21,35 +24,6 @@ static_assert(sizeof(Marker) == 0x14, "marker stride");
 
 class NiStream;
 
-class NiBinaryStream
-{
-public:
-    using WriteFn = std::uint32_t(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes,
-                                 std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-
-    virtual ~NiBinaryStream();  // 00
-    virtual void Unk_01();      // 08
-    virtual void Unk_02();      // 10
-
-    template <class T>
-    void WriteValue(const T& a_value)
-    {
-        std::uint32_t componentSize = sizeof(T);
-        _absoluteCurrentPos += _writeFn(this, &a_value, sizeof(T), &componentSize, 1);
-    }
-
-    std::uint32_t _absoluteCurrentPos;  // 08
-    std::uint32_t unk0C;               // 0C
-    void* _readFn;                     // 10
-    WriteFn* _writeFn;                 // 18
-};
-
-class NiStream
-{
-public:
-    std::uint8_t unk000[0x2A0];  // 000
-    NiBinaryStream* oStr;       // 2A0
-};
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "output stream offset");
 
 // Writes one marker's node data; out of line in the image.

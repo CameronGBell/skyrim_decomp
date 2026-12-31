@@ -5,9 +5,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-// ObjectRefHandle, BSExtraData, ExtraAshPileRef, ExtraOpenCloseActivateRef, ExtraDataList, GetAshPileRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "BSExtraData.h"
+// ObjectRefHandle, ExtraAshPileRef, ExtraOpenCloseActivateRef, ExtraDataList, GetAshPileRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // GetOpenCloseActivateRef: GUESS(low)
-// GetByType, value, next, ashPileRef, activateRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// GetByType, value, ashPileRef, activateRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 class ObjectRefHandle {
 public:
   ObjectRefHandle() noexcept = default;
@@ -15,7 +17,6 @@ public:
   ~ObjectRefHandle() noexcept { value = 0; }
   std::uint32_t value{0};
 };
-class BSExtraData { public: virtual ~BSExtraData() = default; BSExtraData* next; };
 class ExtraAshPileRef : public BSExtraData { public: ObjectRefHandle ashPileRef; };
 class ExtraOpenCloseActivateRef : public BSExtraData { public: ObjectRefHandle activateRef; };
 class ExtraDataList {

@@ -4,9 +4,11 @@
 // Ownerf38ca0, Intersects, Parallelogramf38ca0, origin, edge0, edge1, Calleef484d0, SegmentOf, operator-=, operator*, operator==, a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, a_segment, a_surface, a_s, a_t, a_u, a_left, a_right, a_point, a_factor, a_capsule, g_zeroPoint331c458, difference, surface, result, distance, radius, s, t, u: GUESS(low)
 // NiCapsuleBV, NiPoint3, x, y, z, unk24, unk30, unk3C: from gamebryo/nimain/NiCapsuleBV_f387a0.h, labelled there
 // Segmentf46c30, Calleef46c30, Calleef46c30::SqrDistance: from unmapped/support/Calleef46c30.h, labelled there
-// Adapted bodies: none known. The origin check reports operator* as similar to momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:789 (CC0-1.0); operator* as similar to momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1037 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: none known. The origin check reports operator* as similar to momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:789 (CC0-1.0); operator* as similar to momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1037 (CC0-1.0); operator* as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_o2.cpp:314 (CC0-1.0); operator-= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_o2.cpp:321 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:789 resembles operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1037 resembles operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_o2.cpp:314 resembles operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_o2.cpp:321 resembles operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

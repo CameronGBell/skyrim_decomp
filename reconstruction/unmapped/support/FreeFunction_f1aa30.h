@@ -1,22 +1,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functionf1aa30, CriticalSection_f1aa30, StringHeader_f1aa30, Bucket_f1aa30, StringTable_f1aa30, ComputeHash_f1aa30, EnterCriticalSection, LeaveCriticalSection, unk00, unk10, unk14, unk3000, length, refCount, entries, count, buckets, lock: GUESS(low)
+// Functionf1aa30, StringHeader_f1aa30, Bucket_f1aa30, StringTable_f1aa30, ComputeHash_f1aa30, unk00, unk10, unk14, unk3000, length, refCount, entries, count, buckets, lock: GUESS(low)
+// CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct CriticalSection_f1aa30
-{
-    std::uint8_t unk00[40];  // 0x00
-};
-
-extern "C"
-{
-    __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_f1aa30* section);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_f1aa30* section);
-}
+#include "../../bscore/BSThread_ce3fe0.h"
 
 struct StringHeader_f1aa30
 {
@@ -41,10 +33,13 @@ struct StringTable_f1aa30
 {
     Bucket_f1aa30          buckets[512];  // 0x0000
     std::uint8_t           unk3000[0x80]; // 0x3000
-    CriticalSection_f1aa30 lock;          // 0x3080
+    CriticalSection        lock;          // 0x3080
 };
 static_assert(offsetof(StringTable_f1aa30, lock) == 0x3080, "lock offset");
 
-std::uint32_t ComputeHash_f1aa30(StringTable_f1aa30* self, const char* text, std::size_t length);
+// The hash uses only the text and its length. Its unused table argument is opaque as in FreeFunction_f1adb0.h.
+// noexcept: AddString's allocation context and the insertion context are live. The later AddFirstEmpty has
+// a cleanup state, while the hash only reads characters and performs integer arithmetic, so it cannot throw.
+std::uint32_t ComputeHash_f1aa30(const void* self, const char* text, std::size_t length) noexcept;  // external: 0xf1adb0
 
 char* Functionf1aa30(StringTable_f1aa30* self, const char* text, std::size_t length);

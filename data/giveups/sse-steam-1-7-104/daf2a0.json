@@ -17,6 +17,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared point lookup and converted the second coordinate before the first.",
+        "Read both names through the same object interface reference.",
+        "Grouped the interface and string context in a lookup object."
+      ],
+      "still_differs": "The object interface used for both coordinate lookups is kept in a different register.",
+      "suspected_cause": "The lifetime of the interface reference may affect how the compiler reuses storage during cleanup.",
+      "best_similarity": 85.97,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/daf2a0.cpp"
+      }
     }
   ]
 }

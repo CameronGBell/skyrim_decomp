@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, ActorProcess, Actor, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess, Actor, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetLinearVelocity_1405D3EB0: CRASHLOGGER_PDB(59818@2026.10.24)
 // VelocityController, VelocityController::linearVelocity, ActorProcess::GetVelocityController, kNiPointZero: GUESS(low)
 // VelocityController::unk00, Actor::unk00: GUESS(low); unresolved bytes before represented members
@@ -9,13 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern const NiPoint3 kNiPointZero;
 

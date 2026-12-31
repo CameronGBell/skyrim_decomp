@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc62420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Alternative formulations of the name lookup and iteration."
+      ],
+      "still_differs": "The name lookup and loop scheduling still differ.",
+      "suspected_cause": "The original lookup form and intermediate lifetimes are uncertain.",
+      "best_similarity": 59.3,
+      "similarity_basis": "153 of 258 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "as 0xc5ed20"
+      ],
+      "still_differs": "as in 0xc5ed20",
+      "suspected_cause": "as 0xc5ed20",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

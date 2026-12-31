@@ -4,16 +4,15 @@
 // hkpCompressedMeshShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the nested class is declared here
 // hkpCompressedMeshShape::Chunk, offset, vertices, indices, stripLengths, weldingInfo, materialInfo, reference, transformIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCompressedMeshShape::Chunk::~Chunk: GUESS(low); that this is the destructor of that class is a guess from the four arrays, their offsets and the 0x60 byte elements its callers handle
+// hkpCompressedMeshShape::Chunk::operator=, a_rhs: GUESS(low); the member-by-member copy of a chunk
 // unk58: GUESS(low); the community header treats these bytes as padding
-// OwningArray_b7f410: from hkpWorldOperationQueue_b7f410.h, labelled there
-// hkVector4: from bshavok/hkVector4.h, labelled there
+// hkArray, hkVector4: from bshavok/hkReferencedObject_af3a50.h, labelled there; its hkArray has the same origin as the plain one of bshavok/hkArray.h (CommonLibSSE-NG) and also owns its elements and copies them
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkVector4.h"
-#include "hkpWorldOperationQueue_b7f410.h"
+#include "hkReferencedObject_af3a50.h"
 
 // A shape made of many triangles in packed form.
 class hkpCompressedMeshShape
@@ -26,11 +25,14 @@ public:
         // Destroys the four arrays, last one first.
         ~Chunk();  // compared: 0x10d0940
 
+        // Copies the chunk; each array takes the other's elements into storage of its own.
+        Chunk& operator=(const Chunk& a_rhs);  // compared: 0x10ab8a0
+
         hkVector4                         offset;          // 00
-        OwningArray_b7f410<std::uint16_t> vertices;        // 10
-        OwningArray_b7f410<std::uint16_t> indices;         // 20
-        OwningArray_b7f410<std::uint16_t> stripLengths;    // 30
-        OwningArray_b7f410<std::uint16_t> weldingInfo;     // 40
+        hkArray<std::uint16_t>    vertices;        // 10
+        hkArray<std::uint16_t>    indices;         // 20
+        hkArray<std::uint16_t>    stripLengths;    // 30
+        hkArray<std::uint16_t>    weldingInfo;     // 40
         std::uint32_t                     materialInfo;    // 50
         std::uint16_t                     reference;       // 54
         std::uint16_t                     transformIndex;  // 56

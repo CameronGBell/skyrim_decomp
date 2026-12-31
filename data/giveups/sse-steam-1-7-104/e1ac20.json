@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe1ac20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form of the paged lookup"
+      ],
+      "still_differs": "registers, and members that are read again; about 66% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 34.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

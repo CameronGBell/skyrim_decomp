@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3fa010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft of a quaternion rotation written with intrinsics, precise setting only"
+      ],
+      "still_differs": "the order in which vector lanes are loaded; about 70% of the instructions",
+      "suspected_cause": "another vector helper",
+      "best_similarity": 30.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

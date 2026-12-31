@@ -1,27 +1,14 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0xe157e0 Functione157e0
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xe157e0 Objecte157e0::~Objecte157e0 (scalar deleting destructor)
+// CI hash: 0xe157e0 ??_GObjecte157e0@@UEAAPEAXI@Z
 // Adapted bodies: none.
 #include "FreeFunction_e157e0.h"
 
-// Release the buffer and owner before optionally freeing the object.
-Objecte157e0* Functione157e0(Objecte157e0* object, unsigned flags)
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared (cookbook rule 14).
+Objecte157e0::Objecte157e0()
 {
-    object->table = g_tablee157e0;
-    if (object->owner)
-        Cleare157e0(object);
-    if (object->buffer)
-        g_allocatore157e0->table->release(g_allocatore157e0, object->buffer);
-    if (object->owner)
-        Drope157e0(object->owner);
-    DestroyBasee157e0(object);
-
-    if (flags & 1) {
-        if (!(flags & 4))
-            g_allocatore157e0->table->release(g_allocatore157e0, object);
-        else
-            FreeSizede157e0(object, 56);
-    }
-    return object;
 }

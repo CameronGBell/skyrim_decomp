@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BaseFormComponent: EXE_RTTI
 // TESBoundObject, GetDestructibleForm, BGSDestructibleObjectForm, GetObjectHealth, data, DestructibleObjectData, health: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_object: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 struct DestructibleObjectData
 {
@@ -14,12 +14,6 @@ struct DestructibleObjectData
 };
 
 class TESBoundObject;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {

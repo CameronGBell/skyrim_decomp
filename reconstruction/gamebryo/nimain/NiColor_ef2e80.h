@@ -2,7 +2,7 @@
 // Code origin: original implementation based on the pinned game build.
 // SPDX-License-Identifier: CC0-1.0
 // NiColor, NiColor::Clamp: CRASHLOGGER_PDB(59818@2026.10.24)
-// r, g, b: GUESS(low)
+// r, g, b, a_r, a_g, a_b: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -10,6 +10,11 @@
 
 struct NiColor
 {
+    // Leaves the parts unset.
+    NiColor() = default;
+    // Takes the three parts of the color; the unit that uses it defines it inline.
+    NiColor(float a_r, float a_g, float a_b);
+
     void Clamp();  // compared: 0xef2e80
 
     float r;  // 00

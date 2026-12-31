@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:192 resembles SpinLockGuard::SpinLockGuard (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_3_f4.cpp:100 resembles SpinLockGuard::~SpinLockGuard (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: none
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24); SkyrimVM and labelled members
 // BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock

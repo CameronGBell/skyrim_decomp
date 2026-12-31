@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, cameraAction, location, target, flags, playerTimeMult, targetTimeMult, globalTimeMult, maxTime, minTime, targetPercentBetweenActors, nearTargetDistance, HitData::flags, NiObjectNET::controllers, NiUpdateData::flags, IncRefCount, DecRefCount, unk9C, unkA8, unkB1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSCameraShot::Play, BSFixedString::HasValue, RequestModel2, BSAudioManager::GetSoundHandleByName, BSSoundHandle::Play: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSCameraShot::Play, RequestModel2, BSAudioManager::GetSoundHandleByName, BSSoundHandle::Play: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFadeNode::SetControllerFloatFieldRecursive, NiAVObject::UpdateObjectUpwards, NiObjectNET::GetController, NiObject::DynamicCast: CRASHLOGGER_PDB(59818@2026.10.24)
 // VATS, VATSCommand, VATSCommand::hitData, HitData, kCritical, kCriticalOnDeath, kFatal, BSAudioManager, BSAudioManager::GetSingleton, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle, soundID, assumeSuccess, state, kInvalidID, NiPointer, NiRTTI, name, baseRTTI, NiObject, NiObject::GetRTTI, NiRefObject, NiRefObject::DeleteThis, NiUpdateData, time: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -27,6 +27,8 @@
 // g_pointZero331c458, g_defaultShotDuration207bea8, g_animationTime3252a48, kShotEnterSound182d5c0, kShotExitSound182d5d0: GUESS(low)
 // g_rttiShotRoot331c690, g_rttiShotController331ebe8, g_rttiKeyedInterpolator331ebf8, g_rttiSplineInterpolator331ec08: GUESS(low); runtime type records of node, controller and interpolator classes this unit does not identify
 // unk00, unk04, unk05, unk06, unk10, unk20, unk84, unkB2: GUESS(low); unrecovered storage
+// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -34,14 +36,8 @@
 #include <intrin.h>
 
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    int HasValue() const;  // compared callee: 0xeb1380
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x08, "fixed string is one pointer");
 
 class NiPoint3

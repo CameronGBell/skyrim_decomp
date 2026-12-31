@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x645f10 Function645f10
+// CI hash: 0x645f10 ?Function645f10@@YAIPEBUCalendarObj_645f10@@@Z
 // Adapted bodies: none
 #include "FreeFunction_645f10.h"
 

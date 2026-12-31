@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included shared headers; Fallout 4 symbol-file names and layout hints).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included shared headers; Fallout 4 symbol-file names and layout hints; a name from the public Fallout 4 sibling decompilation).
 // Code origin: original, from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkDataWorldDict_c5b960: STANDIN EXE_RTTI; hkDataWorldDict, whose merged declaration (hkDataWorldDict_c5bd30.h) has no virtual table and a tracker that cannot be deleted
 // ObjectTracker, m_tracker: SYMBOLS(fo4-pdb)
+// getContents: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only
+// m_factory: GUESS(low)
 // unk00, a_ptr, a_size, router: GUESS(low)
 #pragma once
 
@@ -10,6 +12,8 @@
 #include <cstdint>
 
 #include "hkReferencedObjectInlineView.h"
+
+class hkDataObject;
 
 // Holds a set of loaded objects by name and class.
 class hkDataWorldDict_c5b960 : public hkReferencedObjectInlineView
@@ -32,8 +36,12 @@ public:
     };
     static_assert(sizeof(ObjectTracker) == 0xD0, "the size the delete frees");
 
+    hkDataWorldDict_c5b960();  // callee at 0xc5b870
+    hkDataObject getContents() const;  // callee at 0xc5b9e0
+
     ~hkDataWorldDict_c5b960() override;  // compared: 0xc5b960
 
     ObjectTracker* m_tracker;  // 10
+    void*          m_factory;  // 18; guess: makes the arrays, as in hkDataWorldDict_c5bbc0.h
 };
 static_assert(offsetof(hkDataWorldDict_c5b960, m_tracker) == 0x10, "m_tracker offset");

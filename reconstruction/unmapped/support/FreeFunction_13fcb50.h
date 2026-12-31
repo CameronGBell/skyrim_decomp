@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the set-up of the reader, from ConvertPurchasePreviewResult_1407490 in unmapped/support/FreeFunction_1407490.cpp
 // FreeFunction_13fcb50, FreeFunction_13fcfd0, FreeFunction_1401980, FreeFunction_13fcc30, a_json, a_result, a_state, a_message, a_path, a_items: GUESS(low)
-// Item13fcc30, Record13fcb50, Record13fcfd0, Record1401980, unk000, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk58, unk60, unk70, unkB8, unkC0: GUESS(low) STANDIN; the original names are unknown
+// Item13fcc30, Record13fcb50, Record13fcfd0, Record1401980, text00, text60, textA8, unk8C8, unk8D0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk58, unk60, unk70, unkB8, unkC0: GUESS(low) STANDIN; the original names are unknown
 // ReadInteger_1447fc0, ReadInteger_1448370, a_reader, a_key, a_value, a_quietErr, a_quietMissing: GUESS(low); the parameters are those of the merged JsonFieldExtractors1
 // Text_18f4798, Text_18f47d8, Text_1af2d48, Text_1af2d50, Text_1af2d58, Text_1af35c8, Text_1afcd00, Text_1b0f708, Text_1b0f960, Text_1b0f980, Text_1b0f9c0, Text_1b0fb80, Text_1b0fb98, Text_1b0fba8, Text_1b0fbb4, Text_1b0fbc0, Text_1b0fbcc: GUESS(low); texts named after their addresses
 // JsonFieldExtractors1, JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, InlineText: GUESS(low) STANDIN; declared in the included headers
@@ -16,11 +16,16 @@
 #include "../wrappers/JsonFieldExtractors1.h"
 #include "ServiceRequest.h"
 
-// One item of the lists that the two larger records hold. Only its size is known.
+// The list reader grows its vector at 0x13f5030. The element layout follows Element13f5030.h.
 struct Item13fcc30
 {
-    std::uint8_t unk000[0x8D8];  // 000
+    InlineText<char, 0x40>  text00;   // 00
+    InlineText<char, 0x28>  text60;   // 60
+    InlineText<char, 0x800> textA8;   // A8
+    std::uint64_t           unk8C8;   // 8C8
+    std::uint64_t           unk8D0;   // 8D0
 };
+static_assert(sizeof(Item13fcc30) == 0x8D8, "Item13fcc30 size");
 
 // A record with one list of items.
 struct Record13fcb50

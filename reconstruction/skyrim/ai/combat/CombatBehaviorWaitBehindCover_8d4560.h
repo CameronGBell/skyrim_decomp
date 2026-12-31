@@ -3,16 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorSavedData.h and CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
 // CombatBehaviorWaitBehindCover, CombatBehaviorWaitBehindCover::Update, CombatPathing8d8da0, CombatBehaviorThread, AITimer, NiPointer: from CombatBehaviorSavedData.h and the headers it includes, labelled there
-// StartTimer, a_timer, a_interval, g_clock324430c: GUESS(low); the global keeps the name merged units give the float at 0x324430c
+// CombatBehaviorWaitBehindCover: EXE_RTTI STANDIN; partial declaration inherited from CombatBehaviorSavedData.h
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
-
-extern float g_clock324430c;  // 0x324430c
-
-// Lets the timer run from now for the given time.
-inline void StartTimer(AITimer& a_timer, float a_interval)
-{
-    a_timer.aiTimer = g_clock324430c;
-    a_timer.timer = a_interval;
-}

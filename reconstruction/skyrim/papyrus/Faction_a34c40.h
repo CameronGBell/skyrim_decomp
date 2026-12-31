@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor shape follows the merged bsscript/Actor_a01c20.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Faction::SendPlayerToJail, SkyrimVM::QueuePostRenderCall, MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,12 +8,14 @@
 // g_memoryManager369a810, g_memoryManagerState369ac98, GetMemoryManager, a_state: GUESS(low); the global names are the ones the merged unit bsscript/Script_3437a0.h uses
 // g_skyrimVM21a36e0: GUESS(low); the name the merged units skyrim_shared/saveload/BGSSaveLoadManager_627590.h and BGSSaveLoadManager_627620.h use
 // VM::refCount, SkyrimScript::DelayFunctor::refCount, BSTSmartPointer::ptr, TESForm::unk08, TESForm::unk18, a_bytes, a_stackID, a_faction, a_vm, a_removeInventory, a_realJail, a_stackId, a_self, functor: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413e0000_a_f4.cpp:287 resembles SendPlayerToJailFunctor::SendPlayerToJailFunctor (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "BSTSmartPointer_a31e60.h"
 
 class MemoryManager
 {
@@ -33,35 +35,6 @@ inline MemoryManager* GetMemoryManager()
     }
     return &g_memoryManager369a810;
 }
-
-// An intrusive reference-counting pointer: it takes a reference on construction and deletes the object when it drops the last one.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Adopts a_ptr and takes a reference on it.
-    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (ptr) {
-            // the count is shared across threads
-            _InterlockedIncrement(&ptr->refCount);
-        }
-    }
-
-    // Drops the reference and deletes the object when it was the last one.
-    ~BSTSmartPointer()
-    {
-        T* const old = ptr;
-        if (old) {
-            // the count is shared across threads
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-    }
-
-    T* ptr;  // 00
-};
 
 class VM
 {

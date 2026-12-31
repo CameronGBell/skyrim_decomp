@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x572190",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a stand-in menu class with loops over script values"
+      ],
+      "still_differs": "the frame is larger by one script value, and the end of the loop is computed another way; about 42% of the instructions",
+      "suspected_cause": "one more temporary script value",
+      "best_similarity": 58.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

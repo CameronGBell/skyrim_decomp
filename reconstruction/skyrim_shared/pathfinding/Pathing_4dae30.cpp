@@ -25,7 +25,7 @@ bool Pathing::Function4dae30(const TESObjectREFR* a_ref, BSTSmartPointer<BSPathi
     }
     info.worldSpaceID = worldSpaceID;
     if (worldSpaceID) {
-        info.cellID = TESWorldSpace::GetKeyForWorldCoord(a_ref->position);
+        info.cellID = TESWorldSpace::GetKeyForWorldCoord(a_ref->data.location);
         found = Function4db240(info, a_result);
     } else if (a_ref->parentCell) {
         info.cellID = a_ref->parentCell->formID;

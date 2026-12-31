@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd6850",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Scoped the request arguments together. Tested a name constructor, a helper, conditional branches and 113 variants."
+      ],
+      "still_differs": "The final release still has different control flow.",
+      "suspected_cause": "The lifetime of the request or result object may prevent the final tail call.",
+      "best_similarity": 98.39,
+      "similarity_basis": "305 of 310 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the Request helper of FreeFunction_fd3840.h",
+        "noexcept on the callees"
+      ],
+      "still_differs": "the last release is a jump in the original and a call in the draft; 11 lines",
+      "suspected_cause": "the lifetime of the holder",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "8 forms of the choice of the name, on the merged texture queue"
+      ],
+      "still_differs": "the call at the end",
+      "suspected_cause": "a holder object that is destroyed later",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

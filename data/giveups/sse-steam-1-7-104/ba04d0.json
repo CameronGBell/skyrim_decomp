@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba04d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "full source reconstruction with explicit SIMD helpers and direct memory loads",
+        "inverted motion-type branch with separate priority stores"
+      ],
+      "still_differs": "candidate is 451 bytes against 443 target bytes, with extra callee-saved XMM spills and the motion-type branch laid out in reverse; 142 of 443 aligned bytes match",
+      "suspected_cause": "MSVC register allocation and branch layout differ from the target; the first plane write also forwards through a register instead of reloading the scalar",
+      "best_similarity": 32.05,
+      "similarity_basis": "aligned matching bytes of the last compare (142/443)",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

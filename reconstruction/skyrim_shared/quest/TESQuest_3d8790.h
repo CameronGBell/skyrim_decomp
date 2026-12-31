@@ -5,7 +5,7 @@
 // TESQuest, GetGoodLocationsTestCharacter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_testCharacter31e0778, g_testCharacterBase31df268, kQuestContext: GUESS(low) STANDIN
 // a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetAliasedRef: GUESS(medium); the name in the cited file src/f4staging/f4blk_140590000_b_f4.cpp:227 of the same sibling
+// GetAliasedRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_140590000_b_f4.cpp:227; that the callee is this function is a guess
 // HeldReference, TESObjectREFR, ScopedCtx_147420: declared in skyrim_shared/refs/HeldReference.h and leaves/ScopedCtx_147420.h
 #pragma once
 

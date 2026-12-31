@@ -7,9 +7,9 @@
 
 void* g_unk14219e570 = nullptr;
 
-// Calls this actor's last virtual slot, then passes the global and this actor to Function781460.
+// Moves the actor to high processing before notifying the global manager.
 void Actor::DoMoveToHigh()
 {
-    Slot241();
+    MoveToHigh();
     return Function781460(g_unk14219e570, this);
 }

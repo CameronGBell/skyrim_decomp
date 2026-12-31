@@ -9,6 +9,7 @@
 // ptr, refCount, a_source, guard: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSSpinLock: from bscore/BSTArray_3aa130.h and bscore/BSSpinLock.h, labelled there
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_8_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -22,7 +23,8 @@
 class BSSpinLockGuard
 {
 public:
-    // noexcept: declared so in the merged bscore/BSSpinLockGuard_199fa0.h; the exception data of 0x1212790 fits that but does not prove it
+    // The exception data of 0x1212790 has no entry for the call that takes the lock. A call that may throw has one there.
+    // noexcept: shown by that exception data
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;  // callee at 0x199fa0
 
     // Gives the lock back.

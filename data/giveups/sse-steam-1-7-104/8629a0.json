@@ -16,6 +16,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 50 early return, nested, helper and flag type forms"
+      ],
+      "still_differs": "the original keeps the flag in a register and has the failure block behind the zone test",
+      "suspected_cause": "an inlined validity check",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared reference and zone functions, an indexed flag accessor, a validity helper and a named result through child checks."
+      ],
+      "still_differs": "69/139. The shared failure path and the register holding the result differ.",
+      "suspected_cause": "How the zone policy and child exclusion predicate are composed.",
+      "best_similarity": 49.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

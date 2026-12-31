@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, public Fallout 4 sibling helpers through the shared header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; the listing and community declarations only
+// Code origin: original reconstruction from the pinned image listing with the shared helpers credited below.
 // 0x75ad40 PlayerCharacter::GetLookingAtLocation
-// Adapted bodies: none known. The origin check reports the header's NiPoint3::operator= (a member by member copy) as similar to the sibling body cited in the header (CC0-1.0); it was written from the pinned image listing and that file was not opened.
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
 #include "PlayerCharacter_75ad40.h"
 
 NiPoint3 PlayerCharacter::GetLookingAtLocation() const

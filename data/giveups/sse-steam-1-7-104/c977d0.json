@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc977d0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "four forms on the layout of the merged agent; members read again after the calls gained most"
+      ],
+      "still_differs": "the arrays on the stack, the moves of the normal, and the start of the function; about 33% of the instructions",
+      "suspected_cause": "the local variables",
+      "best_similarity": 67.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

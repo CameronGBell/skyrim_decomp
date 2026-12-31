@@ -2,15 +2,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // MemMgr_11eab00, SubObj_11eab00, Owner_11eab00, sub30, flags42, g_memState_11eab00, g_memMgr_11eab00, InitMem_11eab00, AllocMem_11eab00, CopySub_11eab00, Function11eab00: GUESS(low)
+// values, field18, field20, flags28: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
-struct MemMgr_11eab00 {
-    std::uint8_t unk00[0x8];
-};
+struct MemMgr_11eab00;
 
 extern std::uint32_t g_memState_11eab00;
 extern MemMgr_11eab00 g_memMgr_11eab00;
@@ -19,7 +18,10 @@ void InitMem_11eab00(MemMgr_11eab00* mgr, std::uint32_t* state);
 void* AllocMem_11eab00(MemMgr_11eab00* mgr, std::size_t size, std::uint32_t align, bool aligned);
 
 struct SubObj_11eab00 {
-    std::uint8_t unk00[0x30];
+    float values[6];
+    std::uint64_t field18;
+    std::uint64_t field20;
+    std::uint16_t flags28;
 
     // Obtains storage for SubObj_11eab00 from the global memory manager.
     static inline void* operator new(std::size_t size) {

@@ -2,21 +2,15 @@
 // Code origin: original; the destructor of a class declaration, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, NiObject, NiPSysModifier: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unit-local copies, only what the destructor needs
-// BSFixedString, ~BSFixedString, ~NiRefObject, ~NiObject, ~NiPSysModifier, name, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ~BSFixedString, ~NiRefObject, ~NiObject, ~NiPSysModifier, name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ms_uiObjects: GUESS(low); the count of live reference-counted objects, as in BSFaceGenMorphDataHair_4387f0.h
 // unk08, unk18: GUESS(low); members the destructor does not read
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <intrin.h>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiRefObject
 {

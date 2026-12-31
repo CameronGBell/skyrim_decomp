@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c78b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "four forms of the switch from code to text, also in the order of the table"
+      ],
+      "still_differs": "the layout of the switch and what follows it; about 79% of the instructions",
+      "suspected_cause": "a jump table",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

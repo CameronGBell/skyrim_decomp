@@ -10,7 +10,8 @@
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the flags are declared
 // GrassManager, GrassManager::SetGrassEnabled: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names 0x208c20 GrassManager::SetGrassEnabled_1401B69B0
 // GrassManager::grassNode: GUESS(low); the node the function hides or shows
-// TES, TES::AddGrassForGrid, TES::RemoveGrassForGrid: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES::AddGrassForGrid, TES::RemoveGrassForGrid: CRASHLOGGER_PDB(59818@2026.10.24); callees at 0x1a46c0 and 0x1a47e0 respectively
+// TES: GUESS(low); through bsmain/TES.h
 // g_grassManager21a05f8: GUESS(low); the grass manager pointer
 // g_tes32303b8: GUESS(low); the merged unit bsmain/TES_1a4c20.h uses the same name
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
@@ -24,11 +25,11 @@
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../bsmain/TES.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-class TESObjectREFR;
 class Script;
 
 class NiAVObject
@@ -63,13 +64,6 @@ public:
     NiAVObject*  grassNode;    // 68
 };
 static_assert(offsetof(GrassManager, grassNode) == 0x68, "GrassManager::grassNode offset");
-
-class TES
-{
-public:
-    void AddGrassForGrid();     // compared callee: 0x1a46c0
-    void RemoveGrassForGrid();  // compared callee: 0x1a47e0
-};
 
 extern GrassManager* g_grassManager21a05f8;
 extern TES*          g_tes32303b8;

@@ -1,12 +1,18 @@
-// Source exposure: mixed
+// Source exposure: mixed (the pinned image, sibling source, community declarations, RTTI).
 // Origin: independently decoded target, anonymous sibling and public declarations.
 // ReferenceEffectController::GetIsRootActor: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/ReferenceEffectControllers.cpp:5
-// ReferenceEffectController, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declarations adapted from include/RE/R/ReferenceEffectController.h and include/RE/T/TESForm.h.
+// ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // names: GUESS(low); names and original signatures are tentative.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
 #pragma once
-class TESObjectREFR { public: virtual ~TESObjectREFR(); void* files; unsigned flags, id; unsigned short inGameFlags; unsigned char formType, pad; unsigned pad2; };
+
+#include "../refs/TESObjectREFR_2e6f30.h"
+
 class ReferenceEffectController { public:
  virtual ~ReferenceEffectController();
  virtual void HandleEvent(const char*);

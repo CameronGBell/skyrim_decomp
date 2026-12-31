@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/35f134e4c73aa301150d11cbcd20a7bbecd5360dc916ed06baf46a6f01fef5b7.json",
+  "versions": [
+    {
+      "sha256": "35f134e4c73aa301150d11cbcd20a7bbecd5360dc916ed06baf46a6f01fef5b7",
+      "base": null,
+      "added": [
+        "?Function38a770@Obj38a770@@SAXHPEAVNiAVObject@@@Z",
+        "?g_dismemberSkinRtti331d760@@3UNiRTTI@@A"
+      ]
+    }
+  ]
+}

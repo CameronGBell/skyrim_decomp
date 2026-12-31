@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c1f70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the global operator new as in 0x15e1770, a helper for the registration"
+      ],
+      "still_differs": "56 bytes too long; the image calls the release of the shared pointer and uses one stack slot for both temporaries",
+      "suspected_cause": "unknown",
+      "best_similarity": 37.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

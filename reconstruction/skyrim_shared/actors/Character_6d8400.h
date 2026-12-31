@@ -1,19 +1,13 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character::Function6d8400, Character::Function6a3290, Character::Function6d7f70, Request6d8400, Request6d8400::unk00, Request6d8400::unk08, Request6d8400::unk10, Request6d8400::direction, Request6d8400::result, Request6d8400::active, Object1489c0, Object1489c0::Function1489c0, NiPoint3, g_331c458, g_20abae0, unk18, unk3C, unk44: STANDIN GUESS(low)
+// Character::Function6d8400, Character::Function6a3290, Character::Function6d7f70, Request6d8400, Request6d8400::unk00, Request6d8400::unk08, Request6d8400::unk10, Request6d8400::direction, Request6d8400::result, Request6d8400::active, Object1489c0, Object1489c0::Function1489c0, g_331c458, g_20abae0, unk18, unk3C, unk44: STANDIN GUESS(low)
 // Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern NiPoint3 g_331c458;
 extern float    g_20abae0;

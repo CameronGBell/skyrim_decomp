@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x989240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local, pointer and reference forms, index types, loop forms and helpers for the loop over the lights"
+      ],
+      "still_differs": "one byte too long; 21 instructions, only the registers in the loop over the lights",
+      "suspected_cause": "unknown; a plain delete of the light gives 6 differences but drops a reload that the image has",
+      "best_similarity": 52.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

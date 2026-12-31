@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x698ca0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a helper that hides a damaged node"
+      ],
+      "still_differs": "the choice is a branch here and a conditional move in the target",
+      "suspected_cause": "the helper for the choice",
+      "best_similarity": 26.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separated temporary string cleanup, cached the race before fallback and delayed the array comparison result."
+      ],
+      "still_differs": "Parts and state registers swap. Hidden node update arguments and item ordering still differ.",
+      "suspected_cause": "A node update helper or the lifetime of the first comparison may differ.",
+      "best_similarity": 79.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

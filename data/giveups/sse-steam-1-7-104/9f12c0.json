@@ -17,6 +17,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the two inner steps TryAllocate and Construct with the counted pointer by value, which settles the copies of the older record",
+        "a copy constructor on the counted pointer"
+      ],
+      "still_differs": "the zero on the path of the empty list and where a flag register is cleared; 341 of 344 bytes, 6 lines",
+      "suspected_cause": "unknown",
+      "best_similarity": 50.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -29,6 +29,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/805140/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared Havok constants, aligned vector and array bases, a reference to the output, and a named origin."
+      ],
+      "still_differs": "The compiler loads the base separately and moves the object pointer before comparing the offset.",
+      "suspected_cause": "Alignment and register allocation across the cached-result branch.",
+      "best_similarity": 27.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

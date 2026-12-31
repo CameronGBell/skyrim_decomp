@@ -21,6 +21,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/119760/1"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "the original compares the class table with one fixed address before a direct store, twice",
+      "suspected_cause": "a call resolved with profile data",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

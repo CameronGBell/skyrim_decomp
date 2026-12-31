@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14e0cb4ee3c67d1002d8be4fb55b2bcfa1efd23c18bc8478e59b34adc2a94fa7.json",
+  "versions": [
+    {
+      "sha256": "14e0cb4ee3c67d1002d8be4fb55b2bcfa1efd23c18bc8478e59b34adc2a94fa7",
+      "base": null,
+      "added": [
+        "__real@bf000000",
+        "?Function6a1540@PlayerCharacter@@QEAAXXZ",
+        "?Function2f0c30@@YAXPEAVPlayerCharacter@@@Z",
+        "?Function15a8050@@YA?AT__m128@@M@Z",
+        "?Function1066290@@YAXPEAVController6a1540@@PEAULocal6a1540@@@Z",
+        "?Function722110@AIProcess@@QEAAPEAVController6a1540@@XZ"
+      ]
+    }
+  ]
+}

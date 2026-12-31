@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class layouts and names follow the community headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// UIMessageQueue, UIMessageQueue::AddMessage, UIMessage, UI_MESSAGE_TYPE, IUIMessageData, BSTCommonStaticMessageQueue, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UIMessageQueue, UIMessageQueue::AddMessage, UIMessage, UI_MESSAGE_TYPE, kShow, IUIMessageData, BSTCommonStaticMessageQueue, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs, data, a_menuName, a_type, a_data, menu, type, isPooled, Push, lock, queueBuffer, numEntries, pushIdx, popIdx, kPoolSize, messages, unk348, poolUsed, messagePool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEmpty_17eed0, a_size, a_block, Set, a_isPooled, a_item, unk000, kNone: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -29,6 +29,7 @@ public:
 
 enum class UI_MESSAGE_TYPE : std::uint32_t
 {
+    kShow = 1,
     kNone = 14
 };
 

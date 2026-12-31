@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the shape of Setup follows bsshader/ImageSpaceEffectGetHit_1582c10, the inlined steps come from ImageSpaceEffectRefraction_15655b0.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428d0000_4_f4.cpp:224 resembles ImageSpaceEffectMap::Setup (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the inlined steps, declared in reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h, which names their sources (MIT; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00bc0000_o2.cpp:7759 (NiTPrimitiveArray::SetSize)

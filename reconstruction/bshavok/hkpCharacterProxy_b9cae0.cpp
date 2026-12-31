@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb9cae0 hkpCharacterProxy::hkpCharacterProxy
 // CI hash: 0xb9cae0 ??0hkpCharacterProxy@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpCharacterProxy_b9cae0.h"
 
 // Builds the object from its arguments.

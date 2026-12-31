@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ContentMenu: EXE_RTTI STANDIN; declared again because the merged skyrim/interface/ContentMenu_91f70.h has only the constructor and the destructor
 // ContentMenu::Function5736c0, ContentMenu::unk08, ContentMenu::unk68, a_newAccount: GUESS(low); the owner is a guess: the function reads the script value at 0x68, which the constructor at 0x56fac0 sets, and its callers pass the menu object
+// ContentMenu::errorCallback, MessageBoxData: EXE_RTTI; named only
+// ContentMenu::Function5727a0, ContentMenu::unk80, ContentMenu::unk0FD, ContentMenu::unk0FE, ContentMenu::messageBox1B8, a_resultCode: GUESS(low); 0x5727a0 makes the error callback of this menu
 // Platform31e0138: GUESS(low) STANDIN; declared again because the merged unmapped/support/FreeFunction_6003c0.h lacks these two functions
 // Platform31e0138::Function1253660, Platform31e0138::Function1253a80, a_callback: GUESS(low); the merged unmapped/support/FreeFunction_1253660.h has the first as a free function and unmapped/support/Obj1253a80.h the second on a class of its own
 // BSPlatform::BNetResult: EXE_RTTI; named only
@@ -18,6 +20,8 @@
 
 #include "bsmain/SettingT.h"
 #include "skyrim/interface/GFxValue_5736c0.h"
+
+class MessageBoxData;
 
 namespace BSPlatform
 {
@@ -44,9 +48,19 @@ class ContentMenu
 public:
     virtual ~ContentMenu();  // 00
 
-    void Function5736c0(bool a_newAccount);  // compared: 0x5736c0
+    class errorCallback;
+
+    void Function5736c0(bool a_newAccount);         // compared: 0x5736c0
+    void Function5727a0(std::uint32_t a_resultCode);  // compared: 0x5727a0
 
     std::uint8_t unk08[0x60];  // 08
     GFxValue     unk68;        // 68
+
+    std::uint8_t    unk80[0x7D];    // 080
+    bool            unk0FD;         // 0FD
+    std::uint8_t    unk0FE[0xBA];   // 0FE
+    MessageBoxData* messageBox1B8;  // 1B8
 };
 static_assert(offsetof(ContentMenu, unk68) == 0x68, "ContentMenu::unk68 offset");
+static_assert(offsetof(ContentMenu, unk0FD) == 0xFD, "ContentMenu::unk0FD offset");
+static_assert(offsetof(ContentMenu, messageBox1B8) == 0x1B8, "ContentMenu::messageBox1B8 offset");

@@ -2,6 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; class names and bases from the image's type descriptors. The append in AllHitsNodeCollector::Slot01 has the same statements as the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0), for other types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the destructor of hkInplaceArray_1138f90 follows hkInplaceArray in reconstruction/bshavok/hkpWorld_b5a190.h; the append has the same statements as the one in reconstruction/unmapped/support/Owner1104ec0_1104ec0.cpp (CC0-1.0).
+// ClosestPointCollector: EXE_RTTI
+// point, maxDistance, a_point, a_maxDistance: GUESS(low)
+// hkVector4: declared in the included header bshavok/hkVector4.h
 // hkAabbTreeData::hkAabbTreeAabb, hkAabbTreeData::hkAabbTreeAabb16, hkAabbTreeQueryUtils, Collector, AllHitsCollector, TreeTreeCollector, TreeTreeNodePairCollector: EXE_RTTI
 // AllHitsNodeCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the PDB spells the whole class name flat, in its names for the deleting destructors
 // hkInplaceArray_1138f90, kDontDeallocate, storage: GUESS(low) STANDIN
@@ -15,6 +18,7 @@
 #include "hkArray.h"
 #include "hkArrayUtil.h"
 #include "hkContainerHeapAllocator.h"
+#include "hkVector4.h"
 
 namespace hkAabbTreeData
 {
@@ -28,6 +32,9 @@ template <class T, int N>
 struct hkInplaceArray_1138f90 : hkArray<T>
 {
     static constexpr std::int32_t kDontDeallocate = static_cast<std::int32_t>(0x80000000);
+
+    // Starts empty on its own storage, which it does not free.
+    hkInplaceArray_1138f90() : hkArray<T>(storage, 0, N | kDontDeallocate) {}
 
     ~hkInplaceArray_1138f90()
     {
@@ -58,10 +65,22 @@ struct hkAabbTreeQueryUtils
     // Keeps the stored value of every node found.
     struct AllHitsCollector : Collector
     {
+        AllHitsCollector();
         ~AllHitsCollector() override {}            // 00
         float Slot01(const Node* a_node) override;  // 01
 
         hkInplaceArray_1138f90<std::uint64_t, 128> hits;  // 08
+    };
+
+    // Looks for the node closest to a point, within a largest distance.
+    struct ClosestPointCollector : Collector
+    {
+        ClosestPointCollector(const hkVector4& a_point, float a_maxDistance);
+        ~ClosestPointCollector() override {}       // 00
+        float Slot01(const Node* a_node) override;  // 01, declared only: no definition here
+
+        hkVector4 point;        // 10
+        float     maxDistance;  // 20
     };
 
     // Keeps a pointer to every node found, in the caller's array.
@@ -95,6 +114,22 @@ struct hkAabbTreeQueryUtils
         hkArray<NodePair>* hits;  // 08
     };
 };
+
+// Starts with an empty array of hits.
+// Compared: 0x1138910, 0x1138940, 0x1138970, 0x11389a0, one for each pair of template arguments.
+template <class Aabb, class Index>
+hkAabbTreeQueryUtils<Aabb, Index>::AllHitsCollector::AllHitsCollector()
+{
+}
+
+// Keeps the point and the largest distance of the search.
+// Compared: 0x1138a50, 0x1138a70, 0x1138a90, 0x1138ab0, one for each pair of template arguments.
+template <class Aabb, class Index>
+hkAabbTreeQueryUtils<Aabb, Index>::ClosestPointCollector::ClosestPointCollector(const hkVector4& a_point, float a_maxDistance) :
+    point(a_point),
+    maxDistance(a_maxDistance)
+{
+}
 
 // Appends the node to the caller's array, growing it first when it is full. Always returns 1.
 // Compared: 0x11397d0, 0x1139830, 0x1139890, 0x11398f0, one for each pair of template arguments.

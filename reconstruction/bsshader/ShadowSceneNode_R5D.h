@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, sibling declarations and the pinned image listing).
+// Source exposure: mixed (community headers, sibling declarations, the Fallout 4 sibling, named by the origin check only, and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLight, BSShadowLight, BSSpinLock, LIGHT_CREATE_PARAMS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // frustumCull, shadowmapIndex, dynamic, portalStrict, affectLand, affectWater, lodFade, shadowLight, sceneGraphIndex, shadowBiasScale: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -21,8 +21,15 @@
 // Adapted bodies: BSShaderAccumulator::operator new (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:17866, CC0-1.0), NiPointer::NiPointer (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:17866 (BSShaderAccumulator operatornew: the class allocation forwarded to the engine allocator)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2585 (NiPointer constructor)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles NiPointer::NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 resembles NiPointer::~NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 resembles NiPointer::operator= (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_9_o2.cpp:299 resembles NiPointer::NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // BSCompoundFrustum, BSMultiBoundRoom, BSPortal: CRASHLOGGER_PDB(59818@2026.10.24); the members read here and the methods are guesses
-// Shared by the shadow units: the light, array and scope classes below sit ahead of ShadowSceneNode
+// Shared by the shadow units: the light, array and scope classes, here or in the included headers, sit ahead of ShadowSceneNode
 // ShadowSceneNode_R5D: GUESS(low); the unit name only; the shadow declarations of the fifth round, batch D, a header of its own so the units merged against the earlier headers keep their closure
 #pragma once
 
@@ -35,6 +42,8 @@ class ShadowSceneNode_R5D
 #include <new>
 #include "declarations/NiNode.h"
 #include "declarations/NiRefObject.h"
+#include "CullBound_10dfb0.h"
+#include "BSTArrayAllocatorFunctor_150c000.h"
 
 class BSLight;
 class BSPortalGraph;
@@ -42,198 +51,6 @@ class BSLensFlareRenderData;
 struct BSPortal;
 class BSGeometryListCullingProcess;
 struct NiRTTIView;
-
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSTArrayIterator: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declarations
-// pBuffer, iAllocSize, iSize: GUESS(low)
-class BSTArrayBase
-{
-public:
-    class IAllocatorFunctor
-    {
-    public:
-        virtual bool Allocate(std::uint32_t, std::uint32_t) const = 0;
-        virtual bool Reallocate(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t) const = 0;
-        virtual void Deallocate() const = 0;
-        virtual ~IAllocatorFunctor() {}
-    };
-
-    ~BSTArrayBase();
-    std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);
-
-    std::uint32_t iSize;
-};
-
-class BSTArrayHeapAllocator
-{
-public:
-    ~BSTArrayHeapAllocator();
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
-    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
-    void Deallocate();
-    void* QBuffer();
-    std::uint32_t QAllocSize() const;
-
-    void* pBuffer;
-    std::uint32_t iAllocSize;
-};
-
-inline void* BSTArrayHeapAllocator::QBuffer() { return pBuffer; }
-inline std::uint32_t BSTArrayHeapAllocator::QAllocSize() const { return iAllocSize; }
-
-template <class A>
-struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
-{
-public:
-    BSTArrayAllocatorFunctor(A* a_allocator) : pAllocator(a_allocator) {}
-    virtual ~BSTArrayAllocatorFunctor() {}
-    virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const { return pAllocator->Allocate(a_count, a_itemSize); }
-    virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const
-    {
-        return pAllocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
-    }
-    virtual void Deallocate() const { pAllocator->Deallocate(); }
-
-    A* pAllocator;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* a_current) : pCurrent(a_current) {}
-    BSTArrayIterator(const BSTArrayIterator& a_other) : pCurrent(a_other.pCurrent) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& a_rhs) const { return pCurrent != a_rhs.pCurrent; }
-
-    T* pCurrent;
-};
-
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
-    BSTArrayIterator<T> begin()
-    {
-        if (!this->iSize) return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(static_cast<T*>(A::QBuffer()));
-    }
-    BSTArrayIterator<T> end()
-    {
-        if (!this->iSize) return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(static_cast<T*>(A::QBuffer()) + this->iSize);
-    }
-    T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
-    std::uint32_t QAllocSize() const { return A::QAllocSize(); }
-    std::uint32_t AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), QAllocSize(), sizeof(T));
-    }
-    std::uint32_t Add(const T& a_item)
-    {
-        std::uint32_t index = AddUninitialized();
-        if (index != 0xffffffff) {
-            T* item = static_cast<T*>(A::QBuffer()) + index;
-            new (item) T(a_item);
-        }
-        return index;
-    }
-    void Remove(std::uint32_t aiPos, std::uint32_t aiCount);
-    BSTArrayIterator<T> erase(BSTArrayIterator<T> a_pos)
-    {
-        const std::uint32_t index = static_cast<std::uint32_t>(a_pos.pCurrent - &(*this)[0]);
-        Remove(index, 1);
-        if (!this->iSize) return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(&(*this)[index]);
-    }
-    void Clear(bool abFree)
-    {
-        if (A::QBuffer()) {
-            std::uint32_t count = this->iSize;
-            T* pItem = static_cast<T*>(A::QBuffer());
-            for (std::uint32_t i = 0; i < count; ++i) {
-                pItem->~T();
-                ++pItem;
-            }
-            if (abFree) {
-                A::Deallocate();
-            }
-            this->iSize = 0;
-        }
-    }
-    // noinline: the engine keeps SetSize as its own function that its callers call
-    __declspec(noinline) bool SetSize(std::uint32_t aiSize);
-    // noinline: the engine keeps this as its own function that SetSize calls
-    __declspec(noinline) void ConstructDefaultItems(std::uint32_t aiStart, std::uint32_t aiCount);
-    // noinline: the engine keeps this as its own function that SetSize calls
-    __declspec(noinline) void DestructItems(std::uint32_t aiStart, std::uint32_t aiCount);
-    template <class U>
-    void Add(U a_arg)
-    {
-        std::uint32_t index = AddUninitialized();
-        if (index != 0xffffffff) {
-            T* item = static_cast<T*>(A::QBuffer()) + index;
-            new (item) T(a_arg);
-        }
-    }
-};
-
-template <class T, class A>
-inline void BSTArray<T, A>::ConstructDefaultItems(std::uint32_t aiStart, std::uint32_t aiCount)
-{
-    T* pItem = static_cast<T*>(A::QBuffer()) + aiStart;
-    for (std::uint32_t i = 0; i < aiCount; ++i) {
-        new (pItem) T;
-        ++pItem;
-    }
-}
-
-template <class T, class A>
-inline void BSTArray<T, A>::DestructItems(std::uint32_t aiStart, std::uint32_t aiCount)
-{
-    T* pItem = static_cast<T*>(A::QBuffer()) + aiStart;
-    for (std::uint32_t i = 0; i < aiCount; ++i) {
-        pItem->~T();
-        ++pItem;
-    }
-}
-
-template <class T, class A>
-inline bool BSTArray<T, A>::SetSize(std::uint32_t aiSize)
-{
-    bool bResult = true;
-    if (aiSize == 0) {
-        T* pItem = static_cast<T*>(A::QBuffer());
-        if (pItem) {
-            std::uint32_t count = this->iSize;
-            for (std::uint32_t i = 0; i < count; ++i) {
-                pItem->~T();
-                ++pItem;
-            }
-        }
-    } else if (aiSize == this->iSize) {
-        bResult = true;
-    } else if (aiSize > QAllocSize()) {
-        if (!QAllocSize()) {
-            bResult = A::Allocate(aiSize, sizeof(T));
-        } else {
-            bResult = A::Reallocate(aiSize, this->iSize, 0, 0, sizeof(T));
-        }
-        if (bResult) {
-            ConstructDefaultItems(this->iSize, aiSize - this->iSize);
-        }
-    } else if (aiSize < this->iSize) {
-        DestructItems(aiSize, this->iSize - aiSize);
-    } else {
-        ConstructDefaultItems(this->iSize, aiSize - this->iSize);
-    }
-    if (bResult) {
-        this->iSize = aiSize;
-    }
-    return bResult;
-}
 
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -262,51 +79,9 @@ public:
     BSSpinLock* lock;
 };
 
-// g_memoryContext, MemoryContextScope: GUESS(low); a per-thread allocation category saved, set and restored
-extern __declspec(thread) std::uint32_t g_memoryContext;
-
-class MemoryContextScope
-{
-public:
-    explicit MemoryContextScope(std::uint32_t a_value) : saved(g_memoryContext) { g_memoryContext = a_value; }
-    ~MemoryContextScope() { g_memoryContext = saved; }
-
-private:
-    std::uint32_t saved;
-};
-
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_pObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Acquire, Release, copy shape: GUESS(low); two stores of the pointer in the copy constructor
-// NiRefCounted: GUESS(low); the reference count at 08 with the engine's increment and release-on-zero
-// NiRefHeader: GUESS(low); the first sixteen bytes of a counted object, the count sits at 08
-struct NiRefHeader
-{
-    void* vtable;  // 00
-    long refCount;  // 08
-    std::uint32_t pad0C;  // 0C
-};
-static_assert(sizeof(NiRefHeader) == sizeof(NiRefObject), "NiRefHeader mirrors NiRefObject");
-
-class NiRefCounted : public NiRefObject
-{
-public:
-    // atomic count: every holder of the pointer shares this reference count
-    void IncRefCount() { _InterlockedIncrement(&Header()->refCount); }
-    std::uint32_t GetRefCount() { return static_cast<std::uint32_t>(Header()->refCount); }
-    void DecRefCount()
-    {
-        // atomic count: the last holder to release deletes the object
-        long count = _InterlockedDecrement(&Header()->refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    NiRefHeader* Header() { return reinterpret_cast<NiRefHeader*>(this); }
-};
-
 // NiAddRef, NiReleaseRef: GUESS(low); every counted object shares the reference count of its NiRefObject base
 template <class T>
 inline void NiAddRef(T* a_object)
@@ -461,11 +236,6 @@ struct NiPoint3
 };
 
 // NiMatrix3, NiFrustum, UpdateTimeFlags: GUESS(low); shapes measured from the listing
-struct NiMatrix3
-{
-    float entry[9];
-};
-
 struct NiFrustum
 {
     float left;  // 00
@@ -475,12 +245,6 @@ struct NiFrustum
     float nearPlane;  // 10
     float farPlane;  // 14
     std::uint32_t ortho;  // 18
-};
-
-struct UpdateTimeFlags
-{
-    float time;
-    std::uint32_t flags;
 };
 
 // MemoryManager: STANDIN GUESS(low); the allocator object the image reads at 0x369a810, with its once-init guard at 0x369ac98
@@ -502,14 +266,6 @@ public:
 extern MemoryManager g_memoryManager;
 extern std::int32_t g_memoryManagerGuard;
 void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);
-
-// NiColor: GUESS(low); three floats copied as one block
-struct NiColor
-{
-    float red;
-    float green;
-    float blue;
-};
 
 // AllocateGameObject: GUESS(low); the engine allocator behind the class operators new below
 inline void* AllocateGameObject(std::size_t a_size)
@@ -583,15 +339,6 @@ public:
     static void* operator new(std::size_t a_size) throw() { return AllocateGameObject(a_size); }
 };
 static_assert(sizeof(NiLight) == 0x158, "NiLight size");
-
-// NiPlane: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the constructor is out of line
-class NiPlane
-{
-public:
-    NiPlane();
-
-    float v[4];
-};
 
 // NiFrustumPlanes, NiCullingProcess, BSOcclusionShape layouts: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes(): GUESS(low); every plane starts active
@@ -880,120 +627,6 @@ struct ShadowObjectArray
     std::uint32_t pad14;
 };
 
-struct BSShaderPropertyLightData
-{
-    void RemoveGeometryFromLights(NiAVObject* a_geometry);
-};
-
-struct ShaderPropertyView
-{
-    std::uint8_t unknown00[0x70];
-    BSShaderPropertyLightData* lightData;  // 70
-};
-
-struct GeometryView : public NiAVObject
-{
-    std::uint8_t unknown110[0x128 - 0x110];
-    ShaderPropertyView* shaderProperty;  // 128
-};
-
-struct NiNodeChildren
-{
-    void* vtable;  // 00
-    NiAVObject** data;  // 08
-    std::uint16_t capacity;  // 10
-    std::uint16_t emptyRunStart;  // 12
-    std::uint16_t size;  // 14
-    std::uint16_t growBy;  // 16
-};
-
-// NiNodeView: GUESS(low); a node seen as its base plus the child array at 110
-struct NiNodeView : public NiAVObject
-{
-    NiNodeChildren children;  // 110
-};
-static_assert(sizeof(NiNodeView) == 0x128, "NiNodeView child array");
-
-struct ShadowFrameSource
-{
-    void Prepare();
-
-    std::uint8_t unknown00[0x18];
-    void* view;  // 18
-};
-
-// PortalRoom, PortalNode, PortalCullContext, CullBound: GUESS(low); shapes measured from the listing
-struct PortalRoom
-{
-    std::uint8_t unknown00[0x40];
-    std::uint32_t kind;  // 40
-};
-
-struct PortalNode
-{
-    PortalNode* next;  // 00
-    PortalNode* previous;  // 08
-    PortalRoom* room;  // 10
-};
-
-struct PortalCullContext
-{
-    std::uint8_t unknown00[0x3C];
-    float bounds[24];  // 3C
-    std::uint32_t savedState;  // 9C
-    std::uint8_t unknownA0[0x30198 - 0xA0];
-    std::uint32_t mode;  // 30198
-};
-
-class CullBound : public NiRefCounted
-{
-public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual bool Contains(const float* a_bounds);  // 29
-
-    bool Overlaps(const void* a_box, PortalCullContext* a_context, PortalRoom* a_room);
-
-    std::uint32_t visibility;  // 10
-};
-
 // CullableObject, BSMultiBoundRoom: GUESS(low); a scene object seen through its flags word, the visibility entry point at slot 34 and the portal list of a room
 // OnVisible, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes a second argument to OnVisible that NG does not declare
 class CullableObject : public NiRefCounted
@@ -1100,16 +733,6 @@ struct LIGHT_CREATE_PARAMS
     BSLensFlareRenderData* lensFlareData = nullptr;  // 28
 };
 
-// FocusPoint: GUESS(low); a three-float point with the plain copy, the form the focus bounds are assigned through
-struct FocusPoint
-{
-    FocusPoint(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 // FocusFrustum: GUESS(low); the counted bounds object a scene node keeps for the shadow focus, only the fields the setter writes are named
 class FocusFrustum : public NiRefCounted
 {
@@ -1133,47 +756,9 @@ public:
 static_assert(sizeof(FocusFrustum) == 0x90, "FocusFrustum size");
 
 // NiRTTIView, ObjectFlagsView, CullPropertyView, CullGeometryView: GUESS(low); shapes measured from the listing
-struct NiRTTIView
-{
-    const char* name;  // 00
-    const NiRTTIView* base;  // 08
-};
-
-// g_niLightRTTI: GUESS(low); the run-time type record of the light class
-extern NiRTTIView g_niLightRTTI;
-
 // g_niDirectionalLightRTTI, g_niPointLightRTTI: GUESS(low); the two exact light types a scene node accepts, in the sibling's order
 extern NiRTTIView g_niDirectionalLightRTTI;
 extern NiRTTIView g_niPointLightRTTI;
-
-// g_lightRadiusRTTI, LightRadiusView: GUESS(low); a light subclass whose three-float radius at 128 the walk resets
-extern NiRTTIView g_lightRadiusRTTI;
-
-struct LightRadiusView
-{
-    std::uint8_t unknown00[0x128];
-    FocusPoint radius;  // 128
-};
-
-struct ObjectFlagsView
-{
-    std::uint8_t unknown00[0xF4];
-    std::uint32_t flags;  // F4
-};
-
-struct CullPropertyView
-{
-    std::uint8_t unknown00[0x18];
-    CullBound* bound;  // 18
-};
-
-struct CullGeometryView : public NiAVObject
-{
-    std::uint8_t unknown110[0x128 - 0x110];
-    CullPropertyView* shaderProperty;  // 128
-    std::uint8_t unknown130[4];
-    std::uint32_t visibilityStamp;  // 134
-};
 
 class ShadowSceneNode : public NiNode
 {

@@ -13,7 +13,7 @@
 
 namespace DirectX
 {
-// Writes the block for 16 colours: the colour part through EncodeBC1, then two alpha values and a 3-bit index for each
+// Encodes 16 colours into one BC3 block: the colour part through EncodeBC1, then two alpha values and a 3-bit index for each
 // pixel. Alpha is rounded to 8 bits first, and with BC_FLAGS_DITHER_A the error is spread to later pixels.
 void D3DXEncodeBC3(std::uint8_t *pBC, const XMVECTOR *pColor, std::uint32_t flags)
 {

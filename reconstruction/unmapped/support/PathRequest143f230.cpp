@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included OptionalValue_132f420.h, which states its own sources).
+// Source exposure: mixed (the pinned image listing; the headers QueryRequest1424430.h, QueryRequest143d6d0.h and WebRequest_1353b50.h, which state their own sources).
 // Code origin: the shape of both functions follows Function143fc80 in unmapped/support/FreeFunction_143fc80.cpp of pull request 4687 at bab1302e4c (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
@@ -14,12 +14,12 @@
 QueryUrl1424430 PathRequest143f230::MakePath(const Input143f230& a_input)
 {
     QueryUrl1424430 path(g_path1b17a38);
-    if (a_input.unk10.engaged) {
+    if (a_input.unk10.hasValue) {
         path.AddParameter(g_name1b179c0, a_input.unk10.value.Get());
-    } else if (a_input.unk00.engaged) {
+    } else if (a_input.unk00.hasValue) {
         path.AddParameter(g_name1b179b0, NumberText139deb0().SetFormatted(g_format1af4438, a_input.unk00.value).Get());
     }
-    if (a_input.unk78.engaged) {
+    if (a_input.unk78.hasValue) {
         path.AddParameter(g_name1b17b80, NumberText139deb0().SetFormatted(g_format1b58508, a_input.unk78.value).Get());
     }
     return path;
@@ -29,19 +29,19 @@ QueryUrl1424430 PathRequest143f230::MakePath(const Input143f230& a_input)
 QueryUrl1424430 PathRequest1443cb0::MakePath(Input1443cb0 a_input)
 {
     QueryUrl1424430 path(g_path1b187a0);
-    if (a_input.unk78.engaged) {
+    if (a_input.unk78.hasValue) {
         path.AddParameter(g_name1afa860, NumberText139deb0().SetFormatted(g_format1af4438, a_input.unk78.value).Get());
     }
-    if (a_input.unk88.engaged) {
+    if (a_input.unk88.hasValue) {
         path.AddParameter(g_name1afa870, a_input.unk88.value.Get());
     }
-    if (a_input.unk00.engaged) {
+    if (a_input.unk00.hasValue) {
         path.AddParameter(g_name1b0fb60, NumberText139deb0().SetFormatted(g_format1af4438, a_input.unk00.value).Get());
     }
-    if (a_input.unk10.engaged) {
+    if (a_input.unk10.hasValue) {
         path.AddParameter(g_name1afa898, a_input.unk10.value.Get());
     }
-    if (a_input.unkF0.engaged) {
+    if (a_input.unkF0.hasValue) {
         path.AddParameter(g_name1b18738, a_input.unkF0.value ? g_string1836cb8 : g_string1836cb0);
     }
     return path;

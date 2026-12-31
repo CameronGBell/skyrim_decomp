@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd91cf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried returning the resolved weak pointer directly and resolving through an output parameter."
+      ],
+      "still_differs": "The cleanup paths differ when the redundant pointer copy is removed.",
+      "suspected_cause": "The consumer of the resolved strong reference is unknown.",
+      "best_similarity": 60.32,
+      "similarity_basis": "76 of 126 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a second counted pointer copied from the resolved one: matches, but refused as redundant",
+        "assigning the resolved pointer to a declared one",
+        "a resolver with an out parameter",
+        "a resolver that returns a named local, with one or several returns",
+        "a second getter that returns the pointer by value",
+        "a helper that takes the pointer by value"
+      ],
+      "still_differs": "without a second counted pointer the two reference pairs do not appear on the found path, or the branches merge differently",
+      "suspected_cause": "a guess: the original passes the object through one more counted pointer, by a type or helper not identified yet",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the best compare, the refused form",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

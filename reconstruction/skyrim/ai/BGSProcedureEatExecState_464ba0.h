@@ -2,21 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureEatExecState, IProcedureTreeExecState: EXE_RTTI
-// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveForm, BGSSaveGameBuffer::SaveDataEndian, TESBoundObject, TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveForm, BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureEatExecState::targetFoodObject, BGSProcedureEatExecState::targetFoodType, BGSProcedureEatExecState::ateRealFood, BGSProcedureEatExecState::createFakeFood: SYMBOLS(fo4-pdb)
 // BGSProcedureEatExecState::SaveGame, IProcedureTreeExecState::SaveGame, form, extra, data, byteCount, elementSize, options, unk16: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm
-{
-};
-
-class TESBoundObject : public TESForm
-{
-};
+#include "../../skyrim_shared/forms/TESForm_6b3a20.h"
 
 class BGSSaveGameBuffer
 {

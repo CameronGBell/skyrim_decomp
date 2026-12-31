@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114f800",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the shared mesh edge iterator, direct and wrapped validity checks, passing the edge by value and by reference, and both FP recipes."
+      ],
+      "still_differs": "Passing the edge by value brings the size closer. The iterator snapshots and the collapse argument still occupy different stack slots.",
+      "suspected_cause": "The original iterator may support post-increment and an implicit validity conversion.",
+      "best_similarity": 25.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1153150",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the test without the question whether the other edge exists"
+      ],
+      "still_differs": "it matches only with a question whose answer is always the same here",
+      "suspected_cause": "the helper of the edge class",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

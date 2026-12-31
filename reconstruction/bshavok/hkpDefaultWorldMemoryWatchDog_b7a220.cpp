@@ -15,11 +15,8 @@ void hkpDefaultWorldMemoryWatchDog::FreeHeapMemoryTillRuntimeBlockIsAvailable(Is
     do {
         std::int32_t largestLeft = 0;
         for (std::int32_t i = a_world->active._size - 1; i >= -a_world->inactive._size; i--) {
-            if (i >= a_world->active._size) {
-                i = a_world->active._size - 1;
-                if (i < -a_world->inactive._size) {
-                    return;
-                }
+            if (!a_world->Revalidate(i)) {
+                return;
             }
             ReduceConstraints(a_world->GetIsland(i), limit, numBytes, largestLeft);
             if (hkMemorySystem::GetInstance().HeapCanAllocTotal(numBytes)) {

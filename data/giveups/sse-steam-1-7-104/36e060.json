@@ -19,6 +19,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "lambdas, visitors with own and shared counts, by value and returned",
+        "an empty and a virtual base"
+      ],
+      "still_differs": "only the stack frame: the original keeps 16 more bytes",
+      "suspected_cause": "a local object that the draft does not have",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

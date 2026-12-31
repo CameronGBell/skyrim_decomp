@@ -15,63 +15,7 @@
 #include <cstddef>
 #include <intrin.h>
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void IncRefCount()
-    {
-        // the engine counts references atomically
-        _InterlockedIncrement(&refCountWord);
-    }
-    void DecRefCount()
-    {
-        // the engine releases references atomically; the last one deletes the object
-        const long count = _InterlockedDecrement(&refCountWord);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the count is changed atomically with interlocked operations
-    volatile long refCountWord;  // 08
-    std::uint32_t unk0C;         // 0C
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* const held = _ptr;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        T* old = _ptr;
-        if (old != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            _ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;  // 00
-};
-
-class NiSourceTexture : public NiRefObject
-{
-};
+#include "NiSourceTexture_1524ab0.h"
 
 class BSLightingShaderMaterialBase
 {

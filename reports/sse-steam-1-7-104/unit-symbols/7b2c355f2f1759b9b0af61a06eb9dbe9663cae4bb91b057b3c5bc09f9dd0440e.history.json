@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b2c355f2f1759b9b0af61a06eb9dbe9663cae4bb91b057b3c5bc09f9dd0440e.json",
+  "versions": [
+    {
+      "sha256": "7b2c355f2f1759b9b0af61a06eb9dbe9663cae4bb91b057b3c5bc09f9dd0440e",
+      "base": null,
+      "added": [
+        "__real@461c4000",
+        "__CxxFrameHandler3",
+        "?Function1c22f0@@YAXPEAVTESDataHandler_1c22f0@@PEAVTESObjectREFR_1c22f0@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0InventoryChanges_1c22f0@@QEAA@PEAVTESObjectREFR_1c22f0@@@Z",
+        "?Clear@InventoryChanges_1c22f0@@QEAAXXZ",
+        "?GetInventoryChanges@ExtraDataList_1c22f0@@QEAAPEAVInventoryChanges_1c22f0@@XZ",
+        "?AddInventory@InventoryChanges_1c22f0@@QEAAXPEAV1@PEAVTESObjectREFR_1c22f0@@_N@Z",
+        "?UpdateMerchantContainer@TESFaction_1c22f0@@QEAAXXZ",
+        "?MakeInventoryChanges@TESObjectREFR_1c22f0@@QEAAPEAVInventoryChanges_1c22f0@@XZ",
+        "?GetLocReference@PackageLocation_1c22f0@@QEAAPEAVTESObjectREFR_1c22f0@@XZ",
+        "?GetCell@PackageLocation_1c22f0@@QEAAPEAVTESObjectCELL_1c22f0@@XZ",
+        "?GetWorldSpace@TESObjectREFR_1c22f0@@QEBAPEAVTESWorldSpace_1c22f0@@XZ",
+        "?VisitCallback_1c22f0@@YAXPEAVTESObjectREFR_1c22f0@@PEAX@Z",
+        "?VisitReferences@TESObjectCELL_1c22f0@@QEAAXAEBUNiPoint3_1c22f0@@MPEBU2@MP6AXPEAVTESObjectREFR_1c22f0@@PEAX@Z3@Z",
+        "?VisitReferences@TESWorldSpace_1c22f0@@QEAAXAEBUNiPoint3_1c22f0@@MPEBU2@MP6AXPEAVTESObjectREFR_1c22f0@@PEAX@Z3@Z",
+        "?VisitReferencesInRange@TESObjectCELL_1c22f0@@QEAAXAEBUNiPoint3_1c22f0@@MPEBU2@MP6AXPEAVTESObjectREFR_1c22f0@@PEAX@Z3@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

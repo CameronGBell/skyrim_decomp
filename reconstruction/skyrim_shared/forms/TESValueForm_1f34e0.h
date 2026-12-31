@@ -1,6 +1,6 @@
 // Source exposure: mixed
 // Origin: original reconstruction from independently decoded target and anonymous sibling.
-// TESValueForm, TESForm, BaseFormComponent, value, AddChange: GUESS(low); field and dispatch slot corroborated by target.
+// TESValueForm, TESForm, value, AddChange: GUESS(low); field and dispatch slot corroborated by target.
 /*
 MIT License
 
@@ -27,4 +27,5 @@ SOFTWARE.
 */
 #pragma once
 #include <cstdint>
-class TESFile; class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent()=0; virtual void ClearDataComponent()=0; virtual void CopyComponent(BaseFormComponent*); }; class TESForm: public BaseFormComponent { public: virtual void InitializeData(); virtual void ClearData(); virtual bool Load(TESFile*); virtual bool LoadPartial(TESFile*); virtual bool LoadEdit(TESFile*); virtual TESForm* CreateDuplicateForm(bool,void*); virtual bool AddChange(std::uint32_t); }; class TESValueForm: public BaseFormComponent { public: void CopyComponent(BaseFormComponent*) override; std::int32_t value; };
+#include "../../declarations/BaseFormComponent.h"
+class TESFile; class TESForm: public BaseFormComponent { public: virtual void InitializeData(); virtual void ClearData(); virtual bool Load(TESFile*); virtual bool LoadPartial(TESFile*); virtual bool LoadEdit(TESFile*); virtual TESForm* CreateDuplicateForm(bool,void*); virtual bool AddChange(std::uint32_t); }; class TESValueForm: public BaseFormComponent { public: void CopyComponent(BaseFormComponent*) override; std::int32_t value; };

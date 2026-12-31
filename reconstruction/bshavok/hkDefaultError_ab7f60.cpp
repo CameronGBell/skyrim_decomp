@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xab7f60 hkDefaultError::hkDefaultError
 // CI hash: 0xab7f60 ??0hkDefaultError@@QEAA@PEAX0@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkDefaultError_ab7f60.h"
 
 // Builds the object from its arguments.

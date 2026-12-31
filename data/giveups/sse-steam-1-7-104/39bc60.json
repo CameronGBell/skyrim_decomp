@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39bc60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Shared array Append vs Add, player local vs singleton, direct vs accessor reads."
+      ],
+      "still_differs": "521/547 best. Register choice after append and the first path request differ, plus a branch target.",
+      "suspected_cause": "Lifetime of the allocator vtable across path requests and player evaluation order.",
+      "best_similarity": 95.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d8900",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried explicit semaphore calls, a guard, a record constructor and by-value table insertion."
+      ],
+      "still_differs": "The pending record copy and cleanup sequence differs.",
+      "suspected_cause": "The original node ownership class may have another copy constructor.",
+      "best_similarity": 71.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,16 +1,22 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, ActionInput, ActionOutput, BGSAction, BGSActionData, TESActionData: EXE_RTTI
-// Actor::currentProcess, Actor::boolFlags, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActionOutput::animEvent, ActionOutput::targetAnimEvent, BGSActionData::flags, BSFixedString, BSFixedString::data, TESActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6a9600, Actor::unk00, Actor::unk100, ActorProcess::Function722110, ActionInput::unk08, ActionOutput::unk10, Arg6a9600, Arg6a9600::unk00, Arg6a9600::unk18, CharacterController6a9600, CharacterController6a9600::Function10645e0, DefaultObjectManager6a9600, DefaultObjectManager6a9600::unk00, DefaultObjectManager6a9600::unk1E0, DefaultObjectManager6a9600::unk1E8, DefaultObjectManager6a9600::unkBF8, Function1c8530, TestFlagBit: GUESS(low)
+// ActionInput, ActionOutput, BGSAction, BGSActionData, TESActionData: EXE_RTTI
+// ActionOutput::animEvent, ActionOutput::targetAnimEvent, BGSActionData::flags, TESActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function722110, ActionInput::unk08, ActionOutput::unk10, Arg6a9600, Arg6a9600::unk00, Arg6a9600::unk18, CharacterController6a9600, CharacterController6a9600::Function10645e0, DefaultObjectManager6a9600, DefaultObjectManager6a9600::unk00, DefaultObjectManager6a9600::unk1E0, DefaultObjectManager6a9600::unk1E8, DefaultObjectManager6a9600::unkBF8, Function1c8530, TestFlagBit: GUESS(low)
+// AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here under the name used in skyrim_shared/actors/Actor_6d32c0.h
+// Actor::currentProcess, Actor::boolFlags: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// Actor::Function6a9600: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class Actor;
 class BGSAction;
 
 // Tests whether the given bit index is set in a 32-bit flag word.
@@ -18,14 +24,6 @@ inline bool TestFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class DefaultObjectManager6a9600
 {
@@ -109,23 +107,12 @@ public:
     void Function10645e0(float a_value);
 };
 
-class ActorProcess
+class AIProcess
 {
 public:
     // Returns the active character controller for this actor process, or null if absent.
     CharacterController6a9600* Function722110();
 };
 
-class Actor
-{
-public:
-    // Processes the default action and updates the character controller when permitted.
-    std::int32_t Function6a9600(Arg6a9600* a_arg);
-
-    std::uint8_t  unk00[248];
-    ActorProcess* currentProcess;
-    std::uint8_t  unk100[260];
-    std::uint32_t boolFlags;
-};
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");

@@ -1,33 +1,31 @@
+// Code origin: declarations from the pinned image and the community sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, executable RTTI).
 // TESWorldSpace, IsFormTypeChild, GetFormEditorID, SetFormEditorID, FindInFileFast, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCellByPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 20504, no declaration in either community header
-// BaseFormComponent, TESForm, TESFile, TESObjectCELL, BSString, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Seek, GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RVAs 0x1cd860, 0x1cd7d0.
+// TESForm, TESObjectCELL, BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetOffsetData: GUESS(low); RVA 0x313020, the per-file offset record of a world space; a field at 0x18 is a file offset.
 // OffsetData: GUESS(low); what GetOffsetData returns, only the file offset is read.
-// IsRecordFileLoaded: GUESS(low); RVA 0x1ce3e0, a check on a plugin file before seeking in it.
-// currentFormID: GUESS(low); TESFile member at 0x290, the id of the record the file is positioned at.
 // CellAtCoordinates: GUESS(low); RVA 0x1b4b50, the cell of a world space at cell-grid coordinates.
-// kRecordFormType: GUESS(low); global byte at RVA 0x20788b8, the record type a world space is stored under.
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESFile_262b20.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots; through declarations/BaseFormComponent.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPoint3::x, NiPoint3::y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../forms/TESFile_262b20.h"
 
 class TESObjectCELL;
 
 // Empty text of a BSString (global in the image).
 extern const char kEmptyString[];
 
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiPoint3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "layout");
 
 struct OffsetData {
@@ -52,28 +50,9 @@ static_assert(sizeof(BSString) == 0x10, "layout");
 // FormType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 32 bits wide, as the TESFile unit declares it
 enum class FormType : std::uint32_t;
 
-// TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class BGSLocation;
 
-class TESFile {
-public:
-    bool          Seek(std::uint32_t a_offset);
-    FormType      GetFormType();
-    bool          IsRecordFileLoaded();
-
-    std::uint8_t  unk000[0x290];  // 000
-    std::uint32_t currentFormID;  // 290
-};
-
-// BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();  // 00
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-};
 static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
 
 // TESForm: STANDIN EXE_RTTI; class name and base from the image RTTI, 59 primary vftable slots

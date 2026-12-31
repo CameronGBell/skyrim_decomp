@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1108510",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried whole object assignment and a bulk copy followed by a typed split helper."
+      ],
+      "still_differs": "Compiled output differs in the initial copy and switch layout.",
+      "suspected_cause": "Whole object assignment may expand to a different copy loop.",
+      "best_similarity": 0.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

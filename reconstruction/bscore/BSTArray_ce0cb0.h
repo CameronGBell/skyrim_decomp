@@ -2,7 +2,7 @@
 // Code origin: original, on top of the merged storage and count classes of bscore/BSTArray.h; the destructor's element loop follows the merged bscore/BSTSmallArray_19aa30.h and its release step bscore/BSTArray.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayHeapAllocator_ce0cb0, BSTArrayHeapAllocator_ce0cb0::BSTArrayHeapAllocator_ce0cb0: CRASHLOGGER_PDB(59818@2026.10.24); the names there have no suffix
-// BSTArrayBase_ce0970, BSTArrayBase_ce0970::BSTArrayBase_ce0970, BSTArray_ce0cb0, BSTArray_ce0cb0::~BSTArray_ce0cb0, item, count, i: GUESS(low); CrashLogger calls the callee at 0xce0970 Zero4Bytes
+// BSTArrayBase_ce0970, BSTArrayBase_ce0970::BSTArrayBase_ce0970, BSTArray_ce0cb0, BSTArray_ce0cb0::~BSTArray_ce0cb0, BSTArray_ce0cb0::operator[], a_index, item, count, i: GUESS(low); CrashLogger calls the callee at 0xce0970 Zero4Bytes
 // Adapted bodies: BSTArray_ce0cb0::~BSTArray_ce0cb0, from the merged BSTSmallArray::~BSTSmallArray in bscore/BSTSmallArray_19aa30.h (the element loop) and BSTArray::Clear in bscore/BSTArray.h (the release).
 #pragma once
 
@@ -40,5 +40,8 @@ public:
             size = 0;
         }
     }
+
+    // The element with this index, which must be in range.
+    T& operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
 };
 static_assert(sizeof(BSTArray_ce0cb0<void*>) == 0x18, "BSTArray_ce0cb0 size");

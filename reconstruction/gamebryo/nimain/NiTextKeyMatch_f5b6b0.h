@@ -1,20 +1,15 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; community declarations through bscore/BSFixedString.h).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // NiTextKeyMatch, NiTextKeyMatch::IsKeyMatch: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// entry: GUESS(low)
 // unk00, unk08, name10, keyEntry: GUESS(low)
+// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names other sources for them
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    void Copy(const BSFixedString& a_src);  // 00
-    const char* entry;                       // 00
-};
 static_assert(sizeof(BSFixedString) == 8, "BSFixedString size");
 
 class NiTextKeyMatch

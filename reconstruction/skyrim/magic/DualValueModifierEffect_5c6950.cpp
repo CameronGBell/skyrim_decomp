@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x5c6950 DualValueModifierEffect::ReadFromStream_140548AC0
+// 0x5c6950 DualValueModifierEffect::LoadGame
+// CI hash: 0x5c6950 ?LoadGame@DualValueModifierEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 // Adapted bodies: none
 #include "DualValueModifierEffect_5c6950.h"
 
@@ -23,9 +24,10 @@ namespace
     };
 }
 
-void DualValueModifierEffect::ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf)
+// Loads the base effect, then reads the weight of the second actor value from the save buffer.
+void DualValueModifierEffect::LoadGame(BGSLoadFormBuffer* a_buf)
 {
     TlsGuard326750 guard(0x5F);
-    Function5bbc00();
+    ActiveEffect::LoadGame(a_buf);
     a_buf->ReadBytes_637e70(&secondaryAVWeight, 4, 4);
 }

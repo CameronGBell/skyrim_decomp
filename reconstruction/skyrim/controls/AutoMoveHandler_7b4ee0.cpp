@@ -9,5 +9,5 @@
 bool AutoMoveHandler::CanProcess(InputEvent* a_event)
 {
     UserEvents* events = userEvents;
-    return a_event->QUserEvent().data == events->autoMove.data;
+    return a_event->QUserEvent().value == events->autoMove.value;
 }

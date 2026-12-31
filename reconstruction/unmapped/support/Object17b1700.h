@@ -9,7 +9,6 @@
 class Object17b1700
 {
 public:
-    Object17b1700();
     virtual ~Object17b1700() {}  // 00
 };
 

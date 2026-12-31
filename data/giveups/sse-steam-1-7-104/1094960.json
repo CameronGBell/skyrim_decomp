@@ -23,6 +23,68 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1094960.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "The loop with a 32-bit and a 64-bit index",
+        "The test for equal sizes before and in the loop"
+      ],
+      "still_differs": "The size of the frame and the place of the result",
+      "suspected_cause": "The original comparison type of the vectors is not known",
+      "best_similarity": 47.1,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an early return, one loop, a helper for the elements"
+      ],
+      "still_differs": "it matches only with a test before the loop that the loop makes again",
+      "suspected_cause": "a loop of the original vector library",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "direct vector loop with Near4 expression, local pointers and direct array fields, const and non-const tolerance declarations"
+      ],
+      "still_differs": "candidate 97-116/127 B; target keeps count in rbx, equal in r8b, reloads both array data pointers per iteration and reads tolerance as a memory operand; ours hoists pointers or constants and uses other registers",
+      "suspected_cause": "source accesses the array fields inside a vector comparison loop in a form the pinned compiler lowers with a separate index and byte offset",
+      "best_similarity": 30.7,
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "internal",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "hand reconstruction with vector loop"
+      ],
+      "still_differs": "sizes 97-116 of 127 B",
+      "suspected_cause": "loop shape/register schedule",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -3,9 +3,10 @@
 // Adapted bodies: none in this unit; the shared header it includes names its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMaterialType, BGSMaterialType::~BGSMaterialType, BGSMaterialType::ClearData, BGSMaterialType::InitItemImpl, BGSMaterialType::GetMaterialType, BGSMaterialType::parentType, BGSMaterialType::materialName, BGSMaterialType::materialID, BGSMaterialType::materialColor, BGSMaterialType::buoyancy, BGSMaterialType::flags, BGSMaterialType::havokImpactDataSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data, NiColor, NiColor::red, NiColor::green, NiColor::blue, BGSImpactDataSet, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiColor, NiColor::red, NiColor::green, NiColor::blue, BGSImpactDataSet, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::~TESForm, TESForm::ClearData, TESForm::InitItemImpl, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSCRC32, BSCRC32::hashValue, TESForm::SetInitialized, MaterialTypeTable, MaterialTypeTable::Insert, MaterialTypeTable::SetAt, MaterialTypeTable::Erase, MaterialTypeTable::Find, MaterialTypeTable::reserved, MaterialTypeTable::capacity, MaterialTypeTable::freeCount, MaterialTypeTable::lastFree, MaterialTypeTable::sentinel, MaterialTypeTable::allocator, MaterialTypeTable::entries, MaterialTypeEntry, MaterialTypeEntry::key, MaterialTypeEntry::value, MaterialTypeEntry::next, defaultMaterialColor, materialTypeTable, TestBit: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -13,20 +14,12 @@
 #include <cstring>
 
 #include "bscore/AutoMemContext.h"
+#include "../../bscore/BSFixedString.h"
 
 class BGSImpactDataSet;
 class BGSMaterialType;
 class TESFile;
 
-class BSFixedString
-{
-public:
-    // Default-constructs an empty fixed string.
-    BSFixedString() : _data(nullptr) {}
-    ~BSFixedString();
-
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 struct BSCRC32

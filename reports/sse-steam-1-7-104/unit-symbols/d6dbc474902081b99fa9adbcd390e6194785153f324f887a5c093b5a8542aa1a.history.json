@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6dbc474902081b99fa9adbcd390e6194785153f324f887a5c093b5a8542aa1a.json",
+  "versions": [
+    {
+      "sha256": "d6dbc474902081b99fa9adbcd390e6194785153f324f887a5c093b5a8542aa1a",
+      "base": null,
+      "added": [
+        "?ResetFallDamageTimer@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??_R0?AVActor@@@8",
+        "__RTDynamicCast",
+        "?g_format183e608@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ"
+      ]
+    }
+  ]
+}

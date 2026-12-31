@@ -1,15 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; CrashLogger PDB names; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BSPSysLODModifier, NiPSysModifier, NiParticleSystem, BSShaderProperty, BSFadeNode: EXE_RTTI
-// target, shaderProperty, fadeNode, flags, unk180, unk184, unk188: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPSysLODModifier, NiParticleSystem, BSShaderProperty, BSFadeNode: EXE_RTTI
+// shaderProperty, fadeNode, flags, unk180, unk184, unk188: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPSysLODModifier::Function157e280, TestBit, kFadeDisabledBit, SetEmitScale, incoming, viewDistance, startDistance, endDistance, endEmitScale, endSizeScale, unk00, unkF8, unknown148, unk130, word, bit: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// unk28: GUESS(low)
+// NiPSysModifier: from gamebryo/niparticle/NiPSysModifier.h, labelled there
+// target: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included gamebryo/niparticle/NiPSysModifier.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPSysModifier.h"
 
 inline bool TestBit(std::uint32_t word, std::uint32_t bit)
 {
@@ -59,15 +61,6 @@ public:
     float unk188;
 };
 static_assert(0x180 == offsetof(NiParticleSystem, unk180), "scale fields");
-
-class NiPSysModifier
-{
-public:
-    std::uint8_t unk00[0x20];
-    // 20
-    NiParticleSystem* target;
-    std::uint8_t unk28[0x8];
-};
 
 class BSPSysLODModifier : public NiPSysModifier
 {

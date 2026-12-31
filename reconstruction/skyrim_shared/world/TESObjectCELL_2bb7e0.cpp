@@ -11,7 +11,7 @@
 bool TESObjectCELL::IsOffLimitsTo(Actor* visitor)
 {
     bool offLimits = false;
-    if (visitor != g_actor31df300 || (g_playerCharacterSingleton->statusFlagsBEC & 4)) {
+    if (visitor != g_actor31df300 || (g_playerCharacterSingleton->playerFlags.tutorialFlags & 4)) {
         if (GetOwner() && !IsPublicOrHandChanged()) {
             offLimits = !AllowsVisitor(visitor);
         }

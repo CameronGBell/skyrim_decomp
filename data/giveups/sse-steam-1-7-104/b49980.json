@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb49980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Fast floating point, a tolerance broadcast before projection and reversed corner construction."
+      ],
+      "still_differs": "Vector loads, call arguments and scheduling differ.",
+      "suspected_cause": "The order of corner construction and lifetimes of the broadcast values are uncertain.",
+      "best_similarity": 33.9,
+      "similarity_basis": "40 of 118 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

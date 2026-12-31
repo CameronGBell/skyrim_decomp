@@ -1,6 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing shape follows the merged unit skyrim/papyrus/ObjectReference_a44940.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_e_f4.cpp:59 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // papyrus::Scroll::Cast: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimScript::ScrollCastFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
 // SkyrimScript::DelayFunctor, SkyrimScript::DelayFunctor::stackID, BSTSmartPointer, SkyrimVM, TESObjectREFR, ScrollItem, ObjectRefHandle, a_functor, a_out, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
@@ -17,35 +19,7 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
-
-// An intrusive reference-counting pointer: it takes a reference on construction and deletes the object when it drops the last one.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Adopts a_ptr and takes a reference on it.
-    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (ptr) {
-            // the count is shared across threads
-            _InterlockedIncrement(&ptr->refCount);
-        }
-    }
-
-    // Drops the reference and deletes the object when it was the last one.
-    ~BSTSmartPointer()
-    {
-        T* const old = ptr;
-        if (old) {
-            // the count is shared across threads
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-    }
-
-    T* ptr;  // 00
-};
+#include "BSTSmartPointer_a31e60.h"
 
 class VM
 {

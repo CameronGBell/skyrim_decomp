@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7880a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms together with 0x7881b0: the actor in a counted pointer, a plain pointer, a helper"
+      ],
+      "still_differs": "the actor and its movement controller have changed places",
+      "suspected_cause": "a guess: the controller comes from an inlined function that takes the counted pointer",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Giving the stack adapter an explicit empty inline destructor cleared the exception-state diagnostic without changing the length.",
+        "Declaring the destructor out of line added ten bytes. Limiting the controller copy to the condition did not help."
+      ],
+      "still_differs": "The inline destructor version has the expected 262 bytes. The actor and controller still exchange register assignments as in the direct visitor at 0x7881b0.",
+      "suspected_cause": "The shared visitor loop may acquire the actor and controller through a different ownership helper.",
+      "best_similarity": 71.76,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/7880a0.cpp"
+      }
+    }
+  ]
+}

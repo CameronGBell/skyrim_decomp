@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0GFxMorphCharacterDef@@QEAA@XZ": {
+      "rva": 15171664,
+      "size": 363
+    },
+    "??_7GRefCountImplCore@@6B@": {
+      "rva": 27441464,
+      "size": null
+    },
+    "??_7GFxShapeCharacterDef@@6B@": {
+      "rva": 27451512,
+      "size": null
+    },
+    "??0GFxShapeWithStyles@@QEAA@G@Z": {
+      "rva": 14830048,
+      "size": null
+    },
+    "??_7GFxMorphCharacterDef@@6B@": {
+      "rva": 27524824,
+      "size": null
+    },
+    "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??_7GFxConstShapeNoStyles@@6B@": {
+      "rva": 27517232,
+      "size": null
+    },
+    "??0GFxShapeBase@@QEAA@XZ": {
+      "rva": 14829872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0GFxMorphCharacterDef@@QEAA@XZ",
+        "rva": "0xe78050",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GRefCountImplCore@@6B@",
+        "rva": "0x1a2b938",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GFxShapeCharacterDef@@6B@",
+        "rva": "0x1a2e078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GFxShapeWithStyles@@QEAA@G@Z",
+        "rva": "0xe249e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GFxMorphCharacterDef@@6B@",
+        "rva": "0x1a3fed8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GFxConstShapeNoStyles@@6B@",
+        "rva": "0x1a3e130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GFxShapeBase@@QEAA@XZ",
+        "rva": "0xe24930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe0b90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged handle and loader classes, also with a changed release; both compilers"
+      ],
+      "still_differs": "registers, and the release of the handle reads its value again; about 57% of the instructions",
+      "suspected_cause": "the handle class",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

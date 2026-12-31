@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xabaf80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the Fallout 4 text with the 19.00.23918 compiler and other recipes",
+        "return forms, a socket base class, the buffer release as a destructor of the array or through the allocator"
+      ],
+      "still_differs": "The release of the second buffer loads the table of virtual functions into another register, one byte longer",
+      "suspected_cause": "Another form of the early exit; the branch layout also needs an empty branch that we would not offer",
+      "best_similarity": 98.3,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

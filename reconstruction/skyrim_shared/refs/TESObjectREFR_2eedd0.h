@@ -2,16 +2,10 @@
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// NiMatrix3, NiPoint3, SetEulerAngles: GUESS(low); provisional names and shapes
+// NiMatrix3, SetEulerAngles: GUESS(low); provisional names and shapes
 #pragma once
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiMatrix3
 {

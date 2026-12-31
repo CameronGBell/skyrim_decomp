@@ -3,23 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAttackDataForm, BGSAttackDataMap, BaseFormComponent, TESForm: EXE_RTTI
 // BGSAttackDataForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// attackDataMap, NiPointer, _ptr, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// attackDataMap, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // EnsureAttackDataMap, BGSAttackDataMap::Load, a_form, a_file: GUESS(low)
 #pragma once
 
 #include <cstddef>
+#include "../../../gamebryo/nimain/NiPointer_194880.h"
 
 class TESForm;
 class TESFile;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;  // 0
-};
 
 class BGSAttackDataMap
 {

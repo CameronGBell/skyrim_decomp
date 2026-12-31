@@ -146,8 +146,8 @@ claim is what stops someone else spending those hours on the same function. So t
   has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
   write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
-  the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
-  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
+  the PR — there is no waiting period. Multi-function PRs (2+ functions, or an unknown number)
+  require the claim to be **at least 15 minutes old** when the PR is opened.
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
@@ -160,9 +160,36 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
-(`Claim: #<issue>`) is open, however long the review takes. Once `submit` has opened the PR, the PR itself also
-holds the functions it lists (its body carries a claim block) until it is merged or closed.
+**The claim rules change at 12:00 PM New York time on Saturday, January 2, 2027.**
+
+Until then, a claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links
+it (`Claim: #<issue>`) is open and not a draft, however long the review takes. Once `submit` has opened the PR, the PR
+itself also holds the functions it lists (its body carries a claim block) until it is merged or closed, unless it is
+an idle draft.
+
+From then on:
+
+- **A claim lapses 24 hours after it was opened.** A comment, an edit, a push or a linked PR does not renew it. This
+  also applies to claims opened before that date.
+- **Only an open PR that is not a draft holds functions for longer.** Its body carries a `skyrim-claim-v1` block
+  (`submit` writes it, the PR bot asks for it) listing the PR's functions and nothing else; they stay held until the
+  PR is merged or closed. Functions the claim lists and the PR does not become free with the claim. A draft holds
+  nothing: if the work takes longer than a day, mark the PR ready before the claim lapses. `submit` updates your open
+  PR after its claim has closed; no new claim is needed for the functions it already holds.
+- **Cooldown.** You cannot claim the same functions again until 24 hours after your claim on them closed, whether it
+  lapsed or you released it. This covers every function the claim has ever listed, so `claim --trim` and editing the
+  issue do not shorten it. Do not delete revisions from a claim issue's edit history: a claim with a deleted
+  revision blocks all your new claims until its cooldown ends. One claim withdrawn within 15 minutes does not count; a
+  second one on the same functions does. `claim` leaves out what another open claim of yours already lists, and
+  `--skip-conflicts` also leaves out what is cooling down.
+- **Limit.** One account holds at most 1,000 unmatched functions in open claims.
+
+The hourly sweep closes claim issues that break these rules, including hand-filed ones.
+
+**Idle drafts.** A draft counts as activity only when something happens on it. A draft PR with no activity for
+24 hours holds no functions (from the date above no draft holds any), and the bot closes it once every claim it links
+has closed. Your branch stays; claim the functions again (from that date, not before the cooldown ends) and open a
+new PR to continue.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
 and you have 24 hours from that line to do what the status asks. Waiting on you means:
@@ -178,7 +205,7 @@ A status that says the bot is at fault never counts: a host failure, the error b
 its own scan, a review answer it could not read, a claim issue it could not read, a merge of main it failed to make,
 or a byte mismatch on one of its hosts. Neither does a status that leaves nothing for you to fix. A status that
 changes starts the 24 hours again. After a close, claim the functions again and open a new PR; someone else may claim them
-first.
+first. From January 2, 2027 you cannot claim them until 24 hours after your earlier claim on them closed.
 
 `./sr next` hides functions that another person's live claim holds, but it reads the claims from a
 cache up to 10 minutes old, so a function claimed in the last few minutes can still be offered. Every
@@ -255,7 +282,8 @@ keep up with.
 - Run `./sr --json feedback` at the start of every session. The bot keeps **one** comment on the PR
   and rewrites it on each pass; its table names each function it did not accept and why.
 - A merge does not mean every function was accepted: the bot drops the ones it rejects and merges
-  the rest. Fix the dropped ones in your next batch.
+  the rest. Fix the dropped ones in a later batch if you wish; the bot marks such a merged PR
+  `unfixed-functions` ([playbook](contributor-playbook.md#working-with-the-bot)).
 - To fix units in a PR that already has a review, **remove** them from it (removing whole units this
   PR added needs no new review; see [self-review.md](self-review.md)) and ship the fixed versions in the next batch, instead of reworking them in place.
 - Never force-push over reviewed commits. Merging `main` into the branch needs a fresh ready self-review

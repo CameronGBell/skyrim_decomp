@@ -7,12 +7,12 @@
 // pad51, pad52, pad54, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 class InputEvent; class BSIMusicType;
 struct BSMusicEvent { enum class MUSIC_MESSAGE_TYPE { kAdd, kRemove, kRemoveImmediate, kPause, kUnpause }; BSIMusicType* musicType; MUSIC_MESSAGE_TYPE msgType; std::uint32_t pad0C; };
 class BSTArrayHeapAllocator { public: void* _data; std::uint32_t _capacity; };
 class BSTArrayBase { public: std::uint32_t _size; };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-struct BSSpinLock { std::uint32_t owningThread, lockCount; };
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class T> class BSTEventSource { public: void SendEvent(const T*); BSTArray<BSTEventSink<T>*> sinks, pendingRegisters, pendingUnregisters; BSSpinLock lock; bool notifying; std::uint8_t pad51; std::uint16_t pad52; std::uint32_t pad54; };
 class MoviePlayer { public: virtual ~MoviePlayer(); std::uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50; };

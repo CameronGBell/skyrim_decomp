@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched 0x1002670 (reconstruction/gamebryo/nimain/BSMultiBoundCapsule_1002670.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneMap, NiExtraData: EXE_RTTI
-// NiObject, NiExtraData::name, BSFixedString, _data, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiExtraData::name, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // BoneTable, unk00, unk08, unk20, capacity, freeCount, lastFree, sentinel, entries, bones, g_tableSentinel20cf08c, g_boneMapName332e3e0, Create, a_name, a_size: GUESS(low); the fields have the layout of the engine's other scatter tables
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -13,12 +14,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiExtraData : public NiObject
 {

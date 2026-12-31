@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b962213a999d19b2056da8eb6ed31bde991f88e1daacb1ba04bc20e462ef22c7.json",
+  "versions": [
+    {
+      "sha256": "b962213a999d19b2056da8eb6ed31bde991f88e1daacb1ba04bc20e462ef22c7",
+      "base": null,
+      "added": [
+        "?OverlapsOnSecondNormalCrossEdge1@@YA_NPEAUTriangleSweep@@@Z"
+      ]
+    }
+  ]
+}

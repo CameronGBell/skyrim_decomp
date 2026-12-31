@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfe31b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 38 variants: guard and lock class forms",
+        "array add forms",
+        "parameter types",
+        "class-level delete",
+        "other recipes"
+      ],
+      "still_differs": "The stack slot of the lock guard and the new pointer, and the register save slots that follow from it. Best: 357 of 359 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried placement construction, aggregate insertion through the queue, explicit construction and separate field assignments."
+      ],
+      "still_differs": "The register saves and function exit still differ.",
+      "suspected_cause": "The lock and allocation temporaries may occupy different stack locations.",
+      "best_similarity": 83.57,
+      "similarity_basis": "300 of 359 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

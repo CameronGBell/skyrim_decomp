@@ -263,11 +263,9 @@ def drop_duplicate_functions(text, rvas):
 
 
 def drop_bodyless_markers(text, rvas):
-    """The text without the `// 0x<rva> <Name>` marker lines of `rvas`, or None unless each is only a marker.
+    """Remove bodyless mappings from the header and preserve references in later comments.
 
-    A marker with no definition of its function behind it records a mapping and holds no match; when
-    another unit carries the body, the marker is the line to remove. A definition, an unreadable name,
-    or a repeated marker leaves the repair for a person.
+    A definition, an unreadable name or a repeated marker leaves the repair for a person.
     """
     seen = {}
     for marker in MARKED_NAME.finditer(text):
@@ -277,8 +275,17 @@ def drop_bodyless_markers(text, rvas):
             seen[rva] = marker[0]
     if seen.keys() != set(rvas):
         return None
-    kept = [line for line in text.splitlines(keepends=True)
-            if not ((m := MARKED_NAME.match(line)) and int(m[1], 16) in rvas)]
+    header = {rva for rva, _ in rva_headers.compact_claims(text)}
+    kept = []
+    for line in text.splitlines(keepends=True):
+        marker = MARKED_NAME.match(line)
+        if marker and (rva := int(marker[1], 16)) in rvas:
+            if rva in header:
+                continue
+            # The duplicate scan also sees prose after the includes. Disambiguate
+            # the reference without deleting the first line of a longer comment.
+            line = line.replace('// 0x', '// RVA 0x', 1)
+        kept.append(line)
     return ''.join(kept)
 
 

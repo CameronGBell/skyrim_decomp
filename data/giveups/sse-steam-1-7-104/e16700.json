@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe16700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared range sort, typed array reserve, local span, explicit constructor and split range logic."
+      ],
+      "still_differs": "Range accumulation reloads capacity and size from memory and changes register choices.",
+      "suspected_cause": "Alias analysis across the font and array calls.",
+      "best_similarity": 36.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

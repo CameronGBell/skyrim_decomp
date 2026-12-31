@@ -1,32 +1,21 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB hints).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BeamProjectile, Projectile, BSTEventSink, BSTEventSource, BSProceduralGeomEvent, BSEventNotifyControl, ProcessEvent, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BeamProjectile, Projectile, BSTEventSource, BSProceduralGeomEvent, ProcessEvent, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // Get3D, OnProceduralGeomEvent: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
 
 class BSProceduralGeomEvent;
 class NiAVObject;
 
 template <class T>
 class BSTEventSource;
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-    kStop = 1
-};
-
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T* a_event, BSTEventSource<T>* a_eventSource) = 0;
-};
 
 class Projectile
 {

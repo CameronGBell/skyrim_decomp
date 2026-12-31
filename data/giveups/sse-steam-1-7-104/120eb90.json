@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120eb90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms with three settings; the fast one was best; an argument spread from a single number gained most"
+      ],
+      "still_differs": "one vector register less is saved; about 51% of the instructions",
+      "suspected_cause": "constants that stay in memory",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

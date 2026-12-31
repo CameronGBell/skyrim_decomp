@@ -5,14 +5,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffectGeometryDecal, BSTempEffectGeometryDecal::Get3D, BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal, BSTempEffectGeometryDecal::GetRTTI, BSTempEffectGeometryDecal::Initialize, BSTempEffectGeometryDecal::Attach, BSTempEffectGeometryDecal::Update, BSTempEffectGeometryDecal::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// NiPointer, NiMatrix3, NiPoint3, BSTSmartPointer, BSGeometry, NiAVObject, NiNode, BGSTextureSet, QueuedTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_194880.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// BSGeometry, NiAVObject, NiNode, BGSTextureSet, QueuedTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSTempEffectGeometryDecal::decal, attachedGeometry, attachedGeometryParent, decalNode, queuedDecal, texSet, texSet2, rotation, origin, direction, width, unkA8, flags, unkB0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// NiPointer::_ptr, BSTSmartPointer::_ptr, NiMatrix3::entry, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); member names, the pointer-only stand-ins are low-confidence guesses
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "skyrim_shared/tempeffects/BSTempEffect.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../gamebryo/nimain/NiMatrix3_ede280.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 class NiRTTI;
 class BGSTextureSet;
@@ -29,37 +36,8 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-    operator T*() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* _ptr;  // 00
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-class NiMatrix3
-{
-public:
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 class BSTempEffectGeometryDecal : public BSTempEffect

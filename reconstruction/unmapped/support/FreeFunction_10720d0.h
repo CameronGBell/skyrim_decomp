@@ -17,8 +17,9 @@ static_assert(sizeof(Entry10720d0) == 0x40, "Entry10720d0 size");
 struct Obj10720d0
 {
     std::uint8_t unk00[0x270];
-    Entry10720d0 entries270[1];
-    std::uint8_t unk2B0[0xC2];
+    // Four complete entries fit before flag372 (inferred capacity).
+    Entry10720d0 entries270[4];
+    std::uint8_t unk370[2];
     std::uint8_t flag372;
     std::uint8_t unk373[0x14];
     std::uint8_t flag387;

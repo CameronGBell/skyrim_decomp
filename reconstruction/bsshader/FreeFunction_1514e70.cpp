@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_a_o2.cpp:790
 // 0x1514e70 IsVisiblePastOccluders1514e70
 // CI hash: 0x1514e70 ?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVBoundShape1514e70@@@Z
+// 0x1514ce0 IsVisiblePastOccluders1514e70
+// CI hash: 0x1514ce0 ?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVMultiBound1514e70@@@Z
 // Adapted bodies: IsVisiblePastOccluders1514e70 follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_1514e70.h"
 
@@ -64,4 +66,10 @@ bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller15
         }
     }
     return visible;
+}
+
+// Whether no occluder of the scene hides the volume of the bound object from the view point.
+bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller1514e70& a_culler, MultiBound1514e70* a_bound)
+{
+    return IsVisiblePastOccluders1514e70(a_viewPoint, a_culler, a_bound->data);
 }

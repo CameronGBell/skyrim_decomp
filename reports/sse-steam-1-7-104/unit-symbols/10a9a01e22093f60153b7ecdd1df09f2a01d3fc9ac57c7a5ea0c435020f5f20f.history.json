@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10a9a01e22093f60153b7ecdd1df09f2a01d3fc9ac57c7a5ea0c435020f5f20f.json",
+  "versions": [
+    {
+      "sha256": "10a9a01e22093f60153b7ecdd1df09f2a01d3fc9ac57c7a5ea0c435020f5f20f",
+      "base": null,
+      "added": [
+        "?parseInt@GASGlobalFunctions@@SAXAEBVGASFnCall@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?ToInt32_d0dfc0@GASValue@@QEBAHPEAVGASEnvironment@@@Z",
+        "?NotANumber_d0b210@@YANXZ",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "strtol",
+        "?SetNumber@GASValue@@QEAAXN@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ"
+      ]
+    }
+  ]
+}

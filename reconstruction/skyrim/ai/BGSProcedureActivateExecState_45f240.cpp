@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x45f240 BGSProcedureActivateExecState::BGSProcedureActivateExecState
 // CI hash: 0x45f240 ??0BGSProcedureActivateExecState@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BGSProcedureActivateExecState_45f240.h"
 
 // Sets a new object to its starting values.

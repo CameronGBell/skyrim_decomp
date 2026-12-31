@@ -14,6 +14,8 @@ class NiSqrDistance
 public:
     static float Compute(const NiPoint3& a_point, const NiBox& a_box, float& a_boxParam0, float& a_boxParam1,
         float& a_boxParam2);
+    static float Compute(const NiSegment& a_segment, const NiBox& a_box, float& a_segmentParam, float& a_boxParam0,
+        float& a_boxParam1, float& a_boxParam2);  // callee at 0xf44490
     static float Compute(const NiSegment& a_segment, const NiTrigon& a_triangle, float& a_segmentParam,
         float& a_triangleParam0, float& a_triangleParam1);  // callee at 0xf4a0d0
     static float Compute(const NiPoint3& a_point, const NiTrigon& a_triangle, float& a_triangleParam0,

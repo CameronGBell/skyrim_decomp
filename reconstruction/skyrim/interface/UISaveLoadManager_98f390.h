@@ -1,15 +1,18 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names and layouts; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; Function98f390 is shaped like the merged unit UISaveLoadManager_98f410.cpp, the list lookup like the merged unit UISaveLoadManager_990190.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTArray::data, BSTArray::begin, BSTArray::end and BSTArray::operator[], after the same members in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 to 493 (MIT); UISaveLoadManager::Function98f390 with ClearValue, after ResetRequest and GFxValue::DropHeldObject of the merged unit UISaveLoadManager_98f410
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles the former BSTArray::data (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles the former BSTArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Adapted bodies: BSTArray::data, begin, end and operator[] come from bscore/BSScrapArray.h, which follows CommonLibSSE-NG. UISaveLoadManager::Function98f390 and ClearValue follow ResetRequest and GFxValue::DropHeldObject in UISaveLoadManager_98f410.
 // UISaveLoadManager, BSSaveDataEvent, BGSSaveLoadManagerEvent: EXE_RTTI STANDIN; the bases and their offsets come from the image
 // UISaveLoadManager::~UISaveLoadManager, UISaveLoadManager::ProcessEvent, screenshotTexture, unk50, unk58, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::entryList, UISaveLoadManager::menuName, UISaveLoadManager::batchSize, UISaveLoadManager::unk61: CRASHLOGGER_PDB(59818@2026.10.24)
 // UISaveLoadManager::unk10, UISaveLoadManager::unk62, UISaveLoadManager::Function98f390, UISaveLoadManager::Function98f4b0, a_index: GUESS(low)
-// BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArrayBase::size, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArray::operator[], _data, _capacity, _size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager, BGSSaveLoadFileEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BGSSaveLoadManager::Function625850, BGSSaveLoadManager::Function6239f0, BGSSaveLoadFileEntry::Function614900, unk04, unk0C, g_saveLoadManager, kResetStateBits98f390, kUndefinedType, ClearValue, a_value, a_flags: GUESS(low)
+// BGSSaveLoadManager::Function625850, BGSSaveLoadManager::Function6239f0, BGSSaveLoadFileEntry::Function614900, g_saveLoadManager, kResetStateBits98f390, kUndefinedType, ClearValue, a_value, a_flags: GUESS(low)
 // BSTEventSink, BSScaleformExternalTexture, BSFixedString, GFxValue, Functionfd6590: from the included headers, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 #pragma once
 
 #include <cstddef>
@@ -19,59 +22,11 @@
 #include "bsscaleform/GFxValue.h"
 #include "declarations/BSTEventSink.h"
 #include "unmapped/support/FreeFunction_fd6590.h"
+#include "../../bscore/BSScrapArray.h"
 
 class BSSaveDataEvent;
 struct BGSSaveLoadManagerEvent;
 
-// The storage half of the engine array.
-class BSTArrayHeapAllocator
-{
-public:
-    void*         _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-// The length half of the engine array.
-class BSTArrayBase
-{
-public:
-    // Returns the number of items.
-    std::uint32_t size() const { return _size; }
-
-    std::uint32_t _size;  // 00
-    std::uint32_t unk04;  // 04
-};
-
-// A partial view of the engine array.
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    // Returns the storage as items.
-    T* data() const { return static_cast<T*>(_data); }
-
-    // Returns the item at a position.
-    T& operator[](std::uint32_t a_pos) { return data()[a_pos]; }
-
-    // Returns the first item, or null when the array is empty.
-    T* begin() const
-    {
-        if (_size == 0) {
-            return nullptr;
-        }
-        return data();
-    }
-
-    // Returns the place after the last item, or null when the array is empty.
-    T* end() const
-    {
-        if (_size == 0) {
-            return nullptr;
-        }
-        return data() + _size;
-    }
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // An entry of the save-game list.

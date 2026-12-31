@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc11e80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared explicit axis pointers and reciprocal scales, packed set and setr operations and reversed the bounds store order."
+      ],
+      "still_differs": "The upper endpoint is read first when the lower is stored first. Axis pointers and the offset receive different registers.",
+      "suspected_cause": "The packing helper may keep all three tables live across both endpoint loads.",
+      "best_similarity": 57.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

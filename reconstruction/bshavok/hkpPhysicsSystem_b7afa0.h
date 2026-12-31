@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance only; the 2013 symbol map; run-time type information of the image; community declarations in the included headers; the pinned image listing).
+// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance only; the 2013 sibling symbol map; CrashLogger PDB names; run-time type information of the image; community declarations in the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -8,7 +8,8 @@
 // hkpPhysicsSystem: EXE_RTTI STANDIN; the class whose destructor frees the four arrays
 // rigidBodies, constraints, actions, phantoms, a_index: GUESS(low); the arrays are named after the function that removes from each
 // RemoveAt: SYMBOLS(tesv-2013-map); declared by hkArray_b7afa0.h
-// unk50, unk58, unk60: GUESS(low)
+// shape: CRASHLOGGER_PDB(59818@2026.10.24); shape in the embedded collision body
+// unk10, unk50, unk58, unk60: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,8 +20,13 @@
 #include "hkReferencedObject_aa26b0.h"
 
 // The element classes are referenced objects. Their merged headers do not share a base class that declares
-// RemoveReference, so these views show that base and nothing else.
-class hkpRigidBody_b7afa0 : public hkReferencedObject {};
+// RemoveReference, so these views keep the counted base. The rigid body also exposes its shape.
+class hkpRigidBody_b7afa0 : public hkReferencedObject
+{
+public:
+    std::uint8_t unk10[0x10];  // 10
+    const void* shape;         // 20
+};
 class hkpConstraintInstance_b7afa0 : public hkReferencedObject {};
 class hkpAction_b7afa0 : public hkReferencedObject {};
 class hkpPhantom_b7afa0 : public hkReferencedObject {};

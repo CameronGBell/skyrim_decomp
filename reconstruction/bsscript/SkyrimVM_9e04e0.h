@@ -1,17 +1,23 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSSpinLock.h and bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original reconstruction with the labelled declarations below.
+// Adapted bodies: none known. The origin check reports SpinLockGuard::SpinLockGuard and SpinLockGuard::~SpinLockGuard as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:192 resembles SpinLockGuard::SpinLockGuard
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_3_f4.cpp:100 resembles SpinLockGuard::~SpinLockGuard
 // SkyrimVM, TESUniqueIDChangeEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::handlePolicy, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSpinLock, Lock, BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, owningThread, lockCount, ScriptMemoryContext, g_memoryContext_tls_0x768, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, previous, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, kContinue, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, SlotNN, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// BSSpinLock, Lock: from bscore/BSSpinLock.h, labelled there
+// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing, lock, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk04, unk14, unk178, unk218, unk3A9, unk5A1, unk72C: GUESS(low) STANDIN; placeholder names
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+#include "../bscore/MemoryContextScope.h"
+#include "../bscore/BSSpinLock.h"
+#include <intrin.h>
 
 using VMHandle = std::uint64_t;
 
@@ -40,34 +46,6 @@ public:
     std::uint8_t prefixInterfaces[0x168];  // 008
 };
 
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t a_pauseAttempts);
-
-    void Unlock()
-    {
-        // Load fence orders the lock state reads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Full fence publishes the released owner.
-                _mm_mfence();
-                // Atomic exchange releases the lock word.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // The atomic release updates the shared count.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-private:
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
-};
-
 class SpinLockGuard
 {
 public:
@@ -83,21 +61,7 @@ private:
     BSSpinLock* lock;
 };
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryContext
-{
-public:
-    ScriptMemoryContext() : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = 0x14;
-    }
-
-    ~ScriptMemoryContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
+constexpr std::uint32_t kScriptMemoryContext = 20;
 
 struct TESUniqueIDChangeEvent
 {
@@ -201,9 +165,6 @@ struct UpdateDataEvent
     VMHandle handle;         // 10
 };
 
-// noexcept: non-throwing operation matching the target signature
-void FreeUpdateEvent(UpdateDataEvent* a_event, std::size_t a_size) noexcept;
-
 class UpdateEventPtr
 {
 public:
@@ -238,7 +199,7 @@ private:
     {
         // The final atomic release owns destruction.
         if (a_entry && _InterlockedExchangeAdd(&a_entry->refCount, -1) == 1) {
-            FreeUpdateEvent(a_entry, sizeof(*a_entry));
+            delete a_entry;
         }
     }
 

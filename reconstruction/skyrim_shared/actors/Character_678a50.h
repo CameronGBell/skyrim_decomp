@@ -1,20 +1,16 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, TESNPC, TESBoundObject, TESActorBaseData, ExtraDataList, SetObjectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character, TESNPC, TESActorBaseData, ExtraDataList, SetObjectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // Character::Function678a50, Character::Function6a0e40, Character::Function17fcd0, Character::Function3016e0, ExtraDataList::Function169670, TESActorBaseData::Function1dcb60, TESActorBaseData::Function1dcba0, Owner14219e5d0, Owner14219e5d0::Function64df30, g_owner14219e5d0, Unk_00 to Unk_83, unk00, unk08, unk30, unk40, unk48: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm_6b3a20.h"
 
 class Character;
-
-class TESBoundObject
-{
-public:
-    std::uint8_t unk00[0x30];  // 00
-};
 
 class TESActorBaseData
 {

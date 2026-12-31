@@ -1,22 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPathingLocation, BSPathingCell, BSTSmartPointer, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation, BSPathingCell, BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // Pathing, Pathing::Function4d7280, Pathing::FindCell4dae30, PathingSubject4d7280, unk00, position, BSPathingCell::references, BSPathingCell::spare0C, BSTSmartPointer::cell, held, unk08, unk10, unk18, unk20, unk28, unk2A, unk2B, unk2C: GUESS(low)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Adapted bodies: none
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:107, for the reference release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSPathingCell
 {

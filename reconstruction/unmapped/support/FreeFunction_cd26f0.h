@@ -1,19 +1,30 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functioncd26f0, Functionfc79a0, Objcd26f0, g_vtablecd26f0, g_countcd26f0, vtable00: GUESS(low)
+// g_countcd26f0, Slot00, Functioncd26f0, Basecd26f0, Objcd26f0: GUESS(low)
 #pragma once
+#include <intrin.h>
 
 #include <cstddef>
 
-extern void* g_vtablecd26f0[];
 extern long g_countcd26f0;
 
-struct Objcd26f0
+struct Basecd26f0
 {
-    void** vtable00;
+    ~Basecd26f0();
+    virtual void Slot00();
 };
-static_assert(offsetof(Objcd26f0, vtable00) == 0x00, "Objcd26f0::vtable00 offset");
 
-void Functionfc79a0(Objcd26f0* a_obj);
-void Functioncd26f0(Objcd26f0* a_obj);
+struct Objcd26f0 : Basecd26f0
+{
+    ~Objcd26f0();
+    void Slot00() override;
+};
+
+inline Objcd26f0::~Objcd26f0()
+{
+    // The shared live count must be decremented atomically.
+    _InterlockedDecrement(&g_countcd26f0);
+}
+
+void Functioncd26f0(Objcd26f0* a_object);

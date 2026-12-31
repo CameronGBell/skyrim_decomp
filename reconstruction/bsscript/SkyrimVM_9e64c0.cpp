@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout). See SkyrimVM_9e64c0.h for F4 sibling comparisons of included definitions.
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e64c0 SkyrimVM::LoadPairedRegistrations
 // Adapted bodies: none

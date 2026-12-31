@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x44ba30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two rounds of the copy of the data list"
+      ],
+      "still_differs": "the prologue, the order of the guard test, and the size check of the array allocation; about 61% of the instructions",
+      "suspected_cause": "the form of the array allocation",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??RCalculateActorScenePackageFunctor@@QEAAIPEAVBGSSceneAction@@@Z": {
+      "rva": 3842176,
+      "size": 131
+    },
+    "?GetAliasHandle@TESQuest@@QEAA?AUObjectRefHandle@@I@Z": {
+      "rva": 4031888,
+      "size": null
+    },
+    "?ApplyToActor@BGSSceneAction@@QEAAXPEAVBGSScene@@PEAVActor@@@Z": {
+      "rva": 3852000,
+      "size": null
+    },
+    "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ": {
+      "rva": 3104960,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??RCalculateActorScenePackageFunctor@@QEAAIPEAVBGSSceneAction@@@Z",
+        "rva": "0x3aa080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAliasHandle@TESQuest@@QEAA?AUObjectRefHandle@@I@Z",
+        "rva": "0x3d8590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyToActor@BGSSceneAction@@QEAAXPEAVBGSScene@@PEAVActor@@@Z",
+        "rva": "0x3ac6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

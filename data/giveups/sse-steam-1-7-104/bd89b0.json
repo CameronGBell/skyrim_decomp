@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd89b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the merged owning array template with an element of a text and a number",
+        "a base class or member whose destructor cleans up again"
+      ],
+      "still_differs": "the exception data has one more cleanup state, without an action, than the candidate",
+      "suspected_cause": "A second clean-up of the elements in a branch that is never taken",
+      "best_similarity": 100.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Direct indexing, separate storage helper under two compilers, explicit release and base range cleanup."
+      ],
+      "still_differs": "One exception state is missing despite agreement on the full aligned body.",
+      "suspected_cause": "The original array storage and element destruction may have different cleanup scopes.",
+      "best_similarity": 100.0,
+      "similarity_basis": "138 of 138 aligned bytes, exception metadata differs",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

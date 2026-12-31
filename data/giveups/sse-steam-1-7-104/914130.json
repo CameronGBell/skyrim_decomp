@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x914130",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a shared partition loop with an inlined comparator, reference and pointer pivots, and fast floating point."
+      ],
+      "still_differs": "The pivot index stays scaled in the loop and the conditional order differs.",
+      "suspected_cause": "The inlined item access and sort predicate may need to share a caller context.",
+      "best_similarity": 36.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

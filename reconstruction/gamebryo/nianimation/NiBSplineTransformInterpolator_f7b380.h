@@ -1,26 +1,21 @@
-// Source exposure: mixed (pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineTransformInterpolator: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // value, translationHandle, rotationHandle, scaleHandle: GUESS(low)
-// NiQuatTransform, NiPoint3, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuatTransform, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuatTransform::LoadBinary: GUESS(low); the transform layouts follow the measured offsets
 // Adapted bodies: none known. ReadValue resembles a helper in the sibling source named below; that
 // file was not opened while drafting and nothing was adapted from it.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/staging/blk_00a80000_o2.cpp:3546 resembles ReadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3546 resembles ReadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include "NiBSplineInterpolator_f77f50.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
-// NiPoint3, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
+// NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct NiQuaternion
 {
     float w;

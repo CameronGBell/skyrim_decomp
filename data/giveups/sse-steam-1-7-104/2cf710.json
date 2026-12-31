@@ -25,6 +25,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/2cf710/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 40 forms of the iterators and the loop"
+      ],
+      "still_differs": "the search for the first entry uses a flag, and other registers; about 41% of the instructions",
+      "suspected_cause": "iterator class",
+      "best_similarity": 59.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

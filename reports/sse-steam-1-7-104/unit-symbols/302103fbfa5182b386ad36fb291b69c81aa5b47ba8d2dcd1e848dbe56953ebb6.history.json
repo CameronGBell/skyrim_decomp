@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/302103fbfa5182b386ad36fb291b69c81aa5b47ba8d2dcd1e848dbe56953ebb6.json",
+  "versions": [
+    {
+      "sha256": "302103fbfa5182b386ad36fb291b69c81aa5b47ba8d2dcd1e848dbe56953ebb6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsInMidair@Actor@@QEAA_NXZ",
+        "?GetMount@Actor@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?GetCharacterController_14067BDF0@AIProcess@@QEBAPEAVbhkCharacterController@@XZ"
+      ]
+    }
+  ]
+}

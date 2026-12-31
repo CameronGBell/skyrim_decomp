@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd50b60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "resize written as one inline member and as separate shrink and release helpers",
+        "backward destruction loop with an index and with a pointer"
+      ],
+      "still_differs": "one alignment instruction inside the loop",
+      "suspected_cause": "another nesting of the array's inline helpers",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 9.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

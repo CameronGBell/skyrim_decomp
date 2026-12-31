@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x67bac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested by-value flag helpers and repeated mount process reads",
+        "Tested named scale locals and two-stage move options initialization",
+        "Tested cached target coordinates and direction unitization forms",
+        "Tested constructor and aggregate forms for the move options",
+        "Tested controller caching and tail virtual call arrangements",
+        "Published the best direct candidate at the register-schedule wall"
+      ],
+      "still_differs": "Register allocation and scheduling remain different in the mount and controller paths",
+      "suspected_cause": "Local live ranges and call setup choose different scratch registers",
+      "best_distance": 10.75,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/67bac0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two point classes",
+        "three forms of the sum",
+        "a getter for the character controller"
+      ],
+      "still_differs": "one component of the position stays in a register over a call in the target",
+      "suspected_cause": "the vector class",
+      "best_similarity": 82.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "accessors for the process and the controller"
+      ],
+      "still_differs": "one number is kept in another register",
+      "suspected_cause": "an accessor of the target",
+      "best_similarity": 82.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft; five forms of the position update"
+      ],
+      "still_differs": "the register of one coordinate and the load of the mount",
+      "suspected_cause": "another order of the position update",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

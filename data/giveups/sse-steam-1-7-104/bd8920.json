@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd8920",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the merged owning array template with a text element",
+        "loops written with an index and with a pointer"
+      ],
+      "still_differs": "the order in which the size and the data pointer are read, and the extra cleanup state of 0xbd89b0",
+      "suspected_cause": "A second clean-up of the elements in a branch that is never taken",
+      "best_similarity": 97.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Array template and direct loop plus 113 private variants."
+      ],
+      "still_differs": "Source loads occur in a different order and the candidate lacks an exception state without a cleanup action.",
+      "suspected_cause": "The lifetime of a temporary string slot may affect both ordering and unwind state.",
+      "best_similarity": 97.83,
+      "similarity_basis": "135 of 138 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

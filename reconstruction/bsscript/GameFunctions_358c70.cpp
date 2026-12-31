@@ -29,7 +29,7 @@ bool GameFunctions::Lock(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scri
                     lock->baseLevel = static_cast<std::int8_t>(level);
                 }
                 lock->SetLocked(true);
-                a_thisObj->Function2df840();
+                a_thisObj->AddLockChange();
                 if (ownerLock > 0) {
                     DoorTeleportData* const data = a_thisObj->GetTeleportData();
                     if (data) {

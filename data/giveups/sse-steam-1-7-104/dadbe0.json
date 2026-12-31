@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdadbe0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several receiver checks",
+        "helpers that read the coordinates"
+      ],
+      "still_differs": "the error path and the order of the first reads",
+      "suspected_cause": "not known",
+      "best_similarity": 83.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

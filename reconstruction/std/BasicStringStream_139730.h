@@ -14,7 +14,7 @@ namespace std
 }
 
 // Nothing uses this type. It is here because a header in this repository has to declare the class its file is named
-// after, and the compared function belongs to std::basic_stringstream, which the compiler's own header declares.
+// after, and the compared function belongs to std::basic_stringstream, which the standard library declares.
 struct BasicStringStream
 {
 };

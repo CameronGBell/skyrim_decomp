@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6c040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a free function, a destructor with a member array, several loop forms"
+      ],
+      "still_differs": "which saved register holds the object and which the loop counter",
+      "suspected_cause": "the function may be a member that the compiler ranks differently",
+      "best_similarity": 74.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "index, pointer and iterator loops",
+        "other forms of the bound and the slot"
+      ],
+      "still_differs": "agrees only with a small class around the index",
+      "suspected_cause": "the array has a cursor class of its own",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

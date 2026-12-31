@@ -1,17 +1,24 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: taken from skyrim/interface/GFxValue_9a8880.h of pull request 4634 at 25741b858b (same contributor, MIT); names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_7_f4.cpp:61 resembles GFxValue::IsDisplayObject (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:754 resembles GFxValue::GetMember (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: GFxValue::GFxValue (src/RE/G/GFxValue.cpp:476, :485, :494 and :525, MIT), GFxValue::operator= (include/RE/G/GFxValue.h:318, MIT), GFxValue::SetMember, GFxValue::PushBack and GFxValue::ReleaseManagedValue (src/RE/G/GFxValue.cpp:824, :902 and :1008, MIT), GFxValue::IsString, GFxValue::IsObject, GFxValue::IsArray, GFxValue::GetMember and GFxValue::SetArraySize (src/RE/G/GFxValue.cpp:681, :692, :704, :818 and :884, MIT), GFxValue::GetString, GFxValue::Invoke, GFxValue::GetArraySize, GFxValue::GetElement and GFxValue::SetElement (src/RE/G/GFxValue.cpp:735, :829, :877, :889 and :895, MIT); all through SmithingMenu_9270f0.h of pull request 4603 at b1d25081d4 (same contributor, MIT); the copy assignment follows skyrim/interface/FreeFunction_991670.h of pull request 4577 at 5a0fb00bf7 (same contributor, MIT)
+// Adapted bodies: GFxValue::operator==, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:632 (MIT). Changes: defined inside the class, on the plain constants of this header, without the wide text case (the class declares no wide text).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ValueUnion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GFxValue::GFxValue, GFxValue::~GFxValue, IsManagedValue, IsDisplayObject, ReleaseManagedValue, _objectInterface, _type, _value, number, boolean, string, obj, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kUndefined, kBoolean, kNumber, kString, kObject, kArray, kDisplayObject, kTypeMask, a_val, a_obj, a_data, a_name, a_value, a_isDObj, a_result, a_args, a_numArgs, a_size, a_idx, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kUndefined, kBoolean, kNumber, kString, kObject, kArray, kDisplayObject, kValueMask, kTypeMask, a_val, a_obj, a_data, a_name, a_value, a_isDObj, a_result, a_args, a_numArgs, a_size, a_idx, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectInterface::ObjectAddRef, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::SetMember, ObjectInterface::Invoke, ObjectInterface::SetArraySize, ObjectInterface::GetElement, ObjectInterface::SetElement, ObjectInterface::PushBack, ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectInterface::GetArraySize, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::SetElement, GFxValue::GetString, GFxValue::Invoke, GFxValue::GetMember, GFxValue::SetMember, GFxValue::SetArraySize, GFxValue::PushBack, IsString, IsArray, IsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::operator==: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kManagedBitIndex, GFxValue::unk0C, a_characters, a_truth, a_number: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 // A script value. Declared again because the merged bsscaleform/GFxValue.h can hold neither a text nor a truth value
 // and lacks the member and array calls of the object interface.
@@ -41,6 +48,7 @@ public:
     static constexpr std::uint32_t kObject = 0x06;
     static constexpr std::uint32_t kArray = 0x07;
     static constexpr std::uint32_t kDisplayObject = 0x08;
+    static constexpr std::uint32_t kValueMask = 0x0F;
     static constexpr std::uint32_t kTypeMask = 0x8F;
     static constexpr std::uint32_t kManagedBitIndex = 6;
 
@@ -127,6 +135,24 @@ public:
     GFxValue& operator=(T a_number)
     {
         return *this = static_cast<double>(a_number);
+    }
+
+    // A comparison for any two values, not only numbers: first the kind, then what a value of that kind holds; texts by their characters, the rest by identity.
+    bool operator==(const GFxValue& a_rhs) const
+    {
+        if (_type != a_rhs._type) {
+            return false;
+        }
+        switch (_type & kValueMask) {
+        case kBoolean:
+            return _value.boolean == a_rhs._value.boolean;
+        case kNumber:
+            return _value.number == a_rhs._value.number;
+        case kString:
+            return std::strcmp(GetString(), a_rhs.GetString()) == 0;
+        default:
+            return _value.obj == a_rhs._value.obj;
+        }
     }
 
     // Whether the value holds a reference that its object interface must get back.

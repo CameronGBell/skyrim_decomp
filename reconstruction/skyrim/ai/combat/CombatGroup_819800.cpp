@@ -9,7 +9,7 @@
 // Counts one more member that attacks the target.
 void CombatGroup::AddAttacker(Actor* a_actor)
 {
-    if (CombatTarget* const target = FindTarget(a_actor->CreateHandle687400())) {
+    if (CombatTarget* const target = FindTarget(a_actor->GetHandle())) {
         ++target->attackerCount;
     }
 }

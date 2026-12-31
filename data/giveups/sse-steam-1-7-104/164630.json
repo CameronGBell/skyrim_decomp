@@ -28,6 +28,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/164630/2"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Early returns per branch; shared result bool; ternary in else branch; nested if-else with single return; local bool for else branch"
+      ],
+      "still_differs": "Candidate duplicates the true/false epilogue blocks (298/265 bytes) instead of merging the else-branch result test into one shared return tail.",
+      "suspected_cause": "A spelling or inline helper that shares the final boolean test and return epilogue across both arms.",
+      "best_similarity": 93.96,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "claude-sonnet-5.5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

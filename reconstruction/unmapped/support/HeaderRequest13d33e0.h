@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: AddHeader and the constructor of the header, from HeaderRequest::AddHeader and RequestHeader in unmapped/support/HeaderRequest_13423d0.h and .cpp of open pull request 4119 (commit a9ff0c2244, same contributor, CC0-1.0)
 // HeaderRequest13d33e0, AddHeader, unk0000, headers, a_name, a_value: GUESS(low) STANDIN; the original owner is unknown
-// RequestHeader13d33e0, name, value, RequestHeaderList13d33e0, Add, a_header, unk00: GUESS(low) STANDIN; the original names are unknown
+// RequestHeader13d33e0, name, value, RequestHeaderList13d33e0, Add, a_header, first, last, limit, count: GUESS(low) STANDIN; the original names are unknown
 // CopiedText: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
@@ -35,7 +35,11 @@ public:
     // Presumably appends a_header.
     void Add(RequestHeader13d33e0&& a_header);  // callee at 0x12ea460
 
-    std::uint8_t unk00[0x20];  // 00
+    // Add at 0x12ea460 uses the same prefix as FixedVector_1404890.h.
+    RequestHeader13d33e0* first;  // 00
+    RequestHeader13d33e0* last;   // 08
+    RequestHeader13d33e0* limit;  // 10
+    std::size_t           count;  // 18
 };
 
 // guess: a web request. Only its list of headers is known here.

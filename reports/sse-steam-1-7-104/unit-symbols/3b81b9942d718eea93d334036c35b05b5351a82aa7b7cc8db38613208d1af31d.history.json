@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b81b9942d718eea93d334036c35b05b5351a82aa7b7cc8db38613208d1af31d.json",
+  "versions": [
+    {
+      "sha256": "3b81b9942d718eea93d334036c35b05b5351a82aa7b7cc8db38613208d1af31d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?QueueStagePreloads@BGSDestructibleObjectForm@@QEAAXPEAVTESBoundObject@@W4IO_TASK_PRIORITY@@PEAVQueuedFile@@@Z",
+        "??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@",
+        "??_7?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@6B@",
+        "?Function1aa120@@YAIPEAVTESBoundObject@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSQueuedResourceCollectionBase@@QEAA@IPEAVQueuedFile@@@Z",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BQueuedFile@@@",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BPostFlushNotify@@@",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7TESModelAndAnimationHandles@AnimationSystemUtils@@6BQueuedFile@@@",
+        "??_7TESModelAndAnimationHandles@AnimationSystemUtils@@6BPostFlushNotify@@@",
+        "?AddRequest@TESQueuedHandles@TESModelDB@@QEAAXPEAVTESModel@@AEBUArgsType@DBTraits@BSModelDB@@@Z",
+        "?BeginProcessing@QueuedFile@@QEAAXXZ",
+        "??1?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@UEAA@XZ",
+        "??1?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSQueuedResourceCollectionBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

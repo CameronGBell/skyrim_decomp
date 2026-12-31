@@ -15,14 +15,17 @@
 #include <intrin.h>
 
 // Counted pointers that the hash tables of ScatterTableTraits_*.cpp store, and stand-ins for the objects they point to.
-// The compared functions only copy and assign these pointers. The pointers of the engine also have a destructor; no compared
-// function runs it, so it is not declared.
+// The compared functions of those files only copy and assign these pointers. The pointers of the engine also have a destructor; the one
+// compared function that runs it, 0x10953d0, has it in the derived RouterReference10953d0 of unmapped/support/FreeFunction_10953d0.h.
 
 // One owner of an object that carries its own count. The last owner deletes the object.
 template <class T>
 class CountedReference
 {
 public:
+    // Starts without an object.
+    CountedReference() : pObject(nullptr) {}
+
     // Takes one more reference to the other pointer's object.
     CountedReference(const CountedReference& arOther) : pObject(arOther.pObject)
     {

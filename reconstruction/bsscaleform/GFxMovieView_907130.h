@@ -1,13 +1,14 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing; the sources the included header names).
-// Code origin: declarations; GPtr and the constructor of GViewport follow the merged headers named under Adapted bodies, the constructor of GRectF is written from the pinned image listing
-// Adapted bodies: GPtr from the merged bsscaleform/BSScaleformManager_1170350.h and FreeFunction_1178880.h; the GViewport constructor from the merged skyrim/interface/BookMenu_908720.h, with its two lines of defaults in the order of the default constructor in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420f21b0.cpp:58 (CC0-1.0)
+// Code origin: declarations; GPtr and the constructor of GViewport with six numbers follow the merged headers named under Adapted bodies, the constructor of GRectF and the default constructor of GViewport are written from the pinned image listing, the latter with its last two lines as in the constructor beside it
+// Adapted bodies: GPtr from the merged bsscaleform/BSScaleformManager_1170350.h and FreeFunction_1178880.h; the GViewport constructor from the merged skyrim/interface/BookMenu_908720.h, with its two lines of defaults in the order of the default constructor in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420f21b0.cpp:58 (CC0-1.0); the last two lines of the default constructor of GViewport follow that constructor
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420f21b0.cpp:58
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The game links a changed copy of this library, whose classes stand in no class table of the image; the slots are those of the community headers and agree with the pinned image listing.
-// GFxMovieView, GFxMovieView::ScaleModeType, GFxMovieView::IsAvailable, GFxMovieView::GetVariable, GFxMovieView::SetViewport, GFxMovieView::SetViewScaleMode, GFxMovieView::GetVisibleFrameRect, GFxMovieView::SetSafeRect, GFxMovieView::Advance, GFxMovieView::Display, GFxMovieView::SetBackgroundAlpha, GFxMovieView::SetMouseCursorCount, GFxMovieView::Release, a_pathToVar, a_val, a_viewDesc, a_type, a_rect, a_deltaT, a_frameCatchUpCount, a_alpha, a_count, a_methodName, a_args, a_numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView, GFxMovieView::ScaleModeType, GFxMovieView::IsAvailable, GFxMovieView::GetVariable, GFxMovieView::SetViewport, GFxMovieView::GetViewport, GFxMovieView::GetControllerCount, GFxMovieView::SetViewScaleMode, GFxMovieView::GetVisibleFrameRect, GFxMovieView::SetSafeRect, GFxMovieView::Advance, GFxMovieView::Display, GFxMovieView::SetBackgroundAlpha, GFxMovieView::SetMouseCursorCount, GFxMovieView::Release, a_pathToVar, a_val, a_viewDesc, a_type, a_rect, a_deltaT, a_frameCatchUpCount, a_alpha, a_count, a_methodName, a_args, a_numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GViewport, bufferWidth, bufferHeight, left, top, width, height, scissorLeft, scissorTop, scissorWidth, scissorHeight, scale, aspectRatio, GViewport::flags, a_bufW, a_bufH, a_left, a_top, a_width, a_height: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRectF, right, bottom, a_right, a_bottom: STANDIN GUESS(low); the names of GRect in CommonLibSSE-NG, which has GRectF as GRect<float>
 // GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView::Invoke, a_name, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView::InvokeNoReturn: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieView::AddRef, GFxMovieView::Functiond00200, GPtr::object, a_source, a_object, a_arg1, a_arg2, unk34, Unk_01 to Unk_44: GUESS(low)
 // GFxValue: from bsscaleform/GFxValue.h, labelled there
@@ -15,7 +16,7 @@
 
 #include <cstdint>
 
-#include "bsscaleform/GFxValue.h"
+#include "GFxValue.h"
 
 // A counted pointer that takes over the reference it is made from.
 template <class T>
@@ -72,6 +73,17 @@ struct GRectF
 
 struct GViewport
 {
+    // One unit of an empty target, until a movie fills it in.
+    GViewport()
+    {
+        bufferWidth = bufferHeight = 0;
+        left = top = 0;
+        width = height = 1;
+        scissorLeft = scissorTop = scissorWidth = scissorHeight = 0;
+        flags = 0;
+        scale = aspectRatio = 1.0f;
+    }
+
     // The whole target rectangle without scissoring.
     GViewport(std::int32_t a_bufW, std::int32_t a_bufH, std::int32_t a_left, std::int32_t a_top, std::int32_t a_width, std::int32_t a_height) :
         bufferWidth(a_bufW),
@@ -115,10 +127,11 @@ public:
     virtual bool IsAvailable(const char* a_pathToVar) const;  // 0A
     virtual void Unk_0B(); virtual void Unk_0C(); virtual void Unk_0D(); virtual void Unk_0E(); virtual void Unk_0F(); virtual void Unk_10();
     virtual bool GetVariable(GFxValue* a_val, const char* a_pathToVar) const;  // 11
-    virtual void Unk_12(); virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17();
+    virtual void Unk_12(); virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16();
+    virtual bool Invoke(const char* a_name, GFxValue* a_result, const GFxValue* a_args, std::uint32_t a_numArgs);  // 17
     virtual void Unk_18();
     virtual void SetViewport(const GViewport& a_viewDesc);  // 19
-    virtual void Unk_1A();
+    virtual void GetViewport(GViewport* a_viewDesc) const;  // 1A
     virtual void SetViewScaleMode(ScaleModeType a_type);  // 1B
     virtual void Unk_1C(); virtual void Unk_1D(); virtual void Unk_1E();
     virtual GRectF GetVisibleFrameRect() const;  // 1F
@@ -132,7 +145,9 @@ public:
     virtual void Unk_2C(); virtual void Unk_2D(); virtual void Unk_2E(); virtual void Unk_2F(); virtual void Unk_30(); virtual void Unk_31();
     virtual void Unk_32(); virtual void Unk_33(); virtual void Unk_34(); virtual void Unk_35(); virtual void Unk_36(); virtual void Unk_37();
     virtual void SetMouseCursorCount(std::uint32_t a_count);  // 38
-    virtual void Unk_39(); virtual void Unk_3A(); virtual void Unk_3B(); virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E();
+    virtual void Unk_39(); virtual void Unk_3A();
+    virtual std::uint32_t GetControllerCount() const;  // 3B
+    virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E();
     virtual void Unk_3F(); virtual void Unk_40(); virtual void Unk_41(); virtual void Unk_42(); virtual void Unk_43(); virtual void Unk_44();
     virtual void Release();  // 45
 

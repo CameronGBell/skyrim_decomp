@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x43ba60",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "three forms of the difference of two sets of planes, with a copy for level 1"
+      ],
+      "still_differs": "the planes are addressed with offsets from the level counter; about 63% of the instructions",
+      "suspected_cause": "the real layout of the planes",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

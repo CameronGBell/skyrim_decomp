@@ -1,14 +1,17 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
-// ActorProcess, PlayerCharacter, Actor::StopInteractingQuick: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, MiddleHighProcessData, currentFurnitureMarkerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::LeaveFurniture722b70, ActorProcess::TryKeepFurnitureUse722310, PlayerCharacter::Function741350, g_player3230778, useState308, unk30A, unk30C, gap2EC, actor, gap00, gap000, kNoMarker, quick: GUESS(low)
+// ActorProcess, PlayerCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::StopInteractingQuick: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// MiddleHighProcessData, currentFurnitureMarkerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// ActorProcess::LeaveFurniture722b70, ActorProcess::TryKeepFurnitureUse722310, PlayerCharacter::Function741350, g_player3230778, useState308, unk30A, unk30C, gap2EC, actor, gap00, gap000, kNoMarker: GUESS(low)
 // middleHigh: GUESS(low); the community header declares a member of this name and offset in AIProcess, the community name of this class
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsscript/Actor_6c5220.h"
 
 class PlayerCharacter
 {
@@ -18,12 +21,6 @@ public:
 };
 
 extern PlayerCharacter* g_player3230778;
-
-class Actor
-{
-public:
-    void StopInteractingQuick(bool quick);
-};
 
 struct MiddleHighProcessData
 {

@@ -8,7 +8,7 @@
 bool ActorMover::Function790a90()
 {
     bool result = false;
-    BSTSmartPointer<MovementControllerNPC> controller(actor->CurrentMovementController());
+    BSTSmartPointer<MovementControllerNPC> controller(actor->QMovementControllerNPC());
     if (controller) {
         MovementValueSource3350908* const target = static_cast<MovementValueSource3350908*>(controller->QueryInterface(&g_movementInterfaceKey3350908));
         if (target) {

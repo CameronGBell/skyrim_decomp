@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149aef0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged sibling's form; about 100 forms"
+      ],
+      "still_differs": "the order of the last additions",
+      "suspected_cause": "another form of the counter",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

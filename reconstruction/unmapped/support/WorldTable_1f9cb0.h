@@ -27,7 +27,7 @@ public:
 static_assert(sizeof(WorldForms) == 0x40, "WorldForms size");
 
 // The world spaces, by form ID.
-class WorldTable : public FormTable1f8e80<std::uint32_t, WorldForms*>
+class WorldTable : public Heap1f8e80, public FormTable1f8e80<std::uint32_t, WorldForms*>
 {
 public:
     // Each finds the entry of a world space, or makes it when there is none, and adds a form to it.

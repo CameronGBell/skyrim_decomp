@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116ba60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged neighbour 0x1169590 with other loop conditions"
+      ],
+      "still_differs": "two swapped registers; about 17% of the instructions",
+      "suspected_cause": "register allocation around the inline lock",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

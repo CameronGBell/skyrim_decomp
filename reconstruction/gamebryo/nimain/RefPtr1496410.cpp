@@ -1,8 +1,9 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x21eda0 (gamebryo/nimain/RefPtr21eda0): source copied, names replaced by placeholders.
+// Code origin: written after its twin, the merged 0x21eda0 (gamebryo/nimain/RefPtr21eda0), and checked against the pinned image listing; the names are stand-ins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1496410 RefPtr1496410::operator=
 // CI hash: 0x1496410 ??4RefPtr1496410@@QEAAAEAV0@AEBV0@@Z
+// Adapted bodies: the function and its classes, from gamebryo/nimain/RefPtr21eda0
 #include "RefPtr1496410.h"
 
 // Assign a reference-counted object pointer, updating reference counts atomically.

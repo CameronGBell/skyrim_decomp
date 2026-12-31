@@ -10,7 +10,7 @@
 
 #include "Element1459d00.h"
 
-// Kept apart from Element1459d00.cpp, whose functions do not need the declarations below. The original grouping is not known.
+// The range copy and the vector growth operations share the element layout in Element1459d00.h.
 
 // Functions of the library that the image has as functions of their own. They are declared here so that they are called, and are
 // not written in this unit.

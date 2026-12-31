@@ -1,6 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; two F4 sibling bodies named by the origin check only, not opened).
 // Code origin: the array template and Resize follow BSTArray_10f390.h and .cpp of the open PR #4082 at 94f73a4b0a (same contributor, MIT), whose Resize follows the merged bsscript/SkyrimVM_9d5630.cpp (0x9d5630); the elements are from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4_mbsscraparray-bstarray.cpp:79 resembles BSTArray::DestroyElements (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::Resize from ScriptValueArray::Resize (reconstruction/bsscript/SkyrimVM_9d5630.cpp, the matched 0x9d5630) through the open PR #4082 at 94f73a4b0a (same contributor, MIT); BSTArray::~BSTArray, in the header, from the merged reconstruction/bscore/BSTArray.h
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged bscore/BSTArray.h declares its array without the storage functions and without a way to destroy elements
 // Allocate, Reallocate: GUESS(low); named after the two functions of the allocator functor in the community headers, which seem to do the same

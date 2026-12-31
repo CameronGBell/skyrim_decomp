@@ -9,6 +9,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorTreeNode.cpp:216
 #pragma once
 #include <cstdint>
+#include "../../../bscore/BSFixedString.h"
 class CombatBehaviorTreeNode;
 struct CombatBehaviorStack {
     char* buffer;
@@ -37,7 +38,6 @@ public:
     void Push(const CombatBehaviorTreeNode* const* node);
     void Descend(unsigned int index);
 };
-class BSFixedString { const char* data; };
 class CombatBehaviorTreeNode {
 public:
     virtual ~CombatBehaviorTreeNode();

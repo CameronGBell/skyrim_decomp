@@ -26,7 +26,10 @@ class hkEnum
 {
 public:
     // Reads the stored value back as the enumerator.
-    operator E() const { return static_cast<E>(storage); }
+    E Get() const
+    {
+        return E(storage);
+    }
 
     S storage;  // 00
 };

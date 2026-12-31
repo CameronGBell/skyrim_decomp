@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39df9a29e9f1221d26019e2ed825aa24ba484f9e8709789321f8fb46039de55e.json",
+  "versions": [
+    {
+      "sha256": "39df9a29e9f1221d26019e2ed825aa24ba484f9e8709789321f8fb46039de55e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Submit_12f0ba0@@YA?AVAsyncOperationProxy@bnet@@AEBUUpload12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@@Z",
+        "?IsReady_12fce70@@YA_NXZ",
+        "?FailRequest_12db100@@YA?AVAsyncOperationProxy@bnet@@_K$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@2@@Z",
+        "?BuildRequest_1342b60@@YA?AV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@_K0AEBVHeaderList12e9730@@AEBV?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@2@_N3@Z",
+        "?GetContext_12fc5f0@@YAPEAUOnlineContext@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?Callee1343350@@YAPEAUUploadOperation_12f0ba0@@PEAX$$QEAV?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "?ConditionalCallAt12d7080@@YAXPEAX@Z",
+        "?Function12fc810@@YAPEAUSettings_12fc810@@XZ",
+        "?Unk_0F@Settings_12fc810@@QEAAEXZ",
+        "?Start@OnlineClient@@QEAA?AVAsyncOperationProxy@bnet@@$$QEAUGuardB_12f0880@@@Z",
+        "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VResponse12e9730@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@XZ",
+        "??1?$UniquePtr@VUploadRequest_12f0ba0@@@bnet@@QEAA@XZ",
+        "??1GuardB_12f0880@@QEAA@XZ"
+      ]
+    }
+  ]
+}

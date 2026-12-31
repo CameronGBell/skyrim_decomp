@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1579120",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "changed parameter types",
+        "changed declaration order",
+        "used a const reference key or a local table copy",
+        "used a ternary or if else",
+        "tried other index forms",
+        "ran a recipe sweep"
+      ],
+      "still_differs": "One scratch register differs for the first table entry pointer. The size is equal.",
+      "suspected_cause": "A register allocation choice that no tried form moved.",
+      "best_similarity": 96.7,
+      "similarity_basis": "similar bytes of the best align 264/273",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1579120.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other spellings of the entry walk"
+      ],
+      "still_differs": "The entry pointer has another scratch register.",
+      "suspected_cause": "Order of the variables in register allocation.",
+      "best_similarity": 89.4,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -27,19 +27,20 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b322ed020ac903f409d8142cd0ad0cfbe56880529607091a78d760274fc3ccb9",
+        "object_sha256": "34ac027610c29ba4dd50cd0bff517127e8c0feca76c9672a9df6aa567e0f549b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscript/TESQuest_3dacb0.h",
           "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.cpp",
           "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 52876103914,
     "rva": "0x38cd70",
     "schema": 2,
-    "source_sha256": "fcf9f625fad9b0681f4b8024c0b749d4701624473552adb7609e22f3507dfe4b",
+    "source_sha256": "72703da8fb842bd5f78b53c15fa6ff9a190dbf95d5c14e95d243b29c4b67e465",
     "status": "pass",
     "symbols": [
       "?InitItemImpl@BGSDialogueBranch@@UEAAXXZ"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "83f153af44480138a8d90e40910ac8d9f36a9b30bdffdcd26a45166254745c28",
           "code_sections": 1,
-          "object_sha256": "b322ed020ac903f409d8142cd0ad0cfbe56880529607091a78d760274fc3ccb9"
+          "object_sha256": "34ac027610c29ba4dd50cd0bff517127e8c0feca76c9672a9df6aa567e0f549b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.cpp",
-          "source_revision": "fcf9f625fad9b0681f4b8024c0b749d4701624473552adb7609e22f3507dfe4b"
+          "source_revision": "72703da8fb842bd5f78b53c15fa6ff9a190dbf95d5c14e95d243b29c4b67e465"
         },
         "symbol_map_sha256": "afcbb5cbe05f0fcfa1686aeb4c13034043738d47a12327fade31a350068c630f",
         "target": {
@@ -179,12 +180,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.cpp",
-    "digest": "fcf9f625fad9b0681f4b8024c0b749d4701624473552adb7609e22f3507dfe4b",
+    "digest": "72703da8fb842bd5f78b53c15fa6ff9a190dbf95d5c14e95d243b29c4b67e465",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscript/TESQuest_3dacb0.h",
       "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.cpp",
       "reconstruction/skyrim_shared/dialogue/BGSDialogueBranch_38cd70.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },

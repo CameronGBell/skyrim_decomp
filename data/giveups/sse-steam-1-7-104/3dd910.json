@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dd910",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the native search of the array",
+        "cached and uncached counts",
+        "iterators and several equal loop conditions"
+      ],
+      "still_differs": "only the stop conditions of the two target searches",
+      "suspected_cause": "the bound of the search in the heap array is written in another way",
+      "best_similarity": 99.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

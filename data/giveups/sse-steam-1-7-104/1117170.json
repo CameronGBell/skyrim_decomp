@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1117170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms with both compilers; memory block and append written by hand"
+      ],
+      "still_differs": "registers of the object, the shape, the points and the memory block; about 60% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

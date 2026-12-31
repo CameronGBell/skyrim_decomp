@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG smart-pointer helpers).
 // Code origin: The compared method was reconstructed from the pinned image listing; the smart-pointer helpers are adapted as credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
 // BSAnimationGraphManager::NotifyAnimationGraph: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager::useCount: GUESS(low)
 // BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::DropReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the release helper's local name is inferred.
@@ -10,6 +11,7 @@
 
 #include <cstdint>
 #include <intrin.h>
+#include "IAnimationGraphManagerHolder_6b6920.h"
 
 class BSFixedString;
 
@@ -46,12 +48,4 @@ public:
 
     // 00
     T* _ptr;
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();                              // 00
-    virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);  // 01
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const = 0;  // 02
 };

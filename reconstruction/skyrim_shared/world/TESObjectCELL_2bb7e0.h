@@ -1,24 +1,21 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, merged units of this project).
+// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, merged units of this project, community declarations, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: CellFlagBit follows the by-value bit test of the merged unit reconstruction/skyrim_shared/world/TESObjectCELL.h (TestBit); none from outside this project.
-// SPDX-License-Identifier: CC0-1.0
-// TESObjectCELL, TESForm, Actor, PlayerCharacter: EXE_RTTI
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESObjectCELL: EXE_RTTI
 // TESObjectCELL::GetOwner, cellFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL::IsOffLimitsTo, TESObjectCELL::AllowsVisitor, TESObjectCELL::IsPublicOrHandChanged, CellFlagBit, g_playerCharacterSingleton, g_actor31df300, statusFlagsBEC, kPublicAreaBit, kHandChangedBit, unk08, unk10, unk18, unk20, unk42, gap000, visitor, cellBits, flags, bit: GUESS(low)
+// TESObjectCELL::IsOffLimitsTo, TESObjectCELL::AllowsVisitor, TESObjectCELL::IsPublicOrHandChanged, CellFlagBit, g_playerCharacterSingleton, g_actor31df300, kPublicAreaBit, kHandChangedBit, unk20, unk42, visitor, cellBits, flags, bit: GUESS(low)
+// Actor: EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// TESForm: EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// playerFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerFlags::tutorialFlags: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "../actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class Actor;
-
-class PlayerCharacter
-{
-public:
-    std::uint8_t gap000[0xBEC];
-    // BEC: a status byte; bit 2 lets the check below run for the special actor
-    std::uint8_t statusFlagsBEC;
-};
 
 extern PlayerCharacter* g_playerCharacterSingleton;
 // Guess: an actor the game keeps in a global; the check below skips it unless the player status bit is set.
@@ -29,16 +26,6 @@ inline bool CellFlagBit(std::uint32_t flags, std::uint32_t bit)
 {
     return ((flags >> bit) & 1) != 0;
 }
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
-};
 
 class TESObjectCELL : public TESForm
 {

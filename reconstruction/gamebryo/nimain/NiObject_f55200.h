@@ -2,14 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiControllerSequence, NiObject, NiRefObject: EXE_RTTI
-// NiObject::NiObject, BSFixedString::Copy, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, NiPointer, MemoryManager, InterpArrayItem, IDTag, NiInterpolator, NiInterpController, NiBlendInterpolator, NiTextKeyExtraData, NiControllerManager, NiAVObject, NiStringPalette, BSAnimNote: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::NiPointer, NiPointer::~NiPointer, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, _ptr, _data, _refCount, interpolator, interpCtlr, blendInterp, blendIdx, avObjectName, propertyType, ctlrType, ctlrID, interpolatorID, name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, unkA2, unkA4, animNotes, numNotes, removableObjects, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject::NiObject, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPointer, MemoryManager, InterpArrayItem, IDTag, NiInterpolator, NiInterpController, NiBlendInterpolator, NiTextKeyExtraData, NiControllerManager, NiAVObject, NiStringPalette, BSAnimNote: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::NiPointer, NiPointer::~NiPointer, _ptr, _refCount, interpolator, interpCtlr, blendInterp, blendIdx, avObjectName, propertyType, ctlrType, ctlrID, interpolatorID, name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, unkA2, unkA4, animNotes, numNotes, removableObjects, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SequenceHeapObject, g_memoryManager, g_memoryManagerState, kFloatLowest, kFloatHighest, kNoAnimNote, unk0C, unk19, unk1A, unk1C, unk34, unk5C, unk7C: GUESS(low)
+// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class MemoryManager
 {
@@ -31,20 +34,6 @@ struct SequenceHeapObject
         }
         return g_memoryManager.Allocate(size, 0, false);
     }
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString() :
-        _data(nullptr)
-    {
-    }
-    ~BSFixedString();
-
-    void Copy(const BSFixedString& other);
-
-    const char* _data;
 };
 
 class NiRefObject

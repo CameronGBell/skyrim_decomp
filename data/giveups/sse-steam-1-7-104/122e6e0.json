@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x122e6e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "six forms of the test of all segments against each other"
+      ],
+      "still_differs": "pointers read early and four points built member by member; about 65% of the instructions",
+      "suspected_cause": "inline form of the points",
+      "best_similarity": 35.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -53,6 +53,9 @@ class Classification(unittest.TestCase):
                                                                    'host2': 'bytes differ'}}), 'mismatch')
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source',
                                                                    'host2': 'host-include'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'not-in-run'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'not-in-run', 'host2': 'bytes differ'}}),
+                         'mismatch')
         self.assertEqual(self.kind('fail:missing'), 'needs_review')
         self.assertEqual(self.kind('fail:record'), 'needs_review')
 
@@ -92,6 +95,20 @@ class Strikes(unittest.TestCase):
         self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'x.cpp:3: R41 loop: w', 'R3 is not one']),
                          ['R38', 'R40', 'R41'])
 
+    def test_r42_and_newly_promoted_rules_strike_safety(self):
+        # R42 counts only when present at the PR's base (no strikes on in-flight PRs).
+        self.assertEqual(verdicts.rules_in(['f.cpp:1: R42 renamed-decompiler: sequential locals']), ['R42'])
+        self.assertFalse(verdicts.refusal_counts(['R42'], ['R1', 'R38', 'R39', 'R40', 'R41']))
+        self.assertTrue(verdicts.refusal_counts(['R42'], ['R1', 'R38', 'R39', 'R40', 'R41', 'R42']))
+        # Newly promoted R39 decompiler-name and legacy R1/R2/R4/R13/R17/R18 do not trigger strikes.
+        self.assertEqual(verdicts.rules_in(['f.cpp:1: R39 decompiler-name: `param_1`']), [])
+        self.assertEqual(verdicts.rules_in(['f.cpp:1: R39 decompiler-type: `undefined4`']), ['R39'])
+        self.assertEqual(verdicts.rules_in([
+            'f.cpp:1: R1 type-redefined: x', 'f.cpp:2: R2 extern-outside-header: x',
+            'f.cpp:3: R4 offset-cast: x', 'f.cpp:4: R13 pad-virtual: x',
+            'f.cpp:5: R17 padding-member: x', 'f.cpp:6: R18 assembly: x',
+        ]), [])
+
 
 class Comment(unittest.TestCase):
     def test_the_sticky_comment_ends_with_a_row_for_each_verdict_and_names_its_functions(self):
@@ -107,7 +124,7 @@ class Comment(unittest.TestCase):
     def test_the_existing_lines_a_contributor_agent_reads_are_unchanged(self):
         d = decision({0x20: 'fail:host1'}, host_why={0x20: {'host1': 'bytes differ'}})
         body = pr_bot.comment_body(HEAD, d)
-        self.assertIn('Not accepted yet (they stay drafted; push a fix and the bot re-checks the new head):', body)
+        self.assertIn('Not accepted yet (they stay drafted; fix them in a follow-up PR if you wish):', body)
         self.assertIn('- 0x20: did not byte-match on the CI hash check (bytes differ)', body)
 
     def test_a_pr_that_merged_everything_gets_no_table(self):

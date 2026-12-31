@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FlameProjectile, Projectile, TESObjectREFR, TESForm, BaseFormComponent, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI
+// FlameProjectile, Projectile, TESObjectREFR, TESForm, BaseFormComponent, BSHandleRefObject, BSTEventSink: EXE_RTTI
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // FlameProjectile::sub_140744A80: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::formType, BSTEventSink, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlameProjectile::unk1E0, FlameProjectile::unk1E4: GUESS(low)
@@ -9,6 +10,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 struct BSAnimationGraphEvent;
 
@@ -39,12 +41,6 @@ class BSTEventSink
 {
 public:
     virtual ~BSTEventSink();
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder

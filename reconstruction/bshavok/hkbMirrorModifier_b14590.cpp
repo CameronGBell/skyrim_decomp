@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb14590 hkbMirrorModifier::hkbMirrorModifier
 // CI hash: 0xb14590 ??0hkbMirrorModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbMirrorModifier_b14590.h"
 
 // Copies another object.

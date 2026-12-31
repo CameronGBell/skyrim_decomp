@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; another repo unit; the pinned image listing).
-// Code origin: original filter from the pinned image listing; TESForm and TESDataHandler come from skyrim_shared/forms/TESForm.h, TESObjectREFR from FreeFunction_616740.h.
+// Code origin: original filter from the pinned image listing; TESForm comes from skyrim_shared/forms/TESForm.h, TESDataHandler from skyrim_shared/forms/TESDataHandler_1e6010.h, TESObjectREFR from FreeFunction_616740.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // kReference, kActorCharacter, kHazard, kQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the FormType values Reference, ActorCharacter, PlacedHazard and Quest
 // Function612d50, kBit18, kBit27, kBit28, kBit30, IsSet, SingleFlag, SaveChangeFlags612d50, raw, bits, unk00, bit18, unk13, bit27, bit28, unk1D, bit30, unk1F, a_flags, a_form: GUESS(low)

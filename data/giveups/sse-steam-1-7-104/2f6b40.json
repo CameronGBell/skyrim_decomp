@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f6b40",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "four forms: a handle with a copy constructor, the merged SetAt body, an inline handle getter, plain locals"
+      ],
+      "still_differs": "another stack frame and other saved registers; about 44% of the instructions",
+      "suspected_cause": "another layout of the handle and smart pointer helpers",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -14,5 +14,5 @@ const char* TESTexture::Function1f3240(TESForm* a_form, void* a_arg2)
         const char* name = Function1df5b0(a_form, a_arg2);
         return name ? name : kEmptyString;
     }
-    return texture->textureName.data;
+    return texture->textureName.value;
 }

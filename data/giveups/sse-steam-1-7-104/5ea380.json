@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5ea380",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "argument types of the predicate",
+        "other expressions for the removal",
+        "other loops"
+      ],
+      "still_differs": "the cleanup of the iterator and the return points of the two removals",
+      "suspected_cause": "not known",
+      "best_similarity": 59.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

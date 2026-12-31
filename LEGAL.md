@@ -163,6 +163,8 @@ for agent submissions. Tool output and AI-generated text need review; neither pr
 correctness or legal compliance. Do not send proprietary inputs to cloud services merely because
 an agent has network access. Follow `PROVENANCE.md` and `docs/clean-room.md`.
 
+Running c2scope locally is the contributor's own licence decision; terms: `docs/authorizations.md`, "c2scope and MSVC decompilations".
+
 ## Concerns and reports
 
 Rights holders should contact [the maintainer](https://github.com/awarebayes), identifying the

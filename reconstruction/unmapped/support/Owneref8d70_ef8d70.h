@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Owneref8d70, Owneref8d70::Functionef8d70, ClampedACos, kPi, kEpsilon, a_value, a_q, angle, sine, coefficient, result: GUESS(low)
 // NiQuaternion, w, x, y, z: from gamebryo/nimain/NiQuaternion_ef8d30.h, labelled there
+// Adapted bodies: none known. The origin check reports ClampedACos as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_8_f2.cpp:188 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_8_f2.cpp:188 resembles ClampedACos (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cmath>

@@ -12,7 +12,8 @@
 // Returns the point between the two ends of a_segment, with its own fraction for each component.
 hkVector4_11234f0 Function11234f0(const Segment11234f0& a_segment, const hkVector4_11234f0& a_fraction)
 {
-    return (a_segment.end - a_segment.origin) * a_fraction + a_segment.origin;
+    const auto displacement = a_segment.end - a_segment.origin;
+    return displacement * a_fraction + a_segment.origin;
 }
 
 // Returns the average of two vectors, computed as an interpolation with the fraction one half.

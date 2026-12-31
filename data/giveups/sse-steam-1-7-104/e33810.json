@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe33810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Released records using the short or full length field before compacting the array."
+      ],
+      "still_differs": "Compiled output differs in record cleanup and the final pointer shift.",
+      "suspected_cause": "The compiler may combine repeated format and length checks.",
+      "best_similarity": 20.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

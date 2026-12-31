@@ -6,8 +6,9 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
-// TESForm, TESObjectREFR, OBJ_REFR, NiPoint3, NiMatrix3, NiTransform, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiMatrix3::entry, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Get3D2 is virtual slot 0x70 of TESObjectREFR, data at 0x40 with angle at 0x08, local at 0x48 of NiAVObject (RE/T/TESObjectREFR.h, RE/N/NiAVObject.h, RE/N/NiTransform.h)
+// TESForm, TESObjectREFR, OBJ_REFR, NiMatrix3, NiTransform, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiMatrix3::entry, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Get3D2 is virtual slot 0x70 of TESObjectREFR, data at 0x40 with angle at 0x08, local at 0x48 of NiAVObject (RE/T/TESObjectREFR.h, RE/N/NiAVObject.h, RE/N/NiTransform.h)
 // TESObjectREFR::SetRotationX, TESObjectREFR::SetRotationY, TESObjectREFR::GetRotationMatrix: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the callees at 0x2f0d20, 0x2f0da0 and 0x2eedd0 so
 // TESObjectREFR::Function2f0e20: GUESS(low); called like SetRotationX and SetRotationY for the Z axis; CrashLogger gives 0x2f0e20 another name, not used here
 // TESForm::Slot01, TESForm::Slot02, TESForm::Slot03, TESForm::Slot04, TESForm::Slot05, TESForm::Slot06, TESForm::Slot07, TESForm::Slot08, TESForm::Slot09, TESForm::Slot0A, TESForm::Slot0B, TESForm::Slot0C, TESForm::Slot0D, TESForm::Slot0E, TESForm::Slot0F, TESForm::Slot10, TESForm::Slot11, TESForm::Slot12, TESForm::Slot13, TESForm::Slot14, TESForm::Slot15, TESForm::Slot16, TESForm::Slot17, TESForm::Slot18, TESForm::Slot19, TESForm::Slot1A, TESForm::Slot1B, TESForm::Slot1C, TESForm::Slot1D, TESForm::Slot1E, TESForm::Slot1F, TESForm::Slot20, TESForm::Slot21, TESForm::Slot22, TESForm::Slot23, TESForm::Slot24, TESForm::Slot25, TESForm::Slot26, TESForm::Slot27, TESForm::Slot28, TESForm::Slot29, TESForm::Slot2A, TESForm::Slot2B, TESForm::Slot2C, TESForm::Slot2D, TESForm::Slot2E, TESForm::Slot2F, TESForm::Slot30, TESForm::Slot31, TESForm::Slot32, TESForm::Slot33, TESForm::Slot34, TESForm::Slot35, TESForm::Slot36, TESForm::Slot37, TESForm::Slot38, TESForm::Slot39, TESForm::Slot3A, TESForm::Slot3B, TESForm::Slot3C, TESForm::Slot3D, TESForm::Slot3E, TESForm::Slot3F, TESForm::Slot40, TESForm::Slot41, TESForm::Slot42, TESForm::Slot43, TESForm::Slot44, TESForm::Slot45, TESForm::Slot46, TESForm::Slot47, TESForm::Slot48, TESForm::Slot49, TESForm::Slot4A, TESForm::Slot4B, TESForm::Slot4C, TESForm::Slot4D, TESForm::Slot4E, TESForm::Slot4F, TESForm::Slot50, TESForm::Slot51, TESForm::Slot52, TESForm::Slot53, TESForm::Slot54, TESForm::Slot55, TESForm::Slot56, TESForm::Slot57, TESForm::Slot58, TESForm::Slot59, TESForm::Slot5A, TESForm::Slot5B, TESForm::Slot5C, TESForm::Slot5D, TESForm::Slot5E, TESForm::Slot5F, TESForm::Slot60, TESForm::Slot61, TESForm::Slot62, TESForm::Slot63, TESForm::Slot64, TESForm::Slot65, TESForm::Slot66, TESForm::Slot67, TESForm::Slot68, TESForm::Slot69, TESForm::Slot6A, TESForm::Slot6B, TESForm::Slot6C, TESForm::Slot6D, TESForm::Slot6E, TESForm::Slot6F, TESForm::unk08, TESObjectREFR::unk20, TESObjectREFR::unk58, NiAVObject::unk00, a_value, a_matrix, axis, speed, heading, root, matrix: GUESS(low)
@@ -18,17 +19,11 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiMatrix3
 {

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdc51b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two drafts of the step from the weak to the strong pointer"
+      ],
+      "still_differs": "two references are taken, and the release comes in another order; about 23% of the instructions",
+      "suspected_cause": "the step from the weak to the strong pointer",
+      "best_similarity": 77.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "GetFocused and the counted pointer of GFxSprite_d606c0.h"
+      ],
+      "still_differs": "the head of the loop and the width of the mask; 384 against 375 bytes, 4 instructions",
+      "suspected_cause": "the type of the mask",
+      "best_similarity": 85.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

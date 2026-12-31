@@ -2,6 +2,7 @@
 // Code origin: adapted from the matched 0x6cc970 (skyrim_shared/actors/Character_6cc970): the guarded call; the class, the callee, the types and the value without a target are read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the compared body, from its twin 0x6cc970 (skyrim_shared/actors/Character_6cc970.cpp)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x6af190 Actor_6af190::Function6af190
 // CI hash: 0x6af190 ?Function6af190@Actor_6af190@@QEBAMXZ
 #include "Actor_6af190.h"

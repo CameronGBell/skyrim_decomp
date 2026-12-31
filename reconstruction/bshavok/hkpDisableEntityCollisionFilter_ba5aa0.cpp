@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba5aa0 hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter
 // CI hash: 0xba5aa0 ??0hkpDisableEntityCollisionFilter@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpDisableEntityCollisionFilter_ba5aa0.h"
 
 // Sets a new object to its starting values.

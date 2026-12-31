@@ -1,12 +1,15 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; BSSpinLock::Unlock adapted from reconstruction/bsshader/BSShaderAccumulator_1520db0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSImagespaceShader, BSImagespaceShader::Unk_01, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B, BSGeometry, BSSpinLock, BSSpinLock::Unlock, ImageSpaceManager, ImageSpaceManager::unk48: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShader::MakeRenderPass, ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSImagespaceShader::Render, BSRenderPass, BSBatchRenderer, BSGraphics::GetThreadRenderContextLock, ClearBSShaders: CRASHLOGGER_PDB(59818@2026.10.24)
 // PDB note: CrashLogger PDB prototype for 0x1565090 lists void (UI3DSceneManager*, int, char32_t*, bool), which disagrees with BSImagespaceShader::Render(BSGeometry*); BSRenderPass::ClearRenderPass is declared static to match sibling units while symbol-map notes an instance symbol at 0x1555920.
 // NiRefObject, BSShader, ImageSpaceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ImageSpaceEffect, effects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RenderEffect, DispatchComputeShader, Unk190, unk190, unk18, unrecovered30, unrecovered50, a_effect, a_source, a_dest, a_param, a_groupsX, a_groupsY, a_groupsZ: GUESS(low)
 // RenderLockGuard, g_imageSpaceManager, owningThread, lockCount, unknown08, unknown10, unrecovered00, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low)
 #pragma once
 
@@ -73,10 +76,25 @@ struct BSBatchRenderer
     static void ClearBSShaders(bool a_clearAll);
 };
 
+class ImageSpaceEffect;
+
 struct ImageSpaceManager
 {
-    std::uint8_t unrecovered00[0x48];
-    BSGeometry* unk48;  // 48
+    // An object of the manager with one flag that effects raise.
+    struct Unk190
+    {
+        std::uint8_t unrecovered00[0x18];
+        bool         unk18;  // 18
+    };
+
+    void RenderEffect(std::int32_t a_effect, std::int32_t a_source, std::int32_t a_dest, void* a_param);  // callee at 0x14ee060
+
+    std::uint8_t       unrecovered00[0x28];
+    ImageSpaceEffect** effects;  // 28
+    std::uint8_t       unrecovered30[0x18];
+    BSGeometry*        unk48;  // 48
+    std::uint8_t       unrecovered50[0x140];
+    Unk190*            unk190;  // 190
 };
 extern ImageSpaceManager* g_imageSpaceManager;
 
@@ -94,6 +112,7 @@ public:
     virtual void Unk_09();
     virtual void Unk_0A();  // 0A (0x50)
     virtual void Unk_0B();  // 0B (0x58)
+    virtual void DispatchComputeShader(std::uint32_t a_groupsX, std::uint32_t a_groupsY, std::uint32_t a_groupsZ);  // 0C (0x60)
 
     void Render(BSGeometry* a_shape);
 };

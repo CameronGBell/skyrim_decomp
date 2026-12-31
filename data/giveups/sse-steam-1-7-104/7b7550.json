@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b7550",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "three forms of the update with other early returns"
+      ],
+      "still_differs": "one constant is compared from memory, and the order of the early returns; about 44% of the instructions",
+      "suspected_cause": "order of the conditions",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

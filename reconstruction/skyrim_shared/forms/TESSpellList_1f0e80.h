@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; CrashLogger names; community headers; Fallout 4 PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; a name from the public FNV sibling decompilation; CrashLogger names; community headers; Fallout 4 PDB names through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_6_f4_mbsscraparray-bstarray.cpp:22
@@ -13,6 +13,7 @@
 // a_owner, a_form, a_index, a_id, a_file, a_formID, a_count, a_itemSize, a_newCount, a_oldCount, a_from, a_moved, a_allocator, a_capacity, a_item, a_size, a_memory, a_target: GUESS(low)
 // TESForm, BaseFormComponent, MemoryManager: declared in the included headers
 // Adapted bodies: operator= is treated as adapted; the source above has a body of the same shape.
+// TESSpellList::FreeSpellList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -185,6 +186,7 @@ public:
     };
 
     void InitComponent(TESForm* a_owner);
+    void FreeSpellList();  // compared: 0x1f1440
 
     SpellData*    GetSpellData() const { return pSpellData; }
     std::uint32_t GetSpellCount() const { return GetSpellData()->GetSpellCount(); }

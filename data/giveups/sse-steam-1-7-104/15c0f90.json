@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c0f90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "explicit instantiation of the map",
+        "an earlier user of the map",
+        "another key and comparator"
+      ],
+      "still_differs": "the original leaves an argument unloaded that the callee never reads; 437 against 379 bytes",
+      "suspected_cause": "optimisation at link time",
+      "best_similarity": 51.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

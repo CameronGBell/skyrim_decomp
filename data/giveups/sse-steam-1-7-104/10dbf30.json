@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10dbf30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the constructor"
+      ],
+      "still_differs": "the members are stored in another order",
+      "suspected_cause": "the constructor of the stack array",
+      "best_similarity": 61.59,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

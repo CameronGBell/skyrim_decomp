@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaedb80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "word copies and fills in several spellings, which took it from 77 to 99 percent, with the fast float setting",
+        "order of the locals"
+      ],
+      "still_differs": "Same size; the order of operands in the address calculations of one word copy and one adding loop",
+      "suspected_cause": "Something earlier in the function that changes how locals are numbered",
+      "best_similarity": 99.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfc3ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "14 forms; an array allocation of two numbers per element gave the loop that clears it"
+      ],
+      "still_differs": "one register, for the index of the thread's data; about 2% of the instructions",
+      "suspected_cause": "the inline form of the thread table",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

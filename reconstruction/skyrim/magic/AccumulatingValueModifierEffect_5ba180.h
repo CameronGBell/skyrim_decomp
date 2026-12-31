@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names and sibling source f3_decomp through the included bscore/AutoMemContext.h; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names and sibling source f3_decomp through the included bscore/AutoMemContext.h; the pinned image listing and its run-time type information). The F4 sibling resemblance was identified by the origin check.
 // Code origin: the constructor adapted from the merged unit skyrim/magic/ValueModifierEffect_5ba0c0 (0x5ba0c0); the creation step original, from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AccumulatingValueModifierEffect: EXE_RTTI; the class whose virtual table the new object gets
 // ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, EffectSetting, Function4220b0: from skyrim/magic/ValueModifierEffect_5ba0c0.h; MemoryManager: from bscore/MemoryManager.h; AutoMemContext: from bscore/AutoMemContext.h; all labelled there

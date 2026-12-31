@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; permitted sibling game code through the included headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing). See Crime_7b7ad0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the load helpers are the ones of the included skyrim/ai/Crime_7b7ad0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x734790 QueuedItem::Function734790

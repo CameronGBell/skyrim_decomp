@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe67110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Size accumulation, caching range and storage, shifts and helper functions on the shared layout."
+      ],
+      "still_differs": "Block and word accounting aligns but the first reduction is unrolled instead of vectorized.",
+      "suspected_cause": "Compiler cost estimate for strided reduction.",
+      "best_similarity": 46.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

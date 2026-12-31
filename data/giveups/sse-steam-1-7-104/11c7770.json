@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the merged SetSize (70%), a copy with an early return and the construction only when growing, extern template"
+      ],
+      "still_differs": "the flag is kept across the call in another register",
+      "suspected_cause": "the original knows which registers the construction helper leaves alone",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

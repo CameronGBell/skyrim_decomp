@@ -1,26 +1,21 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// NiKeyframeManager, NiTimeController, NiTMapBase, NiTPointerAllocator, NiTPointerMap, NiTStringTemplateMap, NiTStringPointerMap, NiPointer, NiSequence: EXE_RTTI
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// NiKeyframeManager, NiTimeController, NiTMapBase, NiTPointerAllocator, NiTPointerMap, NiTStringTemplateMap, NiTStringPointerMap, NiSequence: EXE_RTTI
 // NiTimeController::NiTimeController, NiKeyframeManager::NiKeyframeManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAlloc, NiTMapBase::slotCount, NiTMapBase::slots, NiTMapBase::unk0C, NiTMapBase::itemCount, NiTMapBase::unk1C, NiTStringTemplateMap::copyKeys, NiTStringTemplateMap::unk21, NiTimeController::unk08, NiKeyframeManager::sequences, NiPointer::held, buckets, copy: GUESS(low)
+// NiAlloc, NiTMapBase::slotCount, NiTMapBase::slots, NiTMapBase::unk0C, NiTMapBase::itemCount, NiTMapBase::unk1C, NiTStringTemplateMap::copyKeys, NiTStringTemplateMap::unk21, NiTimeController::unk08, NiKeyframeManager::sequences, buckets, copy: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "NiPointer.h"
 
 // Engine heap allocation (out of line in the image).
 void* NiAlloc(std::size_t bytes);
 
 class NiSequence;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* held;
-};
 
 template <class T>
 class NiTPointerAllocator

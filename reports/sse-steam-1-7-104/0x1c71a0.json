@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "cd72e3d4a4dcf38b033737c9e4fbdaa58fa45291021d8c88a17f144df073914b",
+        "object_sha256": "dcd4486f19cdf008f7844c32e15b2d632bb6a8356bedf37e0797a79420859478",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.cpp",
           "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.h",
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 52876103914,
     "rva": "0x1c71a0",
     "schema": 2,
-    "source_sha256": "5e3769df8c8f563886fd6ea4c4b57786c4759a5eed6d949be56812e010cd858b",
+    "source_sha256": "4ef02a4ab3394b56bb9cd3f1645b3806d0ffea76513fe76b078ead9e8b80bafe",
     "status": "pass",
     "symbols": [
       "??_GBGSStoryManagerBranchNode@@UEAAPEAXI@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "c54ab8fc0fddb423a02439413762bc168e68d360caf0663d0f6fcc4aa4d515f0",
           "code_sections": 1,
-          "object_sha256": "cd72e3d4a4dcf38b033737c9e4fbdaa58fa45291021d8c88a17f144df073914b"
+          "object_sha256": "dcd4486f19cdf008f7844c32e15b2d632bb6a8356bedf37e0797a79420859478"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.cpp",
-          "source_revision": "5e3769df8c8f563886fd6ea4c4b57786c4759a5eed6d949be56812e010cd858b"
+          "source_revision": "4ef02a4ab3394b56bb9cd3f1645b3806d0ffea76513fe76b078ead9e8b80bafe"
         },
         "symbol_map_sha256": "a4a8ca925fda30a1232374c4f2a76ea8fef55616fea8f7e40ec065f183cfc408",
         "target": {
@@ -196,10 +197,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.cpp",
-    "digest": "5e3769df8c8f563886fd6ea4c4b57786c4759a5eed6d949be56812e010cd858b",
+    "digest": "4ef02a4ab3394b56bb9cd3f1645b3806d0ffea76513fe76b078ead9e8b80bafe",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.cpp",
       "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode_1c71a0.h",

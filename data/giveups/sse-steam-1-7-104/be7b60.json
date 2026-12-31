@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe7b60",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one draft with the merged lock guard and memory context"
+      ],
+      "still_differs": "the start, the registers, and the inlined heap and array steps; about 63% of the instructions",
+      "suspected_cause": "the append and the heap pop are not reconstructed",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

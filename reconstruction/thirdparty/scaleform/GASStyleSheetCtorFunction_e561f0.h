@@ -2,10 +2,15 @@
 // Code origin: adapted from ScriptClassSetup::Register in reconstruction/thirdparty/scaleform/ScriptClassSetup.h, with the constructor of TextField in place of the global object. No Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
 // GASStyleSheetCtorFunction: GUESS(medium) STANDIN; the script class is the one whose functions and global name the image uses here; the name follows GASStageCtorFunction, which the CrashLogger PDB names
-// StyleSheetObject, StyleSheetObject::styles, StyleTable, StyleTable::table, unk08, unk10, unk18, StyleSheetPrototype, TextFieldObject, TextFieldPrototype, kTextFieldType, unk68, HeldFunction, HeldFunction::function, HeldFunction::localFrame, HeldFunction::flags, GetFunction, SetLocalFramed17890, a_other, a_frame, a_weak, textField, RegisterStyleSheete561f0, Functione55e40, g_functions1a3f470, a_context, a_prototype, a_globalContext, context, constructor, prototype: GUESS(low) STANDIN
+// StyleSheetObject, StyleSheetObject::styles, StyleTable, StyleTable::table, unk08, unk10, unk18, StyleSheetPrototype, TextFieldObject, TextFieldPrototype, kTextFieldType, HeldFunction, HeldFunction::function, HeldFunction::localFrame, HeldFunction::flags, GetFunction, SetLocalFramed17890, a_other, a_frame, a_weak, textField, RegisterStyleSheete561f0, Functione55e40, g_functions1a3f470, a_context, a_prototype, a_globalContext, context, constructor, prototype: GUESS(low) STANDIN
+// TextFieldObject::character, TextFieldObject::format, TextFieldObject::Functiond996a0, a_format: GUESS(low)
+// CharacterReferenced59f20: from thirdparty/scaleform/GASMovieClipProto_d59f20.h, labelled there
+// Settingse51d40: from unmapped/support/FreeFunction_e51d40.h, labelled there
 // StringLH: CRASHLOGGER_PDB(59818@2026.10.24); from StringLH_cfd1b0.h, labelled there
 #pragma once
 
+#include "../../unmapped/support/FreeFunction_e51d40.h"
+#include "GASMovieClipProto_d59f20.h"
 #include "ScriptClassSetup.h"
 #include "StringLH_cfd1b0.h"
 
@@ -106,20 +111,32 @@ public:
 
 using StyleSheetPrototype = BuiltinPrototype<StyleSheetObject, g_functions1a3f470>;
 
-// The script object of a text field; only its size matters here.
+// The script object of a text field.
 class TextFieldObject : public GASObject
 {
 public:
+    // Makes an object that belongs to no text field yet and has no text format, and gives it its prototype.
+    TextFieldObject(GASStringContext* a_context, GASObject* a_prototype) :
+        GASObject(a_context), format(nullptr)
+    {
+        GASObjectInterface::Set__proto__(a_context, a_prototype);  // callee at 0xcf8630
+    }
     ~TextFieldObject() override;
 
-    std::uint64_t unk68[2];  // 68
+    // Copies a_format into the object's own copy, which it makes first when there is none.
+    void Functiond996a0(const Settingse51d40& a_format);  // callee at 0xd996a0
+
+    CharacterReferenced59f20 character;  // 68
+    Settingse51d40*          format;     // 70
 };
+static_assert(offsetof(TextFieldObject, format) == 0x70, "TextFieldObject::format offset");
 static_assert(sizeof(TextFieldObject) == 0x78, "TextFieldObject size");
 
 // The prototype object of TextField, which knows the constructor function of that class.
 class TextFieldPrototype : public TextFieldObject, public GASPrototypeBase
 {
 public:
+    TextFieldPrototype(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor);  // callee at 0xd8c8e0
     ~TextFieldPrototype() override;
 };
 static_assert(sizeof(TextFieldPrototype) == 0xB8, "TextFieldPrototype size");

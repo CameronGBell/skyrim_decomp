@@ -1,20 +1,21 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling; Fallout 3 sibling; community headers; CrashLogger PDB names; the pinned image and its RTTI; public Fallout 4 sibling helpers through the shared header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Adapted bodies: NiPointer::~NiPointer, treated as adapted: the origin check reports similarity to the sibling bodies cited below (CC0-1.0).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
+// Adapted bodies: gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513; former NiPointer destructor
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; former NiPointer destructor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::IsOnFlyingMount, Actor::GetMountedBy, Actor::race: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiRefObject, BSHandleRefObject, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiRefObject, BSHandleRefObject, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESRace, TESObjectREFR, Actor: EXE_RTTI
 // TESRace::flags108, refWord, unk0C, unk08, unk20, unk30: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); credits for the former destructor. The current body comes from gamebryo/nimain/NiPointer_194880.h.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 class TESForm
 {
@@ -45,27 +46,6 @@ public:
             DeleteThis();
         }
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        pointee(nullptr)
-    {
-    }
-
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    T* get() const { return pointee; }
-
-    T* pointee;
 };
 
 class TESRace : public TESForm

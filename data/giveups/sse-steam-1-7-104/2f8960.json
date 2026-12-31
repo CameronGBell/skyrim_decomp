@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f8960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a cached group, nested checks with repeated masking and a group accessor on the shared collision filter."
+      ],
+      "still_differs": "414/648. The compiler merges separate filter checks into a shorter range test.",
+      "suspected_cause": "The mask and group comparisons may use a different underlying enum or signedness.",
+      "best_similarity": 63.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

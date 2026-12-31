@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // MemMgr_12c0f10, WorkerNode_12c0f10, sub10, ResultPair_12c0f10, subPtr00, node08, g_memState_12c0f10, g_memMgr_12c0f10, InitMem_12c0f10, AllocMem_12c0f10, Function12c0f10: GUESS(low)
+// Worker_12c0f10, callback, id, context, state, index, field90, field98, strongCount, weakCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -9,9 +10,7 @@
 #include <functional>
 #include <new>
 
-struct MemMgr_12c0f10 {
-    std::uint8_t unk00[0x8];
-};
+struct MemMgr_12c0f10;
 
 extern std::uint32_t g_memState_12c0f10;
 extern MemMgr_12c0f10 g_memMgr_12c0f10;
@@ -19,9 +18,22 @@ extern MemMgr_12c0f10 g_memMgr_12c0f10;
 void InitMem_12c0f10(MemMgr_12c0f10* mgr, std::uint32_t* state);
 void* AllocMem_12c0f10(MemMgr_12c0f10* mgr, std::size_t size, std::uint32_t align, bool aligned);
 
+struct Worker_12c0f10 {
+    std::function<void()> callback;
+    std::uint32_t id;
+    void* context;
+    std::uint32_t state;
+    std::uint64_t index;
+    std::uint8_t unk60[0x30];
+    void* field90;
+    std::uint32_t field98;
+};
+
 struct WorkerNode_12c0f10 {
-    std::uint8_t unk00[0x10];
-    std::uint8_t sub10[0xA0];
+    std::uint64_t unk00;
+    std::uint32_t strongCount;
+    std::uint32_t weakCount;
+    Worker_12c0f10 sub10;
 
     WorkerNode_12c0f10(std::function<void()>* arg1, std::uint32_t* arg2, void** arg3, void** arg4);
 };
@@ -33,7 +45,7 @@ struct ResultPair_12c0f10 {
     WorkerNode_12c0f10* node08;
 
     // Initializes the result pair from a constructed worker node.
-    inline explicit ResultPair_12c0f10(WorkerNode_12c0f10* node) : subPtr00(node->sub10), node08(node) {}
+    inline explicit ResultPair_12c0f10(WorkerNode_12c0f10* node) : subPtr00(&node->sub10), node08(node) {}
     ~ResultPair_12c0f10();
 };
 static_assert(sizeof(ResultPair_12c0f10) == 0x10, "ResultPair_12c0f10 size");

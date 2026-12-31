@@ -52,6 +52,25 @@ class BlankingTest(unittest.TestCase):
         self.assertNotIn('while', code)
         self.assertIn('int a;', code)
 
+    def test_raw_strings_escapes_and_digit_separators_blank_consistently(self):
+        text = (
+            'int x = 1\'000;\n'
+            'const char* a = "escaped \\"quote\\" { ;";\n'
+            'const char* b = R"delim(line1\nline2 // not comment)delim";\n'
+            'const char* c = fooR"not_raw";\n'
+            '/* multi\nline */ int y = \'\\n\'; // trailing\n'
+        )
+        code, comments = rules.blank_comments_and_literals(text)
+        self.assertEqual(len(code), len(text))
+        self.assertEqual(code.count('\n'), text.count('\n'))
+        self.assertIn('int x = 1 000;', code)
+        self.assertNotIn('quote', code)
+        self.assertNotIn('line1', code)
+        self.assertNotIn('not_raw', code)
+        self.assertIn('fooR"', code)
+        self.assertEqual(sorted(comments), [6, 7])
+        self.assertIn('// trailing', comments[7])
+
 
 class ScopeTest(unittest.TestCase):
     def kinds(self, text):
@@ -152,6 +171,11 @@ class MatchRowTest(unittest.TestCase):
         self.assertIn(('R13', 'pad-virtual', 11), found)
         self.assertEqual(len([f for f in found if f[1] == 'padding-member']), 2)
 
+    def test_a_padding_virtual_spelled_through_an_upper_case_macro(self):
+        found = rules.refusals('reconstruction/area/Widget.h',
+                               '#define VIRTUAL virtual\nclass Base { VIRTUAL void Pad00(); };\n')
+        self.assertTrue(any('R13 pad-virtual' in row for row in found), found)
+
     def test_assembly(self):
         self.assertFinds('R18 assembly', in_function('    __as' 'm { nop }'))
         self.assertClean('R18 assembly', in_function('    int basement = 1;'))
@@ -251,15 +275,57 @@ class RefusalRowTest(unittest.TestCase):
         self.assertFalse([c for c in codes('#pragma warning(disable : 4100)\n' + in_function('    count = 1;'))
                           if c.startswith('R38')])
 
-    def test_decompiler_types_are_refused_and_names_advisory(self):
+    def test_decompiler_types_and_names_are_refused(self):
         for word in ('undefined4', 'undefined', 'CONCAT44(a, b)', 'SUB41(a)', 'ZEXT48(a)', 'SEXT48(a)', 'CARRY4(a, b)',
                      'SBORROW4(a, b)'):
             self.assertIn('R39 decompiler-type', codes(in_function(f'    x = {word};')), word)
-        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0;'))
+        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0; int in_DIL = 0; int in_R8D = 0;'))
         self.assertIn('R39 decompiler-name', found)
+        self.assertEqual(found.count('R39 decompiler-name'), 6)
         self.assertNotIn('R39 decompiler-type', found)
-        self.assertFalse(rules.is_match('R39', 'decompiler-name'))
+        self.assertTrue(rules.is_match('R39', 'decompiler-name'))
         self.assertTrue(rules.is_match('R39', 'decompiler-type'))
+        # Normal C++ parameter/local names starting with `in_` or `local_` are not Ghidra placeholders.
+        self.assertNotIn('R39 decompiler-name', codes(in_function(
+            '    float in_near = 0.1f; float in_far = 100.0f; int in_ID = 1; int in_AABB = 2; int in_LOD = 3;\n'
+            '    int local_a = 1; int local_b = 2; int local_face = 3; int local_fade = 4;')))
+
+    def test_renamed_decompiler_dumps_are_refused(self):
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = var1 + var2;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = 2; int var10 = var1 + var2 + var3;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = v1 + v2 + v3 + v4;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = 4; int v12 = v1 + v5;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    auto v1 = reinterpret_cast<int*>(this); int v2 = *v1; int v3 = v2 + 1;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int* v1 = (int*)this; int v2 = *v1; int v3 = v2 + 1;')))
+        # Function parameters named v1..v5 are excluded from R42.
+        self.assertNotIn('R42 renamed-decompiler', codes(
+            '// Param test.\nint Widget::Run(int v1, int v2, int v3, int v4, int v5)\n{\n    return v1 + v2 + v3 + v4 + v5;\n}\n'))
+        # R42 attaches only to the offending function in unit_status(), not the whole unit.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/area/Widget.h', HEADER)
+            write(root, 'reconstruction/area/Widget.cpp',
+                  '// 0x1000 Widget::Bad\n// 0x2000 Widget::Good\n#include "Widget.h"\n'
+                  '// Bad.\nint Widget::Bad() { int var1 = 1; int var2 = 2; int var3 = var1 + var2; return var3; }\n'
+                  '// Good.\nint Widget::Good() { return count; }\n')
+            st = rules.unit_status(rules.analyse(root))['reconstruction/area/Widget.cpp']
+            self.assertEqual(st[0x1000]['match'], ['R42 renamed-decompiler'])
+            self.assertEqual(st[0x2000]['match'], [])
+        # Ordinary 3D/SIMD vector math (v0..v3 without raw pointer casts) passes.
+        self.assertNotIn('R42 renamed-decompiler', codes(in_function('    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float v3 = v0 + v1 + v2;')))
+        # Member accesses, offset-named fields, sparse implicit-this offsets, separate math prefixes,
+        # generic arg0..arg2 dispatchers, ctor member initializers, sizeof(void*), fn pointers, and const_cast pass.
+        self.assertNotIn('R42 renamed-decompiler', codes(in_function(
+            '    entry->v00 = a_v00; entry->v04 = a_v04; entry->v08 = a_v08; entry->v10 = a_v10; entry->v14 = a_v14;\n'
+            '    a_self->ptr08 = nullptr; a_self->ptr00 = nullptr; a_self->val10 = 1; a_self->val18 = 2;\n'
+            '    ptr18 = nullptr; ptr28 = nullptr; ptr30 = nullptr;\n'
+            '    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float n0 = 0.0f; float n1 = 1.0f;\n'
+            '    int arg0 = 0; int arg1 = 1; int arg2 = 2;\n'
+            '    void (*fn)(int*) = nullptr; char* s = const_cast<char*>("x");\n'
+            '    int s2 = sizeof(void*) + sizeof(int*); void* p = (void*)this;\n'
+            '    (void)v0; (void)v1; (void)v2; (void)n0; (void)n1; (void)arg0; (void)arg1; (void)arg2; (void)fn; (void)s; (void)s2; (void)p;')))
+        ctor = 'struct Node { int arg0, arg1, arg2; Node(int a0, int a1, int a2) : arg0(a0), arg1(a1), arg2(a2) {} };\n'
+        self.assertNotIn('R42 renamed-decompiler', codes(ctor))
 
     def test_decompiler_words_in_comments_literals_and_longer_names_pass(self):
         found = codes(in_function('    // undefined4 once\n    const char* s = "CONCAT44";\n    int undefinedCount = 0;'))
@@ -291,9 +357,50 @@ class RefusalRowTest(unittest.TestCase):
         self.assertRegex(found[0], r'^reconstruction/area/Widget\.cpp:2: R39 decompiler-type: `undefined4`.*write the real')
         self.assertRegex(found[1], r'^reconstruction/area/Widget\.cpp:3: R40 comment: .*`Claude`.*describe what')
 
-    def test_refusals_skip_advisory_names_and_generated_trees(self):
-        self.assertEqual(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n'), [])
+    def test_refusals_enforce_decompiler_names_and_skip_generated_trees(self):
+        self.assertEqual(len(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n')), 1)
+        self.assertEqual(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n', 'int param_1;\n'), [])
         self.assertEqual(rules.refusals('reconstruction/generated/crashlogger_pdb/A.h', 'int undefined4;\n'), [])
+
+    def test_refusals_enforce_r2_r4_r13_r17_and_r1_include_closure_beyond_base(self):
+        name = 'reconstruction/area/Widget.cpp'
+        cases = (
+            ('R2 extern-outside-header', 'extern int gFlag;\n'),
+            ('R4 offset-cast', in_function('    int x = *(int*)((char*)this + 0x10);')),
+            ('R13 pad-virtual', 'class Base { virtual void Pad0(); };\n'),
+            ('R17 volatile-local', in_function('    volatile int x = 1;')),
+            ('R17 volatile', 'volatile int gFlag;\n'),
+            ('R17 padding-member', 'struct S { int pad04; };\n'),
+            ('R18 assembly', in_function('    __as' 'm { nop }')),
+            ('R42 renamed-decompiler', in_function('    int tmp1 = 1; int tmp2 = 2; int tmp3 = tmp1 + tmp2;')),
+        )
+        for expected, snippet in cases:
+            found = rules.refusals(name, snippet)
+            self.assertTrue(any(expected in line for line in found), (expected, found))
+            # Pre-existing debt in base_text is not blamed on edits to an existing file.
+            self.assertEqual(rules.refusals(name, snippet, snippet), [], expected)
+        # Renaming pre-existing debt (e.g. improving a variable name) is not rejected as new debt.
+        self.assertEqual(rules.refusals(name, 'extern int gRealName;\n', 'extern int gUnk;\n'), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/area/Widget.h', HEADER)
+            dup = '#include "Widget.h"\nclass Widget { public: int other; };\n'
+            same = '#include "Widget.h"\n' + HEADER.replace('#pragma once\n', '')
+            found = rules.refusals(name, dup, root=root)
+            self.assertTrue(any('R1 type-redefined' in line for line in found), found)
+            self.assertEqual(rules.refusals(name, dup, dup, root=root), [])
+            # Adding `#include "Widget.h"` to a file that already defined Widget differently is caught.
+            self.assertTrue(any('R1 type-redefined' in line for line in rules.refusals(name, dup, 'class Widget { public: int other; };\n', root=root)))
+            # Identical duplicate (advisory `R1 type-duplicated`) is not refused.
+            self.assertEqual(rules.refusals(name, same, root=root), [])
+            # Transitive include (`Widget.cpp -> Mid.h -> Leaf.h`) catches local redefinition; anonymous namespace passes.
+            write(root, 'reconstruction/area/Leaf.h', '#pragma once\nstruct Leaf { int a; };\n')
+            write(root, 'reconstruction/area/Mid.h', '#pragma once\n#include "Leaf.h"\n')
+            trans = '#include "Mid.h"\nstruct Leaf { float b; };\n'
+            self.assertTrue(any('R1 type-redefined' in line and 'Leaf.h' in line
+                                for line in rules.refusals(name, trans, root=root)))
+            anon = '#include "Mid.h"\nnamespace { struct Leaf { float b; }; }\n'
+            self.assertEqual(rules.refusals(name, anon, root=root), [])
 
     def test_a_comment_the_base_already_has_is_not_refused(self):
         name, old = 'reconstruction/area/Widget.cpp', '// Drafted by claude-x.\nint a;\n'
@@ -637,7 +744,8 @@ class IteratorNullTestTests(unittest.TestCase):
                      'if (it) new ((void*)it) Item();', 'if (it) new (reinterpret_cast<void*>(it)) Item();',
                      'if (it) delete *it;', 'if (it) delete[] *it;', 'if (it) throw *it;', 'if (it) *it++ = 0;'):
             text = self.loop('auto it = range->start; it != e; ++it', body)
-            self.assertEqual(len(rules.refusals(self.NAME, text)), 1, body)
+            r41 = [line for line in rules.refusals(self.NAME, text) if ' R41 ' in line]
+            self.assertEqual(len(r41), 1, body)
         for body in ('if (i) Use((a + b) * i);', 'if (i) Use(table[0] * i);', 'if ((i) && (a) * i == n) Use(a * i);',
                      'if (i) new (Slot(i)) Item();'):
             text = self.loop('Index i = start; i != n; ++i', body)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the contributor-owned pack).
+// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the contributor-owned pack; sibling decompilations f3_decomp and fnv_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing, the executable's RTTI and community declarations only (BSSpinLock comes from the shared bscore/BSSpinLock.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverSearchResult, CombatObject, NiRefObject: EXE_RTTI
@@ -11,12 +11,15 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
 #include "../../../bscore/BSSpinLock.h"
+#include "NiPointer_8134c0.h"
 
 class NiRefObject
 {
@@ -43,54 +46,6 @@ public:
     std::uint32_t unk0C;         // 0C
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        if (_ptr != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            T* old = _ptr;
-            _ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* get() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
-
-
-// BSSpinLockGuard: holds the lock for its scope; the constructor is out of line
-class BSSpinLockGuard
-{
-public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw.
-    explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
-    ~BSSpinLockGuard()
-    {
-        if (_lock) {
-            _lock->Unlock();
-        }
-    }
-
-private:
-    BSSpinLock* _lock;  // 00
-};
-static_assert(sizeof(BSSpinLockGuard) == 0x8, "BSSpinLockGuard size");
 
 // CombatCoverSearch: GUESS(low) STANDIN; the shared search whose result slot is cleared under its lock
 class CombatCoverSearch : public NiRefObject

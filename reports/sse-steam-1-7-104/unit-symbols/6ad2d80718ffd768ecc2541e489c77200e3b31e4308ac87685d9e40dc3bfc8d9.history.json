@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ad2d80718ffd768ecc2541e489c77200e3b31e4308ac87685d9e40dc3bfc8d9.json",
+  "versions": [
+    {
+      "sha256": "6ad2d80718ffd768ecc2541e489c77200e3b31e4308ac87685d9e40dc3bfc8d9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function59a920@@YA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z",
+        "?Function591b80@@YA_NH@Z",
+        "?Function586cf0@@YAXPEAVBSUserContent@BSPlatform@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?FindContent5869a0@@YAPEAVMarketplaceContent@@AEBUContentKey@@@Z",
+        "??1ContentKey@@QEAA@XZ",
+        "?Function10d710@String125ac80@@QEAAXPEBDI@Z",
+        "?g_pendingContent3210eb8@@3PEAURecordNode59b070@@EA",
+        "?Append@RecordNode59b070@@SAXAEBVContent125ac80@@AEAPEAU1@@Z",
+        "??1Content125ac80@@QEAA@XZ",
+        "?Function598e00@@YA_JXZ",
+        "?g_client_596ba0@@3PEAXEA",
+        "?NotifyClient_596ba0@@YAXPEAXI@Z",
+        "?Function598330@@YAXXZ",
+        "??1?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "??1String125ac80@@QEAA@XZ"
+      ]
+    }
+  ]
+}

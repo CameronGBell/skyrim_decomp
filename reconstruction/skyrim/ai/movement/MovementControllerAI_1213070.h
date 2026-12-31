@@ -1,20 +1,15 @@
 // Source exposure: mixed (image RTTI; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementControllerAI, IMovementControllerRegisterInterface, BSIntrusiveRefCounted: EXE_RTTI
+// MovementControllerAI, IMovementControllerRegisterInterface: EXE_RTTI
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer.h
 // ~MovementControllerAI, ~IMovementControllerRegisterInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // arbiters, agents: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSIntrusiveRefCounted::refCount, unk04, MovementControllerAI::ReleaseAll, ArbiterList, AgentList, ControllerExtra, storage, unk48: GUESS(low)
+// MovementControllerAI::ReleaseAll, ArbiterList, AgentList, ControllerExtra, storage, unk48: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class BSIntrusiveRefCounted
-{
-public:
-    std::uint32_t refCount;  // 0
-    std::uint32_t unk04;     // 4
-};
+#include "../../../bscore/BSTSmartPointer.h"
 
 class IMovementControllerRegisterInterface
 {

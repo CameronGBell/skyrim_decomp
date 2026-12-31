@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStringsExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiExtraData, NiExtraData::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBinaryStream, NiStream, NiObject, NiRefObject, streamPos, readFn, writeFn, outputStream, inputStream, refCount, name, size, strings, WriteString: GUESS(low)
+// NiBinaryStream, NiStream, streamPos, readFn, writeFn, outputStream, inputStream, name, size, strings, WriteString: GUESS(low)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiStringsExtraData::SaveBinary: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 class NiBinaryStream
 {
@@ -46,22 +48,6 @@ inline void WriteWord(NiStream& stream, std::uint32_t& word)
     std::uint32_t elementSize = sizeof(word);
     out->streamPos += out->writeFn(out, &word, sizeof(word), &elementSize, 1);
 }
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    // 08
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void SaveBinary(NiStream& stream);
-};
 
 class NiExtraData : public NiObject
 {

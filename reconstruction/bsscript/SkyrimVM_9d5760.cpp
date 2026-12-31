@@ -1,55 +1,15 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9d5760 SkyrimVM::Ctor
+// CI hash: 0x9d5760 ??0SkyrimVM@@QEAA@XZ
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:463 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_a_f4.cpp:55 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141380000_1_o2.cpp:529 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "SkyrimVM_9d5760.h"
 
 #include <intrin.h>
-
-// Default settings, allocation, logging and VM initialization operation names: GUESS(low)
-extern std::int32_t gMinScriptPageSize;
-extern std::int32_t gMaxScriptPageSize;
-extern std::int32_t gMaxScriptMemory;
-extern bool gLoadScriptDebugInfo;
-extern bool gEnableProfiling;
-extern std::uint32_t gVMClock;
-extern float gUpdateBudget;
-extern float gExtraTaskletBudget;
-extern float gLoadScreenBudget;
-extern const char gPapyrusChannel[];
-extern const char gPapyrusLogFile[];
-extern const char gVMInitializationFailed[];
-extern const char gBudgetLogFormat[];
-extern const char gPageLogFormat[];
-extern const std::uint32_t gHandleEnd;
-extern const std::uint32_t gHandleReferenceEnd;
-extern const std::uint32_t gPendingScriptEnd;
-extern const std::uint32_t gBoundObjectEnd;
-extern const std::uint32_t gGenericHashEnd;
-extern const std::uint32_t gStackProfileEnd;
-extern const std::uint32_t gObjectProfileEnd;
-extern const std::uint32_t gScriptProfileEnd;
-extern const std::uint32_t gUserLogEnd;
-extern const std::uint32_t gInventoryFilterEnd;
-extern __declspec(thread) std::uint32_t gAllocationContext_tls_0x768;
-extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
-
-bool CreateVirtualMachine(BSTSmartPointer<BSScript::IVirtualMachine>& vm,
-    BSScript::IVMSaveLoadInterface*& saveLoad, BSScript::IVMDebugInterface*& debug,
-    SkyrimScript::Logger& logger, BSScript::SimpleAllocMemoryPagePolicy& pagePolicy,
-    SkyrimScript::HandlePolicy& handles, SkyrimScript::ObjectBindPolicy& bindings,
-    BSScript::IFreezeQuery& freeze, BSScript::IStackCallbackSaveInterface& callbacks,
-    SkyrimScript::Profiler* profiler, SkyrimScript::SavePatcher& patcher);
-void InitializeScriptNatives(BSTSmartPointer<BSScript::IVirtualMachine>& vm);
-void FinishVirtualMachineStartup(BSScript::IVirtualMachine* vm);
-
-struct ScriptHeap
-{
-    void* Allocate(std::size_t size, std::uint32_t alignment, bool aligned);
-};
-extern ScriptHeap gScriptHeap;
-extern std::uint32_t gScriptHeapState;
-void InitializeScriptHeap(ScriptHeap& heap, std::uint32_t& state);
 
 namespace
 {
@@ -68,6 +28,7 @@ namespace
     };
 }
 
+// Takes a share in the object.
 template <class T>
 BSTSmartPointer<T>::BSTSmartPointer(T* object) : pointer(object)
 {
@@ -76,6 +37,7 @@ BSTSmartPointer<T>::BSTSmartPointer(T* object) : pointer(object)
     }
 }
 
+// Gives the share up and deletes the object with the last one.
 template <class T>
 BSTSmartPointer<T>::~BSTSmartPointer()
 {
@@ -84,6 +46,7 @@ BSTSmartPointer<T>::~BSTSmartPointer()
     }
 }
 
+// Shares the other pointer's object in place of the current one.
 template <class T>
 BSTSmartPointer<T>& BSTSmartPointer<T>::operator=(const BSTSmartPointer<T>& other)
 {
@@ -101,6 +64,7 @@ BSTSmartPointer<T>& BSTSmartPointer<T>::operator=(const BSTSmartPointer<T>& othe
     return *this;
 }
 
+// Lets go of the object.
 template <class T>
 void BSTSmartPointer<T>::reset()
 {
@@ -112,6 +76,7 @@ void BSTSmartPointer<T>::reset()
     }
 }
 
+// Allocates a store from the engine heap, which is set up at its first use.
 inline void* SkyrimScript::Store::operator new(std::size_t size) throw()
 {
     if (gScriptHeapState != 2) {
@@ -120,6 +85,7 @@ inline void* SkyrimScript::Store::operator new(std::size_t size) throw()
     return gScriptHeap.Allocate(size, 0, false);
 }
 
+// Builds the script system: page policy, loader, logger, policies and event queues, then the virtual machine itself.
 SkyrimVM::SkyrimVM() :
     memoryPagePolicy(gMinScriptPageSize, gMaxScriptPageSize, gMaxScriptMemory),
     scriptLoader(logger, gLoadScriptDebugInfo, false),
@@ -167,10 +133,10 @@ SkyrimVM::SkyrimVM() :
         }
 
         scriptLoader.SetStore(scriptStore);
-        impl->SetLoader(scriptLoader);
+        impl->SetLinkedCallback(scriptLoader);
         InitializeScriptNatives(impl);
         RegisterEventSinks();
-        impl->AddStatsSink(this);
+        impl->RegisterForStatsEvent(this);
         auto* sources = ScriptEventSourceHolder::GetSingleton();
         sources->initScriptSource.AddEventSink(this);
 

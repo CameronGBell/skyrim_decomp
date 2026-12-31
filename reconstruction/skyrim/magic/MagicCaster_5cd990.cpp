@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::operator[] in the header, which follows CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5cd990 MagicCaster::PrepareSound
+// CI hash: 0x5cd990 ?PrepareSound@MagicCaster@@UEAAXW4SoundID@MagicSystem@@PEAVMagicItem@@@Z
 // Adapted bodies: none
 #include "MagicCaster_5cd990.h"
 

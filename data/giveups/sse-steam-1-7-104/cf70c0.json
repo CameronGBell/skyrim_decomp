@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcf70c0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "no-exception recipe",
+        "one and two allocation branches",
+        "allocation info as named local, temporary, first local"
+      ],
+      "still_differs": "only the stack slot of the allocation-info word differs",
+      "suspected_cause": "an extra small local in the original, or the info passed differently; needs the no-exception recipe",
+      "best_similarity": 94.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "array reserve with local allocation info and element keep and clean loop",
+        "no-exception recipe with a bitfield managed check"
+      ],
+      "still_differs": "the allocation-info stack slot is eight bytes lower and the managed check is four bytes shorter",
+      "suspected_cause": "the compiler chose a byte bit test and a different home slot than the target shift check and slot",
+      "best_similarity": 86.99,
+      "similarity_basis": "aligned matching bytes 214 of 246",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 forms: early return, info as local or parameter"
+      ],
+      "still_differs": "the allocation info has another stack slot; about 6% of the instructions",
+      "suspected_cause": "form of the allocator call",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

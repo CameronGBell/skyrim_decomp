@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x211cf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the read helpers, a combined flag, AutoMemContext, orders of the declarations"
+      ],
+      "still_differs": "3 bytes and 34 lines; the ok flag and the saved memory context sit in swapped registers",
+      "suspected_cause": "unknown; a read helper that also takes the flag comes closer (22 lines)",
+      "best_similarity": 64.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

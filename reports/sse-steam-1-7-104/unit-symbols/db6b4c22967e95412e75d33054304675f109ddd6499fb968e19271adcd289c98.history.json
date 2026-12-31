@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db6b4c22967e95412e75d33054304675f109ddd6499fb968e19271adcd289c98.json",
+  "versions": [
+    {
+      "sha256": "db6b4c22967e95412e75d33054304675f109ddd6499fb968e19271adcd289c98",
+      "base": null,
+      "added": [
+        "?IsEqual@BSPSysSimpleColorModifier@@UEAA_NPEAVNiObject@@@Z",
+        "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
+        "??8NiColorA@@QEBA_NAEBV0@@Z"
+      ]
+    }
+  ]
+}

@@ -1,11 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations through MemoryManager.h and NiPointer.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class follows the merged ImageSpaceShaderParam_152ae10.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceShaderParam_152b590: EXE_RTTI STANDIN; the class ImageSpaceShaderParam, declared again because the merged declaration leaves the destructors of the two lists out of line
-// ImageSpaceEffectParam, NiTArray, NiTNewInterface, NiTMallocInterface, NiTexture, TextureFilterMode: EXE_RTTI STANDIN
+// ImageSpaceEffectParam, NiTArray, NiTObjectArray, NiTPrimitiveArray, NiTNewInterface, NiTMallocInterface, NiTexture, TextureFilterMode: EXE_RTTI STANDIN
 // SLIMode, vertexConstantGroup, vertexConstantGroupSize, pixelConstantGroup, pixelConstantGroupSize, textures, textureFilterModes: CRASHLOGGER_PDB(59818@2026.10.24)
-// Free, Functioneaca30, FreeConstants, a_constants, a_items, a_block, _data, _capacity, _freeIdx, _size, _growthSize, unk08, unk10, unk18, unk20, unk24, unk28, unk2C, unk3C, unk4C: GUESS(low)
-// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h; NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h; those headers label them
+// Free, Functioneaca30, a_items, a_block, _data, _capacity, _freeIdx, _size, _growthSize, unk08, unk10, unk18, unk20, unk24, unk28, unk2C, unk3C, unk4C: GUESS(low)
+// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
+// NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -72,7 +73,7 @@ public:
     virtual ~ImageSpaceEffectParam() {}
 };
 
-// The array form of delete gives blocks back to the engine's allocator, as in the merged ImageSpaceShaderParam_152afd0.h.
+// The array form of delete gives blocks back to the engine's allocator, as in the merged header of 0x152afd0.
 // noexcept: the C++ standard declares this replaceable function that way
 inline void operator delete[](void* a_block) noexcept
 {
@@ -97,7 +98,7 @@ public:
         }
     }
 
-    ~ImageSpaceShaderParam_152b590() override;  // compared through the deleting destructor: 0x152b590
+    ~ImageSpaceShaderParam_152b590() override;  // compared: 0x152aeb0, and through the deleting destructor 0x152b590
 
     std::uint32_t unk08;                    // 08
     bool          SLIMode;                  // 0C

@@ -1,15 +1,35 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; sibling source f4_decomp, only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, event and policy classes, event handlers, VM member names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM layout, SkyrimVM::~SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, BSTEventSink, IFreezeQuery, IStackCallbackSaveInterface, IObjectHandlePolicy, IVirtualMachine, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// impl, saveLoadInterface, debugInterface, memoryPagePolicy, scriptLoader, logger, handlePolicy, objectBindPolicy, scriptStore, fragmentSystem, profiler, savePatcher: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// frozenLock, isFrozen, currentVMTimeLock, currentVMTime, currentVMMenuModeTime, currentVMGameTime, currentVMDaysPassed, queuedWaitEventLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedLOSEventCheckLock, queuedLOSEventChecks, currentLOSEventCheckIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// renderSafeFunctorPool1, renderSafeFunctorQueue1, renderSafeFunctorPool2, renderSafeFunctorQueue2, postRenderFunctorPool1, postRenderFunctorQueue1, postRenderFunctorPool2, postRenderFunctorQueue2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// renderSafeQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueLock, postRenderQueueToReadFrom, postRenderQueueToWriteTo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// userLogMapLock, userLogMap, currentVMOverstressTimeLock, lastVMStackDumpTime, currentVMOverstressTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SimpleAllocMemoryPagePolicy, minPageSize, maxPageSize, maxAllocatedMemory, ignoreMemoryLimit, dataLock, currentMemorySize, maxAdditionalAllocations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ErrorLogger, LogEvent, threadErrorsLock, threadErrors, FragmentSystem, WaitCall, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::~SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // PendingBindPolicy::attachedScriptsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // DelayQueueBase lock/freeList queue projection: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSStorage, IStore, Store and their virtual functions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shapes of bscore/BSStorage.h, bsscript/Store_9ceac0.h and skyrim/papyrus/Store_9ceeb0.h, where error codes and seek modes have their types
+// swapBytes, buffer, bWriteToBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
+// Store::stream, Store::relPath, Store::hasOpenFile, Store::fileIsGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// references, position, StreamPointer, ScriptStorePath, GetScriptStoreRoot: GUESS(low)
+// IVirtualMachine::SetLinkedCallback, IVirtualMachine::RegisterForStatsEvent, IVirtualMachine::UnregisterForStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24); the names of these slots
 // Constructor, remaining operations, settings, and partial implementation type and field names: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:463 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_a_f4.cpp:55 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141380000_1_o2.cpp:529 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 class SkyrimVM;
 extern SkyrimVM* gSkyrimVM;
@@ -76,9 +96,17 @@ public:
     virtual std::uint32_t ProcessEvent(const Event*, BSTEventSource<Event>*);
 };
 
+struct SpinLock
+{
+    std::uint32_t owner = 0;  // 00
+    std::uint32_t depth = 0;  // 04
+};
+
 namespace BSScript
 {
     struct StatsEvent;
+    struct LogEvent;
+    struct ThreadErrorEntry;
 
     class IFreezeQuery
     {
@@ -104,11 +132,18 @@ namespace BSScript
     {
     public:
         SimpleAllocMemoryPagePolicy(std::int32_t minPage, std::int32_t maxPage, std::int32_t maxMemory);
-        ~SimpleAllocMemoryPagePolicy();
+        virtual ~SimpleAllocMemoryPagePolicy();
 
     private:
-        std::uint64_t state[5];  // 00
+        std::uint32_t minPageSize;               // 08
+        std::uint32_t maxPageSize;               // 0C
+        std::uint32_t maxAllocatedMemory;        // 10
+        bool ignoreMemoryLimit;                  // 14
+        SpinLock dataLock;                       // 18
+        std::uint32_t currentMemorySize;         // 20
+        std::uint32_t maxAdditionalAllocations;  // 24
     };
+    static_assert(sizeof(SimpleAllocMemoryPagePolicy) == 0x28, "SimpleAllocMemoryPagePolicy size");
 
     class IObjectHandlePolicy
     {
@@ -132,7 +167,8 @@ struct ArrayAllocator
 {
     ArrayAllocator();
     ~ArrayAllocator();
-    std::uint64_t state[2];  // 00
+    void* data;              // 00
+    std::uint32_t capacity;  // 08
 };
 
 struct ArrayCount
@@ -152,21 +188,15 @@ class BSTEventSource
 {
 public:
     ~BSTEventSource();
+    void AddEventSink(BSTEventSink<Event>* sink);
+    void RemoveEventSink(BSTEventSink<Event>* sink);
 
 private:
     SinkArray sinks;         // 00
     SinkArray pendingAdds;   // 18
     SinkArray pendingRemoves;  // 30
-    std::uint64_t lock = 0;  // 48
+    SpinLock lock;           // 48
     bool notifying = false;  // 50
-};
-
-template <>
-class BSTEventSource<TESInitScriptEvent>
-{
-public:
-    void AddEventSink(BSTEventSink<TESInitScriptEvent>* sink);
-    void RemoveEventSink(BSTEventSink<TESInitScriptEvent>* sink);
 };
 
 class ScriptEventSourceHolder
@@ -175,17 +205,6 @@ public:
     static ScriptEventSourceHolder* GetSingleton();
     std::uint8_t unk000[0x630];
     BSTEventSource<TESInitScriptEvent> initScriptSource;  // 630
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* data;  // 00
 };
 
 template <class T>
@@ -202,6 +221,22 @@ public:
 
 private:
     T* pointer;  // 00
+};
+
+template <class Entry>
+struct HashStorage
+{
+    explicit HashStorage(const void* marker) : endMarker(marker) {}
+    ~HashStorage();
+
+    const void* allocator;              // 00
+    std::uint32_t unknown08;           // 08
+    std::uint32_t capacity = 0;        // 0C
+    std::uint32_t freeCount = 0;       // 10
+    std::uint32_t nextFree = 0;        // 14
+    const void* endMarker;             // 18
+    std::uint64_t unknown20;           // 20
+    Entry* entries = nullptr;          // 28
 };
 
 namespace SkyrimScript
@@ -240,7 +275,7 @@ namespace BSScript
         std::uint64_t scriptVersion;                   // 30
     };
 
-    class ErrorLogger
+    class ErrorLogger : public BSTEventSource<LogEvent>
     {
     public:
         ErrorLogger();
@@ -248,14 +283,16 @@ namespace BSScript
         void Log(const char* message, std::uint32_t severity);
 
     private:
-        std::uint64_t state[18];  // 08
+        SpinLock threadErrorsLock;                   // 60
+        HashStorage<ThreadErrorEntry> threadErrors;  // 68
     };
+    static_assert(sizeof(ErrorLogger) == 0x98, "ErrorLogger size");
 
     class IVirtualMachine
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void SetLoader(ILoader& loader);
+        virtual void SetLinkedCallback(ILoader& loader);               // 01; the type of the argument is the one passed here
         virtual void Slot02();
         virtual void Slot03();
         virtual void Slot04();
@@ -307,49 +344,47 @@ namespace BSScript
         virtual void Slot32();
         virtual void Slot33();
 
-        virtual void AddStatsSink(BSTEventSink<StatsEvent>* sink);      // 34
-        virtual void RemoveStatsSink(BSTEventSink<StatsEvent>* sink);   // 35
+        virtual void RegisterForStatsEvent(BSTEventSink<StatsEvent>* sink);    // 34
+        virtual void UnregisterForStatsEvent(BSTEventSink<StatsEvent>* sink);  // 35
 
         // volatile: the count is changed only through interlocked operations.
         volatile long references;  // 08
     };
 }
 
-struct SpinLock
+// A place that values are read from and written to.
+class BSStorage
 {
-    std::uint32_t owner = 0;  // 00
-    std::uint32_t depth = 0;  // 04
-};
+public:
+    BSStorage() : references(0), swapBytes(false), buffer(nullptr), bWriteToBuffer(false) {}
+    virtual ~BSStorage();                                                                   // 00
+    virtual std::size_t GetSize() const = 0;                                                // 01
+    virtual std::size_t GetPosition() const = 0;                                            // 02
+    virtual std::uint32_t Seek(std::int32_t a_offset, std::uint32_t a_seekMode) const = 0;  // 03
+    virtual std::uint32_t Read(std::size_t a_numBytes, std::uint8_t* a_bytes) const = 0;    // 04
+    virtual std::uint32_t Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) = 0;   // 05
 
-template <class Entry>
-struct HashStorage
-{
-    explicit HashStorage(const void* marker) : endMarker(marker) {}
-    ~HashStorage();
-
-    const void* allocator;              // 00
-    std::uint32_t unknown08;           // 08
-    std::uint32_t capacity = 0;        // 0C
-    std::uint32_t freeCount = 0;       // 10
-    std::uint32_t nextFree = 0;        // 14
-    const void* endMarker;             // 18
-    std::uint64_t unknown20;           // 20
-    Entry* entries = nullptr;          // 28
+    long  references;      // 08, changed through interlocked operations once the object is shared
+    bool  swapBytes;       // 0C
+    void* buffer;          // 10
+    bool  bWriteToBuffer;  // 18
 };
+static_assert(sizeof(BSStorage) == 0x20, "BSStorage size");
 
 namespace BSScript
 {
-    class __declspec(novtable) IStore
+    // Where compiled scripts are read from.
+    class IStore : public BSStorage
     {
     public:
-        virtual ~IStore();
-        // volatile: the count is changed only through interlocked operations.
-        volatile long references = 0;  // 08
-
-    private:
-        bool reading = false;           // 0C
-        void* stream = nullptr;         // 10
-        bool ownsStream = false;        // 18
+        ~IStore() override;                                                                 // 00
+        std::uint32_t Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) override;  // 05
+        virtual bool Open(const char* a_fileName) = 0;                                      // 06
+        virtual void Close() = 0;                                                           // 07
+        virtual const BSFixedString& GetRelPath() = 0;                                      // 08
+        virtual bool HasOpenFile() const = 0;                                               // 09
+        virtual bool FileIsGood() const = 0;                                                // 0A
+        virtual bool Unk_0B() const = 0;                                                    // 0B
     };
 }
 
@@ -363,6 +398,7 @@ namespace SkyrimScript
     struct ScriptProfileEntry;
     struct ObjectHandleEntry;
     struct HandleReference;
+    struct FragmentEntry;
     struct HandleRecords
     {
         explicit HandleRecords(const void* marker) : endMarker(marker) {}
@@ -392,9 +428,9 @@ namespace SkyrimScript
 
     const BSFixedString& GetScriptStoreRoot();
 
-    struct WriteStreamPointer
+    struct StreamPointer
     {
-        ~WriteStreamPointer();
+        ~StreamPointer();
         void* stream = nullptr;
     };
 
@@ -407,21 +443,33 @@ namespace SkyrimScript
         BSFixedString name;
     };
 
+    // Reads the compiled file of a script.
     class Store : public BSScript::IStore
     {
     public:
-        Store() {}
+        Store() : position(0), hasOpenFile(false), fileIsGood(true) {}
+        // No matching delete: the target gives the block to the global one if the constructor throws.
         static void* operator new(std::size_t size) throw();
-        static void operator delete(void* object, std::size_t size) noexcept;
-        ~Store() override;
+        ~Store() override;                                                                   // 00
+        std::size_t GetSize() const override;                                                // 01
+        std::size_t GetPosition() const override;                                            // 02
+        std::uint32_t Seek(std::int32_t a_offset, std::uint32_t a_seekMode) const override;  // 03
+        std::uint32_t Read(std::size_t a_numBytes, std::uint8_t* a_bytes) const override;    // 04
+        bool Open(const char* a_fileName) override;                                          // 06
+        void Close() override;                                                               // 07
+        const BSFixedString& GetRelPath() override;                                          // 08
+        bool HasOpenFile() const override;                                                   // 09
+        bool FileIsGood() const override;                                                    // 0A
+        bool Unk_0B() const override;                                                        // 0B
 
     private:
-        void* reader = nullptr;         // 20
-        WriteStreamPointer writer;     // 28
-        ScriptStorePath root;           // 30
-        std::uint8_t majorVersion = 0;  // 38
-        std::uint8_t minorVersion = 1;  // 39
+        std::uint64_t   position;     // 20
+        StreamPointer   stream;       // 28
+        ScriptStorePath relPath;      // 30
+        bool            hasOpenFile;  // 38
+        bool            fileIsGood;   // 39
     };
+    static_assert(sizeof(Store) == 0x40, "Store size");
 
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
@@ -473,8 +521,19 @@ namespace SkyrimScript
         ~FragmentSystem();
 
     private:
-        std::uint64_t state[35];  // 00
+        // One table with its lock for each kind of script fragment; the kinds are not known.
+        HashStorage<FragmentEntry> fragments000;  // 000
+        SpinLock lock030;                         // 030
+        HashStorage<FragmentEntry> fragments038;  // 038
+        SpinLock lock068;                         // 068
+        HashStorage<FragmentEntry> fragments070;  // 070
+        SpinLock lock0A0;                         // 0A0
+        HashStorage<FragmentEntry> fragments0A8;  // 0A8
+        SpinLock lock0D8;                         // 0D8
+        HashStorage<FragmentEntry> fragments0E0;  // 0E0
+        SpinLock lock110;                         // 110
     };
+    static_assert(sizeof(FragmentSystem) == 0x118, "FragmentSystem size");
 
     class ProfilerTrace
     {
@@ -491,7 +550,7 @@ namespace SkyrimScript
         std::uint8_t unk03A[6];
     };
 
-    class __declspec(novtable) ProfilerInterface
+    class ProfilerInterface
     {
     public:
         virtual ~ProfilerInterface();
@@ -558,7 +617,8 @@ public:
     virtual ~DelayFreeList() {}
 
 private:
-    std::uint64_t state[2];  // 08
+    std::uint32_t lock;     // 08
+    DelayedCallNode* free;  // 10
 };
 
 class StaticDelayFreeList : public DelayFreeList
@@ -829,3 +889,48 @@ private:
     SpinLock inventoryEventFilterMapLock;                    // 8950
     InventoryFilters inventoryEventFilterMap;                // 8958
 };
+
+// Default settings, allocation, logging and VM initialization operation names: GUESS(low)
+extern std::int32_t gMinScriptPageSize;
+extern std::int32_t gMaxScriptPageSize;
+extern std::int32_t gMaxScriptMemory;
+extern bool gLoadScriptDebugInfo;
+extern bool gEnableProfiling;
+extern std::uint32_t gVMClock;
+extern float gUpdateBudget;
+extern float gExtraTaskletBudget;
+extern float gLoadScreenBudget;
+extern const char gPapyrusChannel[];
+extern const char gPapyrusLogFile[];
+extern const char gVMInitializationFailed[];
+extern const char gBudgetLogFormat[];
+extern const char gPageLogFormat[];
+extern const std::uint32_t gHandleEnd;
+extern const std::uint32_t gHandleReferenceEnd;
+extern const std::uint32_t gPendingScriptEnd;
+extern const std::uint32_t gBoundObjectEnd;
+extern const std::uint32_t gGenericHashEnd;
+extern const std::uint32_t gStackProfileEnd;
+extern const std::uint32_t gObjectProfileEnd;
+extern const std::uint32_t gScriptProfileEnd;
+extern const std::uint32_t gUserLogEnd;
+extern const std::uint32_t gInventoryFilterEnd;
+extern __declspec(thread) std::uint32_t gAllocationContext_tls_0x768;
+extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
+
+bool CreateVirtualMachine(BSTSmartPointer<BSScript::IVirtualMachine>& vm,
+    BSScript::IVMSaveLoadInterface*& saveLoad, BSScript::IVMDebugInterface*& debug,
+    SkyrimScript::Logger& logger, BSScript::SimpleAllocMemoryPagePolicy& pagePolicy,
+    SkyrimScript::HandlePolicy& handles, SkyrimScript::ObjectBindPolicy& bindings,
+    BSScript::IFreezeQuery& freeze, BSScript::IStackCallbackSaveInterface& callbacks,
+    SkyrimScript::Profiler* profiler, SkyrimScript::SavePatcher& patcher);
+void InitializeScriptNatives(BSTSmartPointer<BSScript::IVirtualMachine>& vm);
+void FinishVirtualMachineStartup(BSScript::IVirtualMachine* vm);
+
+struct ScriptHeap
+{
+    void* Allocate(std::size_t size, std::uint32_t alignment, bool aligned);
+};
+extern ScriptHeap gScriptHeap;
+extern std::uint32_t gScriptHeapState;
+void InitializeScriptHeap(ScriptHeap& heap, std::uint32_t& state);

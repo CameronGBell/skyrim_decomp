@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the declarations of the included merged headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertCuratedListContentData_13ff800, ConvertContent_13fe850: OBSERVED; the messages that each function writes carry its name
-// CuratedListContentData_13ff800, CuratedListContentData_13ff800::order, Content_13fe850, Content_13fe850::defaultLocale, Content_13fe850::createTime, Content_13fe850::updateTime, Content_13fe850::publishTime, Content_13fe850::hasPublishTime, Content_13fe850::deleteTime, Content_13fe850::hasDeleteTime, Content_13fe850::achievementFriendly, Content_13fe850::beta, Content_13fe850::deleted, Content_13fe850::maintenance, Content_13fe850::moderated, Content_13fe850::published, Content_13fe850::restricted, Content_13fe850::liked, Content_13fe850::subscribed, Content_13fe850::bookmarked, Content_13fe850::isAuthor, Content_13fe850::editable, Content_13fe850::marketplace, Content_13fe850::authorVerified, Content_13fe850::authorOfficial, Content_13fe850::reviewRevision, Content_13fe850::userReported, Content_13fe850::legacyContentID, FindJson_13e6bd0, ReadUnsigned_1448b90, Text_1b0f510, Text_1af6eb8, Text_1905a90: GUESS(low) STANDIN; original names unknown
+// CuratedListContentData_13ff800, CuratedListContentData_13ff800::order, Content_13fe850, Content_13fe850::achievementFriendly, Content_13fe850::beta, Content_13fe850::deleted, Content_13fe850::maintenance, Content_13fe850::moderated, Content_13fe850::published, Content_13fe850::restricted, Content_13fe850::liked, Content_13fe850::subscribed, Content_13fe850::bookmarked, Content_13fe850::isAuthor, Content_13fe850::editable, Content_13fe850::marketplace, Content_13fe850::authorVerified, Content_13fe850::authorOfficial, Content_13fe850::reviewRevision, Content_13fe850::userReported, Content_13fe850::body, Content_13fe850::legacyContentID, Content_13fe850::coverImage, Content_13fe850::screenshotImages, Content_13fe850::videos, Content_13fe850::releaseNotes, Content_13fe850::downloads, FindJson_13e6bd0, ReadUnsigned_1448b90, Text_1b0f510, Text_1af6eb8, Text_1905a90: GUESS(low) STANDIN; original names unknown
+// CatalogEntryHead, CatalogEntryBody, HeapBlock, InlineList, MediaItem_1400a60, Record_13ff370, ReleaseNotesPerHardware, VideoLinkItem_1401fe0: from unmapped/support/CatalogEntryHead.h, unmapped/support/FreeFunction_13ff370.h, unmapped/support/FreeFunction_1401fe0.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
@@ -10,47 +11,48 @@
 #include <cstdint>
 
 #include "../wrappers/JsonFieldExtractors1.h"
+#include "CatalogEntryHead.h"
+#include "FreeFunction_13ff370.h"
+#include "FreeFunction_1401fe0.h"
 
 // A piece of content.
 // The members are those ConvertContent_13fe850 and what it calls fill in, named after their keys.
-class Content_13fe850
+class Content_13fe850 : public CatalogEntryHead
 {
 public:
-    std::uint8_t unk0000[0x58];  // 0000
-    std::int32_t defaultLocale;  // 0058
-    std::uint8_t unk005C[0x734];  // 005C
-    std::int64_t createTime;  // 0790
-    std::int64_t updateTime;  // 0798
-    std::int64_t publishTime;  // 07A0
-    bool hasPublishTime;  // 07A8
-    std::int64_t deleteTime;  // 07B0
-    bool hasDeleteTime;  // 07B8
-    std::uint8_t unk07B9[0x7];  // 07B9
-    bool achievementFriendly;  // 07C0
-    bool beta;  // 07C1
-    bool deleted;  // 07C2
-    bool maintenance;  // 07C3
-    bool moderated;  // 07C4
-    bool published;  // 07C5
-    bool restricted;  // 07C6
-    bool liked;  // 07C7
-    bool subscribed;  // 07C8
-    bool bookmarked;  // 07C9
-    bool isAuthor;  // 07CA
-    bool editable;  // 07CB
-    bool marketplace;  // 07CC
-    bool authorVerified;  // 07CD
-    bool authorOfficial;  // 07CE
-    bool reviewRevision;  // 07CF
-    bool userReported;  // 07D0
-    std::uint8_t unk07D1[0x4f77];  // 07D1
-    std::uint64_t legacyContentID;  // 5748
-    std::uint8_t unk5750[0x5400];  // 5750
+    bool achievementFriendly;                            // 7C0
+    bool beta;                                           // 7C1
+    bool deleted;                                        // 7C2
+    bool maintenance;                                    // 7C3
+    bool moderated;                                      // 7C4
+    bool published;                                      // 7C5
+    bool restricted;                                     // 7C6
+    bool liked;                                          // 7C7
+    bool subscribed;                                     // 7C8
+    bool bookmarked;                                     // 7C9
+    bool isAuthor;                                       // 7CA
+    bool editable;                                       // 7CB
+    bool marketplace;                                    // 7CC
+    bool authorVerified;                                 // 7CD
+    bool authorOfficial;                                 // 7CE
+    bool reviewRevision;                                 // 7CF
+    bool userReported;                                   // 7D0
+    CatalogEntryBody body;                               // 7D8
+    std::uint64_t legacyContentID;                       // 5748
+    MediaItem_1400a60 coverImage;                        // 5750
+    InlineList<MediaItem_1400a60, 12> screenshotImages;  // 5CF8
+    InlineList<VideoLinkItem_1401fe0, 12> videos;        // A0F8
+    ReleaseNotesPerHardware releaseNotes;                // AA18
+    HeapBlock<Record_13ff370> downloads;                 // AB38
 };
 static_assert(offsetof(Content_13fe850, defaultLocale) == 0x58, "defaultLocale offset");
 static_assert(offsetof(Content_13fe850, createTime) == 0x790, "createTime offset");
 static_assert(offsetof(Content_13fe850, achievementFriendly) == 0x7c0, "achievementFriendly offset");
+static_assert(offsetof(Content_13fe850, body) == 0x7D8, "body offset");
 static_assert(offsetof(Content_13fe850, legacyContentID) == 0x5748, "legacyContentID offset");
+static_assert(offsetof(Content_13fe850, coverImage) == 0x5750, "coverImage offset");
+static_assert(offsetof(Content_13fe850, videos) == 0xA0F8, "videos offset");
+static_assert(offsetof(Content_13fe850, downloads) == 0xAB38, "downloads offset");
 static_assert(sizeof(Content_13fe850) == 0xab50, "Content_13fe850 size");
 
 // A piece of content on a curated list.

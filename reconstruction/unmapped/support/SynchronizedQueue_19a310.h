@@ -7,6 +7,7 @@
 // AttachDistant3DTask: EXE_RTTI STANDIN
 // NiPointer: EXE_RTTI STANDIN; defined in bssystem/AttachDistant3DTask.h, which the .cpp includes
 // InterfacedClass, ThreadTable_19a5f0, AutoMemContext, MemoryManager, BSSpinLock: declared in the included headers
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 holds the same helper as operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -92,7 +93,7 @@ public:
 // Makes an empty queue: one node without a value, an uninitialised hazard list, and the table of the threads' interfaces.
 // The memory is taken in allocation context 4.
 template <class T>
-SynchronizedQueue_19a310<T>::SynchronizedQueue_19a310(std::uint32_t a_maxThreads, std::uint32_t a_deleteBatchSize) : lock{ 0, 0 }
+SynchronizedQueue_19a310<T>::SynchronizedQueue_19a310(std::uint32_t a_maxThreads, std::uint32_t a_deleteBatchSize)
 {
     AutoMemContext context(4);
     count = 0;

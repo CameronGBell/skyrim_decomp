@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbbb270 BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier
 // CI hash: 0xbbb270 ??0BSPassByTargetTriggerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSPassByTargetTriggerModifier_bbb270.h"
 
 // Sets a new object to its starting values.

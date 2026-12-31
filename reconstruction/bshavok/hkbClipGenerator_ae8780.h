@@ -5,6 +5,7 @@
 // hkbClipGenerator::Unk_0C: CRASHLOGGER_PDB(59818@2026.10.24); the body copies the object
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddTrigger, a_localTime, a_event, a_relativeToEndOfClip, a_acyclic, a_isAnnotation: GUESS(low); CrashLogger puts 0xae9760 under hkbClipTriggerArray, as Create, after the object it makes
+// hkbClipGenerator::RemoveAnnotationTriggers: GUESS(low); named for what the body does
 // hkbEventProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbClipGenerator::hkbClipGenerator (copy constructor): GUESS(low); not reconstructed here
 #pragma once
@@ -26,6 +27,9 @@ public:
     // The CrashLogger prototype (void, one parameter) does not fit this slot: the body uses only this
     // and returns the new copy, like the Clone slots of the other behaviour nodes.
     hkbClipGenerator* Unk_0C() const;
+
+    // Takes the triggers that come from annotations out of the list.
+    void RemoveAnnotationTriggers();  // compared: 0xae98b0
 
     // Adds an event that the clip sends at a_localTime.
     void AddTrigger(float a_localTime, const hkbEventProperty& a_event, bool a_relativeToEndOfClip, bool a_acyclic, bool a_isAnnotation);  // compared: 0xae9760

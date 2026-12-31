@@ -3,12 +3,16 @@
 // bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryTeller, BGSStoryTeller::ProcessEvent, BGSStoryTeller::~BGSStoryTeller, BGSStoryTeller::queuedStartQuests, BGSStoryTeller::runningQuests, BGSStoryTeller::queuedStopQuests, BGSStoryTeller::infoClearQuests, BGSStoryTeller::helloTopicQuests, BGSStoryTeller::greetingTopicQuests, BGSStoryTeller::startUpQuestsInitialized, BGSStoryTeller::questStageWaitMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// BSTEventSink, BSTSingletonSDM, BSTArray, BSTScatterTable, BSEventNotifyControl, TESQuestStageItemDoneEvent, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSTSingletonSDM, BSTScatterTable, BSEventNotifyControl, TESQuestStageItemDoneEvent, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // QuestStageItemDone, TESQuestStageItemDoneEvent members (formID, stage, flag): GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSScrapArray.h"
+#include "../../declarations/BSTEventSink.h"
 
 class TESQuest;
 
@@ -30,29 +34,11 @@ static_assert(sizeof(TESQuestStageItemDoneEvent) == 0x8, "event size");
 
 template <class Event> class BSTEventSource;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() = default;  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
-
 // Empty singleton base: NG places it at 08, so it is kept as a one-byte member here.
 class BSTSingletonSDM
 {
 };
 
-template <class T>
-class BSTArray
-{
-public:
-    T* _data;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t pad0C;  // 0C
-    std::uint32_t _size;  // 10
-    std::uint32_t pad14;  // 14
-};
 static_assert(sizeof(BSTArray<TESQuest*>) == 0x18, "BSTArray size");
 
 // BSTHashMap<std::uint32_t, BSTArray<...>*> table state with the heap allocator (NG: BSTScatterTable).

@@ -211,6 +211,7 @@ class PrClaimTests(unittest.TestCase):
         self.assertEqual(first.take(1), (claim, False))
         with self.assertRaisesRegex(pr_claims.ClaimError, 'limit 1'):
             first.take(2)
+        self.assertEqual(first.take(2, over_cap=True)[0].holder, 'first')  # a priority PR
         self.api.now += timedelta(hours=24)
         self.assertEqual(first.take(2)[0].holder, 'first')
 

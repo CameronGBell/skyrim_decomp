@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f7070",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "release forms, pointer classes, functor shapes"
+      ],
+      "still_differs": "same length; the original loads a pointer again when it is released",
+      "suspected_cause": "the smart pointer of the result",
+      "best_similarity": 83.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Passed the entry to the notifier by value and used a decrementing slot count."
+      ],
+      "still_differs": "Compiled output differs in the shared data release and slot loop.",
+      "suspected_cause": "The counted data may be held by the event as a direct reference.",
+      "best_similarity": 55.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

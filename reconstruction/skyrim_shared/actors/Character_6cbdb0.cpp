@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6cbdb0 Character::Function6cbdb0
+// CI hash: 0x6cbdb0 ?Function6cbdb0@Character@@QEAAX_N@Z
 // Adapted bodies: the action part of Character::Function6cbdb0 and the action classes in the header follow the merged unit skyrim_shared/actors/Character_6ca540.cpp (Character::Function6ca540).
 #include "Character_6cbdb0.h"
 

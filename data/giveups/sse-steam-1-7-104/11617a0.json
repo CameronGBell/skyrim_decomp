@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11617a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about four forms: a length by reference, moving output pointers, a second pointer form"
+      ],
+      "still_differs": "the vector registers of the first loop, and a length passed through memory; about 36% of the instructions",
+      "suspected_cause": "an inline helper",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other loop and reserve forms"
+      ],
+      "still_differs": "the target walks with another pointer",
+      "suspected_cause": "the loop over the buckets",
+      "best_similarity": 54.77,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,9 +1,13 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (pinned image, community declarations).
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
-// TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// TESBoundObject, Function2e49c0, Function19d8a0: GUESS(low); provisional names and shapes
+// TESBoundObject: GUESS(low); provisional names and shapes
+// TESObjectREFR: GUESS(low) STANDIN; the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// Function2e49c0, Function19d8a0: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::data, OBJ_REFR::objectReference: from skyrim_shared/refs/TESObjectREFR_2e6f30.h, labelled there
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 #include <cstdint>
 
 class TESBoundObject
@@ -15,14 +19,3 @@ public:
     std::uint16_t inGameFormFlags;   // 18
     std::uint8_t formType;           // 1a
 };
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t padding000[0x40];
-    TESBoundObject* objectReference;  // 40
-
-    bool Function2e49c0();
-    bool Function19d8a0();
-};
-

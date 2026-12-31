@@ -1,4 +1,5 @@
-// Source exposure: mixed (the pinned image listing; symbol names of the 2013 map; CrashLogger PDB names of the marker classes).
+// Source exposure: mixed (the pinned image listing; symbol names of the 2013 map; CrashLogger PDB names of the marker classes). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_c_o2.cpp:404 resembles InvMarkerData::SetZRot (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json

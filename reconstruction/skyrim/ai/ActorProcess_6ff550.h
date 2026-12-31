@@ -1,16 +1,19 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; the executable's run-time type information; bscore/BSReadWriteLock.h, leaves/ScopedCtx_147420.h and unmapped/represented/BSTArrayReserve.h, labelled there).
 // Code origin: declarations follow the cited sibling and the community layouts; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_6_f4.cpp:528
-// BSReadWriteLock, BSWriteLockGuard: declared in bscore/BSReadWriteLock.h
-// ScopedCtx_147420: declared in leaves/ScopedCtx_147420.h
-// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
+// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // ActorProcess, ActorKnowledge: EXE_RTTI
+// owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, listeners, flags, detectionQueuedTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiPointer, HighProcessData, knowledgeArray, knowledgeLock, TESForm, formID, Actor, BSTTuple, first, second, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorProcess::CreateActorKnowledge, GetActorKnowledge: GUESS(low); after the cited sibling, which has the first in AIProcess
+// ActorProcess::CreateActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it in AIProcess
+// ActorProcess::GetActorKnowledge: GUESS(low)
+// unk08, a_owner, a_target, a_size, a_object, a_other, a_first, a_second, a_functor, a_data, a_capacity, a_index, a_itemSize, a_entry, count, index, low, middle, order, slot: GUESS(low)
 // high: GUESS(low); the community header declares a member of this name and offset in AIProcess
-// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00, unk10: GUESS(low) STANDIN
+// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00: GUESS(low) STANDIN
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Acquire, InsertUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, Acquire are treated as adapted; the sources below have bodies of the same shape.
@@ -53,11 +56,13 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Adds a reference.
     void IncRefCount()
     {
         // the count is shared across threads
         _InterlockedIncrement(&refCount);
     }
+    // Drops a reference; the last one ends the object.
     void DecRefCount()
     {
         // the count is shared across threads
@@ -77,10 +82,17 @@ class ActorKnowledge : public NiRefObject
 public:
     ActorKnowledge(Actor* a_owner, Actor* a_target);  // callee at 0x7c3b20
 
+    // The class has no operator delete of its own.
     static void* operator new(std::size_t a_size);               // callee at 0x10b9f0
-    static void  operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
-    std::uint8_t unk10[0x38];  // 10
+    std::uint32_t owner;                        // 10, a handle
+    std::uint32_t target;                       // 14, a handle
+    std::uint32_t factionFightReaction;         // 18
+    float         shouldAttackTargetTimeStamp;  // 1C
+    void*         detectionState;               // 20, a counted pointer in the community header
+    void*         listeners[3];                 // 28, an array of counted pointers in the community header
+    std::uint32_t flags;                        // 40
+    float         detectionQueuedTimeStamp;     // 44
 };
 static_assert(sizeof(ActorKnowledge) == 0x48, "ActorKnowledge size");
 
@@ -101,6 +113,7 @@ public:
     {
         ptr = Acquire(ptr);
     }
+    // Gives the reference back.
     ~NiPointer()
     {
         if (ptr)
@@ -237,7 +250,8 @@ static_assert(offsetof(HighProcessData, knowledgeLock) == 0x238, "knowledgeLock 
 class ActorProcess
 {
 public:
-    // Finds what the owner knows about the target, or starts with a new entry.
+    // Finds what the owner knows about the target, or starts with a new entry. The list may grow between the first look
+    // and the lock, so a changed size asks for a second look.
     ActorKnowledge* CreateActorKnowledge(Actor* a_owner, Actor* a_target);
 
     // The memory context of the allocations made here.

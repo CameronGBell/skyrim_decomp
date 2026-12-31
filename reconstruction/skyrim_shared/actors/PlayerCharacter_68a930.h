@@ -4,9 +4,13 @@
 // PlayerCharacter, TESObjectREFR: EXE_RTTI
 // ExtraDataList, ExtraDataList::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryChanges, extraList, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, _refCount, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, objectReference, angle, location, NiPoint3, parentCell, loadedData, LOADED_REF_DATA, TESObjectCELL, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseExtraList, BSExtraData, data, presence, PresenceBitfield, _extraData, _lock, BSReadWriteLock, _writerThread: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// NiRefObject, _refCount, BSHandleRefObject, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentCell, loadedData, LOADED_REF_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList, BSExtraData, data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFileContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only a pointer-sized member here
 // PlayerCharacter::Function68a930, InventoryChanges::Function239cd0, a_forwarded, a_quantity, TESForm::unk1B, TESForm::unk1C, NiRefObject::unk0C: GUESS(low)
 // Layout: the NG declarations for the AE 1.6.629 and later builds (a virtual BaseExtraList, the lock at 0x18); Actor and Character, the classes between TESObjectREFR and PlayerCharacter, are left out because nothing here reaches them.
@@ -14,11 +18,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class BSAnimationGraphEvent;
 class BSExtraData;
 class LOADED_REF_DATA;
-class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
 
@@ -39,15 +46,6 @@ public:
     PresenceBitfield* presence;  // 10
 };
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
-
-class BSReadWriteLock
-{
-public:
-    // volatile: CommonLibSSE-NG declares this lock word volatile
-    volatile std::uint32_t _writerThread;  // 0
-    // volatile: CommonLibSSE-NG declares this lock word volatile
-    volatile std::uint32_t _lock;          // 4
-};
 
 class ExtraDataList
 {
@@ -93,32 +91,6 @@ class BSHandleRefObject : public NiRefObject
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR :

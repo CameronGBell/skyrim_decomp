@@ -7,26 +7,24 @@
 
 bool TESWaterSystem::Function52d2d0(bool a_release, bool a_hide)
 {
-    if (!enabled)
-        goto done;
-    enabled = false;
-    WaterEnableRequested = false;
-    if (a_release && a_hide)
+    if (enabled)
     {
-        ReleaseWaterArray0(&waterObjects, true);
-        ReleaseWaterArray1(&unknown38, true);
-        ReleaseWaterArray2(&unknown50, true);
+        enabled = false;
+        WaterEnableRequested = false;
+        if (a_release && a_hide)
+        {
+            ReleaseWaterArray0(&waterObjects, true);
+            ReleaseWaterArray1(&unknown38, true);
+            ReleaseWaterArray2(&unknown50, true);
+        }
+        unknownD0 = 0;
+        if (!a_hide)
+        {
+            waterVisible = false;
+            for (std::uint32_t i = 0; i < waterObjects.size; ++i)
+                waterObjects.data[i]->shape->flags |= 1u;
+        }
+        enabled = false;
     }
-    unknownD0 = 0;
-    if (!a_hide)
-    {
-        waterVisible = false;
-        for (std::uint32_t i = 0; i < waterObjects.size; ++i)
-            waterObjects.data[i]->shape->flags |= 1u;
-    }
-    enabled = false;
-    return false;
-
-done:
-    return false;
+    return enabled;
 }

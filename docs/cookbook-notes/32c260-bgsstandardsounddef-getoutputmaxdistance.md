@@ -4,14 +4,14 @@
 
 - Function: 0x32c260 BGSStandardSoundDef::GetOutputMaxDistance
 - Label: GUESS(low)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
-- Best score: 19/40 aligned matching bytes; distance 2.5
-- Attempts: 5 counted comparisons; 6 invocations total, including binding-only and final-source provenance checks as applicable
+- Best score: 40/40 aligned matching bytes
+- Attempts: 1 successful comparison after the previous 5 attempts
 
 ## What differed
 
-The best candidate has the same twelve-instruction shape and function size, but uses a scratch register for the output-model pointer where the target reuses the receiver register. The max-distance behavior and method name are inferred, rather than established by the score. This reproduces the unresolved scratch-choice case in cookbook rule 55.
+The previous best candidate had the same twelve-instruction shape and function size, but used a scratch register for the output-model pointer where the target reuses the receiver register. The max-distance behavior and method name are inferred, rather than established by the score. This is a variant of the scratch-choice case in cookbook rule 55.
 
 ## Spellings tried that did not help
 
@@ -24,4 +24,9 @@ The best candidate has the same twelve-instruction shape and function size, but 
 
 ## Spelling that fixed it
 
-none
+Keep a local for the output model and initialize the distance to FLT_MAX.
+Return that local separately for a missing model and a clear flag.
+For the last check, assign the virtual call result to the distance only
+when the attenuation pointer is present. Return the distance once at the
+end. This combination of guard clauses and a conditional assignment lets
+the compiler reuse the receiver register for both pointers.

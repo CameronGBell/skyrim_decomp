@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c0870",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a replacement loop with find, substr and append; three library functions declared as external templates"
+      ],
+      "still_differs": "the capacity and size of the source text stay in registers over the loop; about 39% of the instructions",
+      "suspected_cause": "the inline shape of the substring or of the loop",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

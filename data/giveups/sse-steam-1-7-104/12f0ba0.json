@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12f0ba0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared queue handles by reference and by value, named callback copies and a factory that returns an owning pointer."
+      ],
+      "still_differs": "A local owner produces a larger frame. Returning a temporary owner changes the assignments of all three inputs.",
+      "suspected_cause": "The queue handle may be a temporary passed through a forwarding factory.",
+      "best_similarity": 63.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

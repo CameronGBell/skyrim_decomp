@@ -101,6 +101,20 @@ blocks; list what you find as `naming_findings` and still approve.
      `// noexcept:` comment cites a terminate state in the target's exception data and its name is
      labelled `GUESS(low)` (`docs/code-rules.md`, R38; `docs/authorizations.md`, Notes). Codegen-only
      `noinline` stays steering;
+   - exception: `noexcept` on a function that is only declared is not byte steering when a cleanup is live at the
+     call, a later call must have the exception-table entry and nothing in the callee's own code can throw, and its
+     `// noexcept:` comment says so. A skipped entry alone is not enough, a code-only difference never is, and the
+     comment may not claim that the original declared it (`docs/code-rules.md`, R38; #6891);
+   - exception: the null test in a shared count helper that takes only the pointer and reads the count itself is not
+     dead code, also where the callers pass a member. A helper that is also given the count, and the test written
+     directly on a member, are still a reject (`docs/code-rules.md`; #5827);
+   - an unused second request or an unused, never filled local object, with no effect of its own, is dead code whatever
+     its `// NOTE` says. A self-test whose comparisons are gone is plain calls with one `// NOTE: original ...` where each
+     call does something observable, not an invented assertion macro; a self-test whose calls only compute answers
+     nobody uses is dead code (`docs/code-rules.md`; #5827);
+   - a null test on a getter that only returns the address of a member is the refused test on a member (#5827). Code
+     on main with no record, or that passed review by a miss, is not precedent. Recorded functions that have the
+     getter form are not reopened;
    - named unknown members (for example `std::uint64_t unk10;`) at their offsets are acceptable for
      regions the reviewed function does not access. Reject only when a field the function reads or
      writes is hidden in opaque storage, a byte array or filler, or when one big array stands in for
@@ -146,6 +160,9 @@ blocks; list what you find as `naming_findings` and still approve.
    `tools/source_digest.py`), recipe, compiler hash and target image hash agree with the files you
    hashed and with `builds/target.json`; the second-host reproduction is present;
    validate each function’s bindings during review; the full `python3 tools/check.py` must pass at integration (explicitly listed pending review-behind entries are expected during review).
+   A Havok unit built with VS 2015 Update 1 (an `msvc-19.00.23506` recipe other than `-o2-gs*`) carries an `// Update 1:` line.
+   Reject it when what the line says is false or nothing supports it: that the code is Havok's, or that 19.00.23918 was tried and
+   differed (`docs/authorizations.md`, Notes). A register difference alone does not show another compiler.
 4. **Claim scope.** The claim is only a byte match of the checked code, not the correctness of an
    inferred name and not behaviour.
 5. **Publication hygiene.** Nothing staged for publication contains game bytes, disassembly,

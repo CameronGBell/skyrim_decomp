@@ -1,7 +1,7 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; community names and offsets as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESWaterForm, TESForm, BaseFormComponent, TESFullName, TESFullName::fullName, TESAttackDamageForm, BSFixedString, TESTexture, TESWaterForm::noiseTextures, TESWaterForm::noiseTextureData, TESWaterForm::placeableAutoWater, TESWaterForm::placeableLODWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG's layout, the two four-element arrays appear as separate members
+// TESWaterForm, TESForm, BaseFormComponent, TESFullName, TESFullName::fullName, TESAttackDamageForm, TESTexture, TESWaterForm::noiseTextures, TESWaterForm::noiseTextureData, TESWaterForm::placeableAutoWater, TESWaterForm::placeableLODWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG's layout, the two four-element arrays appear as separate members
 // NiTexture, TESObjectACTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the function touches
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the function touches
 // NiRefObject::m_uiRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the name only
@@ -10,12 +10,17 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
 #include <intrin.h>
+#include "../sky/NiPointer_2a52d0.h"
+#include "../../bscore/BSFixedString.h"
 
 class NiRefObject
 {
@@ -39,48 +44,12 @@ public:
     std::uint32_t unk0C;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        if (_ptr != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            T* old = _ptr;
-            _ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
-
 class NiTexture : public NiRefObject {};
 
 class TESObjectACTI
 {
 public:
     virtual ~TESObjectACTI();
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100, not compared here
-
-    const char* data;
 };
 
 class BaseFormComponent

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; the walk over the ids and the two removal steps follow BGSCameraPath::InitItemImpl (reconstruction/unmapped/support/BGSCameraPath_316780.cpp, merged, CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_2_f4.cpp:61 resembles BSSimpleList::Remove (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PackageList, packages: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged PackageList_4a2ff0.h lacks the method below and the merged TESAIForm_1de8d0.h declares it without its parameter and without the list
 // PackageList::Function4a2ce0, a_owner: GUESS(low); the image gives no name for this address

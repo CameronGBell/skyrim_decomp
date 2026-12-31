@@ -1,20 +1,15 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, TESObjectREFR, TESForm, Actor, Character, OBJ_REFR, NiPoint3, PlayerCharacter::PlayMagicFailureSound, MagicSystem::GetMagicFailureSound, Character::PlayASound: GUESS(low); stand-in owners and layout as labelled below
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// PlayerCharacter, TESObjectREFR, TESForm, Actor, Character, PlayerCharacter::PlayMagicFailureSound, MagicSystem::GetMagicFailureSound, Character::PlayASound: GUESS(low); stand-in owners and layout as labelled below
 // BSSoundHandle, BSSoundHandle::IsValid, BSSoundHandle::Stop, BSSoundHandle::SetPosition, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play: CRASHLOGGER_PDB(59818@2026.10.24)
 // sound6A4, sound6B0, PlayASound parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -41,12 +36,6 @@ public:
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 static_assert(offsetof(BSSoundHandle, state) == 0x8, "BSSoundHandle::state offset");
 
-struct OBJ_REFR
-{
-    void* objectReference;  // 00
-    NiPoint3 angle;          // 08
-    NiPoint3 location;       // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR

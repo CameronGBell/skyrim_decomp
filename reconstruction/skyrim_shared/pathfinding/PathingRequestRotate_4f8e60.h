@@ -6,8 +6,7 @@
 // PathingRequestRotate: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f8e60
 // PathingRequestRotate::PathingRequestRotate: GUESS(low); the image only has it inlined into the creator
 // BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the bases the type descriptors list
-// BSIntrusiveRefCounted: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // PathingRequest::PathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation, BSPathingStart, BSPathingGoal, BSPathingActorAttributes: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); layouts from the CrashLogger types
 // navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, location, tangent, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, radius, height, start, goal, actorAttributes: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -24,12 +23,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
-// The reference count the requests carry after their vftable pointer.
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t _refCount{ 0 };  // 00
-};
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
 // A place on the navmesh.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See GFxValue_9187f0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; the sub menu and the list functions follow skyrim/interface/CraftingSubMenu_918c30.h and .cpp of pull request 4687 at bab1302e4c (same contributor, MIT); the smithing entry follows skyrim/interface/SmithingMenu_9270f0.h of pull request 4603 at b1d25081d4 (same contributor, MIT); names as labelled in the header
 // Adapted bodies: ConstructibleObjectMenu::Function918c30, from skyrim/interface/CraftingSubMenu_918c30.cpp of pull request 4687 at bab1302e4c (same contributor, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

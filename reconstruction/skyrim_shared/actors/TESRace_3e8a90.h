@@ -3,30 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: operator==(const BSFixedString&, const BSFixedString&) (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRace::SetEditorId: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, _data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the constructor, destructor and operator= are declared here and live out of line in the image
 // TESRace::formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// The interned string; equal values share their storage.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_str);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* a_str);
-
-    // 00
-    const char* _data;
-};
+#include "../../bscore/BSFixedString.h"
 
 // Two fixed strings are equal when they share one data entry.
 inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
 {
-    return a_lhs._data == a_rhs._data;
+    return a_lhs.value == a_rhs.value;
 }
 
 class TESRace

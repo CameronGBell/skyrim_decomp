@@ -9,7 +9,7 @@
 // Returns the time stamp at 0x8C of the target, or the default one when the actor is no target.
 AITimeStamp CombatGroup::GetTimeStamp8C(Actor* a_actor) const
 {
-    const CombatTarget* const target = FindTarget(a_actor->CreateHandle687400());
+    const CombatTarget* const target = FindTarget(a_actor->GetHandle());
     if (!target) {
         return AITimeStamp();
     }

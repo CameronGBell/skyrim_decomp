@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a94b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "handle through the merged smart pointer",
+        "int, unsigned and bool results",
+        "early return and single exit"
+      ],
+      "still_differs": "result and the cast actor take other registers, and the early return tail differs",
+      "suspected_cause": "register allocation of the result and actor locals; the owner differs from the task class",
+      "best_similarity": 33.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "result variable against early returns, the package test in several forms, throwing and non-throwing pointers"
+      ],
+      "still_differs": "the reference count is released through another register",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 18.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

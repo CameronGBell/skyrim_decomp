@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b44b1301e61f57f51b430ca65ef7a22e417133af45b271fdac97352aa798e24b.json",
+  "versions": [
+    {
+      "sha256": "b44b1301e61f57f51b430ca65ef7a22e417133af45b271fdac97352aa798e24b",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?DisableRumble@Rumble@@SAXXZ",
+        "?XInputSetState@@YAIIPEAUXInputVibration@@@Z",
+        "?Update@Rumble@@SAXM@Z",
+        "?g_rumbleLock@@3VBSSpinLock@@A",
+        "?g_rumbleDisabled@@3_NA",
+        "?g_rumbleEnabled@@3_NA",
+        "?g_bigContinuous@@3V?$BSTArray@UContinuousRumble@@VBSTArrayHeapAllocator@@@@A",
+        "?g_bigTimed@@3V?$BSTArray@UTimedRumble@@VBSTArrayHeapAllocator@@@@A",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?g_smallContinuous@@3V?$BSTArray@UContinuousRumble@@VBSTArrayHeapAllocator@@@@A",
+        "?g_smallTimed@@3V?$BSTArray@UTimedRumble@@VBSTArrayHeapAllocator@@@@A",
+        "?g_maxBigMotor@@3IA",
+        "?g_maxSmallMotor@@3IA",
+        "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

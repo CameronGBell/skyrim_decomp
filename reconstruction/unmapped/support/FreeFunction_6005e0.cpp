@@ -16,5 +16,5 @@ void Function6005e0(const char* a_text)
         return;
     }
 
-    SetStr_6005e0(g_state_6005e0.str20, a_text, 0u);
+    SetStr_6005e0(&g_state_6005e0.str20, a_text, 0u);
 }

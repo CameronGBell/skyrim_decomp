@@ -4,22 +4,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedTree, QueuedTree::QueuedTree, QueuedTree::AddTreeToManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTreeManager, BSTreeManager::QInstance: SYMBOLS(fo4-pdb) STANDIN
-// NiAVObject, NiRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// g_instance, g_bsTreeNodeRTTI, g_niNodeRTTI, AddTreeNode, AddNode, Unk_00, Unk_01: GUESS(low)
+// NiRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
+// g_instance, g_bsTreeNodeRTTI, g_niNodeRTTI, AddTreeNode, AddNode: GUESS(low)
 #pragma once
 
 #include "bssystem/QueuedReference.h"
+#include "../gamebryo/nimain/NiAVObject.h"
 
 class NiRTTI;
-
-// Partial stand-in, open R1 work: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class NiAVObject
-{
-public:
-    virtual void          Unk_00();
-    virtual void          Unk_01();
-    virtual const NiRTTI* GetRTTI() const;  // 02
-};
 
 class BSTreeManager
 {

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14c89c0 BSScript::Internal::OneVariableArgument::`scalar deleting destructor'
+// 0x14c7a20 BSScript::Internal::OneVariableArgument::~OneVariableArgument
 // CI hash: 0x14c89c0 ??_GOneVariableArgument@Internal@BSScript@@UEAAPEAXI@Z
 #include "OneVariableArgument_14c89c0.h"
 

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConvexShape, hkpSphereShape, hkpSphereShape::ctor, userData, type, radius: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpShape, hkpSphereRepShape, hkpSphere, GetNumCollisionSpheresImpl, GetCollisionSpheresImpl, GetCentreImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk03 to Unk11: GUESS(low); virtual slot placeholders
+// CastRayImpl, CastRayWithCollectorImpl, a_input, a_output, a_cdBody, a_collector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk03 to Unk07, Unk0A to Unk11: GUESS(low); virtual slot placeholders
 #pragma once
 
 #include <cstdint>
@@ -12,6 +13,11 @@
 
 class hkpSphere;
 class hkVector4;
+class hkpRayHitCollector;
+struct hkBool;
+struct hkpCdBody;
+struct hkpShapeRayCastInput;
+struct hkpShapeRayCastOutput;
 
 class hkpShape : public hkReferencedObject
 {
@@ -30,8 +36,8 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual hkBool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const;                            // 08
+    virtual void CastRayWithCollectorImpl(const hkpShapeRayCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector) const;  // 09
     virtual void Unk0A();
 
     std::uint64_t userData;  // 10

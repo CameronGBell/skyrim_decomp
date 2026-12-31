@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11331d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of building the bounds tree: a copy helper, a pointer loop, a local root, a copy by member"
+      ],
+      "still_differs": "registers, and the copy loop of the temporary boxes; about 30% of the instructions",
+      "suspected_cause": "how an element is copied",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

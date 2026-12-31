@@ -4,7 +4,11 @@
 // RaceSexMenu_971640, Rotation_971640, CameraPose_971640: GUESS(low) STANDIN
 // ResetCameraPoses, Dot, operator-, Place_9739b0, rotation, x, y, z, w, unk00, unk1C: GUESS(low)
 // g_poseA_3258500, g_poseB_3258520, g_poseC_3258560: GUESS(low)
+// g_poseBValue20bb800, g_poseAValue20bb7e8: GUESS(low); fifth arguments in writable storage
 #pragma once
+
+extern float g_poseBValue20bb800;
+extern float g_poseAValue20bb7e8;
 
 #include <cstdint>
 

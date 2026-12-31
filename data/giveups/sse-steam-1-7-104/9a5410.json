@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9a5410",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the used item counter to skills. Tried array search by value, direct construction and two entry swap forms."
+      ],
+      "still_differs": "The list iterator, item and skill occupy different registers. The two swap temporaries are reversed.",
+      "suspected_cause": "The original may use a different iterator and swap abstraction.",
+      "best_similarity": 86.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

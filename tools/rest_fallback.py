@@ -31,8 +31,8 @@ EVENTS = '''AssignedEvent BlockedByAddedEvent BlockedByRemovedEvent BlockingAdde
   PinnedEvent ReferencedEvent RenamedTitleEvent ReopenedEvent SubIssueAddedEvent SubIssueRemovedEvent
   SubscribedEvent TransferredEvent UnassignedEvent UnlabeledEvent UnlockedEvent UnmarkedAsDuplicateEvent
   UnpinnedEvent UnsubscribedEvent UserBlockedEvent'''.split()
-TIMELINE = ('__typename ... on IssueComment { body createdAt updatedAt } ... on CrossReferencedEvent { createdAt '
-            f'source {{ __typename ... on PullRequest {{ number state body updatedAt author {ACTOR} }} }} }} '
+TIMELINE = (f'__typename ... on IssueComment {{ body createdAt updatedAt author {ACTOR} }} ... on CrossReferencedEvent {{ createdAt '
+            f'source {{ __typename ... on PullRequest {{ number state body updatedAt mergedAt author {ACTOR} }} }} }} '
             + ' '.join(f'... on {name} {{ createdAt }}' for name in EVENTS))
 COMMENT = f'fullDatabaseId body url authorAssociation createdAt updatedAt author {ACTOR}'
 REVIEW = f'fullDatabaseId body url state submittedAt author {ACTOR} commit {{ oid }}'
@@ -42,6 +42,10 @@ CHECK_SUITE = f'''app {{ databaseId }} checkRuns(first: {PAGE}, filterBy: {{chec
 
 class Unavailable(Exception):
     pass
+
+
+class TimedOut(Unavailable):
+    """gh did not answer in time: no sign of a bad login or a lost network."""
 
 
 class Partway(Unavailable):
@@ -100,13 +104,16 @@ def event(node):
     row = dict(created_at=node.get('createdAt'))
     if kind == 'IssueComment':
         row.update(event='commented', body=node['body'], updated_at=node['updatedAt'])
+        if 'author' in node:
+            row['user'] = actor(node['author'])
     elif kind == 'RenamedTitleEvent':
         row['event'] = 'renamed'
     elif kind == 'CrossReferencedEvent':
         source = node['source']
         linked = {}
         if source['__typename'] == 'PullRequest':
-            linked = dict(number=source['number'], state=state(source), body=source['body'], pull_request={},
+            pr_meta = {'merged_at': source['mergedAt']} if source.get('mergedAt') else {}
+            linked = dict(number=source['number'], state=state(source), body=source['body'], pull_request=pr_meta,
                           user=actor(source['author']), updated_at=source['updatedAt'])
         row.update(event='cross-referenced', source=dict(issue=linked))
     else:
@@ -139,6 +146,7 @@ class Fallback:
         self.owner, self.name = repo.split('/', 1)
         self.prefix, self.run, self.spent, self.lists = f'repos/{repo}', run, False, {}
         self.refused = None  # why GitHub refuses GraphQL as well: reads still queued must not ask again
+        self.timed_out = None  # what the sign-in check said when it got no answer
 
     def ask(self, argv):
         """gh's answer to a GraphQL call. Every one goes through here: after a rate limit no more are sent."""
@@ -156,6 +164,9 @@ class Fallback:
             if self.run(['auth', 'status']).returncode == 0:
                 return True
             self.query(VIEWER)
+        except TimedOut as exc:
+            self.timed_out = str(exc)
+            return False
         except Unavailable:
             return bool(self.refused)  # a rate limit is no sign of a bad login; the next read reports it
         return True

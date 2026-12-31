@@ -5,12 +5,15 @@
 // MainMenu, FxResponseArgsBase, FxResponseArgs: EXE_RTTI STANDIN; only the members the compared code uses are declared
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::ObjectRelease, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::operator=, _objectInterface, _type, _value, kString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // FxResponseArgs::FxResponseArgs, FxResponseArgs::Add, _values, _index, FxDelegate, FxDelegate::Invoke, GFxMovieView, MainMenu::uiMovie, a_movieView, a_methodName, a_args, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GPtr, GPtr::get, GPtr::_ptr, Setting, Setting::Data, Setting::~Setting, Setting::data, Setting::name, Setting::Data::s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GPtr, GPtr::get, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Setting: EXE_RTTI; through bsmain/SettingT.h
 // MainMenu::Function95cf10, kManagedBitIndex, TestValueBit, a_word, a_bit, a_owner, a_object, unk00, unk0C, g_mainMenu3258220, g_textSetting20ae3e8, g_methodName197bac8, responseArgs: GUESS(low)
+// Setting::data, Setting::Data::s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsmain/SettingT.h"
 
 class GFxMovieView;
 
@@ -113,19 +116,6 @@ namespace FxDelegate
 void Invoke(GFxMovieView* a_movieView, const char* a_methodName, FxResponseArgsBase& a_args);  // callee at 0x117a9d0
 }
 
-class Setting
-{
-public:
-    union Data
-    {
-        char* s;
-    };
-
-    virtual ~Setting();
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 // The reference-counted pointer the menus keep their movie in; only the plain read is declared.

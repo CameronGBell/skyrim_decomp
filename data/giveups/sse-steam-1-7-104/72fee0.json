@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x72fee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "temporaries, blocks, helpers, handles in locals"
+      ],
+      "still_differs": "the body agrees; the frame and the home of two counted pointers; 508 against 496 bytes",
+      "suspected_cause": "unknown",
+      "best_similarity": 63.91,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

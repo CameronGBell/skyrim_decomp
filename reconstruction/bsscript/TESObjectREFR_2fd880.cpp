@@ -16,7 +16,7 @@ bool TESObjectREFR::Function2fd880(NiAVObject2fd880* root, NameTarget2fd880* sin
     }
     if (root->Function549600(start, &name)) {
         result = true;
-        sink->Function19ebc0(name.data, false);
+        sink->Function19ebc0(name.value, false);
     }
     return result;
 }

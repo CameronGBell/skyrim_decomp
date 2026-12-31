@@ -13,16 +13,17 @@
 // BGSSaveLoadManager::Function623910: GUESS(low); the merged unit skyrim_shared/saveload/BGSSaveLoadManager_6239f0.h uses the same name
 // BGSSaveLoadManager::Function624b10: GUESS(low); the merged unit skyrim_shared/saveload/BGSSaveLoadManager_624b10.h uses the same name; the second argument receives the string the manager's table holds for the ID (passed through to the table lookup)
 // strtoul: GUESS(low) STANDIN; declared as in the merged unit bshavok/hkString_aa5ab0.h
-// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the string pointer of RE/B/BSFixedString.h
-// BSFixedString, BSFixedString::~BSFixedString: GUESS(medium); the string release at 0xeb1100, as in the merged unit bsinput/ButtonEvent_7b1690.h
 // PlayerIDKey, PlayerIDKey::id, PlayerIDKey::flags, a_key, a_id, a_name, a_str, a_end, a_base, g_format1843e28, g_format1843e60, text, end, id, key, idString: GUESS(low)
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// BSFixedString::~BSFixedString: GUESS(medium); the string release at 0xeb1100, as in the merged unit bsinput/ButtonEvent_7b1690.h; declared in the included bscore/BSFixedString.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../bscore/BSFixedString.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -30,14 +31,6 @@ class ScriptLocals;
 class TESObjectREFR;
 
 extern "C" __declspec(dllimport) unsigned long strtoul(const char* a_str, char** a_end, int a_base);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // compared callee: 0xeb1100
-
-    const char* _data = nullptr;  // 00
-};
 
 struct PlayerIDKey
 {

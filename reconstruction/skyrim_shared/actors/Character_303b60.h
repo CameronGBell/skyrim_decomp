@@ -5,19 +5,13 @@
 // Character::Function303b60: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the type name, an embedded member at 0x70
 // ExtraDataList::Function164c50: CRASHLOGGER_PDB(59818@2026.10.24); return type guessed from the call site
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // StartingExtra: GUESS(low); the record whose point lives at offset 8
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct StartingExtra
 {

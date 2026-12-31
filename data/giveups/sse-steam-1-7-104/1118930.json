@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1118930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: element copies as pointer arithmetic, blocks and members, scoped locals, a flag loop"
+      ],
+      "still_differs": "two registers are swapped; about 28% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

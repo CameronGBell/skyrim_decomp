@@ -4,17 +4,23 @@
 // papyrus::ObjectReference::RemoveDependentAnimatedObjectReference, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // IVirtualMachine, IVirtualMachine::TraceStack, Severity, Severity::kError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TraceStack is slot 02
-// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, a_changeFlags, a_out: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; the reference's bases sit at 0x20, 0x30 and 0x38 there; AddChange is slot 0A
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, BSAnimationGraphEvent, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, a_changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; the reference's bases sit at 0x20, 0x30 and 0x38 there; AddChange is slot 0A
 // TESObjectREFR::ChangeFlags::kGameOnlyExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager::Functionbc0fb0: GUESS(low); the name the merged unit gamebryo/nianimation/BSAnimationGraphManager.h gives the call
 // ExtraDataList::ReleaseAnimDependent: GUESS(low); the name the merged unit skyrim_shared/extradata/ExtraDataList_16e710.h gives the call
-// VM::Slot01, TESForm::Slot01 to TESForm::Slot09, IAnimationGraphManagerHolder::Slot01, TESForm::unk08, BSHandleRefObject::unk08, TESObjectREFR::unk40, ExtraDataList::unk00, BSAnimationGraphManager::refCount, BSTSmartPointer::ptr, kText19ab968, kText19ab900, kText19ab938, a_str, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_dependent, result, selfManager, dependentManager: GUESS(low)
+// VM::Slot01, TESForm::Slot01 to TESForm::Slot09, TESForm::unk08, TESObjectREFR::unk40, ExtraDataList::unk00, BSAnimationGraphManager::refCount, BSTSmartPointer::ptr, kText19ab968, kText19ab900, kText19ab938, a_str, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_dependent, result, selfManager, dependentManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 enum class Severity : std::uint32_t
 {
@@ -92,30 +98,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint8_t unk08[0x08];  // 08
-};
-
 class BSAnimationGraphEvent;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-    virtual void Slot01();  // 01
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const;  // 02
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {

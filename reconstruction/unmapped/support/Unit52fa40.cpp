@@ -1,8 +1,9 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x202d90 (unmapped/support/Unit202d90): source copied, names replaced by placeholders.
+// Code origin: written after its twin, the merged 0x202d90 (unmapped/support/Unit202d90), and checked against the pinned image listing; the names are stand-ins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x52fa40 Unit52fa40::EraseUnordered52fa40
 // CI hash: 0x52fa40 ?EraseUnordered52fa40@Unit52fa40@@QEAAXII@Z
+// Adapted bodies: the function and its classes, from unmapped/support/Unit202d90
 #include "Unit52fa40.h"
 
 // Destroys a_count elements starting at a_index and fills the gap from the tail of the array.

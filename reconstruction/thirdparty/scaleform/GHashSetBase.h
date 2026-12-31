@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
-// Code origin: adapted (the entries, the node, the set and its containers) from the community headers cited below and checked against the pinned image listing.
+// Code origin: adapted (the entries, the node, the set and its containers) from the community headers cited below and checked against the pinned image listing. The lookup of GHash is written from unmapped/support/FreeFunction_d27330.cpp of this repository (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GHashSetBase, GHashSetBase::Add, GHashSetBase::CheckExpand, GHashSetBase::Clear, GHashSetBase::SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GHashSetBase, GHashSetBase::Add, GHashSetBase::FindIndexCore, GHashSetBase::Set, GHash::Set, GHashSetBase::CheckExpand, GHashSetBase::Clear, GHashSetBase::SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GHashsetEntry, GHashsetCachedEntry, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GHashNode, NodeRef, NodeHashF, GetHash, first, second, GHashSet, GHash, hash, GFixedSizeHash, SDBM_Hash, glog2f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_dataIn, a_size, a_seed, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,8 +9,9 @@
 // GHashUncached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a class there, an alias here
 // GHashSetBase::ValueType, a_ptr, GetEntry, PointerHash, IdentityHash, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, GHashSetUncached: GUESS(low)
 // Entry, HashNode, HashF, Allocator, Container, BaseType, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GHash::FindValue, GHash::FindIndex, naturalIndex: GUESS(low)
 // Ref, StatID, a_heap: GUESS(low); template and helper parameters
-// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :570 (E, GetEntry here), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashsetNodeEntry.h:23 and GHashsetCachedNodeEntry.h:26 (the constructors from the references of a node, here one template with the constructor from a key); GHashNode.h:12 to :85 (NodeRef and its GetHash at :27, NodeHashF::operator() at :42, GHashNode::operator= at :64); GFixedSizeHash.h:10 (SDBM_Hash) and :20 (GFixedSizeHash::operator()); GHashSet.h (Add, destructor); GHash.h (Add, Clear, destructor), all under include/RE/G/. The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
+// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): GHash.h:66 (Set); GHashSetBase.h:241 (Set), :493 (FindIndexCore), :191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :570 (E, GetEntry here), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashsetNodeEntry.h:23 and GHashsetCachedNodeEntry.h:26 (the constructors from the references of a node, here one template with the constructor from a key); GHashNode.h:12 to :85 (NodeRef and its GetHash at :27, NodeHashF::operator() at :42, GHashNode::operator= at :64); GFixedSizeHash.h:10 (SDBM_Hash) and :20 (GFixedSizeHash::operator()); GHashSet.h (Add, destructor); GHash.h (Add, Clear, destructor), all under include/RE/G/. The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork. GHash::FindValue and GHash::FindIndex from Functiond27330 in unmapped/support/FreeFunction_d27330.cpp of this repository (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:330 resembles NodeRef::GetHash (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:343 resembles NodeHashF::operator() (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -240,6 +241,9 @@ struct GHashNode
         second = *a_src.second;
     }
 
+    // True when the references name this key.
+    bool operator==(const NodeRef& a_src) const { return first == *a_src.first; }
+
     // Hashes the key.
     UPInt GetHash() const { return HashF()(first); }
 
@@ -299,6 +303,47 @@ public:
 
     // Finds an entry by its place in the table.
     Entry& GetEntry(UPInt a_index) { return reinterpret_cast<Entry*>(table + 1)[a_index]; }
+
+    // Finds the place of an entry, searching the chain of its hash; negative when the table does not have it.
+    template <class K>
+    SPInt FindIndexCore(const K& a_key, UPInt a_hashValue)
+    {
+        UPInt index = a_hashValue;
+        Entry* entry = &GetEntry(index);
+        if (entry->IsEmpty() || entry->GetCachedHash(table->sizeMask) != index) {
+            return -1;
+        }
+
+        for (;;) {
+            if (entry->GetCachedHash(table->sizeMask) == a_hashValue && entry->value == a_key) {
+                return index;
+            }
+
+            index = entry->nextInChain;
+            if (index == kEndOfChain) {
+                break;
+            }
+            entry = &GetEntry(index);
+        }
+        return -1;
+    }
+
+    // Replaces what the key has, or adds the key.
+    template <class Ref>
+    void Set(void* a_memAddr, const Ref& a_key)
+    {
+        const UPInt hashValue = HashF()(a_key);
+        SPInt index = -1;
+        if (table) {
+            index = FindIndexCore(a_key, hashValue & table->sizeMask);
+        }
+
+        if (index >= 0) {
+            GetEntry(index).value = a_key;
+        } else {
+            Add(a_memAddr, a_key, hashValue);
+        }
+    }
 
     // Hashes the key and adds it. Nothing looks for an equal key first.
     template <class Ref>
@@ -448,6 +493,46 @@ public:
     {
         const typename HashNode::NodeRef entry(a_key, a_value);
         hash.Add(entry);
+    }
+
+    // Replaces what the key has with the value, or adds the key with it.
+    void Set(const C& a_key, const U& a_value)
+    {
+        const typename HashNode::NodeRef entry(a_key, a_value);
+        hash.Set(&hash, entry);
+    }
+
+    // Finds the value of a key; null when the table does not have it.
+    U* FindValue(const C& a_key)
+    {
+        const SPInt index = FindIndex(a_key);
+        return index >= 0 ? &hash.GetEntry(index).value.second : nullptr;
+    }
+
+    // Finds the place of a key; negative when the table does not have it.
+    SPInt FindIndex(const C& a_key)
+    {
+        if (!hash.table) {
+            return -1;
+        }
+
+        const UPInt naturalIndex = HashF()(a_key) & hash.table->sizeMask;
+        SPInt index = naturalIndex;
+        auto* entry = &hash.GetEntry(index);
+        if (entry->IsEmpty() || entry->GetCachedHash(hash.table->sizeMask) != naturalIndex) {
+            return -1;
+        }
+
+        while (!(entry->value.first == a_key)) {
+            do {
+                index = entry->nextInChain;
+                if (index == kEndOfChain) {
+                    return -1;
+                }
+                entry = &hash.GetEntry(index);
+            } while (entry->GetCachedHash(hash.table->sizeMask) != naturalIndex);
+        }
+        return index;
     }
 
     Container hash;  // 00

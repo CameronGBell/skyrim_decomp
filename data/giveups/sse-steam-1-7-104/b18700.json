@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb18700",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a reading of the merged headers"
+      ],
+      "still_differs": "not drafted: the merged views of the handle and of the collector do not go together",
+      "suspected_cause": "one header for both classes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

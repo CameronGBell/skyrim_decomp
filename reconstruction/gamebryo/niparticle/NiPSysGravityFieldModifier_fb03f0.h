@@ -6,7 +6,7 @@
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CopyMembers, SetDirection, direction, unitDirection: GUESS(low)
-// NiPSysFieldModifier, NiPoint3: GUESS(low)
+// NiPSysFieldModifier: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,13 +14,7 @@
 
 #include "../../bscore/MemoryManager.h"
 #include "../nimain/NiObject.h"
-
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-};
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiPSysFieldModifier : public NiObject
 {

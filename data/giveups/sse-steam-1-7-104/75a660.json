@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75a660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adjust call ordering around helper",
+        "Reorder locals",
+        "Test inline vs outlined helper shape"
+      ],
+      "still_differs": "Candidate is 59 bytes longer around the helper call region with different register allocation.",
+      "suspected_cause": "Inlining or helper-call shape and register pressure.",
+      "best_similarity": 50.0,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

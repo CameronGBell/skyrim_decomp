@@ -9,7 +9,7 @@
 void Function13f9000(void*, State13f9000* state)
 {
     std::memset(state, 0, sizeof(*state));
-    InitPrimary13f9000(state->primary);
+    InitPrimary13f9000(&state->primary);
     std::memset(&state->secondary, 0, sizeof(state->secondary));
     InitSecondary13f9000(&state->secondary);
     state->slots[0] = nullptr;

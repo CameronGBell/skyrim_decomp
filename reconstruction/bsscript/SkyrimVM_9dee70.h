@@ -1,6 +1,7 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; Fallout 4 sibling source only as a resemblance found by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: BSFixedString::~BSFixedString is similar to CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:14 resembles BSFixedString::~BSFixedString (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::fragmentSystem, SkyrimVM::objectBindPolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESScenePhaseEvent, BSTEventSink, BSTEventSource, ProcessEvent, TESForm, formType, BSFixedString, SkyrimScript, FragmentSystem, ObjectBindPolicy, IStackCallbackFunctor, IFunctionArguments, IVirtualMachine, VMHandle, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchMethodCall2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,7 +14,8 @@
 #include <intrin.h>
 #include <new>
 
-using VMHandle = std::uint64_t;
+#include "ScriptMemoryScope_9de4c0.h"
+#include "IntrusivePtr_9de4c0.h"
 
 class BSFixedString
 {
@@ -27,111 +29,8 @@ private:
     const char* entry;  // 00
 };
 
-namespace BSScript
-{
-    class VariableArray;
-
-    class IFunctionArguments
-    {
-    public:
-        virtual ~IFunctionArguments();
-        virtual bool operator()(VariableArray& a_arguments) const = 0;
-    };
-}
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk008[0x12];
-    std::uint8_t formType;  // 1A
-    std::uint8_t unk01B[5];
-};
-
-TESForm* LookupFormByID(std::uint32_t a_formID);
-
-class IStackCallbackFunctor
-{
-public:
-    IStackCallbackFunctor() : referenceCount(0) {}
-    virtual ~IStackCallbackFunctor();
-    virtual void OnComplete() = 0;
-
-    long referenceCount;  // 08
-};
-
-template <class T>
-class IntrusivePtr
-{
-public:
-    IntrusivePtr() : pointer(nullptr) {}
-    explicit IntrusivePtr(T* a_pointer) : pointer(a_pointer) { Acquire(pointer); }
-    IntrusivePtr(const IntrusivePtr& a_other) : pointer(a_other.pointer) { Acquire(a_other.pointer); }
-    ~IntrusivePtr() { Release(pointer); }
-
-    IntrusivePtr& operator=(const IntrusivePtr& a_other)
-    {
-        T* incoming = a_other.pointer;
-        T* old = pointer;
-        if (incoming != old) {
-            Acquire(incoming);
-            pointer = incoming;
-            Release(old);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return pointer; }
-    explicit operator bool() const { return pointer != nullptr; }
-
-private:
-    static void Acquire(T* a_pointer)
-    {
-        if (a_pointer) {
-            // Acquire the shared reference atomically.
-            _InterlockedIncrement(&a_pointer->referenceCount);
-        }
-    }
-
-    static void Release(T* a_pointer)
-    {
-        // The final atomic release owns destruction.
-        if (a_pointer && _InterlockedExchangeAdd(&a_pointer->referenceCount, -1) == 1) {
-            delete a_pointer;
-        }
-    }
-
-    T* pointer;  // 00
-};
-
-using CallbackPtr = IntrusivePtr<IStackCallbackFunctor>;
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-
-constexpr std::uint32_t kScriptMemoryContext = 20;
-
 namespace SkyrimScript
 {
-    class ObjectBindPolicy {};
-
     class EventCallbackAdapter : public IStackCallbackFunctor
     {
     public:
@@ -153,16 +52,7 @@ namespace SkyrimScript
 
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_scriptMemoryManager, g_scriptHeapState: GUESS(low)
-class MemoryManager
-{
-public:
-    void Initialize(std::uint32_t& a_state);
-    void* Allocate(std::size_t a_size, std::int32_t a_alignment, bool a_alignmentRequired);
-};
-
 extern MemoryManager g_scriptMemoryManager;
-extern std::uint32_t g_scriptHeapState;
-constexpr std::uint32_t kScriptHeapReady = 2;
 
 // Script objects come from the script heap, which is set up on first use.
 inline void* SkyrimScript::EventCallbackAdapter::operator new(std::size_t a_size) throw()
@@ -172,8 +62,6 @@ inline void* SkyrimScript::EventCallbackAdapter::operator new(std::size_t a_size
     }
     return g_scriptMemoryManager.Allocate(a_size, 0, false);
 }
-
-const BSFixedString& EmptyFixedString();
 
 namespace SkyrimScript
 {
@@ -193,67 +81,6 @@ struct TESScenePhaseEvent
     std::uint32_t kind;         // 10
 };
 
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(std::uint32_t a_type, VMHandle a_handle) const = 0;
-    virtual bool IsHandleObjectAvailable(VMHandle a_handle) const = 0;
-    virtual VMHandle EmptyHandle() const = 0;
-    virtual VMHandle GetHandleForObject(std::uint32_t a_type, const void* a_form) const = 0;
-};
-
-class IVirtualMachine
-{
-public:
-    virtual ~IVirtualMachine();
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot0a() = 0;
-    virtual void Slot0b() = 0;
-    virtual void Slot0c() = 0;
-    virtual void Slot0d() = 0;
-    virtual void Slot0e() = 0;
-    virtual void Slot0f() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
-    virtual void Slot13() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot15() = 0;
-    virtual void Slot16() = 0;
-    virtual void Slot17() = 0;
-    virtual void Slot18() = 0;
-    virtual void Slot19() = 0;
-    virtual void Slot1a() = 0;
-    virtual void Slot1b() = 0;
-    virtual void Slot1c() = 0;
-    virtual void Slot1d() = 0;
-    virtual void Slot1e() = 0;
-    virtual void Slot1f() = 0;
-    virtual void Slot20() = 0;
-    virtual void Slot21() = 0;
-    virtual void Slot22() = 0;
-    virtual void Slot23() = 0;
-    virtual void Slot24() = 0;
-    virtual void Slot25() = 0;
-    virtual void Slot26() = 0;
-    virtual void Slot27() = 0;
-    virtual bool DispatchMethodCall2(VMHandle a_handle, const BSFixedString& a_class, const BSFixedString& a_method, BSScript::IFunctionArguments* a_args, CallbackPtr& a_result) = 0;
-    virtual void Slot29() = 0;
-    virtual void Slot2a() = 0;
-    virtual void Slot2b() = 0;
-    virtual void Slot2c() = 0;
-    virtual IObjectHandlePolicy* GetObjectHandlePolicy1() = 0;
-};
-
 namespace BSScript
 {
     class ZeroFunctionArguments : public IFunctionArguments
@@ -263,17 +90,6 @@ namespace BSScript
         bool operator()(VariableArray& a_arguments) const override;
     };
 }
-
-template <class Event>
-class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual std::uint32_t ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_source) = 0;
-};
 
 // Earlier VM interfaces and event sinks, outside this unit's view.
 class EarlierVMSinks

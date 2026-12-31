@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2dfef0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "handle helpers by value and through a parameter",
+        "a handle class with a constructor",
+        "a const and a plain global",
+        "the copy of the base class"
+      ],
+      "still_differs": "same size; the empty handle goes through another scratch register",
+      "suspected_cause": "the handle class of the original",
+      "best_similarity": 98.13,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a path wrapper, fieldwise sound assignment, both handle guard orders, by-value return and typed handles."
+      ],
+      "still_differs": "Only the scratch register for copying the invalid handle differs.",
+      "suspected_cause": "The original handle constructor likely changes register allocation.",
+      "best_similarity": 98.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -7,11 +7,15 @@
 // bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); longer here, up to the counter
 // bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkRigidBody.h
+// AttachConstraint, a_constraint: GUESS(low); the callee at 0x1049ef0 queues or attaches the constraint
 // bhkWorld::AttachAction: GUESS(low); the name the merged unmapped/support/bhkAction_10931e0.h gives this address
 // bhkWorld::Function104b6d0: GUESS(low); the merged unmapped/support/FreeFunction_104b6d0.h has it as a free function over its own view of the world
 // bhkWorld::refCount: GUESS(low); the name the merged unmapped/support/bhkWorld_104df60.h gives this member
 // bhkWorld::AreChangesHeldBack, bhkWorldObject::unk20, bhkWorldObject::unk22, bhkWorldObject::unk24, bhkWorldObject::IsInWorld, bhkWorldObject::IsKeptOut, kKeptOutFlags: GUESS(low)
 // hkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorld::CalcContentStatistics, simulation, fixedIsland, fixedRigidBody, activeSimulationIslands, inactiveSimulationIslands, dirtySimulationIslands, maintenanceMgr, broadPhase, kdTreeManager, broadPhaseDispatcher, phantomBroadPhaseListener, entityEntityBroadPhaseListener, broadPhaseBorderListener, multithreadedSimulationJobData, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, pendingOperations, pendingOperationQueues, modifyConstraintCriticalSection, islandDirtyListCriticalSection, propertyMasterLock, phantoms, actionListeners, entityListeners, phantomListeners, constraintListeners, worldDeletionListeners, islandActivationListeners, worldPostSimulationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners, broadPhaseBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkCriticalSection, hkpSimulation, hkpSimulationIsland, hkpRigidBody, hkpWorldMaintenanceMgr, hkpBroadPhase, hkpTreeWorldManager, hkpTypedBroadPhaseDispatcher, hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener, hkpMtThreadStructure, hkpCollisionFilter, hkpCollisionDispatcher, hkpConvexListFilter, hkpBroadPhaseBorder, hkpPhantom, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostSimulationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener, hkpContactListener, hkpProcessCollisionInput, hkpWorldOperationQueue, hkpDebugInfoOnPendingOperationQueues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorld::unk018, unk078, unk098, unk0F0, unk110, unk130, unk148, unk268: GUESS(low)
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the first slot of its own is declared
 // hkError::Message, g_hkError, a_message, a_id, a_description, a_file, a_line: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // hkOstream::hkOstream, hkOstream::writer, a_memory, a_size, a_flag, a_text: GUESS(low)
@@ -20,6 +24,7 @@
 // hkpUnaryAction::entity: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpUnaryAction::unk10, hkpUnaryAction::GetEntity, bhkUnaryAction::GetEntity, bhkUnaryAction::MoveBodyToWorld, GetWrapper, AddLateBody, a_object, a_body, a_action, object, action, text, stream: GUESS(low)
 // kMessageWarning, kLateBodyWarning, g_warning1a85dd0, g_sourceFile1a85d70: GUESS(low)
+// hkArray: from bshavok/hkArray.h, labelled there
 // bhkSerializable, bhkAction, ahkpWorld: from bshavok/bhkAngularDashpotAction_10bc980.h; hkpWorldObject: from bshavok/hkpWorldObject_b5dc00.h; hkBool: from bshavok/hkBool.h; all labelled there
 #pragma once
 
@@ -27,6 +32,7 @@
 #include <cstdint>
 
 #include "bhkAngularDashpotAction_10bc980.h"
+#include "hkArray.h"
 #include "hkBool.h"
 #include "hkpWorldObject_b5dc00.h"
 
@@ -54,16 +60,100 @@ public:
 };
 static_assert(sizeof(hkOstream) == 0x18, "hkOstream size");
 
-// Havok's world, a partial view: only that it is a counted Havok object matters here. Declared again because the merged headers that
+class hkCriticalSection;
+class hkpMtThreadStructure;
+class hkpSimulationIsland;
+class hkpSimulation;
+class hkpRigidBody;
+class hkpWorldMaintenanceMgr;
+class hkpBroadPhase;
+class hkpTreeWorldManager;
+class hkpTypedBroadPhaseDispatcher;
+class hkpPhantomBroadPhaseListener;
+class hkpEntityEntityBroadPhaseListener;
+class hkpBroadPhaseBorderListener;
+class hkpCollisionFilter;
+class hkpCollisionDispatcher;
+class hkpConvexListFilter;
+class hkpBroadPhaseBorder;
+class hkpPhantom;
+class hkpActionListener;
+class hkpEntityListener;
+class hkpPhantomListener;
+class hkpConstraintListener;
+class hkpWorldDeletionListener;
+class hkpIslandActivationListener;
+class hkpWorldPostSimulationListener;
+class hkpWorldPostIntegrateListener;
+class hkpWorldPostCollideListener;
+class hkpIslandPostIntegrateListener;
+class hkpIslandPostCollideListener;
+class hkpContactListener;
+
+struct hkpProcessCollisionInput;
+struct hkpWorldOperationQueue;
+struct hkpDebugInfoOnPendingOperationQueues;
+
+// Havok's world, a partial view: what its statistics reach. Declared again because the merged headers that
 // have it, such as bhkWorld.h, also define another view of the game's world.
 class hkpWorld : public hkReferencedObject
 {
+public:
+    // Reports the memory of the world and of what it owns.
+    void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
+
+    hkpSimulation*                         simulation;                      // 010
+    std::uint8_t                           unk018[0x18];                    // 018
+    hkpSimulationIsland*                   fixedIsland;                     // 030
+    hkpRigidBody*                          fixedRigidBody;                  // 038
+    hkArray<hkpSimulationIsland*>          activeSimulationIslands;         // 040
+    hkArray<hkpSimulationIsland*>          inactiveSimulationIslands;       // 050
+    hkArray<hkpSimulationIsland*>          dirtySimulationIslands;          // 060
+    hkpWorldMaintenanceMgr*                maintenanceMgr;                  // 070
+    std::uint8_t                           unk078[0x10];                    // 078
+    hkpBroadPhase*                         broadPhase;                      // 088
+    hkpTreeWorldManager*                   kdTreeManager;                   // 090
+    std::uint8_t                           unk098[8];                       // 098
+    hkpTypedBroadPhaseDispatcher*          broadPhaseDispatcher;            // 0A0
+    hkpPhantomBroadPhaseListener*          phantomBroadPhaseListener;       // 0A8
+    hkpEntityEntityBroadPhaseListener*     entityEntityBroadPhaseListener;  // 0B0
+    hkpBroadPhaseBorderListener*           broadPhaseBorderListener;        // 0B8
+    hkpMtThreadStructure*                  multithreadedSimulationJobData;  // 0C0
+    hkpProcessCollisionInput*              collisionInput;                  // 0C8
+    hkpCollisionFilter*                    collisionFilter;                 // 0D0
+    hkpCollisionDispatcher*                collisionDispatcher;             // 0D8
+    hkpConvexListFilter*                   convexListFilter;                // 0E0
+    hkpWorldOperationQueue*                pendingOperations;               // 0E8
+    std::uint8_t                           unk0F0[0x18];                    // 0F0
+    hkpDebugInfoOnPendingOperationQueues*  pendingOperationQueues;          // 108
+    std::uint8_t                           unk110[0x18];                    // 110
+    hkCriticalSection*                     modifyConstraintCriticalSection;  // 128
+    std::uint8_t                           unk130[8];                        // 130
+    hkCriticalSection*                     islandDirtyListCriticalSection;   // 138
+    hkCriticalSection*                     propertyMasterLock;               // 140
+    std::uint8_t                           unk148[0x50];                     // 148
+    hkArray<hkpPhantom*>                   phantoms;                         // 198
+    hkArray<hkpActionListener*>            actionListeners;                  // 1A8
+    hkArray<hkpEntityListener*>            entityListeners;                  // 1B8
+    hkArray<hkpPhantomListener*>           phantomListeners;                 // 1C8
+    hkArray<hkpConstraintListener*>        constraintListeners;              // 1D8
+    hkArray<hkpWorldDeletionListener*>     worldDeletionListeners;           // 1E8
+    hkArray<hkpIslandActivationListener*>  islandActivationListeners;        // 1F8
+    hkArray<hkpWorldPostSimulationListener*> worldPostSimulationListeners;   // 208
+    hkArray<hkpWorldPostIntegrateListener*>  worldPostIntegrateListeners;    // 218
+    hkArray<hkpWorldPostCollideListener*>    worldPostCollideListeners;      // 228
+    hkArray<hkpIslandPostIntegrateListener*> islandPostIntegrateListeners;   // 238
+    hkArray<hkpIslandPostCollideListener*>   islandPostCollideListeners;     // 248
+    hkArray<hkpContactListener*>             contactListeners;               // 258
+    std::uint8_t                             unk268[0x28];                   // 268
+    hkpBroadPhaseBorder*                     broadPhaseBorder;               // 290
 };
 
 // The game's physics world. Declared again because no merged declaration has both its base class and the counter at 0xC6E0.
 class bhkWorld : public bhkSerializable
 {
 public:
+    void            AttachConstraint(hkReferencedObject* a_constraint);  // callee at 0x1049ef0
     void            AttachAction(void* a_action);  // callee at 0x104a040, presumably adds the action to the Havok world
     hkpWorldObject* Function104b6d0();             // callee at 0x104b6d0, returns the body the Havok world keeps at 0x38, by the reflection data its fixed one
 

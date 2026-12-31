@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x121a2f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 6 forms of the angle wrap; subtracting the smallest angle instead of adding pi gained most"
+      ],
+      "still_differs": "order of the loads and stores of the vector product and of the copied angles; about 25% of the instructions",
+      "suspected_cause": "order of the expressions",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

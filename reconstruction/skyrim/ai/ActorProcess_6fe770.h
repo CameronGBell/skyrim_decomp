@@ -3,21 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // HighProcessData, AIProcess::high, headTrackTarget, headTracked, HEAD_TRACK_TYPES, HEAD_TRACK_TYPE, kDefault, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandle, BSPointerHandle, _handle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// ObjectRefHandle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function6fe770, UpdateHeadTrackTarget, g_nullRefHandle, unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESObjectREFR;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t _handle;
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 

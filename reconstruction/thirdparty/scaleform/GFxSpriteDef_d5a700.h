@@ -8,12 +8,13 @@
 // GFxSpriteDef, GFxSpriteDef::GFxSpriteDef: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResource::GFxResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GAtomicInt, GStringHash, GFxResourceKey, GFxResourceReport, GASExecuteTag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GAtomicInt::GAtomicInt, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
+// GAtomicInt::GAtomicInt, GAtomicInt::Increment, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
 // Adapted bodies: GFxResource::GFxResource follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResource.cpp (MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 class GASExecuteTag;
 class GFxMovieDataDef;
@@ -26,6 +27,9 @@ class GAtomicInt
 {
 public:
     explicit GAtomicInt(T a_value) : value(a_value) {}
+
+    // Adds one as a single atomic step.
+    void Increment() { _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&value), 1); }
 
     // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GAtomicValueBase::value volatile; the count is shared across loading threads
     volatile T value;  // 00

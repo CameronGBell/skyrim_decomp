@@ -1,26 +1,11 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger PDB names, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// PlayerCharacter, Actor: EXE_RTTI
-// Actor::HeadingStep673820, PlayerCharacter::Function74c480, PlayerCharacter::unkPrefix, PlayerCharacter::headingOffset, kFullTurn: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// kFullTurn: GUESS(low)
+// PlayerCharacter::Function74c480: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// GetHeading_1405D0740: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// sitHeadingDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-class Actor
-{
-public:
-    float HeadingStep673820(bool a_flag);
-};
-
-class PlayerCharacter : public Actor
-{
-public:
-    // Base heading plus a stored offset, wrapped into the range of one full turn.
-    float Function74c480();
-
-    std::uint8_t unkPrefix[0x930];
-    float        headingOffset;
-};
-static_assert(offsetof(PlayerCharacter, headingOffset) == 0x930, "headingOffset position");
+#include "PlayerCharacter_741580.h"

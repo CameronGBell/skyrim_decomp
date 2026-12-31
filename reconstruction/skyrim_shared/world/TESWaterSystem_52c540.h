@@ -4,9 +4,12 @@
 // Code origin: existing sibling-adapted method plus original reconstruction of Function52d380.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::unk3C: GUESS(low)
 // TESWaterSystem::Function52c660, TESWaterSystem::unk98: GUESS(low); the name and the offset are hypotheses.
 // TESWaterSystem, WaterSystemHolder, WaterSystemSub, g_waterSystem, ReleaseWaterTarget, Function52d380: GUESS(low)
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace ReconstructedTESWaterSystem {
@@ -52,6 +55,10 @@ virtual void                          SetGroup(NiObjectGroup* a_group);
 virtual NiControllerManager*          AsNiControllerManager();
 };
 class NiObjectNET : public NiObject { public: const char* name; void* controllers; void** extra; unsigned short extraDataSize, maxSize; unsigned unknown2C; };
+struct NiPoint3 { float x, y, z; };
+struct NiMatrix3 { float entry[3][3]; };
+struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
+struct NiBound { NiPoint3 center; float radius; };
 class NiAVObject : public NiObjectNET { public:
 virtual void UpdateControllers(NiUpdateData& a_data);
 virtual void PerformOp(PerformOpFunc& a_func);
@@ -69,7 +76,17 @@ virtual void        UpdateTransformAndBounds(NiUpdateData& a_data);
 virtual void        PreAttachUpdate(NiNode* a_parent, NiUpdateData& a_data);
 virtual void        PostAttachUpdate();
 virtual void        OnVisible(NiCullingProcess& a_process);
- NiNode* parent; };
+ NiNode* parent;                // 30
+ std::uint32_t parentIndex;     // 38
+ std::uint32_t unk3C;           // 3C
+ void* collisionObject;         // 40
+ NiTransform local;             // 48
+ NiTransform world;             // 7C
+ NiTransform previousWorld;     // B0
+ NiBound worldBound;            // E4
+ std::uint32_t flags;           // F4; the lowest bit keeps the object out of view
+};
+static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject::flags offset");
 class NiNode : public NiAVObject { public:
 virtual void AttachChild(NiAVObject* a_child, bool a_firstAvail = false);
 virtual void InsertChildAt(std::uint32_t a_idx, NiAVObject* a_child);

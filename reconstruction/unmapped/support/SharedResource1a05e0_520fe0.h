@@ -1,4 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling source f3_decomp, cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling source f3_decomp, cited for a resemblance only). The origin check identified a resemblance to the public F4 sibling.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b1f0d0.cpp:45 resembles NiPointer::operator= (CC0-1.0, comparison only, nothing adapted in this revision).
 // Code origin: the destructor is reconstructed from the pinned image listing; the NiRefObject and NiPointer bodies follow CommonLibSSE-NG and the merged bsshader/BSLightingShaderMaterialEye_15251a0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SharedResource1a05e0, g_resource21a05e0: GUESS(low); named as in the merged bsmain/TES_1a01c0.h, which creates the object and keeps it in the same global

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // SocketConnect1479180, SocketOperation1479180, SocketNode1479180, ConnectCallback1479180, ConnectFunction1479180, ConnectReply1479180, MakeSocketConnect1479180: GUESS(low) STANDIN; the classes are not identified
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, NodeSlot04, unk08, flag10, flag11, inner, mutex, unk20, GetId: GUESS(low)
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, NodeSlot04, unk08, flag10, flag11, inner, mutex, unk20, GetId, Fail, a_error, a_step: GUESS(low)
 // socket, host, port, event, callback, queue, owner, a_params, a_unk, a_socket, a_host, a_port, a_callback, a_queue, a_reply, a_event, a_callable: GUESS(low)
 // CloseSocketEvent147a540, DestroyCallable147b740: GUESS(low); named after addresses
 // WSACreateEvent: OBSERVED; the name in the import table of the image
@@ -92,7 +92,7 @@ public:
 
     InnerNode130a840* inner;  // 10
     RefMutex130a840*  mutex;  // 18
-    void*             unk20;  // 20
+    std::uint64_t     unk20;  // 20, guess: the value of the operation's unk08 when it handed its callback on; 0x147a710 stores it
 };
 static_assert(offsetof(SocketNode1479180, inner) == 0x10, "SocketNode1479180::inner offset");
 static_assert(sizeof(SocketNode1479180) == 0x28, "SocketNode1479180 size");
@@ -124,6 +124,9 @@ public:
     bool Slot06() override;                     // 06, 0x147a640
     void AsyncSlot00() override;                // 0x147a4c0, for the base at 0x18
     float AsyncSlot01() override;               // 0x147b140, for the base at 0x18
+
+    // Ends the operation with an error. The merged Socket147b0d0 has the same callee as Fail.
+    void Fail(std::uint64_t a_error, const char* a_step);  // callee at 0x147b5e0
 
     std::uint64_t*                           socket;    // 040, guess: where the owner keeps its socket handle
     InlineText_12dc0e0<0x40>                 host;      // 048, its append method is the callee at 0x147a210

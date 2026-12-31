@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (derived from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x2e3690 Function2e3690
+// CI hash: 0x2e3690 ?Function2e3690@@YAIPEAUSourceRef_2e3690@@@Z
 // Adapted bodies: none
 #include "FreeFunction_2e3690.h"
 

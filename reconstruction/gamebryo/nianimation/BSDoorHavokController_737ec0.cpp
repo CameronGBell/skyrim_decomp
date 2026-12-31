@@ -9,5 +9,6 @@
 // The door havok controller requires a node target: a null target keeps the null pointer result.
 bool BSDoorHavokController::TargetIsRequiredType() const
 {
-    return target ? target->AsNode() != nullptr : false;
+    auto* object = target;
+    return object ? object->AsNode() != nullptr : false;
 }

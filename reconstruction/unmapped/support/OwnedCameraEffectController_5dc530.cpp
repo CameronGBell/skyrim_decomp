@@ -14,11 +14,11 @@ void OwnedCameraEffectController::LoadGame(CameraLoadBuffer* a_buf)
 
     std::uint32_t formID1 = 0u;
     a_buf->ReadFormID(&formID1);
-    form10 = __RTDynamicCast(LookupCameraFormByID(formID1), 0, g_cameraFormRtti, g_cameraForm10Rtti, 0);
+    pShader = dynamic_cast<TESEffectShader*>(LookupCameraFormByID(formID1));
 
     std::uint32_t formID2 = 0u;
     a_buf->ReadFormID(&formID2);
-    form18 = __RTDynamicCast(LookupCameraFormByID(formID2), 0, g_cameraFormRtti, g_cameraForm18Rtti, 0);
+    pArt = dynamic_cast<BGSArtObject*>(LookupCameraFormByID(formID2));
 
     a_buf->ReadHandle(&handle20);
 

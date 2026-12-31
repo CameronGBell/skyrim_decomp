@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSDynamicTriShape, BSTriShape, BSGeometry, NiObject, NiCloningProcess, BSSpinLock, CreateClone, rendererData, type, triangleCount, vertexCount, dynamicData, lock, dataSize, frameCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSDynamicTriShape, BSTriShape, BSGeometry, NiObject, NiCloningProcess, CreateClone, rendererData, type, triangleCount, vertexCount, dynamicData, lock, dataSize, frameCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSDynamicTriShape::CreateClone, BSGeometry::CopyMembers, BSTriShape::BSTriShape: CRASHLOGGER_PDB(59818@2026.10.24)
-// kCloneContext, kGeometryTypeDynamicTriShape, RendererInterface, g_renderer, AddRefDynamicTriShape, DestroyDynamicTriShape, ResizeDynamicData, NiMalloc, NiFree, owningThread, lockCount, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, unknown08, unknown10, unknown140, unknown151, unknown15C, unknown178, unknown17C: GUESS(low) STANDIN
+// kCloneContext, kGeometryTypeDynamicTriShape, RendererInterface, g_renderer, AddRefDynamicTriShape, DestroyDynamicTriShape, ResizeDynamicData, NiMalloc, NiFree, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, unknown08, unknown10, unknown140, unknown151, unknown15C, unknown178, unknown17C: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,22 +12,12 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "../../bscore/BSSpinLock.h"
 
 class NiCloningProcess;
 
 void* NiMalloc(std::uint32_t a_size);
 void  NiFree(void* a_ptr);
-
-struct BSSpinLock
-{
-    BSSpinLock() :
-        owningThread(0),
-        lockCount(0)
-    {}
-
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
 
 class RendererInterface
 {

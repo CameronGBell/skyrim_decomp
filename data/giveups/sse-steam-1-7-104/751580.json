@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x751580",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Re-read smart pointer after inner mount pointer leaves scope",
+        "Test nullptr comparison and local reload temporary",
+        "Reorder fallback handle assignment"
+      ],
+      "still_differs": "Candidate is one to four bytes longer because the reference pointer reload after inner scope cleanup is not reused identically.",
+      "suspected_cause": "Register reuse and reload placement across the nested smart-pointer destructor barrier.",
+      "best_similarity": 93.14,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

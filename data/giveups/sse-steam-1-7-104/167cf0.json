@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x167cf0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "Replaced the union in #4241 with a typed handle. Tested member equality, a fully initialized slot and its representation."
+      ],
+      "still_differs": "Member equality and full initialization both change the caller. The closest rewrite still compares unspecified padding.",
+      "suspected_cause": "The relationship between the narrow constructed handle and the full comparison slot remains unclear.",
+      "best_similarity": 95.74,
+      "similarity_basis": "540 of 564 aligned bytes in repairs only",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

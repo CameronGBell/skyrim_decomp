@@ -3,22 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiParticleSystem, NiParticleSystem::UpdateWorldData, isWorldspace, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiAVObject::UpdateWorldData, parent, local, world, translate, rotate, scale: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTransform, NiMatrix3, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform, NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // kZeroPoint, kIdentityMatrix, kUnitScale: GUESS(low); declared for their value, bound by address from the pack
 // unk08, unk38, unkB0: GUESS(low); storage only, no member is inferred from these ranges
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiUpdateData;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct NiMatrix3

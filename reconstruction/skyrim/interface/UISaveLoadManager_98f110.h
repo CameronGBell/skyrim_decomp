@@ -2,20 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UISaveLoadManager, BSTEventSink, BSSaveDataEvent, BGSSaveLoadManagerEvent: EXE_RTTI
-// BSFixedString, BSEventNotifyControl, kContinue, BSTEventSource, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl, kContinue, BSTEventSource, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::unk30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UISaveLoadManager::menuName: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function116ec00, menu, payload, messageKind, operation, succeeded, unk10, unk18, notice, sender, text: GUESS(low)
+// Function116ec00, menu, payload, messageKind, operation, succeeded, unk10, unk18, notice, sender: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* text;
-};
+#include "../../bscore/BSFixedString.h"
 
 enum class BSEventNotifyControl : std::uint32_t
 {

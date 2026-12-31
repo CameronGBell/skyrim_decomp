@@ -1,12 +1,15 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; community headers, sibling symbol map, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; community headers, sibling symbol map, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers; the image's run-time type information; gamebryo/nianimation/NiBlendInterpolator_f5b7e0.h, labelled there).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_b_f2.cpp:163
 // Adapted bodies: GetLerpDelta of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // BSBlendTreadTransfInterpolator, StoreSingleValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetLerpDelta: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
+// GetLerpDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; on a class with a stand-in name
 // BSTreadTransfInterpolator: EXE_RTTI
-// unk18, unk28, m_fCurrLerp, g_invalidTime1a52964, a_time, a_target, a_value: GUESS(low) STANDIN
+// g_blendInvalidTime: GUESS(low); the name main already uses in NiBlendTransformInterpolator_f67ef0.h
+// unk18, unk28, m_fCurrLerp, a_time, a_target, a_value: GUESS(low) STANDIN
+// NiBlendInterpolator: from gamebryo/nianimation/NiBlendInterpolator_f5b7e0.h, labelled there
+// No name of this unit is taken from the FO4 PDB.
 #pragma once
 
 #include "gamebryo/nianimation/NiBlendInterpolator_f5b7e0.h"
@@ -31,4 +34,4 @@ public:
 };
 static_assert(sizeof(BSBlendTreadTransfInterpolator) == 0x50, "BSBlendTreadTransfInterpolator size");
 
-extern const float g_invalidTime1a52964;  // data at 0x1a52964
+extern const float g_blendInvalidTime;  // 0x1a52964

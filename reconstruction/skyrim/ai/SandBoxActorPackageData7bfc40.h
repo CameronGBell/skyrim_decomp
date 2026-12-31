@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations and the public Fallout: New Vegas and Fallout 3 sibling decompilations and a CrashLogger name through the included header).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations and the public Fallout: New Vegas and Fallout 3 sibling decompilations and a CrashLogger name through the included header; through skyrim/ai/FurnitureHandle482320.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SandBoxActorPackageData7bfc40: GUESS(low) STANDIN; partial view of SandBoxActorPackageData
 // ReleaseFurnitureMarker, furniture, furnitureMarker, unk08, kNoMarker: GUESS(low) STANDIN
+// DataHandler482320, FreeMarker, FurnitureHandle482320, HeldFurniture482320, IsClearingData, singleton: from skyrim/ai/FurnitureHandle482320.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b59b5e7177eaade23430557c4c73d172d0f35fa7173d19b327d93c3cb4a49bed",
+        "object_sha256": "88434381950a87e9e19e4a4e716e5d2a317f51d73451655f520c7db1ab58fbf0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSScene_3a6100.cpp",
           "reconstruction/skyrim_shared/quest/BGSScene_3a6100.h"
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "15c90a827dafd3709748cf521dfa608350ca9ffd",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "009bc71c9f2ca7cda59704ccef8d05bfa9ba4662",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51867087483,
+    "run_id": 52876103914,
     "rva": "0x3a6100",
     "schema": 2,
-    "source_sha256": "9279f8bb1b4fc309853557d8fe4d618009a96ace5e6ab282899b665024d0c01f",
+    "source_sha256": "74062e4eb8ee9e883d8819d39f77f6c3a15290433606c1d5cb8bc8602247728e",
     "status": "pass",
     "symbols": [
       "??1BGSScene@@UEAA@XZ"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7c96ff9f21198596248b05a33949c10cd6e1c3218c84d7719a899a2a1efce243",
           "code_sections": 1,
-          "object_sha256": "b59b5e7177eaade23430557c4c73d172d0f35fa7173d19b327d93c3cb4a49bed"
+          "object_sha256": "88434381950a87e9e19e4a4e716e5d2a317f51d73451655f520c7db1ab58fbf0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSScene_3a6100.cpp",
-          "source_revision": "9279f8bb1b4fc309853557d8fe4d618009a96ace5e6ab282899b665024d0c01f"
+          "source_revision": "74062e4eb8ee9e883d8819d39f77f6c3a15290433606c1d5cb8bc8602247728e"
         },
         "symbol_map_sha256": "c5c9e72b6310479a5f4ecd6f452a970afd912e95405fa884d4c0d2c2a3a5eec1",
         "target": {
@@ -195,10 +196,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSScene_3a6100.cpp",
-    "digest": "9279f8bb1b4fc309853557d8fe4d618009a96ace5e6ab282899b665024d0c01f",
+    "digest": "74062e4eb8ee9e883d8819d39f77f6c3a15290433606c1d5cb8bc8602247728e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSScene_3a6100.cpp",
       "reconstruction/skyrim_shared/quest/BGSScene_3a6100.h"

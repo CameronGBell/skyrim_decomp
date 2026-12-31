@@ -1,15 +1,17 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, with the reference-count accessor attributed to CommonLibSSE-NG as stated below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, BSHandleRefObject, TESForm: EXE_RTTI
+// TESObjectREFR, TESForm: EXE_RTTI
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/BSPointerHandle_4792c0.h
 // CreateRefHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::Function1d5530, kNullHandle: GUESS(low); the project's name for the null handle value
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, _refCount, QRefCount, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, QRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefHandle, RefHandle::RefHandle, RefHandle::native, RefHandleRegistry, RefHandleRegistry::GetSingleton, RefHandleRegistry::Function1d6fb0, a_ref, a_handle, handle: GUESS(low)
-// Adapted bodies: BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32 (QRefCount), MIT; that file was not opened for this unit, but the body has the same shape (the count masked to its low bits).
+// Adapted bodies: BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32 (QRefCount), MIT; that file was not opened for this unit, but the body has the same shape (the count masked to its low bits); BSHandleRefObject is in the included skyrim_shared/refs/BSPointerHandle_4792c0.h
 #pragma once
 
 #include <cstdint>
+#include "BSPointerHandle_4792c0.h"
 
 class TESObjectREFR;
 
@@ -45,21 +47,6 @@ public:
     std::uint8_t  formType;         // 1A
     std::uint8_t  pad1B;            // 1B
     std::uint32_t pad1C;            // 1C
-};
-
-class BSHandleRefObject
-{
-public:
-    enum : std::uint32_t
-    {
-        kRefCountMask = 0x3FF
-    };
-
-    virtual ~BSHandleRefObject();
-
-    std::uint32_t QRefCount() const { return _refCount & kRefCountMask; }
-
-    std::uint32_t _refCount;  // 08
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

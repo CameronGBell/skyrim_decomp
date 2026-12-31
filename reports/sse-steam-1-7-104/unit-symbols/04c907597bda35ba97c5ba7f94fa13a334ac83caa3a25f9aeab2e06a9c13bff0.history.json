@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04c907597bda35ba97c5ba7f94fa13a334ac83caa3a25f9aeab2e06a9c13bff0.json",
+  "versions": [
+    {
+      "sha256": "04c907597bda35ba97c5ba7f94fa13a334ac83caa3a25f9aeab2e06a9c13bff0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function14d76c0@@YAXPEAUFunctionInfo_14d76c0@@PEBUScriptInfo_14d76c0@@PEAXPEBULocalVarMap_14d76c0@@2AEBVPooledString@@4@Z",
+        "?GetEmptyString_14d76c0@@YAAEBVPooledString@@XZ",
+        "??0PooledString@@QEAA@AEBV0@@Z",
+        "?GetIdentifier@Operand_14d76c0@@QEBAXAEAVPooledString@@@Z",
+        "?g_selfName_14d76c0@@3VPooledString@@B",
+        "??0Operand_14d76c0@@QEAA@W4LocalIndex_14d76c0@@@Z",
+        "??4Operand_14d76c0@@QEAAAEAU0@AEBU0@@Z",
+        "?g_noneName_14d76c0@@3VPooledString@@B",
+        "?FindScriptVariable_14d76c0@@YA_NPEAXPEBUScriptInfo_14d76c0@@AEBVPooledString@@AEAI@Z",
+        "??0Operand_14d76c0@@QEAA@W4ScriptVarIndex_14d76c0@@@Z",
+        "?HashKey_14d76c0@@YAXAEAIPEBD@Z",
+        "?Release@PooledString@@QEAAXXZ",
+        "?g_missingVarFmt_14d76c0@@3QBDB",
+        "?FormatString_14d76c0@@YAHPEAD_KPEBDZZ",
+        "?FormatError_14d76c0@@YAXPEBDIPEADI@Z",
+        "?LogError_14d76c0@@YAXPEAXPEBDI@Z",
+        "??1PooledString@@QEAA@XZ",
+        "??1Operand_14d76c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

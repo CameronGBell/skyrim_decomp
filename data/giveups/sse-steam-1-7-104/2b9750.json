@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b9750",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a draft compared in a local checker"
+      ],
+      "still_differs": "about 22% of the instructions",
+      "suspected_cause": "members of the types used here have other sizes or helpers",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried resolving into a holder, a named handle, a raw output adopted by a local holder, and member helpers for flag checks and removal."
+      ],
+      "still_differs": "Flag helpers and a named handle align most of the update. The loop entry, reference storage and removal still differ.",
+      "suspected_cause": "An intermediate pointer may outlive the call that acquires the reference.",
+      "best_similarity": 91.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

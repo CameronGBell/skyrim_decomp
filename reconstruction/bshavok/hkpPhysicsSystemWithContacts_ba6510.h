@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpPhysicsSystemWithContacts: EXE_RTTI
+// addContact, a_contact: GUESS(low)
 // hkpPhysicsSystem: EXE_RTTI
 // rigidBodies, constraints, actions, phantoms, name, userData, active, contacts: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 #pragma once
@@ -34,6 +35,8 @@ class hkpPhysicsSystemWithContacts : public hkpPhysicsSystem
 public:
     hkpPhysicsSystemWithContacts() {}
     ~hkpPhysicsSystemWithContacts() override;
+
+    void addContact(hkReferencedObject* a_contact);  // callee at 0xba66a0
 
     hkArray<hkReferencedObject*> contacts;  // 68
 };

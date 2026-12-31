@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkHeightFieldRayForwardingCollector, hkHeightFieldRayForwardingCollector::addRayHit: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
 // hkpCdBody, motion, hkRotation, col0, col1, col2, hkpShapeRayCastCollectorOutput, normal, hitFraction: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
-// hkContactPoint, hkpCdPoint, contact, position, separatingNormal, unweldedNormal, cdBodyA, cdBodyB, hkpCdPointCollector, earlyOutDistance, hkpRayHitCollector, earlyOutHitFraction: CRASHLOGGER_PDB(59818@2026.10.24)
-// addCdPoint, from, radius, direction, sphereBody, collector, a_hit, a_bodyA, a_bodyB: GUESS(low)
-// a_body, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpRayHitCollector, earlyOutHitFraction: CRASHLOGGER_PDB(59818@2026.10.24)
+// from, radius, direction, sphereBody, collector, a_hit: GUESS(low)
+// a_body: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent/heightfieldagent/hkpheightfieldagent_rtm_variant.cpp:414
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/memory/system/hkmemorysystem.cpp:216 resembles min2
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00940000_o2.cpp:22316 resembles min2
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_4_o2.cpp:1027 resembles min2
 // body (addRayHit and its two vector helpers): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// hkpCdPoint, hkpCdPointCollector: declared and labelled in hkpCdPoint.h
 #pragma once
 
 #include <cstddef>
@@ -38,33 +39,7 @@ struct hkpShapeRayCastCollectorOutput
     float     hitFraction;  // 10
 };
 
-// The last lane of the normal is the distance.
-struct hkContactPoint
-{
-    hkVector4 position;          // 00
-    hkVector4 separatingNormal;  // 10
-};
-
-// One contact of two bodies.
-struct hkpCdPoint
-{
-    hkpCdPoint(const hkpCdBody* a_bodyA, const hkpCdBody* a_bodyB) : cdBodyA(a_bodyA), cdBodyB(a_bodyB) {}
-
-    hkContactPoint   contact;         // 00
-    hkVector4        unweldedNormal;  // 20
-    const hkpCdBody* cdBodyA;         // 30
-    const hkpCdBody* cdBodyB;         // 38
-};
-static_assert(sizeof(hkpCdPoint) == 0x40, "hkpCdPoint size");
-
-class hkpCdPointCollector
-{
-public:
-    virtual ~hkpCdPointCollector();
-    virtual void addCdPoint(const hkpCdPoint& a_point) = 0;
-
-    float earlyOutDistance;  // 08
-};
+#include "hkpCdPoint.h"
 
 class hkpRayHitCollector
 {

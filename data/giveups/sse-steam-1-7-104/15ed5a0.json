@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15ed5a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "about 40 forms of the update: temporaries, order of the stores, conditional expressions, a hoisted count"
+      ],
+      "still_differs": "one comparison comes after the store of the frame time; about 6% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

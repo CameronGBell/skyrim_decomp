@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15ceb00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged request search, seven other loops, two callback signatures"
+      ],
+      "still_differs": "the zero kept in a saved register and the index of the loop",
+      "suspected_cause": "a search loop with one more use of zero",
+      "best_similarity": 76.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

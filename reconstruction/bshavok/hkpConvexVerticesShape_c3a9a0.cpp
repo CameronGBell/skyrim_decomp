@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc3a9a0 hkpConvexVerticesShape::hkpConvexVerticesShape
 // CI hash: 0xc3a9a0 ??0hkpConvexVerticesShape@@QEAA@M@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpConvexVerticesShape_c3a9a0.h"
 
 // Builds the object from its arguments.

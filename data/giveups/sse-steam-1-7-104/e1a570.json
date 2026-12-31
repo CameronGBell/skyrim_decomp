@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe1a570",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared paged storage, byte shifts, nested terms, sequential offset decoding and named bytes."
+      ],
+      "still_differs": "The paged reads use another saved register and combine the upper bytes in a different order.",
+      "suspected_cause": "Expression folding and scheduling of the offset lookup.",
+      "best_similarity": 45.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

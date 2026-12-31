@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b9e10",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "fade flags as bitfields and as byte masks",
+        "visibility helper with early returns",
+        "helper with a result variable started from the null test",
+        "marker test as ternary, if assignment and inline helper"
+      ],
+      "still_differs": "The two fade flag bits are tested as one mask, and the helper start value and the marker false value are built with different widths or forms.",
+      "suspected_cause": "The shape of the inline helpers differs from the original, followed by a register and schedule residue.",
+      "best_similarity": 96.0,
+      "similarity_basis": "aligned bytes of the best compare 456/475",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2b9e10.cpp"
+      }
+    }
+  ]
+}

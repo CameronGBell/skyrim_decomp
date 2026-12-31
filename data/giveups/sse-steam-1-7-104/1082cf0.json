@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1082cf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a plain copy of the material",
+        "a wrapped material type",
+        "a copy that keeps the value for no material"
+      ],
+      "still_differs": "the target stores the material through one more step than a plain copy needs",
+      "suspected_cause": "guess: a material class whose copy tests for the value that means none",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read the material after converting the settings to native byte order, handle the empty value and clear the stored word.",
+        "Copying through the material enum and then trying a value object with an explicit default gave the same result."
+      ],
+      "still_differs": "The candidate carries the material through the byte swap. Direct assignment gave the same score as the redundant empty-material test and is used in the draft.",
+      "suspected_cause": "The way the serialized word is accessed may determine whether the converted value has to be read again.",
+      "best_similarity": 74.36,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1082cf0.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "15 forms: ternary, if, helper by reference, wrapper type, zero local"
+      ],
+      "still_differs": "the target tests the swapped material once more against zero; about 11% of the instructions",
+      "suspected_cause": "material class",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

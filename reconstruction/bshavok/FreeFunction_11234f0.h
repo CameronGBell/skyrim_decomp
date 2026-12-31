@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the member of hkVector4_11234f0 follows CommonLibSSE-NG, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkVector4_11234f0, quad: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community hkVector4, whose quad is one SIMD value
+// hkVector4_11234f0: STANDIN GUESS(low); unit-local tag for hkVector4
+// hkVector4, hkVector4::quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community hkVector4, whose quad is one SIMD value
 // Segment11234f0, origin, end: STANDIN GUESS(low); two vectors in a row, the purpose of the pair is a guess
 // Function11234f0, Function1123a30, Function1123a60, Function1123a80: GUESS(low); named after their addresses, returning the vector by value is a guess
-// operator+, operator-, operator*, SetAll, Interpolate, a_value, a_segment, a_fraction, a_first, a_second, a_third, a_fourth, a_quad, a_other, weight: GUESS(low)
+// operator+, operator-, operator*, SetAll, Interpolate, a_value, a_segment, a_fraction, a_first, a_second, a_third, a_fourth, a_quad, a_other, weight, displacement, sum: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4574 resembles operator+ (found by a similarity scan after drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4451 resembles operator+ (found by a similarity scan after drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -25,7 +26,7 @@ struct hkVector4_11234f0
         quad(a_other.quad)
     {}
 
-    // Copies the SIMD value.
+    // Assigns the packed value.
     hkVector4_11234f0& operator=(const hkVector4_11234f0& a_other)
     {
         quad = a_other.quad;
@@ -48,7 +49,8 @@ static_assert(offsetof(Segment11234f0, end) == 0x10, "Segment11234f0::end offset
 inline hkVector4_11234f0 operator+(const hkVector4_11234f0& a_first, const hkVector4_11234f0& a_second)
 {
     // one addition of all four floats
-    return hkVector4_11234f0(_mm_add_ps(a_first.quad, a_second.quad));
+    const __m128 sum = _mm_add_ps(a_first.quad, a_second.quad);
+    return hkVector4_11234f0(sum);
 }
 
 // Subtracts two vectors component by component.

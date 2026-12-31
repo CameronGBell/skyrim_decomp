@@ -4,6 +4,7 @@
 // GASCapabilitiesCtorFunction, GASCapabilitiesCtorFunction::GASCapabilitiesCtorFunction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); its constructor is a callee here
 // GASCapabilitiesCtorFunction::Register, kType, SystemPackageViewddd050, unk000, systemPackage: GUESS(low) STANDIN
 // ObjectPrototyped113e0: GUESS(low) STANDIN; declared again because the merged unmapped/support/ObjectPrototyped113e0_d113e0.h builds on another view of GASObject, which clashes with ScriptClassSetup.h
+// GASCapabilitiesCtorFunction::GetMemberRaw, a_env, a_name, a_value: GUESS(low)
 // a_globalContext, a_context, a_prototype, a_constructor, context, constructor, prototype, packages: GUESS(low)
 #pragma once
 
@@ -15,8 +16,10 @@ public:
     // The number of the class and of its name.
     static constexpr int kType = 0x11;
 
-    explicit GASCapabilitiesCtorFunction(GASStringContext* a_context);  // callee at 0xddbb60
+    explicit GASCapabilitiesCtorFunction(GASStringContext* a_context);  // compared: 0xddbb60
     ~GASCapabilitiesCtorFunction() override;
+
+    bool GetMemberRaw(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value) override;  // compared: 0xddcc60
 
     static FunctionRef Register(GASGlobalContext* a_globalContext);  // compared: 0xddd050
 };

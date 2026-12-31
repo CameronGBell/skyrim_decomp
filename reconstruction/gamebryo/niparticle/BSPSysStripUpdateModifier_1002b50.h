@@ -2,22 +2,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the listing and community declarations only
 // BSPSysStripUpdateModifier, NiPSysModifier: EXE_RTTI
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08, field30: GUESS(low)
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-// An interned string; the constructor and destructor are out of line in the image.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class NiPSysModifier
 {

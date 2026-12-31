@@ -1,16 +1,17 @@
 // Source exposure: mixed (community headers; sibling decompilation code through TESForm_39de90.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSKeyword, InventoryEntryData, BGSBipedObjectForm, a_slot, TESBoundObject, ExtraDataList, a_keyword, IsWorn, extraLists, countDelta, InventoryChanges, IItemChangeVisitor, Visit, a_entry, ShouldVisit, a_object, next, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk_03, FillsBipedSlot, GetBipedObjectForm, Function172c50, ExtraListNode, item, GetCountDelta, kContinue, a_unk02, a_unk03: GUESS(low)
+// InventoryEntryData, BGSBipedObjectForm, a_slot, TESBoundObject, IsWorn, extraLists, countDelta, InventoryChanges, IItemChangeVisitor, Visit, a_entry, ShouldVisit, a_object, next, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// Unk_03, FillsBipedSlot, GetBipedObjectForm, ExtraListNode, item, GetCountDelta, kContinue, a_unk02, a_unk03: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../forms/TESForm_39de90.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
-class BGSKeyword;
 class InventoryEntryData;
 
 // What an item covers on the body of its wearer.
@@ -25,13 +26,6 @@ class TESBoundObject : public TESForm
 {
 public:
     BGSBipedObjectForm* GetBipedObjectForm();  // callee at 0x1d21c0
-};
-
-// The extra data of one stack of an item.
-class ExtraDataList
-{
-public:
-    bool Function172c50(const BGSKeyword* a_keyword);  // callee at 0x172c50
 };
 
 // One item of an inventory with the changes to it.

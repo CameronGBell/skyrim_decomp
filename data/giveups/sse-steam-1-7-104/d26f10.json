@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd26f10",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one form, derived from the draft of 0xd268e0 with 64-bit counts"
+      ],
+      "still_differs": "the large frame with a frame pointer; about 63% of the instructions",
+      "suspected_cause": "types of the locals",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

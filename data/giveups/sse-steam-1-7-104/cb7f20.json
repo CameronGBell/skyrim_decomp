@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb7f20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "other places for the range"
+      ],
+      "still_differs": "the range is read before the loop",
+      "suspected_cause": "the accessor of the knots",
+      "best_similarity": 44.91,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "range and step locals, places of the knot pointer"
+      ],
+      "still_differs": "the range is worked out in the test of the loop",
+      "suspected_cause": "the accessor of the knots",
+      "best_similarity": 44.91,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

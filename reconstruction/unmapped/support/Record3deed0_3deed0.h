@@ -12,6 +12,9 @@
 
 struct Record3deed0
 {
+    // Clears the fields, except the one at 0x04.
+    Record3deed0() : unk00(0), unk08(0), unk10(0), unk18(0) {}
+
     std::uint32_t unk00;  // 00
     std::uint32_t unk04;  // 04
     std::uint64_t unk08;  // 08

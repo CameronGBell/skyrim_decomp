@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function931ab0@@YAXPEAUOwner_931ab0@@PEAULoadBuffer_931ab0@@@Z": {
+      "rva": 9640624,
+      "size": 670
+    },
+    "?LoadCount_637e10@LoadBuffer_931ab0@@QEAAIXZ": {
+      "rva": 6520336,
+      "size": null
+    },
+    "??1FixedString_931ab0@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?Allocate@HeapAllocator_931ab0@@QEAA_NII@Z": {
+      "rva": 13503696,
+      "size": null
+    },
+    "?Reallocate@HeapAllocator_931ab0@@QEAA_NIIIII@Z": {
+      "rva": 13503824,
+      "size": null
+    },
+    "?ConstructItems@EntryArray_931ab0@@QEAAXII@Z": {
+      "rva": 9642432,
+      "size": null
+    },
+    "?LoadString_637c30@LoadBuffer_931ab0@@QEAAXPEAUFixedString_931ab0@@@Z": {
+      "rva": 6519856,
+      "size": null
+    },
+    "?LoadDataEndian_637e70@LoadBuffer_931ab0@@QEAAXPEAXII@Z": {
+      "rva": 6520432,
+      "size": null
+    },
+    "?DestroyItems@EntryArray_931ab0@@QEAAXII@Z": {
+      "rva": 9642576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function931ab0@@YAXPEAUOwner_931ab0@@PEAULoadBuffer_931ab0@@@Z",
+        "rva": "0x931ab0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadCount_637e10@LoadBuffer_931ab0@@QEAAIXZ",
+        "rva": "0x637e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FixedString_931ab0@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@HeapAllocator_931ab0@@QEAA_NII@Z",
+        "rva": "0xce0cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reallocate@HeapAllocator_931ab0@@QEAA_NIIIII@Z",
+        "rva": "0xce0d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructItems@EntryArray_931ab0@@QEAAXII@Z",
+        "rva": "0x9321c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadString_637c30@LoadBuffer_931ab0@@QEAAXPEAUFixedString_931ab0@@@Z",
+        "rva": "0x637c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadDataEndian_637e70@LoadBuffer_931ab0@@QEAAXPEAXII@Z",
+        "rva": "0x637e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyItems@EntryArray_931ab0@@QEAAXII@Z",
+        "rva": "0x932250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

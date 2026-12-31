@@ -2,18 +2,12 @@
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // ActorMagicCaster, Actor: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiAVObject, GetSourcePositionForMagicProjectile, GetCasterAsActor, GetCasterNode, GetMagicNode, AdjustProjectileSource: GUESS(low) STANDIN
+// NiAVObject, GetSourcePositionForMagicProjectile, GetCasterAsActor, GetCasterNode, GetMagicNode, AdjustProjectileSource: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct NiAVObject
 {

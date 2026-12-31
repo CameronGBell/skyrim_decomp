@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6af270",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reorder local declarations",
+        "Adjust branch layout and temporaries",
+        "Check unwind frame slot order"
+      ],
+      "still_differs": "Prologue spill slots skip the first home slot with two registers swapped, causing an unwind-info mismatch.",
+      "suspected_cause": "Frame home-slot spilling heuristic and callee-saved register assignment.",
+      "best_similarity": 90.97,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared registry guard, aligned points, a named Boolean result and a size_t destruction loop guarded by the original count."
+      ],
+      "still_differs": "Saved locals start one slot earlier. The handler and local flag use opposite registers.",
+      "suspected_cause": "The request and result lifetimes may differ, changing the unwind layout.",
+      "best_similarity": 90.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,21 +2,17 @@
 // Code origin: original reconstruction; names and declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// SkyrimVM__EffectEventRelayFunctor::Visit_14092D010: CRASHLOGGER_PDB(59818@2026.10.24)
-// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, BSFixedString, IFunctionArguments, ISendEventFilter, matchesFilter, ActiveEffect, ActiveEffect::usUniqueID, kActiveEffectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// eventName, arguments, vm, filter, kContinue: GUESS(low)
+// SkyrimVM, EffectEventRelayFunctor: GUESS(low) STANDIN; enclosing scope inferred from the double underscore in the community name.
+// SkyrimVM::EffectEventRelayFunctor::Visit_14092D010: CRASHLOGGER_PDB(59818@2026.10.24)
+// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, IFunctionArguments, ISendEventFilter, matchesFilter, ActiveEffect, ActiveEffect::usUniqueID, kActiveEffectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// reserved00, eventName, arguments, vm, filter, kContinue: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-// The file's class: kept only so the file name matches a declared class. The code below
-// belongs to a helper whose owner is not established.
-class SkyrimVM
-{
-};
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
-class BSFixedString;
 class IFunctionArguments;
 
 class IObjectHandlePolicy
@@ -92,7 +88,13 @@ struct ActiveEffect
     std::uint16_t usUniqueID; // 84
 };
 
-class SkyrimVM__EffectEventRelayFunctor
+class SkyrimVM
+{
+public:
+    class EffectEventRelayFunctor;
+};
+
+class SkyrimVM::EffectEventRelayFunctor
 {
 public:
     int Visit_14092D010(const ActiveEffect* object);

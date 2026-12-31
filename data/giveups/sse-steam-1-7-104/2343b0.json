@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2343b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "shared handle lookup and InventoryChanges; the loop shape of an earlier attempt",
+        "a non-trivial handle destructor (worse)"
+      ],
+      "still_differs": "all code bytes agree; the target's FuncInfo has three more unwind states before the smart pointer one",
+      "suspected_cause": "temporaries with no unwind action in the original, not identified",
+      "best_similarity": 100.0,
+      "similarity_basis": "code bytes; the EH data differs",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2343b0/1"
+      }
+    }
+  ]
+}

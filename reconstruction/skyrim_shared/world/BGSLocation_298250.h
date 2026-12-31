@@ -7,11 +7,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSLocation::~BGSLocation, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_d_f4.cpp (CC0-1.0).
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI; the functor's type information spells all of them
-// BGSLocation, TESForm, TESFullName, BGSKeywordForm, BaseFormComponent, BSFixedString, fullName, overrideData, uniqueNPCs, specialRefs, SpecialRefData, UniqueNPCData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocation, TESForm, TESFullName, BGSKeywordForm, BaseFormComponent, fullName, overrideData, uniqueNPCs, specialRefs, SpecialRefData, UniqueNPCData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocation::~BGSLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
 // OverrideData, Free: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // OverrideMember29c8f0, SharedObject, SharedPointer, DecRef, refCount, item, held, unk00, unk08, unk18, unk20, unk0A8, unk0B0, unk0C8, unk0D0, unk0E8, kLocationContext: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -20,6 +21,7 @@
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESForm
 {
@@ -36,14 +38,6 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() {}
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
 };
 
 class TESFullName : public BaseFormComponent

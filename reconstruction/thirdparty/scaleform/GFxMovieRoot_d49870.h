@@ -17,31 +17,13 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class GFxSprite;
+#include "GViewport_d48120.h"
 
 struct GRectF {
     std::int32_t left;
     std::int32_t top;
     std::int32_t right;
     std::int32_t bottom;
-};
-
-// The trailing pad member of the PDB layout is not part of the copied prefix and is omitted.
-struct GViewport {
-    std::int32_t bufferWidth;
-    std::int32_t bufferHeight;
-    std::int32_t left;
-    std::int32_t top;
-    std::int32_t width;
-    std::int32_t height;
-    std::int32_t scissorLeft;
-    std::int32_t scissorTop;
-    std::int32_t scissorWidth;
-    std::int32_t scissorHeight;
-    float scale;
-    float aspectRatio;
-    std::uint32_t flags;
 };
 
 class GFxMovieRoot {

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d23c9f761e2baa71afb93625d503f5929987b5818195d200babe932b7d01f0e.json",
+  "versions": [
+    {
+      "sha256": "2d23c9f761e2baa71afb93625d503f5929987b5818195d200babe932b7d01f0e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1BGSCameraPath@@UEAA@XZ",
+        "??_7BGSCameraPath@@6B@",
+        "?RemoveChildPath317590@BGSCameraPath@@QEAAXPEAV1@@Z",
+        "?Clear@TESCondition@@QEAAXXZ",
+        "??1ShotList@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?IsClearingData1c2280@TESDataHandler@@QEBA_NXZ",
+        "?g_cameraPaths31df558@@3PEAVCameraPathManager@@EA",
+        "?GetRoots3182f0@CameraPathManager@@QEAAPEAVNiFormArray@@XZ",
+        "?FindForm24aea0@NiFormArray@@QEBAIPEBVTESForm@@@Z",
+        "?GetFormAt@NiFormArray@@QEBAPEAVTESForm@@I@Z",
+        "?RemoveAt@NiFormArray@@QEAAXI@Z",
+        "?Compact@NiFormArray@@QEAAXXZ",
+        "??_R0?AVBGSCameraPath@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??1TESCondition@@QEAA@XZ",
+        "??1TESForm@@UEAA@XZ",
+        "?g_updateCameraPathLinks@@3_NA"
+      ]
+    }
+  ]
+}

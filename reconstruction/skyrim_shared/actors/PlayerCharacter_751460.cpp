@@ -9,7 +9,7 @@
 // Stores the value on every empty shot record while a bow is equipped.
 void PlayerCharacter::Function751460(float a_value)
 {
-    const TESObjectWEAP* weapon = GetEquippedWeapon6ca140(false);
+    const TESObjectWEAP* weapon = GetWeapon(false);
     if (weapon && weapon->weaponData.animationType == TESObjectWEAP::WEAPON_TYPE::kBow) {
         auto& shots = bowShots;
         if (!shots.empty()) {

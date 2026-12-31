@@ -7,10 +7,12 @@
 // Functione03dd0: GUESS(low) STANDIN
 #include "FreeFunction_e03dd0.h"
 
-// Computes a 64-bit polynomial hash over 4 bytes with base 0x1003f and constant offset.
+// Hashes a four-byte key from its most significant byte to its least significant byte.
 std::uint64_t Functione03dd0(void*, const std::uint8_t* a_bytes)
 {
-    std::uint64_t h = static_cast<std::uint64_t>(a_bytes[3]) * 0x1003fULL + a_bytes[2];
-    h = h * 0x1003fULL + a_bytes[1];
-    return h * 0x1003fULL + 0xb8908ffcb768f005ULL + a_bytes[0];
+    std::uint64_t hash = 5381;
+    for (int i = 3; i >= 0; --i) {
+        hash = hash * 65599 + a_bytes[i];
+    }
+    return hash;
 }

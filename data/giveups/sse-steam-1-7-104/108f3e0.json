@@ -17,6 +17,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Read both frames with the shared stream types and convert their origins with one vector factor passed by const reference.",
+        "The bounded search yielded eleven distinct objects and did not improve the four-byte size difference."
+      ],
+      "still_differs": "The candidate reads the scale separately for each pivot even with a shared conversion factor. Its body is four bytes longer.",
+      "suspected_cause": "The scope of the conversion factor may differ between the hinge readers and the ragdoll reader.",
+      "best_similarity": 96.25,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/108f3e0.cpp"
+      }
     }
   ]
 }

@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; clear, local, the allocator and the member layout follow FixedVector1281c90 in the merged unmapped/support/FixedVector1281c90.h.
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector13fa000: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there, seen at 0x14043f0
-// Element13fb6b0, Element13f2d00, fields, list, unk720, unk724, unk728, unk730, text738, unk798, text7A0: GUESS(low) STANDIN; the element types are not identified
+// Element13fb6b0, Element13f2d00, fields, list, unk720, unk724, unk728, unk730, text738, unk798, text7A0, Release126fe60, a_flags: GUESS(low) STANDIN; the element types are not identified
 // emplace, clear, local, heap, count, storage, a_other, a_index, a_value: GUESS(low)
 // HookAllocator1281c90, InlineText, Element126ef60: from the included headers, labelled there
 #pragma once
@@ -108,6 +108,8 @@ struct Element13f2d00
 {
     Element13f2d00(Element13f2d00&& a_other);  // callee at 0x13f2d00, declared only
     ~Element13f2d00();                         // its deleting form is at 0x126fe60, declared only
+    // The deleting form under its own name, for a call with a flag of 0: the element is destroyed, its memory is not freed.
+    void Release126fe60(std::int32_t a_flags);  // callee at 0x126fe60, declared only
 
     FixedVector13fa000<Element13fb6b0, 2> list;     // 000
     std::uint8_t                          unk720;   // 720

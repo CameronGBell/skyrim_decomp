@@ -2,25 +2,32 @@
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Object14277a0, Element14277a0: GUESS(low) STANDIN; only what the listed functions show of an item is known
-// object: GUESS(low)
+// object, a_object: GUESS(low)
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); declared in FixedVector_1404890.h
 // bnet::UniquePtr: EXE_RTTI; declared in the included header
 // Adapted bodies: the steps of push_back and the warning, from FixedVector in unmapped/support/FixedVector_139e5c0.h through FixedVector_1404890.h; the move and the destruction of bnet::UniquePtr in unmapped/support/UniquePtr.h; deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
 #pragma once
 
 #include <cstddef>
+#include <utility>
 #include <vector>
 
 #include "FixedVector_1404890.h"
 #include "GrowthAllocator.h"
 #include "UniquePtr.h"
 
-// What the item owns. Its type is not known.
+// What the item owns. Object14277a0.h declares it.
 struct Object14277a0;
 
-// An item that is one owning pointer.
+// An item that is one owning pointer. What it owns is a value of a parsed text.
 struct Element14277a0
 {
+    // Takes over the object.
+    Element14277a0(bnet::UniquePtr<Object14277a0> a_object) :
+        object(std::move(a_object))
+    {
+    }
+
     bnet::UniquePtr<Object14277a0> object;  // 00
 };
 static_assert(sizeof(Element14277a0) == 0x10, "Element14277a0 size");

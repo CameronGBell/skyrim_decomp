@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea18087ec8a85176b68051d797f11a0e3f0acf1361a7f2dccf02846b1a9043c4.json",
+  "versions": [
+    {
+      "sha256": "ea18087ec8a85176b68051d797f11a0e3f0acf1361a7f2dccf02846b1a9043c4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function697870@@YAXPEAVPlayerCharacter_697870@@IPEAVNiAVObject_697870@@PEAVDetachedRef_697870@@_N@Z",
+        "?Get3D2@PlayerCharacter_697870@@QEBAPEAVNiNode_697870@@XZ",
+        "?g_bodyPartOverride_697870@@3PEAVBGSBodyPartData_697870@@EA",
+        "?g_bodyPartOverrideActor_697870@@3PEAVPlayerCharacter_697870@@EA",
+        "?GetBodyPartData@TESRace_697870@@QEAAPEAVBGSBodyPartData_697870@@XZ",
+        "?g_defaultBodyPartData_697870@@3PEAVBGSBodyPartData_697870@@EA",
+        "?GetBodyPart@BGSBodyPartData_697870@@QEBAPEAVBGSBodyPart_697870@@I@Z",
+        "?HasSkinRecursive_697870@@YA_NPEAVNiAVObject_697870@@@Z",
+        "?Function697330@PlayerCharacter_697870@@QEAA_NPEAVNiAVObject_697870@@0@Z",
+        "?Function38a560_697870@@YAXIPEAVNiAVObject_697870@@@Z",
+        "?Function38b7f0@BGSBodyPartData_697870@@QEAAPEAXPEAVNiAVObject_697870@@PEAVNiNode_697870@@I0@Z",
+        "?g_cloneSentinel_697870@@3EB",
+        "?g_processSentinel_697870@@3EB",
+        "?g_defaultCopyType_697870@@3IB",
+        "?g_defaultAppendChar_697870@@3EB",
+        "?Clone@NiAVObject_697870@@QEAAPEAV1@AEAVNiCloningProcess_697870@@@Z",
+        "?Function698490_697870@@YAXPEAVPlayerCharacter_697870@@PEAVNiAVObject_697870@@_N2@Z",
+        "?Function21c210_697870@@YAXPEAXPEAVNiAVObject_697870@@_N2@Z",
+        "??1ProcessTable_697870@@QEAA@XZ",
+        "??1CloneTable_697870@@QEAA@XZ",
+        "??1NiCloningProcess_697870@@QEAA@XZ"
+      ]
+    }
+  ]
+}

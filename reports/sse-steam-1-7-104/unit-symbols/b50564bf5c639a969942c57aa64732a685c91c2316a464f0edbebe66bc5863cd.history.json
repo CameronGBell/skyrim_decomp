@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b50564bf5c639a969942c57aa64732a685c91c2316a464f0edbebe66bc5863cd.json",
+  "versions": [
+    {
+      "sha256": "b50564bf5c639a969942c57aa64732a685c91c2316a464f0edbebe66bc5863cd",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@40200000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@ScreenSplatter@@QEAAXXZ",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?Function24db10@@YAPEAUStaticHolder_24db10@@XZ",
+        "?g_screenSplatter31a5000@@3PEAVScreenSplatter@@EA",
+        "?GetEntryObject_fd66f0@@YAXAEAV?$NiPointer@VNiSourceTexture@@@@AEAUSmartPtr_24db10@@@Z",
+        "?sTag@BSSplatterExtraData@@2VBSFixedString@@A",
+        "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?QueueNiRefObjectForDeferredRelease@@YAXAEBV?$NiPointer@VNiRefObject@@@@@Z",
+        "?fBloodSplatterFadeStart@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?fBloodSplatterFlareOffsetScale@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_flareOffsetScale3435c14@@3MA",
+        "?fBloodSplatterFlareMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_flareMult20d6d98@@3MA",
+        "?g_flareFade20d6d9c@@3MA",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 // TESObjectCELL, EXTERIOR_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, declared again because a member function cannot be added to the class of the merged header
 // TESObjectCELL::IsInteriorCell, TESObjectCELL::GetCoordinates, TESObjectCELL::cellFlags, TESObjectCELL::cellData, exterior, interior, EXTERIOR_DATA::cellX, EXTERIOR_DATA::cellY, EXTERIOR_DATA::maxHeightData, INTERIOR_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MaxHeightGrid, TESObjectCELL::Function2c0280, TESObjectCELL::unk00, TESObjectCELL::unk42, result: GUESS(low)
+// kInterior: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -25,7 +26,11 @@ class TESObjectCELL
 {
 public:
     // Reports whether the interior flag is set.
-    bool IsInteriorCell() const { return (cellFlags & 1) != 0; }
+    bool IsInteriorCell() const
+    {
+        constexpr std::uint16_t kInterior = 1;
+        return (cellFlags & kInterior) != 0;
+    }
 
     // Returns the exterior data, or null for an interior cell.
     EXTERIOR_DATA* GetCoordinates() { return IsInteriorCell() ? nullptr : cellData.exterior; }

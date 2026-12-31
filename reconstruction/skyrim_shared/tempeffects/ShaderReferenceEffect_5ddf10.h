@@ -1,16 +1,21 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the image's run-time type information; sibling-build symbol names and sibling source through the included shared headers).
 // Code origin: original, from the pinned image listing and the image's run-time type information; the members are the ones the community declarations and the CrashLogger PDB give.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ShaderReferenceEffect, ReferenceEffect, BSTempEffect, ITempEffectFactory, ConcreteTempEffectFactory: STANDIN EXE_RTTI; partial views, the effects declare only their destructor and leave out their own base
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_f4_mbstarray.cpp:169 resembles BSTempEffect::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// ShaderReferenceEffect, ReferenceEffect, BSTempEffect, ITempEffectFactory, ConcreteTempEffectFactory: STANDIN EXE_RTTI; partial views, of the virtual functions the effects declare only their destructor, and the base NiObject, which adds no member, is left out
+// The merged skyrim_shared/tempeffects/BSTempEffect.h is not included: it declares an NiRefObject of its own, which clashes with the one that NiPointer.h needs.
+// lifetime, cell, age, initialized, effectID, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffectController, controller, target, aimAtTarget, finished, ownController: CRASHLOGGER_PDB(59818@2026.10.24); the two handles are plain words here
 // TEMP_EFFECT_TYPE, kRefShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type of this factory is declared
 // TextureRequest, ParticleShader, TESBoundObject, TESEffectShader, BSEffectShaderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base is declared
-// BSSoundHandle, soundID, assumeSuccess, state: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base is declared
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiNode_ee1330.h
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // ModelHandle: STANDIN GUESS(low); the element of the array at 0x78, which CrashLogger gives as a resource handle of a node
 // textureRequests, particleShaders, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount, unk0A8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // addonObjects, modelHandles: CRASHLOGGER_PDB(59818@2026.10.24)
-// Create, unk08, unk30, unk04, unk05, unk0C, BSTArrayHeapAllocator::Free, T, TYPE, a_size: GUESS(low)
+// Create, unk04, unk0C, BSTArrayHeapAllocator::Free, T, TYPE, a_size: GUESS(low)
 // MemoryManager, NiRefObject, NiPointer: from bscore/MemoryManager.h and gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
@@ -19,14 +24,14 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../../gamebryo/nimain/NiNode_ee1330.h"
 
 class BSEffectShaderData;
+class ReferenceEffectController;
 class TESBoundObject;
 class TESEffectShader;
-
-class NiAVObject : public NiRefObject
-{
-};
+class TESObjectCELL;
 
 class NiSourceTexture : public NiRefObject
 {
@@ -37,7 +42,7 @@ enum class TEMP_EFFECT_TYPE
     kRefShader = 10
 };
 
-class BSTempEffect
+class BSTempEffect : public NiRefObject
 {
 public:
     // The engine heap.
@@ -46,9 +51,13 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    virtual ~BSTempEffect();  // 00
+    ~BSTempEffect() override;  // 00
 
-    std::uint8_t unk08[0x28];  // 08
+    float          lifetime;     // 10
+    TESObjectCELL* cell;         // 18
+    float          age;          // 20
+    bool           initialized;  // 24
+    std::uint32_t  effectID;     // 28
 };
 static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 
@@ -58,7 +67,11 @@ public:
     ReferenceEffect();            // callee at 0x5dafd0
     ~ReferenceEffect() override;  // callee at 0x5db120
 
-    std::uint8_t unk30[0x18];  // 30
+    ReferenceEffectController* controller;     // 30
+    std::uint32_t              target;         // 38
+    std::uint32_t              aimAtTarget;    // 3C
+    bool                       finished;       // 40
+    bool                       ownController;  // 41
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
@@ -95,16 +108,6 @@ public:
     ~BSTArray();
 };
 
-struct BSSoundHandle
-{
-    // Starts without a sound.
-    BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)), assumeSuccess(false), state(0) {}
-
-    std::uint32_t soundID;        // 00
-    bool          assumeSuccess;  // 04
-    std::uint8_t  unk05[0x3];     // 05
-    std::uint32_t state;          // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0x0C, "BSSoundHandle size");
 
 struct ModelHandle;

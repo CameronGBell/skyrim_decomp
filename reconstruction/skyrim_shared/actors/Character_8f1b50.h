@@ -14,6 +14,7 @@
  */
 #pragma once
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 // CharacterRelated, Character, Character::Related, Character::Forward2e87b0, CharacterRelated::Call22d840: GUESS(low) STANDIN
 class TESCombatStyle;
 class CharacterRelated { public: void* Call22d840(); };
@@ -49,11 +50,10 @@ SOFTWARE.
 
 */
 
-// BaseFormComponent, TESForm, TESCombatStyle, CombatStyleGeneralData, CombatStyleMeleeData, CombatStyleCloseRangeData, CombatStyleLongRangeData, CombatStyleFlightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// TESForm, TESCombatStyle, CombatStyleGeneralData, CombatStyleMeleeData, CombatStyleCloseRangeData, CombatStyleLongRangeData, CombatStyleFlightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESCombatStyle::generalData, CombatStyleGeneralData::defensiveMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Character::GetCombatStyle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91, permission)
-// BaseFormComponent has the documented base fields and a partial virtual interface. TESForm omits unneeded virtual methods.
-class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void CopyComponent(BaseFormComponent*); };
+// TESForm omits unneeded virtual methods.
 class TESFileArray;
 class TESForm : public BaseFormComponent { public: TESFileArray* sourceFiles; std::uint32_t formFlags; std::uint32_t formID; std::uint16_t inGameFormFlags; std::uint8_t formType; std::uint8_t pad1B; std::uint32_t pad1C; };
 struct CombatStyleGeneralData { float offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, magicScoreMult, rangedScoreMult, shoutScoreMult, unarmedScoreMult, staffScoreMult, avoidThreatChance; };
@@ -64,7 +64,6 @@ struct CombatStyleFlightData { float hoverChance, diveBombChance, groundAttackCh
 class TESCombatStyle : public TESForm { public: CombatStyleGeneralData generalData; CombatStyleMeleeData meleeData; CombatStyleCloseRangeData closeRangeData; CombatStyleLongRangeData longRangeData; CombatStyleFlightData flightData; std::uint32_t flags; };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 static_assert(sizeof(TESCombatStyle) == 0xa0, "TESCombatStyle size");
-// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::pad1B, TESForm::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESCombatStyle::generalData, TESCombatStyle::meleeData, TESCombatStyle::closeRangeData, TESCombatStyle::longRangeData, TESCombatStyle::flightData, TESCombatStyle::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::magicScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::shoutScoreMult, CombatStyleGeneralData::unarmedScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

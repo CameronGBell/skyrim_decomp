@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; sibling symbol file names labelled below; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; sibling symbol file names labelled below; one name from the public Fallout 4 sibling; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESPackage, TESDialoguePackageData, TESPackageData: EXE_RTTI
@@ -6,6 +6,10 @@
 // bNOHeadtracking: SYMBOLS(fo4-pdb)
 // TESPackage, TESForm, TESPackage::data, TESPackage::packData, TESPackageData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // TESPackage::SetNoHeadtracking, PackageHeader, PackageHeader::flags, PackageHeader::type, PackageHeader::unk05, TESForm::unk08, TESDialoguePackageData::unk08, TESDialoguePackageData::unk21, kPackageDialogue, kPackageInGameDialogue, g_memoryGuard369ac98, g_memoryManager369a810, MemoryEnsure0cde810, MemoryAllocate0cde250: GUESS(low)
+// TESTopic: EXE_RTTI STANDIN
+// TESPackage::SetDialogueTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// unk18: GUESS(low); placeholder, purpose unknown
+// a_topic, TESDialoguePackageData::topic: GUESS(low); the sibling calls the member pTopic
 #pragma once
 
 #include <cstddef>
@@ -36,6 +40,8 @@ public:
     virtual ~TESPackageData();
 };
 
+class TESTopic;
+
 class TESDialoguePackageData : public TESPackageData
 {
 public:
@@ -51,7 +57,11 @@ public:
     TESDialoguePackageData();
 
     // 08
-    std::uint8_t unk08[0x18];
+    std::uint8_t unk08[8];
+    // 10
+    TESTopic* topic;
+    // 18
+    std::uint8_t unk18[8];
     // 20
     bool bNOHeadtracking;
     // 21
@@ -76,6 +86,9 @@ class TESPackage : public TESForm
 public:
     // Sets the no-head-tracking flag of the dialogue data, creating the data first when the package has none.
     void SetNoHeadtracking(bool a_value);  // compared: 0x4985a0
+
+    // Sets the topic of the dialogue data, creating the data first when the package has none.
+    void SetDialogueTopic(TESTopic* a_topic);  // compared: 0x498510
 
     // 20
     PackageHeader packData;

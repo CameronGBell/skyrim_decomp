@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xac9dd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms with the merged buffer helpers and the pose conversions"
+      ],
+      "still_differs": "the stack arrays are taken and given back by hand, and other values stay in registers; about 67% of the instructions",
+      "suspected_cause": "the helper for arrays on the stack",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

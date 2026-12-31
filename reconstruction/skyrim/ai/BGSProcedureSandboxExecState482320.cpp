@@ -5,6 +5,7 @@
 // 0x482320 BGSProcedureSandboxExecState482320::ReleaseFurnitureMarker
 // CI hash: 0x482320 ?ReleaseFurnitureMarker@BGSProcedureSandboxExecState482320@@QEAAXXZ
 // Adapted bodies: none
+// data, reference: GUESS(low)
 #include "BGSProcedureSandboxExecState482320.h"
 
 // Stops using the furniture marker: frees it, unless the game data is just being cleared, and forgets it.

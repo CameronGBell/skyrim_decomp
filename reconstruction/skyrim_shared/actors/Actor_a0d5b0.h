@@ -3,12 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Actor::IsBeingRidden: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, TESObjectREFR, VM: EXE_RTTI
-// ExtraDataList, HasType, _lock, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::HasTypeUnlocked1573e0, IsBitSet0d5b0, flags204, kRiddenExtraType, guarded, locker, lockState: GUESS(low)
+// ExtraDataList, HasType, _lock, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// ExtraDataList::HasTypeUnlocked1573e0, IsBitSet0d5b0, flags204, kRiddenExtraType, locker: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class VM;
 
@@ -16,34 +19,6 @@ inline bool IsBitSet0d5b0(std::uint32_t a_word, std::uint32_t a_bit)
 {
     return ((a_word >> a_bit) & 1) != 0;
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint64_t lockState;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) :
-        guarded(&a_lock)
-    {
-        guarded->LockForRead();
-    }
-
-    ~BSReadLockGuard()
-    {
-        if (guarded) {
-            guarded->UnlockForRead();
-        }
-    }
-
-    BSReadWriteLock* guarded;
-};
 
 class ExtraDataList
 {

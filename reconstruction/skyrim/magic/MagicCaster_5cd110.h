@@ -1,13 +1,16 @@
-// Source exposure: mixed (target observations; permitted sibling naming hints).
+// Source exposure: mixed (target observations; permitted sibling naming hints, CrashLogger PDB names).
 // Code origin: original; observed virtual dispatch and labelled names
 // SPDX-License-Identifier: CC0-1.0
 // MagicCaster, MagicCaster::GetCasterObjectReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCasterStatsObject, GetCasterAsActor: SIBLING(fo4-private@1b765c70, author-permission)
-// TESObjectREFR, Actor, MagicCaster unused virtual slots: GUESS(low) STANDIN
+// MagicCaster unused virtual slots: GUESS(low) STANDIN
 // MagicCaster virtual slot offsets: OBSERVED
+// TESObjectREFR: GUESS(low) STANDIN; the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// Actor: GUESS(low) STANDIN; the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 #pragma once
-class TESObjectREFR {};
-class Actor : public TESObjectREFR {};
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
+
 class MagicCaster
 {
 public:

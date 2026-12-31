@@ -6,6 +6,8 @@
 // movieClip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kLoadEventQueued, kLoadEvent, kLoadEventPriority, kFramePriority, LoadState, loadedFrame, isComplete, QueueScript: GUESS(low)
 // ExecuteImportTags, ExecuteFrame, QueueLoadEvent, loadState: GUESS(low)
+// HandleButtonEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxSpriteDef, kHasUpFrame, kHasDownFrame, kHasOverFrame, ActsAsButton, buttonFrames, kHasSpriteDef, GetSpriteDef, GotoLabeledFrame_d62c30, a_label, a_offset, a_event: GUESS(low)
 #pragma once
 
 #include "GFxResource_d06e70.h"
@@ -60,10 +62,29 @@ public:
 };
 static_assert(sizeof(GFxTimelineDef) == 0x20, "GFxTimelineDef size");
 
+// The timeline of a clip that is part of a movie file.
+class GFxSpriteDef : public GFxTimelineDef
+{
+public:
+    // Which button frames the timeline has a label for.
+    static constexpr std::uint8_t kHasUpFrame = 1;
+    static constexpr std::uint8_t kHasDownFrame = 2;
+    static constexpr std::uint8_t kHasOverFrame = 4;
+
+    // Whether the clip can show the states of a button by itself.
+    bool ActsAsButton() const { return (buttonFrames & (kHasUpFrame | kHasDownFrame | kHasOverFrame)) != 0; }
+
+    std::uint64_t unk20[7];      // 20
+    std::uint8_t  buttonFrames;  // 58
+};
+static_assert(offsetof(GFxSpriteDef, buttonFrames) == 0x58, "GFxSpriteDef::buttonFrames offset");
+
 // A movie clip.
 class GFxSprite : public GFxASCharacter
 {
 public:
+    // The bit of unk348 that says that the timeline is a GFxSpriteDef.
+    static constexpr std::uint8_t kHasSpriteDef = 0x40;
     // The bit of unk348 that says that the load event has been queued.
     static constexpr std::uint8_t kLoadEventQueued = 8;
     // The event that a clip gets after its first frame, and the priority of the queue for it.
@@ -81,12 +102,17 @@ public:
         bool          isComplete;   // 28
     };
 
+    // The timeline, if it is one that has button frames to ask for.
+    GFxSpriteDef* GetSpriteDef() const { return (unk348 & kHasSpriteDef) ? static_cast<GFxSpriteDef*>(spriteDef.get()) : nullptr; }
+
+    bool GotoLabeledFrame_d62c30(const char* a_label, std::int32_t a_offset);  // compared as GFxSprite::Functiond62c30 in GFxSprite.cpp
+    bool HandleButtonEvent(const GFxEventId& a_event);                         // compared: 0xd63740
     void QueueScript(GRefCountNTSImpl* a_script, std::int32_t a_priority);  // callee at 0xd5b920
     void ExecuteImportTags(std::uint32_t a_frame);                          // callee at 0xd5e1a0
     void ExecuteFrame(std::uint32_t a_frame);                               // compared: 0xd5dff0
     void QueueLoadEvent();                                                  // compared: 0xd5df40
 
-    GFxTimelineDef* spriteDef;     // 110
+    GPtr<GFxTimelineDef> spriteDef;  // 110
     GFxMovieRoot*   movieRoot;     // 118
     std::uint64_t   unk120[5];     // 120
     std::uint32_t   unk148;        // 148

@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba8710 hkpGunProjectile::hkpGunProjectile
 // CI hash: 0xba8710 ??0hkpGunProjectile@@QEAA@PEAXPEAVhkReferencedObject@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkpGunProjectile_ba8710.h"
 
 // Builds the object from its arguments.

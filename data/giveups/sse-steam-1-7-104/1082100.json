@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1082100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used signed axis lookup and a negative sign test, then tried deferring the local point copy."
+      ],
+      "still_differs": "The input and displacement setup are scheduled differently before the first threshold test.",
+      "suspected_cause": "The lifetimes of the input vector and owner pointer affect the initial scheduling.",
+      "best_similarity": 96.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "forms of the absolute value and the sign"
+      ],
+      "still_differs": "the absolute value, the choice of the sign, the loop shape",
+      "suspected_cause": "other inline float helpers",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

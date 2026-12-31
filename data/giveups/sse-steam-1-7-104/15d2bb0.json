@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d2bb0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "a loop over the children with the call"
+      ],
+      "still_differs": "the first argument register of the call to 0x15eefe0 is not set; about 14% of the instructions",
+      "suspected_cause": "whole-program optimization of that callee",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

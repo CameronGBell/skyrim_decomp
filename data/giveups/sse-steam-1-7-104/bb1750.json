@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb1750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "27 forms on the merged event queue: typed lookups, forms of the translation, references"
+      ],
+      "still_differs": "one addition is made in another register; about 21% of the instructions",
+      "suspected_cause": "the width of a value in an inlined id translation",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "one short draft"
+      ],
+      "still_differs": "helpers are missing",
+      "suspected_cause": "the queue class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

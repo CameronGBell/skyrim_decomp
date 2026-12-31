@@ -5,12 +5,14 @@
 // (skyrim_shared/forms/Owner27ed60.cpp); this one also publishes itself through a global pointer.
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// PlayerCharacter: GUESS(low); owner class taken from the queue row, not established for this address
-// Function76f700: GUESS(low); provisional member name
 // Singleton76f700: GUESS(low) STANDIN; local view of the function-local static, only the members the body touches
 // g_singleton76f700: GUESS(low); the unnamed global the constructor publishes itself through
 // 0x76f700 PlayerCharacter::Function76f700
+// Function76f700: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 #include <cstdint>
 #include <cstddef>
 
@@ -32,10 +34,4 @@ struct Singleton76f700
     }
 
     ~Singleton76f700() {}
-};
-
-class PlayerCharacter
-{
-public:
-    Singleton76f700* Function76f700();
 };

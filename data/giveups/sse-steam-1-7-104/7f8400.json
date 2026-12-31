@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7f8400",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a flag variable for the removal; a chain of conditions; shifts for the tests"
+      ],
+      "still_differs": "the target shifts a flag down and tests one bit, where the draft tests a mask; about 44% of the instructions",
+      "suspected_cause": "a helper that reads the flag",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bit accessors, a remove flag, MoveItems, an outside Add"
+      ],
+      "still_differs": "same length; four values lie in other registers",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

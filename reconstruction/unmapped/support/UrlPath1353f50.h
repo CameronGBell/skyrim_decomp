@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the merged headers WebRequest_1353b50.h and ServiceRequest.h, which state their own sources).
 // Code origin: taken from unmapped/support/UrlPath13e5980.h of pull request 4634 at 25741b858b (same contributor, CC0-1.0), whose declarations follow unmapped/support/JsonRequest13633d0.h of pull request 4603 at b1d25081d4 (same contributor, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
-// UrlPath1353f50, text, unkFC0, unkFC1, AddPart, a_text, a_part: GUESS(low) STANDIN; presumably the class of the merged Url in Url_13e5b80.h and Url_13e6020.h, which declare neither a constructor nor a text that is freed
+// UrlPath1353f50, text, unkFC0, unkFC1, AddPart, GetPath, a_text, a_part: GUESS(low) STANDIN; presumably the class of the merged Url in Url_13e5b80.h and Url_13e6020.h, which declare neither a constructor nor a text that is freed
 // PrepareRequest13d4000, SetSource13d48b0, a_request, a_source, a_isOptional: GUESS(low); the merged Obj13d4000 knows 0x13d4000 only on an owner of its own
 // AddParameter, a_name, a_value: GUESS(low); the merged Obj13e5fe0 knows 0x13e5fe0 only with types of its own
 // kMethod10, kPriority0, g_name1af40f8: GUESS(low); what the numbers stand for is unknown, and the text is declared only
@@ -30,6 +30,9 @@ public:
 
     // Presumably adds one named value to the query; it does nothing when a_value is null.
     void AddParameter(const char* a_name, const char* a_value);  // callee at 0x13e5fe0
+
+    // Returns the path as the untyped pointer that WebRequest takes.
+    void* GetPath() { return const_cast<char*>(text.Get()); }
 
     InlineText<char, 0xFA0> text;    // 000
     std::uint8_t            unkFC0;  // FC0

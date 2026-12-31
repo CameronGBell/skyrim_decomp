@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the shape follows the merged twin 0x6d45e0.
+// Code origin: adapted from the merged twin 0x6d45e0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6d8510 Actor::GetMaxWardPower
 // CI hash: 0x6d8510 ?GetMaxWardPower@Actor@@QEBAMXZ
@@ -9,8 +9,8 @@
 // Returns the largest ward power stored with the actor's process, or minus one without a process.
 float Actor::GetMaxWardPower() const
 {
-    if (currentProcess) {
-        return currentProcess->Function727fa0();
+    if (const auto* process = currentProcess) {
+        return process->Function727fa0();
     }
     return -1.0f;
 }

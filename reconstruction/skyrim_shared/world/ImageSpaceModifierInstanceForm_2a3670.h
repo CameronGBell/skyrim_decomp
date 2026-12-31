@@ -1,23 +1,16 @@
 // Source exposure: mixed (the pinned image listing; names from community declarations and RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ImageSpaceModifierInstanceForm, ImageSpaceModifierInstance, NiObject, TESImageSpaceModifier, NiAVObject: EXE_RTTI
+// ImageSpaceModifierInstanceForm, ImageSpaceModifierInstance, TESImageSpaceModifier, NiAVObject: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // ImageSpaceModifierInstance::unk10, ImageSpaceModifierInstance::strength, ImageSpaceModifierInstance::target, ImageSpaceModifierInstance::age, ImageSpaceModifierInstance::flags, ImageSpaceModifierInstanceForm::imod, ImageSpaceModifierInstanceForm::unk30, ImageSpaceModifierInstanceForm::unk38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets 0x14, 0x18, 0x20, 0x28 and 0x38
-// ImageSpaceModifierInstanceForm::Function2a3670, TESImageSpaceModifier::Function2a6fb0, g_defaultAge, kUnsetAge, NiObject::unk08: GUESS(low)
+// ImageSpaceModifierInstanceForm::Function2a3670, TESImageSpaceModifier::Function2a6fb0, g_defaultAge, kUnsetAge: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../gamebryo/nimain/NiObject.h"
 
 class NiAVObject;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    // 08
-    std::uint8_t unk08[8];
-};
 
 class ImageSpaceModifierInstance : public NiObject
 {

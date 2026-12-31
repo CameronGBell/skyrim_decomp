@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc125b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached the left size and tried both orders of the sum when combining disjoint sets."
+      ],
+      "still_differs": "The best aligned draft differs at root size accumulation. Caching one size instead produces a register allocation difference.",
+      "suspected_cause": "The two compressed root indices stay live across the merge.",
+      "best_similarity": 84.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

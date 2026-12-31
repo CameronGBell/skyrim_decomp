@@ -3,21 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, ActorProcess::ClearRunOncePackage_14067BD00: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData, runOncePackage, AIProcess::middleHigh, ActorPackage, packageLock, package, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // ActorPackage::Reset, ReevaluatePackage, leading00, unk000, unk010: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 
 class TESPackage;
-
-class BSSpinLock
-{
-public:
-    std::uint32_t _owningThread;  // 0
-    std::uint32_t _lockCount;     // 4
-};
 
 class ActorPackage
 {

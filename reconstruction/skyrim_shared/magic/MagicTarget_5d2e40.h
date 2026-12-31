@@ -1,22 +1,18 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (community declarations, CrashLogger PDB names, Fallout 4 sibling symbol file and the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown08: GUESS(low)
 // MagicTarget::GetMagicTargetFormID: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
 // MagicTarget::unk00, ::unk01: GUESS(low); placeholder slots so the declared slots land at 02 and 03, never defined
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
 #include <cstddef>
-
-class TESObjectREFR {
-public:
-    std::uint8_t  unk00[0x14];  // 00
-    std::uint32_t formID;       // 14
-};
 
 class MagicTarget
 {

@@ -14,7 +14,14 @@
 class hkxAttributeHolder : public hkReferencedObject
 {
 public:
-    struct Attribute;
+    // A name and a counted value.
+    struct Attribute
+    {
+        Attribute();  // callee at 0xca1dd0
+
+        hkStringPtr                  unk00;  // 00
+        hkRefPtr<hkReferencedObject> unk08;  // 08
+    };
 
     // Attributes that belong together.
     struct AttributeGroup
@@ -25,7 +32,7 @@ public:
         AttributeGroup& operator=(const AttributeGroup& a_other);  // callee at 0xcc6610
 
         hkStringPtr         unk00;  // 00
-        hkArray<Attribute*> unk08;  // 08
+        hkArray<Attribute>  unk08;  // 08
     };
 
     hkxAttributeHolder(const hkxAttributeHolder& a_other);

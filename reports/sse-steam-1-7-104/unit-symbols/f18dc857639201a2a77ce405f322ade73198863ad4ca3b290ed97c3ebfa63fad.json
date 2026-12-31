@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function4ae130@@YQ?AUXMMATRIX@DirectX@@PEAT__m128@@U12@@Z": {
+      "rva": 4907312,
+      "size": 740
+    },
+    "?g_XMOne@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function4ae130@@YQ?AUXMMATRIX@DirectX@@PEAT__m128@@U12@@Z",
+        "rva": "0x4ae130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

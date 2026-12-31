@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpNullAgent_d4d10.h"
 
-// 0xb3ca60 uses it; CrashLogger names that function as a member of hkpCollisionDispatcher. The teardown, 0x17b05f0,
-// is not compared here: it has all destructors inline, the included header declares one that is a call.
+// See the related registration at 0xb3ca60, identified as a member of hkpCollisionDispatcher by CrashLogger.
+// The teardown at 0x17b05f0 is not compared here. It inlines all destructors, while the included header
+// declares one out of line.
 static hkpNullAgent g_nullAgent3261330;

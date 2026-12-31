@@ -1,26 +1,20 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESBaseStand, baseObject, formType, IsUsableLight, TestBit: GUESS(low); stand-in view, layout only as far as the compared code reads it.
+// TestBit: GUESS(low)
+// TESObjectREFR: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// formType: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// IsUsableLight: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR::data, OBJ_REFR::objectReference: from skyrim_shared/refs/TESObjectREFR_2e6f30.h, labelled there
+// FormType::Door: from skyrim_shared/forms/TESForm.h, labelled there
 #pragma once
+
+#include "../forms/TESContainer.h"
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
 #include <cstddef>
 
-// formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG calls the TESForm field formFlags.
-
-struct TESBaseStand
-{
-    std::uint8_t unk00[0x1A];
-    std::uint8_t formType;  // 1A
-};
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk00[0x10];
-    std::uint32_t formFlags;     // 10
-    std::uint8_t unk14[0x2C];
-    TESBaseStand* baseObject;    // 40
-    bool IsUsableLight() const;
-};
+// formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h

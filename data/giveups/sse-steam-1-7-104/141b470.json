@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x141b470",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "two drafts of two chained makers with a callback"
+      ],
+      "still_differs": "the frame, the registers and the copies of the captures; about 67% of the instructions",
+      "suspected_cause": "the captures and the callback type",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

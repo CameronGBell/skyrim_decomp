@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // KeyTable: GUESS(low) STANDIN; the merged table of 0x9bb380 without a value
-// KeyEntry, key, next, ReleaseEntries, ClearEachImpl, a_visit, a_release, KillTable, capacity, freeCount, lastFree, sentinel, entries: GUESS(low); named as in the merged table of 0x9bb380
+// KeyEntry, key, next, a_entry, a_key, ReleaseEntries, ClearEachImpl, a_visit, a_release, KillTable, capacity, freeCount, lastFree, sentinel, entries: GUESS(low); named as in the merged table of 0x9bb380
 // Key14fa20, DestroyKey14fa20, Key29c8f0, DestroyKey29c8f0, Key535020, DestroyKey535020, Key640f70, DestroyKey640f70, Key82b620, DestroyKey82b620, raw: GUESS(low) STANDIN; the key types of these instances are not known
 // MemoryManager, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included header
 // Instance: SYMBOLS(fo4-pdb); from the included header
@@ -40,7 +40,8 @@ public:
             std::uint32_t left = capacity;
             while (left--) {
                 if (entry->next) {
-                    a_visit(entry->key, entry->key);
+                    // The entry is the storage being cleared. Its first field identifies the key.
+                    a_visit(*entry, entry->key);
                     entry->next = nullptr;
                 }
                 ++entry;
@@ -77,42 +78,42 @@ struct Key14fa20
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-void DestroyKey14fa20(const Key14fa20& a_key, const Key14fa20& a_value) noexcept;  // callee at 0x14fd80
+void DestroyKey14fa20(KeyTable<Key14fa20>::KeyEntry& a_entry, const Key14fa20& a_key) noexcept;  // callee at 0x14fd80
 
 struct Key29c8f0
 {
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-void DestroyKey29c8f0(const Key29c8f0& a_key, const Key29c8f0& a_value) noexcept;  // callee at 0x29d020
+void DestroyKey29c8f0(KeyTable<Key29c8f0>::KeyEntry& a_entry, const Key29c8f0& a_key) noexcept;  // callee at 0x29d020
 
 struct Key535020
 {
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-void DestroyKey535020(const Key535020& a_key, const Key535020& a_value) noexcept;  // callee at 0x5353c0
+void DestroyKey535020(KeyTable<Key535020>::KeyEntry& a_entry, const Key535020& a_key) noexcept;  // callee at 0x5353c0
 
 struct Key640f70
 {
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-void DestroyKey640f70(const Key640f70& a_key, const Key640f70& a_value) noexcept;  // callee at 0x641130
+void DestroyKey640f70(KeyTable<Key640f70>::KeyEntry& a_entry, const Key640f70& a_key) noexcept;  // callee at 0x641130
 
 struct Key82b620
 {
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
-void DestroyKey82b620(const Key82b620& a_key, const Key82b620& a_value) noexcept;  // callee at 0x82bff0
+void DestroyKey82b620(KeyTable<Key82b620>::KeyEntry& a_entry, const Key82b620& a_key) noexcept;  // callee at 0x82bff0

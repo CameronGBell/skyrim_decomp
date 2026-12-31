@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; the lock guard follows the merged unit skyrim_shared/actors/PlayerCharacter_75b510; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x54a2a0 BGSFootIkRaycastInterfaceDB::Function54a2a0
+// CI hash: 0x54a2a0 ?Function54a2a0@BGSFootIkRaycastInterfaceDB@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x54a420 BGSFootIkRaycastInterfaceDB::Function54a420
+// CI hash: 0x54a420 ?Function54a420@BGSFootIkRaycastInterfaceDB@@QEAAXAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@@Z
 // Adapted bodies: none in this file; bscore/BSSpinLockGuard_54a2a0.h and the header it uses disclose the adapted lock bodies.
 #include "BGSFootIkRaycastInterfaceDB_54a2a0.h"
 

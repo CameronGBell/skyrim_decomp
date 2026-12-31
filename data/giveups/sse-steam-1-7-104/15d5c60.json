@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d5c60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of the constructor with a counted handle and a text"
+      ],
+      "still_differs": "a counter and the change of the reference count share a register; about 53% of the instructions",
+      "suspected_cause": "the width of that number",
+      "best_similarity": 47.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB class name; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB class name; the pinned image listing; the public Fallout 3 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82975 resembles FilterInfo::GetGroup (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // bhkCharProxyController, bhkCharacterController: CRASHLOGGER_PDB(59818@2026.10.24)
 // ContactPointAddedCallback, ProxyListenerBase, ContactPoint, Collidable, FilterInfo, CollisionLayer, VelocityVec4, PushDirection, g_pushDirection, g_pushScale, SetVelocity, GetLayer, GetGroup, proxy, point, collidableB, filterInfo, value, contactPointsCount, collisionFilterGroup, pushEnabled, velocity, x, y, z, w, vx, vy, vz, vw, kCharController, unk00, unk08, unk31C, unk31E, unk01, unk02, unk03, unk04, unk05, unk06: GUESS(low)
 #pragma once

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: written from the pinned image listing; BindTaskData::SetState and the lock and wait members follow the merged thirdparty/scaleform/GFxMovieBindProcess_d81780, and the emptying of the set comes from GHashSetBase_de8370.h, which adapts it from CommonLibSSE-NG.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieBindProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieBindProcess, GFxTask, GFxTask::~GFxTask, GFxTask::Execute, GFxTask::OnAbandon, a_started, GFxLoaderTask, loadStates: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged GFxMovieBindProcess_d81780.h has no destructor and none of the members after the bind data

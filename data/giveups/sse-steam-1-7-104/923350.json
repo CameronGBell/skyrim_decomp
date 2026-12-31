@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x923350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 8 forms: an early return, a result variable, local copies"
+      ],
+      "still_differs": "two registers, for the flag and the event names, are swapped; about 10% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

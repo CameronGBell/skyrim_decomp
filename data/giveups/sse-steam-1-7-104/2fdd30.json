@@ -24,6 +24,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2fdd30.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Iterator loop, early exit, explicit end and a named moved count."
+      ],
+      "still_differs": "End lookup remains out of line or alters saved registers and erase has one delete tail.",
+      "suspected_cause": "Inliner and tail sharing decisions in small-array removal.",
+      "best_similarity": 58.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

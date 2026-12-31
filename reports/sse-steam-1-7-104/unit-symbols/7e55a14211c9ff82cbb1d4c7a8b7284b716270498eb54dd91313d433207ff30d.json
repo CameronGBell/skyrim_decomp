@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?Functionadb300@Objadb300@@QEAAXPEAVhkbCharacter@@AEBVhkbEventQueue@@_N@Z": {
+      "rva": 11383552,
+      "size": 449
+    },
+    "??0?$hkQueue@VhkbEvent@@@@QEAA@XZ": {
+      "rva": 11344032,
+      "size": null
+    },
+    "?Functionafdba0@hkbEventQueue@@QEAAXAEBV1@@Z": {
+      "rva": 11525024,
+      "size": null
+    },
+    "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "??1?$hkQueue@VhkbEvent@@@@QEAA@XZ": {
+      "rva": 11344080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionadb300@Objadb300@@QEAAXPEAVhkbCharacter@@AEBVhkbEventQueue@@_N@Z",
+        "rva": "0xadb300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$hkQueue@VhkbEvent@@@@QEAA@XZ",
+        "rva": "0xad18a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionafdba0@hkbEventQueue@@QEAAXAEBV1@@Z",
+        "rva": "0xafdba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$hkQueue@VhkbEvent@@@@QEAA@XZ",
+        "rva": "0xad18d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

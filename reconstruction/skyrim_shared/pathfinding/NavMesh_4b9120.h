@@ -1,12 +1,14 @@
 // Source exposure: mixed (image RTTI; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NavMesh, TESForm, TESChildCell, BSNavmesh, BSIntrusiveRefCounted: EXE_RTTI
+// NavMesh, TESForm, TESChildCell, BSNavmesh: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // QNavmeshID, formFlags, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, unk08, unk0C, unk18: GUESS(low)
+// unk08, unk0C, unk18: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 class TESForm
 {
@@ -28,12 +30,6 @@ class TESChildCell
 {
 public:
     virtual ~TESChildCell();
-};
-
-struct BSIntrusiveRefCounted
-{
-    // 00
-    std::uint32_t refCount;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted

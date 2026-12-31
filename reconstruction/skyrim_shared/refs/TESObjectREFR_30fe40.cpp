@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x30fe40 TESObjectREFR::Function30fe40
+// CI hash: 0x30fe40 ?Function30fe40@TESObjectREFR@@SA_NPEAV1@@Z
 // Adapted bodies: none
 #include "TESObjectREFR_30fe40.h"
 
@@ -12,7 +13,7 @@ bool TESObjectREFR::Function30fe40(TESObjectREFR* a_ref)
 {
     bool isKind = false;
     if (a_ref && a_ref->data.objectReference) {
-        // The form type is compared as an unsigned number; the image's range check needs it.
+        // The form type is compared as an unsigned number.
         switch (static_cast<std::uint32_t>(a_ref->data.objectReference->formType)) {
         case static_cast<std::uint32_t>(FormType::Sound):
         case static_cast<std::uint32_t>(FormType::Activator):

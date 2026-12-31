@@ -6,7 +6,7 @@
 // CI hash: 0x4c0f60 ?Resize_4c0f60@@YA_NPEAUArray4c0f60@@I@Z
 #include "FreeFunction_4c0f60.h"
 
-// Sets the size, growing the storage when it is too small and constructing the entries that are new.
+// Sets the size, growing the storage when it is too small and constructing new entries; reports whether growth succeeded.
 bool Resize_4c0f60(Array4c0f60* a_array, std::uint32_t a_newSize)
 {
     bool ok = true;

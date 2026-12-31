@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd9e820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct field conversions, aggregates, bounds, packed variants and 113 additional private variants."
+      ],
+      "still_differs": "The scale factor uses a different register.",
+      "suspected_cause": "The lifetime of the factor across the component conversions may influence register choice.",
+      "best_similarity": 94.66,
+      "similarity_basis": "248 of 262 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

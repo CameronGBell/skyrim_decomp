@@ -3,6 +3,14 @@
 // Adapted bodies: NiTPointerList::GetNext, NiPlane::Distance (sibling lines below; pins permitted in AGENTS.md, "Keep private inputs private")
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400d0000_e_f4.cpp:194 (similar body: BSMultiBound::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_1_f2.cpp:15 resembles NiPlane::Distance (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cc81d0.cpp:48 resembles NiPlane::WhichSide (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_a_f4_mbstarray.cpp:313 resembles NiTListItem::operator delete (operatordelete) (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_f4.cpp:35 resembles NiTPointerList::~NiTPointerList (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403559b0.cpp:62 resembles BSTArray::Clear (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (similar body: NiTPointerList::GetNext)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00b80000_od_o2_nood_variant.cpp:53 (similar body: NiPlane::Distance)
@@ -10,11 +18,12 @@
 // NiTPointerList, NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
+// BSMultiBound::operator new, BSMultiBound::BSMultiBound: GUESS(low); the allocation is written as NiTListItem has it in this header
 // BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
 // NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNiNode::CopyMembers: GUESS(low)
-// BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSCullingProcess, BSCPCullingType, BSCPCullingType::kAllPass, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown10, BSCullingFrameCounter, g_cullingFrameCounter: GUESS(low)
 // NiPlane::Distance: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiTPointerList::GetNext, NiPlane::Distance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
@@ -374,6 +383,13 @@ static_assert(sizeof(BSNiNode) == 0x128, "BSNiNode size");
 class BSMultiBound : public NiObject
 {
 public:
+    // Takes the memory from the game's own heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    BSMultiBound();  // callee at 0xfcd890, declared only
     ~BSMultiBound() override;  // 00
     virtual bool QWithinPoint(const NiPoint3& a_pos);  // 25
     virtual void Unk_26();                             // 26

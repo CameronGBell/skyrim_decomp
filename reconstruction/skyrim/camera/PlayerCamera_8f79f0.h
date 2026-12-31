@@ -1,7 +1,10 @@
 // Source exposure: mixed (community declarations; sibling declarations; the contributor-owned pack).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, PlayerCamera::ToggleFreeCameraMode, PlayerCamera::~PlayerCamera, PlayerCamera::SetCameraRoot, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCamera::SetState, CameraStates, CameraState, kFirstPerson, kFree, kTween, kTotal, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSSpinLock, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera, PlayerCamera::ToggleFreeCameraMode, PlayerCamera::~PlayerCamera, PlayerCamera::SetCameraRoot, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCamera::SetState, CameraStates, CameraState, kFirstPerson, kFree, kTween, kTotal, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
+// PlayerCamera::Function8fa160, PlayerCamera::IsThirdPersonOrLater, ThirdPersonState::Function8fdfe0: GUESS(low)
+// ThirdPersonState: EXE_RTTI
 // PlayerCamera, TESCamera: STANDIN EXE_RTTI
 // PlayerCamera, PlayerCamera::ctor, TESCamera, TESCameraState, tempReturnStates, cameraStates, currentState, cameraTarget, worldFOV, firstPersonFOV, allowAutoVanityMode, bowZoomedIn, isWeapSheathed, isProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::PlayerCamera, TESCamera::TESCamera: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -14,10 +17,12 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 
 class TESCamera;
 class TESCameraState;
 class bhkRigidBody;
+class NiAVObject;
 class NiNode;
 struct Orientation8f60c0;
 
@@ -135,12 +140,6 @@ public:
     static T* liveInstance;
 };
 
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
-};
-
 enum class CameraState : std::uint32_t
 {
     kFirstPerson = 0,
@@ -177,6 +176,12 @@ public:
 };
 static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
 
+class ThirdPersonState : public TESCameraState
+{
+public:
+    void Function8fdfe0(NiAVObject* a_bone, bool a_blend);
+};
+
 class TESCamera
 {
 public:
@@ -211,6 +216,13 @@ public:
     virtual void SetCameraRoot(NiPointer<NiNode> a_root);
     void ToggleFreeCameraMode(bool a_freezeTime);
     TESCameraState* PopParentCameraState();
+    void Function8fa160();
+
+    // Returns whether the current state exists and its id is third person or later.
+    bool IsThirdPersonOrLater() const
+    {
+        return currentState.get() ? currentState.get()->id >= static_cast<std::uint32_t>(CameraState::kThirdPerson) : false;
+    }
 
     std::uint32_t cameraTarget;
     BSTSmallArray<TESCameraState*, 13> tempReturnStates;

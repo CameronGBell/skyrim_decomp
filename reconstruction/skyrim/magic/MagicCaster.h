@@ -8,8 +8,13 @@
 // MagicCaster::sounds MagicCaster::currentSpell MagicCaster::state MagicCaster::currentSpellCost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x08, 0x28, 0x30, 0x38
 // MagicCaster::State MagicCaster::State::kUnk09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::InterruptCastImpl MagicCaster::SpellCast MagicCaster::GetCasterAsActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0x08, 0x09, 0x0c
+// MagicCaster::GetMagicNode MagicCaster::GetIsDualCasting MagicCaster::AdjustActiveEffect MagicCaster::magnitudeOverride a_effect a_power: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0x0e, 0x16, 0x1c and the member at 0x3c
+// a_arg3: GUESS(low)
 // MagicCaster::GetCurrentSpellCost MagicCaster::InterruptCast MagicCaster::FindPickTarget MagicCaster::PlayReleaseSound MagicCaster::FinishCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::ContinueFindPickTarget: GUESS(low); callee at RVA 0x5cefc0 has no community name; bound by hint.
+// MagicCaster::GetCasterObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0d
+// MagicCaster::FindTarget: GUESS(low); wrapper at RVA 0x5ce000
+// g_zeroVector19ba670: data at 0x19ba670; a shared zero vector
 // MagicCaster unkNN virtuals: GUESS; filler slots so the used virtuals land on their NG slots.
 // BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer, capacity and size only, as BSTArrayHeapAllocator and BSTArrayBase lay them out
 // BSSoundHandle BSSoundHandle::soundID BSSoundHandle::Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -37,9 +42,13 @@
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"
 
+extern const __m128 g_zeroVector19ba670;
+
 class TESObjectCELL;
 class bhkPickData;
 class MagicTarget;
+class ActiveEffect;
+class NiNode;
 
 template <class T>
 class BSTArray {
@@ -230,8 +239,22 @@ public:
     virtual void   unk0a();
     virtual void   unk0b();
     virtual Actor* GetCasterAsActor() const;  // 0C
-    virtual void   SetCurrentSpellImpl(MagicItem* a_spell);  // compared: 0x5cd260
-    virtual void   SelectSpellImpl();  // compared: 0x5cd2e0
+    virtual TESObjectREFR* GetCasterObjectReference(Actor** a_outCaster) const;
+    virtual NiNode* GetMagicNode();  // 0E
+    virtual void   unk0f();
+    virtual void   SetCurrentSpellImpl(MagicItem* a_spell);  // 10, compared: 0x5cd260
+    virtual void   SelectSpellImpl();  // 11, compared: 0x5cd2e0
+    virtual void   unk12();
+    virtual void   unk13();
+    virtual void   unk14();
+    virtual void   unk15();
+    virtual bool   GetIsDualCasting() const;  // 16
+    virtual void   unk17();
+    virtual void   unk18();
+    virtual void   unk19();
+    virtual void   unk1a();
+    virtual void   unk1b();
+    virtual void   AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_arg3);  // 1C
 
     float        GetCurrentSpellCost();
     void         InterruptCast(bool a_refund);
@@ -239,6 +262,7 @@ public:
     void         PlayReleaseSound(MagicItem* a_item);
     void         FinishCast();
     MagicTarget* ContinueFindPickTarget(bool a_hostile, float a_range, NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);
+    MagicTarget* FindTarget(float a_range);
 
     BSTArray<BSSoundHandle> sounds;            // 0x08
     std::uint8_t            unk20[0x08];       // 0x20
@@ -246,4 +270,6 @@ public:
     State                   state;             // 0x30
     std::uint32_t           unk34;             // 0x34
     float                   currentSpellCost;  // 0x38
+    float                   magnitudeOverride; // 0x3c
 };
+static_assert(offsetof(MagicCaster, magnitudeOverride) == 0x3C, "MagicCaster::magnitudeOverride offset");

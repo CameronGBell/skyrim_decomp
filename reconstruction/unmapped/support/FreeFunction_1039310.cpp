@@ -51,7 +51,7 @@ static void inline FloatToSNorm( float fVal, std::int8_t *piSNorm )
     *piSNorm = (std::int8_t) (fVal);
 }
 
-// Picks the two end values of an unsigned block from its 16 texels, with the six-step form when a texel is 0 or 1.
+// Picks the two end values of an unsigned BC4 block from 16 texels, ordered for the six-value form when a texel is 0 or 1.
 void FindEndPointsBC4U( const float theTexelsU[], std::uint8_t &endpointU_0, std::uint8_t &endpointU_1)
 {
     // The boundary of codec for signed/unsigned format
@@ -188,6 +188,8 @@ void FindClosestUNORM(BC4_UNORM* pBC, const float theTexelsU[])
 }
 
 // The same for the signed block.
+// NOTE: in this function and the one above, the texel loop has its own std::uint32_t counter iPoint, where
+// DirectXTex/BC4BC5.cpp at 8fe9c87 uses the function's int i.
 void FindClosestSNORM(BC4_SNORM* pBC, const float theTexelsU[])
 {
     float rGradient[8];

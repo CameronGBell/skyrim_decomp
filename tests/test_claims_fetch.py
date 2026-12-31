@@ -32,12 +32,13 @@ def timelines_fixture():
     renewal = RENEWAL.format(payload=json.dumps({'entries': [['0x2000', '0x2001']],
                                                  'previous_activity': '2026-01-01T00:00:00Z'}))
     return {
-        2: [{'event': 'commented', 'created_at': '2026-01-02T00:00:00Z', 'body': 'hello'}],
+        2: [{'event': 'commented', 'created_at': '2026-01-02T00:00:00Z', 'actor': {'login': 'a2'}, 'body': 'hello'}],
         3: [{'event': 'commented', 'created_at': '2026-01-03T00:00:00Z', 'body': renewal}],
         4: [{'event': 'commented', 'created_at': '2026-01-02T00:00:00Z',
              'body': '<!-- skyrim-claim-takeover-v1 0x4000-0x4001 -->'}],
         5: [{'event': 'cross-referenced', 'created_at': '2026-01-02T00:00:00Z',
-             'source': {'issue': {'pull_request': {}, 'updated_at': '2026-01-05T00:00:00Z'}}}],
+             'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'a5'},
+                                  'updated_at': '2026-01-05T00:00:00Z'}}}],
         6: [{'event': 'cross-referenced', 'created_at': '2026-01-09T00:00:00Z',
              'source': {'issue': {'number': 99}}}],
     }

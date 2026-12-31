@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Inventory3DManager, itemPosCopy, itemPos, itemScaleCopy, itemScale, currentLightScheme, tempRef, originalExtra, zoomDistance, zoomProgress, loadTask, enableUserInput, unk161, startedZoom: CRASHLOGGER_PDB(59818@2026.10.24)
 // Inventory3DPoint3, Inventory3DRefCounted, Inventory3DMenuEventHandler, Inventory3DSingletonBase, Inventory3DExtraList, Inventory3DModelStorage, Inventory3DModelSub, Inventory3DModelArray, g_inventory3DZeroPoint, g_inventory3DManager, refCount, registered, unk0D, loadedModels: GUESS(low)
+// Inventory3DManager::ToggleItemZoom: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -115,6 +116,8 @@ class Inventory3DManager
 {
 public:
     Inventory3DManager();  // compared: 0x93d7b0
+    // guess: starts the change between the far and the near view of the item model; true when it did.
+    bool ToggleItemZoom();  // callee at 0x93e2a0
 
     Inventory3DPoint3     itemPosCopy;         // 014
     Inventory3DPoint3     itemPos;             // 020

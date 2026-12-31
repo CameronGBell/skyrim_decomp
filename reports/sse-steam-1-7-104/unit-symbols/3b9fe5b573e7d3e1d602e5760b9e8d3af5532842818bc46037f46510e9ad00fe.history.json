@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b9fe5b573e7d3e1d602e5760b9e8d3af5532842818bc46037f46510e9ad00fe.json",
+  "versions": [
+    {
+      "sha256": "3b9fe5b573e7d3e1d602e5760b9e8d3af5532842818bc46037f46510e9ad00fe",
+      "base": null,
+      "added": [
+        "__imp__strlwr_s",
+        "__CxxFrameHandler3",
+        "?Function5ff540@@YAPEAUContentFile5ff540@@PEBDPEAX@Z",
+        "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "?g_emptyText1b58020@@3QBDB",
+        "?NormPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@_N@Z",
+        "?Function15999d0@@YAPEAVBSGameDataSystemUtility@@XZ",
+        "?g_joinFormat17f6b9c@@3QBDB",
+        "?Format@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAAXPEBDZZ",
+        "?g_installedContent3210eb0@@3PEAVInstalledContent3210eb0@@EA",
+        "?Function609510@InstalledContent3210eb0@@QEAAHPEBD@Z",
+        "?Functionec0c30@@YA_NPEBD@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSSystemFileStorage@@QEAA@PEBDII@Z",
+        "?IsGood@BSSystemFileStorage@@QEAA_NXZ",
+        "??1BSSystemFileStorage@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

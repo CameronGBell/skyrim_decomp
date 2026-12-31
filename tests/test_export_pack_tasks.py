@@ -191,6 +191,22 @@ class RegressionSymbols(unittest.TestCase):
             self.assertEqual(folds, [])
             self.assertEqual([entry['name'] for entry in origins], ['Alias0', 'Alias1'])
 
+    def test_a_constant_with_two_addresses_is_left_to_bind(self):
+        # From the packs alone, from the maps alone, and from a pack against a map (issue #5519).
+        two, maps, mixed, one = (f'__real@{i:08x}' for i in range(4))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for i, address in enumerate((4096, 8192)):
+                (root / f'record{i}.json').write_text(json.dumps({'symbol_map': {'path': f'map{i}.json'}}))
+                (root / f'map{i}.json').write_text(json.dumps({'symbols': {
+                    maps: {'rva': address}, mixed: {'rva': 4096}, one: {'rva': 64}}}))
+            constants = {two: {16, 32}, mixed: {8192}, one: {64}}
+            symbols, _folds, origins = ep.regression_symbols(
+                [{'record': f'record{i}.json'} for i in range(2)], 'synthetic', root, constants=constants)
+            self.assertEqual(symbols, {one: {'rva': 64}})
+            self.assertEqual({entry['name'] for entry in origins}, {one})
+            self.assertEqual({name for name, found in constants.items() if len(found) > 1}, {two, maps, mixed})
+
     def test_empty_regressions_need_no_map(self):
         self.assertEqual(ep.regression_symbols([], 'synthetic'), ({}, [], []))
 

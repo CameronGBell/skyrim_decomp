@@ -1,4 +1,5 @@
-// Source exposure: mixed (the image's run-time type information; community headers; the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; community headers; the pinned image listing). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, IncRefCount, _refCount, bhkShape, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members this function reaches, the merged NiRefObject.h keeps its count as bytes

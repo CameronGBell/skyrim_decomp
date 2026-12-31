@@ -1,36 +1,23 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRegionDataSound, TESRegionDataSound::~TESRegionDataSound, TESRegionDataSound::music, TESRegionDataSound::sounds, TESRegionDataSound::Sound, Sound::sound, Sound::flags, Sound::chance, BGSMusicType, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionData, TESRegionData::~TESRegionData, TESRegionData::dataHeader, TESRegionData::DataHeader, DataHeader::flags, DataHeader::unk09, DataHeader::priority, DataHeader::unk0B, DataHeader::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArray::empty, BSTArray::begin, BSTArray::end, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::pad0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::pad04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray, block, bytes: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unknown0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::unknown04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray, block, bytes: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:493 resembles BSTArray::end (found by the origin check after drafting; nothing was adapted from it; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160b530.cpp:19 resembles BSTArray::begin (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_c_o2.cpp:183 resembles BSTArray::end (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a26f60.cpp:122 resembles BSTArray::clear (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsshader/BSTArrayHeapAllocator_17cdf0.h"
 
 void operator delete(void* block, std::size_t bytes) noexcept;
-
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

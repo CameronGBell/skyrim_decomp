@@ -22,8 +22,61 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/6cc570.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Started from existing 86.77 percent draft",
+        "Ternary max selection for the second fallback",
+        "Manual pointer loop and explicit empty checks",
+        "Index loop over count",
+        "If-else separating zero count from null list"
+      ],
+      "still_differs": "Exact 257/257 bytes with ternary max selection, but the compiler saves one register around the whole loop instead of shrink-wrapping it and threads zero-count through the float check.",
+      "suspected_cause": "An inline sum helper or early-return layout that shrink-wraps the loop register save.",
+      "best_similarity": 91.83,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the maximum as a conditional expression",
+        "a helper with an early return for an empty list",
+        "other orders of the cached value test"
+      ],
+      "still_differs": "The target saves one register only around the loop, compares and branches instead of a maximum instruction, and sends an empty list straight to the call.",
+      "suspected_cause": "The loop is probably an inlined function with its own early return and result copy.",
+      "best_similarity": 95.65,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the choice written with a condition"
+      ],
+      "still_differs": "the order in which two saved registers are restored",
+      "suspected_cause": "the helper that picks the larger one",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
       }
     }
   ]

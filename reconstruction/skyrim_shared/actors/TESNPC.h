@@ -1,7 +1,9 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (FNV sibling; the pinned image listing, community-headers; sibling source named on the resemblance lines below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names and slot order follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT): include/RE/T/TESNPC.h and the vftables of the pinned image; the powerof3 fork (GPL-3.0) declares the same names.
 // BaseFormComponent, TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESActorBase: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT);
+// BSTArray::~BSTArray body resembles momusdigital/f4_decomp@ac7151e src/f4global/f4g_14001dcd0.cpp:36 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp
+// TESNPC::SetCombatStyle body resembles momusdigital/fnv_decomp@2b07cb3 src/fallout_shared/tesnpc.cpp:1235 (CC0-1.0) Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp
 // BGSHeadPart, BGSVoiceType, BGSRelationship, TESRace, PlayerCharacter, HeadRelatedData, Sounds, FaceData, Layer, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -542,6 +544,54 @@ public:
 };
 static_assert(sizeof(TESActorBase) == 0x150, "layout");
 
+// MobIterOperator, Reset3DMobIterator, ProcessLists3b06b0, ActorProcess3b06b0, PlayerRef3b06b0: GUESS(low); stand-in shapes, offsets from the listing
+class Actor3b06b0;
+class MobIterOperator
+{
+public:
+	virtual ~MobIterOperator() {}
+	virtual bool Visit(Actor3b06b0* a_actor) = 0;
+};
+class Reset3DMobIterator : public MobIterOperator
+{
+public:
+	Reset3DMobIterator(void* a_npc, bool a_reset) :
+		npc(a_npc), reset(a_reset)
+	{
+		stage = 0;
+	}
+	~Reset3DMobIterator() override {}
+	bool Visit(Actor3b06b0* a_actor) override;
+	std::uint32_t stage;  // 08
+	void*         npc;    // 10
+	bool          reset;  // 18
+};
+class ProcessLists3b06b0
+{
+public:
+	void Function77ece0(MobIterOperator& a_iter);
+};
+class ActorProcess3b06b0
+{
+public:
+	void Function724600(bool a_reset);
+};
+struct PlayerRef3b06b0
+{
+	std::uint8_t        unk00[0x40];              // 00
+	const void*         objectReference;          // 40
+	std::uint8_t        unk48[0xB0];              // 48
+	ActorProcess3b06b0* currentProcess;           // F8
+};
+struct PlayerSmart3b06b0
+{
+	PlayerRef3b06b0* operator->() const { return ptr; }
+	operator PlayerRef3b06b0*() const { return ptr; }
+	PlayerRef3b06b0* ptr;
+};
+extern ProcessLists3b06b0* g_processLists3b06b0;
+extern PlayerSmart3b06b0  g_playerSmart3b06b0;
+
 // TESNPC: EXE_RTTI; class name and base from the image RTTI, 87 primary vftable slots
 // Other RTTI bases (not declared here; their vftable pointers lie inside the members): .?AVTESActorBaseData@@, .?AVTESContainer@@, .?AVTESSpellList@@, .?AVTESAIForm@@, .?AVTESFullName@@, .?AVActorValueOwner@@, .?AVBGSDestructibleObjectForm@@, .?AVBGSSkinForm@@, .?AVBGSKeywordForm@@, .?AVBGSAttackDataForm@@, .?AVBGSPerkRankArray@@, .?AVTESRaceForm@@, .?AVBGSOverridePackCollection@@, .?AV?$BSTEventSink@VMenuOpenCloseEvent@@@@
 class TESNPC : public ::TESActorBase
@@ -616,6 +666,8 @@ public:
 	float GetScale();
 	// TESNPC::HasOverlays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); target 0x3c8c00
 	bool HasOverlays();
+	// Function3b06b0: CRASHLOGGER_PDB(59818@2026.10.24); the reset pass over mobile objects
+	void Function3b06b0(bool a_reset);
 
 	// unk150: GUESS(low); the TESRaceForm vftable pointer
 	std::uint8_t unk150[0x08];  // 150

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x59e4c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the lock around the inlined 0x59e680, with a flag, other store orders and other forms of the return",
+        "a second clearing of the value after an empty queue: all bytes, but it can never matter"
+      ],
+      "still_differs": "one store of the empty exit is in another place",
+      "suspected_cause": "same node locals as 0x59e680, and another form of the empty exit",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/59e680-volatile-node-locals.md"
+      }
+    }
+  ]
+}

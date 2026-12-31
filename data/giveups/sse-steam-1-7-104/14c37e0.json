@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c37e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the walk without a test for an empty queue",
+        "a walk with its test at the end, behind a test for an empty queue; it has the score below"
+      ],
+      "still_differs": "the whole function agrees only with a test for an empty queue in front of the ordinary walk, which would do nothing then anyway",
+      "suspected_cause": "a general walk of the array with that test",
+      "best_similarity": 78.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

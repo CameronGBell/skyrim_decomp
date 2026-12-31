@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a9e8e4bfcee8dc8bd069af96b93cb4039019af45c35c1c4bad61c825b5b5064.json",
+  "versions": [
+    {
+      "sha256": "5a9e8e4bfcee8dc8bd069af96b93cb4039019af45c35c1c4bad61c825b5b5064",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?UpdateDisplayTransform_df0aa0@@YAXPEAUDisplayContext_df0aa0@@PEBUSavedState_df0aa0@@PEAUCharObj_df0aa0@@PEAUMatrix2D_df0aa0@@PEAUMatrix3D_df0aa0@@PEAUCxform_df0aa0@@@Z",
+        "__security_cookie",
+        "?Prepend2D_d039e0@Matrix2D_df0aa0@@QEAAXAEBU1@@Z",
+        "?Prepend_d6e3e0@Cxform_df0aa0@@QEAAXAEBU1@@Z",
+        "?Is3D_d35f00@CharObj_df0aa0@@QEBA_N_N@Z",
+        "?g_identityMatrix3D_df0aa0@@3UMatrix3D_df0aa0@@B",
+        "??0Matrix3D_df0aa0@@QEAA@AEBUMatrix2D_df0aa0@@@Z",
+        "?Multiply_d015b0@Matrix3D_df0aa0@@QEAAXAEBU1@0@Z",
+        "?g_identityMatrix2D_df0aa0@@3UMatrix2D_df0aa0@@B",
+        "?GetView3D_d35730@CharObj_df0aa0@@QEBAPEBUMatrix3D_df0aa0@@_N@Z",
+        "?GetProj3D_d33fa0@CharObj_df0aa0@@QEBAPEBUMatrix3D_df0aa0@@_N@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

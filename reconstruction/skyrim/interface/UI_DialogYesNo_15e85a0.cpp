@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x15e85a0 UI_DialogYesNo::UI_DialogYesNo
 // CI hash: 0x15e85a0 ??0UI_DialogYesNo@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "UI_DialogYesNo_15e85a0.h"
 
 // Sets a new object to its starting values.

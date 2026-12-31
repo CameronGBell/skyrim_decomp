@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb19440 hkbTwistModifier::hkbTwistModifier
 // CI hash: 0xb19440 ??0hkbTwistModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbTwistModifier_b19440.h"
 
 // Copies another object.

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b27e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "typed the land flags as a byte",
+        "used the bound intersect test as a static callee with a zero point",
+        "tried several copy forms for the bound"
+      ],
+      "still_differs": "The target copies each bound radius twice, once as a float and once as an integer. No tried copy form reproduces this, and the compared candidate is 323 bytes against 343.",
+      "suspected_cause": "The copy form of the bound type is not yet known.",
+      "best_similarity": 92.71,
+      "similarity_basis": "similar bytes of the best align 318/343",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2b27e0.cpp"
+      }
+    }
+  ]
+}

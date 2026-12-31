@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12b4880",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "one draft: local time, formatting, assignment of the text"
+      ],
+      "still_differs": "an exception frame that the draft does not have; about 66% of the instructions",
+      "suspected_cause": "an object with a destructor",
+      "best_similarity": 34.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

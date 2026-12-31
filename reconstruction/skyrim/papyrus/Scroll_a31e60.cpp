@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa31e60 papyrus::Scroll::Cast
+// CI hash: 0xa31e60 ?Cast@Scroll@papyrus@@SA_NPEAVVM@@IPEAVScrollItem@@PEAVTESObjectREFR@@2@Z
 // Adapted bodies: none
 #include "Scroll_a31e60.h"
 

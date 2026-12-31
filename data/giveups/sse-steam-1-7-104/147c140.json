@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x147c140",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the copying form of the merged send function 0x147c000, with a job constructor that clones the callback"
+      ],
+      "still_differs": "nothing in the code; the check for the end of a cleanup function finds no evidence it accepts",
+      "suspected_cause": "the last cleanup function ends exactly where the first cleanup function of a neighbour starts, and that neighbour probably uses another exception handler, which the check does not count as evidence",
+      "best_similarity": 100.0,
+      "similarity_basis": "matching code bytes in the official compare; its exception check fails",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

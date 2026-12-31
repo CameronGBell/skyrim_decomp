@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf2340",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached bone count, varied projection and cross product order, broadcast the quaternion scalar first and tested named indices and bone pointers."
+      ],
+      "still_differs": "Broadcasting the scalar before the dot product aligns the rotation. Only the base and index of the bone lock test are exchanged.",
+      "suspected_cause": "The array accessor may compute a byte offset before accessing the bone array.",
+      "best_similarity": 97.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

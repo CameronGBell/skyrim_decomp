@@ -27,11 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9872e7086a43efd7d131194213550839e529c9251ad9af5665b45aabadb8812c",
+        "object_sha256": "0227d562c48a4d2fde188a80d096e0310f3e240a442ae16f4a54e9ece08a24b3",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bsscript/ActiveEffect_5bada0.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/Effect_153790.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h",
           "reconstruction/skyrim_shared/magic/SummonCreatureEffect_5e2fa0.cpp",
@@ -41,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 52876103914,
     "rva": "0x5e2fa0",
     "schema": 2,
-    "source_sha256": "fb3602d096c022d61f3d8142d737029a5530e78cec5edaac99a174ef66cd51f0",
+    "source_sha256": "609a8e7c5c4a0cb49d1bc16cd27411987cf5239584ab7d8ab4845f2c5885a35c",
     "status": "pass",
     "symbols": [
       "??1SummonCreatureEffect@@UEAA@XZ"
@@ -104,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "57f96d0521658667565b731ed080f783400043174086b0df95bfccc02d1c2454",
           "code_sections": 1,
-          "object_sha256": "9872e7086a43efd7d131194213550839e529c9251ad9af5665b45aabadb8812c"
+          "object_sha256": "0227d562c48a4d2fde188a80d096e0310f3e240a442ae16f4a54e9ece08a24b3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/SummonCreatureEffect_5e2fa0.cpp",
-          "source_revision": "fb3602d096c022d61f3d8142d737029a5530e78cec5edaac99a174ef66cd51f0"
+          "source_revision": "609a8e7c5c4a0cb49d1bc16cd27411987cf5239584ab7d8ab4845f2c5885a35c"
         },
         "symbol_map_sha256": "f7329c83efd0a00d290ead7b5830cb3ec937771001531f412013e896c623a169",
         "target": {
@@ -197,11 +201,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/SummonCreatureEffect_5e2fa0.cpp",
-    "digest": "fb3602d096c022d61f3d8142d737029a5530e78cec5edaac99a174ef66cd51f0",
+    "digest": "609a8e7c5c4a0cb49d1bc16cd27411987cf5239584ab7d8ab4845f2c5885a35c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bsscript/ActiveEffect_5bada0.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/Effect_153790.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h",
       "reconstruction/skyrim_shared/magic/SummonCreatureEffect_5e2fa0.cpp",

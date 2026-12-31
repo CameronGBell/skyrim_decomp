@@ -4,16 +4,18 @@
 // Base form: shared header skyrim/camera/TESCameraState.h for TESCameraState.
 // ThirdPersonState, ThirdPersonState::LoadGame, ThirdPersonState::~ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::Revert, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer, RefHandle, NiPoint2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadFormBuffer, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormBuffer::LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; takes data, size and endian width in the listing
 // BGSLoadFormBuffer::ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk84, unkA8, unkD4, unkDC: GUESS(low); named by the offsets the loads and copies touch
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "skyrim/camera/TESCameraState.h"
+#include "../../bscore/BSFixedString.h"
 
 class InputEvent;
 class ButtonEvent;
@@ -27,12 +29,6 @@ class BSTSmartPointer
 {
 public:
     T* ptr;
-};
-
-class BSFixedString
-{
-public:
-    const char* text;
 };
 
 class BGSLoadFormBuffer

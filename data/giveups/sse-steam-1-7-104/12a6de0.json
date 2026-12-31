@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12a6de0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations, locals, helpers, getters, forms of the append"
+      ],
+      "still_differs": "same length; five saved registers are rotated",
+      "suspected_cause": "unknown; the shape is that of 0x12c18c0",
+      "best_similarity": 58.77,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

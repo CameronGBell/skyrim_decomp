@@ -1,21 +1,16 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, TESPackage, TESDataHandler, TESObjectCELL, NiPoint3, IsDead, currentProcess, parentCell, singleton, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character, TESPackage, TESDataHandler, TESObjectCELL, IsDead, currentProcess, parentCell, singleton, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Character::Function67f6f0, Unk_00 to Unk_98, TESPackage::Function49c4d0, TESPackage::Function4972b0, TESDataHandler::Function1ba6c0, Function6e6530, AIProcess, package, location, IsSet, unk00, unk08, unk68, unk340, gBGSSaveLoadGame: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectCELL;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class TESPackage
 {

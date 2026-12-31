@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb18e80 hkbTimerModifier::hkbTimerModifier
 // CI hash: 0xb18e80 ??0hkbTimerModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbTimerModifier_b18e80.h"
 
 // Sets a new object to its starting values.

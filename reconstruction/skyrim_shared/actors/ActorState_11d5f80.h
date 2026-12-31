@@ -3,21 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // ActorState: EXE_RTTI
 // ActorState::~ActorState, ActorState::Slot01, ActorState::Slot02, ActorState::Slot03, ActorState::GetFirstVector, ActorState::Slot05, ActorState::Slot06, ActorState::GetSecondVector: GUESS(low)
-// ActorState::Function11d5f80, NiPoint3, NiPoint3::NiPoint3, x, y, z, kDefaultVector, ApplyVectors, a_first, a_second, a_target, a_flag, a_rhs, a_out: GUESS(low)
+// ActorState::Function11d5f80, kDefaultVector, ApplyVectors, a_first, a_second, a_target, a_flag, a_out: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-
-    // Member-wise copy written out by hand (not in community source).
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 kDefaultVector;

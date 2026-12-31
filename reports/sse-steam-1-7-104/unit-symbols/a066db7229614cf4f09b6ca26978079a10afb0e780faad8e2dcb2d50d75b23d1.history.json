@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a066db7229614cf4f09b6ca26978079a10afb0e780faad8e2dcb2d50d75b23d1.json",
+  "versions": [
+    {
+      "sha256": "a066db7229614cf4f09b6ca26978079a10afb0e780faad8e2dcb2d50d75b23d1",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1395800@@YAXPEAVAccount_1395800@@@Z",
+        "__security_cookie",
+        "?Lock@WeakPeer_1395800@@QEBA?AV?$shared_ptr@UPeer_1395800@@@std@@XZ",
+        "??_7?$CopyableCallable@UHandler_1395800@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@UResponse_1395800@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?Destroy@Handler_1395800@@SAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@UResponse_1395800@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7Callback_1395800@@6B@",
+        "?g_names_1395800@@3QBQEBDB",
+        "?MakeRequest@RequestMaker_1395800@@QEAA?AVAsyncOperationProxy@bnet@@PEAUPeerBase_1395800@@UNameList_1395800@@AEBURequestContext_1395800@@AEAVCallback_1395800@@@Z",
+        "?Detach@PeerLink1284e80@@QEAAXXZ",
+        "__security_check_cookie",
+        "??1?$shared_ptr@UPeer_1395800@@@std@@QEAA@XZ",
+        "??1Callback_1395800@@UEAA@XZ",
+        "??1?$shared_ptr@UPeerBase_1395800@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

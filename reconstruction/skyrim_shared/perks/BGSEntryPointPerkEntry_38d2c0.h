@@ -10,23 +10,7 @@
 #pragma once
 
 #include <cstdint>
-
-class TESObjectREFR;
-class SpellItem;
-
-class BGSEntryPointFunctionData
-{
-public:
-    enum class FunctionType
-    {
-        kInvalid = 0,
-        kOneValue = 1,
-        kSpellItem = 5
-    };
-
-    virtual ~BGSEntryPointFunctionData();                  // 00
-    virtual FunctionType GetType() const = 0;              // 01
-};
+#include "BGSEntryPointFunctionData_38d2c0.h"
 
 class BGSEntryPointFunctionDataOneValue : public BGSEntryPointFunctionData
 {

@@ -5,6 +5,7 @@
 // 0x7bfc40 SandBoxActorPackageData7bfc40::ReleaseFurnitureMarker
 // CI hash: 0x7bfc40 ?ReleaseFurnitureMarker@SandBoxActorPackageData7bfc40@@QEAAXXZ
 // Adapted bodies: none
+// data, reference: GUESS(low)
 #include "SandBoxActorPackageData7bfc40.h"
 
 // Stops using the furniture marker: frees it, unless the game data is just being cleared, and forgets it.

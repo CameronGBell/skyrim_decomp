@@ -2,24 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLoadGameBuffer: EXE_RTTI
-// BGSLoadGameBuffer::GetVersion, BSFixedString, BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer::GetVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSLoadGameBuffer::LoadNamedValues, BSFixedString::text, FindNamedValue24a450, SetNamedValue24a1b0, name, currentValue, value, valueCount, index, kind, sourceBuffer, byteSize, byteCount: GUESS(low)
+// BGSLoadGameBuffer::LoadNamedValues, FindNamedValue24a450, SetNamedValue24a1b0, name, currentValue, value, valueCount, index, kind, sourceBuffer, byteSize, byteCount: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString() :
-        text(nullptr)
-    {}
-
-    ~BSFixedString();
-
-    const char* text;
-};
+#include "../../bscore/BSFixedString.h"
 
 bool FindNamedValue24a450(const BSFixedString& name, std::uint32_t& currentValue);
 void SetNamedValue24a1b0(const BSFixedString& name, std::uint32_t value);

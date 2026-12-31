@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, hkpListShape, ChildInfo, ChildInfo::shape, collisionFilterInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LinkShape, a_shape, AdjustShapeRefCount, Retain, Release, count, a_object, bhkListShapeCinfo, childShapes, childFilters, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
+// ReleaseChildReferences, LinkShape, a_shape, AdjustShapeRefCount, Retain, Release, count, a_object, bhkListShapeCinfo, childShapes, childFilters, unk10, unk28, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
 #pragma once
 
 #include "bhkShapeCinfo.h"
@@ -73,6 +73,7 @@ static_assert(sizeof(hkpListShape) == 0x90, "hkpListShape size");
 class bhkListShape : public bhkShapeCollection
 {
 public:
+    void ReleaseChildReferences();
     void LinkObject(NiStream& a_stream) override;         // 19, compared: 0x10b4580
     void AdjustRefCount(bool a_increment) override;       // 26, compared: 0x10b55f0
     void Unk_2E(bhkCinfo* a_cinfo) override;              // 2E

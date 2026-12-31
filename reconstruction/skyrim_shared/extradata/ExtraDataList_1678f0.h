@@ -1,50 +1,21 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; reduced CommonLibSSE-NG declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraDataList, GetByType, RemoveByType, _extraData, _lock, BaseExtraList, BSExtraData, ExtraLinkedRef, LinkedRef, keyword, refr, linkedRefs, presence, BGSKeyword, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::ClearLinkedRefs, LinkedRefStore1678f0, flagsAndCapacity, storage, count, data, ReleaseHeap, kLinkedRefExtraType, header00, header08, table, head, writerThread, lockCount, held: GUESS(low)
+// ExtraDataList, GetByType, RemoveByType, _extraData, _lock, BaseExtraList, ExtraLinkedRef, LinkedRef, keyword, refr, linkedRefs, presence, BGSKeyword, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// ExtraDataList::ClearLinkedRefs, LinkedRefStore1678f0, flagsAndCapacity, storage, count, data, ReleaseHeap, kLinkedRefExtraType, table, head: GUESS(low)
 // 0x1678f0 ExtraDataList::ClearLinkedRefs
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "BSExtraData.h"
 
 class BGSKeyword;
 class TESObjectREFR;
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    std::uint32_t writerThread;
-    std::uint32_t lockCount;
-};
-
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& target) : held(&target) { held->LockForWrite(); }
-    ~BSWriteLockGuard()
-    {
-        if (held) {
-            held->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
-
-class BSExtraData
-{
-public:
-    // vtable pointer and the next link of the chain
-    void* header00;
-    BSExtraData* header08;
-};
 
 // Small array with one inline element: the top bit of the first word marks inline storage.
 template <class T>

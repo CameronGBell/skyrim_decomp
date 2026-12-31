@@ -1,40 +1,31 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatTargetSelectorStandard, CombatTargetSelector, CombatObject, TESForm, Actor: EXE_RTTI
+// CombatTargetSelectorStandard, CombatTargetSelector, CombatObject: EXE_RTTI
 // AITimer, AITimer::LoadGame, BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::LoadGame, CombatTargetSelectorStandard::LoadGame, BGSLoadGameBuffer, FormID, TESForm::LookupByID, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::LoadGame, CombatTargetSelectorStandard::LoadGame, BGSLoadGameBuffer, FormID, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadSavedFormID, BGSLoadGameBuffer::ReadFormAs, BGSLoadGameBuffer::LoadValue: GUESS(low); after the names of the merged unit CombatArea_80e7f0.h
-// NiRefObject::refCount, NiRefObject::unk0C, TESForm::unk08, Actor::unk20, Actor::refCount, Actor::kRefCountMask: GUESS(low)
 // ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandle::handle, g_invalidHandle219e55c, CreateHandle17e4b0, a_out, a_actor, a_buffer, a_id, a_data, a_size, a_swapSize, a_value: GUESS(low)
 // CombatTargetSelector::unk10, CombatTargetSelector::target, CombatTargetSelector::unk1C, CombatTargetSelector::unk20, CombatTargetSelectorStandard::unk28: GUESS(low); the base's load (0x861e80) is inlined here
-// TESForm, BGSLoadGameBuffer, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function reads
+// BGSLoadGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
+// BSHandleRefObject::refCount: GUESS(low); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::kRefCountMask: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/BSHandleRefObject.h, which names its own source
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
 
 using FormID = std::uint32_t;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* LookupByID(FormID a_id);  // compared callee: 0x1e5860
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class Actor : public TESForm
-{
-public:
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    void*         unk20;     // 20
-    std::uint32_t refCount;  // 28
-};
 static_assert(offsetof(Actor, refCount) == 0x28, "Actor::refCount offset");
 
 extern const std::uint32_t g_invalidHandle219e55c;
@@ -72,7 +63,7 @@ public:
     {
         FormID id = 0;
         ReadSavedFormID(id);
-        return dynamic_cast<T*>(TESForm::LookupByID(id));
+        return dynamic_cast<T*>(TESForm::LookupFormById(id));
     }
 
     // Reads one plain value in the save's byte order.
@@ -89,16 +80,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 
 class CombatObject : public NiRefObject

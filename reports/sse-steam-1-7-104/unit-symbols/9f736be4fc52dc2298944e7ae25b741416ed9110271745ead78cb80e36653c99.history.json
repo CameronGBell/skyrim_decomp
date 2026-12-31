@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f736be4fc52dc2298944e7ae25b741416ed9110271745ead78cb80e36653c99.json",
+  "versions": [
+    {
+      "sha256": "9f736be4fc52dc2298944e7ae25b741416ed9110271745ead78cb80e36653c99",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5b6be0@@YAXXZ",
+        "?g_queue_5b6be0@@3PEAUQueue_5b6be0@@EA",
+        "?Pop@Queue_5b6be0@@QEAA?AV?$shared_ptr@UMessage_5b6be0@@@std@@XZ",
+        "?g_handler_5b6be0@@3UHandler_5b6be0@@A",
+        "?Handle@Handler_5b6be0@@QEAA_NV?$shared_ptr@UMessage_5b6be0@@@std@@PEA_N@Z",
+        "?HandleType11_5b6be0@@YAXV?$shared_ptr@UMessage_5b6be0@@@std@@PEA_N@Z",
+        "?HandleType10_5b6be0@@YAXV?$shared_ptr@UMessage_5b6be0@@@std@@PEA_N@Z",
+        "?ReportError@Handler_5b6be0@@QEAAXI@Z",
+        "?g_initState_5b6be0@@3IA",
+        "?HasType@Queue_5b6be0@@QEAA_NI@Z",
+        "?g_initArg_5b6be0@@3PEBXEB",
+        "?OnInitComplete@Handler_5b6be0@@QEAAXPEBX@Z",
+        "?g_objType_5b6be0@@3IA",
+        "?g_args_5b6be0@@3UGFxVal_5b6be0@@A",
+        "?g_fnName_5b6be0@@3QBDB",
+        "?g_obj_5b6be0@@3PEAXEA",
+        "?g_movie_5b6be0@@3PEAUMovie_5b6be0@@EA",
+        "?Invoke@Movie_5b6be0@@QEAA_NPEAXPEAUGFxVal_5b6be0@@PEBDPEBU2@_K_N@Z",
+        "??1?$shared_ptr@UMessage_5b6be0@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

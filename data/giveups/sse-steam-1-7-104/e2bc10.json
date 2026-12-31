@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe2bc10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one form of the record skipper with separate loops"
+      ],
+      "still_differs": "one loop serves two branches in the target; about 79% of the instructions",
+      "suspected_cause": "structure of the loops",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

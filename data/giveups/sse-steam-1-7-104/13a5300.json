@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13a5300",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a copy of the parameters by value with an atomic counter"
+      ],
+      "still_differs": "a value is read from the local copy, a flag has another offset, and the counter is read twice; about 30% of the instructions",
+      "suspected_cause": "the layout of the parameters",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

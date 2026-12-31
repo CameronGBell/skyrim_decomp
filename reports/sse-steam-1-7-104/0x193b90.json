@@ -1,0 +1,268 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "45a6fbabf1b724a0582db20408621ab966d0b480c19e468f4aa6246d4e45a7b5",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSStaticStringT_2fc9e0.h",
+          "reconstruction/bscore/BSTArray_301750.h",
+          "reconstruction/bsmain/TaskQueueInterface_65b1f0.h",
+          "reconstruction/bssystem/BSQueuedResourceCollection_193770.h",
+          "reconstruction/bssystem/ModelEntry_193770.h",
+          "reconstruction/bssystem/QueuedReference_193770.h",
+          "reconstruction/bssystem/QueuedReference_193b90.cpp",
+          "reconstruction/bssystem/QueuedReference_193b90.h",
+          "reconstruction/bssystem/QueuedReference_193d60.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_193770.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiTransform_3508d0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2dfa60.h",
+          "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_180a90.h",
+          "reconstruction/skyrim_shared/world/FlagWord.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "790f6d79a3ba8e905fffe614a603d164ddf44b93",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "ebdd47f75af6a75c336f4c4f12f3c005f717fe8f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "753fcc7ce7a98f9e0f6f0834e663cc2f2f74659c0fddea37c52615b185e4cef7",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "e3d705029e7c1dde93bd31c255a0e67f88fda4daacbe9a2feb1929d76ba773e4",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52893394900,
+    "rva": "0x193b90",
+    "schema": 2,
+    "source_sha256": "4f43b530f70128a79c899dc9f58058cf810ecc1ed093c4d575d2c1d113fe7e56",
+    "status": "pass",
+    "symbols": [
+      "?Unk0C@QueuedReference@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "753fcc7ce7a98f9e0f6f0834e663cc2f2f74659c0fddea37c52615b185e4cef7",
+      "normalized_sha256": "e3d705029e7c1dde93bd31c255a0e67f88fda4daacbe9a2feb1929d76ba773e4",
+      "rva": 1653648,
+      "size": 455
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bssystem/QueuedReference_193b90.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Claude Code",
+  "function_id": "sse-steam-1-7-104-0x193b90",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "a14faed1f210c3d27b9f984f4f2ea2d2a0d1928348aeee29cfcb29807d245736",
+          "code_sections": 3,
+          "object_sha256": "45a6fbabf1b724a0582db20408621ab966d0b480c19e468f4aa6246d4e45a7b5"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 411,
+          "code_bytes_total": 455,
+          "eh": {
+            "bytes": 124,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 13,
+            "ref_fields": 13,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23259752,
+              12
+            ],
+            [
+              23259764,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 13
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1653648,
+          "size": 455,
+          "symbol": "?Unk0C@QueuedReference@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bssystem/QueuedReference_193b90.cpp",
+          "source_revision": "4f43b530f70128a79c899dc9f58058cf810ecc1ed093c4d575d2c1d113fe7e56"
+        },
+        "symbol_map_sha256": "250dbeb43b66752b36c06c125d0839df6259be87bc506bfcc4ca79d239610f16",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x193b90"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bssystem/QueuedReference_193b90.cpp",
+    "digest": "4f43b530f70128a79c899dc9f58058cf810ecc1ed093c4d575d2c1d113fe7e56",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSStaticStringT_2fc9e0.h",
+      "reconstruction/bscore/BSTArray_301750.h",
+      "reconstruction/bsmain/TaskQueueInterface_65b1f0.h",
+      "reconstruction/bssystem/BSQueuedResourceCollection_193770.h",
+      "reconstruction/bssystem/ModelEntry_193770.h",
+      "reconstruction/bssystem/QueuedReference_193770.h",
+      "reconstruction/bssystem/QueuedReference_193b90.cpp",
+      "reconstruction/bssystem/QueuedReference_193b90.h",
+      "reconstruction/bssystem/QueuedReference_193d60.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_193770.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiTransform_3508d0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2dfa60.h",
+      "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_180a90.h",
+      "reconstruction/skyrim_shared/world/FlagWord.h"
+    ]
+  },
+  "submitter": "dunwich",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/250dbeb43b66752b36c06c125d0839df6259be87bc506bfcc4ca79d239610f16.json",
+    "sha256": "250dbeb43b66752b36c06c125d0839df6259be87bc506bfcc4ca79d239610f16"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

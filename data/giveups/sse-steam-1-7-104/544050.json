@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x544050",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared nested name and variable searches with separate rule and fallback helpers."
+      ],
+      "still_differs": "Helper methods improve the search loop but the saved registers and local value slot differ.",
+      "suspected_cause": "A shared predicate search over the outer array may change which inputs survive each lookup.",
+      "best_similarity": 55.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

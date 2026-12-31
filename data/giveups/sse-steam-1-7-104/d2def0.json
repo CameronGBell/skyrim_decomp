@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2def0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft on a stand-in for the holder"
+      ],
+      "still_differs": "values with ownership bits and four release paths; about 75% of the instructions",
+      "suspected_cause": "the value holder type",
+      "best_similarity": 25.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,42 +1,22 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing; FNV and F3 siblings, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x755c20 PlayerCharacter::Function755c20
 // Adapted bodies: none. The origin check reports NiPointer helpers as similar to sibling bodies (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer::~NiPointer and NiPointer::NiPointer resemble it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// PlayerCharacter, Actor, TESObjectREFR, TESForm, BSHandleRefObject, NiAVObject: EXE_RTTI
-// Actor::GetCharController, TESObjectREFR::FindReferenceFor3D, TESForm::formType, NiPointer, bhkCharacterController, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function755c20, ControllerBody1066240, Handle1066240, ControllerBody1066240::Slot10, ControllerBody1066240::unk08, BodyLink1048140, Function1066240, Function1048140, kActorFormType, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk30, BSHandleRefObject::unk0C, Actor::unk98, SlotNN: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// PlayerCharacter, Actor, TESObjectREFR, TESForm, NiAVObject: EXE_RTTI
+// Actor::GetCharController, TESObjectREFR::FindReferenceFor3D, TESForm::formType, NiPointer, bhkCharacterController, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::Function755c20, ControllerBody1066240, Handle1066240, ControllerBody1066240::Slot10, ControllerBody1066240::unk08, BodyLink1048140, Function1066240, Function1048140, kActorFormType, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk30, Actor::unk98, SlotNN: GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
 
 class NiAVObject;
 class bhkCharacterController;
 class BodyLink1048140;
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // Interlocked increment of the shared reference count.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        // Interlocked decrement, deleting the object when the count reaches zero.
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-    std::uint32_t unk0C;
-};
 
 class TESForm
 {

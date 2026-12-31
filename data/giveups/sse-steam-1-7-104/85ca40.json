@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x85ca40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a wrapped arc, separate scale reads, a path location returned by value and copied actor handles."
+      ],
+      "still_differs": "The frame uses a different base register. Later stores and the path query use different stack addresses.",
+      "suspected_cause": "The position and location temporaries may have different lifetimes in the angular range calculation.",
+      "best_similarity": 53.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -9,8 +9,8 @@
 void Function12fe1a0(State_12fe1a0* state)
 {
     auto* data = state->data;
-    Reset_12fe1a0(data->first);
-    Reset_12fe1a0(data->second);
+    Reset_12fe1a0(&data->first);
+    Reset_12fe1a0(&data->second);
     auto release = Detach_12fe1a0(state);
     Finish_12fe1a0(release);
 // Publish completion to waiting threads.

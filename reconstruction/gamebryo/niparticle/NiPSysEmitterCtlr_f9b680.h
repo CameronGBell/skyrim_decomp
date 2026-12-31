@@ -1,18 +1,19 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (FNV sibling; public Fallout 4 sibling; community headers; compared functions from the pinned image, CrashLogger PDB names, executable RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // NiPSysEmitterCtlr: GUESS(low); the class is the placeholder owner
-// NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members only
 // NiSingleInterpController: STANDIN EXE_RTTI; only the base method the compared function calls
 // NiInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk slots only place GetActiveTimeRange (32) and GuaranteeTimeRange (33)
 // GetActiveTimeRange, GuaranteeTimeRange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiInterpolator slots 32 and 33
-// flags, loKeyTime, hiKeyTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiTimeController members at 0x10, 0x1C, 0x20
 // m_spControllerInterpolator: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); NiSingleInterpController member name, offset 0x48 observed
-// unk00, unk12, unk24, unk50, visibilityInterpolator: GUESS(low); unrecovered or invented storage names
+// unk12, unk24, unk50, visibilityInterpolator: GUESS(low); unrecovered or invented storage names
 // GuaranteeTimeRange: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTimeController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiAVObject_f23b90.h
+// NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiAVObject_f23b90.h, which names its own source
 #pragma once
 
 #include <cstdint>
+#include "../nimain/NiAVObject_f23b90.h"
 
 class NiInterpolator
 {
@@ -69,17 +70,6 @@ public:
     virtual void unk31();
     virtual void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const;
     virtual void GuaranteeTimeRange(float a_startTime, float a_endTime);
-};
-
-class NiTimeController
-{
-public:
-    std::uint8_t unk00[0x10];
-    std::uint16_t flags;
-    std::uint8_t unk12[0x0A];
-    float loKeyTime;
-    float hiKeyTime;
-    std::uint8_t unk24[0x24];
 };
 
 class NiSingleInterpController : public NiTimeController

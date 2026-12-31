@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc3b5c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop forms"
+      ],
+      "still_differs": "the address of the planes is worked out before the loop",
+      "suspected_cause": "the accessor of the planes",
+      "best_similarity": 58.36,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 // BSWin32SystemUtility: EXE_RTTI
 // steamAPIInitialized, virtualKeyboardDone, virtualKeyboardCancel, virtualKeyboardUserParam, steamUtils: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSWin32SystemUtility::RequestEncryptedAppTicket, BSWin32SystemUtility::OnEncryptedAppTicket, BSWin32SystemUtility::OnGamepadTextInputDismissed, Callback, kTextCapacity, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, unk08, unk128, encryptedTicketResult, unk1E9, gSteamUserContext, gUnk143699EE0, apiCall, object, callback: GUESS(low)
-// SteamUser, ISteamUser, ISteamUser::RequestEncryptedAppTicket, ISteamUtils, ISteamUtils::GetEnteredGamepadTextLength, ISteamUtils::GetEnteredGamepadTextInput, GamepadTextInputDismissed_t, m_bSubmitted, CCallResult, CCallResult::Set, Function, CCallbackBase, EncryptedAppTicketResponse_t, SteamInternal_ContextInit, SteamAPI_RegisterCallResult, SteamAPI_UnregisterCallResult: GUESS(high) STANDIN; public Steamworks names
+// SteamUser, ISteamUser, ISteamUser::RequestEncryptedAppTicket, ISteamUser::GetEncryptedAppTicket, ISteamUtils, ISteamUtils::GetIPCountry, ISteamUtils::GetEnteredGamepadTextLength, ISteamUtils::GetEnteredGamepadTextInput, GamepadTextInputDismissed_t, m_bSubmitted, m_eResult, CCallResult, CCallResult::Set, Function, CCallbackBase, EncryptedAppTicketResponse_t, SteamInternal_ContextInit, SteamAPI_RegisterCallResult, SteamAPI_UnregisterCallResult: GUESS(high) STANDIN; public Steamworks names
 // The Steam declarations are partial stand-ins with the public Steamworks names; nothing is copied from the SDK.
 // Owner: RequestEncryptedAppTicket is a slot of the BSWin32SystemUtility vtable.
 #pragma once
@@ -14,7 +14,11 @@
 
 #include "../bssystem/BSSystemUtility_1599550.h"
 
-struct EncryptedAppTicketResponse_t;
+// The part of the answer to the request for a ticket that the utility reads.
+struct EncryptedAppTicketResponse_t
+{
+    std::int32_t m_eResult;  // 00
+};
 
 // The Steam user interface, declared as far as the slot this function calls.
 class ISteamUser
@@ -41,6 +45,7 @@ public:
     virtual void Unk_12() = 0;  // 12
     virtual void Unk_13() = 0;  // 13
     virtual std::uint64_t RequestEncryptedAppTicket(void* a_data, std::int32_t a_size) = 0;  // 14
+    virtual bool GetEncryptedAppTicket(void* a_ticket, std::int32_t a_size, std::uint32_t* a_length) = 0;  // 15
 };
 
 extern "C" __declspec(dllimport) void* SteamInternal_ContextInit(void* a_context);
@@ -96,7 +101,7 @@ public:
     virtual void Unk_01() = 0;  // 01
     virtual void Unk_02() = 0;  // 02
     virtual void Unk_03() = 0;  // 03
-    virtual void Unk_04() = 0;  // 04
+    virtual const char* GetIPCountry() = 0;  // 04
     virtual void Unk_05() = 0;  // 05
     virtual void Unk_06() = 0;  // 06
     virtual void Unk_07() = 0;  // 07
@@ -119,7 +124,7 @@ public:
 
 // Holds the Steam user interface pointer once Steam has filled it in.
 extern void* gSteamUserContext[];
-extern bool gUnk143699EE0;
+extern std::uint8_t gUnk143699EE0[0x104];  // data at 0x3699ee0, guess: the ticket; its first byte is zero until there is one
 
 // Fetches the Steam user interface, or null when Steam has none.
 inline ISteamUser* SteamUser()
@@ -155,7 +160,8 @@ public:
     virtual void RequestEncryptedAppTicket();  // 11; compared: 0x159e950
 
     void OnGamepadTextInputDismissed(GamepadTextInputDismissed_t* a_event);  // compared: 0x159e4a0
-    void OnEncryptedAppTicket(EncryptedAppTicketResponse_t* a_response, bool a_ioFailure);  // 0x159e520
+    void OnEncryptedAppTicket(EncryptedAppTicketResponse_t* a_response, bool a_ioFailure);  // compared: 0x159e520
+    bool Unk_11();  // compared: 0x159ea40
 
     std::uint8_t unk128[0x78];  // 128
     CCallResult<BSWin32SystemUtility, EncryptedAppTicketResponse_t> encryptedTicketResult;  // 1A0

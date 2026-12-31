@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c84bc7ab33db970a15d76116c241fa15a335857348b7810087c5e2a3415aeba.json",
+  "versions": [
+    {
+      "sha256": "1c84bc7ab33db970a15d76116c241fa15a335857348b7810087c5e2a3415aeba",
+      "base": null,
+      "added": [
+        "?LogCondition@@YAXPEAXPEBDZZ",
+        "?conditionLogger@@3PEAXEA",
+        "_tls_index",
+        "?ActorIsInDialogue@@YA_NPEAVTESObjectREFR@@@Z",
+        "?GetReferenceHandle@@YAPEAURefHandle@@PEAVTESObjectREFR@@PEAU1@@Z",
+        "?dialogueManager@@3PEAUMenuTopicManager@@EA",
+        "?actorYesFormat@@3QBDB",
+        "?actorNoFormat@@3QBDB",
+        "?otherYesFormat@@3QBDB",
+        "?otherNoFormat@@3QBDB",
+        "?conditionLoggingEnabled@@3_NA",
+        "?IsInDialogueWithPlayer@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1PEAN@Z"
+      ]
+    }
+  ]
+}

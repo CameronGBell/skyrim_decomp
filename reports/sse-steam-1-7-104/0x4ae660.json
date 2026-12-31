@@ -1,0 +1,239 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "d73ac7f75ad2993cc7c18a387114643c7a7199c6312569cd11fab721b2ff7b33",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/skyrim_shared/tempeffects/BSTempEffect.h",
+          "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle.h",
+          "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.cpp",
+          "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "85c6957173d3e514e000e2e02b2d0173c622b5b061285b8a7fe175c7a032b9fe",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "45e6e46431df09faa54cd7674ffc08736b466061a545480bc3016eb6b3295529",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894241581,
+    "rva": "0x4ae660",
+    "schema": 2,
+    "source_sha256": "84318043665e0bbaa4095d6a94f7187ea323861ff66665640d2b1c726484bb00",
+    "status": "pass",
+    "symbols": [
+      "??0BSTempEffectParticle@@QEAA@PEAVTESObjectCELL@@MPEBDPEAVNiAVObject@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "85c6957173d3e514e000e2e02b2d0173c622b5b061285b8a7fe175c7a032b9fe",
+      "normalized_sha256": "45e6e46431df09faa54cd7674ffc08736b466061a545480bc3016eb6b3295529",
+      "rva": 4908640,
+      "size": 259
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x4ae660",
+  "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "camerongbell"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "f1dddce2a9abf33c7b8780a1216207c0ee1ce25e18633e83c424420e6dba3dfa",
+          "code_sections": 6,
+          "object_sha256": "d73ac7f75ad2993cc7c18a387114643c7a7199c6312569cd11fab721b2ff7b33"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 235,
+          "code_bytes_total": 259,
+          "eh": {
+            "bytes": 116,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 13,
+            "ref_fields": 13,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 5
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 20,
+          "funclet_bytes_exact": 59,
+          "funclet_bytes_total": 79,
+          "funclet_end_evidence": {
+            "compared-code": 4,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23527775,
+              12
+            ],
+            [
+              23527787,
+              16
+            ],
+            [
+              23527803,
+              16
+            ],
+            [
+              23527819,
+              16
+            ],
+            [
+              23527835,
+              19
+            ]
+          ],
+          "funclet_sections": 5,
+          "relocations_by_type": {
+            "REL32": 11
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4908640,
+          "size": 259,
+          "symbol": "??0BSTempEffectParticle@@QEAA@PEAVTESObjectCELL@@MPEBDPEAVNiAVObject@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.cpp",
+          "source_revision": "84318043665e0bbaa4095d6a94f7187ea323861ff66665640d2b1c726484bb00"
+        },
+        "symbol_map_sha256": "83a20dd1421ea6523663b2438a6781acb2e2967c19ef8d5238feab0eec417c15",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x4ae660"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.cpp",
+    "digest": "84318043665e0bbaa4095d6a94f7187ea323861ff66665640d2b1c726484bb00",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/skyrim_shared/tempeffects/BSTempEffect.h",
+      "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle.h",
+      "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.cpp",
+      "reconstruction/skyrim_shared/tempeffects/BSTempEffectParticle_4ae570.h"
+    ]
+  },
+  "submitter": "awarebayes",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/83a20dd1421ea6523663b2438a6781acb2e2967c19ef8d5238feab0eec417c15.json",
+    "sha256": "83a20dd1421ea6523663b2438a6781acb2e2967c19ef8d5238feab0eec417c15"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

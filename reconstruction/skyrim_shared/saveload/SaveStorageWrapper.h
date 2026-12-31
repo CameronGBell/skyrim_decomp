@@ -6,9 +6,15 @@
 // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // WriteBuffer, BSStorage, BSMemStorage, buffer, bWriteToBuffer, start, end: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
+// a_context: GUESS(low)
+// sub_141233B70, Function148e6d0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include <cstring>
+#include "../../bscore/ByteOrder.h"
+
+namespace BSScript { class IVMSaveLoadInterface; }
 
 struct WriteBuffer
 {
@@ -18,7 +24,8 @@ struct WriteBuffer
 };
 static_assert(sizeof(WriteBuffer) == 0x18, "WriteBuffer size");
 
-class BSStorage
+// imported class: the observed base vtable entries are import slots
+class __declspec(dllimport) BSStorage
 {
 public:
     virtual ~BSStorage();
@@ -51,11 +58,30 @@ static_assert(sizeof(BSMemStorage) == 0x30, "BSMemStorage size");
 class SaveStorageWrapper : public BSMemStorage
 {
 public:
-    ~SaveStorageWrapper() override;
+    SaveStorageWrapper();
+    ~SaveStorageWrapper() override;  // compared: 0x63a700 (scalar deleting destructor)
+    // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
     // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     std::uint32_t GetFileSize() const override;
-    int Write(int a_numBytes, void* a_bytes) override;
+    // CI hash: 0x2fec00 ?Function2fec00@SaveStorageWrapper@@QEAAI_K@Z
+    std::uint32_t Function2fec00(std::uint64_t a_size);
+    bool Function148e6d0(const BSScript::IVMSaveLoadInterface& a_context);
 
-    std::uint64_t unk30;  // 30
+private:
+    // FlushBuffer: GUESS(low); name invented for the flush step the caller performs inline
+    std::uint32_t FlushBuffer(std::uintptr_t a_tail, std::uintptr_t a_head)
+    {
+        std::uint32_t result = 0;
+        WriteBuffer*& buf = buffer;
+        if (a_tail != a_head) {
+            bWriteToBuffer = false;
+            std::ptrdiff_t len64 = buf->head - buf->start;
+            unsigned char* ptr = buf->start;
+            result = (std::uint32_t)Write((int)len64, ptr);
+            bWriteToBuffer = true;
+            buf->head = buf->start;
+        }
+        return result;
+    }
 };
-static_assert(sizeof(SaveStorageWrapper) == 0x38, "SaveStorageWrapper size");
+static_assert(sizeof(SaveStorageWrapper) == 0x30, "SaveStorageWrapper size");

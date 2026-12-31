@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; the merged headers Owner1386b48.h, Owner1386cc0.h and FreeFunction_13875b0.h, which state their own sources).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; the merged headers Owner1386b48.h, InstanceCounted.h and FreeFunction_13875b0.h, which state their own sources).
 // Code origin: twin of 0x1385f00 (unmapped/support/FreeFunction_1385f00) in the same batch, which has the class and names its own models; checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Function13860c0, from Function1385f00 (unmapped/support/FreeFunction_1385f00.cpp), after GuardedDestroyCallbacks::Destroy131d230 (leaves/GuardedDestroyCallbacks.cpp)

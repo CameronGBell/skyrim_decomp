@@ -6,17 +6,12 @@
 // Padding and incomplete declarations: STANDIN GUESS(low); no complete-layout or behaviour claim.
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/BGSMenuDisplayObject.cpp:29
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 #pragma once
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
-class BaseFormComponent { public:
-virtual ~BaseFormComponent();
-virtual void InitializeDataComponent();
-virtual void ClearDataComponent();
-virtual void CopyComponent(BaseFormComponent*);
-};
-
+#include "../../declarations/BaseFormComponent.h"
 class BGSMenuDisplayObject: public BaseFormComponent { public:
 virtual void CopyComponent(BaseFormComponent *apCopyFC);
 class TESObjectSTAT* pMenuDispObject;

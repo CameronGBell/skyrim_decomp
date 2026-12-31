@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Functiondc2040@@YAXPEAUFnCall_dc2040@@@Z": {
+      "rva": 14426176,
+      "size": 639
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?GetMovieRoot_d27d70@Environment_dc2040@@QEAAPEAUMovieRoot_dc2040@@XZ": {
+      "rva": 13794672,
+      "size": null
+    },
+    "??0ScopeGuard_dc2040@@QEAA@PEAXIII@Z": {
+      "rva": 14578368,
+      "size": null
+    },
+    "?Arg_d0c7f0@FnCall_dc2040@@QEAAPEAUGASValue_dc2040@@I@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "?ToString_d0ead0@GASValue_dc2040@@QEAA?AUGASString_dc2040@@PEAUEnvironment_dc2040@@H_N@Z": {
+      "rva": 13691600,
+      "size": null
+    },
+    "?ReleaseNode_d0a7e0@StringNode_dc2040@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "?ASValueToGFxValue_cf3700@MovieRoot_dc2040@@QEAAXPEAUEnvironment_dc2040@@PEAUGASValue_dc2040@@PEAUGFxValue_dc2040@@@Z": {
+      "rva": 13580032,
+      "size": null
+    },
+    "?DropRefs_d0cd70@GASValue_dc2040@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?Assign_d0be80@GASValue_dc2040@@QEAAXPEBU1@@Z": {
+      "rva": 13680256,
+      "size": null
+    },
+    "?ObjectRelease_cf6890@ObjectInterface_dc2040@@QEAAXPEAUGFxValue_dc2040@@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?g_memoryHeap_dc2040@@3PEAVMemoryHeap_dc2040@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??1ScopeGuard_dc2040@@QEAA@XZ": {
+      "rva": 14579552,
+      "size": null
+    },
+    "?g_warnNoHandler_dc2040@@3QBDB": {
+      "rva": 27485616,
+      "size": null
+    },
+    "?LogError_dc2d80@FnCall_dc2040@@QEAAXPEBD@Z": {
+      "rva": 14429568,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc2040@@YAXPEAUFnCall_dc2040@@@Z",
+        "rva": "0xdc2040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMovieRoot_d27d70@Environment_dc2040@@QEAAPEAUMovieRoot_dc2040@@XZ",
+        "rva": "0xd27d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScopeGuard_dc2040@@QEAA@PEAXIII@Z",
+        "rva": "0xde72c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Arg_d0c7f0@FnCall_dc2040@@QEAAPEAUGASValue_dc2040@@I@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToString_d0ead0@GASValue_dc2040@@QEAA?AUGASString_dc2040@@PEAUEnvironment_dc2040@@H_N@Z",
+        "rva": "0xd0ead0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode_d0a7e0@StringNode_dc2040@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ASValueToGFxValue_cf3700@MovieRoot_dc2040@@QEAAXPEAUEnvironment_dc2040@@PEAUGASValue_dc2040@@PEAUGFxValue_dc2040@@@Z",
+        "rva": "0xcf3700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs_d0cd70@GASValue_dc2040@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign_d0be80@GASValue_dc2040@@QEAAXPEBU1@@Z",
+        "rva": "0xd0be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease_cf6890@ObjectInterface_dc2040@@QEAAXPEAUGFxValue_dc2040@@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryHeap_dc2040@@3PEAVMemoryHeap_dc2040@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopeGuard_dc2040@@QEAA@XZ",
+        "rva": "0xde7760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_warnNoHandler_dc2040@@3QBDB",
+        "rva": "0x1a365b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogError_dc2d80@FnCall_dc2040@@QEAAXPEBD@Z",
+        "rva": "0xdc2d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

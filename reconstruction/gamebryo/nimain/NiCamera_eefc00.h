@@ -1,26 +1,18 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations).
+// Source exposure: mixed (FO4 PDB; local pinned-image analysis and labelled declarations, CrashLogger PDB names, community declarations).
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiAVObject, NiTransform, NiMatrix3, NiPoint3, NiBound, NiFrustum, NiUpdateData, world, viewFrustum, minNearPlaneDist, maxFarNearRatio, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, time, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCamera, NiAVObject, NiTransform, NiPoint3, NiBound, NiFrustum, NiUpdateData, world, viewFrustum, minNearPlaneDist, maxFarNearRatio, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, time, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // center, radius, UpdateWorldBound, UpdateWorldData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FitNearAndFarToBound: SYMBOLS(fo4-pdb)
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiMatrix3: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included gamebryo/nimain/NiMatrix3_ede280.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
+#include "NiPoint3_fe54f0.h"
+#include "NiMatrix3_ede280.h"
 
 struct NiTransform
 {

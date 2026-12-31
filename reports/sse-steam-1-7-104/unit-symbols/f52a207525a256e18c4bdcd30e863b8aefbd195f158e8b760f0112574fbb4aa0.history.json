@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f52a207525a256e18c4bdcd30e863b8aefbd195f158e8b760f0112574fbb4aa0.json",
+  "versions": [
+    {
+      "sha256": "f52a207525a256e18c4bdcd30e863b8aefbd195f158e8b760f0112574fbb4aa0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function500240@@YAXIAEBQEAVCharacter@@AEAV?$BSTArray@UIdleMotion500240@@VBSScrapArrayAllocator@@@@PEAX@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetDefaultObject@@YAPEAUIndexedEntry@@I@Z",
+        "?g_animIdleLists21a05f0@@3PEAVAnimIdleLists@@EA",
+        "?CollectIdles3b9c70@AnimIdleLists@@QEAAXPEAXPEBUIndexedEntry@@AEAV?$BSScrapArray@PEAVTESIdleForm@@@@0@Z",
+        "?niPointZero@@3UNiPoint3@@B",
+        "?Function3b92f0@Character@@QEAA_NPEBVTESIdleForm@@AEAUNiPoint3@@1AEAMI@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@PEAVTESIdleForm@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

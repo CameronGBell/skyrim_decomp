@@ -24,6 +24,23 @@ def style(problems):
     return [p for p in problems if 'deterministic screen' in p]
 
 
+class SlashCharacter(unittest.TestCase):
+    def found(self, line):
+        return contrib_screen.screen(line.encode(), 'reconstruction/a/W.cpp')
+
+    def test_a_single_slash_character_constant_is_no_host_path(self):
+        for line in ("bool f(char c) { return c == '/'; }", "f(c, '/', d);", "bool b = c == '/' || c == '.';",
+                     "case '/':", "char sep = '/' // separator", "return windows ? '!' : '/'\r\n;"):
+            with self.subTest(line):
+                self.assertEqual(self.found(line), [])
+
+    def test_paths_and_escapes_beside_it_are_still_refused(self):
+        for line in ("const char* p = \"/home/x\";", "f(c == '/', \"/etc/x\");", "g('/', '/etc');", "// '/'home/x",
+                     "// cp '/' /etc", "f('/'); // C:/x", "f('/', '\\x2f');", "#include \"/x.h\""):
+            with self.subTest(line):
+                self.assertIn('path-or-encoded-escape', self.found(line))
+
+
 class Hops(unittest.TestCase):
     def test_a_parent_hop_that_stays_under_reconstruction_is_allowed(self):
         blob = b'#include "../core/Base.h"\n'

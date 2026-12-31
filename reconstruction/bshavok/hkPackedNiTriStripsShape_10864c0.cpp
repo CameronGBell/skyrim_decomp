@@ -4,6 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10864c0 hkPackedNiTriStripsShape::~hkPackedNiTriStripsShape
 // CI hash: 0x10864c0 ??1hkPackedNiTriStripsShape@@UEAA@XZ
+// 0x1087290 hkPackedNiTriStripsShape::`scalar deleting destructor'
+// CI hash: 0x1087290 ??_GhkPackedNiTriStripsShape@@UEAAPEAXI@Z
+// Adapted bodies: none.
 #include "hkPackedNiTriStripsShape_10864c0.h"
 
 // Does its own cleanup, then destroys the member at 0x98, then hands over to hkpShapeCollection.
@@ -11,3 +14,7 @@ hkPackedNiTriStripsShape::~hkPackedNiTriStripsShape()
 {
     unk98 = nullptr;
 }
+
+// Emission helper, not compared. Constructing this shape emits the deleting destructor.
+hkPackedNiTriStripsShape::hkPackedNiTriStripsShape()
+{}

@@ -5,12 +5,10 @@
 // Adapted bodies: none
 #include "FreeFunction_604cb0.h"
 
-// When the global flag is clear, invokes Helper604800 with a local self-referenced callable wrapper.
+// Hands the callback over unless the flag is set.
 void Function604cb0()
 {
-    if (g_flag32147a4 == 0u) {
-        FuncBox604cb0 box;
-        box.active38 = &box.callable00;
-        Helper604800(&box);
+    if (g_flag32147a4 == 0) {
+        Function604800(Callback604cb0());
     }
 }

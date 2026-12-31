@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc260c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "19.16.27054 without exceptions: control flow agrees, instruction choices differ",
+        "the end of a sector as one sum and as two"
+      ],
+      "still_differs": "Array sizes are scaled with another instruction and the two sector ends are joined; both look like the older compiler.",
+      "suspected_cause": "Its merged caller 0xb7b6e0 and the other statistics functions use the 19.00.23918 recipes; compare this draft with msvc-19.00.23918-o2-noeh-root-includes.json first.",
+      "best_similarity": 42.3,
+      "similarity_basis": "aligned matching bytes with 19.16.27054, 146 of 345 (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/c260c0.cpp"
+      }
+    }
+  ]
+}

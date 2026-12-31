@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14a3e50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the function on the merged page policy class with two more functions of its smart pointer"
+      ],
+      "still_differs": "this and the page have other registers; about 26% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 74.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

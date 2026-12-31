@@ -7,6 +7,8 @@
 // hkArray::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declared there force-inline and without a body, AssignArray stands for it
 // xResolution, zResolution, heightScale, useProjectionBasedHeight, heightFieldType, heightScaleVector, inverseScale: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); its names without the prefixes, its layout moved to this build, whose class has the same members in the same total size
 // gridOffset, extents: GUESS(low); the last two vectors of that layout
+// hkpShapeType, kSampledHeightField: CRASHLOGGER_PDB(59818@2026.10.24)
+// Slot0B, Slot0C, GetHeightAt, GetTriangleFlip, a_x, a_z, a_flip, a_heightField: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,7 +24,13 @@ class hkpSampledHeightFieldShape : public hkpHeightFieldShape
 {
 public:
     hkpSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo& a_cinfo, std::uint32_t a_type);  // callee at 0xb46cd0
+    // Start a sampled shape whose grid will be copied from another field.
+    hkpSampledHeightFieldShape() : hkpHeightFieldShape(static_cast<std::uint32_t>(hkpShapeType::kSampledHeightField)) {}
     ~hkpSampledHeightFieldShape() override;
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual float GetHeightAt(std::int32_t a_x, std::int32_t a_z) const;  // 0D
+    virtual void GetTriangleFlip(bool& a_flip) const;  // 0E
 
     std::int32_t xResolution;               // 20
     std::int32_t zResolution;               // 24
@@ -43,6 +51,7 @@ public:
     static constexpr std::uint32_t kCompressedField = 1;
 
     hkpCompressedSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo& a_cinfo, const hkArray<std::uint16_t>& a_samples, float a_offset, float a_scale);
+    explicit hkpCompressedSampledHeightFieldShape(const hkpSampledHeightFieldShape* a_heightField);  // compared: 0xb48490
     ~hkpCompressedSampledHeightFieldShape() override;
 
     hkHeapArray<std::uint16_t> samples;  // 70

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1254a0776ae6f939b5236fab89537279fd6b61d9a0dc7e0a555ea06714301828.json",
+  "versions": [
+    {
+      "sha256": "1254a0776ae6f939b5236fab89537279fd6b61d9a0dc7e0a555ea06714301828",
+      "base": null,
+      "added": [
+        "?SetMemberRaw@GASRectangleObject_da9450@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z",
+        "??_C@_04GOOOJOPP@left@",
+        "?GetNumbers_da8cf0@GASRectangleObject@@QEAAXPEAVGASEnvironment@@PEAURectNumbers@@@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "??_C@_03FGFCOCMD@top@",
+        "??_C@_05DHJDAOHK@right@",
+        "??_C@_06PMMPCIPB@bottom@",
+        "??_C@_07FCOJDHCI@topLeft@",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "?GetPointNumbers_daefc0@@YAXPEAVGASEnvironment@@PEAVGASObject@@PEAUPointNumbers@@@Z",
+        "??_C@_0M@EMCKNEOA@bottomRight@",
+        "strcmp",
+        "??_C@_04IAGNFIBA@size@",
+        "?SetNumbers_da9780@GASRectangleObject@@QEAAXPEAVGASEnvironment@@AEBURectNumbers@@@Z",
+        "?SetMemberRaw@GASObjectInterface@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@AEBVGASValue@@AEBE@Z"
+      ]
+    }
+  ]
+}

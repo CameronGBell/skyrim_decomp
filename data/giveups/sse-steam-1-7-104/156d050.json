@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156d050",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "strlen with strcmp, a named and an inline literal, three helper forms; first two numbers inline"
+      ],
+      "still_differs": "the comparison of the tag, then the registers and the frame",
+      "suspected_cause": "guess: a string class compares the tag, with a branch for a null text",
+      "best_similarity": 40.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

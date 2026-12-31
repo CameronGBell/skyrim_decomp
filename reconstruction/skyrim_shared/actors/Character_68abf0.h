@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, Actor, TESObjectREFR, TESBoundObject, ExtraDataList, InventoryChanges: EXE_RTTI
 // ExtraDataList::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
-// OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function68abf0, InventoryChanges::Function2355e0, base, context, unread00, unread08, unread60: GUESS(low)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character::Function68abf0, InventoryChanges::Function2355e0, base, context, unread00, unread60: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESBoundObject;
 
@@ -25,13 +27,6 @@ public:
     InventoryChanges* GetInventoryChanges();
 
     std::uint8_t unread00[0x8];
-};
-
-struct OBJ_REFR
-{
-    // 00
-    TESBoundObject* objectReference;
-    std::uint8_t unread08[0x18];
 };
 
 class TESObjectREFR

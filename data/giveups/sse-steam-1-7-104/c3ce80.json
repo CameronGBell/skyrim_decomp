@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc3ce80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a cached count, a while loop, an accessor in front of the loop"
+      ],
+      "still_differs": "the count loaded before the loop is tested again after the call; about 38% of the instructions",
+      "suspected_cause": "a helper that holds a copy of the count",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "forms of the loop"
+      ],
+      "still_differs": "the target tests the count again in each round",
+      "suspected_cause": "the loop of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

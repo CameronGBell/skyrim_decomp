@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc62960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms: a cached data pointer, the allocator read before or after the loop, a class operator delete, a helper"
+      ],
+      "still_differs": "the registers of the zero and of the allocator, and a null test before a release; about 39% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

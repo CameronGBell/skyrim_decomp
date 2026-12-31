@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,44 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c9de97102a9c455259a1a4115f749cbe39353471ad86ac320359b9fd5fce3b1b",
+        "object_sha256": "ce09344c9a7239867d78510cd4d39569978f98adae49bad9a2c9e33a909dc40c",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/generated/crashlogger_pdb/types/ActorValue.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.cpp",
           "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim/magic/ValueModifierEffect_5e6dd0.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52909523950,
     "rva": "0x5da5b0",
     "schema": 2,
-    "source_sha256": "2445bb02785e2479aac3cf405b91a2adbe0a18bfef5ea308298b007188cbf3ea",
+    "source_sha256": "dc98e85c88a5808374521b8095dbd337ca974785a66ece21799551b3beb53d61",
     "status": "pass",
     "symbols": [
       "?Update@ReanimateEffect@@UEAAXM@Z"
@@ -93,14 +108,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a1f39744e6dd7545d3b37b41449d8d1d110763d8f949d5dd036a75e76d415c94",
           "code_sections": 3,
-          "object_sha256": "c9de97102a9c455259a1a4115f749cbe39353471ad86ac320359b9fd5fce3b1b"
+          "object_sha256": "ce09344c9a7239867d78510cd4d39569978f98adae49bad9a2c9e33a909dc40c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.cpp",
-          "source_revision": "2445bb02785e2479aac3cf405b91a2adbe0a18bfef5ea308298b007188cbf3ea"
+          "source_revision": "dc98e85c88a5808374521b8095dbd337ca974785a66ece21799551b3beb53d61"
         },
         "symbol_map_sha256": "dbee17c9c19c88fb5f39fa874be079cc88acb61750bf202e93dccbf8aaaa8a97",
         "target": {
@@ -203,12 +218,27 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.cpp",
-    "digest": "2445bb02785e2479aac3cf405b91a2adbe0a18bfef5ea308298b007188cbf3ea",
+    "digest": "dc98e85c88a5808374521b8095dbd337ca974785a66ece21799551b3beb53d61",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/generated/crashlogger_pdb/types/ActorValue.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.cpp",
       "reconstruction/skyrim/magic/ReanimateEffect_5da5b0.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim/magic/ValueModifierEffect_5e6dd0.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -17,6 +17,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cached count and conditional assignment only on a successful predicate",
+        "conditional expression with either the previous index or the not-found value on failure",
+        "guarded do loop with an explicit empty-array exit and a byte-sized flag read"
+      ],
+      "still_differs": "Measured directly. Both conditional fallbacks folded to the same constant. The best version merged the empty and failed exits and updated the saved index in place. The target copied the prior index before the call and conditionally restored it.",
+      "suspected_cause": "The original loop may have used a separate temporary for the previous result.",
+      "best_similarity": 36.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,4 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing). Public sibling comparison identified these similarities.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140084700.cpp:394 resembles AsActor (CC0-1.0, similarity check only, no new adaptation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::ObjectReference, papyrus::ObjectReference::IsInDialogueWithPlayer: CRASHLOGGER_PDB(59818@2026.10.24)

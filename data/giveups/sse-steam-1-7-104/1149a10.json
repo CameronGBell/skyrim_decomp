@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1149a10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the edge helpers called as the sibling calls them, 98.9 percent, 344 bytes instead of 335",
+        "28 forms of the helpers: static and member, const, by value and by reference, aggregate initialization, a do-while walk",
+        "the reads and the write of the link written out; it matches, but the class has helpers for them"
+      ],
+      "still_differs": "Two extra stores of the opposite edge to the stack",
+      "suspected_cause": "The library's edge helpers are declared so that the opposite edge needs no place on the stack",
+      "best_similarity": 98.9,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

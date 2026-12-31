@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26dee20f89c3023bd11f6bec6cdb1db5f99678455f55dd5bb522b4d61cb647fc.json",
+  "versions": [
+    {
+      "sha256": "26dee20f89c3023bd11f6bec6cdb1db5f99678455f55dd5bb522b4d61cb647fc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function30a5d0@@YAXPEAV?$BSSimpleList@PEAUWeatherType_30a5d0@@@@PEAVTESFile@@PEAX@Z",
+        "?ClearWeatherList_30a5d0@@YAXPEAV?$BSSimpleList@PEAUWeatherType_30a5d0@@@@@Z",
+        "?AllocDynamic_30a5d0@@YAPEAX_K@Z",
+        "?ReadData@TESFile@@QEAAXPEAXI@Z",
+        "?AddCompileIndex_30a5d0@@YAXAEAIPEAVTESFile@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?LookupFormByID_30a5d0@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESWeather@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESGlobal@@@8",
+        "?CompareWeather_30a5d0@@YAHPEBUWeatherType_30a5d0@@0@Z",
+        "?SortWeatherList_30a5d0@@YAXPEAV?$BSSimpleList@PEAUWeatherType_30a5d0@@@@P6AHPEBUWeatherType_30a5d0@@1@Z@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

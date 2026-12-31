@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa56220",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "four forms of the last condition",
+        "an explicit destructor, with and without noexcept",
+        "if and switch forms"
+      ],
+      "still_differs": "same size; one unwind state too few and one branch the other way round",
+      "suspected_cause": "another shape of the array destructor",
+      "best_similarity": 98.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tests of the kind of item as a chain, as a choice by the object, and as two alternatives; six orders of them",
+        "One flag for the early exits in place of returns; an iterator class with a copy constructor"
+      ],
+      "still_differs": "One branch the other way round. Only a form with a test that can never fail gives all bytes, and it is not offered as source.",
+      "suspected_cause": "guess: another way of remembering which kind of item was added",
+      "best_similarity": 99.8,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried switch and conditional dispatch, storage and count base classes, and named or temporary allocation adapters."
+      ],
+      "still_differs": "Local array placement, list iteration and final kind selection differ.",
+      "suspected_cause": "An array allocator or iterator lifetime may be represented differently.",
+      "best_similarity": 52.91,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

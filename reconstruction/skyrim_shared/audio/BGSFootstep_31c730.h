@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the local instruction listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESForm, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // BGSFootstep, BGSFootstep::ctor, BGSFootstep::~BGSFootstep, BGSFootstep::InitializeData, BGSFootstep::Load, BGSFootstep::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSFootstep::ctor, BGSFootstep::tag, BGSFootstep::impactSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFile, BGSImpactDataSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,18 +10,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class TESFile;
 class BGSImpactDataSet;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-    virtual void InitializeDataComponent() = 0;  // 01
-    virtual void ClearDataComponent() = 0;  // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
 
 class TESForm : public BaseFormComponent
 {

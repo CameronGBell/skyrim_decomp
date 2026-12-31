@@ -15,6 +15,7 @@
 #include <cstddef>
 #include "skyrim_shared/extradata/BSExtraData.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "../forms/MagicItem_1f3560.h"
 
 // The save-load manager's view: one flag word at 0x340 decides whether the
 // reference bookkeeping below is skipped.

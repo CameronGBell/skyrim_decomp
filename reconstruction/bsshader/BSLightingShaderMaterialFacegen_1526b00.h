@@ -1,12 +1,20 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the F3 sibling is cited only as a resemblance note and was not opened)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the Fallout 3 (f3_decomp) and Fallout 4 (f4_decomp) siblings are cited only in resemblance notes and were not opened)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet, NiSourceTexture, NiRefObject, NiPointer, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, OnLoadTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPointer, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture, NiRefObject, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, DeleteThis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// Sleep: GUESS(high); the names and types of the Windows SDK
 // BSLightingShaderMaterialFacegen::OnLoadTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet: EXE_RTTI
 // modelSpaceNormals (a third argument the material declaration of the community headers lacks, passed on to the base), SlotNN placeholders, LoadTexture, TextureLockGuard, textureLock, g_defaultTexture3336448, refCountWord, loadContext, sourceSet: GUESS(low)
-// unk08, unk0C, unk50, unk80, unk9C, a_object, a_slot, a_out, a_word, count, held, old, milliseconds: GUESS(low); unknown members, parameters and locals
+// unk08, unk0C, unk50, unk80, unk9C, a_object, a_slot, a_out, a_word, count, held, old, milliseconds, current, diffuse, modelSpaceNormals, guard: GUESS(low); unknown members, parameters and locals
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp resembles NiPointer::operator= (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp resembles NiPointer::~NiPointer (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp resembles NiRefObject::DecRefCount (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp resembles NiRefObject::IncRefCount (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// _ptr: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,11 +29,13 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Takes a reference.
     void IncRefCount()
     {
         // the engine counts references atomically
         _InterlockedIncrement(&refCountWord);
     }
+    // Drops a reference; dropping the last one deletes the object.
     void DecRefCount()
     {
         // the engine releases references atomically; the last one deletes the object
@@ -133,6 +143,7 @@ public:
         _mm_mfence();  // order taking the lock before the protected reads
     }
 
+    // Gives the lock back.
     ~TextureLockGuard()
     {
         // guess: the original guard could also be made without a lock word; here there always is one

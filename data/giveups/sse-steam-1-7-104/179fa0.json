@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x179fa0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "Tested member equality and the full handle representation in the array insertion specialization from #4241."
+      ],
+      "still_differs": "Comparing only the initialized field changes equality. Comparing the entire slot still relies on unspecified padding.",
+      "suspected_cause": "The handle comparison width may reflect a different type or lifetime.",
+      "best_similarity": 96.48,
+      "similarity_basis": "219 of 227 aligned bytes in repairs only",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

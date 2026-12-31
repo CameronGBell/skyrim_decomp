@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5b3080",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the function on the merged interface value types, with and without the second test and the read"
+      ],
+      "still_differs": "one test and one member read",
+      "suspected_cause": "helpers of the original whose use was not found",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

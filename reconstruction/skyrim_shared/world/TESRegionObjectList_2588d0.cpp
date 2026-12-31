@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::Remove and BSSimpleList::IsInList, from pull request 4119, commit a9ff0c2244, skyrim_shared/extradata/ExtraWaterLightRefs_183f20.h (same contributor, MIT), through skyrim_shared/world/TESRegionObjectList_2588d0.h
 // 0x2588d0 TESRegionObjectList::Function2588d0
+// CI hash: 0x2588d0 ?Function2588d0@TESRegionObjectList@@QEAA_NPEAVTESRegionObject@@@Z
 #include "TESRegionObjectList_2588d0.h"
 
 // Takes an object out of the list and deletes it when the list owns its objects.

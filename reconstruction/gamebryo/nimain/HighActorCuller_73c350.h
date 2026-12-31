@@ -6,9 +6,10 @@
 // HighActorCuller, BSMultiBoundNode, BSNiNode, BSMultiBound, BSMultiBoundShape, BSMultiBoundSphere, NiCamera: EXE_RTTI
 // MobIterOperator, NiCullingProcess, NiCullingProcess::SetFrustum, BSFadeNodeCuller: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustum, ::fLeft, ::fRight, ::fTop, ::fBottom, ::fNear, ::fFar, ::bOrtho, NiCamera::worldToCam, ::viewFrustum: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/NiCamera_eef050.h
-// NiCullingProcess::camera, BSMultiBound::data, BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCullingProcess::camera, BSMultiBound::data, BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime, NiCamera::minNearPlaneDist, ::maxFarNearRatio, ::port: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighActorCuller::culler, ::multiBoundNode, ::multiBound, ::multiBoundSphere: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/HighActorCuller_73c1e0.h
 // HighActorCuller::Initialize, a_camera, BSMultiBound::size, BSMultiBoundSphere::center, ::radius, BSMultiBoundSphere::operator new, BSMultiBound::operator new, a_size, a_frustum, NiCullingProcess::unk00, ::unk20, BSMultiBoundShape::unk10, MobIterOperator::unk08, kActorCullerContext, context: GUESS(low)
+// NiRect, ::left, ::right, ::top, ::bottom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; gamebryo/nimain/NiCamera_935fb0.h, which has this template, declares NiCamera as well
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -30,11 +31,25 @@ struct NiFrustum
 };
 static_assert(sizeof(NiFrustum) == 0x1C, "NiFrustum size");
 
+// Four edges of a rectangle.
+template <class T>
+struct NiRect
+{
+    T left;    // 00
+    T right;   // 04
+    T top;     // 08
+    T bottom;  // 0C
+};
+static_assert(sizeof(NiRect<float>) == 0x10, "NiRect size");
+
 class NiCamera : public NiAVObject
 {
 public:
     float     worldToCam[4][4];  // 110
     NiFrustum viewFrustum;       // 150
+    float     minNearPlaneDist;  // 16C
+    float     maxFarNearRatio;   // 170
+    NiRect<float> port;          // 174
 };
 static_assert(offsetof(NiCamera, viewFrustum) == 0x150, "NiCamera::viewFrustum offset");
 

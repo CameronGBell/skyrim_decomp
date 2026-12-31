@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16047d0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "one draft on the merged types of 0x1604760"
+      ],
+      "still_differs": "the draft sets the first argument register, the target never does; about 5% of the instructions",
+      "suspected_cause": "the callee does not use its first argument, which only whole program optimization knows",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "other widths of the arguments",
+        "other event tags",
+        "other first values of the flags"
+      ],
+      "still_differs": "the fixed event argument is prepared here, not in the original",
+      "suspected_cause": "the event helper was specialized for this event",
+      "best_similarity": 87.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

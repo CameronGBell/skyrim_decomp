@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3be482e2b8e1531128ecc35de8196bd289d97d34f6da064bfbb539cbca6b2f16",
+        "object_sha256": "0d86e7f44120e132764ed3bb5bcecc8c5cd494a4eaea1598d0806268085d93ac",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
           "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.h",
           "reconstruction/skyrim/interface/MenuTopicManager_5f0730.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLock.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
@@ -40,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ba528e983b5aab0192eeceed98464514c94a28f6",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "38c4e393b8f65e82352c413b079f7192b5d21966",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51862121206,
+    "run_id": 52876103914,
     "rva": "0x5f06c0",
     "schema": 2,
-    "source_sha256": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3",
+    "source_sha256": "f32c365f9f8057b913665b4cd5e26fb463f862b5265a65d253f9d915a43ac4f4",
     "status": "pass",
     "symbols": [
       "?GetSpeaker@MenuTopicManager_5f06c0@@QEBAPEAVTESObjectREFR@@XZ"
@@ -96,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "6111d5fe9c0a495bb837d50946e17cb81f475ec303f569dd28742a4d1b0e48e8",
           "code_sections": 2,
-          "object_sha256": "3be482e2b8e1531128ecc35de8196bd289d97d34f6da064bfbb539cbca6b2f16"
+          "object_sha256": "0d86e7f44120e132764ed3bb5bcecc8c5cd494a4eaea1598d0806268085d93ac"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
-          "source_revision": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3"
+          "source_revision": "f32c365f9f8057b913665b4cd5e26fb463f862b5265a65d253f9d915a43ac4f4"
         },
         "symbol_map_sha256": "caccfb3bf3d18b0c3b972fbcb0b6834b42799b04bf45f7307e469e6e4c81b503",
         "target": {
@@ -203,12 +206,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
-    "digest": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3",
+    "digest": "f32c365f9f8057b913665b4cd5e26fb463f862b5265a65d253f9d915a43ac4f4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
       "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.h",
       "reconstruction/skyrim/interface/MenuTopicManager_5f0730.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLock.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]

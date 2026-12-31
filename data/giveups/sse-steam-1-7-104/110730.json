@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x110730",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Standard map subscript, shared lower bound with comparison operator, compare method and explicit prefix comparison."
+      ],
+      "still_differs": "The standard map inlined lookup. Explicit split leaves extra arguments on the construction and insertion paths.",
+      "suspected_cause": "Whole-program optimization of the standard library helpers.",
+      "best_similarity": 21.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

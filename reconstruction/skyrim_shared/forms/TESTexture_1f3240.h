@@ -2,30 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BaseFormComponent: STANDIN EXE_RTTI
-// TESForm, BSFixedString, data, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
+// textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() = default;
-};
-static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
-
-class TESForm
-{
-public:
-    virtual ~TESForm() = default;
-};
-
-struct BSFixedString
-{
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
+#include "../forms/TESForm.h"
 
 extern const char kEmptyString[];
 const char* Function1df5b0(TESForm* a_form, void* a_arg2);

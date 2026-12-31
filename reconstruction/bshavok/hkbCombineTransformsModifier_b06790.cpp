@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb06790 hkbCombineTransformsModifier::hkbCombineTransformsModifier
 // CI hash: 0xb06790 ??0hkbCombineTransformsModifier@@QEAA@AEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbCombineTransformsModifier_b06790.h"
 
 // Copies another object.

@@ -6,7 +6,9 @@
 // HitData::criticalEffect, HitData::attackDataSpell, HitData::VATSCommand, HitData::totalDamage, HitData::physicalDamage, HitData::targetedLimbDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::percentBlocked, HitData::resistedPhysicalDamage, HitData::resistedTypedDamage, HitData::stagger, HitData::sneakAttackBonus: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::bonusHealthDamageMult, HitData::pushBack, HitData::reflectedDamage, HitData::criticalDamageMult, HitData::flags, HitData::equipIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HitData::skill, HitData::damageLimb, ActorValue, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSPointerHandle, BSPointerHandle::_handle, NiPointer, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// HitData::skill, HitData::damageLimb, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, BGSAttackData, MagicItem, SpellItem, TESObjectREFR, TESObjectWEAP: EXE_RTTI
 // VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData, lastHitData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,6 +18,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class MemoryManager
 {
@@ -48,35 +52,6 @@ class VATSCommand;
 
 enum class ActorValue : std::uint32_t
 {
-};
-
-class NiPoint3
-{
-public:
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
-
-// A 32 bit handle naming a reference of the given type.
-template <class T>
-class BSPointerHandle
-{
-public:
-    // 00
-    std::uint32_t _handle;
-};
-
-// A counted pointer; the count is held by the object.
-template <class T>
-class NiPointer
-{
-public:
-    // 00
-    T* _ptr;
 };
 
 class HitData

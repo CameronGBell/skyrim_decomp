@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe09640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "point structures against separate floats; a scoped closest point fixed the stack layout",
+        "all orders of the four loop variables",
+        "accessors, references and early exits in the search loop",
+        "about 2000 mixed rewrites of the body by script"
+      ],
+      "still_differs": "same length; the character, the character index and the loop counter of the search loop sit in each other's registers",
+      "suspected_cause": "a value in the loop has one use more or less than in the original",
+      "best_similarity": 93.9,
+      "similarity_basis": "matching instructions of a local listing alignment, registers included",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/e09640.cpp"
+      }
+    }
+  ]
+}

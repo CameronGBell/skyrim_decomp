@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14ac550",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one rough draft on stand-in types"
+      ],
+      "still_differs": "nearly everything; about 79% of the instructions",
+      "suspected_cause": "the types are not known",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

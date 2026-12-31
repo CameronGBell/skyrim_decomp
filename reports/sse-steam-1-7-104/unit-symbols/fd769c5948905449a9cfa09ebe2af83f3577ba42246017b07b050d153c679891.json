@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateLow@Controller_5609e0@@QEAAXXZ": {
+      "rva": 5638624,
+      "size": 511
+    },
+    "?CanUpdate@Controller_5609e0@@QEAA_NXZ": {
+      "rva": 5637856,
+      "size": null
+    },
+    "?Init@Controller_5609e0@@QEAAXXZ": {
+      "rva": 5640432,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_5609e0@@@@SA_NAEBV?$BSPointerHandle@UActor_5609e0@@@@AEAV?$NiPointer@UActor_5609e0@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?g_curTime_5609e0@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?g_zoneCheckEnabled_5609e0@@3_NA": {
+      "rva": 34315648,
+      "size": null
+    },
+    "?GetEncounterZone@Actor_5609e0@@QEBAPEAXXZ": {
+      "rva": 3148576,
+      "size": null
+    },
+    "?AreZonesCompatible_5609e0@@YA_NPEBX0@Z": {
+      "rva": 8825952,
+      "size": null
+    },
+    "?StopCombat@Controller_5609e0@@QEAAX_N@Z": {
+      "rva": 5641376,
+      "size": null
+    },
+    "?UpdateLow@State_5609e0@@QEAAXXZ": {
+      "rva": 8740976,
+      "size": null
+    },
+    "?UpdateCombat@Controller_5609e0@@QEAAXXZ": {
+      "rva": 5651904,
+      "size": null
+    },
+    "?Update@Behavior_5609e0@@QEAAXXZ": {
+      "rva": 8838032,
+      "size": null
+    },
+    "?IsPathing@Actor_5609e0@@QEBA_NXZ": {
+      "rva": 6973824,
+      "size": null
+    },
+    "?ClearUpdateFlag@ExtraList_5609e0@@QEAAXXZ": {
+      "rva": 1481360,
+      "size": null
+    },
+    "??1ActorLock_5609e0@@QEAA@XZ": {
+      "rva": 5631056,
+      "size": null
+    },
+    "??1?$NiPointer@UActor_5609e0@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLow@Controller_5609e0@@QEAAXXZ",
+        "rva": "0x5609e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanUpdate@Controller_5609e0@@QEAA_NXZ",
+        "rva": "0x5606e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@Controller_5609e0@@QEAAXXZ",
+        "rva": "0x5610f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_5609e0@@@@SA_NAEBV?$BSPointerHandle@UActor_5609e0@@@@AEAV?$NiPointer@UActor_5609e0@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_curTime_5609e0@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zoneCheckEnabled_5609e0@@3_NA",
+        "rva": "0x20b9d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEncounterZone@Actor_5609e0@@QEBAPEAXXZ",
+        "rva": "0x300b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AreZonesCompatible_5609e0@@YA_NPEBX0@Z",
+        "rva": "0x86ac60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StopCombat@Controller_5609e0@@QEAAX_N@Z",
+        "rva": "0x5614a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLow@State_5609e0@@QEAAXXZ",
+        "rva": "0x856070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCombat@Controller_5609e0@@QEAAXXZ",
+        "rva": "0x563dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@Behavior_5609e0@@QEAAXXZ",
+        "rva": "0x86db90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPathing@Actor_5609e0@@QEBA_NXZ",
+        "rva": "0x6a6980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearUpdateFlag@ExtraList_5609e0@@QEAAXXZ",
+        "rva": "0x169a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ActorLock_5609e0@@QEAA@XZ",
+        "rva": "0x55ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@UActor_5609e0@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

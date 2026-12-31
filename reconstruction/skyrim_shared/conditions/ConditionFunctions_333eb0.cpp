@@ -7,9 +7,10 @@
 // ConditionFunctions: GUESS(low); the static source container and original signature are unverified.
 // ConditionFunctions::GetIsVoiceType: OBSERVED; conditionFunction pointer (+0x40) paired with functionName (+0x00) in the image's 0x50-byte SCRIPT_FUNCTION table (confirmed across >20 entries).
 // 0x333eb0 Condition::GetIsVoiceType
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #include "ConditionFunctions_333eb0.h"
 #include "../forms/TESBoundObject_333eb0.h"
-struct BSHandleRefObject { void* vtable; unsigned int refCount, padding; };
+#include "../refs/BSHandleRefObject.h"
 struct BSAnimationEventSink { void* vtable; };
 struct AnimationGraphManagerHolder { void* vtable; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSAnimationEventSink, public AnimationGraphManagerHolder {

@@ -2,14 +2,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// CI hash: 0xde3290 ?Functionde3290@@YAXPEAUDerivedde3290@@@Z
 // 0xde3290 Functionde3290
 // Adapted bodies: none
 #include "FreeFunction_de3290.h"
 
-// Restores both vtable pointers on a_obj and continues in Functionddd750.
-void Functionde3290(Objde3290* a_obj)
+// Tear down the two-interface object through its primary base.
+void Functionde3290(Derivedde3290* a_object)
 {
-    a_obj->vtable00 = g_vtable0_de3290;
-    a_obj->vtable20 = g_vtable1_de3290;
-    Functionddd750(a_obj);
+    a_object->~Derivedde3290();
 }

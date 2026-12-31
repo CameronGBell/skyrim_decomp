@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9ed5d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms"
+      ],
+      "still_differs": "register swaps only",
+      "suspected_cause": "another order of the locals",
+      "best_similarity": 69.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared table member destruction and explicit entry unlinking against direct shared cleanup."
+      ],
+      "still_differs": "Compiled output differs in exception cleanup metadata and member access order.",
+      "suspected_cause": "The shared cleanup reads the pair before unlinking, and the original table may own a different scope.",
+      "best_similarity": 99.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

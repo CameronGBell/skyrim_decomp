@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x160bdc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms on the layout of the merged text element; the string must live to the end"
+      ],
+      "still_differs": "the string is built earlier in mine; order of branches; about 22% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

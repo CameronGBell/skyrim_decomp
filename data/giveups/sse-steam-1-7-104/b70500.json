@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb70500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the blends towards the two global values, on the types of the merged 0xb704c0"
+      ],
+      "still_differs": "the last of the four blends; about 20% of the instructions",
+      "suspected_cause": "instruction order",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the four blends"
+      ],
+      "still_differs": "one result is stored earlier in the draft",
+      "suspected_cause": "the vector class of the original",
+      "best_similarity": 75.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

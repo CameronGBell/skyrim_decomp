@@ -8,7 +8,7 @@
 
 #include "ActorProcess.h"
 
-// Sets a timer from the rate of the equipped automatic weapon, or clears it when the flag is false or there is no such weapon.
+// Guess: sets or clears a timer for the equipped automatic weapon.
 void Function734340(ActorProcess::ProcessData* a_data, bool a_value);  // callee at 0x734340, declared only
 
 class ActorProcess_724430 : public ActorProcess

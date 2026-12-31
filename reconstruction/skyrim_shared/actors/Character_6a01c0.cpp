@@ -9,23 +9,23 @@
 void Character::Function6a01c0(bool a_set, bool a_flag)
 {
 	if (this != gPlayerCharacter) {
-		bool wasSet = (unkE8 >> 26) & 1;
+		bool wasSet = (boolBits >> 26) & 1;
 		if (a_set) {
 			if (!wasSet) {
-				gPlayerCharacter->Function757eb0();
+				gPlayerCharacter->IncreaseTeammatesCount();
 			}
 		} else if (wasSet) {
 			gPlayerCharacter->Function757ed0();
 		}
 		if (a_set) {
-			unkE8 |= 1 << 26;
+			boolBits |= 1 << 26;
 		} else {
-			unkE8 &= ~(1 << 26);
+			boolBits &= ~(1 << 26);
 		}
 		if (a_flag) {
-			unk204 |= 0x80;
+			boolFlags |= 0x80;
 		} else {
-			unk204 &= ~0x80;
+			boolFlags &= ~0x80;
 		}
 	}
 }

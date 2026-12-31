@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xde83d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one clear function of a hash table template for all six, with a loop over the entries by index"
+      ],
+      "still_differs": "The choice of registers differs where the entries of the table are read. (Compared in the same run as 0xd5aa30, whose record has the measured value.)",
+      "suspected_cause": "The original reaches the entry through an inline function of the table.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared an explicit remaining count and an inclusive upper bound with an indexed entry reset helper."
+      ],
+      "still_differs": "The inclusive bound fixes the extra empty-table guard but three memory accesses swap their base and index registers.",
+      "suspected_cause": "Using the entry reset helper reproduces the same addressing difference as the shared table template on related units.",
+      "best_similarity": 68.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

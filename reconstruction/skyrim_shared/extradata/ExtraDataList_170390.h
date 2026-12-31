@@ -1,20 +1,23 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; an FO4 PDB name via the shared AutoMemContext header).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; an FO4 PDB name via the shared AutoMemContext header; sibling source).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList, ExtraEditorID, BSExtraData: EXE_RTTI
-// BSFixedString, ExtraEditorID::editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraEditorID::editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetByType, ExtraDataList::Add, ExtraDataType, ExtraDataType::kEditorID, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::Function170390, ExtraDataList::Remove17fa30, a_destroy, a_editorID, a_text, a_other, BSFixedString::data, list, writerOwner, readerCount, held, a_state, a_size, a_alignment, a_alignedBlock, a_owner, a_type, a_extra: GUESS(low)
+// ExtraDataList::Function170390, ExtraDataList::Remove17fa30, a_destroy, a_editorID, list, writerOwner, readerCount, held, a_state, a_size, a_alignment, a_alignedBlock, a_owner, a_type, a_extra: GUESS(low)
 // g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 holds the same helper as BSWriteLockGuard::BSWriteLockGuard (found by the origin check; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSFixedString.h"
 
 enum class ExtraDataType
 {
@@ -50,15 +53,6 @@ public:
 };
 static_assert(sizeof(BSExtraData) == 0x10, "the list link follows the table pointer");
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);              // callee at 0xeb0f90
-    ~BSFixedString();                                        // callee at 0xeb1100
-    BSFixedString& operator=(const BSFixedString& a_other);  // callee at 0xeb1250
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "one pointer into the string pool");
 
 class ExtraEditorID : public BSExtraData

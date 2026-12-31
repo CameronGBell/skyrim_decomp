@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
+// Source exposure: mixed (the pinned image listing; run-time type information; the public Fallout 4 sibling decompilation; CrashLogger names; community headers; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73
@@ -8,6 +8,7 @@
 // BSPathingCell, IsValid, GetNavMeshInfoFixID, GetNavMeshInfo, BSPathing, FindNavMeshInfoForCell, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSNavmeshInfoMap: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathing::EdgeFoundVisitor: EXE_RTTI
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot08, Slot09, refCount: GUESS(low) STANDIN
 // IsCompatible: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -76,6 +77,8 @@ public:
 class BSPathing
 {
 public:
+    struct EdgeFoundVisitor;  // defined in BSNavmesh_11c4560.h
+
     virtual ~BSPathing();                                                                           // 00
     virtual const BSTArray<BSNavmeshInfo*>* FindNavMeshInfoForCell(const BSPathingCell* a_place);  // 01
 };

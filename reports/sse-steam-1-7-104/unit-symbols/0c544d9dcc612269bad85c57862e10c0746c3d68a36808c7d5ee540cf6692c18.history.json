@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c544d9dcc612269bad85c57862e10c0746c3d68a36808c7d5ee540cf6692c18.json",
+  "versions": [
+    {
+      "sha256": "0c544d9dcc612269bad85c57862e10c0746c3d68a36808c7d5ee540cf6692c18",
+      "base": null,
+      "added": [
+        "?Function754980@PlayerCharacter@@QEAAXXZ",
+        "?g_defaultSoundID20cc2f0@@3IA",
+        "?g_defaultAssumeSuccess20cc2f4@@3_NA",
+        "?g_defaultSoundState20cc2f8@@3IA",
+        "?IsValid@BSSoundHandle@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

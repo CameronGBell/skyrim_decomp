@@ -3,17 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::get, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
-// BGSProcedureUseMagicExecState, IProcedureTreeExecState, BSTEventSink: EXE_RTTI; the spell cast sink is the base at 0x8
+// BGSProcedureUseMagicExecState, IProcedureTreeExecState: EXE_RTTI; the spell cast sink is the base at 0x8
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BGSProcedureUseMagicExecState::ProcessEvent: CRASHLOGGER_PDB(59818@2026.10.24); the sink's slot 1
-// BSTEventSink::ProcessEvent, a_eventSource, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, TESSpellCastEvent, TESSpellCastEvent::object, TESSpellCastEvent::spell, TESForm, TESForm::formID, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSTEventSink::ProcessEvent, a_eventSource, BSTEventSource, TESSpellCastEvent, TESSpellCastEvent::object, TESSpellCastEvent::spell, TESForm, TESForm::formID, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BGSProcedureUseMagicExecState::unk10, BGSProcedureUseMagicExecState::state, BGSProcedureUseMagicExecState::unk18, BGSProcedureUseMagicExecState::spell, BGSProcedureUseMagicExecState::unk40, BGSProcedureUseMagicExecState::casterHandle, BGSProcedureUseMagicExecState::unk48, BGSProcedureUseMagicExecState::pendingCasts, BGSProcedureUseMagicExecState::unk52, kStateWaitingForCast, kStateCast, TESForm::unk08, TESForm::unk18: GUESS(low)
 // HandleManager17ebe0, HandleManager17ebe0::value_type, HandleManager17ebe0::GetSmartPointer, RefrPointer17ebe0: GUESS(low); the image looks the handle up through 0x17ebe0, not the 0x17ed00 lookup of the shared header's manager; the same stand-in as the unit skyrim_shared/pathfinding/Pathing_4d7130.h
+// BSEventNotifyControl::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
+#include "../../bscore/BSTEventSink.h"
 
 class TESForm
 {
@@ -40,21 +44,8 @@ public:
 };
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0>;
 
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
-
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                       // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 struct TESSpellCastEvent
 {

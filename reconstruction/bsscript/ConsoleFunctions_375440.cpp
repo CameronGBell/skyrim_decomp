@@ -27,7 +27,7 @@ bool ConsoleFunctions::SetDisplayPlayerID(const SCRIPT_PARAMETER* a_paramInfo, S
     if (id) {
         BSFixedString idString;
         g_saveLoadManager3223e60->Function624b10(id, &idString);
-        g_31dfb70->Function90f1b0(g_format1843e28, id, idString._data);
+        g_31dfb70->Function90f1b0(g_format1843e28, id, idString.value);
     } else {
         g_31dfb70->Function90f1b0(g_format1843e60);
     }

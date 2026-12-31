@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1601ca0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft, mostly on stand-in classes, with a plain virtual call"
+      ],
+      "still_differs": "the target compares the table or the slot with a known one before the virtual call and has the known body inline; about 79% of the instructions",
+      "suspected_cause": "a call resolved with profile data",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

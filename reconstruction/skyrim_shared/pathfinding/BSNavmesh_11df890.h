@@ -1,16 +1,17 @@
 // 0x11df890 BSNavmesh::GetTriangleVertices
 // Code origin: original; minimal stand-in declarations informed by the labelled name and layout sources.
-// Source exposure: mixed
+// Source exposure: mixed (FNV Xbox 360 PDBs, community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, NiPoint3, vertices, triangles, location, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, vertices, triangles, location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetTriangleVertices: SYMBOLS(fnv-x360-pdb)
 // VertexArray, TriangleArray: STANDIN GUESS(low); minimal array prefixes.
-// unk00, unk08, unk18, unk20, unk30, unk38: GUESS(low); unaccessed storage.
+// unk00, unk08: GUESS(low); unaccessed storage.
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3 { float x, y, z; };
 struct BSNavmeshVertex { NiPoint3 location; };
 struct BSNavmeshTriangle
 {

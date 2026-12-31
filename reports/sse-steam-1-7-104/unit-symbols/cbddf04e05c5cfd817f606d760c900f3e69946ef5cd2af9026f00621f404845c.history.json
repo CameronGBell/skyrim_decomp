@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cbddf04e05c5cfd817f606d760c900f3e69946ef5cd2af9026f00621f404845c.json",
+  "versions": [
+    {
+      "sha256": "cbddf04e05c5cfd817f606d760c900f3e69946ef5cd2af9026f00621f404845c",
+      "base": null,
+      "added": [
+        "?LoadGame@BGSAIWorldLocationRefRadius_448850@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadFormID_637ab0@BGSLoadGameBuffer@@QEAAXPEAI@Z",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_emptyHandle219e55c@@3IA",
+        "?CreateRefHandle17e640@@YAXAEAUObjectRefHandle@@PEAVTESObjectREFR@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?LookupFormById@TESForm@@SAPEAV1@I@Z"
+      ]
+    }
+  ]
+}

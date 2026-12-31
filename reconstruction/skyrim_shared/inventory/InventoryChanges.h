@@ -1,12 +1,19 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names; through the included array header: sibling game-code names and bodies, 2013 map names, type information of the image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // InventoryChanges, IItemChangeVisitor, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryUtils, ItemFilter, TESForm, FormType, TESBoundObject, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included ItemFilter.h, forms/TESForm.h, forms/TESContainer.h and bscore/BSTArray_ce0a20.h
+// ExtraDataList, ExtraDataList::IsWorn: declared and labelled in forms/ExtraDataList_1e1fd0.h
 #pragma once
 
 #include <cstdint>
+
+#include "../../bscore/BSTArray_ce0a20.h"
+#include "../forms/TESContainer.h"
+#include "../forms/TESForm.h"
+#include "ItemFilter.h"
 
 // BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 template <class T>
@@ -15,40 +22,11 @@ struct BSSimpleList {
     BSSimpleList*  next;  // 0x08
 };
 
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-template <class T>
-struct BSTArray {
-    void*         allocator;  // 0x00
-    T*            data;       // 0x08
-    std::uint32_t capacity;   // 0x10
-    std::uint32_t pad14;
-    std::uint32_t size;       // 0x18
-};
-
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class TESForm {
-public:
-    std::uint8_t pad00[0x1a];
-    std::uint8_t formType;  // 0x1A
-};
-
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class TESBoundObject : public TESForm {
-};
-
 // BGSOutfit: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSOutfit::outfitItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class BGSOutfit : public TESForm {
 public:
-    std::uint8_t        pad1b[0x20 - 0x1b];
-    BSTArray<TESForm*>  outfitItems;  // 0x20
-};
-
-// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 11696, the callee at RVA 0x164630 takes two flags and decides
-// whether the list marks the item as worn.
-class ExtraDataList {
-public:
-    bool IsWorn(bool a_eitherHand, bool a_noLeft);
+    BSTArray<TESForm*, BSTArrayHeapAllocator> outfitItems;  // 0x20
 };
 
 // BGSBipedObjectForm, BIPED_MODEL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slot mask.
@@ -67,6 +45,7 @@ struct BGSBipedObjectForm {
 BGSBipedObjectForm* GetBipedObjectForm(TESForm* a_form);
 
 // TESObjectWEAP, TESObjectWEAP::Data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectWEAP::unk20: GUESS(low); the bytes before the weapon data
 // TESObjectWEAP::weaponData, Data::animationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares a WEAPON_TYPE byte, read here as a signed index below 10 into gWeaponSlotMasks, -1 for none
 class TESObjectWEAP : public TESBoundObject {
 public:
@@ -75,8 +54,8 @@ public:
         std::int8_t  animationType;  // 0x35
     };
 
-    std::uint8_t pad1b[0x168 - 0x1b];
-    Data         weaponData;  // 0x168
+    std::uint8_t unk20[0x148];  // 0x20
+    Data         weaponData;    // 0x168
 };
 
 // gWeaponSlotMasks: GUESS(low); a table of ten 32-bit masks at RVA 0x207b1b0.
@@ -93,16 +72,6 @@ public:
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class TESObjectREFR;
 
-// InventoryUtils InventoryUtils::ItemFilter: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class name is in the image's RTTI and in NG's RTTI and VTABLE offset lists (RTTI_InventoryUtils__ItemFilter, VTABLE_InventoryUtils__ItemFilter); NG declares no class
-// InventoryUtils::ItemFilter::~ItemFilter: GUESS(low); the function at RVA 0x22b710 only stores the vftable pointer and returns, as an out-of-line base-class destructor does
-// InventoryUtils::ItemFilter::Unk_01: GUESS; placeholder for the unknown second virtual slot
-namespace InventoryUtils {
-class ItemFilter {
-public:
-    virtual ~ItemFilter();
-    virtual void Unk_01() = 0;
-};
-}
 
 class InventoryChanges {
 public:
@@ -119,6 +88,19 @@ public:
     void InitOutfitItems(BGSOutfit* a_outfit, std::uint16_t a_npcLevel);
     bool Function234340();
 
+    // HasQuestItem: GUESS(medium); the callee at RVA 0x234c20 answers for the whole inventory.
+    bool HasQuestItem();
+
+    // Function239600, a_item, a_filter: GUESS(low); the callee at RVA 0x239600 counts an object in the inventory, keeping the entries the filter accepts.
+    std::int32_t Function239600(TESBoundObject* a_item, InventoryUtils::ItemFilter* a_filter);
+
+    // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); the callee at RVA 0x2395c0, the count of an object in the inventory
+    // a_object: GUESS(low); its parameter
+    // The CrashLogger prototype and the unit inventory/InventoryChanges_2395c0.h (which defines it on its own copy of
+    // the class) give a 16-bit result; it is declared 32-bit here because its caller 0x6efd80
+    // stores a 32-bit count. Which width is right is open.
+    std::int32_t GetItemCount(TESBoundObject* a_object);
+
     BSSimpleList<InventoryEntryData*>* entryList;  // 0x00
     TESObjectREFR*                     owner;      // 0x08
 };
@@ -131,4 +113,4 @@ struct OutfitItemCapture {
     InventoryChanges*  self;    // 0x08
     std::uint16_t      level;   // 0x10
 };
-void ForEachOutfitItemGuess(BSTArray<TESForm*>* a_items, OutfitItemCapture& a_capture);
+void ForEachOutfitItemGuess(BSTArray<TESForm*, BSTArrayHeapAllocator>* a_items, OutfitItemCapture& a_capture);

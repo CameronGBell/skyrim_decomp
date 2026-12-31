@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b6b9efc7baed0ecdf1a37c3fc58680f104a01ca70e10a71dc3b7d2f92ba1e7c7.json",
+  "versions": [
+    {
+      "sha256": "b6b9efc7baed0ecdf1a37c3fc58680f104a01ca70e10a71dc3b7d2f92ba1e7c7",
+      "base": null,
+      "added": [
+        "__imp_CloseHandle",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1ProcessLists@@QEAA@XZ",
+        "?g_array3245540@@3V?$BSTArray@UEntry3245540@@@@A",
+        "??1Crime@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_G?$BSSimpleList@PEAVCrime@@@@QEAAPEAXI@Z",
+        "??1?$BSSimpleList@I@@QEAA@XZ",
+        "?g_array3245568@@3V?$BSTArray@VObj78b870@@@@A",
+        "??1Obj78b870@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1?$BSTArray@U?$CountedPointer77a3d0@VSyncQueueObj@@@@@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSSimpleList@PEAVMuzzleFlash@@@@QEAA@XZ",
+        "??1?$BSTArray@U?$CountedPointer77a3d0@VBSTempEffect@@@@@@QEAA@XZ",
+        "?singleton@?$BSTSingletonSDM@VProcessLists@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVProcessLists@@EA"
+      ]
+    }
+  ]
+}

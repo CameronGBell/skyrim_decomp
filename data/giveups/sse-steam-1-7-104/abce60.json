@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xabce60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared range references with indexed access and a shared range cursor for all spans."
+      ],
+      "still_differs": "Compiled output differs in the lifetime of the range count and bounds.",
+      "suspected_cause": "The available compiler hoists range limits before span traversal.",
+      "best_similarity": 40.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

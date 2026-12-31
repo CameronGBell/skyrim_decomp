@@ -1,12 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// MovementAgentPathFollowerStandard, MovementAgent, BSIntrusiveRefCounted, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IPipelineStageInterface, IMovementInterface: EXE_RTTI
-// MovementAgentPathFollowerStandard::Function11d16a0, MovementAgentPathFollowerStandard::Function11d1bb0, MovementAgentPathFollowerStandard::controller, IMovementQueryPathFollowing::Query08, MovementInterfaceKey, g_movementInterfaceKey3350908, MovementOwner, MovementOwner::QueryInterface, PathInterface3350908, PathInterface3350908::Slot01, PathTarget, PathTarget::Flag12442c0, references, owner, key, Unk01, Unk02, Slot01 to Slot07, unk0C, unk30, unk110: GUESS(low)
+// MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IPipelineStageInterface, IMovementInterface: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// MovementAgentPathFollowerStandard::Function11d16a0, MovementAgentPathFollowerStandard::Function11d1bb0, MovementAgentPathFollowerStandard::controller, IMovementQueryPathFollowing::Query08, MovementInterfaceKey, g_movementInterfaceKey3350908, MovementOwner, MovementOwner::QueryInterface, PathInterface3350908, PathInterface3350908::Slot01, PathTarget, PathTarget::Flag12442c0, owner, key, Unk01, Unk02, Slot01 to Slot07, unk0C, unk30, unk110: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 // Identifies one of the interfaces a movement owner hands out.
 struct MovementInterfaceKey;
@@ -33,12 +35,6 @@ public:
     virtual void Unk02();      // 02
     // Returns the owner's implementation of the interface the key names, or null.
     virtual void* QueryInterface(MovementInterfaceKey* key);  // 03
-};
-
-struct BSIntrusiveRefCounted
-{
-    // 00
-    std::uint32_t references;
 };
 
 class MovementAgent : public BSIntrusiveRefCounted

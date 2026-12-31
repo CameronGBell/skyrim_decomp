@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionb704c0, Functionb708d0, Functionb70910: GUESS(low); their caller selects them by the type of the atom, which hkpConstraintAtom.h names soft contact (0xb704c0) and moving surface (the other two)
-// VelocityPairb704c0: STANDIN GUESS(low); two vectors, taken for the linear and the angular velocity of a body
+// VelocityPairb704c0, linear, angular: declared and labelled in VelocityPairb704c0.h
 // QueryInputb704c0: STANDIN GUESS(low); only the vector that the code reads is known
 // MovingSurfaceAtomb704c0: STANDIN GUESS(low); the atom of type kModifier_MovingSurface, which the community headers do not declare
-// linear, angular, normal, velocity, unk00, unk02, a_atom, a_input, a_velocityA, a_velocityB, g_velocity3265250, g_velocity3265270: GUESS(low)
+// normal, velocity, unk00, unk02, a_atom, a_input, a_velocityA, a_velocityB, g_velocity3265250, g_velocity3265270: GUESS(low)
 // hkpConstraintAtom: from bshavok/hkpConstraintAtom.h, labelled there
 #pragma once
 
@@ -14,14 +14,7 @@
 #include <intrin.h>
 
 #include "hkpConstraintAtom.h"
-
-// guess: the linear and the angular velocity of a body.
-struct VelocityPairb704c0
-{
-    __m128 linear;   // 00
-    __m128 angular;  // 10
-};
-static_assert(sizeof(VelocityPairb704c0) == 0x20, "VelocityPairb704c0 size");
+#include "VelocityPairb704c0.h"
 
 // guess: the contact that the solver is set up for.
 struct QueryInputb704c0

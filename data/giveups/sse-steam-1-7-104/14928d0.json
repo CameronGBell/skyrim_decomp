@@ -17,6 +17,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "several source forms in a local checker"
+      ],
+      "still_differs": "about a quarter of the instructions",
+      "suspected_cause": "unknown; the cause was not narrowed down",
+      "best_similarity": 76.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bool, byte and int results, six recipes"
+      ],
+      "still_differs": "the result stays in a byte register in the original and is folded in the draft; 359 of 360 bytes long, 17 instructions",
+      "suspected_cause": "the type of the result",
+      "best_similarity": 52.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

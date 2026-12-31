@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60257b1cd47c190d34ebd45365fe9817cc25c816d4cac87583738edcc9e4d47f.json",
+  "versions": [
+    {
+      "sha256": "60257b1cd47c190d34ebd45365fe9817cc25c816d4cac87583738edcc9e4d47f",
+      "base": null,
+      "added": [
+        "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z",
+        "?GetEnchantment@TESForm@@QEAAPEAVEnchantmentItem@@PEAVExtraDataList@@@Z",
+        "?GetCurrentlyEquippedWeapon@AIProcess@@QEAAPEAVInventoryEntryData@@_N@Z"
+      ]
+    }
+  ]
+}

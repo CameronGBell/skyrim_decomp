@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/038f3ee64e338c1272e5d2e6ba8f60370c0094d345e689ccf9042e6e9b01b7fe.json",
+  "versions": [
+    {
+      "sha256": "038f3ee64e338c1272e5d2e6ba8f60370c0094d345e689ccf9042e6e9b01b7fe",
+      "base": null,
+      "added": [
+        "?EvaluateSpellConditionsFunction@Script@@SA_NPEAX0PEAVTESObjectREFR@@@Z",
+        "?EvaluateMagicTargetConditions@@YAXPEAVMagicTarget@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc235f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six forms: cursor hoisted or read again, the product as a helper in two orders, early read of the time step"
+      ],
+      "still_differs": "the order of shuffles and loads in two cross products; about 39% of the instructions",
+      "suspected_cause": "operand order of the cross products",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112f430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried both FP modes, snapshotting the point counts, a byte or bool flag and a wrapper with Boolean assignment."
+      ],
+      "still_differs": "Caching counts and using a byte flag leaves one address and two clears different. The wrapper fixes the clears but moves the saved plane count.",
+      "suspected_cause": "A wrapper may be used for the returned flag with the plane count cached inside an inlined test.",
+      "best_similarity": 97.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

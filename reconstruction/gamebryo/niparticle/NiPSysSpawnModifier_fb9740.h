@@ -3,23 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xfb9740 NiPSysSpawnModifier::NiPSysSpawnModifier
-// NiRefObject, NiObject, BSFixedString, ORDER, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, BSFixedString, ORDER, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // NiPSysSpawnModifier: EXE_RTTI
 // NiPSysSpawnModifier: GUESS(low); storage names follow the pinned accesses; members at their offsets
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    std::uint32_t _refCount;
-    std::uint32_t unk0C;
-};
+#include "../../declarations/NiRefObject.h"
 
 class NiObject : public NiRefObject
 {

@@ -5,18 +5,16 @@
 // Adapted bodies: none
 #include "INISettingCollection_36d8e0.h"
 
+// Finds a setting by its name without regard to case; null when there is none.
 Setting* INISettingCollection::FindSettingByName(const char* a_name)
 {
     Setting* result = nullptr;
     if (a_name) {
-        SettingNode* node = &settings;
-        if (node) {
-            for (; node && (node->next || node->item); node = node->next) {
-                Setting* const setting = node->item;
-                if (_stricmp(setting->name, a_name) == 0) {
-                    result = setting;
-                    break;
-                }
+        for (SettingNode* node = &settings; node && (node->next || node->item); node = node->next) {
+            Setting* const setting = node->item;
+            if (_stricmp(setting->name, a_name) == 0) {
+                result = setting;
+                break;
             }
         }
     }

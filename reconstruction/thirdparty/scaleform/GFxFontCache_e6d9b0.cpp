@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations labelled in the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations labelled in the included headers). See GFxResourceWeakLib_d074b0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the layout and the small destructors follow thirdparty/scaleform/GFxFontCacheManager_e6dce0 of the open pull request 4278 (commit 99008f48d8, same contributor, MIT), and the table clearing comes from GHashSetBase_de8370.h, which adapts it from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

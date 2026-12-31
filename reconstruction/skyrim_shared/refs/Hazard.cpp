@@ -6,6 +6,7 @@
 // 0x7ee9c0 Hazard::OnAddCellPerformQueueReference
 // 0x7ee8d0 Hazard::IsPermanent
 #include "Hazard.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 void Hazard::Unk_A3()
 {

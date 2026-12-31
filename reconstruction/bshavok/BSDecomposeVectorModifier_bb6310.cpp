@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbb6310 BSDecomposeVectorModifier::BSDecomposeVectorModifier
 // CI hash: 0xbb6310 ??0BSDecomposeVectorModifier@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "BSDecomposeVectorModifier_bb6310.h"
 
 // Sets a new object to its starting values.

@@ -11,26 +11,7 @@
 #pragma once
 
 #include <cstdint>
-
-class TESRegion;
-
-enum class RegionDataType : std::uint32_t
-{
-    kNone = 0
-};
-
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();                    // 00
-    virtual bool LoadDataHeader(void* a_arg1);   // 01
-    virtual void LoadData(TESRegion* a_region);  // 02; NG declares TESForm*
-    virtual RegionDataType GetType() const;      // 03
-    virtual void unk20();                        // 04
-    virtual void unk28();                        // 05
-    virtual void unk30();                        // 06
-    virtual bool IsLoaded() const;               // 07
-};
+#include "TESRegionData_251400.h"
 
 class TESRegionDataList
 {

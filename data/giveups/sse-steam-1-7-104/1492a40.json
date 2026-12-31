@@ -17,6 +17,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "state entries in a local, a byte offset, an index local",
+        "about 100 forms of the assignment"
+      ],
+      "still_differs": "the original keeps the source pointer over the atomic step and tests it afterwards; 298 of 318 bytes",
+      "suspected_cause": "the return of a counted pointer by value",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

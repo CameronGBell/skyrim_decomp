@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1517ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Moved the null check before counted pointer construction and tested a flag bit field."
+      ],
+      "still_differs": "Compiled output differs in the surviving texture reference around the update.",
+      "suspected_cause": "The compiler cannot determine whether the update preserves its receiver.",
+      "best_similarity": 52.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the setter in several forms",
+        "visitors, lambdas and iteration helpers"
+      ],
+      "still_differs": "with a visible body the setter is expanded into the walk; only declared, the texture is held in another way",
+      "suspected_cause": "the setter was compiled in another unit and holds the texture itself",
+      "best_similarity": 84.1,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

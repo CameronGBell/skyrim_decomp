@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6564bef79a287d0eca1a325178f051f14fe9af19c88d35d8e76c970942179a39.json",
+  "versions": [
+    {
+      "sha256": "6564bef79a287d0eca1a325178f051f14fe9af19c88d35d8e76c970942179a39",
+      "base": null,
+      "added": [
+        "?GetAttachRoot@ReferenceEffectController@@QEAAPEAVNiAVObject@@XZ"
+      ]
+    }
+  ]
+}

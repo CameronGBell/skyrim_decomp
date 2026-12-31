@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd69100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Array.splice on the types of the merged GASArrayProto_d67a50.h; std::min and std::max for the clamps gave the right size",
+        "32-bit and 64-bit counters and parameters in the inlined range removal, a pointer in place of the index in the move loop",
+        "other orders of the clamp arguments, own min and max templates, the size read once or again"
+      ],
+      "still_differs": "One zero lives in a register for the whole function where the target makes a new one in the move loop; the start index, the this pointer and the element pointers sit in other registers. The negative start is added behind a branch in the target and by a conditional move here.",
+      "suspected_cause": "The range removal at 0xd6d290 is a member of the array container with its own element type; its inlined form probably clears a slot in another way.",
+      "best_similarity": 68.3,
+      "similarity_basis": "aligned matching bytes, 510 of 747 (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/d69100.cpp"
+      }
+    }
+  ]
+}

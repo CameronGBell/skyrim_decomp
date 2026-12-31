@@ -1,32 +1,33 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Functionda25b0, Objectda25b0, Sourceda25b0, Bufferda25b0, Primaryda25b0, Secondaryda25b0, Baseda25b0, Findda25b0, Attachda25b0, Prepareda25b0, Finishda25b0, table, unknown, part, context, data: GUESS(low)
+// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing; locations in the Fallout 4 sibling named in the included GString_cff530.h, not opened while drafting).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// GMatrix2D, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASMatrixObject, SetMatrix_da38b0, a_env, a_matrix, FindPrototype, kPrototypeType: GUESS(low) STANDIN; the class of the merged GASMatrixProto_da0ea0.h over the GASObject of the included header
+// GASObject, GASEnvironment, GASGlobalContext: from thirdparty/scaleform/GASValue.h, labelled there
 #pragma once
 
-struct Objectda25b0 {
-    const void* table;
-    char unknown[24];
-    const void* part;
+#include "../../thirdparty/scaleform/GASValue.h"
+
+// Moves points of the plane: each row gives one coordinate of the result.
+class GMatrix2D
+{
+public:
+    GMatrix2D();  // callee at 0xd03aa0, makes the matrix that changes nothing
+
+    float data[2][3];  // 00
 };
+static_assert(sizeof(GMatrix2D) == 0x18, "GMatrix2D size");
 
-struct Sourceda25b0 {
-    char unknown[240];
-    void* context;
+// Finds a built-in prototype object by its type number.
+GASObject* FindPrototype(GASGlobalContext* a_context, std::int32_t a_type);  // callee at 0xd27de0
+
+// The script Matrix object. Its values are members with the names of the script class.
+class GASMatrixObject : public GASObject
+{
+public:
+    static constexpr std::int32_t kPrototypeType = 0x0D;
+
+    explicit GASMatrixObject(GASEnvironment* a_env);  // compared: 0xda25b0
+
+    void SetMatrix_da38b0(GASEnvironment* a_env, const GMatrix2D& a_matrix);
 };
-
-struct Bufferda25b0 {
-    char data[24];
-};
-
-extern "C" {
-    extern const char Primaryda25b0[];
-    extern const char Secondaryda25b0[];
-    void Baseda25b0(Objectda25b0*, Sourceda25b0*);
-    void* Findda25b0(void*, unsigned);
-    void Attachda25b0(const void**, void**, void*);
-    void Prepareda25b0(Bufferda25b0*);
-    void Finishda25b0(Objectda25b0*, Sourceda25b0*, Bufferda25b0*);
-}
-
-extern "C" Objectda25b0* Functionda25b0(Objectda25b0* object, Sourceda25b0* source);

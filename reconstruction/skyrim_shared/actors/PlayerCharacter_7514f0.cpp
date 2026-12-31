@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 void PlayerCharacter::Function7514f0()
 {
-    const TESObjectWEAP* weapon = GetEquippedWeapon6ca140(false);
+    const TESObjectWEAP* weapon = GetWeapon(false);
     if (weapon && weapon->weaponData.animationType == TESObjectWEAP::WEAPON_TYPE::kBow) {
         auto& shots = bowShots;
         if (!shots.empty()) {

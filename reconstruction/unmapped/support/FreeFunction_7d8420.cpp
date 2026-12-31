@@ -4,6 +4,7 @@
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x7d8420 Function7d8420
+// CI hash: 0x7d8420 ?Function7d8420@@YAXPEAUHolder7d8420@@@Z
 
 #include "FreeFunction_7d8420.h"
 

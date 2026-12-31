@@ -8,7 +8,11 @@
 // 0x4d5080 BSTHashMap4b6800<std::uint32_t, NiPointer<NiRefObject>>::RemoveAt
 // CI hash: 0x4d5080 ?RemoveAt@?$BSTHashMap4b6800@IV?$NiPointer@VNiRefObject@@@@@@QEAA_NAEBI@Z
 // Adapted bodies: both overloads of BSTHashMap4b6800::RemoveAt in the header follow the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// NiPointer, NiRefObject: declared and labelled in gamebryo/nimain/NiPointer.h
 #include "BSTHashMap4b6800.h"
+#include "../gamebryo/nimain/NiPointer.h"
+
+static_assert(sizeof(BSTHashMap4b6800<std::uint64_t, NiPointer<NiRefObject>>) == 0x30, "BSTHashMap4b6800 size");
 
 template bool BSTHashMap4b6800<std::uint64_t, NiPointer<NiRefObject>>::RemoveAt(const std::uint64_t& a_key);
 template bool BSTHashMap4b6800<std::uint32_t, NiPointer<NiRefObject>>::RemoveAt(const std::uint32_t& a_key);

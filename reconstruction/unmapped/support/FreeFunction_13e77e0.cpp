@@ -1,4 +1,5 @@
 // 0x13e77e0 Function13e77e0
+// Vector: GUESS(low)
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
@@ -8,9 +9,10 @@
 
 // Reserves an exact buffer capacity for a 16-byte pair vector using global memory hooks.
 // NOTE: original assumes vec and g_memGet_13e77e0 are non-null.
-void Function13e77e0(PairVec_13e77e0* vec, std::size_t newCap) {
+template <class Vector>
+void Function13e77e0(Vector* vec, std::size_t newCap) {
     std::ptrdiff_t oldCount = vec->end08 - vec->begin00;
-    PairEntry_13e77e0* newBuf = static_cast<PairEntry_13e77e0*>(g_memGet_13e77e0(newCap * sizeof(PairEntry_13e77e0)));
+    auto* newBuf = static_cast<decltype(vec->begin00)>(g_memGet_13e77e0(newCap * sizeof(*vec->begin00)));
     try {
         std::uninitialized_copy(vec->begin00, vec->end08, newBuf);
     } catch (...) {
@@ -24,3 +26,5 @@ void Function13e77e0(PairVec_13e77e0* vec, std::size_t newCap) {
     vec->end08 = newBuf + oldCount;
     vec->cap10 = newBuf + newCap;
 }
+
+template void Function13e77e0<PairVec_13e77e0>(PairVec_13e77e0*, std::size_t);

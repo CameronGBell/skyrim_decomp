@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). See GFxValue_918c30.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the ContentMenu stand-in follows skyrim/interface/ContentMenu_5741b0.h of pull request 4634 at 25741b858b (same contributor, MIT); the online services in the header follow unmapped/support/Document_572020.h (CC0-1.0); names as labelled in the header
 // Adapted bodies: none; only declarations were taken from those units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

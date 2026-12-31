@@ -24,6 +24,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 17 forms: named zero, reset helper, loops, release forms"
+      ],
+      "still_differs": "the target keeps a zero in a register for the three stores; an earlier record has a closer draft that this one did not start from; about 27% of the instructions",
+      "suspected_cause": "clear helper of the array",
+      "best_similarity": 73.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

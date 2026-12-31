@@ -20,6 +20,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/1124000-two-base-constructor-order.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "16 forms of the constructors: initialiser lists, bodies, base order, defaults"
+      ],
+      "still_differs": "a member is stored before the first table address is loaded, the draft has the other order; about 8% of the instructions",
+      "suspected_cause": "order of the base classes",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

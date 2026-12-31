@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1569cc0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "five forms on the merged types of the neighbour at 0x1569e80"
+      ],
+      "still_differs": "the frame, the saved registers and the flags of the temporaries; about 45% of the instructions",
+      "suspected_cause": "temporaries that live only on one path",
+      "best_similarity": 55.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -16,6 +16,18 @@ struct Entry_443200
 
 struct Table_443200
 {
+    std::int32_t ValueAt(std::uint32_t i) const
+    {
+        std::int32_t val = -1;
+        if (i <= 0xA3u) {
+            const Entry_443200* const entry = entries_08[static_cast<std::int32_t>(i)];
+            if (entry != nullptr) {
+                val = entry->value_110;
+            }
+        }
+        return val;
+    }
+
     std::uint8_t unk_00[0x08];
     Entry_443200* entries_08[0xA4];
 };

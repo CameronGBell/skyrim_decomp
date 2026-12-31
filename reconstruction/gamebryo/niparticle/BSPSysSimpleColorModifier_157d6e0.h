@@ -1,32 +1,21 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; 2013 linker map; community headers; CrashLogger PDB names; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysSimpleColorModifier, NiPSysModifier: EXE_RTTI
 // NiPSysModifier::SetSystemPointer: SYMBOLS(tesv-2013-map)
 // target: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject, NiRTTI, GetRTTI, DeleteThis, baseRTTI, NiParticles, NiParticlesData, particleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSStripPSysData, ms_RTTI, IsKindOf, usesStripData, rttiName, pad08, pad28, pad30: GUESS(low); the class whose RTTI is tested is not identified
+// GetRTTI, baseRTTI, NiParticles, NiParticlesData, particleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSStripPSysData, ms_RTTI, IsKindOf, usesStripData, pad08, pad28, pad30: GUESS(low); the class whose RTTI is tested is not identified
 // Adapted bodies: IsKindOf resembles the sibling body cited below (CC0-1.0), which was not opened; it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005a0000_o2.cpp:32651
+// NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class NiRTTI
-{
-public:
-    const char*   rttiName;  // 00
-    const NiRTTI* baseRTTI;  // 08
-};
-
-class NiObject
-{
-public:
-    virtual ~NiObject();                       // 00
-    virtual void          DeleteThis();        // 01
-    virtual const NiRTTI* GetRTTI() const;     // 02
-};
+#include "../nimain/NiObject_150ed00.h"
 
 // IsKindOf: true when the object's RTTI chain reaches a_rtti.
 inline bool IsKindOf(const NiRTTI& a_rtti, const NiObject* a_object)

@@ -3,19 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x6dfe80 ActorMediator::ProcessEvent
+// CI hash: 0x6dfe80 ?ProcessEvent@ActorMediator@@QEAA?AW4BSEventNotifyControl@@PEBXPEAX@Z
 // Adapted bodies: none
 #include "ActorMediator_6dfe80.h"
 
-// Applies the entry the event makes, then hands the event on to the callback when there is one.
+// Turns the event into an entry, applies it and frees it. The callback, when one is set, has the last word on whether the
+// other listeners get the event.
 BSEventNotifyControl ActorMediator::ProcessEvent(const void* a_event, void* a_eventSource)
 {
-    ActorMediatorEntry* entry = CreateMediatorEntry(a_event, a_eventSource);
-    if (entry) {
-        Apply(entry);
-        delete entry;
+    if (ActorMediatorEntry* const made = CreateMediatorEntry(a_event, a_eventSource)) {
+        Apply(made);
+        delete made;
     }
-    if (callback) {
-        return callback(a_event, a_eventSource);
-    }
-    return BSEventNotifyControl::kContinue;
+    return callback ? callback(a_event, a_eventSource) : BSEventNotifyControl::kContinue;
 }

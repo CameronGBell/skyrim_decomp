@@ -4,14 +4,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiLookAtInterpolator::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLookAtInterpolator, m_pkLookAt, m_kLookAtName, m_kTransformValue, m_aspInterpolators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSFixedString, NiInterpolator, NiStream, NiObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator, NiStream, NiObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::LoadFixedString, NiStream::Functionee5310, NiQuatTransform, NiQuatTransform::LoadBinary, NiInterpolator::LoadBinary, m_uFlags, _refCount, IncRefCount, DecRefCount, DeleteThis, input, position, read: GUESS(low); the called slots and member offsets are read from the listing
 // NiBinaryStream: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 class NiAVObject;
 
@@ -23,12 +25,6 @@ public:
     std::uint32_t unk0C;
     std::uint32_t (*read)(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
     std::uint32_t (*write)(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-};
-
-class BSFixedString
-{
-public:
-    const char* text;
 };
 
 class NiObject

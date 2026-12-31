@@ -7,8 +7,8 @@
 
 float PlayerCharacter::Function6d45e0()
 {
-    if (unkF8) {
-        return unkF8->Function7270a0();
+    if (currentProcess) {
+        return currentProcess->Function7270a0();
     }
     return 1.0f;
 }

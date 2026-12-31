@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x67ff40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a package builder, handle helper, explicit state flag setter and different package lifetimes."
+      ],
+      "still_differs": "The flag setter restored separate masks but the package and character registers swap and the context exit differs.",
+      "suspected_cause": "The original may use a different lifetime for package construction.",
+      "best_similarity": 73.56,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms: inline chains, bit-fields, references, 16-bit locals, constant and variable flags"
+      ],
+      "still_differs": "nine separate flag operations become one; two registers trade places; order of two loads",
+      "suspected_cause": "flag helpers that are not folded",
+      "best_similarity": 71.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

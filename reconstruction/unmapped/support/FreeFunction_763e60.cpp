@@ -10,7 +10,7 @@
 void Function763e60()
 {
     PlayerCharacter* player = gPlayerSingleton;
-    gPlayerLocation.x = player->unk54.x;
-    gPlayerLocation.y = player->unk54.y;
-    gPlayerLocation.z = player->unk54.z;
+    gPlayerLocation.x = player->data.location.x;
+    gPlayerLocation.y = player->data.location.y;
+    gPlayerLocation.z = player->data.location.z;
 }

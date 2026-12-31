@@ -22,8 +22,8 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
     virtual void SetActive(bool a_active);                       // 06
     virtual void MoveCentre(float a_x, float a_y);               // 07
-    virtual void Unknown0E();                                    // 0E
-    virtual void Unknown0F();                                    // 0F
+    virtual const char* Unknown0E();                             // 0E; guess: the text of the line
+    virtual bool Unknown0F();                                    // 0F; guess: whether the content can be liked
     virtual void AddSize(std::uint32_t a_bytes);                 // 10
 
     void SetUpText(UI_Text* a_text, std::uint32_t a_unk, std::int32_t a_size);

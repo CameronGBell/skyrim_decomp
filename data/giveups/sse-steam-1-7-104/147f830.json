@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x147f830",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "only the listing was read"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "unknown types",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

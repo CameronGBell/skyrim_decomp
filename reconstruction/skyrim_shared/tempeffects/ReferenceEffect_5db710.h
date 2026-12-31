@@ -5,15 +5,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffect, BSTempEffect: EXE_RTTI
 // TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReferenceEffect::UpdateParentCell, ReferenceEffect::controller, ReferenceEffect::target, BSTempEffect::cell, NiAVObject::parent, NiNode::AttachChild, NiNode::children, NiTObjectArray, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffect::UpdateParentCell, ReferenceEffect::controller, ReferenceEffect::target, BSTempEffect::cell, NiAVObject::parent, NiNode::AttachChild, NiNode::children, NiTObjectArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTObjectArray::capacity, NiTObjectArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there the accessors of the members _capacity and _size
 // NiTObjectArray::data, NiTObjectArray::growthSize: GUESS(low); CommonLibSSE-NG names the members _data and _growthSize
 // NiTObjectArray::GetAt, NiTObjectArray::freeIndex: GUESS(low); CommonLibSSE-NG names the member _freeIdx
 // TESObjectCELL::GetDynamicNode: GUESS(low); DynamicNode in the Fallout 4 body
-// TESForm, TESObjectREFR, ObjectRefHandle, TESObjectCELL, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// ObjectRefHandle, TESObjectCELL, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // TESObjectCELL::kDynamicNodeIndex, ReferencePointer, Slot00 to Slot39, unk08 to unk38: GUESS(low); placeholders for the parts not used here and local names
-// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -124,21 +130,8 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t   unk30[0x30];  // 30
-    TESObjectCELL* parentCell;   // 60
-};
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x139be60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the template method with the destruction of each item written directly in the loop; it has the score below",
+        "the method as a free function of its own"
+      ],
+      "still_differs": "the whole function agrees only when the loop that destroys the items tests each item pointer for null, which can never matter there",
+      "suspected_cause": "the loop goes through a general helper that accepts a missing item",
+      "best_similarity": 91.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

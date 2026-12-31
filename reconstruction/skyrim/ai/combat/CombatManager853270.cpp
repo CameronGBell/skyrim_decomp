@@ -6,6 +6,7 @@
 // 0x853270 CombatManager853270::RemoveLocalActor
 // CI hash: 0x853270 ?RemoveLocalActor@CombatManager853270@@QEAAXPEAVCombatActor8195c0@@@Z
 // Adapted bodies: the function, the handle constructor and the table removal follow the cited sibling file (CC0-1.0).
+// guard, actor, a_actor: GUESS(low)
 #include "CombatManager853270.h"
 
 // Forgets what is kept for one actor.

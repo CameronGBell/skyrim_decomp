@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1422d00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "copies in locals",
+        "other forms of the return",
+        "queue helpers"
+      ],
+      "still_differs": "the session is copied and the queue is looked up in another order",
+      "suspected_cause": "not known",
+      "best_similarity": 96.1,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

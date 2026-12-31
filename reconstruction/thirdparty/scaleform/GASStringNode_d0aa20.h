@@ -4,7 +4,8 @@
 // GASStringManager, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASStringNode, ReleaseNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // kPageMask, Page, manager, AddRef, Release, ResolveLowercase, GetManager, data, lowercase, refCount, hash, size, GASString: GUESS(low)
-// GetLength, c_str, node, CreateStringNode, emptyNode: GUESS(low)
+// GetLength, c_str, node, CreateStringNode, CreateConstNode_d09b20, CreateConstString, emptyNode, a_flags: GUESS(low)
+// Concat, a_suffix, a_suffixSize: GUESS(low)
 #pragma once
 
 #include "GString_cff530.h"
@@ -51,6 +52,7 @@ public:
     ~GASString() { node->Release(); }
 
     std::uint32_t GetLength() const;  // callee at 0xd0a470
+    GASString     Concat(const char* a_suffix) const;  // compared: 0xd08f80
     const char*   c_str() const { return node->data; }
 
     GASStringNode* node;  // 00
@@ -62,6 +64,9 @@ class GASStringManager : public GRefCountImpl
 {
 public:
     GASStringNode* CreateStringNode(const char* a_text, std::size_t a_size);  // callee at 0xd0a130
+    GASStringNode* CreateStringNode(const char* a_text, std::size_t a_size, const char* a_suffix, std::size_t a_suffixSize);  // callee at 0xd09ef0
+    GASStringNode* CreateConstNode_d09b20(const char* a_text, std::size_t a_size, std::uint32_t a_flags);  // callee at 0xd09b20, for text that outlives the node
+    GASString      CreateConstString(const char* a_text, std::size_t a_size) { return GASString(CreateConstNode_d09b20(a_text, a_size, 0)); }
     GASStringNode* CreateStringNode(const char* a_text) { return !a_text ? emptyNode : CreateStringNode(a_text, std::strlen(a_text)); }
 
     void*          unk10;      // 10

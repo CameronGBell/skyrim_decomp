@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb18940",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms with merged rotation helpers and an own product of rotations, two compilers"
+      ],
+      "still_differs": "the order of two loads and of the vector math; about 31% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 69.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "as 0xbbcd70"
+      ],
+      "still_differs": "as in 0xbbcd70",
+      "suspected_cause": "as 0xbbcd70",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

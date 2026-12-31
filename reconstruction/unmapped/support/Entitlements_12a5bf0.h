@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
-// Code origin: twin of 0x12a5670 (unmapped/support/Legal_12a5670.cpp): same body for another list, checked against the pinned image listing
+// Code origin: written after its twin, the merged 0x12a5670 (unmapped/support/Legal_12a5670.cpp), which does the same for another list, and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bnet::Entitlements, bnet::Entitlements::List: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the owner of the compared function is the object it passes to List
 // BSPlatform::BSEntitlement: STANDIN EXE_RTTI; from the type name of the std::function table at 0x1ad8708

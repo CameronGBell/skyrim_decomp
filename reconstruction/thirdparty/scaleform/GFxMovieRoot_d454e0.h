@@ -1,10 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, GFxMovieRoot::levels, GFxMovieRoot::levelCount: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieRoot::Functiond454e0, GFxMovieRoot::Functiond487e0, GFxMovieRoot::timers, GFxMovieRoot::timerCount, unk00, unk50, Larger, a_first, a_second, a_id, i, highest: GUESS(low)
 // Timerd454e0, Timerd454e0::Functiond76fd0, Timerd454e0::unk00, Timerd454e0::id: GUESS(low) STANDIN; a guess from the two callers, which take the object from GASEnvironment::GetMovieRoot and pass a number read from a script call; the merged unit of 0xd76fd0 declares that callee on a form class, which does not fit this call
 // LevelEntryd487e0, LevelEntryd487e0::level, LevelEntryd487e0::unk08: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140690000_f_f2.cpp:19 resembles Larger (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

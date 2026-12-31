@@ -8,6 +8,6 @@
 void PlayerCharacter::Function756ab0(bool a_flag)
 {
     if (IsInCombat() && a_flag) {
-        UseSkill(0xF, g_skillPoints756ab0, nullptr, 0);
+        UseSkill(ActorValue::kSneak, g_skillPoints756ab0, nullptr, 0);
     }
 }

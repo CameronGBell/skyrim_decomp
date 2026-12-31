@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x48b9c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged array with a sorted insert",
+        "a helper that stamps the package",
+        "the order of the variables",
+        "several iterator and argument forms"
+      ],
+      "still_differs": "same size; only the choice of registers differs",
+      "suspected_cause": "allocation order",
+      "best_similarity": 92.38,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the insertion without a test",
+        "the insertion in one call"
+      ],
+      "still_differs": "it matches only with a test for no place after a search that always gives one",
+      "suspected_cause": "a sorted array class of the original with a general insert",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

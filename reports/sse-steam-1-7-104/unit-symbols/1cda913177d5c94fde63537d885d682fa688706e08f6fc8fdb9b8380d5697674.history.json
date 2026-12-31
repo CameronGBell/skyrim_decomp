@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cda913177d5c94fde63537d885d682fa688706e08f6fc8fdb9b8380d5697674.json",
+  "versions": [
+    {
+      "sha256": "1cda913177d5c94fde63537d885d682fa688706e08f6fc8fdb9b8380d5697674",
+      "base": null,
+      "added": [
+        "?SplitTriangle@hkgpMesh_1141fc0@@QEAAXPEAUTriangle_1141fc0@@AEBUhkVector4f@@@Z",
+        "?AllocateNewPool@?$PoolAllocator@UVertex@hkgpMeshBase@@$0CA@@hkgpAbstractMeshDefinitions@@QEAAPEAUPool@12@XZ",
+        "?g_zero19ba670@@3T__m128@@B",
+        "?Add@TriangleList_1141fc0@@QEAAPEAUTriangle_1141fc0@@AEBU2@@Z"
+      ]
+    }
+  ]
+}

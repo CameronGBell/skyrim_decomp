@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x605550",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "three spellings: conditional assignment; explicit old local with two-argument signature; bool OR-style conditional"
+      ],
+      "still_differs": "target loads global flag before pointer test; candidate reorders pointer compare before global load, then expr expands to 27 B",
+      "suspected_cause": "instruction scheduling and expression form for conditional bool update",
+      "best_similarity": 4.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared byte flag, unsigned local, bool and byte arguments, conditional update and old-value selection."
+      ],
+      "still_differs": "Same size but the argument test still precedes loading the global flag.",
+      "suspected_cause": "Instruction scheduling of independent reads.",
+      "best_similarity": 60.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb06180",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "helper forms"
+      ],
+      "still_differs": "steps of the rotation stand in another order",
+      "suspected_cause": "the rotation method of the quaternion class",
+      "best_similarity": 44.69,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

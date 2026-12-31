@@ -1,0 +1,225 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "89d12edf0bd43e6badbe08593e2e4599c6c8f8578aeb1a028c8d05b831d9aba8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
+          "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
+          "reconstruction/skyrim/camera/ThirdPersonState_8fe720.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "0246717aa5d032d45296a12560c5607af544a2c514905d447d3db2302896b41b",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7e715f7e2ea28f3a00c07deab2b4a60155a7fc461af3a205c7013ebc48afaf82",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52894404806,
+    "rva": "0x8fe720",
+    "schema": 2,
+    "source_sha256": "55eaeed4ed0a3d604bc6daf541a7a509beef1318c79e12518479833d1f8d4474",
+    "status": "pass",
+    "symbols": [
+      "?UpdateRotation@ThirdPersonState@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "0246717aa5d032d45296a12560c5607af544a2c514905d447d3db2302896b41b",
+      "normalized_sha256": "7e715f7e2ea28f3a00c07deab2b4a60155a7fc461af3a205c7013ebc48afaf82",
+      "rva": 9430816,
+      "size": 254
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "codex",
+  "function_id": "sse-steam-1-7-104-0x8fe720",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "9eb1ef2f7fee19426c2cb9c7ae804567c6e378ab6c69d2c743cedcf5c1e1a291",
+          "code_sections": 2,
+          "object_sha256": "89d12edf0bd43e6badbe08593e2e4599c6c8f8578aeb1a028c8d05b831d9aba8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 230,
+          "code_bytes_total": 254,
+          "eh": {
+            "bytes": 100,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 11,
+            "ref_fields": 11,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23830064,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 7
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9430816,
+          "size": 254,
+          "symbol": "?UpdateRotation@ThirdPersonState@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
+          "source_revision": "55eaeed4ed0a3d604bc6daf541a7a509beef1318c79e12518479833d1f8d4474"
+        },
+        "symbol_map_sha256": "d2ad198460be8e5c4e3a39943e2559a296b62013ba26320486c7cdc232751365",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8fe720"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
+    "digest": "55eaeed4ed0a3d604bc6daf541a7a509beef1318c79e12518479833d1f8d4474",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
+      "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
+      "reconstruction/skyrim/camera/ThirdPersonState_8fe720.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
+    ]
+  },
+  "submitter": "piktrip",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d2ad198460be8e5c4e3a39943e2559a296b62013ba26320486c7cdc232751365.json",
+    "sha256": "d2ad198460be8e5c4e3a39943e2559a296b62013ba26320486c7cdc232751365"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

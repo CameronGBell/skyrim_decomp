@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterEventSinks@SkyrimVM@RE@@QEAAXXZ": {
+      "rva": 10364912,
+      "size": 1587
+    },
+    "?gMemoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?GetSingleton@ScriptEventSourceHolder@RE@@SAPEAV12@XZ": {
+      "rva": 1943792,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESActivateEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActivateEvent@RE@@@2@@Z": {
+      "rva": 10428080,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESActiveEffectApplyRemoveEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActiveEffectApplyRemoveEvent@RE@@@2@@Z": {
+      "rva": 10428448,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESActorLocationChangeEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActorLocationChangeEvent@RE@@@2@@Z": {
+      "rva": 10428816,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESBookReadEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESBookReadEvent@RE@@@2@@Z": {
+      "rva": 10429920,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESCellAttachDetachEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCellAttachDetachEvent@RE@@@2@@Z": {
+      "rva": 10430288,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESCellFullyLoadedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCellFullyLoadedEvent@RE@@@2@@Z": {
+      "rva": 10430656,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESCombatEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCombatEvent@RE@@@2@@Z": {
+      "rva": 10431024,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESContainerChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESContainerChangedEvent@RE@@@2@@Z": {
+      "rva": 10431392,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESDeathEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESDeathEvent@RE@@@2@@Z": {
+      "rva": 10431760,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESDestructionStageChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESDestructionStageChangedEvent@RE@@@2@@Z": {
+      "rva": 10432128,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESEnterBleedoutEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESEnterBleedoutEvent@RE@@@2@@Z": {
+      "rva": 10432496,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESEquipEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESEquipEvent@RE@@@2@@Z": {
+      "rva": 10432864,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESFormDeleteEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFormDeleteEvent@RE@@@2@@Z": {
+      "rva": 10433600,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESFurnitureEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFurnitureEvent@RE@@@2@@Z": {
+      "rva": 8079824,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESGrabReleaseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESGrabReleaseEvent@RE@@@2@@Z": {
+      "rva": 10433968,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESHitEvent@RE@@@2@@Z": {
+      "rva": 10434336,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESLoadGameEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESLoadGameEvent@RE@@@2@@Z": {
+      "rva": 6336672,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESLockChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESLockChangedEvent@RE@@@2@@Z": {
+      "rva": 10435072,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESMagicEffectApplyEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMagicEffectApplyEvent@RE@@@2@@Z": {
+      "rva": 10435440,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESMagicWardHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMagicWardHitEvent@RE@@@2@@Z": {
+      "rva": 10435808,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESMoveAttachDetachEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMoveAttachDetachEvent@RE@@@2@@Z": {
+      "rva": 10436176,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESObjectLoadedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESObjectLoadedEvent@RE@@@2@@Z": {
+      "rva": 10436544,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESObjectREFRTranslationEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESObjectREFRTranslationEvent@RE@@@2@@Z": {
+      "rva": 10436912,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESOpenCloseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESOpenCloseEvent@RE@@@2@@Z": {
+      "rva": 6698800,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESPackageEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPackageEvent@RE@@@2@@Z": {
+      "rva": 10437280,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESPerkEntryRunEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPerkEntryRunEvent@RE@@@2@@Z": {
+      "rva": 10437648,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESQuestInitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESQuestInitEvent@RE@@@2@@Z": {
+      "rva": 10438384,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESQuestStageEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESQuestStageEvent@RE@@@2@@Z": {
+      "rva": 10438752,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESResetEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESResetEvent@RE@@@2@@Z": {
+      "rva": 10439120,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESResolveNPCTemplatesEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESResolveNPCTemplatesEvent@RE@@@2@@Z": {
+      "rva": 10439488,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSceneEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSceneEvent@RE@@@2@@Z": {
+      "rva": 10440224,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSceneActionEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSceneActionEvent@RE@@@2@@Z": {
+      "rva": 10439856,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESScenePhaseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESScenePhaseEvent@RE@@@2@@Z": {
+      "rva": 10440592,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSellEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSellEvent@RE@@@2@@Z": {
+      "rva": 10440960,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSleepStartEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSleepStartEvent@RE@@@2@@Z": {
+      "rva": 6699184,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSleepStopEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSleepStopEvent@RE@@@2@@Z": {
+      "rva": 6699568,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSpellCastEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSpellCastEvent@RE@@@2@@Z": {
+      "rva": 4740688,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTopicInfoEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTopicInfoEvent@RE@@@2@@Z": {
+      "rva": 10441696,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTrackedStatsEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTrackedStatsEvent@RE@@@2@@Z": {
+      "rva": 7802592,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTrapHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTrapHitEvent@RE@@@2@@Z": {
+      "rva": 10442064,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTriggerEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerEvent@RE@@@2@@Z": {
+      "rva": 10442800,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTriggerEnterEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerEnterEvent@RE@@@2@@Z": {
+      "rva": 10442432,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESTriggerLeaveEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerLeaveEvent@RE@@@2@@Z": {
+      "rva": 10443168,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESUniqueIDChangeEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESUniqueIDChangeEvent@RE@@@2@@Z": {
+      "rva": 10443536,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESSwitchRaceCompleteEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSwitchRaceCompleteEvent@RE@@@2@@Z": {
+      "rva": 10441328,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESAmiiboTouchEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESAmiiboTouchEvent@RE@@@2@@Z": {
+      "rva": 10429552,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESAmiiboForcedStopDetectionEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESAmiiboForcedStopDetectionEvent@RE@@@2@@Z": {
+      "rva": 10429184,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESPlayerBowShotEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPlayerBowShotEvent@RE@@@2@@Z": {
+      "rva": 10438016,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UTESFastTravelEndEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFastTravelEndEvent@RE@@@2@@Z": {
+      "rva": 10433232,
+      "size": null
+    },
+    "??1MemoryContextScope@?A0x0c058dd4@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterEventSinks@SkyrimVM@RE@@QEAAXXZ",
+        "rva": "0x9e27f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMemoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@ScriptEventSourceHolder@RE@@SAPEAV12@XZ",
+        "rva": "0x1da8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESActivateEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActivateEvent@RE@@@2@@Z",
+        "rva": "0x9f1eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESActiveEffectApplyRemoveEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActiveEffectApplyRemoveEvent@RE@@@2@@Z",
+        "rva": "0x9f2020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESActorLocationChangeEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESActorLocationChangeEvent@RE@@@2@@Z",
+        "rva": "0x9f2190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESBookReadEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESBookReadEvent@RE@@@2@@Z",
+        "rva": "0x9f25e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESCellAttachDetachEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCellAttachDetachEvent@RE@@@2@@Z",
+        "rva": "0x9f2750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESCellFullyLoadedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCellFullyLoadedEvent@RE@@@2@@Z",
+        "rva": "0x9f28c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESCombatEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESCombatEvent@RE@@@2@@Z",
+        "rva": "0x9f2a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESContainerChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESContainerChangedEvent@RE@@@2@@Z",
+        "rva": "0x9f2ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESDeathEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESDeathEvent@RE@@@2@@Z",
+        "rva": "0x9f2d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESDestructionStageChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESDestructionStageChangedEvent@RE@@@2@@Z",
+        "rva": "0x9f2e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESEnterBleedoutEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESEnterBleedoutEvent@RE@@@2@@Z",
+        "rva": "0x9f2ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESEquipEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESEquipEvent@RE@@@2@@Z",
+        "rva": "0x9f3160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESFormDeleteEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFormDeleteEvent@RE@@@2@@Z",
+        "rva": "0x9f3440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESFurnitureEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFurnitureEvent@RE@@@2@@Z",
+        "rva": "0x7b49d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESGrabReleaseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESGrabReleaseEvent@RE@@@2@@Z",
+        "rva": "0x9f35b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESHitEvent@RE@@@2@@Z",
+        "rva": "0x9f3720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESLoadGameEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESLoadGameEvent@RE@@@2@@Z",
+        "rva": "0x60b0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESLockChangedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESLockChangedEvent@RE@@@2@@Z",
+        "rva": "0x9f3a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESMagicEffectApplyEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMagicEffectApplyEvent@RE@@@2@@Z",
+        "rva": "0x9f3b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESMagicWardHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMagicWardHitEvent@RE@@@2@@Z",
+        "rva": "0x9f3ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESMoveAttachDetachEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESMoveAttachDetachEvent@RE@@@2@@Z",
+        "rva": "0x9f3e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESObjectLoadedEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESObjectLoadedEvent@RE@@@2@@Z",
+        "rva": "0x9f3fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESObjectREFRTranslationEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESObjectREFRTranslationEvent@RE@@@2@@Z",
+        "rva": "0x9f4130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESOpenCloseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESOpenCloseEvent@RE@@@2@@Z",
+        "rva": "0x663730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESPackageEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPackageEvent@RE@@@2@@Z",
+        "rva": "0x9f42a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESPerkEntryRunEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPerkEntryRunEvent@RE@@@2@@Z",
+        "rva": "0x9f4410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESQuestInitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESQuestInitEvent@RE@@@2@@Z",
+        "rva": "0x9f46f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESQuestStageEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESQuestStageEvent@RE@@@2@@Z",
+        "rva": "0x9f4860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESResetEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESResetEvent@RE@@@2@@Z",
+        "rva": "0x9f49d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESResolveNPCTemplatesEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESResolveNPCTemplatesEvent@RE@@@2@@Z",
+        "rva": "0x9f4b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSceneEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSceneEvent@RE@@@2@@Z",
+        "rva": "0x9f4e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSceneActionEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSceneActionEvent@RE@@@2@@Z",
+        "rva": "0x9f4cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESScenePhaseEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESScenePhaseEvent@RE@@@2@@Z",
+        "rva": "0x9f4f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSellEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSellEvent@RE@@@2@@Z",
+        "rva": "0x9f5100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSleepStartEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSleepStartEvent@RE@@@2@@Z",
+        "rva": "0x6638b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSleepStopEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSleepStopEvent@RE@@@2@@Z",
+        "rva": "0x663a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSpellCastEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSpellCastEvent@RE@@@2@@Z",
+        "rva": "0x485650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTopicInfoEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTopicInfoEvent@RE@@@2@@Z",
+        "rva": "0x9f53e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTrackedStatsEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTrackedStatsEvent@RE@@@2@@Z",
+        "rva": "0x770ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTrapHitEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTrapHitEvent@RE@@@2@@Z",
+        "rva": "0x9f5550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTriggerEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerEvent@RE@@@2@@Z",
+        "rva": "0x9f5830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTriggerEnterEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerEnterEvent@RE@@@2@@Z",
+        "rva": "0x9f56c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESTriggerLeaveEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESTriggerLeaveEvent@RE@@@2@@Z",
+        "rva": "0x9f59a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESUniqueIDChangeEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESUniqueIDChangeEvent@RE@@@2@@Z",
+        "rva": "0x9f5b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESSwitchRaceCompleteEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESSwitchRaceCompleteEvent@RE@@@2@@Z",
+        "rva": "0x9f5270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESAmiiboTouchEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESAmiiboTouchEvent@RE@@@2@@Z",
+        "rva": "0x9f2470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESAmiiboForcedStopDetectionEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESAmiiboForcedStopDetectionEvent@RE@@@2@@Z",
+        "rva": "0x9f2300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESPlayerBowShotEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESPlayerBowShotEvent@RE@@@2@@Z",
+        "rva": "0x9f4580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UTESFastTravelEndEvent@RE@@@RE@@QEAAXPEAV?$BSTEventSink@UTESFastTravelEndEvent@RE@@@2@@Z",
+        "rva": "0x9f32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MemoryContextScope@?A0x0c058dd4@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

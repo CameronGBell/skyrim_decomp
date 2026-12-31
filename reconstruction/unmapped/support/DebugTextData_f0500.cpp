@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf0500 pDebugTextList (initializer)
 // CI hash: 0xf0500 ??__EpDebugTextList@@YAXXZ
+// 0x17b58e0 pDebugTextList (teardown)
+// CI hash: 0x17b58e0 ??__FpDebugTextList@@YAXXZ
 // Adapted bodies: the compared body, from its twin 0x19b00 (gamebryo/nianimation/NiColorData_19b00)
 #include "DebugTextData_f0500.h"
 

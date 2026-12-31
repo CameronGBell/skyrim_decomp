@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6a5f80@Character@@QEAAIM@Z": {
+      "rva": 6971264,
+      "size": 197
+    },
+    "?g_landingSpeed20b6a40@@3VSetting@@A": {
+      "rva": 34302528,
+      "size": null
+    },
+    "?g_farLodFraction191c7b0@@3MB": {
+      "rva": 25302484,
+      "size": null
+    },
+    "?g_unitsPerCell18215d4@@3MB": {
+      "rva": 26331056,
+      "size": null
+    },
+    "?g_hardLandingSpeed20b6a28@@3VSetting@@A": {
+      "rva": 34302504,
+      "size": null
+    },
+    "?GetCharacterController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ": {
+      "rva": 7479568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6a5f80@Character@@QEAAIM@Z",
+        "rva": "0x6a5f80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_landingSpeed20b6a40@@3VSetting@@A",
+        "rva": "0x20b6a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_farLodFraction191c7b0@@3MB",
+        "rva": "0x18215d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unitsPerCell18215d4@@3MB",
+        "rva": "0x191c7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hardLandingSpeed20b6a28@@3VSetting@@A",
+        "rva": "0x20b6a28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharacterController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "rva": "0x722110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

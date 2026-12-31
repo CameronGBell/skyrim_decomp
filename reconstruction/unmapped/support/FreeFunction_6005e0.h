@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Val_6005e0, State_6005e0, obj00, type08, data10, view00, obj08, type10, val18, str20, g_state_6005e0, g_fnName_6005e0, TestBit_6005e0, MakeVal_6005e0, Invoke_6005e0, ReleaseVal_6005e0, SetStr_6005e0, Function6005e0: GUESS(low)
+// String_6005e0, text, length, capacity: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,6 +40,13 @@ struct Val_6005e0
 static_assert(offsetof(Val_6005e0, type08) == 0x08, "layout");
 static_assert(offsetof(Val_6005e0, data10) == 0x10, "layout");
 
+struct String_6005e0
+{
+    char* text;
+    std::uint16_t length;
+    std::uint16_t capacity;
+};
+
 struct State_6005e0
 {
     void* view00;
@@ -46,7 +54,7 @@ struct State_6005e0
     std::uint32_t type10;
     std::uint8_t unk14[0x04];
     void* val18;
-    std::uint8_t str20[0x10];
+    String_6005e0 str20;
 };
 
 static_assert(offsetof(State_6005e0, obj08) == 0x08, "layout");
@@ -59,6 +67,6 @@ extern const char g_fnName_6005e0[];
 
 void MakeVal_6005e0(void* a_view, Val_6005e0* a_val, const char* a_text);
 void Invoke_6005e0(void* a_obj, void* a_valData, void* a_res, const char* a_name, const Val_6005e0* a_args, std::size_t a_argc, bool a_isDisplay);
-void SetStr_6005e0(void* a_str, const char* a_text, std::uint32_t a_flags);
+void SetStr_6005e0(String_6005e0* a_str, const char* a_text, std::uint32_t a_flags);
 
 void Function6005e0(const char* a_text);

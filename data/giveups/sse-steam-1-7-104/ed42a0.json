@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xed42a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a local reference, a helper and a constructor with a reference, a member function"
+      ],
+      "still_differs": "6 bytes too short; the image keeps the reference to the prefix on the stack through the calls",
+      "suspected_cause": "unknown",
+      "best_similarity": 22.28,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

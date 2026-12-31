@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing).
+// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing; unmapped/support/FreeFunction_202ba0.h and skyrim_shared/forms/TESValueForm_1f3610.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the removal and the position type come from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -9,6 +9,8 @@
 // TESActorBaseData::AddFaction: GUESS(low); the name the unit reconstruction/bsscript/GameFunctions_3659e0.h uses
 // FACTION_RANK::FACTION_RANK: GUESS(low); both constructors are written here
 // FactionPosition, BeginFaction, EndFaction, unk00, unk08, a_faction, a_rank, a_rhs, a_array, a_entry, index: GUESS(low)
+// pointer: from unmapped/support/FreeFunction_202ba0.h, labelled there
+// TESForm, AddChange: from skyrim_shared/forms/TESValueForm_1f3610.h, labelled there
 #pragma once
 
 #include <cstddef>

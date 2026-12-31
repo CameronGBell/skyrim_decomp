@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x151e4e0 BSShaderAccumulator::FinishAccumulatingAppendLitPasses
+// CI hash: 0x151e4e0 ?FinishAccumulatingAppendLitPasses@BSShaderAccumulator@@QEAA_NPEAUBSShaderLitGeometry@@PEAUBSShaderLitProperty@@PEAX@Z
 // Adapted bodies: none.
 #include "BSShaderAccumulator_151e4e0.h"
 

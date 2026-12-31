@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb76390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "over 100 forms of the interpolation"
+      ],
+      "still_differs": "the speed and the factor are read in another order",
+      "suspected_cause": "the interpolation method of the vector class",
+      "best_similarity": 82.17,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

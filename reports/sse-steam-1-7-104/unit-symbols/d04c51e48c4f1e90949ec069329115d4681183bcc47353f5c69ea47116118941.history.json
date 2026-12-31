@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d04c51e48c4f1e90949ec069329115d4681183bcc47353f5c69ea47116118941.json",
+  "versions": [
+    {
+      "sha256": "d04c51e48c4f1e90949ec069329115d4681183bcc47353f5c69ea47116118941",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14b4460@VirtualMachine_14b4460@@QEAA_N_KAEBVTypeInfoPtr_14b4460@@PEBX2PEAPEAVCallback_14b4460@@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?GetHandle@Object_14b4460@@QEBA_KXZ",
+        "?IncRef@Object_14b4460@@QEAAXXZ",
+        "?ReleaseObject_14b4460@@YAXPEAVObject_14b4460@@@Z",
+        "??1ObjectTypeInfo_14b4460@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?AddUnchecked@PendingArray_14b4460@@QEAAIAEBUPendingEntry_14b4460@@@Z",
+        "??1EntryObjPtr_14b4460@@QEAA@XZ",
+        "?DecRef@Object_14b4460@@QEAAIXZ",
+        "??1Object_14b4460@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1ObjectPtr_14b4460@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1TypeInfoPtr_14b4460@@QEAA@XZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??1PendingEntry_14b4460@@QEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

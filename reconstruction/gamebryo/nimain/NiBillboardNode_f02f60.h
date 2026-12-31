@@ -1,16 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; layout offsets read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBillboardNode, NiBillboardNode::UpdateWorldData, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiNode, parent, local, world, translate, rotate, scale: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTransform, NiMatrix3, NiPoint3, entry, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform, NiPoint3, entry, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08, unk38: GUESS(low); storage only, no member is inferred from these ranges
 // NiPoint3::operator=: GUESS(low); component-wise copy, the image stores the three floats one by one instead of one wide move
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by preflight similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiMatrix3_ede280.h"
 
 class NiUpdateData;
 
@@ -30,10 +32,6 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 struct NiTransform

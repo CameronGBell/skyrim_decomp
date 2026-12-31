@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1240310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged read lock and stack allocator"
+      ],
+      "still_differs": "the order of the multiplications by the scale and of the lock state; about 50% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 50.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

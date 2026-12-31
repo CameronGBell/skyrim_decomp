@@ -4,7 +4,7 @@
 // GRefCountImplCore: EXE_RTTI
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// _data, ScaleformObject1a41320, Functioneaacf0, unk10, unk18, unk28: GUESS(low); offsets and sizes are from the listing
+// _data, ScaleformObject1a41320, Functioneaacf0, unk10, unk18, unk28, unk2C: GUESS(low); offsets and sizes are from the listing
 // ScaleformObject1a41320 stands for a class whose table has no type information; the name is made up
 #pragma once
 
@@ -43,4 +43,6 @@ public:
     GString       unk10;  // 10
     std::uint8_t  unk18[0x10];  // 18
     std::uint32_t unk28;  // 28
+    std::uint8_t  unk2C[0xC];  // 2C
 };
+static_assert(sizeof(ScaleformObject1a41320) == 0x38, "ScaleformObject1a41320 size");

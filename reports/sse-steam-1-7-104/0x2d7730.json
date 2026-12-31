@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,37 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "45e38f6e649e887f799a7527f438a8aa5a5b5b1c641900b79f14c8fbab57a125",
+        "object_sha256": "ecf8ac4ffd199f9483bc0247216b6536314b7a807738b6e053ebcf9db9262d0d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.cpp",
-          "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.h"
+          "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52885960046,
     "rva": "0x2d7730",
     "schema": 2,
-    "source_sha256": "455b92e1a6925f48eef742cb197d41796b7191afa3da28b2e2f507e31013e866",
+    "source_sha256": "3d4b6820f01d6476a8eeaa7ff598e9791f49d0ce99088a260141da4ea2612fa1",
     "status": "pass",
     "symbols": [
       "?Function2d7730@RefOwner2d7730@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@_N@Z"
@@ -93,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "961c50f8e6ffbbb06ead4f901c1d34b26529d9dd3ae5febf606c819e8134e718",
           "code_sections": 3,
-          "object_sha256": "45e38f6e649e887f799a7527f438a8aa5a5b5b1c641900b79f14c8fbab57a125"
+          "object_sha256": "ecf8ac4ffd199f9483bc0247216b6536314b7a807738b6e053ebcf9db9262d0d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.cpp",
-          "source_revision": "455b92e1a6925f48eef742cb197d41796b7191afa3da28b2e2f507e31013e866"
+          "source_revision": "3d4b6820f01d6476a8eeaa7ff598e9791f49d0ce99088a260141da4ea2612fa1"
         },
         "symbol_map_sha256": "c9e72582cb709ff7ac522bdc65e15c7d6511c3904ef1974324209ce6ffbcba6b",
         "target": {
@@ -204,12 +212,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.cpp",
-    "digest": "455b92e1a6925f48eef742cb197d41796b7191afa3da28b2e2f507e31013e866",
+    "digest": "3d4b6820f01d6476a8eeaa7ff598e9791f49d0ce99088a260141da4ea2612fa1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.cpp",
-      "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.h"
+      "reconstruction/skyrim_shared/refs/RefOwner2d7730_2d7730.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",

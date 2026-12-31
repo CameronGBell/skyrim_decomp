@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xde7f50",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "iterator constructors",
+        "keys with a scope of their own",
+        "other forms of the lookup"
+      ],
+      "still_differs": "the life of the iterator and its temporaries",
+      "suspected_cause": "not known",
+      "best_similarity": 27.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

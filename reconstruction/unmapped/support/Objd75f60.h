@@ -1,25 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0x12175b0 (unmapped/support/Obj12175b0): source copied, names replaced by placeholders.
-// Objd75f60, Firstd75f60, Secondd75f60, Functiond75f60, a_object, unk00: GUESS(low) STANDIN; the original owner is not identified
+// Source exposure: mixed (community declarations; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing.
+// Objd75f60, Functiond75f60, a_object: GUESS(low) STANDIN; paired tables suggest Ownerd75ad0
 #pragma once
-#include <cstddef>
-#include <cstdint>
 
-class Firstd75f60
+#include "../../thirdparty/scaleform/Ownerd75ad0_d75ad0.h"
+
+class Objd75f60
 {
 public:
-    std::uint8_t unk00[0x18];  // 00
-};
-
-class Secondd75f60
-{
-public:
-    std::uint64_t unk00;  // 00
-};
-
-class Objd75f60 : public Firstd75f60, public Secondd75f60
-{
-public:
-    static Secondd75f60* Functiond75f60(Objd75f60* a_object);
+    static GAcquireInterface* Functiond75f60(Ownerd75ad0* a_object);
 };

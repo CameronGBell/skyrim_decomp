@@ -9,6 +9,7 @@
 
 namespace
 {
+constexpr std::size_t kElementSize = 0x10;
 constexpr std::uint32_t kStatId = 2;
 }
 
@@ -33,9 +34,9 @@ void Arrayd81e50::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
         const UPInt gran = policy.GetGranularity();
         const UPInt newCapacity = (a_newCapacity + gran - 1) / gran * gran;
         if (data) {
-            data = static_cast<Elementd81e50*>(GMemory::Realloc(data, sizeof(Elementd81e50) * newCapacity));
+            data = static_cast<Elementd81e50*>(GMemory::Realloc(data, kElementSize * newCapacity));
         } else {
-            data = static_cast<Elementd81e50*>(GMemory::AllocAutoHeap(a_heapAddr, sizeof(Elementd81e50) * newCapacity, AllocInfo(kStatId)));
+            data = static_cast<Elementd81e50*>(GMemory::AllocAutoHeap(a_heapAddr, kElementSize * newCapacity, AllocInfo(kStatId)));
         }
         policy.SetCapacity(newCapacity);
     }

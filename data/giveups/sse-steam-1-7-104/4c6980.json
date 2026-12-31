@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4c6980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flag-returning scan loop",
+        "break-style scan loop",
+        "index-based counting loop",
+        "if-style flag assignment",
+        "continue-style counting loop",
+        "explicit found plus break"
+      ],
+      "still_differs": "first scan stays a pointer cmov instead of the target flag pair, the counting loop is strength-reduced to a decrementing pointer loop, and register roles differ for this and the result",
+      "suspected_cause": "the exact scan and count loop spelling of the original is unknown",
+      "best_similarity": 4.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

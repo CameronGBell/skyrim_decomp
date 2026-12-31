@@ -7,6 +7,7 @@
 // CI hash: 0x108d310 ?Update@bhkBlendCollisionObject@@UEAAXAEBVNiUpdateData@@@Z
 // IsFlagSet, a_flags, a_bit, RecalculateSceneObject, a_collision: GUESS(low)
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "bhkBlendCollisionObject_108d310.h"
 
 // Whether one bit of a flag word is set.

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkArrayResize, Reserve, Fill, FillTo, SetSize, CopyElements, ConstructElements, Assign: GUESS(low)
+// hkArrayResize, Reserve, Fill, FillTo, SetSize, CopyElements, ConstructElements, Construct, Assign: GUESS(low)
 // T, a_array, a_size, a_value, a_to, a_from, a_count, capacity, size, copied, i: GUESS(low)
 #pragma once
 
@@ -42,12 +42,20 @@ struct hkArrayResize
         }
     }
 
+    // Copies one element into memory that holds none yet.
+    template <class T>
+    static void Construct(T* a_to, const T& a_from)
+    {
+        ::new (a_to) T(a_from);
+    }
+
     // Copies a_count elements into memory that holds none yet.
     template <class T>
-    static void ConstructElements(T* a_to, std::int32_t a_count, const T* a_from)
+    // __forceinline: guess: the library declares the construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
+    static __forceinline void ConstructElements(T* a_to, std::int32_t a_count, const T* a_from)
     {
         for (std::int32_t i = 0; i < a_count; ++i) {
-            ::new (&a_to[i]) T(a_from[i]);
+            Construct(&a_to[i], a_from[i]);
         }
     }
 

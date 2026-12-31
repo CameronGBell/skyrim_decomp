@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb69360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Local inertia calculation with normal and fast floating-point recipes, a shared unit scalar and the default toolchain."
+      ],
+      "still_differs": "Load order and register selection differ.",
+      "suspected_cause": "The original scalar expression or helper ordering is unknown.",
+      "best_similarity": 70.0,
+      "similarity_basis": "56 of 80 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

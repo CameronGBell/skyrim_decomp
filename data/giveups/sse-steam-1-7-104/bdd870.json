@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbdd870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one draft with three binary searches and an interpolation"
+      ],
+      "still_differs": "17 bytes too short; ours keeps the sizes of the arrays in registers, the image reads them again",
+      "suspected_cause": "unknown",
+      "best_similarity": 61.2,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x123b640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the Fallout 4 text with the member named at each use, and with plain local pointers in every position",
+        "helpers that take the query, the agent or the values; the obstacle loop as a helper; other orders of the sum; other layouts of agent and obstacle"
+      ],
+      "still_differs": "Only the order in which the radius of the agent and that of the obstacle are loaded for their sum",
+      "suspected_cause": "The agent is reached through an accessor or a type we do not know; a reference to the pointer field gives the order, but it is no source to offer",
+      "best_similarity": 98.0,
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

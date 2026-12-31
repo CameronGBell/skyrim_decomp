@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: ActiveEffectFactory::ReportAddTargetFailure is adapted from the Fallout 4 decompilation; offsets, slots, sizes and constants are read from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_d_o2.cpp:1014
 // Adapted bodies: ActiveEffectFactory::ReportAddTargetFailure from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_d_o2.cpp (CC0-1.0)
@@ -8,34 +8,22 @@
 // ActiveEffectFactory::CheckTargetArgs, CheckTargetArgs::FailReason, kTargetTooPowerful: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ShowHUDMessage_991a30: GUESS(low); ShowHUDMessage in the Fallout 4 body, the address is added here
 // CheckTargetArgs::target, CheckTargetArgs::caster, CheckTargetArgs::magnitude, CheckTargetArgs::effectSetting, CheckTargetArgs::spell, CheckTargetArgs::dualCast, CheckTargetArgs::failReason: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// TESObjectREFR, Actor, MagicTarget, MagicTarget::AddTarget, MagicTarget::GetTargetStatsObject, MagicItem, TESFullName, TESFullName::GetFullNameLength, TESFullName::GetFullName, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// MagicItem, TESFullName, TESFullName::GetFullNameLength, TESFullName::GetFullName, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetReferenceName, FormatString_118990: names from the merged units that call the same two functions
 // MagicItemRecord, g_targetTooPowerfulText_20af8f0, Slot00 to Slot03, unk08, unk14: GUESS(low); placeholders for the parts not used here and local names
 // g_actor31df300: name from the merged unit bsscript/Actor_a00d20.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/magic/MagicTarget.h
+// MagicTarget::GetTargetStatsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/magic/MagicTarget.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class EffectSetting;
-
-class TESObjectREFR
-{
-public:
-    const char* GetReferenceName() const;  // callee at 0x2f0b30, declared only
-};
-
-class Actor : public TESObjectREFR
-{
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();                           // 00
-    virtual bool AddTarget();                         // 01
-    virtual TESObjectREFR* GetTargetStatsObject();  // 02
-};
 
 // The record parts of a spell that come before its name.
 class MagicItemRecord

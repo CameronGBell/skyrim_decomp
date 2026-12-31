@@ -1,19 +1,14 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0x36cb20 Function36cb20
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names and sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x36cb20 AddEffect36cb20
+// CI hash: 0x36cb20 ?AddEffect36cb20@@YAIPEAV?$BSTArray@VEffect@@VBSTArrayHeapAllocator@@@@PEAVEffectSetting@@MI@Z
 // Adapted bodies: none.
 #include "FreeFunction_36cb20.h"
 
-// Find a slot and populate the selected entry when one is available.
-unsigned Function36cb20(List36cb20* list, void* value, float weight, unsigned flags)
+// Appends an effect without an area.
+std::uint32_t AddEffect36cb20(EffectArrayBase36ca70* a_effects, EffectSetting* a_base, float a_magnitude, std::uint32_t a_duration)
 {
-    unsigned slot;
-    {
-        Visitor36cb20 visitor(list);
-        slot = Find36cb20(&list->index, &visitor, list->count, sizeof(Entry36cb20));
-    }
-    if (slot != ~0u)
-        Assign36cb20(&list->entries[slot], value, weight, flags, 0);
-    return slot;
+    return AppendEffect(*a_effects, a_base, a_magnitude, a_duration);
 }

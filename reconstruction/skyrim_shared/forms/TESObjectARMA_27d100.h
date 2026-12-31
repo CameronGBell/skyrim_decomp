@@ -3,27 +3,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_f_o2.cpp:493
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectARMA::CountWeightModels, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_f_o2.cpp (CC0-1.0).
-// TESObjectARMA, TESModelTextureSwap, TESModelTextureSwap::GetModel, bipedModels: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the two models at 0x50 and the pair of bytes before them
-// TESObjectARMA::CountWeightModels, weightModelCounts, unk00, unk44, unk08, Slot00, Slot01, Slot02, Slot03: GUESS(low)
+// TESObjectARMA, TESModelTextureSwap::GetModel, bipedModels: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the two models at 0x50 and the pair of bytes before them
+// TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
+// TESObjectARMA::CountWeightModels, weightModelCounts, unk00, unk44: GUESS(low)
 // MeshFileExists1d1610: GUESS(low)
 // FormatText_118990, g_meshFolderName1815f18, g_folderAndNameFormat1815f20: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "TESForm_2636c0.h"
 
-// Partial view of a model component with alternate textures.
-class TESModelTextureSwap
-{
-public:
-    virtual void Slot00();                 // 00
-    virtual void Slot01();                 // 01
-    virtual void Slot02();                 // 02
-    virtual void Slot03();                 // 03
-    virtual const char* GetModel() const;  // 04
-
-    std::uint64_t unk08[6];  // 08
-};
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 class TESObjectARMA

@@ -1,18 +1,52 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
-// Code origin: original reconstruction using the pinned image and labelled declarations.
-// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
+// Code origin: original reconstruction using the pinned image and labelled declarations, but for the constructor of TypeInfo.
+// Adapted bodies: TypeInfo::TypeInfo from momusdigital/f4_decomp@ac7151ed f4blk_142790000_4_f4.cpp:215, by way of bsscript/IFuncCallQuery_14dd760.h; BSSpinLock::Lock and BSSpinLock::Unlock have the steps of the community bodies; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
+// TypeInfo, TypeInfo::RawType, kNone, varType, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// rawType, data and the constructor of TypeInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/IFuncCallQuery_14dd760.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:19 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, IVirtualMachine, BSSpinLock and its members, Variable, ReturnFromLatent, VM timer and event queue names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IFunctionArguments, IVirtualMachine::SendEvent, IObjectHandlePolicy::ReleaseHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM layout, isFrozen, impl, memoryPagePolicy, handlePolicy, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, IVirtualMachine, BSSpinLock, BSSpinLock::owningThread, BSSpinLock::lockCount, Variable, ReturnFromLatent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IFunctionArguments, IVirtualMachine::SendEvent, IObjectHandlePolicy::ReleaseHandle, StatsEvent, BSTEventSource, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// frozenLock, currentVMTimeLock, currentVMTime, currentVMMenuModeTime, currentVMGameTime, currentVMDaysPassed, queuedWaitEventLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedLOSEventCheckLock, queuedLOSEventChecks, currentLOSEventCheckIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SimpleAllocMemoryPagePolicy, minPageSize, maxPageSize, maxAllocatedMemory, ignoreMemoryLimit, dataLock, currentMemorySize, maxAdditionalAllocations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, notifying: CRASHLOGGER_PDB(59818@2026.10.24)
+// HandleTable, capacity, freeCount, lastFree, sentinel, entries, objectHandlesLock, objectHandles, handleReferences, statsEventSource, updating: GUESS(low)
+// isFrozen, impl, memoryPagePolicy, handlePolicy, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::Update, GetCurrentVMTime, GetCurrentVMMenuModeTime, GetCurrentVMGameTime, UpdateLOSEvents, WaitingTimer, ScriptWantsUpdate, ScriptUpdateCompare: SYMBOLS(tesv-2013-map)
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, QSize, QBuffer, QAllocSize: SYMBOLS(tesv-2013-map)
 // BSTArray::Add, AddUninitialized, ConstructItems, DestructItems, MoveItems, RemoveFast, RemoveLast, Swap, BSTArrayInternal::SwapItems: SYMBOLS(tesv-2013-map)
 // BSTBinaryHeap, PeekImpl, PopImpl, PushImpl, MoveUp, MoveDown, BSTDefaultBinaryHeap, BSTPriorityQueue, Peek, Pop, Push, GreaterThanOperator: SYMBOLS(tesv-2013-map)
 // ScopedSpinLock, g_memoryContext_tls_0x768, ScriptRegistryContext, BSTArrayAllocatorFunctor, BSTArrayBase::MoveItems, SwapBytes, BSTArrayNoIndex: GUESS(low)
 // WaitingTimer and ScriptWantsUpdate field names, refCount, timing settings, statistics, ScriptEventName, ReportMissingEventName: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:467 resembles BSTSmartPointerIntrusiveRefCount::Acquire (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:473 resembles BSTSmartPointerIntrusiveRefCount::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:166 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:169 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:91 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d03c10.cpp:84 resembles BSTArray::Add (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:181 resembles BSTArray::RemoveFast (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:198 resembles BSTArray::RemoveLast (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14076e5b0.cpp:119 resembles BSTArray::AddUninitialized (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b7ac70.cpp:177 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_2_f4_mbsscraparray-bstarray.cpp:68 resembles BSTArray::DestructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same steps as the community body, as in bscore/BSSpinLockGuard_199fa0.cpp
+// fastSpinThreshold: GUESS(low); the community header has a constant of this meaning and value
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
+// PlayerCharacter, PlayerCharacter::IsInTransition, gPlayerCharacter, ReadPerformanceCounter, HandlePolicy::ProcessDeferredReleases, ZeroFunctionArguments: GUESS(low)
+// IVirtualMachine::FormatAndPostMessage, IVirtualMachine::Update: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -25,6 +59,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() no
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 enum : std::uint32_t { ScriptRegistryContext = 20 };
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds) noexcept;
 
 class AutoMemContext
 {
@@ -47,7 +83,46 @@ private:
 class BSSpinLock
 {
 public:
-    void Lock(std::uint32_t pauseAttempts = 0) noexcept;
+    // Takes the lock: spins first, then sleeps between tries. The thread that holds it may take it again.
+    void Lock(std::uint32_t pauseAttempts = 0) noexcept  // also called out of line, at 0x1b4d80
+    {
+        const auto thread = GetCurrentThreadId();
+        // Observe the owning thread before testing for recursion.
+        _mm_lfence();
+        if (owningThread == thread) {
+            // Take one more recursive hold atomically.
+            _InterlockedIncrement(&lockCount);
+        } else {
+            constexpr std::uint32_t fastSpinThreshold = 10000;
+            std::uint32_t sleeps = 0;
+            std::uint32_t spins = 0;
+            bool acquired = TryLock();
+            if (!acquired) {
+                do {
+                    ++spins;
+                    _mm_pause();  // let the owner release before trying again
+                    acquired = TryLock();
+                    if (acquired) {
+                        break;
+                    }
+                } while (spins < pauseAttempts);
+                while (!acquired) {
+                    if (sleeps < fastSpinThreshold) {
+                        ++sleeps;
+                        Sleep(0);
+                    } else {
+                        Sleep(1);
+                    }
+                    acquired = TryLock();
+                }
+                // Observe writes from the previous owner.
+                _mm_lfence();
+            }
+            owningThread = thread;
+            // Publish the owner before proceeding.
+            _mm_sfence();
+        }
+    }
 
     bool TryLock() noexcept
     {
@@ -87,6 +162,7 @@ public:
 
     ~ScopedSpinLock()
     {
+        // NOTE: original tests the pointer although it always has one.
         if (lock) {
             lock->Unlock();
         }
@@ -95,6 +171,10 @@ public:
 private:
     BSSpinLock* lock;
 };
+
+// g_text_1991f00, g_text_1991f10: GUESS(low) STANDIN; the names of the two update events
+extern const char g_text_1991f00[];
+extern const char g_text_1991f10[];
 
 class BSFixedString
 {
@@ -108,7 +188,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
@@ -176,29 +258,40 @@ public:
 
 namespace BSScript
 {
+    // The type of a script value: a plain type or the address of an object type.
+    class TypeInfo
+    {
+    public:
+        enum RawType : std::uint32_t
+        {
+            kNone = 0
+        };
+
+        explicit TypeInfo(RawType type)
+        {
+            data = 0;
+            rawType = type;
+        }
+
+    private:
+        union
+        {
+            std::uint32_t rawType;
+            std::uint64_t data;
+        };
+    };
+
     class Variable
     {
     public:
-        Variable()
-        {
-            type.builtin = 0;
-            payload = 0;
-        }
+        Variable() : varType(TypeInfo::kNone), value(0) {}
         ~Variable() { Reset(); }
 
     private:
-        union Type
-        {
-            Type() : classType(nullptr) {}
-
-            const void* classType;
-            std::uint32_t builtin;
-        };
-
         void Reset();
 
-        Type type;              // 00
-        std::uint64_t payload;  // 08
+        TypeInfo varType;     // 00
+        std::uint64_t value;  // 08
     };
 
     class ArgumentList;
@@ -511,39 +604,79 @@ public:
     bool Push(const T& item) { return this->PushImpl(item); }
 };
 
-struct MemoryPagePolicy
+// Its virtual functions are left out; nothing here calls them.
+struct SimpleAllocMemoryPagePolicy
 {
-    std::uint8_t unknown00[0x20];
-    std::uint32_t usedMemory;  // 20
+    void* virtualTable;                      // 00
+    std::uint32_t minPageSize;               // 08
+    std::uint32_t maxPageSize;               // 0C
+    std::uint32_t maxAllocatedMemory;        // 10
+    bool ignoreMemoryLimit;                  // 14
+    BSSpinLock dataLock;                     // 18
+    std::uint32_t currentMemorySize;         // 20
+    std::uint32_t maxAdditionalAllocations;  // 24
 };
+static_assert(sizeof(SimpleAllocMemoryPagePolicy) == 0x28, "SimpleAllocMemoryPagePolicy size");
 
 namespace SkyrimScript
 {
+    // A hash table; what its entries hold is not known.
+    struct HandleTable
+    {
+        std::uint32_t size() const { return capacity - freeCount; }
+
+        std::uint64_t unknown00;  // 00
+        std::uint32_t unknown08;  // 08
+        std::uint32_t capacity;   // 0C
+        std::uint32_t freeCount;  // 10
+        std::uint32_t lastFree;   // 14
+        const void* sentinel;     // 18
+        std::uint64_t unknown20;  // 20
+        void* entries;            // 28
+    };
+    static_assert(sizeof(HandleTable) == 0x30, "HandleTable size");
+
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
     public:
         void ReleaseHandle(VMHandle handle) override;
         void ProcessDeferredReleases();
 
-        BSSpinLock lock;                      // 08
-        std::uint8_t unknown10[0xC];
-        std::uint32_t handleCapacity;         // 1C
-        std::uint32_t availableHandleCount;   // 20
+        BSSpinLock objectHandlesLock;  // 08
+        HandleTable objectHandles;     // 10
+        HandleTable handleReferences;  // 40
+    };
+    static_assert(sizeof(HandlePolicy) == 0x70, "HandlePolicy size");
+}
+
+namespace BSScript
+{
+    // The numbers of one update.
+    struct StatsEvent
+    {
+        std::uint32_t queuedUpdateEvents;  // 00
+        std::uint32_t queuedLOSEvents;     // 04
+        std::uint32_t handlesInUse;        // 08
+        std::uint32_t scriptMemory;        // 0C
     };
 }
 
-struct UpdateStatistics
-{
-    std::uint32_t queuedUpdateEvents;  // 00
-    std::uint32_t queuedLOSEvents;     // 04
-    std::uint32_t handlesInUse;        // 08
-    std::uint32_t scriptMemory;        // 0C
-};
+template <class Event>
+class BSTEventSink;
 
-struct StatsEventSource
+template <class Event>
+class BSTEventSource
 {
-    void SendEvent(const UpdateStatistics& report);
+public:
+    void SendEvent(const Event& event);  // callee at 0x9f1940
+
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock lock;                                    // 48
+    bool notifying;                                     // 50
 };
+static_assert(sizeof(BSTEventSource<BSScript::StatsEvent>) == 0x58, "BSTEventSource size");
 
 class SkyrimVM
 {
@@ -586,14 +719,13 @@ private:
     void UpdateLOSEvents();
 
     std::uint8_t unknown000[0x1B8];
-    StatsEventSource statsEventSource;  // 1B8
-    std::uint8_t unknown1B9[0x57];
+    BSTEventSource<BSScript::StatsEvent> statsEventSource;  // 1B8, a base class in the community headers
     BSScript::IVirtualMachine* impl;    // 210
     std::uint8_t unknown218[0x10];
-    MemoryPagePolicy memoryPagePolicy;  // 228
-    std::uint8_t unknown24C[0xEC];
+    SimpleAllocMemoryPagePolicy memoryPagePolicy;  // 228
+    std::uint8_t unknown250[0xE8];
     SkyrimScript::HandlePolicy handlePolicy;  // 338
-    std::uint8_t unknown360[0x328];
+    std::uint8_t unknown3A8[0x2E0];
     BSSpinLock frozenLock;              // 688
     bool isFrozen;                      // 690
     BSSpinLock currentVMTimeLock;       // 694
@@ -615,3 +747,31 @@ private:
 };
 static_assert(sizeof(SkyrimVM::WaitingTimer) == 0x10, "Waiting timer size");
 static_assert(sizeof(SkyrimVM::ScriptWantsUpdate) == 0x18, "Update event size");
+
+// Timing settings and VM update guards: GUESS(low)
+extern float gScriptUpdateBudget;
+extern float gTicksPerSecond;
+extern float gSecondsPerTick;
+extern std::uint32_t gVMClock;
+extern bool gMenuMode;
+extern bool gPaused;
+extern const char gClockReversedFormat[];
+extern "C" int sprintf_s(char*, std::size_t, const char*, ...) noexcept;
+
+std::int64_t ReadPerformanceCounter();
+
+// Calendar::GetDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
+// gCalendar: GUESS(low)
+class Calendar
+{
+public:
+    float GetDaysPassed() const;
+};
+extern Calendar* gCalendar;
+
+class PlayerCharacter
+{
+public:
+    bool IsInTransition() const;
+};
+extern PlayerCharacter* gPlayerCharacter;

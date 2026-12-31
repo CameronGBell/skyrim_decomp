@@ -5,12 +5,13 @@
 // WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk0C, unk10, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
 // Session, GetLanguage, GetSecondLanguage1305850, GetCountry, GetToken, GetUnk1305380: GUESS(low) STANDIN; the merged units for these functions declare one class for each
 // GameState12fc810, GetGameState12fc810, GetPlatform12fc9a0, GetUnk1C5: GUESS(low) STANDIN; the merged units for these functions declare them under other names and with other classes
-// ReplyError, OptionalValue, OptionalFlag, FormattedText1355310, GetPlatformName, GetServiceName, GetLanguageName, GetCountryName, error, length, text, value, hasValue, kInvalidRequest, Reject, HasText, g_jsonContentType, g_true, g_false: GUESS(low) STANDIN
+// ReplyError, OptionalValue, OptionalFlag, OptionalStorage, Reset, FormattedText1355310, GetPlatformName, GetServiceName, GetLanguageName, GetCountryName, error, length, text, value, hasValue, kInvalidRequest, Reject, HasText, g_jsonContentType, g_true, g_false: GUESS(low) STANDIN
 // WebRequestRows, count, inlineRows, unk1020: GUESS(low) STANDIN; the list after the text, as in the merged RequestResult_12ffec0.h, which leaves its size open; the merged RequestBody in ServiceRequest.h has the same room there
 // RequestLabel, label, Set, kMaxLength, g_tooLongMessage, unk217F8: GUESS(low) STANDIN; by the short kind name that one request writes there
 // IsEmpty128eed0: GUESS(low) STANDIN; the merged Obj128eed0.h declares the same function as a member of a class it does not identify
 // ValueText: GUESS(low) STANDIN; the merged ToValue in TextBuffer1407990.h declares the same constructors, but keeps its heap part as three pointers of its own
-// FixedString, Get, Format, Assign, heap, inlineText: GUESS(low) STANDIN; a warning text of the program calls this kind of buffer a FixedString; the merged InlineText in ServiceRequest.h is the same buffer with its heap part as three pointers of its own
+// FixedString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
+// Get, Format, Assign, heap, inlineText: GUESS(low) STANDIN; a warning text of the program calls this kind of buffer a FixedString; the merged InlineText in ServiceRequest.h is the same buffer with its heap part as three pointers of its own
 // HookAllocator1281c90: declared and labelled in FixedVector1281c90.h; CountCharacters_128eb90: declared and labelled in RecordUpdates.h
 // SetDefaultHeaders, SetSession, SetPlatformHeader, SetDefaultHeaders13d3fc0, SetDefaultHeaders13d3de0, SetUnk13d70e0, SetSession13d49e0, SetSession13d4750, SetClientSessionHeader, SetSessionHeader13d3f00, SetLanguageHeader, SetContentType, DoNothing13d4070, HideRequestFieldValue, HideResponseFieldValue, SetSessionId: GUESS(low); by the header or list each one fills
 // BeginObject, EndObject, BeginNamedObject, BeginArray, EndArray, BeginElement, Add, AddElement, AddRaw, AddValue, AddId, IdText, a_id, Separate, AddName, Append: GUESS(low); by the JSON each one writes
@@ -25,6 +26,7 @@
 #include <cstdint>
 #include <cstring>
 #include <memory>
+#include <new>
 #include <utility>
 #include <vector>
 
@@ -137,20 +139,39 @@ struct OptionalValue
     bool  hasValue;  // sizeof(Value)
 };
 
-// A yes or no that may be missing. Unlike OptionalValue it forgets the value when it is destroyed.
-struct OptionalFlag
+// The contained object lives only while the optional has a value.
+template <class Value>
+struct OptionalStorage
 {
-    OptionalFlag(const OptionalFlag& a_other);  // declared only; the compiler copies the argument for the callee because of it
+    OptionalStorage() : hasValue(false) {}
 
-    ~OptionalFlag()
+    OptionalStorage(const OptionalStorage& a_other) : hasValue(a_other.hasValue)
     {
         if (hasValue) {
+            new (&value) Value(a_other.value);
+        }
+    }
+
+    // Discards an engaged value.
+    void Reset()
+    {
+        if (hasValue) {
+            value.~Value();
             hasValue = false;
         }
     }
 
-    bool value;     // 00
-    bool hasValue;  // 01
+    ~OptionalStorage() { Reset(); }
+
+    union {
+        Value value;  // 00
+    };
+    bool hasValue;  // sizeof(Value)
+};
+
+// A yes or no that may be missing.
+struct OptionalFlag : OptionalStorage<bool>
+{
 };
 
 // A number or a text written with a printf format.

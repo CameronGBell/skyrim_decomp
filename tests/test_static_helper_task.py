@@ -358,7 +358,7 @@ import test_pr_bot_replay as replay  # noqa: E402
 class BotHelperCompareTests(replay.Replay):
     """The bot compares a hinted helper as its own one-function internal task and keeps the unit's other functions."""
 
-    def compare(self, retry_passes):
+    def compare(self, retry_passes=True, *, outcomes=(), candidate=True):
         # Never this machine's runners config; its lookup runs git through the faked subprocess.run.
         patched = mock.patch('runners.for_attempt', return_value=None)
         patched.start()
@@ -373,7 +373,7 @@ class BotHelperCompareTests(replay.Replay):
         retry = task.with_name(task.name + f'-static-{RVA:x}')
         self.bot.config['compare_prefetch'] = False
         blob = helper_object()
-        seen = []
+        self.runs = seen = []
 
         def run(argv, **kw):
             if str(argv[1]).endswith('export_pack.py'):
@@ -387,20 +387,33 @@ class BotHelperCompareTests(replay.Replay):
             dest = Path(argv[2])
             seen.append(dest)
             info = json.loads((dest / 'task.json').read_text())
-            for fn in info['functions']:
-                report = dest / 'attempts/001' / fn['rva'] / 'report.json'
-                report.parent.mkdir(parents=True)
-                if dest == task:
-                    (dest / 'attempts/001/candidate.obj').write_bytes(blob)
-                    ok = fn['rva'] == '0x1000'
-                    report.write_text(json.dumps(dict(result='pass') if ok else dict(
-                        result='fail', reason='candidate-boundary-unsupported', detail='task symbol is not external')))
+            if dest == retry:
+                self.assertEqual(info['task_schema'], 2)
+                self.assertIn('internal_selector', info['functions'][0])
+                number = seen.count(retry)
+                if number <= len(outcomes):
+                    code, text = outcomes[number - 1]
+                    if isinstance(code, Exception):
+                        raise code
                 else:
-                    self.assertEqual(info['task_schema'], 2)
-                    self.assertIn('internal_selector', fn)
-                    report.write_text(json.dumps(dict(result='pass' if retry_passes else 'fail', reason='differs')))
-            ok = dest != task and retry_passes
-            return subprocess.CompletedProcess(argv, int(not ok and dest != task), b'', b'')
+                    code = int(not retry_passes)
+                    text = json.dumps(dict(result='pass' if retry_passes else 'fail', reason='differs'))
+                if text is not None:
+                    report = dest / f'attempts/{number:03d}/{hex(RVA)}/report.json'
+                    report.parent.mkdir(parents=True)
+                    report.write_text(text)
+                return subprocess.CompletedProcess(argv, code, b'', b'')
+            self.assertEqual(dest, task)
+            folder = dest / f'attempts/{seen.count(task):03d}'
+            folder.mkdir(parents=True)
+            if candidate:
+                (folder / 'candidate.obj').write_bytes(blob)
+            for fn in info['functions']:
+                report = folder / fn['rva'] / 'report.json'
+                report.parent.mkdir()
+                report.write_text(json.dumps(dict(result='pass') if fn['rva'] == '0x1000' else dict(
+                    result='fail', reason='candidate-boundary-unsupported', detail='task symbol is not external')))
+            return subprocess.CompletedProcess(argv, 1, b'', b'')
 
         with mock.patch.object(self.bot, 'run', run), mock.patch('local_load.limit', return_value=None), \
                 mock.patch('bind.find_undname', return_value=None):
@@ -417,9 +430,88 @@ class BotHelperCompareTests(replay.Replay):
         self.assertTrue(all(k.startswith('local-') for k in smap), smap)
 
     def test_a_failing_helper_stays_failed_with_its_own_reason(self):
-        results, task, retry, _ = self.compare(False)
+        results, task, retry, seen = self.compare(False)
         self.assertEqual(results, {0x1000: 'pass', RVA: 'fail'})
+        self.assertEqual(seen, [task, retry])
         self.assertFalse(retry.exists())
+
+    def test_a_missing_helper_verdict_retries_only_the_helper(self):
+        results, task, retry, seen = self.compare(outcomes=[(3, None)])
+        self.assertEqual(seen, [task, retry, retry])
+        self.assertEqual(results, {0x1000: 'pass', RVA: 'pass'})
+        self.assertTrue((retry / f'attempts/002/{hex(RVA)}/report.json').is_file())
+        self.assertFalse((task / f'attempts/001/{hex(RVA)}/report.json').exists())
+
+    def test_a_real_mismatch_after_retry_is_final(self):
+        results, task, retry, seen = self.compare(outcomes=[
+            (1, '{'), (1, json.dumps(dict(result='fail', reason='relocation-target-mismatch')))])
+        self.assertEqual(seen, [task, retry, retry])
+        self.assertEqual(results[RVA], 'fail')
+        self.assertEqual(self.bot.host2_why['7-abcdef14'][RVA], 'reference')
+        self.assertFalse(retry.exists())
+
+    def test_a_timeout_and_a_missing_report_share_one_retry(self):
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(outcomes=[(subprocess.TimeoutExpired('attempt', 1), None), (1, None)])
+        self.assertEqual(len(self.runs), 3)
+
+    def test_a_retry_cannot_use_the_report_of_an_aborted_attempt(self):
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(outcomes=[(2, '{"result":"pass"}'), (0, None)])
+        self.assertEqual(len(self.runs), 3)
+
+    def test_two_incomplete_helper_runs_are_a_host_failure(self):
+        for code, text in [(0, None), (1, '{'), (1, '[]'), (1, '{}'), (1, '{"result":"error"}'),
+                           (3, None), (4, None), (2, None)]:
+            with self.subTest(code=code, text=text):
+                with self.assertRaises(pr_bot.HostFailure):
+                    self.compare(outcomes=[(code, text)] * 2)
+                self.assertEqual(len(self.runs), 3)
+
+    def test_a_helper_build_error_retries_with_a_clean_directory(self):
+        build = sht.build
+
+        def flaky(repo, task, fn, symbol, blob, dest, *args, **kwargs):
+            if make.call_count == 1:
+                dest.mkdir()
+                (dest / 'partial').touch()
+                raise OSError('interrupted')
+            self.assertFalse((dest / 'partial').exists())
+            return build(repo, task, fn, symbol, blob, dest, *args, **kwargs)
+
+        with mock.patch.object(sht, 'build', side_effect=flaky) as make:
+            results, task, retry, seen = self.compare()
+        self.assertEqual(make.call_count, 2)
+        self.assertEqual(seen, [task, retry])
+        self.assertEqual(results[RVA], 'pass')
+
+    def test_an_object_isolation_refuses_twice_keeps_its_failure(self):
+        with mock.patch.object(sht, 'build', side_effect=ValueError('several static symbols')) as make:
+            results, task, _, seen = self.compare()
+        self.assertEqual(make.call_count, 2)
+        self.assertEqual(seen, [task])
+        self.assertEqual(results, {0x1000: 'pass', RVA: 'fail'})
+
+    def test_a_persistent_isolation_error_is_a_host_failure(self):
+        with mock.patch.object(sht, 'build', side_effect=OSError('private detail')) as make:
+            with self.assertRaises(pr_bot.HostFailure) as caught:
+                self.compare()
+        self.assertEqual(make.call_count, 2)
+        self.assertNotIn('private detail', caught.exception.public)
+        self.assertEqual(len(self.runs), 1)
+
+    def test_a_named_helper_needs_the_grouped_object(self):
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(candidate=False)
+        self.assertEqual(len(self.runs), 2)
+        self.assertEqual(self.runs[0], self.runs[1])
+
+    def test_no_admitted_helper_keeps_the_external_failure(self):
+        with mock.patch.object(sht, 'find', return_value=None) as find:
+            results, task, _, seen = self.compare()
+        self.assertEqual(find.call_count, 1)
+        self.assertEqual(seen, [task])
+        self.assertEqual(results[RVA], 'fail')
 
     def test_the_record_step_publishes_the_helpers_map_without_binding_by_name(self):
         _, _, retry, _ = self.compare(True)

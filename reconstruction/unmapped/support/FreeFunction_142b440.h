@@ -39,4 +39,5 @@ static_assert(offsetof(PointerVec_142b440, first) == 0x00, "PointerVec_142b440::
 static_assert(offsetof(PointerVec_142b440, last) == 0x08, "PointerVec_142b440::last offset mismatch");
 static_assert(offsetof(PointerVec_142b440, end) == 0x10, "PointerVec_142b440::end offset mismatch");
 
-void Function142b440(PointerVec_142b440* self, std::size_t newCap);
+template <class Element, class Vector>
+void Function142b440(Vector* vec, std::size_t newCap);

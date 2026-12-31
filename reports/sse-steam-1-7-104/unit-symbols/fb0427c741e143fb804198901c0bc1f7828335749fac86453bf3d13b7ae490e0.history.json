@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb0427c741e143fb804198901c0bc1f7828335749fac86453bf3d13b7ae490e0.json",
+  "versions": [
+    {
+      "sha256": "fb0427c741e143fb804198901c0bc1f7828335749fac86453bf3d13b7ae490e0",
+      "base": null,
+      "added": [
+        "?CanProcess@ShoutHandler@@QEAA_NPEAVInputEvent@@@Z",
+        "?g_userEvents32048d0@@3PEAUUserEvents@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?IsOnFlyingMount@Actor@@QEAA_NXZ",
+        "?IsOnMount@Actor@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

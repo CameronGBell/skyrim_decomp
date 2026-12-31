@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f09140e95eaeed25f03f3c8f16b4e2e8fe20473f39d64e4b9a1fd5da76c55f45.json",
+  "versions": [
+    {
+      "sha256": "f09140e95eaeed25f03f3c8f16b4e2e8fe20473f39d64e4b9a1fd5da76c55f45",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@42652ee0",
+        "__real@3f800000",
+        "?Function41fda0@@YAMPEAVActorValueOwner@@PEBVTESObjectWEAP@@MM_N222@Z",
+        "?fGunSpreadSkillMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadSkillBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadCondMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadCondBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?GetClampedActorValue@ActorValueOwner@@QEAAMW4ActorValue@@@Z",
+        "?fGunSpreadDriftMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadArmMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadHeadMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadArmBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadHeadBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadDriftBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadIronSightsMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadIronSightsBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadCrouchMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?fGunSpreadCrouchBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadWalkMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadWalkBase@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadRunMult@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fGunSpreadRunBase@@3V?$SettingT@VGameSettingCollection@@@@A"
+      ]
+    }
+  ]
+}

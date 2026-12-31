@@ -5,7 +5,9 @@
 // Adapted bodies: none
 // 0x1797a80 g_object20b6428 (teardown)
 // CI hash: 0x1797a80 ??__Fg_object20b6428@@YAXXZ
+// The preinitialized table identifies MemoryManagerFileFactory. Startup at 0xa0140
+// publishes this object at 0x3242618. Only the interface portion is modelled here.
 #include "Object1797a80.h"
 
 // Destroys the object when the program ends.
-Object1797a80 g_object20b6428;
+MemoryManagerFileFactory g_object20b6428;

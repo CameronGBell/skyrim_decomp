@@ -39,9 +39,9 @@ SOFTWARE.
 */
 
 #include <cstdint>
-// BaseFormComponent, TESFileArray, TESFileContainer, array, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN
+#include "../../declarations/BaseFormComponent.h"
+// TESFileArray, TESFileContainer, array, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN
 class TESFileArray;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileContainer { public: TESFileArray* array; };
 class TESForm : public BaseFormComponent { public: TESFileContainer sourceFiles; std::uint32_t formFlags; std::uint32_t formID; std::uint16_t inGameFormFlags; std::uint8_t formType; };
 // TESConditionItem, TESCondition, head, IDLE_DATA, loopMin, loopMax, flags, animationGroupSelection, replayDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT) STANDIN

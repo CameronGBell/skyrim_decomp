@@ -16,6 +16,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "as 0x934ed0"
+      ],
+      "still_differs": "as in 0x934ed0, whose body it contains",
+      "suspected_cause": "as 0x934ed0",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other constructors of the iterator",
+        "wrappers for the callback",
+        "other loops and argument accessors"
+      ],
+      "still_differs": "the size agrees; the first cleanup flag and the reads of the arguments come in another order",
+      "suspected_cause": "not known",
+      "best_similarity": 95.6,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

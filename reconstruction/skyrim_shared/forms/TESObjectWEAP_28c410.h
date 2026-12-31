@@ -2,23 +2,14 @@
 // Code origin: original handwritten reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectWEAP, TESObjectWEAP::Data, TESObjectWEAP::weaponData, TESObjectWEAP::Data::animationType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting, Setting::Data, Setting::data, Setting::Data::f: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectWEAP::Function28c410, g_weaponTypeSettings, unk000, unobservedPrefix, storage: GUESS(low); settings table purpose is unknown
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// TESObjectWEAP::Function28c410, g_weaponTypeSettings, unk000, unobservedPrefix: GUESS(low); settings table purpose is unknown
+// Setting::data, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class Setting
-{
-public:
-    virtual ~Setting();
-    union Data {
-        float f;
-        std::uint64_t storage;
-    };
-    Data data;
-};
+#include "../../skyrim/ai/combat/Setting.h"
 
 extern Setting* g_weaponTypeSettings[];
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf5fe60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "over 600 forms: the product in its own block, orders of statements, conditions, matrix classes, three settings"
+      ],
+      "still_differs": "one float register is saved later in the same block; about 1% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 99.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,10 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_8_f4.cpp:207
 // Adapted bodies: TESActorBaseData::CopyComponent from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_8_f4.cpp:207 (CC0-1.0)
-// TESActorBaseData, TESActorBase, TESForm, TESBoundObject, BaseFormComponent, TESActorBaseData::CopyComponent, ACTOR_BASE_DATA, FACTION_RANK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorBaseData, TESActorBase, TESActorBaseData::CopyComponent, ACTOR_BASE_DATA, FACTION_RANK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // SetFlags, SetMagickaOffset, SetStaminaOffset, SetHealthOffset, SetLevel, SetCalcLevelMin, SetCalcLevelMax, SetSpeedMult, SetBaseDisposition, AddFormChange, ClearFactions, CopyFactions: SYMBOLS(tesv-2013-map)
-// BGSVoiceType, TESLevItem, InitializeDataComponent, ClearDataComponent, a_rhs, InitializeData, ClearData, Load, a_file, LoadPartial, LoadEdit, CreateDuplicateForm, a_createEditorID, a_arg2, AddChange, a_changeFlags, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, CopyFromTemplateForms, GetIsGhost, GetInvulnerable, GetVoiceType, actorData, deathItem, voiceType, baseTemplateForm, templateForms, factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FactionRankArray, unk08, unk20, Grow, a_capacity, SetSize, a_size, capacity, Clear, data, unk0C, size, unk14, CopyTo_1de0b0, a_source, a_target, a_template, Slot07, a_value, context: GUESS(low)
+// BGSVoiceType, TESLevItem, a_rhs, AddChange, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, CopyFromTemplateForms, GetIsGhost, GetInvulnerable, GetVoiceType, actorData, deathItem, voiceType, baseTemplateForm, templateForms, factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FactionRankArray, Grow, a_capacity, SetSize, a_size, capacity, Clear, data, unk0C, size, unk14, CopyTo_1de0b0, a_source, a_target, a_template, Slot07, a_value, context: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesactorbasedata.cpp:271 resembles TESActorBaseData::SetFlags (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesactorbasedata.cpp:301 resembles TESActorBaseData::SetLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesactorbasedata.cpp:281 resembles TESActorBaseData::SetCalcLevelMin (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -18,40 +21,14 @@
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "TESForm_6b3a20.h"
 
 class BGSVoiceType;
 class TESLevItem;
 struct FACTION_RANK;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                         // 00
-    virtual void InitializeDataComponent();               // 01
-    virtual void ClearDataComponent();                    // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();                              // 04
-    virtual void ClearData();                                   // 05
-    virtual bool Load(void* a_file);                            // 06
-    virtual bool LoadPartial(void* a_file);                     // 07
-    virtual bool LoadEdit(void* a_file);                        // 08
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_arg2);  // 09
-    virtual bool AddChange(std::uint32_t a_changeFlags);        // 0A
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESBoundObject : public TESForm
-{
-public:
-    std::uint8_t unk20[0x10];  // 20
-};
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 struct FactionRankArray

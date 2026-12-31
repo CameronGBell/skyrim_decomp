@@ -21,6 +21,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/331740.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms: the loop over the list with four kinds of iterators"
+      ],
+      "still_differs": "every saved register is one home slot lower than in the target; about 5% of the instructions",
+      "suspected_cause": "a further by-value parameter",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

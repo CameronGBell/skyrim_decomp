@@ -1,5 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: the destructor and the list class follow the merged unit for the deleting twin at 0xfce500 (unmapped/support/BSMultiBoundRoom_fce500); the array class follows the merged bscore/BSTArray.h, with an accessor for its elements.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_f4.cpp:35 resembles NiTPointerList::~NiTPointerList (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:163 resembles BSTArray::Clear (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundRoom, BSMultiBoundNode: EXE_RTTI STANDIN; partial views
 // BSMultiBoundRoom::~BSMultiBoundRoom, portalList, occluderList, joinedMultiBoundList, lights: CRASHLOGGER_PDB(59818@2026.10.24)

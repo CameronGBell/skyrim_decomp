@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// BGSAttackDataForm, BGSAttackDataForm::CopyComponent, BaseFormComponent: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSAttackDataForm, BGSAttackDataForm::CopyComponent: CRASHLOGGER_PDB(59818@2026.10.24)
 // AttackDataMap, RefCountedPtr, attackMap, rhs: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../../../declarations/BaseFormComponent.h"
 
 class AttackDataMap
 {
@@ -52,15 +53,6 @@ struct RefCountedPtr
     explicit operator bool() const { return ptr != nullptr; }
 
     T* ptr;  // 0x00
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* rhs);
 };
 
 class BGSAttackDataForm : public BaseFormComponent

@@ -5,14 +5,14 @@
 // Adapted bodies: none.
 #include "FreeFunction_11a0370.h"
 
-// Applies a_data, flags, and scale to a_obj when a_enable is non-zero, or forwards defaults to Helper11A16F0.
+// Applies a_data, flags, and scale to a_obj when a_enable is non-zero, or forwards a warning to Helper11A16F0.
 void Function11a0370(Obj11a0370* a_obj, const Data11a0370* a_data, std::uint32_t a_enable, std::uint32_t a_setFlag, double a_scale)
 {
     if (a_obj == nullptr) {
         return;
     }
     if (a_enable == 0u) {
-        Helper11A16F0(a_obj, &g_default11a0370, 0u, a_setFlag, a_scale);
+        Helper11A16F0(a_obj, g_warning11a0370, 0u);
         return;
     }
     a_obj->flags154 |= 0x80u;

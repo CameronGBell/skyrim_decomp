@@ -24,6 +24,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/2d6b80/1"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 25 forms: visitor by value or copied, found flag scans, iterator helpers"
+      ],
+      "still_differs": "the setup before the table walk and the copy of the visitor; an earlier record has a closer draft that this one did not start from; about 54% of the instructions",
+      "suspected_cause": "iterator and visitor classes",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

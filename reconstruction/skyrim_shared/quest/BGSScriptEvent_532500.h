@@ -14,42 +14,7 @@
 #include <new>
 
 #include "../../bscore/BSTArray_3aa130.h"
-
-// One value that a story event carries: its type, its name and the two-letter code that the quest conditions use.
-class BGSStoryEventMember_533d10
-{
-public:
-    enum class DATA_TYPE : std::uint32_t
-    {
-        kReference = 0,
-        kForm = 1,
-        kLocation = 2,
-        kValue = 3,
-        kKeyword = 4
-    };
-
-    BGSStoryEventMember_533d10(DATA_TYPE a_type, const char* a_name, const char* a_code);  // callee at 0x533d10, declared only
-
-    DATA_TYPE     type;   // 00
-    std::uint32_t code;   // 04
-    const char*   name;   // 08
-    std::uint64_t unk10;  // 10
-};
-static_assert(sizeof(BGSStoryEventMember_533d10) == 0x18, "BGSStoryEventMember_533d10 size");
-
-class StoryEventMemberArray : public BSTArray<BGSStoryEventMember_533d10, BSTArrayHeapAllocator>
-{
-public:
-    void Add(BGSStoryEventMember_533d10::DATA_TYPE a_type, const char* a_name, const char* a_code)
-    {
-        const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(), sizeof(BGSStoryEventMember_533d10));
-        if (index != 0xFFFFFFFF) {
-            BGSStoryEventMember_533d10* const member = static_cast<BGSStoryEventMember_533d10*>(QBuffer()) + index;
-            new (member) BGSStoryEventMember_533d10(a_type, a_name, a_code);
-        }
-    }
-};
-static_assert(sizeof(StoryEventMemberArray) == 0x18, "StoryEventMemberArray size");
+#include "StoryEventMemberArray_5313c0.h"
 
 // The story event that a script raises.
 class BGSScriptEvent

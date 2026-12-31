@@ -4,7 +4,8 @@
 // Adapted bodies: none
 // bnet::UniquePtr: declared and labelled in the included header
 // bnet::HttpResponse: CRASHLOGGER_PDB(59818@2026.10.24)
-// inner, GetServiceError_133fbb0: GUESS(low) STANDIN
+// GetServiceError_133fbb0: GUESS(low) STANDIN
+// HttpResponse13e05f0, inner: from unmapped/support/FreeFunction_13e05f0.h, labelled there
 // ServiceResponse, callback, DeleteServiceResponse_1309e30: GUESS(low) STANDIN; its table carries no RTTI
 // kPlatformResponse_1af2d60, kNodeNotFound_1af2d78, kMissingMember: GUESS(low)
 // unkNN members: not identified
@@ -20,20 +21,17 @@
 
 namespace bnet
 {
-    // What came back from the server. The merged Obj13e0e90.h has its first members: whether the exchange failed is read
-    // from them, unk0C is the HTTP status and unk10 the platform code. It ends before the other two that are used here,
-    // so this class derives from it to add them; that is only how the view is extended, no base class is known.
-    // The merged FreeFunction_13e05f0.h, which declares HttpResponse_GetData, knows the same reply as HttpResponse13e05f0:
-    // that type has the inner part, but none of the members around it, so the requests convert the pointer for that call.
-    class HttpResponse : public Obj13e0e90
+    // What came back from the server. Obj13e0e90.h has its first members: whether the exchange failed is read from them,
+    // unk0C is the HTTP status and unk10 the platform code. HttpResponse13e05f0 adds the inner part that HttpResponse_GetData
+    // reads, and this class adds the last member that is used here. No base class of the original is known; the steps only
+    // say which header knows which members.
+    class HttpResponse : public HttpResponse13e05f0
     {
     public:
-        std::uint8_t         unk0018[0x630];  // 0018
-        ResponseInner13e05f0 inner;           // 0648, the parsed body is in it
-        std::uint8_t         unk1DD9[0x57];   // 1DD9
-        std::uint64_t        unk1E30;         // 1E30
+        std::uint8_t  unk1DE0[0x50];  // 1DE0
+        std::uint64_t unk1E30;        // 1E30
     };
-    static_assert(offsetof(HttpResponse, inner) == offsetof(HttpResponse13e05f0, inner), "HttpResponse inner offset");
+    static_assert(offsetof(HttpResponse, inner) == 0x648, "HttpResponse inner offset");
     static_assert(offsetof(HttpResponse, unk1E30) == 0x1E30, "HttpResponse unk1E30 offset");
 }
 

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd36a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried the shared local motion buffer, unaligned component copies, an edit accessor, indexed lookup and a body array reference."
+      ],
+      "still_differs": "The edit accessor aligns the length, but the cached ragdoll and shared zero trade registers. Exception references also differ.",
+      "suspected_cause": "The saved body reference and the local buffer cleanup carry different lifetimes through the world change.",
+      "best_similarity": 75.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

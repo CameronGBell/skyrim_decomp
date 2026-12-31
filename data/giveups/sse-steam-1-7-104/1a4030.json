@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a4030",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "used an iterator struct so that begin and end inline",
+        "used a raw pointer end with a null check, which did not inline",
+        "used a functor for the world space visitor",
+        "tried many lab forms of end"
+      ],
+      "still_differs": "The target skips the first home slot in the prologue and reloads the array size in each branch after the visitor result, while ours hoists it. The candidate is 286 bytes and the target is 302.",
+      "suspected_cause": "This matches the known unsolved cookbook note on the array iterator home slot.",
+      "best_similarity": 83.44,
+      "similarity_basis": "similar bytes of the best align 252/302",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1a4030.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 60 forms"
+      ],
+      "still_differs": "other registers and stack slots; about 22% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

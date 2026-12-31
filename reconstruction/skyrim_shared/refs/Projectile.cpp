@@ -11,6 +11,7 @@
 // 0x7fe2b0 Projectile::HasKeywordHelper
 // 0x7faf50 Projectile::Update3D
 #include "Projectile.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 // RVA 0x7fc070, 8 bytes, Projectile::GetActorCause.
 ActorCause* Projectile::GetActorCause() const

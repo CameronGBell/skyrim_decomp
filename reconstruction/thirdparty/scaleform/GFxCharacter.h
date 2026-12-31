@@ -3,10 +3,13 @@
 // Code origin: original reconstruction from the pinned image listing; the display objects of a movie for the Scaleform units in this folder
 // GFxCharacter, GetEnvironment, resourceID, createdFrame, parentClip, colorTransform, matrix, GFxASCharacter, movieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxCharacterHandle::GFxCharacterHandle, GetMovieRoot: GUESS(low)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
+// HasClipEventHandler, a_event: GUESS(low)
 // displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
 // GASFnCall: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // The two character classes declare every slot, most of them without a known purpose.
+// character, namePath, originalName, kStatId, Release, ChangeName, AdoptHandle, GetAbsolutePath, Functiond38130, kNameNotSet, a_handle, a_name, a_parent, a_character, a_owner, a_path: GUESS(low)
 #pragma once
 
 #include "Cxform_d6ea60.h"
@@ -21,15 +24,47 @@ struct GASFnCall;
 // A C++ function that scripts can call.
 using NativeFunction = void (*)(const GASFnCall& a_call);
 
+class GFxASCharacter;
+
 // Finds a character again after its clip was rebuilt, and keeps its name.
 class GFxCharacterHandle : public GNewOverrideBase
 {
 public:
-    std::int32_t refCount;  // 00
-    void*        unk08;     // 08
-    GASString    name;      // 10
+    // The heap statistics id of the allocation.
+    static constexpr std::uint32_t kStatId = 0x143;
+
+    GFxCharacterHandle(const GASString& a_name, GFxASCharacter* a_parent, GFxASCharacter* a_character);  // callee at 0xd30470
+
+    // A handle comes from the heap that its character is in, or from a heap that the caller names.
+    using GNewOverrideBase::operator new;
+    using GNewOverrideBase::operator delete;
+    static void* operator new(std::size_t a_size, const void* a_owner) noexcept
+    {
+        GAllocDebugInfo info = { kStatId };
+        return g_globalHeap->AllocAutoHeap(a_owner, a_size, &info);
+    }
+    static void operator delete(void* a_handle) { g_globalHeap->Free(a_handle); }
+    static void operator delete(void* a_handle, const void*) { g_globalHeap->Free(a_handle); }
+
+    // Gives one reference back; the handle goes away with the last one.
+    void Release()
+    {
+        if (--refCount <= 0) {
+            delete this;
+        }
+    }
+
+    // Takes a new name and builds the path of the character from it. The function at 0xd31260, merged as Functiond31260 in
+    // unmapped/support/FreeFunction_d31260.h with types of its own, has the same steps; here they are taken in.
+    void ChangeName(const GASString& a_name, GFxASCharacter* a_parent);
+
+    std::int32_t    refCount;      // 00
+    GFxASCharacter* character;     // 08
+    GASString       name;          // 10
+    GASString       namePath;      // 18
+    GASString       originalName;  // 20
 };
-static_assert(sizeof(GFxCharacterHandle) == 0x18, "GFxCharacterHandle size");
+static_assert(sizeof(GFxCharacterHandle) == 0x28, "GFxCharacterHandle size");
 
 // Anything that a movie clip can hold.
 class GFxCharacter : public GRefCountNTSImpl
@@ -62,7 +97,7 @@ public:
     virtual void            Unk_12(void);           // 12
     virtual void            Unk_13(void);           // 13
     virtual void            Unk_14(void);           // 14
-    virtual void            Unk_15(void);           // 15
+    virtual GFxMovieRoot*   GetMovieRoot();         // 15
     virtual void            Unk_16(void);           // 16
     virtual void            Unk_17(void);           // 17
     virtual void            Unk_18(void);           // 18
@@ -121,6 +156,8 @@ class GFxASCharacter : public GFxCharacter, public GASObjectInterface
 public:
     // The bit of buttonFlags that says that the character reacts to the mouse.
     static constexpr std::uint32_t kHasButtonEvents = 0x10;
+    // The bit of buttonFlags that is cleared when the character gets a name that is not empty.
+    static constexpr std::uint32_t kNameNotSet = 0x4000;
 
     virtual void Unk_31(void);                                                    // 31
     virtual void Unk_32(void);                                                    // 32
@@ -162,7 +199,20 @@ public:
     virtual void CallNativeFunction(NativeFunction a_function, const GASValueArray* a_arguments);  // 56
     virtual void Unk_57(void);                                                    // 57
 
-    GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90
+    GFxCharacterHandle* GetCharacterHandle();  // compared: 0xd31c90
+
+    bool HasClipEventHandler(const GFxEventId& a_event);  // callee at 0xd359f0
+    void GetAbsolutePath(GString* a_path);        // callee at 0xd33400
+    void Functiond38130(const GASString& a_name);  // compared: 0xd38130
+
+    // Gives the handle back and takes over the reference that a new one starts with.
+    void AdoptHandle(GFxCharacterHandle* a_handle)
+    {
+        if (handle) {
+            handle->Release();
+        }
+        handle = a_handle;
+    }
 
     // The name; a character without one has the name of the movie's empty string.
     const GASString& GetName()

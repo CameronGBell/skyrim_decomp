@@ -8,7 +8,7 @@
 // hkReferencedObject_2d0920: STANDIN GUESS(low); stands for hkReferencedObject with its copying, which the merged bshavok/hkReferencedObjectInlineView.h leaves to the compiler
 // AddReference, RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkRefPtr_2d0920, _ptr: STANDIN GUESS(low); stands for the hkRefPtr of CommonLibSSE-NG and takes its member name; the merged bshavok/hkRefPtr.h does no counting, and the one in bshavok/hkVector4_b06940.h never gives a reference back
-// hkpCollisionFilter, hkpConvexListFilter, hkWorldMemoryAvailableWatchDog: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what counts their references; hkpCollisionFilter is declared again because the merged ones, such as bshavok/hkpCollisionFilter.h, have no AddReference
+// hkpCollisionFilter, hkWorldMemoryAvailableWatchDog: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what counts their references; hkpCollisionFilter is declared again because the merged ones, such as bshavok/hkpCollisionFilter.h, have no AddReference
 // hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h; hkVector4: from bshavok/hkVector4_b06940.h; labelled there
 #pragma once
 
@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "hkReferencedObjectInlineView.h"
+#include "hkpConvexListFilter.h"
 #include "hkVector4_b06940.h"
 
 // The counted base: a copy is a new object, so it takes neither the size nor the count of its source.
@@ -33,10 +34,6 @@ public:
 static_assert(sizeof(hkReferencedObject_2d0920) == 0x10, "hkReferencedObject_2d0920 size");
 
 class hkpCollisionFilter : public hkReferencedObject_2d0920
-{
-};
-
-class hkpConvexListFilter : public hkReferencedObject_2d0920
 {
 };
 

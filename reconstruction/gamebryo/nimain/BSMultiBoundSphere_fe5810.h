@@ -1,26 +1,19 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiPoint3, NiPlane, NiFrustumPlanes, BSMultiBoundSphere: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPlane, NiFrustumPlanes, BSMultiBoundSphere: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // PlaneSide, PlaneSide::kNoSide, PlaneSide::kPositiveSide, PlaneSide::kNegativeSide, NiPlane::normal, NiPlane::constant, NiFrustumPlanes::planes, NiFrustumPlanes::activePlanes, WhichSide, BSMultiBoundSphere::Functionfe5810, BSMultiBoundSphere::unk00, BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_2dfa60.h"
 
 enum class PlaneSide : std::int32_t
 {
     kNoSide = 0,
     kPositiveSide = 1,
     kNegativeSide = 2
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 struct NiPlane

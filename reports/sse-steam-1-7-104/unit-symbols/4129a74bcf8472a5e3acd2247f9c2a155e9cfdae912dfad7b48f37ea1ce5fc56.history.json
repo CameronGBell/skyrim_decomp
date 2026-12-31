@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4129a74bcf8472a5e3acd2247f9c2a155e9cfdae912dfad7b48f37ea1ce5fc56.json",
+  "versions": [
+    {
+      "sha256": "4129a74bcf8472a5e3acd2247f9c2a155e9cfdae912dfad7b48f37ea1ce5fc56",
+      "base": null,
+      "added": [
+        "?Function66fc60@PlayerCharacter@@QEAAPEAVFormLike@@PEBI@Z",
+        "?Function6eb4b0@AIProcess@@QEAAPEAVFormLike@@XZ",
+        "?GetEquippedLeftHand@AIProcess@@QEAAPEAVFormLike@@XZ"
+      ]
+    }
+  ]
+}

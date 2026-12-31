@@ -7,6 +7,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
 
 struct CriticalSection
 {
@@ -43,11 +44,13 @@ public:
     std::uint8_t unk5c[0x114];
     // 170
     std::uint32_t position;
-    std::uint64_t unk174_q[13];
+    std::uint8_t unk174[0x68];
     std::uint32_t unk1DC;
     // 1e0
     CriticalSection lock;
 };
+
+static_assert(offsetof(Stream, lock) == 0x1E0, "stream lock offset");
 
 class ArchiveFile
 {

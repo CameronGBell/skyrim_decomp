@@ -8,9 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-struct CriticalSection_60f790 {
-    std::uint8_t unk00[0x28];
-};
+struct CriticalSection_60f790;
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_60f790* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_60f790* cs);

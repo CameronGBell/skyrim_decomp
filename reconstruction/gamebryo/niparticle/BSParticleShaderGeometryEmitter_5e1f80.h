@@ -1,36 +1,18 @@
-// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack).
+// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack; sibling decompilations f3_decomp and fnv_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleShaderGeometryEmitter, BSParticleShaderEmitter, NiRefObject, NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSParticleShaderEmitter::~BSParticleShaderEmitter, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSParticleShaderEmitter::unk10, NiRefObject::m_uiRefCount, BSParticleShaderGeometryEmitter::geometry, GeometryEmitterDataEE0, GeometryEmitterDataEE0::~GeometryEmitterDataEE0: GUESS(low); members read from the listing's releases and the sized delete; ::pad0C, ::unkED8, ::unkEE0, ::unk00
+// BSParticleShaderEmitter::unk10, NiRefObject::m_uiRefCount, BSParticleShaderGeometryEmitter::geometry, GeometryEmitterDataEE0, GeometryEmitterDataEE0::~GeometryEmitterDataEE0: GUESS(low); members read from the listing's releases and the sized delete; ::unkED8, ::unkEE0, ::unk00
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void DecRefCount()
-    {
-        // the engine releases references atomically; the last one deletes the object
-        const long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the count is changed atomically with interlocked operations
-    volatile long m_uiRefCount;  // 08
-    std::uint32_t pad0C;         // 0C
-};
+#include "NiRefObject_18f470.h"
 
 template <class T>
 class NiPointer

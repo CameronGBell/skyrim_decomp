@@ -10,8 +10,8 @@ float gDefaultValue;
 
 void PlayerCharacter::BumpCounter755980()
 {
-    counter++;
-    if (tracked == -1.0f) {
-        tracked = gDefaultValue;
+    numberofPickpocketWarnings++;
+    if (pickPocketWarningTimer == -1.0f) {
+        pickPocketWarningTimer = gDefaultValue;
     }
 }

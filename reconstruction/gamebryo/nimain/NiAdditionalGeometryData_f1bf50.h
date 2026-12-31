@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiAdditionalGeometryData, NiObject: EXE_RTTI
+// NiAdditionalGeometryData: EXE_RTTI
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiAdditionalGeometryData::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::IsEqual: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAGDDataStream, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown24, unknown30: GUESS(low)
@@ -9,15 +10,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* a_object);
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiAGDDataStream

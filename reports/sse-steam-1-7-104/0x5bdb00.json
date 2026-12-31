@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,13 +28,15 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "667f8476bc85bbc89ad53653adf4e0349137462d05dab364c9cc170ddb7a18f3",
+        "object_sha256": "9a512debfa8b19eb406b4aa3b64f8daa65368ff1e680ff9d588a20a73c0fbcdb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/magic/ActiveEffect_5bdb00.cpp",
           "reconstruction/skyrim/magic/ActiveEffect_5bdb00.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HeldReference.h"
         ]
@@ -42,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 52876103914,
     "rva": "0x5bdb00",
     "schema": 2,
-    "source_sha256": "8bec02d65b3a4ed8338d1f54da9b5b8cd19623be184c4c36b80d253da5b52302",
+    "source_sha256": "0fa58b95b537edbb87ca64649c6cce02db305b9d2567b320a88c534fd48f484e",
     "status": "pass",
     "symbols": [
       "?CheckSkillUseConditions@ActiveEffect@@IEBA_NXZ"
@@ -98,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ea386d8d1e6e9efd4520cc98ff7d9f55ecce6a5c703f8253f6e7c1e76811132e",
           "code_sections": 3,
-          "object_sha256": "667f8476bc85bbc89ad53653adf4e0349137462d05dab364c9cc170ddb7a18f3"
+          "object_sha256": "9a512debfa8b19eb406b4aa3b64f8daa65368ff1e680ff9d588a20a73c0fbcdb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ActiveEffect_5bdb00.cpp",
-          "source_revision": "8bec02d65b3a4ed8338d1f54da9b5b8cd19623be184c4c36b80d253da5b52302"
+          "source_revision": "0fa58b95b537edbb87ca64649c6cce02db305b9d2567b320a88c534fd48f484e"
         },
         "symbol_map_sha256": "3b024e02ae61d8ed7e6297f62add1173816411b1c7d9bf0bfe4e9510a187999c",
         "target": {
@@ -211,13 +213,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ActiveEffect_5bdb00.cpp",
-    "digest": "8bec02d65b3a4ed8338d1f54da9b5b8cd19623be184c4c36b80d253da5b52302",
+    "digest": "0fa58b95b537edbb87ca64649c6cce02db305b9d2567b320a88c534fd48f484e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/magic/ActiveEffect_5bdb00.cpp",
       "reconstruction/skyrim/magic/ActiveEffect_5bdb00.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HeldReference.h"
     ]

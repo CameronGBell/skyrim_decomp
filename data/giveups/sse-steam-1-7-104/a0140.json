@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa0140",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "Compared direct descriptor initialization, assignment in the constructor and passing the descriptor by reference."
+      ],
+      "still_differs": "The compiler promotes the pointer initialization to static data, leaving only registration for teardown.",
+      "suspected_cause": "The actual storage declaration may require dynamic initialization.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

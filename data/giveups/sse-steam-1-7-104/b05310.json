@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb05310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "choice forms",
+        "copy loop forms",
+        "a pose helper"
+      ],
+      "still_differs": "the target saves one register fewer",
+      "suspected_cause": "the helper that copies a pose",
+      "best_similarity": 14.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

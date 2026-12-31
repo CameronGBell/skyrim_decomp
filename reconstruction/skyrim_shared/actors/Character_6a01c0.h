@@ -1,28 +1,13 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, CrashLogger PDB names).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, unkE8, unk204: STANDIN GUESS(low)
-// PlayerCharacter, gPlayerCharacter and its callees: STANDIN GUESS(low)
+// gPlayerCharacter: STANDIN GUESS(low)
+// Character, PlayerCharacter: STANDIN GUESS(low); the names this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// boolBits, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// IncreaseTeammatesCount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/PlayerCharacter_741580.h
+// Function757ed0: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
 
-#include <cstdint>
-
-class Character
-{
-public:
-	void Function6a01c0(bool a_set, bool a_flag);
-
-	std::uint8_t unk00[0xE8];  // 00
-	std::uint32_t unkE8;  // E8
-	std::uint8_t unkEC[0x118];  // EC
-	std::uint32_t unk204;  // 204
-};
-
-class PlayerCharacter : public Character
-{
-public:
-	void Function757eb0();
-	void Function757ed0();
-};
+#include "PlayerCharacter_741580.h"
 
 extern PlayerCharacter* gPlayerCharacter;  // data at 0x3230778

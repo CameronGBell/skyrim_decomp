@@ -4,26 +4,21 @@
 // Adapted bodies: through ForEachReferenceFunc_1abd40.h, the table walk and the lock guard from bsscript/SkyrimVM_9e5540.h and BSSpinLock::Unlock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // Function1b5740, HideMarkerReference1b5740, HideMarkerReference1b5740::marker, HideMarkerReference1b5740::hide, a_hide, a_reference, visitor, object: GUESS(low)
 // MarkerBases, MarkerBases::first, MarkerBases::unk08, MarkerBases::second, gMarkerBases: GUESS(low) STANDIN; named as in the merged skyrim_shared/refs/TESObjectREFR_301a20.h
-// NiAVObject, NiAVObject::flags, kHidden, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::GetBaseObject, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, a_cell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared
-// Slot01 to Slot6F, unk00, unk08: GUESS(low); virtual slots whose names are left out, and members the code does not use
+// kHidden, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::GetBaseObject, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, a_cell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiNode_ee1330.h
+// Slot01 to Slot6F, unk08: GUESS(low); virtual slots whose names are left out, and members the code does not use
 // TESObjectCELL_1abd40, TESObjectCELL_1abd40::ForEachReference, BSContainer::ForEachResult: from ForEachReferenceFunc_1abd40.h, labelled there; the merged bsmain/TES_1a4170.h declares this function for a TESObjectCELL, of which this class is a partial view
+// NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiNode_ee1330.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/world/ForEachReferenceFunc_1abd40.h"
+#include "../../gamebryo/nimain/NiNode_ee1330.h"
 
 class TESBoundObject;
 
-class NiAVObject
-{
-public:
-    static constexpr std::uint32_t kHidden = 1 << 0;
-
-    std::uint8_t  unk00[0xF4];  // 00
-    std::uint32_t flags;        // F4
-};
 static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject::flags offset");
 
 struct OBJ_REFR

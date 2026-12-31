@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp:1253
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_d_f4.cpp:34 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_5_f4.cpp:202 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // TESImageSpaceModifier, ImageSpaceModifierInstance, NiPointer, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged ImageSpaceModifierInstance.h in this folder, which has the list, does not name the strength, and the headers that name it have no list
 // ImageSpaceModifierInstance::strength, ImageSpaceModifierInstance::flags, DeleteThis, unk10, _ptr, a_ptr, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_uiRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the reference count

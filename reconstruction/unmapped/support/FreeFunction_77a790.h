@@ -56,7 +56,7 @@ static_assert(offsetof(List_77a790, size10) == 0x10, "layout");
 struct Owner_77a790
 {
     std::uint8_t unk00[0x90];
-    List_77a790* lists90[1];
+    List_77a790* lists90[];
 };
 
 static_assert(offsetof(Owner_77a790, lists90) == 0x90, "layout");

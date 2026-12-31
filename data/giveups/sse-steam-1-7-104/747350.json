@@ -20,6 +20,26 @@
         "kind": "none"
       },
       "similarity_basis": "aligned matching bytes of the best compare"
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "NiPointer reset vs empty-known adopt",
+        "RefCountBase IncRef and DecRef helpers",
+        "Caching resolvedOwner",
+        "By-value NiPointer return with move assignment",
+        "BGSStoryEventManager local pointer"
+      ],
+      "still_differs": "314/309 bytes; owner and resolvedOwner swap preserved registers, and the final smart-pointer cleanup reloads from stack instead of reusing the register.",
+      "suspected_cause": "Handle lookup parameter aliasing or lifetime of the resolved reference around event dispatch.",
+      "best_similarity": 84.47,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

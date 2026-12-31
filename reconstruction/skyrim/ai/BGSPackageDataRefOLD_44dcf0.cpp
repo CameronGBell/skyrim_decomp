@@ -8,7 +8,7 @@
 // Whether the stored handle names a_ref. The image never reads the second argument.
 bool BGSPackageDataRefOLD::Function44dcf0(void* a_unused, TESObjectREFR* a_ref) const
 {
-    const ObjectRefHandle handle(value);
+    const ObjectRefHandle handle{ value };
     ObjectRefHandlePtr refr(handle);
     return refr.get() == a_ref;
 }

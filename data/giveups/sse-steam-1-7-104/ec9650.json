@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec9650",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Combined shared resource pages with indexed and pointer clearing, depth-first descent and different parent traversal loops."
+      ],
+      "still_differs": "320/487 best. The first page slot stays live across descent and the page release loop differs.",
+      "suspected_cause": "The path indexing helper and leaf clearing loop affect register lifetimes and loop duplication.",
+      "best_similarity": 65.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

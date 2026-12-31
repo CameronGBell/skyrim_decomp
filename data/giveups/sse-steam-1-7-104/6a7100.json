@@ -25,6 +25,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/6a7100.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried fast and precise math, vector subtraction, reversed summation and conditional selection."
+      ],
+      "still_differs": "The unrolled loop keeps fewer floating temporaries and changes the minimum instruction order.",
+      "suspected_cause": "Likely register pressure from a different vector distance helper.",
+      "best_similarity": 32.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

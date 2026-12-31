@@ -1,82 +1,11 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9d7450 SkyrimVM::Update
 // CI hash: 0x9d7450 ?Update@SkyrimVM@@QEAAXM@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; those of the header are named there
 #include "SkyrimVM_9d7450.h"
 
-// Timing settings and VM update guards: GUESS(low)
-extern float gScriptUpdateBudget;
-extern float gTicksPerSecond;
-extern float gSecondsPerTick;
-extern std::uint32_t gVMClock;
-extern bool gMenuMode;
-extern bool gPaused;
-extern const char gClockReversedFormat[];
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds) noexcept;
-extern "C" int sprintf_s(char*, std::size_t, const char*, ...) noexcept;
-
-std::int64_t ReadPerformanceCounter();
-
-// Calendar::GetDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
-// gCalendar: GUESS(low)
-class Calendar
-{
-public:
-    float GetDaysPassed() const;
-};
-extern Calendar* gCalendar;
-
-class PlayerCharacter
-{
-public:
-    bool IsInTransition() const;
-};
-extern PlayerCharacter* gPlayerCharacter;
-
-namespace
-{
-    inline void LockSpinLock(BSSpinLock& lock, std::uint32_t pauseAttempts)
-    {
-        const auto thread = GetCurrentThreadId();
-        // Observe the owning thread before testing for recursion.
-        _mm_lfence();
-        if (lock.owningThread == thread) {
-            // Take one more recursive hold atomically.
-            _InterlockedIncrement(&lock.lockCount);
-        } else {
-            constexpr std::uint32_t fastSpinThreshold = 10000;
-            std::uint32_t sleeps = 0;
-            std::uint32_t spins = 0;
-            bool acquired = lock.TryLock();
-            if (!acquired) {
-                do {
-                    ++spins;
-                    _mm_pause();  // let the owner release before trying again
-                    acquired = lock.TryLock();
-                    if (acquired) {
-                        break;
-                    }
-                } while (spins < pauseAttempts);
-                while (!acquired) {
-                    if (sleeps < fastSpinThreshold) {
-                        ++sleeps;
-                        Sleep(0);
-                    } else {
-                        Sleep(1);
-                    }
-                    acquired = lock.TryLock();
-                }
-                // Observe writes from the previous owner.
-                _mm_lfence();
-            }
-            lock.owningThread = thread;
-            // Publish the owner before proceeding.
-            _mm_sfence();
-        }
-    }
-}
-
+// Advances the script clocks, wakes the waiting stacks, sends the due update events and runs the virtual machine for the budget.
 void SkyrimVM::Update(float budget)
 {
     updating = true;
@@ -84,12 +13,8 @@ void SkyrimVM::Update(float budget)
     if (!(budget > 0.0f)) {
         budget = gScriptUpdateBudget * budgetScale;
     }
-    struct UpdateTiming
-    {
-        std::int64_t start;
-        std::int64_t budgetTicks;
-    };
-    const UpdateTiming timing{ ReadPerformanceCounter(), static_cast<std::int64_t>(gTicksPerSecond * budget) };
+    const std::int64_t start = ReadPerformanceCounter();
+    const auto budgetTicks = static_cast<std::int64_t>(gTicksPerSecond * budget);
 
     bool frozen;
     {
@@ -133,7 +58,7 @@ void SkyrimVM::Update(float budget)
         BSScript::Variable result;
         for (;;) {
             bool ready;
-            LockSpinLock(queuedWaitEventLock, 0);
+            queuedWaitEventLock.Lock();
             if (queuedWaitCalls.Peek(timer) && timer.timeToSendEvent <= vmTime) {
                 ready = true;
                 queuedWaitCalls.Pop();
@@ -148,7 +73,7 @@ void SkyrimVM::Update(float budget)
         }
         for (;;) {
             bool ready;
-            LockSpinLock(queuedWaitEventLock, 0);
+            queuedWaitEventLock.Lock();
             if (queuedWaitMenuModeCalls.Peek(timer) && timer.timeToSendEvent <= menuTime) {
                 ready = true;
                 queuedWaitMenuModeCalls.Pop();
@@ -163,7 +88,7 @@ void SkyrimVM::Update(float budget)
         }
         for (;;) {
             bool ready;
-            LockSpinLock(queuedWaitEventLock, 0);
+            queuedWaitEventLock.Lock();
             if (queuedWaitGameCalls.Peek(timer) && timer.timeToSendEvent <= gameTime) {
                 ready = true;
                 queuedWaitGameCalls.Pop();
@@ -202,7 +127,7 @@ void SkyrimVM::Update(float budget)
             if (!ready) {
                 break;
             }
-            static ScriptEventName sEventC("OnUpdate");
+            static ScriptEventName sEventC(g_text_1991f00);
             auto* vm = impl;
             {
                 BSScript::ZeroFunctionArguments noArguments;
@@ -237,7 +162,7 @@ void SkyrimVM::Update(float budget)
             if (!ready) {
                 break;
             }
-            static ScriptEventName sEventC("OnUpdateGameTime");
+            static ScriptEventName sEventC(g_text_1991f10);
             auto* vm = impl;
             {
                 BSScript::ZeroFunctionArguments noArguments;
@@ -251,18 +176,18 @@ void SkyrimVM::Update(float budget)
             losCount = queuedLOSEventChecks.QSize();
             UpdateLOSEvents();
         }
-        const auto scriptMemory = memoryPagePolicy.usedMemory;
+        const auto scriptMemory = memoryPagePolicy.currentMemorySize;
         std::uint32_t usedHandles;
         {
-            ScopedSpinLock lock(handlePolicy.lock);
-            usedHandles = handlePolicy.handleCapacity - handlePolicy.availableHandleCount;
+            ScopedSpinLock lock(handlePolicy.objectHandlesLock);
+            usedHandles = handlePolicy.objectHandles.size();
         }
-        const UpdateStatistics stats{ updateCount, losCount, usedHandles, scriptMemory };
+        const BSScript::StatsEvent stats{ updateCount, losCount, usedHandles, scriptMemory };
         statsEventSource.SendEvent(stats);
     }
 
     if (impl) {
-        const auto deadline = timing.start + timing.budgetTicks;
+        const auto deadline = start + budgetTicks;
         const auto remaining = static_cast<float>(deadline - ReadPerformanceCounter()) * gSecondsPerTick * budgetScale;
         constexpr float minimumBudget = 0.1f;
         auto* vm = impl;

@@ -1,34 +1,21 @@
-// Source exposure: mixed (local binary analysis and public names).
+// Source exposure: mixed (local binary analysis, FNV sibling, community declarations, executable RTTI, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing for SetUpDependencies; IsTransformValueSupported synthesized from the bounded const-return leaf template.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none. IsTransformValueSupported is synthesized from the bounded leaf template; SetUpDependencies is an original reconstruction from the listed calls.
 // NiLookAtInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// member, padding: GUESS(low); storage names invented for the measured member offset
+// unknown08, unknown30: GUESS(low); padding around the two members
 // SetUpDependencies: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::Copy, emptyLookAtName, lookAt, targetName, name: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape and names
-// BSFixedString layout, NiAVObject name offset: GUESS(low)
-// NiAVObject, unknown00: GUESS(low)
+// emptyLookAtName, lookAt, targetName: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape and names
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::Copy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the names this unit was drafted with; declared in the included bscore/BSFixedString.h, which names its own source
+// name: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name this unit was drafted with; declared in the included gamebryo/nimain/NiAVObject.h, which names its own source
 #pragma once
 #include <cstdint>
+#include "../nimain/NiAVObject.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-    void Copy(const BSFixedString& a_rhs);
-
-    const char* value;
-};
 extern const BSFixedString emptyLookAtName;
-
-class NiAVObject
-{
-public:
-    std::uint8_t unknown00[0x10];
-    BSFixedString name;  // 10
-};
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 class NiLookAtInterpolator

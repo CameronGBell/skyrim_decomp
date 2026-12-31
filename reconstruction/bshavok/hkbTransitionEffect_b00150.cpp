@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb00150 hkbTransitionEffect::hkbTransitionEffect
 // CI hash: 0xb00150 ??0hkbTransitionEffect@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "hkbTransitionEffect_b00150.h"
 
 // Sets a new object to its starting values.

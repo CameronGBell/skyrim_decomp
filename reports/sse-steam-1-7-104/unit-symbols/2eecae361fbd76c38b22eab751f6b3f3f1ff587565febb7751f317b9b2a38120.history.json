@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2eecae361fbd76c38b22eab751f6b3f3f1ff587565febb7751f317b9b2a38120.json",
+  "versions": [
+    {
+      "sha256": "2eecae361fbd76c38b22eab751f6b3f3f1ff587565febb7751f317b9b2a38120",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function988ba0@TweenMenu@@QEAAXI@Z",
+        "??_7?$FxResponseArgs@$0A@@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "?g_playerHandle3230774@@3V?$RefHandle@VTESObjectREFR@@@@B",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?SendRefHandle@SendUIMessage@@SAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEBV?$RefHandle@VTESObjectREFR@@@@@Z",
+        "?g_uiBlurManager3230018@@3PEAVUIBlurManager@@EA",
+        "?DecrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA",
+        "?Function8f9a00@PlayerCamera@@QEAAXXZ",
+        "?Function8fb210@PlayerCamera@@QEAAXXZ",
+        "?Function98dd00@@YAX_N0M0M@Z",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_name1981988@@3QBDB",
+        "?Function117a9d0@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "?g_name1848da8@@3QBDB",
+        "?g_menuControls31dfd78@@3PEAVMenuControls@@EA",
+        "?SetKeyRepeatRates@MenuControls@@QEAAXMM@Z",
+        "?g_event20bbab0@@3VGFxEvent@@B",
+        "?Function8f99c0@PlayerCamera@@QEAAXI@Z",
+        "?g_object32113e8@@3PEAVObject32113e8@@EA",
+        "?Invoke@Object32113e8@@QEAAXH@Z",
+        "??1?$FxResponseArgs@$0A@@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

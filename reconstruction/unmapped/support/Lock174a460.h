@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CriticalSection174a460, Lock174a460: GUESS(low) STANDIN
-// unk00, a_section, g_lock31dfb90, g_lock32035a8, g_lock3211b70, g_lock3220b20, g_lock32442a8, g_lock3244320, g_lock331c580, g_lock331d900, g_lock331db00, g_lock332df10, g_lock33516f8: GUESS(low)
+// section, a_section, g_lock31dfb90, g_lock32035a8, g_lock3211b70, g_lock3220b20, g_lock32442a8, g_lock3244320, g_lock331c580, g_lock331d900, g_lock331db00, g_lock332df10, g_lock33516f8: GUESS(low)
 // DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount: GUESS(low); the names are those of the Windows SDK (winnt.h), that the lock is this type is seen from the import
-// DeleteCriticalSection: OBSERVED; imports of the image
+// InitializeCriticalSection, DeleteCriticalSection: OBSERVED; imports of the image
 #pragma once
 
 #include <cstdint>
@@ -21,17 +21,23 @@ struct CriticalSection174a460
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CriticalSection174a460* a_section);
 
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CriticalSection174a460* a_section);
+
 class Lock174a460
 {
 public:
-    Lock174a460();
+    Lock174a460()
+    {
+        InitializeCriticalSection(&section);
+    }
+
     // Destroys the lock.
     ~Lock174a460()
     {
-        DeleteCriticalSection(&unk00);
+        DeleteCriticalSection(&section);
     }
 
-    CriticalSection174a460 unk00;  // 00
+    CriticalSection174a460 section;  // 00
 };
 
 extern Lock174a460 g_lock31dfb90;

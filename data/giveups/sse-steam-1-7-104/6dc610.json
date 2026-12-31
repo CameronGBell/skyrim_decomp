@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6dc610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the object declared at the loop top and in each branch",
+        "an index loop",
+        "a helper that adds in place"
+      ],
+      "still_differs": "same size; the object goes through another register before the first call",
+      "suspected_cause": "the shape of the loop body",
+      "best_similarity": 94.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "all code bytes match; iterator class with and without destructor, copy constructor, post-increment; continue exits; named functor"
+      ],
+      "still_differs": "exception data only: three states without an action inside the scratch array's scope are missing (3 of 6 states)",
+      "suspected_cause": "an inlined helper with early exits while an object with a destructor is alive, probably around the array append",
+      "best_similarity": 100.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

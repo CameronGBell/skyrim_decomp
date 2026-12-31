@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13dbff0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several source forms in a local variant checker"
+      ],
+      "still_differs": "the target works out the end pointer twice",
+      "suspected_cause": "guess: the end is asked for twice, by two calls of an inline function",
+      "best_similarity": 0.88,
+      "similarity_basis": "share of equal instructions in a local variant checker, from 0 to 1",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 170 forms: end address spellings, view helpers by value and by reference"
+      ],
+      "still_differs": "the operand order of the second end address; about 2% of the instructions",
+      "suspected_cause": "unknown view class",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

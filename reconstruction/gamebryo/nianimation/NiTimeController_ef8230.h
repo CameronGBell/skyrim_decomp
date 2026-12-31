@@ -1,23 +1,16 @@
-// Source exposure: mixed (community declarations; pinned image observations).
+// Source exposure: mixed (FNV sibling; community declarations; pinned image observations, executable RTTI).
 // Code origin: original declarations adapted from the labelled community layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, NiObject, NiTimeController, DeleteThis, _refCount, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiTimeController, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // heldController: STANDIN GUESS(low)
 // Flag, kAnimType_AppTime, kAnimType_Mask, kCycleType_Clamp, kCycleType_Mask, kActive, kPlayBackwards, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetComputeScaledTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SetAnimType, SetCycleType, SetActive, SetPlayBackwards, SetForceUpdate, SetBit: GUESS(low)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 #include <cstdint>
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long _refCount;  // volatile: shared reference ownership is updated atomically.
-};
+#include "../nimain/NiRefObject.h"
 
 class NiObject : public NiRefObject
 {

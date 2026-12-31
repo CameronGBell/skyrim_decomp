@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; names from the 2013 linker map; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: declarations and two inline helpers from the pinned image listing; the template body comes from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:140 resembles BSTScatterTableDefaultHashPolicy::Hash (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSScript::Object, BSScript::Object::IncRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declaration, as in merged bsscript/Object_11754d0.h
 // Function385410: from the merged header FreeFunction_385410.h, labelled there; it gives back a reference and frees the object with the last one
 // AcquireReference, ReleaseReference, Hash, IsEqual: GUESS(low)

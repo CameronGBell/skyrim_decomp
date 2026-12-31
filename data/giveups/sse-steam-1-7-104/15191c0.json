@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15191c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "colour times scale by a member operator, a free function, by component and with the scale first",
+        "the scale and the colour read through accessors, locals and references"
+      ],
+      "still_differs": "which register holds the scale in the last test of the emissive colour",
+      "suspected_cause": "another operator of the colour class, or another order of its products",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 16.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Boolean geometry validation using the existing material accessor, scale variants and a bounded permutation run."
+      ],
+      "still_differs": "The material color calculation still differs in register selection.",
+      "suspected_cause": "The order of scaling or color comparison may differ.",
+      "best_similarity": 90.95,
+      "similarity_basis": "362 of 398 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: operators, colour by value, reference or pointer, component locals"
+      ],
+      "still_differs": "the scale of the specular colour is in another register and the products are the other way round; about 8% of the instructions",
+      "suspected_cause": "colour multiplication",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

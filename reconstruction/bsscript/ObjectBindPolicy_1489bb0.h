@@ -10,6 +10,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../gamebryo/nimain/AutoMemContext_9e3870.h"
 
 using VMHandle = std::uint64_t;
 
@@ -17,25 +18,6 @@ class BSFixedString;
 
 template <class T>
 class BSTSmartPointer;
-
-// The thread's current allocation context.
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-// Switches the thread's allocation context for the lifetime of the object, also while unwinding.
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) :
-        previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~AutoMemContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
 
 namespace BSScript
 {

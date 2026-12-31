@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44311b69ced039184dc4068251cd4f18084853751c633592de8fe84cace42825.json",
+  "versions": [
+    {
+      "sha256": "44311b69ced039184dc4068251cd4f18084853751c633592de8fe84cace42825",
+      "base": null,
+      "added": [
+        "?HasRoomb8a6f0@@YA?AUhkBool@@AEBUSolverBuffersb8a6f0@@PEBQEBVhkpConstraintInstance@@H@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0acf175113e140bde190a0b1da533ab36f4ceea010226e4bc76f5304c26232e3.json",
+  "versions": [
+    {
+      "sha256": "0acf175113e140bde190a0b1da533ab36f4ceea010226e4bc76f5304c26232e3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function96c020@RaceSexMenu@@QEAAXPEAVBGSTextureSet@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ",
+        "?GenerateFlattenedHeadPartArray@TESNPC@@QEAAXAEAV?$BSScrapArray@PEAVBGSHeadPart@@@@@Z",
+        "?GetBoneFromName@NiAVObject@@QEAAPEAV1@AEBVBSFixedString@@_N@Z",
+        "?g_lightingShaderRtti33d49d8@@3VNiRTTI@@B",
+        "?Function32d700@BGSTextureSet@@QEAAPEAVBSTextureSet@@XZ",
+        "?ValidateGeometryFlags@BSLightingShaderProperty@@QEAAXPEAVBSGeometry@@@Z",
+        "?InitializeShader@BSLightingShaderProperty@@QEAAXPEAVBSGeometry@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@PEAVBGSHeadPart@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

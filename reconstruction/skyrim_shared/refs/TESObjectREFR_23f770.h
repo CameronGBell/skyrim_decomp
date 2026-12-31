@@ -1,27 +1,22 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; meh321's address library).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, Actor, AIProcess, ExtraDataList, InventoryEntryData, TESBoundObject: EXE_RTTI
-// ExtraDataList::IsWorn, ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR, TESForm, Actor, AIProcess, InventoryEntryData, TESBoundObject: EXE_RTTI
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // InventoryEntryData::object, InventoryEntryData::extraLists, TESForm::formType, Actor::currentProcess, SendInventoryUpdateMessage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function23f770, TESForm::AsActor, TESObjectREFR::Function232330, AIProcess::Function721270, ExtraListNode, item, next, kActorFormType, entry, sourceForm, handled, itemCount, link, wearer, context, eitherHand, leftHand, pass, secondPass, owner, unkNN: GUESS(low)
+// TESObjectREFR::Function23f770, TESForm::AsActor, TESObjectREFR::Function232330, AIProcess::Function721270, ExtraListNode, item, next, kActorFormType, entry, sourceForm, handled, itemCount, link, wearer, context, pass, secondPass, owner: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class TESBoundObject;
 class ExtraDataList;
 class Actor;
 class TESObjectREFR;
-
-class ExtraDataList
-{
-public:
-    bool IsWorn(bool eitherHand, bool leftHand) const;
-    // the count record holds a 16-bit value
-    std::int16_t GetCount() const;
-};
 
 class InventoryEntryData
 {

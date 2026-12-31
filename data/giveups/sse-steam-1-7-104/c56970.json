@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc56970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "eight forms of a second constructor after the merged 0xc56ad0"
+      ],
+      "still_differs": "this and the pointer to the shapes have each other's register; about 12% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the members and the parameters"
+      ],
+      "still_differs": "this and the pointer to the shapes are swapped",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f35a16dc15e0ea00a26e7510834cd4c8fe84d76466f48834f6709b21dc0ae6ba",
+        "object_sha256": "03df10e3bc9935eb060cf90c392015a4e07ac28cacb598ab65fa5d0b4fe24585",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/world/ImageSpaceModifierInstance.h",
           "reconstruction/skyrim_shared/world/TESImageSpaceModifier.h",
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "244cc43dd3ad9b2362dc67989746df255aff2946",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3ad8ddd87aaff5d9a4cd2c882d185af28ab8354f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51667343640,
+    "run_id": 52876103914,
     "rva": "0x2a3940",
     "schema": 2,
-    "source_sha256": "2694dff26715b105cd2cf29ab0e5e34ab14882885ec232b592aa7615558f12e7",
+    "source_sha256": "5a8facf823492ff67fd77f822a86ed78969315ff0bdf111154522a9b61f3f79a",
     "status": "pass",
     "symbols": [
       "?Trigger@ImageSpaceModifierInstanceForm@@SAPEAV1@PEAVTESImageSpaceModifier@@MPEAVNiAVObject@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d7f8495c0c9584abef24f11e4d7d12f675c765a25428a58a7b3774e2a1a223d7",
           "code_sections": 4,
-          "object_sha256": "f35a16dc15e0ea00a26e7510834cd4c8fe84d76466f48834f6709b21dc0ae6ba"
+          "object_sha256": "03df10e3bc9935eb060cf90c392015a4e07ac28cacb598ab65fa5d0b4fe24585"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESImageSpaceModifier_2a3940.cpp",
-          "source_revision": "2694dff26715b105cd2cf29ab0e5e34ab14882885ec232b592aa7615558f12e7"
+          "source_revision": "5a8facf823492ff67fd77f822a86ed78969315ff0bdf111154522a9b61f3f79a"
         },
         "symbol_map_sha256": "a1a72979d70c81cf6310524a5d2110048d275f98ce018214729988653be96f69",
         "target": {
@@ -215,11 +216,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESImageSpaceModifier_2a3940.cpp",
-    "digest": "2694dff26715b105cd2cf29ab0e5e34ab14882885ec232b592aa7615558f12e7",
+    "digest": "5a8facf823492ff67fd77f822a86ed78969315ff0bdf111154522a9b61f3f79a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/world/ImageSpaceModifierInstance.h",
       "reconstruction/skyrim_shared/world/TESImageSpaceModifier.h",

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc8f700",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "other orders of the members, helpers"
+      ],
+      "still_differs": "the target reads the capacity back before it makes room",
+      "suspected_cause": "the constructor of the array",
+      "best_similarity": 56.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

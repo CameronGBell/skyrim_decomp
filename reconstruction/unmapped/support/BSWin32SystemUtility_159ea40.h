@@ -1,12 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// BSWin32SystemUtility: CRASHLOGGER_PDB(59818@2026.10.24)
-// SteamAppsVTag, SteamAppsVTable, SteamAppsMidVTable, SteamAppsInterface, SteamAppsSlot, DlcRegistry, FormatDlcId, GetDlcRegistry, GetSteamAppsSlot, BIsDlcInstalled, GetDLCCount, BGetDLCDataByIndex, RegisterDlc, Unk_11, g_steamAppsSlot, g_dlcIdFormat: GUESS(low)
+// BSWin32SystemUtility: from bsinput/BSWin32SystemUtility_159e950.h, labelled there
+// SteamAppsVTag, SteamAppsVTable, SteamAppsMidVTable, SteamAppsInterface, SteamAppsSlot, DlcRegistry, FormatDlcId, GetDlcRegistry, GetSteamAppsSlot, BIsDlcInstalled, GetDLCCount, BGetDLCDataByIndex, RegisterDlc, g_steamAppsSlot, g_dlcIdFormat: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bsinput/BSWin32SystemUtility_159e950.h"
 
 template <std::size_t N>
 struct SteamAppsVTag
@@ -64,9 +66,3 @@ struct DlcRegistry
 };
 
 DlcRegistry* GetDlcRegistry();  // 0x15999d0
-
-class BSWin32SystemUtility
-{
-public:
-    bool Unk_11();  // compared: 0x159ea40
-};

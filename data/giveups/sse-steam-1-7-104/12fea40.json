@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12fea40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "getters and other argument types",
+        "other lifetimes of the callback",
+        "dispatch helpers"
+      ],
+      "still_differs": "which temporary storage is chosen",
+      "suspected_cause": "the prototype of the request on main has a result that is too small",
+      "best_similarity": 97.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x287520",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "memory copy reads",
+        "typed reads",
+        "in-place swaps"
+      ],
+      "still_differs": "The byte-swapped values are read again from memory; most of the rest agrees. Best: 777 of 803 bytes long, no score",
+      "suspected_cause": "known byte-swap wall of the record loaders",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one record reader for both file versions",
+        "the reading of the material data as a member function",
+        "the editor id read in a helper",
+        "another loop form and case order"
+      ],
+      "still_differs": "The target does not combine the thread-local block address before the loop and so gives out the saved registers in another order. The material data case agrees apart from registers",
+      "suspected_cause": "which loop-invariant address parts the compiler moves out of the loop",
+      "best_similarity": 53.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

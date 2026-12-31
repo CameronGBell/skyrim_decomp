@@ -24,6 +24,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1a9160.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the earlier draft, tried a context guard, advanced the cursor before deletion and moved release into the node destructor."
+      ],
+      "still_differs": "The saved context and list pointers use different registers and stack locations.",
+      "suspected_cause": "The context lifetime and exception cleanup may change which values are saved in the frame.",
+      "best_similarity": 49.08,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

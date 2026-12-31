@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x202d90 (unmapped/support/Unit202d90): source copied, names replaced by placeholders.
+// Code origin: written after its twin, the merged 0x202d90 (unmapped/support/Unit202d90), and checked against the pinned image listing; the names are stand-ins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Target52fb00, IntrusivePtr52fb00, ArrayHeader52fb00, Unit52fb00, DeleteThis, refCount, ptr, count, MoveTail, data, unk08, header, EraseUnordered52fb00: GUESS(low)
 #pragma once

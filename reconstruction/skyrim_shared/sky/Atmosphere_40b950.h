@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community headers, CrashLogger PDB names, sibling sources).
+// Source exposure: mixed (FO4 PDB; binary-analysis of the pinned image listing, community headers, CrashLogger PDB names, sibling sources).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the pinned image listing; the operand order of the fog-property test follows the FNV sibling cited here
 // Adapted bodies: none; the test of the fog property keeps the operand order of the sibling body cited below.
@@ -6,14 +6,17 @@
 // Atmosphere, Atmosphere::Update, BSFogProperty, Sky, NiCamera, NiFrustum, NiColor, NiColorA, SkyObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // Atmosphere::atmosphere, Atmosphere::fog, Atmosphere::skyQuadNode, Atmosphere::skyQuad, Atmosphere::updateFogDistance, NiFrustum::fLeft, NiFrustum::fRight, NiFrustum::fTop, NiFrustum::fBottom, NiFrustum::fNear, NiFrustum::fFar, NiFrustum::bOrtho, Sky::fogNear, Sky::fogFar, Sky::fogPower, Sky::fogClamp, Sky::mode, Sky::unk19C, Sky::unk1A0, Sky::unk1A4, SkyObject::root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFogProperty::nearDistance, BSFogProperty::farDistance, BSFogProperty::unk58, BSFogProperty::unk5C, BSFogProperty::unk78, BSFogProperty::power, BSFogProperty::clamp, NiCamera::viewFrustum, NiCamera::minNearPlaneDist, NiCamera::maxFarNearRatio: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer::operator T*, BSFogProperty::SetDistance, NiColorA::NiColorA: SYMBOLS(fo4-pdb)
-// WorldScene, VFunc00, VFunc62, SetUnk58, Function14ec040, Function14ec020, Function41a2f0, SetViewFrustum, CopyColorA, NiPointer, colorA8, colorB4, colorFC, color108, color138, color174, flags, unk38, unk44, unk74: GUESS(low)
+// BSFogProperty::SetDistance, NiColorA::NiColorA: SYMBOLS(fo4-pdb)
+// WorldScene, VFunc00, VFunc62, SetUnk58, Function14ec040, Function14ec020, Function41a2f0, SetViewFrustum, CopyColorA, colorA8, colorB4, colorFC, color108, color138, color174, flags, unk38, unk44, unk74: GUESS(low)
 // g_skyColorUpper, g_skyColorMiddle, g_skyColorLower, g_worldScene, g_sceneIsComplex: GUESS(low)
 // PDB note: the CrashLogger prototype for 0x40b950 names another argument type than Atmosphere::Update here.
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPointer::operator T*: SYMBOLS(fo4-pdb); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPointer.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPointer.h"
 
 struct NiColor
 {
@@ -202,17 +205,6 @@ public:
     NiCamera* camera;           // 128
 };
 static_assert(offsetof(WorldScene, camera) == 0x128, "camera offset");
-
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return _ptr; }
-    T* operator->() const { return _ptr; }
-    explicit operator bool() const { return _ptr != nullptr; }
-
-    T* _ptr;
-};
 
 BSFogProperty* Function14ec040(std::int32_t a_arg);                 // callee at 0x14ec040
 void Function14ec020(std::int32_t a_arg, BSFogProperty* a_fog);     // callee at 0x14ec020

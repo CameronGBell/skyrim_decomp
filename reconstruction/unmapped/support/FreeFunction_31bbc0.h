@@ -1,16 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function31bbc0, Entry31bbc0, g_entries31bbc0: GUESS(low)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// Function31bbc0, a_index: GUESS(low)
+// Entry31bbe0, g_table31bbe0: from FreeFunction_31bbe0.h, labelled there. guess: this is the same table, because the next function in the image finds the index of an entry of this size by its key
 #pragma once
 
 #include <cstdint>
 
-struct Entry31bbc0 {
-    std::uint8_t unk00[0x18];
-};
-static_assert(sizeof(Entry31bbc0) == 0x18, "size");
+#include "FreeFunction_31bbe0.h"
 
-extern Entry31bbc0 g_entries31bbc0[];
-
-Entry31bbc0* Function31bbc0(std::uint32_t index);  // compared: 0x31bbc0
+const Entry31bbe0* Function31bbc0(std::uint32_t a_index);  // compared: 0x31bbc0

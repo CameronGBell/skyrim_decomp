@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcbd60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the arrays through the merged bscore/BSTArray_ce0a20.h, with several orders of the local variables"
+      ],
+      "still_differs": "the assignment of registers; the instructions and the exception data are equal",
+      "suspected_cause": "the order or the life of local variables",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a list reserve member, signed slot accessor, named controller list and helper that creates a controller per slot."
+      ],
+      "still_differs": "The graph, count and controller exchange registers, adding one byte.",
+      "suspected_cause": "The return pointer from controller creation appears to compete with the cached slot count.",
+      "best_similarity": 69.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

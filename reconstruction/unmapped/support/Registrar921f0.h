@@ -1,21 +1,31 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names seen, none used here).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Callback921f0, Registrar921f0, First921f0, Third921f0, g_registrar921f0, unk00: GUESS(low) STANDIN
+// ActiveEffectFactory, AutoAERegistrar, AbsorbEffect, ValueModifierEffect, CheckTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// CreateAbsorbEffect, Target, g_absorbEffect, Create, Check: GUESS(medium); from the registration and callback bodies
+// Registrar921f0: GUESS(high); local tag for the effect registrar
 #pragma once
 
-#include <cstdint>
-
-using Callback921f0 = void();
-
-struct Registrar921f0
+class AbsorbEffect;
+struct Target;
+class ValueModifierEffect
 {
-    Registrar921f0(std::uint32_t a_id, Callback921f0* a_first, Callback921f0* a_second, Callback921f0* a_third);
-
-    std::uint8_t unk00;  // 00
+public:
+    static bool CheckTarget(Target* a_target);  // 0x5e6fc0
 };
 
-void First921f0();
-void Third921f0();
+AbsorbEffect* CreateAbsorbEffect(void*, void*, void*);  // 0x5b9d90
 
-extern Registrar921f0 g_registrar921f0;
+class ActiveEffectFactory
+{
+public:
+    struct Registrar921f0
+    {
+        using Create = AbsorbEffect*(void*, void*, void*);
+        using Check = bool(Target*);
+        Registrar921f0(int a_id, Create* a_create, Create* a_other, Check* a_check);  // 0x5d0880
+    };
+    using AutoAERegistrar = Registrar921f0;
+};
+
+extern ActiveEffectFactory::AutoAERegistrar g_absorbEffect;

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d3280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "index raised before, in and after the copy; table in a struct; copy by value, by reference and with memcpy"
+      ],
+      "still_differs": "the first load of the style stands after the new index is stored",
+      "suspected_cause": "how the style is copied to the table",
+      "best_similarity": 97.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

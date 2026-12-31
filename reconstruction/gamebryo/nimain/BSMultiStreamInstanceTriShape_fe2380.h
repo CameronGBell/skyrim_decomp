@@ -1,12 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the form of the destructor follows the matched 0xfe4280 (reconstruction/unmapped/support/BSMultiStreamInstanceTriShape_fe4280.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// BSMultiStreamInstanceTriShape, BSInstanceTriShape: EXE_RTTI
+// BSMultiStreamInstanceTriShape, BSInstanceTriShape, BSTriShape: EXE_RTTI
 // instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount, InstanceGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject::ms_totalObjects: CRASHLOGGER_PDB(59818@2026.10.24)
 // type: GUESS(low); the shape type byte of the base class
 // ShapeRenderer, ReleaseStream, g_shapeRenderer331d7c0, GroupStorage, GroupCount, GroupArray, Free, Clear, Data, a_index, data, size, stream, unk04, unk08, unk10, unk48, unk151, unk184, kMultiStreamInstanceType, a_stream; Slot00 to Slot1E: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_2_o2.cpp:1282 holds the same helper as BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 holds the same helper as NiRefObject::~NiRefObject (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -62,7 +64,8 @@ public:
         _InterlockedDecrement(&ms_totalObjects);
     }
 
-    static long ms_totalObjects;
+    // volatile: every thread changes it with interlocked operations
+    static volatile long ms_totalObjects;
 
     std::uint8_t unk08[0x8];  // 08
 };
@@ -110,15 +113,23 @@ struct GroupArray : public GroupStorage, public GroupCount
 };
 static_assert(sizeof(GroupArray<void*>) == 0x18, "GroupArray size");
 
-class BSInstanceTriShape
+class BSTriShape
 {
 public:
-    BSInstanceTriShape();
-    virtual ~BSInstanceTriShape();
+    BSTriShape();
+    virtual ~BSTriShape();  // callee at 0xef2290
 
     std::uint8_t unk08[0x148];  // 008
     std::uint8_t type;          // 150
     std::uint8_t unk151[0xF];   // 151
+};
+static_assert(sizeof(BSTriShape) == 0x160, "BSTriShape size");
+
+// Has no destructor of its own to call: the derived one goes straight on to BSTriShape.
+class BSInstanceTriShape : public BSTriShape
+{
+public:
+    BSInstanceTriShape();
 };
 static_assert(sizeof(BSInstanceTriShape) == 0x160, "BSInstanceTriShape size");
 

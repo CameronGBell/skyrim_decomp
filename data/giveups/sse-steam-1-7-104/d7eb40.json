@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd7eb40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local copies of the settings pointer; early returns"
+      ],
+      "still_differs": "registers and stack slots of the arguments, and the shared return of nothing; about 18% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

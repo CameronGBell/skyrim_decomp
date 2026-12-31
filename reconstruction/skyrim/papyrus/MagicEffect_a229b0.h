@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::MagicEffect::GetAssociatedSkill: CRASHLOGGER_PDB(59818@2026.10.24)
-// EffectSetting, EffectSetting::data, EffectSettingData, EffectSettingData::associatedSkill, Variable, Variable::varType, Variable::value, TypeInfo, TypeInfo::RawType, TypeInfo::RawType::kString, a_type, a_string: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EffectSetting::data is at 0x68 there
-// BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the constructor from text is bound at 0xeb0f90 and the destructor at 0xeb1100 by position
+// EffectSetting, EffectSetting::data, EffectSettingData, EffectSettingData::associatedSkill, Variable, Variable::varType, Variable::value, TypeInfo, TypeInfo::RawType, TypeInfo::RawType::kString, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EffectSetting::data is at 0x68 there
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // ActorValueList, ActorValueList::Function4430e0: GUESS(low); the names the merged unit skyrim_shared/actors/ActorValueList_4430e0.h uses
 // TypeInfo::rawType, TypeInfo::tag: GUESS(low); the type descriptor shape the merged unit bsscript/Actor_a017f0.h uses
@@ -11,19 +10,13 @@
 // VM::ReturnFromLatent, a_val: GUESS(low); the CommonLibSSE-NG name of slot 2B of its IVirtualMachine
 // VM::Slot00 to VM::Slot2A, EffectSetting::unk00, EffectSettingData::unk00,  Variable::Function14906d0, MakeString, a_vm, a_stackId, a_self, a_index, a_text, a_stackID, skill, result: GUESS(low)
 // Community source: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (found by the origin check after drafting; that file was not opened; the one-line destructor calls Cleanup, the name CommonLibSSE-NG declares; nothing was adapted from it; GPL-3.0)
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the constructor from text is bound at 0xeb0f90 and the destructor at 0xeb1100 by position; declared in the included bscore/BSFixedString.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);  // compared callee: 0xeb0f90
-    ~BSFixedString();                     // compared callee: 0xeb1100
-
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class ActorValueList
 {

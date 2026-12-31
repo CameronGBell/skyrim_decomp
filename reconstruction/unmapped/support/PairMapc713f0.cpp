@@ -7,7 +7,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "PairMapc713f0.h"
 
-// Probes for every stored key from the position of its hash; the answer is always true.
+// Probes for every stored key from the position of its hash. NOTE: the answer is always true: a key that cannot be reached
+// would keep the probe going instead of being reported.
 hkBool PairMapc713f0::IsOk() const
 {
     // Every stored key must be reachable by probing from its hash position.

@@ -2,14 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneLODExtraData, BSTArray, BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: EXE_RTTI
-// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, ~IAllocatorFunctor, NiExtraData, NiExtraData::name, BSFixedString, BSFixedString::BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BoneLODEntry, key, lodName, InsertSortedfffcd0, FindInsertIndex, InsertSlotce0ab0, BSTArrayBase::count, BSTArrayBase::unk04, BSTArrayHeapAllocator::block, BSTArrayHeapAllocator::room, BSTArrayHeapAllocator::unk0C, BSTArrayAllocatorFunctor::owner, lods, order, unk08, found, low, high, middle, grower: GUESS(low)
+// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, ~IAllocatorFunctor, BSFixedString, BSFixedString::BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
+// BoneLODEntry, key, lodName, InsertSortedfffcd0, FindInsertIndex, InsertSlotce0ab0, BSTArrayBase::count, BSTArrayBase::unk04, BSTArrayHeapAllocator::block, BSTArrayHeapAllocator::room, BSTArrayHeapAllocator::unk0C, BSTArrayAllocatorFunctor::owner, lods, order, found, low, high, middle, grower: GUESS(low)
 // The queue named this function after BSBoneLODExtraData; its receiver is the sorted array stored at offset 0x18 of that class (rename request: owner is the array template instance).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
+#include "NiObject_eeae90.h"
 
 class BSFixedString
 {
@@ -127,14 +129,6 @@ public:
     }
 };
 
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-
-    std::uint64_t unk08;  // 08
-    BSFixedString name;   // 10
-};
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
 class BSBoneLODExtraData : public NiExtraData

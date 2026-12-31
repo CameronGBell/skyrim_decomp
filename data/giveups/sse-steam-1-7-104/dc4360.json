@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdc4360",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "drafts on the merged types of 0xd51eb0"
+      ],
+      "still_differs": "the second read of the weak pointer adds and drops a reference; about 11% of the instructions",
+      "suspected_cause": "the inline accessor of the weak pointer",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the counted pointer by value, by reference and through a helper"
+      ],
+      "still_differs": "without a copy that only steers the code 5 instructions differ",
+      "suspected_cause": "the accessor of the weak pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

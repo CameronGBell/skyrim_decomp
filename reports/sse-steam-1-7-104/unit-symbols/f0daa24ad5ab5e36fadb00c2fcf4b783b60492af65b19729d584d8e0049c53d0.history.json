@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f0daa24ad5ab5e36fadb00c2fcf4b783b60492af65b19729d584d8e0049c53d0.json",
+  "versions": [
+    {
+      "sha256": "f0daa24ad5ab5e36fadb00c2fcf4b783b60492af65b19729d584d8e0049c53d0",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function140ade0@@YA?AV?$UniquePtr@VObj1458770@@@bnet@@PEAUJsonNode_140a750@@HPEAUErrorState_140a750@@PEAX@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "?Function1458720@@YAPEAVObj1458770@@PEAX@Z",
+        "?g_context20d6368@@3PEAXEA",
+        "?Function1409a90@@YAPEAVObj1458770@@PEAX0@Z",
+        "?Function1458620@@YAPEAVObj1458770@@PEAX@Z",
+        "??0Obj1458770@@QEAA@I@Z",
+        "??_7ValueBool_140abd0@@6B@",
+        "??_7ValueInt32_140abd0@@6B@",
+        "??_7ValueUInt32_140abd0@@6B@",
+        "??_7ValueInt64_140abd0@@6B@",
+        "??_7ValueUInt64_140abd0@@6B@",
+        "??_7ValueDouble_140abd0@@6B@",
+        "?g_empty_140a750@@3QBDB",
+        "?ParseField_140b010@@YAXPEAUJsonNode_140a750@@PEBDPEAXPEAUErrorState_140a750@@2@Z",
+        "ConditionalCallAt1408d70"
+      ]
+    }
+  ]
+}

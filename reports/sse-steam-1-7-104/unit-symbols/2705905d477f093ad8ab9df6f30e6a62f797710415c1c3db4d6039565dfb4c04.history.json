@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2705905d477f093ad8ab9df6f30e6a62f797710415c1c3db4d6039565dfb4c04.json",
+  "versions": [
+    {
+      "sha256": "2705905d477f093ad8ab9df6f30e6a62f797710415c1c3db4d6039565dfb4c04",
+      "base": null,
+      "added": [
+        "?IsPowerAttackCoolingDown@PlayerCharacter@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee109aeb4260a53bc969cc044c05d2919419f3ae74ad4e94b14396e5de8bb080.json",
+  "versions": [
+    {
+      "sha256": "ee109aeb4260a53bc969cc044c05d2919419f3ae74ad4e94b14396e5de8bb080",
+      "base": null,
+      "added": [
+        "?SaveBinary@PointAndWordff4200@@QEAAXAEAVNiStream@@@Z",
+        "?SaveBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+        "?SaveBinary@BSAnimInteractionMarker@@UEAAXAEAVNiStream@@@Z",
+        "?SaveBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z"
+      ]
+    }
+  ]
+}

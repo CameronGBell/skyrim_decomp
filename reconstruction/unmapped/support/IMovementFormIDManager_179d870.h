@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // IMovementFormIDManager: EXE_RTTI STANDIN; partial
-// Object179d870: GUESS(low) STANDIN
+// ProcessListMovementInterface: EXE_RTTI
 // g_instance324ea28, g_object20b8040: GUESS(low)
 #pragma once
 
@@ -18,11 +18,10 @@ public:
     }
 };
 
-// guess: the class of the object is unknown; its base is on record
-class Object179d870 : public IMovementFormIDManager
+class ProcessListMovementInterface : public IMovementFormIDManager
 {
 public:
-    Object179d870();
+    ProcessListMovementInterface() { g_instance324ea28 = this; }
 };
 
-extern Object179d870 g_object20b8040;
+extern ProcessListMovementInterface g_object20b8040;

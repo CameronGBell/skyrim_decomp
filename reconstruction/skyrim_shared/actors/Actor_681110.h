@@ -1,12 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB name(s); the pinned image listing).
+// Source exposure: mixed (FO4 PDB; community headers; CrashLogger PDB name(s); the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing with CommonLibSSE-NG layout declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Actor, TESPackage, PackageLocation, PACKAGE_DATA, BSPathingRequest, PathingRequestFlyLand, BSTSmartPointer, ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// Actor, TESPackage, PackageLocation, PACKAGE_DATA, BSPathingRequest, PathingRequestFlyLand, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Actor::GetActorMover, Actor::StopMovement, ActorProcess::ComputeLastTimeProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // Actor::Function681110, Actor::Unk_DF, Function496a80, TESPackage::SetLocation, ActorMover::GetCurrentPathingRequest, LoadedData681110: GUESS(low)
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess_3ac6e0.h
+// ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); the name this unit was drafted with; declared in the included skyrim/ai/ActorProcess_3ac6e0.h, which names its own source
 #pragma once
 
 #include <cstddef>
@@ -14,6 +16,7 @@
 #include <intrin.h>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../skyrim/ai/ActorProcess_3ac6e0.h"
 
 class PackageLocation;
 
@@ -85,12 +88,6 @@ class ActorMover
 {
 public:
     void GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest>& a_out);
-};
-
-class ActorProcess
-{
-public:
-    void ComputeLastTimeProcessed();
 };
 
 struct LoadedData681110

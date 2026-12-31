@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling game-code names and bodies, through matched units; 2013 map names; the image's type information; CrashLogger PDB names; community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the community array header was read before drafting. Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_b_f4_mbsscraparray-bstarray-nipoint3.cpp:38 (similar body: BSTArray::BSTArray, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArray::Add, BSTArrayBase::AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArray::ConstructItems, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Begin, BSTArray::End, BSTArray::Find, BSTArray::SetSize, BSTArray::CopyTo: SYMBOLS(tesv-2013-map)
@@ -9,8 +10,10 @@
 // BSTArray::SetSize, BSTArray::ConstructItems, BSTArray::DestructItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems: GUESS(low)
+// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::InsertCopy, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
+// BSTArray::begin, BSTArray::end: GUESS(low); the names that a range-based loop looks for
+// BSTArray::ReleaseStorage, BSTArrayHeapAllocator::Free: GUESS(low); the body is that of Clear in bscore/BSTArray.h
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -40,6 +43,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_f_o2.cpp:1033 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_e_o2.cpp:838 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() and BSTArray::AddUnchecked after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
+// BSTArray::RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bssystem/QueuedPromoteQuestTask_3e0a50.h; the body has the steps of Remove above, without the position
+// followers: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -100,6 +105,7 @@ public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0, declared only
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30, declared only
 
+    void Free();               // callee at 0xce0ed0, declared only; releases the buffer
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce0cd0, declared only
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize);  // callee at 0xce0d50, declared only
 
@@ -237,12 +243,20 @@ public:
     using Iterator = BSTArrayIterator<T>;
     using Functor = BSTArrayAllocatorFunctor<A>;
 
+    BSTArray() = default;
+
+    // Makes room for a number of elements.
+    explicit BSTArray(std::uint32_t a_capacity)
+    {
+        InitialReserve(BSTArrayAllocatorFunctor<A>(this), a_capacity, sizeof(T));
+    }
+
     // Copies the elements of another array.
     BSTArray(const BSTArray& a_other)
     {
         this->InitialReserve(Functor(this), a_other.QSize(), sizeof(T));
-        for (ConstIterator item = a_other.Begin(), last = a_other.End(); item != last; ++item) {
-            Add(*item);
+        for (const T& item : a_other) {
+            Add(item);
         }
     }
 
@@ -260,6 +274,10 @@ public:
     const T* QItems() const { return static_cast<const T*>(this->QBuffer()); }
 
     T& operator[](std::uint32_t a_index) { return QItems()[a_index]; }
+
+    // The ends for a range-based loop.
+    const T* begin() const { return Begin().pItem; }
+    const T* end() const { return End().pItem; }
 
     // The first element and the place after the last one; both are null in an empty array.
     ConstIterator Begin() const { return ConstIterator(this->QSize() == 0 ? nullptr : QItems()); }
@@ -328,6 +346,16 @@ public:
         return ok;
     }
 
+    // The same, with the copy built by ConstructItems.
+    bool InsertCopy(std::uint32_t a_index, const T& a_item)
+    {
+        const bool ok = this->InsertUninitialized(Functor(this), QItems(), this->QAllocSize(), a_index, sizeof(T));
+        if (ok) {
+            ConstructItems(a_index, 1, a_item);
+        }
+        return ok;
+    }
+
     std::uint32_t IndexOf(Iterator a_position) const { return static_cast<std::uint32_t>(a_position.pItem - QItems()); }
 
     // Removes one element and returns the place of the element that followed it.
@@ -345,6 +373,19 @@ public:
             return End();
         }
         return Iterator(QItems() + index);
+    }
+
+    // Removes the element at a_index; the ones behind it move down.
+    void RemoveAt(std::uint32_t a_index)
+    {
+        if (this->QSize() == 1) {
+            Clear();
+        } else {
+            const std::uint32_t followers = this->QSize() - a_index - 1;
+            DestructItems(a_index, 1);
+            this->MoveItems(QItems(), a_index, a_index + 1, followers, sizeof(T));
+            --this->iSize;
+        }
     }
 
     // Removes every element equal to a_item; returns how many there were.
@@ -367,6 +408,16 @@ public:
     {
         if (QItems()) {
             DestructItems(0, this->QSize());
+            this->iSize = 0;
+        }
+    }
+
+    // Gives the buffer back, if there is one, and counts no elements. For arrays in storage with a Free function,
+    // with elements that need no destructor.
+    void ReleaseStorage()
+    {
+        if (QItems()) {
+            this->Free();
             this->iSize = 0;
         }
     }

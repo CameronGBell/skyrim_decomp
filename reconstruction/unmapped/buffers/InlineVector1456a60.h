@@ -64,6 +64,25 @@ public:
         return *item;
     }
 
+    // Appends a copy of a_item.
+    void Add(const T& a_item)
+    {
+        if (!heap.empty()) {
+            heap.push_back(a_item);
+            count = heap.size();
+            return;
+        }
+        const std::size_t newCount = count + 1;
+        if (newCount > Capacity) {
+            SwitchToHeap(newCount);
+            heap.push_back(a_item);
+            count = heap.size();
+        } else {
+            ::new (static_cast<void*>(&items[newCount - 1])) T(a_item);
+            ++count;
+        }
+    }
+
     // Appends one element and takes over what a_item holds.
     void Add(T&& a_item)
     {

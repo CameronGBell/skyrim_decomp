@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream, NiBinaryStream, WriteFn, _absoluteCurrentPos, _readFn, _writeFn, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// unk000, size, written, a_output, a_value, a_stream: GUESS(low)
+// SaveCString: from bssystem/NiStreamStrings_ee48e0.h, labelled there
+// unk000, size, written, a_output, a_value, a_stream, a_string: GUESS(low)
 // a_this, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkPointToPathConstraintCinfo, hkConstraintCinfo: CRASHLOGGER_PDB(59818@2026.10.24); it calls this function Func3_140E58920, which is a placeholder, so the name here says what the body does
 // SaveBinary, Function1091180, Data1103930, Block1103930, data, path, unk00, unk38, unk3C, unk40, unk80: GUESS(low)
@@ -30,6 +31,8 @@ public:
 class NiStream
 {
 public:
+    void SaveCString(const char* a_string);  // callee at 0xee48e0
+
     std::uint8_t    unk000[0x2A0];  // 000
     NiBinaryStream* oStr;           // 2A0
 };

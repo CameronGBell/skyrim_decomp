@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f17150a599d2147584f9c393d9ee3bd5b557933936b58d2b39caf8eb4e218830.json",
+  "versions": [
+    {
+      "sha256": "f17150a599d2147584f9c393d9ee3bd5b557933936b58d2b39caf8eb4e218830",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load@TESEffectShader@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetFormType@TESFile@@QEAAIXZ",
+        "?PrepareLoad@TESForm@@QEAA_NAEAVTESFile@@@Z",
+        "?SetInitialized@TESForm@@QEAAX_N@Z",
+        "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "?ReadTextureData@TESTexture@@SAXPEAV1@PEAVTESFile@@@Z",
+        "?SwapEndian@EffectShaderData@@QEAAXXZ",
+        "?LoadData@TESForm@@QEAAXPEAVTESFile@@PEAXG@Z",
+        "?Function26d190@@YAIH@Z",
+        "?Function26d2a0@Obj26d2a0@@SAII@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?LoadScriptData@TESForm@@QEAAXPEAVTESFile@@@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

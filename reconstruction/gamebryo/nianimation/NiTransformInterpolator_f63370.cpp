@@ -1,16 +1,19 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis
+// Source exposure: mixed (community declarations; sibling sources and community headers through the included NiPointer.h; the pinned image listing; the public Fallout 3 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf63370 NiTransformInterpolator::CopyMembers
+// CI hash: 0xf63370 ?CopyMembers@NiTransformInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
+// Adapted bodies: none
 #include "NiTransformInterpolator_f63370.h"
 
-// Copies the transform value, transform data pointer, and cached key indices into the clone.
-void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* dest, NiCloningProcess& clone)
+// Gives a copy of this interpolator the same value and key positions; both then share the key data.
+void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* a_copy, NiCloningProcess& a_cloning)
 {
-    NiKeyBasedInterpolator::CopyMembers(dest, clone);
-    dest->m_kTransformValue = m_kTransformValue;
-    dest->m_spData = m_spData;
-    dest->m_usLastTransIdx = m_usLastTransIdx;
-    dest->m_usLastRotIdx = m_usLastRotIdx;
-    dest->m_usLastScaleIdx = m_usLastScaleIdx;
+    NiKeyBasedInterpolator::CopyMembers(a_copy, a_cloning);
+    a_copy->transformValue = transformValue;
+    a_copy->data = data;
+    a_copy->lastTranslateIndex = lastTranslateIndex;
+    a_copy->lastRotateIndex = lastRotateIndex;
+    a_copy->lastScaleIndex = lastScaleIndex;
 }

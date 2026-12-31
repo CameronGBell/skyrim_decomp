@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "66 forms of the construction, the scope, the allocator and the forwarding of the string"
+      ],
+      "still_differs": "construction and assignment agree; the release of the last temporary string differs",
+      "suspected_cause": "not known",
+      "best_similarity": 92.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

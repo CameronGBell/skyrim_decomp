@@ -4,38 +4,22 @@
 // ArrowProjectile, MissileProjectile, Projectile, TESObjectREFR, TESForm: EXE_RTTI
 // ArrowProjectile::WriteToSaveGame_140732240, TESForm::IsCreated, BGSSaveGameBuffer::SaveForm, BGSSaveGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24); WriteToSaveGame carries a stale address suffix; the class sizes 0xA0 and 0x1E0 too
 // MissileProjectile::SaveGame: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveFormBuffer, EnchantmentItem, AlchemyItem, TESBoundObject, TESObjectCELL, NiPoint3, NiTransform, BSSoundHandle, ImpactResult, OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, data, objectReference, angle, location, parentCell, loadedData, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, spell, castingSource, avEffect, projectileDBFiles, power, speedMult, range, livingTime, weaponDamage, transparency, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags, impactResult, waitingToInitialize3D, enchantItem, poison, soundID, assumeSuccess, state, x, y, z, rotate, translate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk20, unk28, unk30, unk38, unk70, unkB0, unkE4, unkE8, unkF0, unk118, unknown148, unk150, unknown180, unk188, unknown1AC, unk1B0, unk1B4, unk1CC, unk1D8, unk1D9, unk1DA, unk1E5, unk1E6, unk16C, unk05, unk06, unk1B, unk1C, ImpactList, first, rest, a_buffer, a_form, a_flag: GUESS(low)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// BGSSaveFormBuffer, EnchantmentItem, AlchemyItem, TESObjectCELL, ImpactResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, data, parentCell, loadedData, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, spell, castingSource, avEffect, projectileDBFiles, power, speedMult, range, livingTime, weaponDamage, transparency, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags, impactResult, waitingToInitialize3D, enchantItem, poison: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk20, unk28, unk30, unk38, unk70, unkB0, unkE4, unkE8, unkF0, unk118, unknown148, unk150, unknown180, unk188, unknown1AC, unk1B0, unk1B4, unk1CC, unk1D8, unk1D9, unk1DA, unk1E5, unk1E6, unk16C, unk1B, unk1C, ImpactList, first, rest, a_buffer, a_form, a_flag: GUESS(low)
 // Projectile offsets follow the CrashLogger member order on this build (eight bytes past the community offsets); smart pointers and lists are reduced to raw pointers. The CrashLogger prototype of SaveForm lists only the buffer; the image passes a form and a flag.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bsaudio/BSSoundHandle_164a40.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiTransform
-{
-    float    rotate[3][3];
-    NiPoint3 translate;
-    float    scale;
-};
 static_assert(sizeof(NiTransform) == 0x34, "transform size");
 
-struct BSSoundHandle
-{
-    std::uint32_t soundID;
-    bool          assumeSuccess;
-    std::uint8_t  unk05;
-    std::uint16_t unk06;
-    std::uint32_t state;
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "sound handle size");
 
 enum class ImpactResult : std::uint32_t
@@ -87,15 +71,7 @@ struct ImpactList
     void* rest;
 };
 
-class TESBoundObject;
 class TESObjectCELL;
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;
-    NiPoint3        angle;
-    NiPoint3        location;
-};
 
 class TESObjectREFR : public TESForm
 {

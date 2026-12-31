@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (binary-analysis; sibling decompilation f3_decomp, as cited below; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from pinned-image observations.
 // Adapted bodies: none known. The origin check reports NiObject::IncRefCount as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp:538
@@ -6,11 +6,13 @@
 // NiObject, NiPointer, NiStream, NiControllerSequence: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiControllerSequence::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::DeleteThis, NiObject::LinkObject, NiObject::IncRefCount, NiObject::DecRefCount, NiObject::refCount, NiObject::unk0C, NiPointer::_ptr, NiStream::ReadLinkID, NiStream::unk00, NiStream::version, NiControllerSequence::unk10, NiControllerSequence::textKeys, NiControllerSequence::unk40, NiControllerSequence::owner, NiControllerSequence::unk68, NiControllerSequence::animNotes, NiControllerSequence::numNotes: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_7_f4.cpp:22 resembles NiObject::IncRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiPointer_eeb2d0.h"
 
 class NiStream;
 
@@ -40,28 +42,6 @@ public:
     std::uint32_t unk0C;
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        if (_ptr != a_rhs) {
-            T* old = _ptr;
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            _ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 class NiStream
 {

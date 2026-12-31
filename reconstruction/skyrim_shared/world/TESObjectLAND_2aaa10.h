@@ -5,6 +5,7 @@
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, the merged cell headers do not declare the flags and the world space together with the world space type used here
 // TESObjectLAND::parentCell, TESObjectCELL::IsInteriorCell, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::Function2aaa10, kDefaultHeight, TESObjectLAND::unk00, TESObjectCELL::unk00, TESObjectCELL::unk42, height: GUESS(low)
+// kInterior: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,7 +18,11 @@ class TESObjectCELL
 {
 public:
     // Reports whether the interior flag is set.
-    bool IsInteriorCell() const { return (cellFlags & 1) != 0; }
+    bool IsInteriorCell() const
+    {
+        constexpr std::uint16_t kInterior = 1;
+        return (cellFlags & kInterior) != 0;
+    }
 
     std::uint8_t   unk00[0x40];  // 000
     std::uint16_t  cellFlags;    // 040

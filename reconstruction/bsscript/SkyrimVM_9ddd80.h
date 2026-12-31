@@ -1,38 +1,39 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Adapted bodies: the copy constructor and Attach of NiPointer follow AttachedReference of the merged bscore/CountedReference.h; no other is known. The origin check reports NiPointer::NiPointer, NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/tallgrassshaderproperty_decls.h:106
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SendEventToObjectAndRelated, SendEventToRelated, sPackageStartEventC, sPackageEndEventC, sPackageChangeEventC, GetPackageBeginFragment, GetPackageEndFragment, GetPackageChangeFragment: SYMBOLS(tesv-2013-map)
-// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPackageEvent, IVirtualMachine, VMHandle, ISendEventFilter, Actor, TESForm, BSHandleRefObject, formType, BSFixedString, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy, DispatchMethodCall, IStackCallbackFunctor, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPackageEvent, IVirtualMachine, VMHandle, ISendEventFilter, Actor, TESForm, BSHandleRefObject, formType, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy, DispatchMethodCall, IStackCallbackFunctor, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SingleActorArgument, SinglePackageArgument: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations, ScriptEventName, ReportMissingEventName, PackageEventString: GUESS(low)
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_1_f4.cpp:37 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSFixedString.h"
+
+// g_text_1845b68, g_text_1845b88, g_text_1845be0: GUESS(low) STANDIN; the names of the start, end and change events
+extern const char g_text_1845b68[];
+extern const char g_text_1845b88[];
+extern const char g_text_1845be0[];
 
 using VMHandle = std::uint64_t;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    BSFixedString& operator=(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
@@ -92,23 +93,8 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer(const NiPointer& a_other) : pointer(a_other.pointer)
-    {
-        pointer = Retain(a_other.pointer);
-    }
-
-private:
-    // Retain: GUESS(low)
-    static T* Retain(T* a_object)
-    {
-        if (a_object) {
-            // Acquire a reference atomically.
-            _InterlockedIncrement(&a_object->referenceCount);
-        }
-        return a_object;
-    }
-
-public:
+    // Takes one more reference to the other pointer's object.
+    NiPointer(const NiPointer& a_other) : pointer(a_other.pointer) { Attach(a_other.pointer); }
 
     ~NiPointer()
     {
@@ -120,6 +106,17 @@ public:
     T* operator->() const { return pointer; }
 
 private:
+    // Takes one more reference to the object and stores the pointer, as in AttachedReference of bscore/CountedReference.h.
+    // Attach: GUESS(low)
+    void Attach(T* a_object)
+    {
+        if (a_object) {
+            // Acquire a reference atomically.
+            _InterlockedIncrement(&a_object->referenceCount);
+        }
+        pointer = a_object;
+    }
+
     T* pointer;  // 00
 };
 

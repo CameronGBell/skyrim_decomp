@@ -1,3 +1,4 @@
+// Code origin: reconstruction from the pinned image with community names and declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).

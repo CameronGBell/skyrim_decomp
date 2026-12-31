@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb29f40",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "forms of the loop that ends nodes"
+      ],
+      "still_differs": "the third argument is a number where the merged declaration has a flag",
+      "suspected_cause": "the parameter type of 0xaef940, which does not read it",
+      "best_similarity": 65.92,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

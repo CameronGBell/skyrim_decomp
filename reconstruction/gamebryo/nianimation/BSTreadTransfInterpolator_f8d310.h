@@ -2,19 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTreadTransfInterpolator: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); destructor declared only, body out of unit
 // BSTreadTransfInterpolator::TreadTransf, TreadTransf::~TreadTransf, TreadTransf::unk00, TreadTransf::fixedString: GUESS(low); the 0x48-byte element of the interpolator's tread array, its fixed string at 0x40
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* _data{ nullptr };  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class BSTreadTransfInterpolator
 {

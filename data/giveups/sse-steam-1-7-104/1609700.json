@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1609700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms with the merged text measuring"
+      ],
+      "still_differs": "the order in which the bounds are loaded, and a change of sign; about 47% of the instructions",
+      "suspected_cause": "the order of the local variables",
+      "best_similarity": 53.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

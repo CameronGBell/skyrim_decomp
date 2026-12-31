@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1084250",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about five forms of building the vertex vector"
+      ],
+      "still_differs": "the target builds the vertex in memory; about 63% of the instructions",
+      "suspected_cause": "a helper that fills a vector",
+      "best_similarity": 37.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

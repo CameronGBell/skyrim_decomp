@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd5d020",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "manual refcount path with GASEvent locals; dedicated local holder under /EHsc"
+      ],
+      "still_differs": "candidate 482/487 bytes: target keeps RBP frame and home-slot saves; candidate omits frame pointer and is 5 bytes shorter",
+      "suspected_cause": "target has a source construct that forces frame pointer; pragma optimize y off was refused and ineffective",
+      "best_similarity": 65.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

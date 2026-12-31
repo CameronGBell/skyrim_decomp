@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xae9230",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "element access and subscript forms, forms of the echo record, declaration order, with the fast float setting"
+      ],
+      "still_differs": "The order of operands in the address calculations of the echo loop",
+      "suspected_cause": "Another element type or accessor in that loop",
+      "best_similarity": 96.7,
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,24 +2,16 @@
 // Code origin: original implementation based on the pinned game build.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode, BSLeafAnimNode: EXE_RTTI
-// NiPoint3, x, y, z, unk13C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk13C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSLeafAnimNode::OnVisible, BSFadeNode::ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiCullingProcess, CullCamera, FadeViewpoint, BSFadeNode::OnVisible, BSFadeNode::UpdateFadeLevel, g_fadeEnabled20d663c, g_fadeFrame20d6690: GUESS(low)
-// NiPoint3::NiPoint3, unk00, unk08, unk20, unkAC, camera, fadeEnabled, position, distanceScale, a_process, a_flags, a_viewpoint, a_distance, a_screenSize: GUESS(low)
+// unk00, unk08, unk20, unkAC, camera, fadeEnabled, position, distanceScale, a_process, a_flags, a_viewpoint, a_distance, a_screenSize: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-
-    // Member-wise copy written out by hand (not in community source).
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-};
+#include "NiPoint3_2dfa60.h"
 
 struct FadeViewpoint
 {

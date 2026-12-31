@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x91ec10",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the callback on the merged menu types, with and without the unused value"
+      ],
+      "still_differs": "the construction and the end of one interface value",
+      "suspected_cause": "an inline callee of the original that uses that value",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

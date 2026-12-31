@@ -8,6 +8,9 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "../nimain/NiMatrix3_ede280.h"
+#include "../nimain/NiPoint3_2dfa60.h"
+#include "../nimain/NiPointer.h"
 
 class NiObject;
 class NiTimeController;
@@ -168,17 +171,9 @@ public:
     BSFixedString name;  // 10
 };
 
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the raw pointer only
-template <class T>
-class NiPointer
-{
-public:
-    // _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    T* _ptr;  // 0
-
-    T* get() const { return _ptr; }
-};
-
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiTListItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 template <class T>
 class NiTListItem
@@ -210,21 +205,7 @@ public:
 };
 static_assert(sizeof(NiTPointerList) == 0x18, "NiTPointerList size");
 
-// NiPoint3, NiMatrix3, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); x, y, z, entry, center, radius as declared there
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][3];  // 00
-};
-
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); center, radius as declared there
 class NiBound
 {
 public:

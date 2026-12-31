@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb5e430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged local array of the world class, count read through a helper, a local and directly; the reference model is the merged removal function 0xb5e5d0"
+      ],
+      "still_differs": "the registers of the count and of the collision filter",
+      "suspected_cause": "an array accessor of a slightly different form",
+      "best_similarity": 91.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "conditions, locals, helpers"
+      ],
+      "still_differs": "two registers are swapped",
+      "suspected_cause": "unknown",
+      "best_similarity": 90.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

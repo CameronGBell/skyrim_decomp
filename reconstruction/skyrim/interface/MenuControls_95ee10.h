@@ -1,8 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the handler teardown follows the merged skyrim/interface/MenuControls_9607b0.cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MenuControls, MenuModeChangeEvent, InputEvent, MenuEventHandler, BSIntrusiveRefCounted, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI STANDIN
-// BSTEventSource, BSTEventSource::RemoveEventSink, UI, MenuOpenCloseEvent, BSInputDeviceManager, handlers, regBuffer, QueuedReg, unk0D, BSIntrusiveRefCounted::_refCount, a_handler, a_eventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MenuControls, MenuModeChangeEvent, InputEvent, MenuEventHandler, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI STANDIN
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
+// BSTEventSource, BSTEventSource::RemoveEventSink, UI, MenuOpenCloseEvent, BSInputDeviceManager, handlers, regBuffer, QueuedReg, unk0D, a_handler, a_eventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuControls::~MenuControls, MenuControls::RegisterHandler, MenuControls::UnregisterHandler, MenuControls::UnregisterAndDestroyHandlers, registered, clickHandler, directionHandler, consoleOpenHandler, quickSaveLoadHandler, menuOpenHandler, favoritesHandler, screenshotHandler: CRASHLOGGER_PDB(59818@2026.10.24)
 // MenuControls::DeleteHandler, g_global31dfd78, g_ui219e5c0, g_inputDeviceManager3204b30, BSTEventSource::unk00, UI::unk00, menuOpenCloseEventSource, menuModeChangeEventSource, unk0E, unk80: GUESS(low)
 // Adapted bodies: MenuControls::UnregisterAndDestroyHandlers and DeleteHandler are the bodies of the merged skyrim/interface/MenuControls_9607b0 (CC0-1.0).
@@ -13,6 +15,7 @@
 
 #include "bscore/BSTArray.h"
 #include "bscore/BSTEventSink.h"
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 
 class InputEvent;
 class MenuControls;
@@ -49,15 +52,6 @@ class BSInputDeviceManager : public BSTEventSource<InputEvent*>
 extern MenuControls* g_global31dfd78;                      // 0x31dfd78
 extern UI* g_ui219e5c0;                                    // 0x219e5c0
 extern BSInputDeviceManager* g_inputDeviceManager3204b30;  // 0x3204b30
-
-// Counts the owners of an object. Declared again: the merged bscore/BSIntrusiveRefCounted.h has no constructor.
-struct BSIntrusiveRefCounted
-{
-    // Starts without owners.
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
-    volatile std::uint32_t _refCount;  // volatile: CommonLibSSE-NG declares this count volatile (RE/B/BSIntrusiveRefCounted.h)
-};
 
 // Declared again: the merged views have no constructor, or keep the counter without its base class.
 class MenuEventHandler : public BSIntrusiveRefCounted

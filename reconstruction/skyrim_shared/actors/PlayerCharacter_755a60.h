@@ -1,31 +1,21 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; FNV and F3 siblings, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, TESObjectREFR, Actor, TESForm, BSHandleRefObject, NiPointer, CharacterController, RigidBody, Function675310, Function1066160, Function3fca90, NodePointerHolder, RigidBodyPointerHolder: GUESS(low); stand-in classes and names
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// PlayerCharacter, TESObjectREFR, Actor, TESForm, NiPointer, CharacterController, RigidBody, Function675310, Function1066160, Function3fca90, NodePointerHolder, RigidBodyPointerHolder: GUESS(low); stand-in classes and names
 // FindReferenceFor3D, Function2ffa40: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp resembles NiPointer::NiPointer and NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp resembles NiPointer::NiPointer and NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none; the Sibling source lines above name the reported resemblances.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
-class TESBoundObject;
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3 angle;                   // 08
-    NiPoint3 location;                // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESForm
@@ -37,29 +27,6 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);  // Adds one strong reference atomically.
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {  // Drops one strong reference atomically.
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long refCount;           // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 

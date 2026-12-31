@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiCollisionData, m_kLocalVelocity, m_kWorldVelocity, m_ePropagationMode, m_eCollisionMode, NiBoundingVolume: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiCollisionData::SetBoundingVolume: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the merged name of 0xf23b00
-// NiObject, NiCloningProcess, NiAVObject, NiPoint3, MemoryManager, Allocate, NiCollisionData::CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiCloningProcess, NiAVObject, MemoryManager, Allocate, NiCollisionData::CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Instance: SYMBOLS(fo4-pdb)
 // NiBoundingVolume::Clone, NiBoundingVolume::Unk_01, NiBoundingVolume::Unk_02, NiBoundingVolume::Unk_03, NiBoundingVolume::Unk_04, NiBoundingVolume::Unk_05, NiBoundingVolume::Unk_06: GUESS(low); placeholders for the virtual slots
 // CopyMembers, sceneObject, boundingVolume, unk40, a_dest, a_cloning, a_volume, a_size: GUESS(low)
@@ -15,16 +16,9 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "NiPoint3_2dfa60.h"
 
 class NiAVObject;
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Only the slot that copies a volume is used here.
 class NiBoundingVolume

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc8e110",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "three sets of flags, other forms of the append"
+      ],
+      "still_differs": "one instruction of padding after a call",
+      "suspected_cause": "the append method of the array",
+      "best_similarity": 94.08,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

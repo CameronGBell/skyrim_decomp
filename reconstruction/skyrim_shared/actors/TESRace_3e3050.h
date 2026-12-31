@@ -10,7 +10,7 @@
 // BGSTextureModel, BGSBehaviorGraphModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BGSTextureModel_1dbae0.h and BGSBehaviorGraphModel_1d1e80.h have no constructors; only the constructor and the destructor are declared
 // RACE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged ones keep the three offsets as raw bytes
 // BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged bscore/BSTSmartPointer.h has no constructor and an inline destructor
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers that have it bring their own geometry classes
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // actorEffects, skin, attackDataMap, mountOffset, dismountOffset, mountCameraOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // skeletonModels, data, clampFaceGeoValue, clampFaceGeoValue2, bodyTextureModels, behaviorGraphs, rootBehaviorGraphNames, behaviorGraphProjectNames, defaultVoiceTypes, bodyPartData, decapitateArmors, attackAnimationArrayMap, formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,6 +29,7 @@
 
 #include "skyrim_shared/forms/BGSParticleObjectCloneTask_4b01e0.h"
 #include "skyrim_shared/forms/TESForm_264530.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class AttackAnimationArrayMap;
 class BGSArtObject;
@@ -115,21 +116,6 @@ public:
 };
 static_assert(sizeof(BGSBehaviorGraphModel) == 0x28, "BGSBehaviorGraphModel size");
 
-class NiPoint3
-{
-public:
-    // Starts at the origin.
-    NiPoint3() :
-        x(0.0f),
-        y(0.0f),
-        z(0.0f)
-    {
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct RACE_DATA

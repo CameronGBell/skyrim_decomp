@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f31ea9e215efa654fb3b61b9d18f4633779f90de5570f1087b36a0ae8b8e3077.json",
+  "versions": [
+    {
+      "sha256": "f31ea9e215efa654fb3b61b9d18f4633779f90de5570f1087b36a0ae8b8e3077",
+      "base": null,
+      "added": [
+        "?UpdatePoints@BSStripPSysData_fbdb20@@QEAAXGMPEAUNiPoint3@@PEAUNiColorA@@@Z",
+        "?g_number18d56d0@@3MB",
+        "?PackParticleStripUtil_GetVerts_fbe3d0@@YA_NQEAPEBUNiPoint3@@PEBU1@1MQEAU1@2AEAU1@@Z"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Heap_1181290, AllocBlock, Owner_1181290, sub330, Ctx_1181290, owner18, heap20, Obj_1181290, SetItem, SetParam, QueryInfo, ConstructObj_1181290, RegisterObj_1181290, Function1181290: GUESS(low)
+// RegisterSlot_1181290, field00, field04, field0C, field10, flag20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,9 +22,19 @@ struct Heap_1181290 {
     virtual void* AllocBlock(std::size_t size, std::uint32_t align);
 };
 
+struct RegisterSlot_1181290 {
+    std::uint32_t field00;
+    std::uint32_t field04;
+    std::uint32_t unk08;
+    std::uint32_t field0C;
+    std::uint32_t field10;
+    std::uint8_t unk14[0xC];
+    std::uint8_t flag20;
+};
+
 struct Owner_1181290 {
     std::uint8_t unk00[0x330];
-    std::uint8_t sub330[0x8];
+    RegisterSlot_1181290 sub330;
 };
 static_assert(offsetof(Owner_1181290, sub330) == 0x330, "Owner_1181290::sub330 offset");
 

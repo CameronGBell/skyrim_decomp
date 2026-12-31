@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425b5aa0.cpp:26 (similar body: BSTArray::Clear, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:101 (similar body: BSTArray::~BSTArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_c_f4.cpp:469 (similar body: BSTArray::Clear, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// NiProperty, NiPoint3, x, y, z, NiColor, red, green, blue, BSMaterialObject, DIRECTIONAL_DATA, falloffScale, falloffBias, noiseUVScale, materialUVScale, ProjectionDir, normalDampener, singlePassColor, singlePass, EnsureLoaded, directionalData, properties, i, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiProperty, NiColor, red, green, blue, BSMaterialObject, DIRECTIONAL_DATA, falloffScale, falloffBias, noiseUVScale, materialUVScale, ProjectionDir, normalDampener, singlePassColor, singlePass, EnsureLoaded, directionalData, properties, i, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // unk34, Clear, Destroy, a_first, a_count: GUESS(low)
 // Resemblance: BSTArray::~BSTArray is similar to include/RE/B/BSTArray.h:427 (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); found by the origin check after drafting, not opened, nothing adapted
 #pragma once
@@ -14,6 +15,7 @@
 
 #include "bscore/BSTArray.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiProperty : public NiRefObject
 {
@@ -50,14 +52,6 @@ private:
             a_first[i].~NiPointer();
         }
     }
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 struct NiColor

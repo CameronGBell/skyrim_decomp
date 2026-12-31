@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5fee30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of the loop"
+      ],
+      "still_differs": "the index has a register of its own, and zero is loaded only on the way out; about 27% of the instructions",
+      "suspected_cause": "the form of the search loop",
+      "best_similarity": 73.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "both request list declarations that main has",
+        "cursor types, predicates and output parameters",
+        "other loop exits"
+      ],
+      "still_differs": "only where the loop index is kept",
+      "suspected_cause": "not known",
+      "best_similarity": 75.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared Find method, a cached count, an output slot and an indexed range helper with pre- and post-increment."
+      ],
+      "still_differs": "33/44. The compiler uses a different loop index register.",
+      "suspected_cause": "Index and return value liveness overlap in the inlined lookup.",
+      "best_similarity": 75.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

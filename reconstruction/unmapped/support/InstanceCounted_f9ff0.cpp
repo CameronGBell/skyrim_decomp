@@ -13,4 +13,5 @@
 // CI hash: 0xfa030 ??__E?live@?$InstanceCounted@UCounted3351408@@@@2VInstanceCounter@@A@@YAXXZ
 // Adapted bodies: none.
 // Copies: GUESS(medium); each translation unit that uses a counted class has its own copy of the initializer, which stores to the same counter.
+// Uses: the header beside this file names the function that uses each counter.
 #include "InstanceCounted_f9ff0.h"

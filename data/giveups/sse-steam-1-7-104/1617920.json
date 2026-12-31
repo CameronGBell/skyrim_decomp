@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1617920",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "std::vector; two hand-written containers with inline loops"
+      ],
+      "still_differs": "the shape of the loops that clear the lists, and how the text is chosen; about 54% of the instructions",
+      "suspected_cause": "the container type of the two lists",
+      "best_similarity": 46.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

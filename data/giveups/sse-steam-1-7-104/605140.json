@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x605140",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared content assignment, lock guard, range loop, explicit iterator loop, inline and shared teardown."
+      ],
+      "still_differs": "Cleanup uses a different induction pointer and listener data loads move around the empty test.",
+      "suspected_cause": "Iterator expansion and destructor inlining.",
+      "best_similarity": 82.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

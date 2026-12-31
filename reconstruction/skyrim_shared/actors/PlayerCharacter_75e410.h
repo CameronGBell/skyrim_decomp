@@ -1,13 +1,18 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing, CrashLogger PDB names, RTTI).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x75e410 PlayerCharacter::CreateMovementController_1406B6690
 // Adapted bodies: none
-// PlayerCharacter::CreateMovementController_1406B6690, Actor::CreateMovementController: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter, Actor: EXE_RTTI
 // MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-in view, slots as read from the listing
-// Actor::Function6a51b0, Gate75e410, Gate75e410::unk01, SubCtrl75e410, SubCtrl75e410::unk01, MovementKey75e410, kMovementKey75e410, MovementControllerNPC::unk03, MovementControllerNPC::unk0D, MovementControllerNPC::unk128, SlotNN: GUESS(low)
+// Gate75e410, Gate75e410::unk01, SubCtrl75e410, SubCtrl75e410::unk01, MovementKey75e410, kMovementKey75e410, MovementControllerNPC::unk03, MovementControllerNPC::unk0D, MovementControllerNPC::unk128, SlotNN: GUESS(low)
+// PlayerCharacter::CreateMovementController_1406B6690: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/PlayerCharacter_741580.h
+// Actor::CreateMovementController: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// QMovementControllerNPC: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -55,16 +60,3 @@ public:
     SubCtrl75e410 unk128;
 };
 static_assert(offsetof(MovementControllerNPC, unk128) == 0x128, "sub controller offset");
-
-class Actor
-{
-public:
-    void CreateMovementController();
-    MovementControllerNPC* const& Function6a51b0() const;
-};
-
-class PlayerCharacter : public Actor
-{
-public:
-    void CreateMovementController_1406B6690();
-};

@@ -4,15 +4,15 @@
 // Function1521ea0, g_name0_1521ea0, g_name1_1521ea0, g_name2_1521ea0, g_name3_1521ea0, g_name4_1521ea0, g_name5_1521ea0, g_name6_1521ea0, g_name7_1521ea0, g_name8_1521ea0, g_name9_1521ea0: GUESS(low)
 #pragma once
 
-extern const char g_name0_1521ea0[];
-extern const char g_name1_1521ea0[];
-extern const char g_name2_1521ea0[];
-extern const char g_name3_1521ea0[];
-extern const char g_name4_1521ea0[];
-extern const char g_name5_1521ea0[];
-extern const char g_name6_1521ea0[];
-extern const char g_name7_1521ea0[];
-extern const char g_name8_1521ea0[];
-extern const char g_name9_1521ea0[];
+extern const char g_name0_1521ea0[];  // data at 0x1b3f240
+extern const char g_name1_1521ea0[];  // data at 0x1b3f248
+extern const char g_name2_1521ea0[];  // data at 0x1b3f250
+extern const char g_name3_1521ea0[];  // data at 0x1b3f260
+extern const char g_name4_1521ea0[];  // data at 0x1b3f270
+extern const char g_name5_1521ea0[];  // data at 0x1b3f288
+extern const char g_name6_1521ea0[];  // data at 0x1b3f298
+extern const char g_name7_1521ea0[];  // data at 0x1b3f2b0
+extern const char g_name8_1521ea0[];  // data at 0x1b3f2c8
+extern const char g_name9_1521ea0[];  // data at 0x1b3f2d8
 
 const char* Function1521ea0(unsigned kind);

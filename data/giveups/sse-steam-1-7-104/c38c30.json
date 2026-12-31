@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc38c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged helpers of 0xc38e60 with the centre kept in a local; the columns copied by element, by loop, as a whole and through a matrix type"
+      ],
+      "still_differs": "the order of the stores of the second and third column",
+      "suspected_cause": "the copy of the three inertia columns",
+      "best_similarity": 99.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a box fallback, integrated around the box center, varied center translation and tested 113 variants."
+      ],
+      "still_differs": "Center translation still differs near the tensor calculation.",
+      "suspected_cause": "The lifetime of the saved center and the tensor output are uncertain.",
+      "best_similarity": 94.2,
+      "similarity_basis": "520 of 552 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

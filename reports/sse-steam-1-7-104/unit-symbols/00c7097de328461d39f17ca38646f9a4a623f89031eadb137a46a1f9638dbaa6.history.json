@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00c7097de328461d39f17ca38646f9a4a623f89031eadb137a46a1f9638dbaa6.json",
+  "versions": [
+    {
+      "sha256": "00c7097de328461d39f17ca38646f9a4a623f89031eadb137a46a1f9638dbaa6",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__real@3f758559",
+        "__real@3f6a4b55",
+        "__real@3f26f151",
+        "?Update@NiBSplineTransformInterpolator@@QEAA_NMPEAVNiObjectNET@@AEAUNiQuatTransform@@@Z",
+        "?Evaluate@NiBSplineData@@QEBAXMPEAMHPEAVNiBSplineBasisData@@I@Z",
+        "??0NiQuaternion@@QEAA@MMMM@Z",
+        "?NiBSplineCompTransformInterpolatorSlope@@3MA",
+        "?NiBSplineCompTransformInterpolatorIntercept@@3MA"
+      ]
+    }
+  ]
+}

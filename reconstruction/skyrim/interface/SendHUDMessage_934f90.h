@@ -9,6 +9,8 @@
 // HUD_MESSAGE_TYPE, HUDData::crosshairRef, HUDData::quest, HUDData::wordOfPower, HUDData::show, SendHUDMessage::ShowHUDAmmo, SendHUDMessage::FlashHudMenuMeter, HUD_MESSAGE_TYPE::kSetCrosshairTarget, HUD_MESSAGE_TYPE::kSetCrosshairTargetTextOnly, HUD_MESSAGE_TYPE::kHeartBeat, HUD_MESSAGE_TYPE::kWordOfPowerLearned, HUD_MESSAGE_TYPE::kDragonSoulAbsorbed, HUD_MESSAGE_TYPE::kUnk25, HUD_MESSAGE_TYPE::kSetDisplayInfo, HUD_MESSAGE_TYPE::kRefreshAll: CRASHLOGGER_PDB(59818@2026.10.24)
 // HUDData::value, TutorialMenu::Open, PlayerCharacter::unk000, PlayerCharacter::unk730, PlayerCharacter::unk734, PlayerCharacter::unkBEC, g_player3230778, g_dragonSoulAcquired20aeeb0, g_emptyText1b58020, g_compassLocationMaxDist20add88, g_compassLocationMaxDistSquared3257c68, SendHUDMessage::SetCrosshairTarget, SendHUDMessage::SetSneakCrosshair, SendHUDMessage::SetFadeOut, SendHUDMessage::HideChargeAndArrows, SendHUDMessage::RefreshHUD, SendHUDMessage::WordOfPowerLearned, SendHUDMessage::DragonSoulAbsorbed, SendHUDMessage::HeartBeat, SendHUDMessage::CreateData, SendHUDMessage::Send, SendHUDMessage::SendType: GUESS(low)
 // a_tutorial, f, s, a_show, a_text, a_target, a_textOnly, a_value, a_name, a_count, a_word, a_ref, a_meter, a_data, data, context, maxDistance: GUESS(low)
+// PlayerCharacter::PlayerSkills, PlayerCharacter::skills: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::GetSkills, PlayerSkills::Function78dc60, a_experience, a_nextExperience, unk9C8, kUnk31: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,7 @@ enum class HUD_MESSAGE_TYPE : std::int32_t
     kDragonSoulAbsorbed = 22,
     kCrosshairSneak = 24,
     kUnk25 = 25,
+    kUnk31 = 31,
     kSetDisplayInfo = 32,
     kRefreshAll = 34,
 };
@@ -77,9 +80,20 @@ static_assert(sizeof(Setting) == 0x18, "Setting size");
 class PlayerCharacter
 {
 public:
+    // The skills with their experience, and that of the character level.
+    class PlayerSkills
+    {
+    public:
+        void Function78dc60(float* a_experience, float* a_nextExperience);  // callee at 0x78dc60
+    };
+
+    PlayerSkills* GetSkills() { return skills; }
+
     std::uint8_t  unk000[0x730];  // 000
     std::uint32_t unk730;         // 730
-    std::uint8_t  unk734[0x4B8];  // 734
+    std::uint8_t  unk734[0x28C];  // 734
+    PlayerSkills* skills;         // 9C0
+    std::uint8_t  unk9C8[0x224];  // 9C8
     std::uint8_t  unkBEC;         // BEC
 };
 static_assert(offsetof(PlayerCharacter, unkBEC) == 0xBEC, "PlayerCharacter::unkBEC offset");

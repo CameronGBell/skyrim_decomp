@@ -27,7 +27,8 @@ SOFTWARE.
 */
 #pragma once
 #include <cstdint>
-class BSFixedString { const char* data; }; class BSString;
+#include "../../bscore/BSFixedString.h"
+class BSString;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent()=0; virtual void ClearDataComponent()=0; virtual void CopyComponent(BaseFormComponent*); };
 class TESModelTextureSwap; class TESModel: public BaseFormComponent { public: void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual const char* GetModel() const; virtual void SetModel(const char*); virtual TESModelTextureSwap* GetAsModelTextureSwap(); BSFixedString model; void* textures; std::uint32_t* addons; std::uint16_t numTextures; std::uint16_t numAddons; };
 class TESModelTextureSwap: public TESModel { public: struct AlternateTexture; void InitializeDataComponent() override; void ClearDataComponent() override; AlternateTexture* alternateTextures; std::uint32_t numAlternateTextures; };

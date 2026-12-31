@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad382a7ca676505cda9ae4d46aa380f48075feda7b48097146e5cf3becf434cd.json",
+  "versions": [
+    {
+      "sha256": "ad382a7ca676505cda9ae4d46aa380f48075feda7b48097146e5cf3becf434cd",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?BuildSelectionData@IdleSelector@@QEAA_NAEAUIdleSelectionMovementData@@@Z",
+        "?g_selectAlways20d4aa8@@3_NA",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?Function120e620@@YAMAEBUNiPoint3@@0@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?SetMatrixFromAngles120e350@@YAXMMMPEAVNiMatrix3@@@Z",
+        "?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z"
+      ]
+    }
+  ]
+}

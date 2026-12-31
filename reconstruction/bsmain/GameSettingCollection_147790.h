@@ -1,18 +1,13 @@
 // Source exposure: mixed (names from the community PDB table; the pinned image listing).
 // Code origin: original; written from the listing and community PDB names.
-// GameSettingCollection, GameSettingCollection::vfunc_2, Setting: CRASHLOGGER_PDB(59818@2026.10.24)
+// GameSettingCollection, GameSettingCollection::vfunc_2: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // SettingMapItem, SettingMap, Hash, KeysEqual, Unk_03, ClearValue, Unk_05, DeleteItem, RemoveAt, next, key, value, unk08, buckets, count, unk00, name, settings: GUESS
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class Setting
-{
-public:
-    std::uint8_t unk00[0x10];
-    const char* name;
-};
+#include "../skyrim/ai/combat/Setting.h"
 
 struct SettingMapItem
 {

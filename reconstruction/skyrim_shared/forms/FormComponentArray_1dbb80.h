@@ -15,6 +15,7 @@
 
 #include "BGSIdleCollection_1d8000.h"
 #include "TESForm.h"
+#include "MagicItem_1f3560.h"
 #include "TESSpellList_1f0e80.h"
 
 // The casts need only the names of these classes; their members are not declared here.

@@ -2,19 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapMenu, NiCamera: EXE_RTTI
-// MapMenu::cameraPickOrigin, MapMenu::cameraPickDirection, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// MapMenu::cameraPickOrigin, MapMenu::cameraPickDirection: CRASHLOGGER_PDB(59818@2026.10.24)
 // MapMenu::PickAtCursor, MapMenu::RefreshPickTarget, MapMenu::pickState, NiCamera::CastCursorRay, CameraOwner3230740, g_cameraOwner3230740, camera128, g_viewWidth33363c4, g_viewHeight33363c8, cursorX, cursorY, windowX, windowY, rayOrigin, rayDirection, viewWidth, viewHeight, unk*: GUESS(low)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiCamera
 {

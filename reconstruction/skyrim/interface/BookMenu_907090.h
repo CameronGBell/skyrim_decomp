@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BookMenu, IMenu, SimpleAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent: EXE_RTTI
+// BookMenu, IMenu, SimpleAnimationGraphManagerHolder, BSAnimationGraphEvent: EXE_RTTI
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // GFxMovieView, IMenu::uiMovie, IMenu::AdvanceMovie, IMenu::PostDisplay, GFxMovieView::Advance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BookMenu::book, BookMenu::bookTextures: CRASHLOGGER_PDB(59818@2026.10.24)
 // Slot01, Slot02, Slot03, Slot04, Slot07, Slot08, VSlot00, VSlot24, unk08, unk10, unk18, unk20, unk28, elapsed, nowTicks, catchUpFrames: GUESS(low)
@@ -9,6 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
 
 class GFxMovieView
 {
@@ -86,13 +88,6 @@ public:
 };
 
 struct BSAnimationGraphEvent;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BookMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
 {

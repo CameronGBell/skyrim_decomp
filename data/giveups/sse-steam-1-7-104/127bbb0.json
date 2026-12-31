@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x127bbb0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "one early draft"
+      ],
+      "still_differs": "90 bytes too short; the image copies the callback once and moves it twice",
+      "suspected_cause": "the merged Callback.h takes the callable by reference to const",
+      "best_similarity": 24.38,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

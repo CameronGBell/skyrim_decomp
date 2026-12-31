@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e36a45b6a3bb11c5334edef90ba7b621d622df830bb7605f7e287d860e76c035.json",
+  "versions": [
+    {
+      "sha256": "e36a45b6a3bb11c5334edef90ba7b621d622df830bb7605f7e287d860e76c035",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetPerkState@Star983070@@QEBAII@Z",
+        "?GetActorValueInfo@ActorValueList@@SAPEAUActorValueInfo@@H@Z",
+        "??0PerkTreeVisitor4469c0@@QEAA@XZ",
+        "?Visit9812b0@PerkTree9812b0@@QEAAXAEAVPerkFinder9812b0@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function69f920@PlayerCharacter@@QEAAEPEAVBGSPerk@@@Z",
+        "?GetLevel@PlayerCharacter@@QEBAGXZ",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "??1ScrapSet446b20@@QEAA@XZ",
+        "??1PerkFinder9812b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

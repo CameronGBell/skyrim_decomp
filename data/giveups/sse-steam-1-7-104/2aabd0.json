@@ -23,6 +23,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/2aabd0/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "update and maximum forms, early returns, helpers, declaration orders"
+      ],
+      "still_differs": "two registers are swapped in the nearest form, which needs a loop that runs once and was not kept",
+      "suspected_cause": "how the weights are compared",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

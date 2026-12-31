@@ -1,0 +1,19 @@
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
+// 0xdd7ad0 Ownerdd7ad0::Functiondd7ad0
+// Adapted bodies: none.
+#include "Ownerdd7ad0.h"
+
+// The object that the weak pointer stands for, or null. The caller gets no reference of its own.
+GRefCountNTSImpl* Ownerdd7ad0::Functiondd7ad0()
+{
+    GRefCountNTSImpl*            result = nullptr;
+    const GPtr<GRefCountNTSImpl> resolved = weak.Resolve();
+    if (resolved) {
+        const GPtr<GRefCountNTSImpl> held(resolved);  // guess: the original hands the object through a second pointer
+        result = held.get();
+    }
+    return result;
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; sibling decompilation f3_decomp, as cited below).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // GFxDrawTextImpl: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDrawTextImpl::dtor, GFxDrawTextImpl::GetAlignment, GFxDrawTextImpl::SetAlignment, GFxDrawTextImpl::SetRendererFloat, GFxDrawTextImpl::SetRendererString: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,85 +8,15 @@
 // Scaleform::Render::Text::StyledText, MemoryHeap, g_globalHeap, GFxDrawTextBase, RefPtr, RendererParams, RendererParamsPtr: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0B, Alloc, Free, SetPtr, GetTextAndParagraphFormat, SetDefaultParagraphFormat, UpdateDefaultParagraphFormat, Merge, refCount, tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask, defaultParagraphFormat, styledText, unk00, unk08, unk20, unk40, unk70, manager, docView, cachedData, heap, userData, ptr: GUESS(low)
 // Adapted bodies: none
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class MemoryHeap
-{
-public:
-    virtual void  Slot00();
-    virtual void  Slot01();
-    virtual void  Slot02();
-    virtual void  Slot03();
-    virtual void  Slot04();
-    virtual void  Slot05();
-    virtual void  Slot06();
-    virtual void  Slot07();
-    virtual void  Slot08();
-    virtual void  Slot09();
-    virtual void* Alloc(std::size_t byteCount, void* allocInfo);
-    virtual void  Slot0B();
-    virtual void  Free(void* ptr);
-};
-
-extern MemoryHeap* g_globalHeap;
-
-class GRefCountImplCore
-{
-public:
-    virtual ~GRefCountImplCore();
-
-    std::uint64_t unk08;
-};
-
-class GRefCountNTSImpl
-{
-public:
-    void Release();
-};
-
-class GFxDrawTextBase : public GRefCountImplCore
-{
-public:
-    static void operator delete(void* ptr)
-    {
-        g_globalHeap->Free(ptr);
-    }
-
-    ~GFxDrawTextBase() override {}
-};
-
-template <typename T>
-struct RefPtr
-{
-    ~RefPtr()
-    {
-        if (ptr) {
-            ptr->Release();
-        }
-    }
-
-    T* operator->() const
-    {
-        return ptr;
-    }
-
-    T* ptr;
-};
+#include "MemoryHeap_1180b50.h"
 
 struct RendererParams;
-
-struct RendererParamsPtr
-{
-    ~RendererParamsPtr();
-    void SetPtr(RendererParams* value);
-
-    RendererParams* ptr;
-};
 
 namespace Scaleform {
 namespace Render {

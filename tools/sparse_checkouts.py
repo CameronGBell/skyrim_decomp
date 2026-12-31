@@ -105,42 +105,77 @@ def report_name(name):
     return name
 
 
+def _skipped_reports(root):
+    return {row[2:].decode() for row in git(root, 'ls-files', '-v', '-z', '--', 'reports/').split(b'\0')
+            if row[:1].upper() == b'S'}
+
+
+def _source(root, name, skipped):
+    """The skipped index blob to read, or None for a working-tree lookup."""
+    if (root / name).is_file():
+        return None
+    if name in skipped:
+        return name  # A loose record takes precedence even over a checked-out shard.
+    parts = record_store.split(name)
+    if parts is not None:
+        pack = record_store.pack_path(*parts).as_posix()
+        if pack in skipped and not (root / pack).is_file():
+            return pack
+    return None
+
+
+def _batch_blob(stream):
+    header = stream.readline().split()
+    if header[-1:] == [b'missing']:
+        return None
+    if len(header) != 3 or header[1] != b'blob':
+        raise ValueError('invalid sparse report header')
+    size = int(header[-1])
+    blob = stream.read(size)
+    if stream.read(1) != b'\n' or len(blob) != size:
+        raise ValueError('incomplete sparse report blob')
+    return blob
+
+
 def reports(root, names):
     """Yield (path, JSON or None), preferring working edits over omitted index blobs."""
     root = Path(root)
     names = [report_name(n) for n in names]
-    sparse = active(root)
-    if not sparse:
+    skipped = _skipped_reports(root) if active(root) else set()
+    if not skipped:
         for name in names:
             path = root / name
             yield name, json.loads(record_store.read_text(path)) if record_store.is_file(path) else None
         return
-    skipped = {row[2:].decode() for row in git(root, 'ls-files', '-v', '-z', '--', 'reports/').split(b'\0')
-               if row[:1].upper() == b'S'}
+    # Resolve each name once so the input and output sides of the batch agree.
+    sources = [_source(root, name, skipped) for name in names]
+    last = {source: i for i, source in enumerate(sources) if source is not None}
     # A file avoids filling stdin while cat-file is blocked on its output pipe.
     with tempfile.TemporaryFile() as requests:
-        requests.write(''.join(':' + n + '\n' for n in names
-                               if n in skipped and not record_store.is_file(root / n)).encode())
+        requests.write(''.join(':' + source + '\n' for source in last).encode())
         requests.seek(0)
         with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=root, stdin=requests,
                               stdout=subprocess.PIPE) as proc:
             try:
-                for name in names:
-                    path = root / name
-                    if record_store.is_file(path):
-                        yield name, json.loads(record_store.read_text(path))
-                    elif name in skipped:
-                        header = proc.stdout.readline().split()
-                        if header[-1:] == [b'missing']:
-                            yield name, None
-                            continue
-                        size = int(header[-1])
-                        blob = proc.stdout.read(size)
-                        if proc.stdout.read(1) != b'\n' or len(blob) != size:
-                            raise ValueError('incomplete sparse report blob')
-                        yield name, json.loads(blob)
+                # Read a shard once and release it after its final requested record.
+                cache = {}
+                for i, (name, source) in enumerate(zip(names, sources)):
+                    if source is None:
+                        path = root / name
+                        text = record_store.read_text(path) if record_store.is_file(path) else None
                     else:
-                        yield name, None
+                        if source not in cache:
+                            blob = _batch_blob(proc.stdout)
+                            if blob is None:
+                                cache[source] = {}
+                            elif source == name:
+                                cache[source] = {name: blob}
+                            else:
+                                cache[source] = dict(record_store.expand_payload(source, blob))
+                        text = cache[source].get(name)
+                        if last[source] == i:
+                            del cache[source]
+                    yield name, json.loads(text) if text is not None else None
                 if proc.wait():
                     raise ValueError('sparse report batch failed')
             finally:
@@ -152,13 +187,15 @@ def ensure(root, names):
     names = [report_name(n) for n in names]
     if not active(root):
         return
-    skipped = git(root, 'ls-files', '-v', '-z', '--', 'reports/').split(b'\0')
-    if not any(row[:1].upper() == b'S' for row in skipped):
+    root = Path(root)
+    skipped = _skipped_reports(root)
+    if not skipped:
         return
     if cone(root):
         # A cone keeps whole directories, so the directory of each name is what gets added.
-        dirs = sorted({Path(report_name(n)).parent.as_posix() for n in names})
-        git(root, 'sparse-checkout', 'add', *dirs)
+        dirs = {Path(n).parent.as_posix() for n in names}
+        dirs.update(Path(source).parent.as_posix() for n in names if (source := _source(root, n, skipped)))
+        git(root, 'sparse-checkout', 'add', *sorted(dirs))
         return
     seen, pending = set(), set(names)
     def references(value):
@@ -182,6 +219,8 @@ def ensure(root, names):
             if name.endswith('.json') and not name.endswith('.history.json'):
                 pending.add(name[:-5] + '.history.json')
     if seen:
+        # A packed record has no index entry of its own. Include its storage file too.
+        seen.update({_source(root, name, skipped) or name for name in seen})
         # Escape wildmatch metacharacters: dependencies are literal paths, not patterns.
         patterns = ['/' + ''.join('\\' + c if c in '*?[]' else c for c in n) for n in sorted(seen)]
         git(root, 'sparse-checkout', 'add', '--stdin', input=('\n'.join(patterns) + '\n').encode())

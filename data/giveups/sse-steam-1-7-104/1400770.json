@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1400770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a draft compared in a local checker"
+      ],
+      "still_differs": "about 67% of the instructions",
+      "suspected_cause": "unknown; the draft may leave out steps of the target",
+      "best_similarity": 33.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

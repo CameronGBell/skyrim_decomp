@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c3601afd0a469dff52ee16a39902531f7042e488b759d47b559d6727efdfc2e.json",
+  "versions": [
+    {
+      "sha256": "8c3601afd0a469dff52ee16a39902531f7042e488b759d47b559d6727efdfc2e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Receive147ff10@SecureSocketHandle1480100@@QEAA?AVAsyncOperationProxy@bnet@@UBufferSpan_146d810@@AEAVCallbackQueue1435cf0@@AEBV?$Callback@UReplyData145e230@bnet@@V?$InlineReplyText@$0CAA@@2@@3@@Z",
+        "?Receive14804e0@SecureSocketHandle1480100@@QEAA?AVAsyncOperationProxy@bnet@@UBufferSpan_146d810@@AEAVCallbackQueue1435cf0@@AEBV?$Callback@UReplyData145e230@bnet@@V?$InlineReplyText@$0CAA@@2@@3@AEBV?$UniquePtr@VHeapCallback@@@3@@Z",
+        "?Function147b3c0@@YA_NPEBUOwner147b3e0@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0SecureReceive1480100@@QEAA@AEBUOwner147b3e0@@PEAVSession1481dc0@@AEAUCredentialsHandle1481dc0@@AEAUContextHandle1481dc0@@AEAUMessageBuffer1481dc0@@UBufferSpan_146d810@@AEBVCallbackQueue1435cf0@@AEBV?$Callback@UReplyData145e230@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z",
+        "?Delete@SecureReceive1480100@@SAXPEAV1@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@PEAVAsyncOperation@impl@1@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@_K@Z",
+        "?Add@CallbackQueue1435cf0@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@$$QEAV01@@Z",
+        "?Detach@OperationLink1480100@@QEAAXXZ",
+        "??1AsyncOperationProxy@bnet@@UEAA@XZ",
+        "??1?$UniquePtr@V?$Callback@UReplyData145e230@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@bnet@@QEAA@XZ",
+        "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ",
+        "??1?$UniquePtr@VSecureReceive1480100@@@bnet@@QEAA@XZ",
+        "??0SecureReceive1480100@@QEAA@AEBUOwner147b3e0@@PEAVSession1481dc0@@AEAUCredentialsHandle1481dc0@@AEAUContextHandle1481dc0@@AEAUMessageBuffer1481dc0@@UBufferSpan_146d810@@AEBVCallbackQueue1435cf0@@AEBV?$Callback@UReplyData145e230@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@AEBV?$UniquePtr@VHeapCallback@@@9@@Z"
+      ]
+    }
+  ]
+}

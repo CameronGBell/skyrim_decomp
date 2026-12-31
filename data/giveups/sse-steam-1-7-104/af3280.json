@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaf3280",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "five forms of making one instance per child; a block taken first and built in place removed a null test"
+      ],
+      "still_differs": "registers and the order of the stores in the constructor; about 41% of the instructions",
+      "suspected_cause": "the constructor's form",
+      "best_similarity": 59.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "class views, loop forms"
+      ],
+      "still_differs": "the two values change places",
+      "suspected_cause": "the locals of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

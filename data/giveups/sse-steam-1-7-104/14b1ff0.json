@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b1ff0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the shared smart pointers",
+        "several string types",
+        "cached lookup results and insertion helpers"
+      ],
+      "still_differs": "how the class object is built and how long the references live",
+      "suspected_cause": "not known",
+      "best_similarity": 47.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

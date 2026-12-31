@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingRequestFlyOrbit: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class named by the type descriptor of the creator whose vftable holds 0x4f7230
 // PathingRequestFlyOrbit::PathingRequestFlyOrbit: GUESS(low); the image only has it inlined into the creator
-// NiPoint3, NiPoint3::NiPoint3, a_rhs, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // g_zeroPoint331c458, unk128, unk12C, unk130: GUESS(low)
 // IBSTCreator, BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
@@ -12,21 +12,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    // Copies component by component.
-    NiPoint3(const NiPoint3& a_rhs) :
-        x(a_rhs.x),
-        y(a_rhs.y),
-        z(a_rhs.z)
-    {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;

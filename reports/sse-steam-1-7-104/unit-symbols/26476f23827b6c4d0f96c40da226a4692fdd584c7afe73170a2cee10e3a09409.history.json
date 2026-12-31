@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26476f23827b6c4d0f96c40da226a4692fdd584c7afe73170a2cee10e3a09409.json",
+  "versions": [
+    {
+      "sha256": "26476f23827b6c4d0f96c40da226a4692fdd584c7afe73170a2cee10e3a09409",
+      "base": null,
+      "added": [
+        "?TransformPoints_1573b20@@YAXPEAXPEAUScrapPoints_1573b20@@PEBUNiPoint3@@PEBUNiMatrix3@@@Z",
+        "?g_identityMatrix20ced98@@3UNiMatrix3@@B"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_e_f4.cpp:238
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: declared in skyrim_shared/refs/BSPointerHandleLookup.h
-// AIProcess, ActorPackage, TESPackage, PACKAGE_DATA, TESObjectREFR, Actor, PlayerCharacter, TESWorldSpace, TESObjectCELL, PackageLocation, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess, ActorPackage, TESPackage, PACKAGE_DATA, TESObjectREFR, Actor, PlayerCharacter, TESWorldSpace, TESObjectCELL, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // currentPackage, target, package, packData, packFlags, packType, packLoc, data, parentCell, IsActorAtLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::ProcessFollow_Low, AIProcess::SetTargetForPackage, AIProcess::ClearCurrentDataforProcess, AIProcess::CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorPackage::Clear, TESPackage::GetIsCreated, TESPackage::SetWaiting, TESPackage::GetPackageRadiusActorToRefTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -21,19 +22,13 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class BSPathingAvoidNodeArray;
 class PackageLocation;
 class TESObjectCELL;
 class TESWorldSpace;
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 // The virtual functions that every form has.
 class Form6eca70

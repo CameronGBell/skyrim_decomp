@@ -13,7 +13,7 @@ Obj_1181290* Function1181290(Ctx_1181290* ctx, void* item, void* param, void* ta
     Obj_1181290* obj = (mem != nullptr) ? ConstructObj_1181290(mem, ctx) : nullptr;
     obj->SetParam(param);
     if (target == nullptr) {
-        target = ctx->owner18->sub330;
+        target = &ctx->owner18->sub330;
     }
     RegisterObj_1181290(ctx, obj->QueryInfo(), target, 0u, nullptr);
     obj->SetItem(item, -1);

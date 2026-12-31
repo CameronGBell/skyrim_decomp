@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1052e20",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "triage only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "needs the bhkRigidBody constraint list and Havok constraint types on bshavok/bhkRigidBody.h, which an open PR rewrites",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

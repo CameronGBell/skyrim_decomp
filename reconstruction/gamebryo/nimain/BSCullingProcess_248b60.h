@@ -1,22 +1,29 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
+// Source exposure: mixed (the pinned image, community declarations, CrashLogger PDB names and layouts, New Vegas and Fallout 3 siblings).
 // Code origin: reconstructed from the contributor-owned image with adapted sibling helpers below.
-// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPoint3::operator= (momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
+// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5, CC0-1.0). gamebryo/nimain/NiPoint3_331c458.h supplies the memberwise NiPoint3 assignment. It cites similar sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCullingProcess, LocalMapCullingProcess, LocalMapCamera, NiNode, NiAVObject, NiRefObject, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiBound, NiUpdateData, TES, GridCellArray, TESObjectCELL, TESWorldSpace, MemoryManager, EnsureInit, Allocate, Get, GetSkyCell, cullingProcess, gridCells, interiorCell, worldSpace, length, cellState, maxExtent, minExtent, camera, unk30358: CRASHLOGGER_PDB(59818@2026.10.24)
-// DeleteThis, IncRefCount, DecRefCount, local, world, previousWorld, worldBound, flags, center, radius, rotate, translate, scale, parent, parentIndex, collisionObject, name, controllers, extra, extraDataSize, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, time, x, y, z, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSCullingProcess, LocalMapCullingProcess, LocalMapCamera, NiNode, NiAVObject, NiRefObject, NiPointer, NiUpdateData, TES, GridCellArray, TESObjectCELL, TESWorldSpace, MemoryManager, EnsureInit, Allocate, Get, GetSkyCell, cullingProcess, gridCells, interiorCell, worldSpace, length, cellState, maxExtent, minExtent, camera, unk30358: CRASHLOGGER_PDB(59818@2026.10.24)
+// DeleteThis, IncRefCount, DecRefCount, local, world, previousWorld, worldBound, flags, radius, translate, parent, parentIndex, collisionObject, name, controllers, extra, extraDataSize, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, time, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (interlocked increment)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (ref-counted pointer release)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (ref-counted pointer release)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (element-wise NiPoint3 assignment)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (the former element-wise NiPoint3 assignment)
 // PopulateLocalMapScene, UpdateSceneGraph, Update, SetTranslate, LocalMapCellCollector, ProcessCell, g_memoryManager, g_memoryManagerGuard, g_tes, refCount, ptr, unk10C, childrenData, childrenCapacity, childrenFirstFree, childrenSize, childrenGrowth, childrenCount, unrecovered00, unrecovered00000, unrecovered000, unrecovered080, unrecovered0C8, unrecovered301F8, unrecovered302B0, root: GUESS(low) STANDIN
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiMatrix3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3, NiMatrix3, NiTransform, NiBound: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_331c458.h, which names its own source
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); credit for the former assignment. The current body comes from gamebryo/nimain/NiPoint3_331c458.h.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "NiPoint3_331c458.h"
 
 struct BSCullingProcess {
     std::uint8_t unrecovered00000[0x301F8];
@@ -31,44 +38,12 @@ struct MemoryManager {
 extern MemoryManager g_memoryManager;
 extern std::uint32_t g_memoryManagerGuard;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    // Default-constructs an uninitialized 3D vector.
-    NiPoint3() {}
-
-    // Copies the three vector components element-by-element.
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-    // Assigns the three vector components element-by-element.
-    NiPoint3& operator=(const NiPoint3& rhs)
-    {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct NiMatrix3 {
-    NiPoint3 entry[3];
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 struct NiUpdateData {

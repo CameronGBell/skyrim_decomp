@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc6bc60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the zero fill by the library call and by the store intrinsic"
+      ],
+      "still_differs": "the order of a sum and of the test of the padding count, and the registers around the fill; about 13% of the instructions",
+      "suspected_cause": "an inline clearing helper of the library",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "as 0xc6a9d0"
+      ],
+      "still_differs": "as in 0xc6a9d0, and one mask",
+      "suspected_cause": "as 0xc6a9d0",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

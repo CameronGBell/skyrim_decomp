@@ -18,7 +18,7 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'math.h',
                               'algorithm', 'memory', 'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
-                              'random', 'istream', 'ostream', 'sstream', 'fstream',
+                              'random', 'istream', 'ostream', 'sstream', 'fstream', 'iomanip',
                               # Windows SDK, pinned with the compiler: inline vector maths a unit may instantiate.
                               'DirectXMath.h', 'DirectXPackedVector.h',
                               # Its inline __local_stdio_printf_options, without the declarations of <cstdio>.
@@ -32,6 +32,27 @@ MAX_MESSAGE_BYTES = 4096
 MAX_HISTORY_BYTES = 65536
 MAX_IDENTITY_BYTES = 256
 EMAIL = re.compile(r'[^\s<>@,;"\\]+@[^\s<>@,;"\\]+\Z')
+# A library's own literal made of simple escapes, or of one escaped backslash and the letter it stands for (#5661):
+# two backslashes in it are no host path. On the line under `// literal: LIBRARY` it is the first literal, between
+# `=`, `(`, `,` or `<<` and `;`, `,`, `)` or `<<`; the only character constant is the label `case '\\':`.
+ESCAPES_ONLY = re.compile(r'''^([ \t]*//[ \t]*literal: LIBRARY[ \t]*\r?\n'''
+                          r'''(?:[ \t]*case[ \t]+(?=')|[^"'\n]*(?:[=(,]|<<)[ \t]*))'''
+                          r'''(?:'\\\\'(?=[ \t]*:)|"(?:(?:\\[\\"bfnrt])+|\\\\[bfnrtu])"(?=[ \t]*(?:[;,)]|<<)))''', re.M)
+
+
+# The character constant '/' is a separator, not a host path: its closing quote otherwise reads as the path's
+# first character (#6890). Only where C++ punctuation, a comment or the line's end follows, so that a quoted
+# run going on past it ('/'name) is still scanned.
+SLASH_CHAR = re.compile(r''''/'(?=[ \t]*(?:[;,)\]}:?&|=!<>+-]|/[/*]|\\?\r?$))''', re.M)
+
+
+def without_library_literals(text, unit):
+    """`text` with the literals of ESCAPES_ONLY emptied, if `unit` carries a library's label; lines stay put."""
+    from lint_reconstruction import COMMUNITY_LABEL, LIBRARY_NOTICES
+    cited = {m[1].casefold() for m in COMMUNITY_LABEL.finditer(unit)}
+    if any(repo.casefold() in cited for repo in LIBRARY_NOTICES):
+        return ESCAPES_ONLY.sub(r'\1""', text)
+    return text
 
 
 def stays_in_tree(name, target):
@@ -101,7 +122,8 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         pathed = text_variant
         for hop in hops:
             pathed = pathed.replace(f'"{hop}"', '"x.h"')
-        if (re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|["\'][A-Za-z]:|\\\\|(?:^|[\s"\'(<>=])/[^/*=\s])', text_variant)
+        hosted = SLASH_CHAR.sub('0', without_library_literals(text_variant, text))
+        if (re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|["\'][A-Za-z]:|\\\\|(?:^|[\s"\'(<>=])/[^/*=\s])', hosted)
                 or re.search(r'\.\.[\\/]|[\\/]\.\.(?:[\\/"\']|$)', pathed)
                 or re.search(r'~[\\/]|\.(?:local|git)(?:[\\/"\']|$)', text_variant)
                 or re.search(r'\\(?:x[0-9a-fA-F]|[uU][0-9a-fA-F]|[0-7])', text_variant)):

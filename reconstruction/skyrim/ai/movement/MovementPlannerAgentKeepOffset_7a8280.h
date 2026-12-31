@@ -2,7 +2,7 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPlannerAgentKeepOffset, MovementPlannerAgent, IMovementSetKeepOffsetFromActor: EXE_RTTI STANDIN; partial views, the interfaces declare only their destructors and leave out their own bases
-// NiPoint3, a_rhs, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // unk28, unk54, unk58, lock, targetHandle, targetOffset, targetAngle: GUESS(low)
 // g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the empty reference handle and the point both vectors start from, named for their addresses
 // MovementAgent, IMovementPlannerAgent: from MovementAgentPathFollowerVirtual_1229a60.h, labelled there
@@ -15,17 +15,8 @@
 
 #include "bscore/BSReadWriteLock.h"
 #include "skyrim/ai/movement/MovementAgentPathFollowerVirtual_1229a60.h"
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    // Copies one coordinate at a time.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 extern const std::uint32_t g_invalidHandle219e55c;

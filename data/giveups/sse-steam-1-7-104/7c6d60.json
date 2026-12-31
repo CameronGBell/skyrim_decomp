@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c6d60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms: a local angle, the output as the working variable, two ways to write the range tests"
+      ],
+      "still_differs": "the result is stored before the range check and read again after it; the order of the range tests; about 25% of the instructions",
+      "suspected_cause": "how the result is kept",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

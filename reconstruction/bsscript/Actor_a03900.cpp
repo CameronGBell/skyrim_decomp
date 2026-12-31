@@ -10,7 +10,7 @@ void Actor::Functiona03900(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stac
 {
     TESObjectCELL* cell = a_self->parentCell;
     if (cell && (cell->cellFlags & 1) != 0) {
-        cell->Function2c2e60(a_self->Function672610(), FLT_MAX, a_self->Function672610(), FLT_MAX, &Function6e6530, a_self);
+        cell->Function2c2e60(a_self->sub_1405CF640(), FLT_MAX, a_self->sub_1405CF640(), FLT_MAX, &Function6e6530, a_self);
     } else {
         WritePapyrusLog(a_self, kText1995ee0, a_vm, a_stackId, 2);
     }

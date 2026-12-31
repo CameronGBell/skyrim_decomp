@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0a130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two forms of finding or making a string node; a 64-bit hash did not help"
+      ],
+      "still_differs": "the choice of registers; about 53% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 47.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

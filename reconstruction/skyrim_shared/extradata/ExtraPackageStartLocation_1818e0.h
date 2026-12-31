@@ -1,20 +1,12 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ExtraPackageStartLocation, BSExtraData, WORLD_LOCATION, NiPoint3, worldLoc: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraPackageStartLocation, BSExtraData, WORLD_LOCATION, worldLoc: CRASHLOGGER_PDB(59818@2026.10.24)
 // location, pos, rot, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct WORLD_LOCATION
 {

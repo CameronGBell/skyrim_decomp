@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6f00a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one form with that call and its two tests; it compares equal, but no use of the answer is known"
+      ],
+      "still_differs": "nothing in the code; the call without a use is what keeps it out",
+      "suspected_cause": "a check that was compiled out",
+      "best_similarity": 100.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

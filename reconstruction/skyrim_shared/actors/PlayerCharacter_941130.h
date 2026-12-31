@@ -1,17 +1,19 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, VisitWornItems, IItemChangeVisitor, ~IItemChangeVisitor, Visit, ShouldVisit, Unk_03: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::sub_14088B840: CRASHLOGGER_PDB(59818@2026.10.24); the only name recorded for this address
-// Function941130, PlayerWornItemVisitor, player: GUESS(low); the visitor class has no recorded name
+// PlayerWornItemVisitor, player: GUESS(low); the visitor class has no recorded name
+// Function941130: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstdint>
 #include <cstddef>
 
 class InventoryEntryData;
 class TESBoundObject;
-class PlayerCharacter;
 
 class InventoryChanges
 {
@@ -39,10 +41,4 @@ public:
     std::uint32_t Visit(InventoryEntryData* a_entryData) override;  // defined in its own translation unit
 
     PlayerCharacter* player;
-};
-
-class PlayerCharacter
-{
-public:
-    void Function941130(InventoryChanges* a_changes);
 };

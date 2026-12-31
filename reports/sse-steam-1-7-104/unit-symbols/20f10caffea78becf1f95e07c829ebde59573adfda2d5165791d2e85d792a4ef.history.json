@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20f10caffea78becf1f95e07c829ebde59573adfda2d5165791d2e85d792a4ef.json",
+  "versions": [
+    {
+      "sha256": "20f10caffea78becf1f95e07c829ebde59573adfda2d5165791d2e85d792a4ef",
+      "base": null,
+      "added": [
+        "?Function8f2d80@Obj8f2d80@@QEBAMXZ",
+        "?g_combatBlackboardKey20b9ff0@@3V?$CombatBlackboardKey@M@@A",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "?g_minimum8f2d80@@3MA"
+      ]
+    }
+  ]
+}

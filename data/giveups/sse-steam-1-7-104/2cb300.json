@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cb300",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "used the o2 fast float recipe for the clamps",
+        "reused the types of the sibling grass function",
+        "tried a hidden local variant",
+        "passed a temporary zero to the append call"
+      ],
+      "still_differs": "The same block order problem as the sibling grass function remains in the fade step. The compared candidate is 491 bytes and the last align is 490, against a target of 488.",
+      "suspected_cause": "Block layout of the set or append step.",
+      "best_similarity": 74.59,
+      "similarity_basis": "aligned matching bytes of the best compare 364/488 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2cb300.cpp"
+      }
+    }
+  ]
+}

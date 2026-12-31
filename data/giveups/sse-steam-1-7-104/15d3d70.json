@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d3d70",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "five forms: vectors as locals, a dummy argument, the data pointer as argument, a plain pointer list"
+      ],
+      "still_differs": "the turn of the loops, and an argument register that is not set before two calls; about 12% of the instructions",
+      "suspected_cause": "calls resolved with whole-program data",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

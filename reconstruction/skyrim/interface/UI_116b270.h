@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing and community declarations; the lock is taken by the helper of the merged unit Owner1169700_1169700.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // UI, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // menuStack, _size, begin, end, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI::Function116b270, SpinLockScope116b270, lock, a_lock, scope, menu, unk000, _data, _capacity, unk0C, unk14: GUESS(low)

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17e9b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "table accessors, pointers and references",
+        "visitors and other scopes of the loop",
+        "the visible body of the insertion"
+      ],
+      "still_differs": "where the owner of the visited table is kept",
+      "suspected_cause": "not known",
+      "best_similarity": 94.35,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

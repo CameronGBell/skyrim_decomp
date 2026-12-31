@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9cc0aaa379e2c6a43966ce3a18dbb7be1c7d92de1891237cde0555e30a119b85.json",
+  "versions": [
+    {
+      "sha256": "9cc0aaa379e2c6a43966ce3a18dbb7be1c7d92de1891237cde0555e30a119b85",
+      "base": null,
+      "added": [
+        "?Function4d7880@Pathing@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectREFR@@@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetNavMeshInfoMap1a9290@TES@@QEAAPEAVNavMeshInfoMap@@XZ",
+        "?FindForWorld4c6b60@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESWorldSpace@@I@Z",
+        "?FindForCell4c6ac0@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEAVTESObjectCELL@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?GridKey30e860@TESWorldSpace@@SAIAEBVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

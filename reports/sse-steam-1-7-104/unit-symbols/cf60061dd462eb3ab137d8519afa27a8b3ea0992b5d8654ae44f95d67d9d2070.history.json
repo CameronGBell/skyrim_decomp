@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf60061dd462eb3ab137d8519afa27a8b3ea0992b5d8654ae44f95d67d9d2070.json",
+  "versions": [
+    {
+      "sha256": "cf60061dd462eb3ab137d8519afa27a8b3ea0992b5d8654ae44f95d67d9d2070",
+      "base": null,
+      "added": [
+        "?GetSoul@Actor@@QEAAIXZ",
+        "?Function728580@AIProcess@@QEAA_NXZ",
+        "?GetSoulLevel@TESSoulGem@@SAIGE@Z",
+        "?GetSoulLevelValue@TESSoulGem@@SAII@Z",
+        "?OwnerIsNPC@Actor@@QEBA_NXZ",
+        "?GetLevel@Actor@@QEBAGXZ"
+      ]
+    }
+  ]
+}

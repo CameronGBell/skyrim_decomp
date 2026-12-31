@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfeb450",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "forms with a delete of the class itself, the merged array growth and a list that doubles"
+      ],
+      "still_differs": "the function has exception states that the draft does not have; about 49% of the instructions",
+      "suspected_cause": "an allocation whose constructor may throw",
+      "best_similarity": 51.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

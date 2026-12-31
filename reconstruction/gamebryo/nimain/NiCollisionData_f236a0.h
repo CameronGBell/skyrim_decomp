@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf11d10 (reconstruction/gamebryo/nimain/NiFogProperty_f11d10.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiCollisionData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiAVObject, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // m_kLocalVelocity, m_kWorldVelocity, m_ePropagationMode, m_eCollisionMode, NiBoundingVolume, m_pkModelABV: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // sceneObject, unk68, unk38, unk70: GUESS(low)
 // CreateObject: GUESS(low); the stream loader registration takes its address
@@ -18,17 +19,10 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "NiPoint3_2dfa60.h"
 
 class NiAVObject;
 class NiBoundingVolume;
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class NiCollisionData : public NiObject
 {

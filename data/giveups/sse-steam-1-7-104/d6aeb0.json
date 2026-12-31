@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6aeb0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "five forms; an inline destructor of the temporary slot gained most, but only when it is forced"
+      ],
+      "still_differs": "the old size is read from memory where the draft folds it to zero; about 28% of the instructions",
+      "suspected_cause": "the inline shape of the array",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an element with a destructor and a constructor of its own"
+      ],
+      "still_differs": "same length; where a zero and the loop index are set, 6 instructions",
+      "suspected_cause": "the inline shape of the array",
+      "best_similarity": 38.65,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

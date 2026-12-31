@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd314a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared display placement types, a parent reference and alternative placement construction."
+      ],
+      "still_differs": "Parent access improved but construction and call scheduling still differ.",
+      "suspected_cause": "The placement initialization boundary may differ.",
+      "best_similarity": 82.72,
+      "similarity_basis": "292 of 353 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

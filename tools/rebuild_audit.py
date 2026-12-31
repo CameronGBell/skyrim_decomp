@@ -21,8 +21,6 @@ import subprocess
 import sys
 import time
 
-import progress_io
-
 TOOL_FILES = ('tools/compare_lambda.py', 'tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py',
               'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py', 'tools/literal_content.py',
               'tools/verifier/verify_function.py',
@@ -80,15 +78,22 @@ def prepare(repo, out, revision):
     sys.path.insert(0, str(repo / 'tools'))
     from digest_v2 import tu_digest
     from check_source_digest import include_closure, source_digest_cache
+    # Imported here: `run` uses the copy of this file in the export, which has no tools beside it.
+    import progress_io
+    import record_store
     target = json.loads((repo / 'builds/target.json').read_text())
     progress = progress_io.load(repo / 'data/progress.json')
     matched = [f for f in progress['functions'] if f['status'] == 'matched']
     groups, seen = {}, set()
     file_hashes, generated = {}, {}
 
+    # unit_build picks a unit's compiler from the pin files and falls back to the default without them.
+    pins = sorted(p.relative_to(repo).as_posix() for p in (repo / 'tools/verifier/pinned').glob('*.sha256'))
+
     def snapshot_hash(name):
         if name not in file_hashes:
-            file_hashes[name] = digest(repo / relative(name))
+            # Symbol maps are mostly inside record packs, not loose files.
+            file_hashes[name] = hashlib.sha256(record_store.read_bytes(repo / relative(name))).hexdigest()
         return file_hashes[name]
     with source_digest_cache():
         for fn in matched:
@@ -99,7 +104,6 @@ def prepare(repo, out, revision):
             if fn['build_id'] != target['build_id']:
                 raise ValueError('matched function belongs to a different target')
             try:
-                import record_store
                 rec = json.loads(record_store.read_text(repo / relative(fn['report'])))
             except FileNotFoundError:
                 key = ('missing-record', fn['rva'])
@@ -132,7 +136,7 @@ def prepare(repo, out, revision):
                         group['symbols'] = 'task/maps/' + rec['symbol_map']['sha256'] + '.json'
                         generated[group['symbols']] = blob
                         file_hashes[group['symbols']] = rec['symbol_map']['sha256']
-                    files = set(TOOL_FILES) | set(closure) | {group['recipe'], group['symbols']}
+                    files = set(TOOL_FILES) | set(pins) | set(closure) | {group['recipe'], group['symbols']}
                     group['files'] = {name: snapshot_hash(name) for name in sorted(files)}
                     if any(snapshot_hash(rec[k]['path']) != rec[k]['sha256']
                            for k in ('recipe', 'toolchain_pin')):
@@ -169,7 +173,7 @@ def prepare(repo, out, revision):
         if name in generated:
             dest.write_bytes(generated[name])
         else:
-            shutil.copyfile(repo / name, dest)
+            dest.write_bytes(record_store.read_bytes(repo / name))
         if digest(dest) != sha:
             raise ValueError('snapshot changed during export')
     plan = dict(schema=1, commit=commit, build_id=target['build_id'], total=len(matched),
@@ -234,7 +238,7 @@ def execute_unit(export, unit, args):
                                    for f in unit['functions']], files=unit['files'])
             json_write(folder / 'spec.json', spec)
             command = [sys.executable, '-I', str(repo / 'tools/verifier/unit_build.py'), '--repo', str(repo),
-                       '--spec', str(folder / 'spec.json'), '--work', str(work), '--msvc', str(args.msvc),
+                       '--spec', str(folder / 'spec.json'), '--work', str(work), '--msvc', str(unit.get('msvc', args.msvc)),
                        '--image', str(args.image), '--loader', args.loader]
             with open(folder / 'unit.log', 'w', encoding='utf-8') as log:
                 code = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=600).returncode
@@ -337,6 +341,34 @@ def run(args):
         base_seconds = previous.get('seconds', 0)
         start = time.monotonic()
         pending = [u for u in plan['units'] if u['id'] not in rows]
+        # A unit is built only with the compiler its recipe names. Without that compiler here it stays
+        # pending, so a resume that adds --toolchain builds it.
+        missing = Counter()
+        if any('recipe' in u for u in pending):
+            import toolsets
+            given = toolsets.toolchain_args(args.toolchain)
+            checked, ready = {toolsets.DEFAULT}, []
+            for unit in pending:
+                if unit.get('preflight') or 'recipe' not in unit:
+                    ready.append(unit)
+                    continue
+                toolset = toolsets.toolset_of_recipe(export / 'tree', unit['recipe'])
+                msvc = toolsets.select_msvc(args.msvc, given, toolset)
+                if msvc is None:
+                    missing[toolset] += len(unit['functions'])
+                    continue
+                msvc = Path(msvc).resolve()
+                if toolset not in checked:
+                    other = (unit_build.native_settings(msvc) if args.loader == 'native'
+                             else unit_build.wrapper_settings(msvc, env))
+                    unit_build.prepare_host(export / 'tree', msvc, args.image, other, plan['image_sha256'],
+                                            use_cache=False, pins_file=toolsets.pin_path(toolset))
+                    checked.add(toolset)
+                ready.append(dict(unit, msvc=str(msvc)))
+            pending = ready
+            for toolset, count in sorted(missing.items()):
+                print(f'toolset {toolset} not given (--toolchain {toolset}=PATH): {count} functions stay pending',
+                      flush=True)
         if args.limit:
             pending = pending[:args.limit]
         with open(args.out / 'results.jsonl', 'a', encoding='utf-8') as journal, ThreadPoolExecutor(args.jobs) as pool:
@@ -375,6 +407,8 @@ def main():
     worker = sub.add_parser('run')
     for name in ('export', 'out', 'msvc', 'image'):
         worker.add_argument('--'+name, type=Path, required=True)
+    worker.add_argument('--toolchain', action='append', metavar='ID=PATH',
+                        help='compiler folder of a toolset other than the default; repeatable')
     worker.add_argument('--host', required=True)
     worker.add_argument('--loader', choices=('wine', 'native'), required=True)
     worker.add_argument('--jobs', type=int, default=8)

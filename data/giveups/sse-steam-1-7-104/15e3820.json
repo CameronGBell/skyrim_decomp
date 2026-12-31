@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e3820",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline helper, template, range loop and counter types",
+        "const and other tables",
+        "other size options"
+      ],
+      "still_differs": "the original counts the two table loops upwards, the draft counts down; 338 against 320 bytes",
+      "suspected_cause": "the form of the table loops",
+      "best_similarity": 55.62,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -8,9 +8,9 @@
 void PlayerCharacter::Function755620(std::uint8_t a_flags)
 {
     if (a_flags & 1) {
-        unkBEB &= ~4;
+        playerFlags.viewFlags &= ~4;
     }
     if (a_flags & 2) {
-        unkBEB &= ~8;
+        playerFlags.viewFlags &= ~8;
     }
 }

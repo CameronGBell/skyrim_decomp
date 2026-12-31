@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x86b3d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "used the o2 fast float recipe",
+        "moved the equipped object reach check into a by value helper per hand",
+        "used a separate scale local",
+        "made begin return null on an empty array",
+        "wrapped the body in a positive if and split the early returns",
+        "declared reach first and tried a range local against in place add"
+      ],
+      "still_differs": "The target saves two vector registers only after the process test and places the frame register save differently around the loop. The candidate is 477 bytes and the target is 494.",
+      "suspected_cause": "The compiler shrink wraps the saves in the target and the source form that causes this is unknown.",
+      "best_similarity": 72.67,
+      "similarity_basis": "aligned matching bytes of the best compare 359/494 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/86b3d0.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a null-tolerant count helper and varied the result lifetime, loop end and final range checks."
+      ],
+      "still_differs": "Saves around the equipment loop and the final return still differ.",
+      "suspected_cause": "The compiler may need different result scope to defer register saves.",
+      "best_similarity": 76.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

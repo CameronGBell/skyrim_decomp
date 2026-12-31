@@ -2,19 +2,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // PlayerCharacter, Character, Actor, TESObjectREFR, TESObjectCELL, TESWorldSpace: EXE_RTTI
-// NiPoint3, x, y, z, parentCell, GetWorldspace, cellFlags, IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentCell, GetWorldspace, cellFlags, IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // PlayerCharacter::IsNearPoint449a30, placedAt, kInteriorFlag, g_minHeightRange20a0298, point, otherCell, otherWorld, reach, ownCell, sameSpace, heightRange, dx, dy, gap00, gap42: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESWorldSpace
 {

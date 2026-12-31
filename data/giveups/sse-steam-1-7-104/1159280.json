@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1159280",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "loop forms, append helpers"
+      ],
+      "still_differs": "only padding before the loop is missing",
+      "suspected_cause": "the append method of the array",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

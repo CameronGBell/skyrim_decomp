@@ -19,8 +19,24 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/69f7b0.cpp"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Adapted the project draft to construct begin and end iterators separately and stop early on end construction."
+      ],
+      "still_differs": "The compiler branches on occupancy rather than carrying it through the slot scan.",
+      "suspected_cause": "The iterator constructor folds the occupied flag into loop control.",
+      "best_similarity": 51.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
       }
     }
   ]

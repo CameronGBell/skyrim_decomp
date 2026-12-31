@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x152ff50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of an empty list: a helper that returns null, tests in place, a conditional expression"
+      ],
+      "still_differs": "two registers are swapped, the list and the source; about 38% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

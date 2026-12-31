@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: InlineText1424430, MakePath1424430 and QueryRequest1424430 follow InlineText14242a0, MakePath14242a0 and QueryRequest14242a0 of pull request 4687 at bab1302e4c (same contributor, CC0-1.0); the text's constructor follows InlineText130c6e0 (CC0-1.0)
 // QueryRequest1424430, a_first, a_third, a_second, a_callback: GUESS(low) STANDIN; the original class name is not known
-// QueryUrl1424430, text, unkFC0, unkFC1, AddParameter, a_name, a_value, a_text, a_separator: GUESS(low) STANDIN; see the note at the class
+// QueryUrl1424430, text, unkFC0, unkFC1, AddParameter, GetPath, a_name, a_value, a_text, a_separator: GUESS(low) STANDIN; see the note at the class
 // InlineText1424430, SetFormatted, a_format, Get, Room, heap, length, inlineText: GUESS(low) STANDIN; the merged Obj139deb0 knows 0x139deb0 only on an owner without members
 // Parameter1424430, MakePath1424430, path, kSeparator1424430, kMethod1: GUESS(low); what the method stands for is unknown
 // TextOf1317430, TextOf128f360, a_number: GUESS(low); what the numbers stand for is not established
@@ -69,6 +69,9 @@ public:
     // Presumably adds one named value to the query; it does nothing when a_value is null.
     void AddParameter(const char* a_name, const char* a_value);  // callee at 0x13e5fe0
 
+    // Returns the path as the untyped pointer that WebRequest takes.
+    void* GetPath() { return const_cast<char*>(text.Get()); }
+
     InlineText1424430<0xFA0> text;    // 000
     std::uint8_t             unkFC0;  // FC0
     std::uint8_t             unkFC1;  // FC1
@@ -99,7 +102,7 @@ void FinishHeaders13d4070(WebRequestBase* a_request);  // callee at 0x13d4070
 // The method that the request passes on.
 constexpr std::uint32_t kMethod1 = 1;
 
-// Compiled in bssystem/WebRequest_1353b50.cpp.
+// noinline: own body at 0x14241f0, compared by the merged unit bssystem/WebRequest_1353b50.cpp; 0x14242a0 and 0x1424430 call it there
 extern template WebRequest<Reply14241f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply14241f0>&&, bool, bool);  // callee at 0x14241f0
 
 // A web request that carries everything in its path. Its function table is at 0x1b139d0. The merged Obj1424790 and

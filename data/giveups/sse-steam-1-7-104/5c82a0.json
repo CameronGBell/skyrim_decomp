@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5c82a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Represented the per-candidate metric as a member alongside the handle lookup."
+      ],
+      "still_differs": "The code compares successfully but the member address cannot be null. The fallback path is not meaningful with this layout.",
+      "suspected_cause": "The relationship between the candidate and the optional metric needs more type evidence before submitting.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

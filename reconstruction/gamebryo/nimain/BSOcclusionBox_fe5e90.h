@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from local observations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSOcclusionBox, BSOcclusionShape, BSMultiBoundShape, NiPoint3, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, unused1A0, unused1A8, facePlaneSlots, silhouetteIndices, silhouetteCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSOcclusionBox, BSOcclusionShape, BSMultiBoundShape, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, unused1A0, unused1A8, facePlaneSlots, silhouetteIndices, silhouetteCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, unrecovered0C: GUESS(low)
@@ -10,21 +11,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_2dfa60.h"
 
 struct BSMultiBoundShape;
 
-struct NiPoint3
-{
-    // Zero-initializes the point components.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    // Copies the three scalar components from another point.
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct NiMatrix3

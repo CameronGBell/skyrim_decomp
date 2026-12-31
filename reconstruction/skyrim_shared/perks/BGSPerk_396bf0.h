@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // BGSPerk, BGSPerk::~BGSPerk, BGSPerk::InitializeData, BGSPerk::ClearData, BGSPerk::Load, BGSPerk::InitItemImpl, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCondition, BSTArray: STANDIN GUESS(low); layout-only views of the members this body reads, offsets read from the listing
+// nextPerkID: GUESS(low); unresolved form ID sharing storage with nextPerk
 #pragma once
 
 #include <cstdint>
@@ -43,7 +44,10 @@ public:
     std::uint8_t unknown20[0x38];         // 20, storage only: the perk data and rank fields
     TESCondition perkConditions;          // 58
     BSTArray<BGSPerkEntry*> perkEntries;  // 60
-    BGSPerk* nextPerk;                    // 78
+    union {  // 78, the serialized form ID is resolved during initialization
+        std::uint32_t nextPerkID;
+        BGSPerk* nextPerk;
+    };
 };
 static_assert(sizeof(BGSPerk) == 0x80, "BGSPerk size");
 static_assert(offsetof(BGSPerk, perkConditions) == 0x58, "perkConditions offset");

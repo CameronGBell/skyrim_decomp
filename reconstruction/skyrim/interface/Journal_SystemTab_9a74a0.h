@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; a public Fallout 4 sibling decompilation, named by the origin check only).
 // Code origin: written from the pinned image listing; the script value and argument-list stand-ins follow MainMenu_95cf10.h of the open pull request 4082 (commit 94f73a4b0a, same contributor, MIT), which follows the merged unit unmapped/support/DialogueMenu_92af00.h; the constructor from a truth value and FxResponseArgs::Add follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0).
 // Adapted bodies: GFxValue and FxResponseArgs, from MainMenu_95cf10.h of the open pull request 4082 (commit 94f73a4b0a, same contributor, MIT) and shaped like the stand-ins in unmapped/support/DialogueMenu_92af00.h; GFxValue::GFxValue, after GFxValue::GFxValue (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:485, MIT); FxResponseArgs::Add, after FxResponseArgs::Add (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/F/FxResponseArgs.h:29, MIT)
 // Journal_SystemTab: EXE_RTTI STANDIN; both functions are registered as script callbacks by the class's virtual function 0x9a5f60
 // FxResponseArgsBase, FxResponseArgs: EXE_RTTI STANDIN; only the members the compared code uses are declared
@@ -8,6 +9,12 @@
 // FxResponseArgs::FxResponseArgs, FxResponseArgs::Add, _values, _index, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateArgs, FxDelegateArgs::Respond, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the callee at 0x117a8a0 does what the community body of Respond does
 // Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, kManagedBitIndex, TestValueBit, a_word, a_bit, a_owner, a_object, a_callArgs, unk0C, responseArgs: GUESS(low)
+// CallbackProcessor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_processor: GUESS(low)
+// Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: GUESS(low)
+// Journal_SystemTab::Accept: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Journal_SystemTab::~Journal_SystemTab: GUESS(low); the first slot of the class's table
+// Journal_SystemTab::RequestInputMappings, Journal_SystemTab::StartRemapMode, Journal_SystemTab::ResetControlsToDefaults, Journal_SystemTab::ResetControlsToDefaultsOunce, Journal_SystemTab::RequestGameplayOptions, Journal_SystemTab::RequestDisplayOptions, Journal_SystemTab::RequestAudioOptions, Journal_SystemTab::OptionChange: GUESS(low); named after the text each callback is registered under
 #pragma once
 
 #include <cstddef>
@@ -119,10 +126,26 @@ public:
     void Respond(FxResponseArgsBase& a_params) const;  // callee at 0x117a8a0
 };
 
-// The system tab of the journal; only the two callbacks are declared.
+class CallbackProcessor;
+
+// The system tab of the journal; only what the functions here use is declared.
 class Journal_SystemTab
 {
 public:
+    virtual ~Journal_SystemTab();                           // 00
+    virtual void Accept(CallbackProcessor* a_processor);  // 01, compared: 0x9a5f60
+    void Function9a81d0(CallbackProcessor* a_processor);  // compared: 0x9a81d0
+    void Function9a8dd0(CallbackProcessor* a_processor);  // compared: 0x9a8dd0
+
+    static void RequestInputMappings(const FxDelegateArgs& a_params);  // callee at 0x9a8580
+    static void StartRemapMode(const FxDelegateArgs& a_params);  // callee at 0x9a8620
+    static void ResetControlsToDefaults(const FxDelegateArgs& a_params);  // callee at 0x9a8730
+    static void ResetControlsToDefaultsOunce(const FxDelegateArgs& a_params);  // callee at 0x9a8790
+    static void RequestGameplayOptions(const FxDelegateArgs& a_params);  // callee at 0x9a8f30
+    static void RequestDisplayOptions(const FxDelegateArgs& a_params);  // callee at 0x9aa0f0
+    static void RequestAudioOptions(const FxDelegateArgs& a_params);  // callee at 0x9aaf70
+    static void OptionChange(const FxDelegateArgs& a_params);  // callee at 0x9ab260
+
     static void Function9a74a0(const FxDelegateArgs& a_callArgs);  // compared: 0x9a74a0
     static void Function9a76a0(const FxDelegateArgs& a_callArgs);  // compared: 0x9a76a0
 };

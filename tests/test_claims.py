@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import claims
 import contrib
 import work_queue as wq
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 BUILD = 'synthetic-build'
 NOW = datetime.now(timezone.utc).isoformat()
@@ -124,6 +125,71 @@ class ClaimsTests(unittest.TestCase):
         self.assertFalse(claims.live(issue, now))
         self.assertIn('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); anyone may then take it over.', issue['body'])
 
+    def test_an_idle_draft_holds_nothing(self):
+        issue = claims.parse_issue(dict(raw(old=True), pull_request={'url': 'u'}, draft=True))
+        self.assertFalse(claims.live(issue))
+        self.assertEqual(claims.live_entries(issue), [])
+        issue['updated_at'] = NOW
+        self.assertTrue(claims.live(issue))
+
+    def test_a_draft_does_not_renew_its_claim(self):
+        claim = raw(1)
+        pull = dict(pull_request={}, state='open', user=claim['user'], body='Claim: #1')
+        claim['assignees'] = []
+        self.assertTrue(claims.holds_claim(pull, claim))
+        self.assertFalse(claims.holds_claim(dict(pull, draft=True), claim))
+
+    def test_idle_drafts_close_only_when_every_linked_claim_has_closed(self):
+        old = raw(old=True)['updated_at']
+        pulls = [dict(number=n, draft=draft, updated_at=when, body=body) for n, draft, when, body in (
+            (11, True, old, 'Claim: #1'), (12, True, old, 'Claim: #1, #2'), (13, True, old, ''),
+            (14, True, NOW, 'Claim: #1'), (15, False, old, 'Claim: #1'))]
+        states = {'1': 'closed', '2': 'open'}
+        calls = []
+
+        class Gh:
+            def api(self, path):
+                return pulls if '/pulls?' in path else {'state': states[path.rsplit('/', 1)[1]], 'title': 'claim: x'}
+
+            def run(self, *args):
+                calls.append(args[:3])
+
+        self.assertEqual(claims.close_idle_drafts(Gh()), [11])
+        self.assertEqual(calls, [('pr', 'close', 11)])
+
+    def test_a_closed_claim_does_not_cover_what_another_author_has_claimed_since(self):
+        claim = dict(raw(1), state='closed', closed_at=NOW)
+        login = claim['assignees'][0]['login'] if claim['assignees'] else claim['user']['login']
+        claim['title'] = 'claim: ' + claim['title'].split(' ', 1)[-1]
+        claim['created_at'] = raw(old=True)['updated_at']
+        build = claims.parse_issue(claim)['build_id']
+        start = claims.parse_issue(claim)['entries'][0][0]
+
+        def check(taken):
+            return claims.prior_claim_problems([start], build, login, 'Claim: #1', {1: claim},
+                                               opened_at=claim['created_at'].replace('+00:00', '+00:00'),
+                                               min_age=timedelta(0), taken=taken)
+        claim['created_at'] = (datetime.now(timezone.utc) - timedelta(hours=40)).isoformat()
+        self.assertEqual(check([]), [])
+        self.assertIn('another contributor has claimed', check([(start, start + 1)])[0])
+
+    def test_one_unreadable_claim_does_not_stop_the_idle_draft_pass(self):
+        old = raw(old=True)['updated_at']
+        pulls = [dict(number=n, draft=True, updated_at=old, body=f'Claim: #{n}') for n in (11, 12)]
+
+        class Gh:
+            def api(self, path):
+                if '/pulls?' in path:
+                    return pulls
+                if path.endswith('/11'):
+                    raise RuntimeError('not found')
+                return {'state': 'closed', 'title': 'claim: x'}
+
+            def run(self, *args):
+                pass
+
+        self.assertEqual(claims.close_idle_drafts(Gh()), [12])
+
     def test_open_pull_request_never_lapses(self):
         issue = claims.parse_issue(raw(old=True))
         issue['pull_request'] = True
@@ -159,10 +225,57 @@ class ClaimsTests(unittest.TestCase):
         issue = raw(old=True)
         def api(_):
             return [{'event': 'cross-referenced', 'created_at': issue['updated_at'],
-                     'source': {'issue': {'pull_request': {}, 'updated_at': NOW}}}]
+                     'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'creator'},
+                                          'updated_at': NOW}}}]
         # The presence of pull_request identifies a PR even when its payload is empty.
         issue['updated_at'] = claims.activity(api, 'x/y', issue)
         self.assertTrue(claims.live(claims.parse_issue(issue)))
+
+    def test_non_owner_comment_other_pr_and_closed_pr_do_not_extend_lapse(self):
+        issue = raw(old=True)
+        old = issue['updated_at']
+        issue['created_at'] = old
+        issue['comments'] = 1
+        issue['updated_at'] = NOW  # GitHub bumped updated_at when a non-owner commented
+        renewal = '<!-- ' + claims.RENEWAL + ' ' + json.dumps(
+            {'entries': [['0x1000', '0x1001']], 'previous_activity': old}) + ' -->'
+        events = [
+            {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'stranger'},
+             'body': 'bump'},
+            {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'stranger'},
+             'body': renewal},
+            {'event': 'mentioned', 'created_at': NOW, 'actor': {'login': 'creator'}},
+            {'event': 'cross-referenced', 'created_at': NOW,
+             'source': {'issue': {'pull_request': {}, 'state': 'open', 'user': {'login': 'stranger'},
+                                  'updated_at': NOW}}},
+            {'event': 'cross-referenced', 'created_at': old,
+             'source': {'issue': {'pull_request': {}, 'state': 'closed', 'user': {'login': 'creator'},
+                                  'updated_at': NOW}}},
+        ]
+        issue['updated_at'] = claims.activity(lambda _: events, 'x/y', issue)
+        self.assertEqual(issue['updated_at'], old)
+        self.assertFalse(claims.live(claims.parse_issue(issue)))
+        self.assertNotIn('claim_renewals', issue)
+
+    def test_merged_owner_pr_counts_merged_at_not_post_merge_updated_at(self):
+        issue = raw(old=True)
+        old = issue['updated_at']
+        merged = (datetime.now(timezone.utc) - timedelta(hours=30)).isoformat()
+        event = {'event': 'cross-referenced', 'created_at': old,
+                 'source': {'issue': {'pull_request': {'merged_at': merged}, 'state': 'closed',
+                                      'user': {'login': 'creator'}, 'updated_at': NOW}}}
+        self.assertEqual(claims.activity(lambda _: [event], 'x/y', issue), merged)
+
+    def test_sweep_closes_old_claim_bumped_by_non_owner_comment(self):
+        issue = raw(1, old=True)
+        old = issue['updated_at']
+        issue['created_at'] = old
+        issue['comments'] = 1
+        issue['updated_at'] = NOW
+        events = [{'event': 'commented', 'created_at': NOW, 'updated_at': NOW,
+                   'actor': {'login': 'stranger'}, 'body': 'bump'}]
+        gh = self.timeline_gh([issue], events)
+        self.assertEqual(claims.sweep(gh, self.matched_public()), ([], [1]))
 
     def test_split_under_limit_round_trips_all_entries(self):
         entries = [(r, r + 1) for r in range(10000, 23000)]
@@ -393,7 +506,8 @@ class ClaimsTests(unittest.TestCase):
     def test_a_recent_comment_keeps_an_old_claim_alive(self):
         old = raw(1, old=True)
         old['comments'] = 1
-        fresh = {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'body': 'still working'}
+        fresh = {'event': 'commented', 'created_at': NOW, 'updated_at': NOW, 'actor': {'login': 'creator'},
+                 'body': 'still working'}
         fake = FakeGh([old])
         original = fake.run
 
@@ -423,7 +537,8 @@ class ClaimsTests(unittest.TestCase):
     def test_a_linked_pull_request_renews_the_claim(self):
         linked = {'event': 'cross-referenced', 'created_at': '2020-01-01T00:00:00Z',
                   'updated_at': '2020-01-01T00:00:00Z',
-                  'source': {'issue': {'number': 40, 'pull_request': {}, 'updated_at': NOW}}}
+                  'source': {'issue': {'number': 40, 'pull_request': {}, 'state': 'open',
+                                       'user': {'login': 'creator'}, 'updated_at': NOW}}}
         gh = self.timeline_gh([raw(1, old=True)], [linked])
         self.assertEqual(claims.sweep(gh, self.matched_public()), ([], []))
 
@@ -478,7 +593,8 @@ class ClaimsTests(unittest.TestCase):
             self.assertEqual(claims.main(['--root', str(self.root), 'sweep', '--dry-run']), 0)
         read.assert_called_once_with(self.root, 'origin/main')
         self.assertEqual(out.getvalue().splitlines(),
-                         ['would close (matched): #2', 'would close (lapsed): #1'])
+                         ['would close (matched): #2', 'would close (lapsed): #1',
+                          'would close (idle drafts): none'])
 
     def test_sync_failure_is_nonfatal(self):
         with patch.object(claims, 'sync', side_effect=RuntimeError('offline')), contextlib.redirect_stderr(io.StringIO()) as err:

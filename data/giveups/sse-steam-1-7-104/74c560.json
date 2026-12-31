@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x74c560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Built the full conventional C++ candidate with direct calls, stores and simple branches",
+        "Iterated local layout, inlined handle cleanups and call structure through compare runs",
+        "No pragma, compiler flag or hand-written intrinsic was needed; the remaining gap is conventional codegen"
+      ],
+      "still_differs": "Best candidate is 1555 bytes against the 1607-byte target, with 799 of 1607 aligned matching bytes; the first divergence is early local and register scheduling, followed by cleanup and tail layout.",
+      "suspected_cause": "The large frame with many inlined handle and extra-data cleanups reaches a different register allocation and unwind-tail layout than the target; four further counted attempts did not improve the best aligned score.",
+      "best_similarity": 49.7,
+      "similarity_basis": "799 of 1607 aligned matching bytes from the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "internal",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

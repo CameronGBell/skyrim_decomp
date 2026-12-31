@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc26220",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft with all 15 cases"
+      ],
+      "still_differs": "the registers of the object, the stream and the array, and the layout of the jump table; about 52% of the instructions",
+      "suspected_cause": "a jump table",
+      "best_similarity": 48.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

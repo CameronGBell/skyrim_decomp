@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156eb10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the capacity, allocation and rounding helpers",
+        "growth and print helpers, declaration order, loop shapes, count types"
+      ],
+      "still_differs": "one instruction: the count of the second print comes from the capacity in the original and from the block size in the draft; 365 against 366 bytes",
+      "suspected_cause": "the block size stays in use longer in the original",
+      "best_similarity": 94.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

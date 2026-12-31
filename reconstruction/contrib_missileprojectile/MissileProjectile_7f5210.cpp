@@ -2,11 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x7f2080 MissileProjectile_7f5210::~MissileProjectile_7f5210
 // 0x7f5210 MissileProjectile_7f5210::`scalar deleting destructor'
+// CI hash: 0x7f2080 ??1MissileProjectile_7f5210@@UEAA@XZ
 // CI hash: 0x7f5210 ??_GMissileProjectile_7f5210@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "MissileProjectile_7f5210.h"
 
+// 0x7f2080
 // Takes the named child of a limb-pinning missile off its parent, then prepares the reference for destruction.
 MissileProjectile_7f5210::~MissileProjectile_7f5210()
 {

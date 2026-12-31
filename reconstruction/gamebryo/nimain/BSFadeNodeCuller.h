@@ -10,7 +10,8 @@
 // NiAVObject, NiRTTI, NiCamera, NiVisibleArray, BSGeometry: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiCullingProcess::GetRTTI, NiCullingProcess::GetAsNiNode, NiCullingProcess::GetAsNiSwitchNode, NiCullingProcess::GetAsBSFadeNode, NiCullingProcess::GetAsBSMultiBoundNode, NiCullingProcess::GetAsBSGeometry, NiCullingProcess::GetAsNiTriStrips, NiCullingProcess::GetAsBSTriShape, NiCullingProcess::GetAsBSSegmentedTriShape, NiCullingProcess::GetAsBSSubIndexTriShape, NiCullingProcess::GetAsBSDynamicTriShape, NiCullingProcess::GetAsNiGeometry, NiCullingProcess::GetAsNiTriBasedGeom, NiCullingProcess::GetAsNiTriShape, NiCullingProcess::GetAsNiParticles, NiCullingProcess::GetAsBSLines, NiCullingProcess::GetAsBhkNiCollisionObject, NiCullingProcess::GetAsBhkBlendCollisionObject, NiCullingProcess::GetAsBhkAttachmentCollisionObject, NiCullingProcess::GetAsBhkRigidBody, NiCullingProcess::GetAsBhkLimitedHingeConstraint, NiCullingProcess::~NiCullingProcess, NiCullingProcess::Process1, NiCullingProcess::Process2, NiCullingProcess::AppendVirtual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiCullingProcess::visibleSet, NiCullingProcess::camera, NiCullingProcess::frustum, NiCullingProcess::planes, NiCullingProcess::customCullPlanes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, NiPlane, NiBound, NiFrustum, NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, NiFrustumPlanes::activePlanes, NiFrustumPlanes::basePlaneStates, NiFrustumPlanes::unk68, NiFrustumPlanes::unk6C, NiFrustumPlanes::Plane::kTotal, NiTransform, NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiPlane, NiBound, NiFrustum, NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, NiFrustumPlanes::activePlanes, NiFrustumPlanes::basePlaneStates, NiFrustumPlanes::unk68, NiFrustumPlanes::unk6C, NiFrustumPlanes::Plane::kTotal, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiAVObject::AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::worldBound, NiAVObject::flags, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::userData, NiAVObject::fadeAmount, NiAVObject::lastUpdatedFrameCounter, NiAVObject::unk03C, NiAVObject::unk108, NiAVObject::flags02, NiAVObject::unk10A, NiCullingProcess::unk120, NiCullingProcess::unk121, NiAVObject::Flag::kMeshLOD, NiAVObject::Flag::kNoDismember: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::unk00C, NiAVObject::unk02C, NiAVObject::unknown10C, NiCullingProcess::unk008, NiCullingProcess::unk00C, NiCullingProcess::unk11C, NiCullingProcess::unknown122, NiCullingProcess::unknown124: GUESS(low); meaning unknown, bytes not reachable from the compared function; typed by width to keep the pinned offsets.
 // 0x1555fc0 BSFadeNodeCuller::Function1555fc0: GUESS(low); stores its single pointer argument at +0x18 (camera slot).
@@ -18,6 +19,8 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "NiPoint3_fe54f0.h"
+#include "NiMatrix3_ede280.h"
 
 class NiAVObject;
 class NiRTTI;
@@ -44,19 +47,8 @@ class bhkAttachmentCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiMatrix3
-{
-	NiPoint3 entry[3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 // NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

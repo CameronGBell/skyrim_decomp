@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESObjectREFR::Function2fd6a0: GUESS(low); placeholder class from the queue, kept as the unit's class
-// BSReadWriteLock, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // FunctionArg2fd6a0, FunctionArg2fd6a0::unknown00: GUESS(low)
 // Container2fd6a0, Container2fd6a0::lock, Container2fd6a0::Function157020, Container2fd6a0::Function15f380: GUESS(low)
 // LockGuard2fd6a0, LockGuard2fd6a0::lock: GUESS(low); scoped lock shape read from the listing
@@ -11,16 +12,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-// Partial stand-in for the read-write lock member: only the two calls used here.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    std::uint64_t unknown00;  // 00
-};
+#include "../../bscore/BSReadWriteLock.h"
 
 // The argument whose first eight bytes decide which path this method takes.
 struct FunctionArg2fd6a0

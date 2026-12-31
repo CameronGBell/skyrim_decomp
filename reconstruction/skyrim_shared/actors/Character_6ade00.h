@@ -1,15 +1,17 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IAnimationGraphManagerHolder, GetGraphVariableImpl1, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the holder lists only slots up to the one the body calls
+// IAnimationGraphManagerHolder, GetGraphVariableImpl1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the holder lists only slots up to the one the body calls
 // BSAnimationGraphManager, BSTSmartPointer, BSScrapArray, NiAVObject, BSAnimationGraphChannel, BShkbAnimationGraph, NotifyAnimationGraph, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, PopulateGraphNodesToTarget, ConstructAnimationGraph, SetupAnimEventSinks, CreateAnimationChannels, PostCreateAnimationGraphManager, PostChangeAnimationManager, GetGraphVariableCacheSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signatures only as far as slot order needs
 // Unk_06, Unk_07, Unk_09, Unk_0C, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unused slot placeholders
 // Character, Character::Function6ade00, KeyTable, KeyTable::unk538, GetKeyTable, unkScale: GUESS(low)
 // Character::unk38, unk00, unk000: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
@@ -17,12 +19,6 @@ class BShkbAnimationGraph;
 class NiAVObject;
 template <class T> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 class IAnimationGraphManagerHolder
 {

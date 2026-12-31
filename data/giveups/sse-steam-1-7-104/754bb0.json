@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x754bb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adjust smart-pointer operator= store order",
+        "Reorder local declarations",
+        "Test null-check placement"
+      ],
+      "still_differs": "Candidate is 12 bytes shorter with stack slots shifted by eight bytes.",
+      "suspected_cause": "Store-before-null-check ordering in smart-pointer assignment and stack frame sizing.",
+      "best_similarity": 71.35,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

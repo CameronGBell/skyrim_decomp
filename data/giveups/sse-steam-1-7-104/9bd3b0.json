@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9bd3b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the two visitors as another unit defines them"
+      ],
+      "still_differs": "agrees only with own copies of two visitors that another unit already defines",
+      "suspected_cause": "the visitors were visible in the original unit",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

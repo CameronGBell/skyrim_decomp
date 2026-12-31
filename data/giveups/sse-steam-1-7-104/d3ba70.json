@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3ba70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about nine forms: signed search, a smart pointer that holds, the flag read in two ways"
+      ],
+      "still_differs": "a null test after the first use, and the test of the flag; about 25% of the instructions",
+      "suspected_cause": "how the object is held across the virtual call",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

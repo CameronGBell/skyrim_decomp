@@ -1,24 +1,15 @@
 // Source exposure: mixed (community headers; the pinned image listing; a shared header of this repository).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, bhkWorld, NiPoint3: EXE_RTTI
+// TESObjectCELL, bhkWorld: EXE_RTTI
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectCELL::Function2ccc20, bhkWorld::Function1082100, gExteriorbhkWorld, HavokPoint2ccc20, kGameToHavokScale2ccc20, kCellMemoryContext2ccc20, w, gamePoint: GUESS(low)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the physics point reuses the same three names
 #pragma once
 
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-
-struct NiPoint3
-{
-    // 00
-    float x;
-    // 04
-    float y;
-    // 08
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // A point in physics units, padded to four lanes and kept on a 16-byte boundary like a vector register.
 struct alignas(16) HavokPoint2ccc20

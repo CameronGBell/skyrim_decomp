@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; a sibling symbol name through MemoryManager.h).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; a sibling symbol name through MemoryManager.h; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 resembles Object::operator delete (operatordelete in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ObjectReference_383b70, Release, a_object, a_memory, object: GUESS(low) STANDIN
 // MemoryManager, MemoryManager::Instance, MemoryManager::Deallocate: from bscore/MemoryManager.h, labelled there
 // Object: CRASHLOGGER_PDB(59818@2026.10.24)

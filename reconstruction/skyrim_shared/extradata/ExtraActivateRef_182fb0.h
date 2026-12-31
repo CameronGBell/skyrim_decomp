@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/extradata/BSExtraData.h for BSExtraData.
-// ExtraActivateRef, ExtraActivateRef::Function182fb0, BSSimpleList, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-ins reduced to what the body uses
+// ExtraActivateRef, ExtraActivateRef::Function182fb0, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-ins reduced to what the body uses
+// BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_3033e0.h
 // REF_ACTIVATE_DATA, handle: GUESS(low)
 // GetHandle2f60c0: GUESS(low)
 // TESObjectREFR: GUESS(low)
@@ -11,6 +12,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "skyrim_shared/extradata/BSExtraData.h"
+#include "../../bscore/BSSimpleList_3033e0.h"
 
 class TESObjectREFR
 {
@@ -28,14 +30,6 @@ struct REF_ACTIVATE_DATA
 {
     RefHandle handle;  // 00
     std::uint32_t unk04;   // 04
-};
-
-template <class T>
-class BSSimpleList
-{
-public:
-    T item;                // 00
-    BSSimpleList<T>* next; // 08
 };
 
 class ExtraActivateRef : public BSExtraData

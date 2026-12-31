@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysArrayEmitter: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiAVObject, NiNode, NiUpdateData, UpdateObjectUpwards, AsNode, childList, childCapacity, childCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk70, unk78, emitterObjects, data, maxCount, usedCount, activeCount, growthSize, Functionfe1440: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiPointer.h"
 
 class NiAVObject;
 
@@ -56,13 +58,6 @@ public:
 };
 static_assert(offsetof(NiNode, childList) == 0x118, "NiNode child list");
 static_assert(offsetof(NiNode, childCount) == 0x122, "NiNode child count");
-
-template <class T>
-class NiPointer
-{
-public:
-    T* ptr;
-};
 
 template <class T>
 class NiTArray

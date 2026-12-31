@@ -12,7 +12,7 @@
 // Returns the first lighting shader property below the node, or null.
 BSShaderProperty* FindLightingProperty1519a90(NiNode* a_node)
 {
-    BSShaderProperty*   result = nullptr;
+    BSShaderProperty*   lightingProperty = nullptr;
     const std::uint16_t count = a_node->childrenSize;
     if (count == 0)
     {
@@ -21,16 +21,16 @@ BSShaderProperty* FindLightingProperty1519a90(NiNode* a_node)
 
     for (std::uint32_t i = 0; i < count; ++i)
     {
-        if (result)
+        if (lightingProperty)
         {
-            return result;
+            return lightingProperty;
         }
         NiAVObject* child = GetChildAt(a_node, i);
         if (child)
         {
             if (child->AsNode())
             {
-                result = FindLightingProperty1519a90(static_cast<NiNode*>(child));
+                lightingProperty = FindLightingProperty1519a90(static_cast<NiNode*>(child));
             }
             else if (child->AsGeometry())
             {
@@ -42,5 +42,5 @@ BSShaderProperty* FindLightingProperty1519a90(NiNode* a_node)
             }
         }
     }
-    return result;
+    return lightingProperty;
 }

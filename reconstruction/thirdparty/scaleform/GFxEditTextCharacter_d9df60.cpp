@@ -1,7 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd9df60 GFxEditTextCharacter::Functiond9df60
+// CI hash: 0xd9df60 ?Functiond9df60@GFxEditTextCharacter@@QEAA?AUPointF@@AEBVDisplayInfo@@@Z
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9df60.h"
 

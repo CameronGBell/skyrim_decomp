@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb28340",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged cross and dot helpers, rotation by value and by reference, pointer to the transform in three forms"
+      ],
+      "still_differs": "the order of the shuffles and one address register",
+      "suspected_cause": "the inline function that rotates a direction",
+      "best_similarity": 70.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

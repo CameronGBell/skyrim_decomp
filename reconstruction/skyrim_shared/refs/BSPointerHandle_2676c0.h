@@ -1,41 +1,22 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: adapted from the merged unit bscore/BSPointerHandleManagerInterface (0x18ff80): the body of GetSmartPointer, here without clearing a stale handle; the types follow the merged header skyrim_shared/refs/BSPointerHandleLookup.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: reconstruction/bscore/BSPointerHandleManagerInterface.cpp (GetSmartPointer); reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h (BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer::operator=)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here again because the merged headers with these names either fix another body for the lookup or have no assignment on the pointer
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Adapted bodies: reconstruction/bscore/BSPointerHandleManagerInterface.cpp (GetSmartPointer); reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h (BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer::operator=); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, NiPointer::operator=, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here again because the merged headers with these names either fix another body for the lookup or have no assignment on the pointer
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the bases matter; that this lookup is the one for actors is taken from its callers in the merged units, a guess
-// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, HandleEntry::IsCurrent, HandleEntry::kAgeMask, HandleEntry::kInUseBit, g_handleTable, kIndexMask, kIndexShift, a_out: STANDIN GUESS(low)
+// BSHandleRefObject::refCount, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, HandleEntry::IsCurrent, HandleEntry::kAgeMask, HandleEntry::kInUseBit, g_handleTable, kIndexMask, kIndexShift, a_out: STANDIN GUESS(low)
 // unk08, a_age, old, index, age, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "BSHandleRefObject.h"
 
-// The part of an object that handles refer to: a count in the low ten bits, and the index of its table entry above.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // Atomic: the count is shared across threads.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    // The last holder deletes the object.
-    void DecRefCount()
-    {
-        // atomic: the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 // One slot of the table behind the handles.

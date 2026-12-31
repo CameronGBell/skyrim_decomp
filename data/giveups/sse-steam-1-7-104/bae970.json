@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbae970",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "five forms: 64-bit offset, a pointer that moves by the stride, while, counting down"
+      ],
+      "still_differs": "the shape of the inner loop; about 39% of the instructions",
+      "suspected_cause": "the type or form of the inner bound",
+      "best_similarity": 61.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "loop forms, helper shapes, index types"
+      ],
+      "still_differs": "the target counts with an index where the compiler makes a pointer",
+      "suspected_cause": "the helper that turns the bytes of a word",
+      "best_similarity": 58.19,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

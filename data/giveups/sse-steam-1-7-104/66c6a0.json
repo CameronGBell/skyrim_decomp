@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x66c6a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "walk modelled as a set ForEach with a named functor",
+        "reordered the node path"
+      ],
+      "still_differs": "The target computes the loop end twice, keeps the functor address in its home slot and reads the job list before the reference increment.",
+      "suspected_cause": "Loop and frame shape not yet understood; the work was stopped by the timebox.",
+      "best_similarity": 38.19,
+      "similarity_basis": "aligned bytes of the best compare 181/474",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/66c6a0.cpp"
+      }
+    }
+  ]
+}

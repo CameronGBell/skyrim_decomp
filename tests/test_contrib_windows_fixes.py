@@ -159,6 +159,14 @@ class MarkerRemoval(unittest.TestCase):
         self.assertIsNone(pr_autofix.drop_bodyless_markers(marker + 'int Foo::Bar() { return 1; }\n', {0x2000}))
         self.assertIsNone(pr_autofix.drop_bodyless_markers(marker, {0x4000}))
 
+    def test_cleanup_preserves_cross_reference_after_include(self):
+        text = ('// 0x1000 Foo::Init\r\n// 0x2000 Foo::Old\r\n#include "Foo.h"\r\n'
+                '// 0x3000 uses this object when the queue\r\n// is empty.\r\nstatic Foo fallback;')
+        fixed = pr_autofix.drop_bodyless_markers(text, {0x2000, 0x3000})
+        self.assertEqual(text.replace('// 0x2000 Foo::Old\r\n', '').replace('// 0x3000', '// RVA 0x3000'), fixed)
+        self.assertEqual({0x1000}, pr_autofix.all_claims(fixed))
+        self.assertIsNone(pr_autofix.drop_bodyless_markers(text + '\n// 0x3000 Foo::Other\n', {0x3000}))
+
     def test_cleanup_keeps_the_pr_body_over_main_marker(self):
         with tempfile.TemporaryDirectory() as tmp:
             git(tmp, 'init', '-q', '-b', 'main')

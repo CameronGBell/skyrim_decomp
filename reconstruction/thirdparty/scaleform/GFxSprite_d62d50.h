@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // GFxSprite_d62d50, HasEventHandler, HasClipEventHandler, GetEnvironment, Slot00, object0A8, environment, movieClip318: GUESS(low) STANDIN
 // StringNode_d62d50, refCount, size, Release, ReleaseNode, StringRef_d62d50, node, StringContext_d62d50, Environment_d62d50, GetContext, stringContext: GUESS(low) STANDIN
+// GlobalContext_d62d50, StringManager_d62d50, strings, CreateConstString, a_text, a_length, a_hashFlags, context, unk08, kUndefined, kUnset, IsUndefined, ToBool, a_env: GUESS(low) STANDIN
+// displayList, displayListSize, tabChildren, unk138, unk320, a_params, FillTabableParams_d5f1e0, InteractiveObject_d5f1e0: GUESS(low) STANDIN
+// FillTabableArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // EventId_d62d50, GetFunctionName, Value_d62d50, type, ObjectInterface_d62d50, GetMember, Object_d62d50, iface: GUESS(low) STANDIN
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
+
+struct InteractiveObject_d5f1e0;
+struct FillTabableParams_d5f1e0;
 
 // One interned string with an intrusive reference count and its length.
 struct StringNode_d62d50
@@ -29,6 +36,11 @@ struct StringNode_d62d50
 // A counted reference to an interned string.
 struct StringRef_d62d50
 {
+    explicit StringRef_d62d50(StringNode_d62d50* a_node) : node(a_node)
+    {
+        ++node->refCount;
+    }
+
     ~StringRef_d62d50()
     {
         node->Release();
@@ -37,9 +49,33 @@ struct StringRef_d62d50
     StringNode_d62d50* node;
 };
 
+struct StringManager_d62d50
+{
+    StringNode_d62d50* CreateConstString(const char* a_text, std::size_t a_length, std::uint32_t a_hashFlags);  // callee at 0xd09b20, declared only
+};
+
+struct GlobalContext_d62d50
+{
+    std::uint8_t unk00[0x4F8];
+    StringManager_d62d50* strings;  // 4F8
+};
+
 struct StringContext_d62d50
 {
-    std::uint8_t unk00[0x10];
+    StringManager_d62d50* GetStrings() const
+    {
+        const GlobalContext_d62d50* const global = context;
+        return global->strings;
+    }
+
+    // Interns a text that stays in memory.
+    StringRef_d62d50 CreateConstString(const char* a_text, std::size_t a_length) const
+    {
+        return StringRef_d62d50(GetStrings()->CreateConstString(a_text, a_length, 0));
+    }
+
+    GlobalContext_d62d50* context;  // 00
+    std::uint8_t unk08[8];
 };
 
 struct Environment_d62d50
@@ -68,6 +104,16 @@ struct Value_d62d50
     }
 
     ~Value_d62d50();  // callee at 0xd0be30, declared only
+
+    bool ToBool(const Environment_d62d50* a_env) const;  // callee at 0xd0dde0, declared only
+
+    bool IsUndefined() const
+    {
+        return type == kUndefined || type == kUnset;
+    }
+
+    static constexpr std::uint8_t kUndefined = 0;
+    static constexpr std::uint8_t kUnset = 10;
 
     std::uint8_t type;  // 00
     std::uint8_t unk01[0x1F];
@@ -128,11 +174,19 @@ struct GFxSprite_d62d50
 
     bool HasClipEventHandler(const EventId_d62d50& a_event);  // callee at 0xd359f0, declared only
     bool HasEventHandler(const EventId_d62d50& a_event);  // compared: 0xd62d50
+    void FillTabableArray(FillTabableParams_d5f1e0* a_params);  // compared: 0xd5f1e0; virtual in the engine, at slot 39 of the interactive objects
 
     std::uint8_t unk008[0xA0];
     Object_d62d50* object0A8;  // 0A8
-    std::uint8_t unk0B0[0xB8];
+    std::uint8_t unk0B0[0x78];
+    InteractiveObject_d5f1e0** displayList;  // 128; the objects on show
+    std::size_t displayListSize;  // 130
+    std::uint8_t unk138[0x30];
     Environment_d62d50 environment;  // 168
     std::uint8_t unk308[0x10];
     Object_d62d50* movieClip318;  // 318
+    std::uint8_t unk320[0x2A];
+    std::uint8_t tabChildren;  // 34A; what a script last set: nothing, yes or no
 };
+static_assert(offsetof(GFxSprite_d62d50, displayList) == 0x128, "GFxSprite_d62d50::displayList offset");
+static_assert(offsetof(GFxSprite_d62d50, tabChildren) == 0x34A, "GFxSprite_d62d50::tabChildren offset");

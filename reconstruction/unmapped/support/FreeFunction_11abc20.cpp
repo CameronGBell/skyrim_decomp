@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
+// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source and the community names of its revision; labelled there: unmapped/support/FreeFunction_1198da0.h, FreeFunction_11a14b0.h).
 // Code origin: adapted from pngwutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Resemblance: The origin check reports png_do_write_interlace (src/vs2010/f4c_142481a70.c:137) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_save_int_32 (src/vs2010/f4c_142480f80.c:32) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_save_uint_32 (src/vs2010/f4c_14247f7c0.c:729) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_write_finish_row (src/vs2010/f4c_142481850.c:75) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngwutil.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted.
 // 0x11abc20 png_do_write_interlace
+// CI hash: 0x11abc20 ?png_do_write_interlace@@YAXPEAUpng_row_info_struct@@PEAEH@Z
 // 0x11abeb0 png_save_int_32
 // 0x11abee0 png_save_uint_32
 // 0x11ac1e0 png_write_IDAT

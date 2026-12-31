@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included header)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // BGSListForm::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSListForm, ScopedListMemContext, g_listThreadMemContext, ListArrayAllocator, ListArrayBase, ListFormArray, ListIdArray, Deallocate, Clear, data, capacity, unk0C, size, unk04, unk14, alloc, base, unk08, formEntries, scriptAddedIds, scriptAddedCount, unk44, a_context, saved: GUESS(low)
+// BGSListForm, ScopedListMemContext, g_listThreadMemContext, ListArrayAllocator, ListArrayBase, ListFormArray, ListIdArray, Deallocate, Clear, data, capacity, unk0C, size, unk04, unk14, alloc, base, formEntries, scriptAddedIds, scriptAddedCount, unk44, a_context, saved: GUESS(low)
 #pragma once
 
 #include <cstdint>
+
+#include "TESForm.h"
 
 extern __declspec(thread) std::uint32_t g_listThreadMemContext;
 
@@ -86,15 +88,14 @@ struct ListIdArray
 };
 static_assert(sizeof(ListIdArray) == 0x18, "ListIdArray size");
 
-class BGSListForm
+class BGSListForm : public TESForm
 {
 public:
-    virtual void ClearData();
+    void ClearData() override;  // 05, compared: 0x31fd40
 
-    std::uint8_t unk08[0x18];
-    ListFormArray formEntries;
-    ListIdArray* scriptAddedIds;
-    std::uint32_t scriptAddedCount;
-    std::uint32_t unk44;
+    ListFormArray formEntries;       // 20
+    ListIdArray* scriptAddedIds;     // 38
+    std::uint32_t scriptAddedCount;  // 40
+    std::uint32_t unk44;             // 44
 };
 static_assert(sizeof(BGSListForm) == 0x48, "BGSListForm size");

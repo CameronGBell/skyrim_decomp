@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 19 forms: nested and flat conditions, null test helpers, by-value argument, local copy"
+      ],
+      "still_differs": "a register is saved another way, and the target keeps a second test of the pointer; an earlier record has a closer draft that this one did not start from; about 30% of the instructions",
+      "suspected_cause": "helper with a null test",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

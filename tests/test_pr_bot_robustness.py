@@ -177,6 +177,31 @@ class PrecheckTests(WorkDir):
         with self.assertRaisesRegex(pr_bot.Stop, 'pins'):
             self.run_precheck(bad)
 
+    def test_a_kept_compare_of_a_header_main_has_changed_since_is_an_old_base(self):
+        kept = self.evidence(source={'source_revision': '0' * 64, 'path': 'reconstruction/a/B.cpp'})
+        kept[0x10]['row']['source_sha256'] = '0' * 64
+        state = pr_bot.State(self.tree / '.w' / 'state', 7, HEAD)
+        state.set('base_sha', 'base')
+        with mock.patch.object(self.bot, 'changed_on_main', return_value={'reconstruction/a/B.h'}):
+            found = self.run_precheck(kept)
+        self.assertEqual(pr_bot.old_base_only(found), {0x10})
+        with mock.patch.object(self.bot, 'changed_on_main', return_value={'reconstruction/a/Other.h'}):
+            with self.assertRaisesRegex(pr_bot.Stop, 'pins'):
+                self.run_precheck(kept)
+
+    def test_main_changes_since_the_base_leave_out_the_prs_own_files(self):
+        calls = []
+
+        def run(argv, **kw):
+            calls.append((argv, kw))
+            return subprocess.CompletedProcess(argv, 0, b'reconstruction/a/B.cpp\0reconstruction/a/C.h\0')
+        self.bot.run = run
+        files = [{'filename': 'reconstruction/a/B.cpp'}]
+        self.assertEqual(self.bot.changed_on_main(files, 'base'), {'reconstruction/a/C.h'})
+        self.assertEqual(self.bot.changed_on_main(files, None), set())
+        [(argv, kw)] = calls
+        self.assertEqual((argv[-2:], kw['cwd']), (['base', 'HEAD'], self.bot.tree))
+
     def test_a_second_host_digest_that_differs_is_reported(self):
         evidence = self.evidence()
         evidence[0x10]['row']['source_sha256'] = '1' * 64
@@ -806,7 +831,7 @@ class GhFailureTests(WorkDir):
     def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
-                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', 'reset', '--hard'], ['git', 'read-tree', '-m', '-u', 'HEAD', 'x'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
                 ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
                 ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
                 ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])
@@ -1111,7 +1136,7 @@ class PoolTests(WorkDir):
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
 
-    def taken_by_poll(self, prs, state=None, at_once=1, rounds=1, attempt=None):
+    def taken_by_poll(self, prs, state=None, at_once=1, rounds=1, attempt=None, sleep=None):
         """The PRs a poll with `at_once` runs, in order; `state` ({number: {key: value}}) is saved first."""
         taken = []
         bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
@@ -1123,7 +1148,8 @@ class PoolTests(WorkDir):
                 saved.set(key, value)
         err = io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=lambda s: time.sleep(0.2), rounds=rounds)
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=sleep or (lambda s: time.sleep(0.2)),
+                        rounds=rounds)
         return taken, err.getvalue()
 
     def test_one_pr_at_a_time_also_across_the_conflict_lane(self):
@@ -1147,6 +1173,71 @@ class PoolTests(WorkDir):
         block = dict(bot_error=dict(signature='KeyError: x', count=3, code='unknown'), blocked='bot-error')
         with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
             self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: block})[0], [])
+
+    def test_a_fault_holds_others_for_half_an_hour_only(self):
+        blocked = dict(bot_error=dict(signature='KeyError: x', count=3, code='unknown'), blocked='bot-error')
+        self.work.mkdir(parents=True, exist_ok=True)
+        path = self.work / 'fault-holds.json'
+        with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
+            self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: blocked})[0], [])
+            key = f'2 {self.prs(2)[0]["headRefOid"]}'
+            self.assertIn(key, json.loads(path.read_text()))
+            path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD, '9 gone': 1}))
+            self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: blocked})[0], [1])
+        self.assertEqual(list(json.loads(path.read_text())), [key])  # a head that is gone is forgotten
+
+    def test_a_head_that_got_past_its_fault_holds_again_for_a_later_one(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        path = self.work / 'fault-holds.json'
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}})[0], [])
+        path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        taken, err = self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}})
+        self.assertEqual(taken, [1])
+        self.assertIn('are over, so they still start', err)
+        self.assertNotIn('no other PR starts', err)
+        self.taken_by_poll(self.prs(1, 2), {2: {'failure': {}}})
+        self.assertEqual(json.loads(path.read_text()), {})
+        later = dict(fault, signature='HostFailure: y')
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': later}})[0], [])
+
+    def test_the_log_says_once_when_a_hold_runs_out(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        clock, real = [0], time.time
+        with mock.patch.object(pr_bot.time, 'time', lambda: real() + clock[0]):
+            def later(seconds):
+                clock[0] = pr_bot.FAULT_HOLD
+            taken, err = self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}}, rounds=3, sleep=later)
+        self.assertEqual(taken[:1], [1])
+        self.assertEqual(err.count('PR #2 still fails after 30 minutes; other PRs start again'), 1)
+
+    def test_the_log_does_not_say_others_start_while_another_fault_holds_them(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        states = {2: {'failure': fault}, 3: {'failure': dict(fault, signature='HostFailure: y')}}
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        self.work.mkdir(parents=True, exist_ok=True)
+        path = self.work / 'fault-holds.json'
+        clock, real = [0], time.time
+        with mock.patch.object(pr_bot.time, 'time', lambda: real() + clock[0]):
+            def later(seconds):
+                clock[0] = pr_bot.FAULT_HOLD * 3 // 4
+            path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD // 2}))
+            _, err = self.taken_by_poll(self.prs(1, 2, 3), states, rounds=3, sleep=later)
+        self.assertIn('PR #2 still fails after 30 minutes; another fault still holds other PRs', err)
+        path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        _, err = self.taken_by_poll(self.prs(1, 2, 3), states)
+        self.assertIn('are over, but another fault still holds them', err)
+
+    def test_hold_times_that_cannot_be_saved_do_not_end_the_poll_or_the_limit(self):
+        bot = mock.Mock(dry_run=False, work=self.work)
+        since, prs = {}, self.prs(2)
+        err = io.StringIO()
+        with mock.patch.object(pr_bot, 'write_json_atomic', side_effect=OSError('disk full')), \
+                contextlib.redirect_stderr(err):
+            args = (since, self.work / 'state', {})
+            self.assertEqual(pr_bot.fault_holders(bot, {2: 'x'}, prs, 100, *args), {2})
+            self.assertEqual(pr_bot.fault_holders(bot, {2: 'x'}, prs, 100 + pr_bot.FAULT_HOLD, *args), set())
+        self.assertIn('fault hold times not saved', err.getvalue())
 
     def test_what_is_not_this_bots_open_fault_holds_nothing(self):
         fault = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
@@ -1298,8 +1389,15 @@ class PoolTests(WorkDir):
         self.assertEqual(title, pr_bot.FAULT_ISSUE_TITLE)
         self.assertIn('HostFailure: no space', body)
         self.assertNotIn('someone', body)
-        self.assertIn('2 PR(s) (#1, #3)', body)
+        self.assertIn('Other PRs ready to start: 2 (#1, #3)', body)
         self.assertEqual(self.announced(stuck)[0], [])  # the saved state remembers it over a restart
+
+    def test_a_fault_that_reaches_the_threshold_after_its_hold_is_still_filed(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        self.work.mkdir(parents=True, exist_ok=True)
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        (self.work / 'fault-holds.json').write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        self.assertEqual(len(self.announced(stuck)[0]), 1)
 
     def test_no_issue_for_an_early_fault_or_when_nothing_waits(self):
         stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
@@ -1345,6 +1443,115 @@ class PoolTests(WorkDir):
         (self.work / 'state' / 'pr3-000000000000.json').unlink()  # a new head of a PR the issue names
         self.assertEqual(self.stuck_on(3, fault.format('d')), [])
         self.assertEqual([c[0] for c in self.stuck_on(4, 'HostFailure: another fault')], ['create'])
+
+    def test_a_fault_report_names_stage_pr_error_and_the_failing_commands_output(self):
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(2)[0]
+        script = 'import sys; print("fatal: the real cause at C:/Users/Ann/x", file=sys.stderr); sys.exit(3)'
+
+        def process(pr):
+            bot.stage_now = 'land-push'
+            bot.run([sys.executable, '-c', script], check=False)
+            raise pr_bot.Stop('could not land', detail='Missing: review file')
+        bot.process = process
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(pr_bot.Stop):
+            bot.attempt(pr)
+        report = pr_bot.State(bot.state_dir, 2, pr['headRefOid']).get('fault_report')
+        for text in ('Stage: land-push', 'PR: #2', 'Error: Stop: could not land', 'Missing: review file',
+                     'exit 3', 'fatal: the real cause'):
+            self.assertIn(text, report)
+            self.assertIn(text, err.getvalue())
+        self.assertNotIn('Users', report)
+
+    def test_a_long_fault_report_keeps_the_last_command(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        noise = b'\n'.join(b'line %d ' % n + b'y ' * 400 for n in range(60))
+        bot.failed_commands = [('git one', 'exit 1', noise, noise), ('git two', 'exit 2', b'the last words', b'')]
+        report = bot.fault_report(self.prs(2)[0], pr_bot.Stop('x'))
+        self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+        self.assertIn('the last words', report)
+
+    def failing_report(self, *calls):
+        """The fault report of a try in which each (argv, stderr, stdout) of `calls` exited 1."""
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = []
+        for argv, stderr, stdout in calls:
+            done = subprocess.CompletedProcess(argv, 1, stdout, stderr)
+            with mock.patch.object(pr_bot, 'run_in_group', return_value=done):
+                bot.run(argv, check=False, own_group=True)
+        return bot.fault_report(self.prs(2)[0], pr_bot.Stop('codex failed'))
+
+    def test_a_reviewer_clis_output_never_reaches_the_fault_report(self):
+        for name in ('codex', 'agy', 'claude'):
+            with self.subTest(name):
+                report = self.failing_report(([name, 'exec', 'PROMPTARG'], b'ERROR: ECHOED\nprompt: ECHOED',
+                                              b'{"output": "+0x000  MOV EAX,EBX"}'))
+                self.assertIn(name, report)
+                self.assertIn('exit 1', report)
+                for hidden in ('MOV', 'ECHOED', 'PROMPTARG'):
+                    self.assertNotIn(hidden, report)
+
+    def test_another_tool_gives_only_its_error_lines(self):
+        report = self.failing_report((['python', 'tools/listing.py', 'ARG'],
+                                      b'  +0x000  MOV EAX,EBX\nlisting: error: no database\n  +0x003  RET',
+                                      b'+0x000  PUSH RBP'),
+                                     (['cl', '/c'], b'', b'+0x000  PUSH RBP'))
+        self.assertIn('$ python listing.py', report)
+        self.assertIn('listing: error: no database', report)
+        self.assertIn('$ cl', report)
+        for hidden in ('MOV', 'RET', 'PUSH', 'ARG'):
+            self.assertNotIn(hidden, report)
+
+    def test_a_large_last_command_keeps_its_newest_lines(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        noise = b'\n'.join(b'line %d ' % n + b'y ' * 400 for n in range(60))
+        bot.failed_commands = [('git push', 'exit 1', noise + b'\nthe cause', noise + b'\nlast out')]
+        report = bot.fault_report(self.prs(2)[0], pr_bot.Stop('x'))
+        self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+        for text in ('$ git push', '-> exit 1', 'the cause', 'last out', 'earlier lines left out'):
+            self.assertIn(text, report)
+        self.assertNotIn('older failed commands', report)
+
+    def test_a_long_error_above_never_cuts_the_last_command(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = [('git push', 'exit 1', b'the cause', b'')]
+        for width in range(400, 1000, 7):
+            exc = pr_bot.Stop('x', detail='\n'.join(['z ' * (width // 2)] * 60))
+            report = bot.fault_report(self.prs(2)[0], exc)
+            self.assertLessEqual(len(report), pr_bot.REPORT_LIMIT)
+            self.assertTrue(report.endswith('the cause'), width)
+
+    def test_a_multi_line_argument_keeps_the_command_name(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        bot.failed_commands = [('git commit -m subject\n\nbody one\nbody two\nbody three', 'exit 1', b'', b'')]
+        self.assertIn('$ git commit -m subject body one', bot.fault_report(self.prs(2)[0], pr_bot.Stop('x')))
+
+    def test_an_issue_filed_without_a_report_gets_one(self):
+        self.stuck_on(2, 'Stop: no disk')
+        saved = pr_bot.State(self.work / 'state', 2, f'{2:040x}')
+        saved.set('fault_report', 'Stage: land-push')
+        calls = self.stuck_on(2, 'Stop: no disk')
+        self.assertEqual([c[0] for c in calls], ['edit'])
+        self.assertIn('Stage: land-push', calls[0][1])
+        self.assertEqual(self.stuck_on(2, 'Stop: no disk'), [])
+
+    def test_fault_times_stay_while_a_pr_runs_or_still_has_a_failure(self):
+        bot, pr = self.pool_bot(lambda *a: [], lambda pr, tree: None), self.prs(2)[0]
+        key = f'2 {pr["headRefOid"]}'
+        for name, inflight, saved in (('running', {2: None}, None),
+                                      ('failed', {}, dict(signature='Stop: x', count=1))):
+            with self.subTest(name):
+                if saved:
+                    pr_bot.State(bot.work / 'state', 2, pr['headRefOid']).set('failure', saved)
+                since = {key: 1}
+                pr_bot.fault_holders(bot, {}, [pr], 2, since, bot.work / 'state', inflight)
+                self.assertEqual(since, {key: 1})
+
+    def test_the_issue_quotes_the_whole_stop_line_from_the_ledger(self):
+        line = 'hash check left no result: ValueError: ' + 'x ' * 100 + 'A_75adf0.h is ambiguous'
+        fault = pr_bot.error_signature(pr_bot.Stop(line))
+        (_, body), = self.stuck_on(2, fault, ledger=f'Stop: {line}')
+        self.assertIn('A_75adf0.h is ambiguous', body)
 
     def test_a_closed_issue_of_the_same_fault_is_reopened(self):
         self.stuck_on(2, 'Stop: no disk')
@@ -2143,6 +2350,54 @@ class PoolTests(WorkDir):
                 pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
         self.assertIn('slot released', str(caught.exception))
         self.assertEqual(bot.demand, [0])  # the next PR that waits for CI keeps its place
+
+    def hash_wait(self, age, demand=1, status='in_progress'):
+        """What `host1` raises for a hash run that started `age` seconds ago, and how long it slept in the slot."""
+        now, slept = [1_800_000_000.0], []
+        bot = FakeBot(self.work)
+        bot.demand = [demand]
+        bot.config['hash_wait'] = 600
+        started = pr_bot.datetime.datetime.fromtimestamp(now[0] - (age or 0), pr_bot.datetime.timezone.utc)
+        run = {'status': status, 'id': 1, 'started_at': started.strftime('%Y-%m-%dT%H:%M:%SZ')} if age is not None else None
+        bot.latest_hash_run = lambda head, unusable: run
+        bot.approve_pending = lambda head: None
+        bot.probe_hash_run = lambda *a, **kw: True
+
+        def sleep(seconds):
+            slept.append(seconds)
+            now[0] += seconds
+        with mock.patch.object(pr_bot.time, 'sleep', sleep), mock.patch.object(pr_bot.time, 'time', lambda: now[0]):
+            with self.assertRaises(pr_bot.Waiting) as caught:
+                pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
+        return caught.exception, sum(slept), now[0]
+
+    def test_a_hash_run_that_just_started_gives_the_slot_up_at_once_until_it_is_likely_done(self):
+        exc, slept, now = self.hash_wait(age=30)
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL - 30))
+        exc, slept, now = self.hash_wait(age=None)  # nothing has started yet
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL))
+
+    def test_a_hash_run_that_is_nearly_done_is_waited_for_in_the_slot(self):
+        for age in (pr_bot.HASH_USUAL - pr_bot.HASH_WORTH_WAITING, pr_bot.HASH_USUAL + 900):
+            with self.subTest(age=age):
+                exc, slept, now = self.hash_wait(age=age)
+                self.assertEqual((slept, exc.ready), (pr_bot.HASH_YIELD_AFTER, now))
+
+    def test_the_slot_is_kept_while_no_other_pr_is_ready(self):
+        exc, slept, _now = self.hash_wait(age=30, demand=0)
+        self.assertGreaterEqual(slept, 600)
+        self.assertNotIsInstance(exc, pr_bot.HashPending)
+
+    def test_a_pr_that_gave_its_slot_up_is_not_tried_again_before_its_run_is_likely_done(self):
+        for ready, wanted in ((200, 200), (0, pr_bot.WAIT_RETRY)):
+            with self.subTest(ready=ready):
+                bot = FakeBot(self.work)
+                pr = dict(number=5 + ready, headRefOid='a' * 40, author={'login': 'carol'})
+                bot.process = mock.Mock(side_effect=pr_bot.HashPending('hash check has not finished', 1000 + ready))
+                with self.assertRaises(pr_bot.Waiting):
+                    pr_bot.Bot.attempt(bot, pr, now=1000)
+                ledger = pr_bot.State(bot.state_dir, pr['number'], pr['headRefOid']).get('failure')
+                self.assertEqual((ledger['next'], ledger['waiting']), (1000 + wanted, True))
 
     def test_a_gh_outage_lists_nothing_and_waits_out_the_shared_backoff(self):
         now, naps, listed = [0.0], [], []
@@ -3010,12 +3265,14 @@ class PoolTests(WorkDir):
         bot = FakeBot(self.work)
         seen = {}
 
-        def fake_sweep(gh, public):
+        def fake_sweep(gh, public, root):
             seen['public'] = public
             return [9], [10]
         with mock.patch('claims.git_json', return_value={'functions': []}) as read, \
-                mock.patch('claims.sweep', side_effect=fake_sweep):
+                mock.patch('claims.sweep', side_effect=fake_sweep), \
+                mock.patch('claims.close_idle_drafts', return_value=[]) as drafts:
             self.assertEqual(bot.close_done_claims(), ([9], [10]))
+        drafts.assert_called_once()
         read.assert_called_once_with(bot.tree, 'origin/main')
         self.assertEqual(seen['public'], {'functions': []})
         self.assertEqual(bot.calls[-1][:4], ['git', 'fetch', '--quiet', 'origin'])

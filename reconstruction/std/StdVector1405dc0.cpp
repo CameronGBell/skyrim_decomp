@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the element type and its allocator from unmapped/support/Item1273970.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; one more explicit instantiation of the compiler's standard header template.
+// Code origin: original reconstruction written from the pinned image listing; one explicit instantiation of the compiler's standard header template.
 // Adapted bodies: none.
-// 0x1405dc0 std::vector<StdVector1405dc0>::reserve
-// CI hash: 0x1405dc0 ?reserve@?$vector@UStdVector1405dc0@@V?$allocator@UStdVector1405dc0@@@std@@@std@@QEAAX_K@Z
+// 0x1405dc0 std::vector<Item1402d40, HookAllocator1273970<Item1402d40>>::reserve
+// CI hash: 0x1405dc0 ?reserve@?$vector@UItem1402d40@@V?$HookAllocator1273970@UItem1402d40@@@@@std@@QEAAX_K@Z
 #include "StdVector1405dc0.h"
 
-template void std::vector<StdVector1405dc0>::reserve(std::size_t);
+// Compared is the request for room for a number of elements.
+template void std::vector<Item1402d40, HookAllocator1273970<Item1402d40>>::reserve(std::size_t);

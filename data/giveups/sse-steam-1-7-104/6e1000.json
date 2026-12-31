@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6e1000",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the helper that makes the data from the type alone, without its case for a custom package; it has the score below"
+      ],
+      "still_differs": "the whole function agrees only when that helper keeps its own case for a custom package, which its caller has handled already",
+      "suspected_cause": "the factory by type alone at 0x6e1210 seems to be expanded into this one; our version of it did not match there on its own",
+      "best_similarity": 18.4,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

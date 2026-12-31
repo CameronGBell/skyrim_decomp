@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc2c3f0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a reading of the callers and of the callees"
+      ],
+      "still_differs": "not drafted: several classes that it builds and calls are not declared yet",
+      "suspected_cause": "the class of the loader and its registry",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one skeleton with free functions"
+      ],
+      "still_differs": "everything after the first calls; about 78% of the instructions",
+      "suspected_cause": "the signature and the types of the callees",
+      "best_similarity": 22.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

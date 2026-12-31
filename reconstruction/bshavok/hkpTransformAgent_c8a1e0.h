@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map symbol names; CrashLogger PDB names and layouts and community declarations through the included bshavok/hkpWorld_b5a190.h; the pinned image listing and its RTTI).
+// Source exposure: mixed (2013 sibling symbol map names; CrashLogger PDB names and layouts and community declarations through the included bshavok/hkpWorld_b5a190.h; the pinned image listing and its RTTI).
 // Code origin: original, written from the pinned image listing; the order of the functions in the 2013 map tells which one each table slot is.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,7 +8,7 @@
 // hkpCdBodyPairCollector, hkpCdPointCollector, hkpLinearCastCollisionInput, hkpProcessCollisionOutput, hkpConstraintOwner, hkpContactMgr, hkTransform, hkTransform::setMul, hkpTransformShape_c8a1e0::getChildShape, hkpTransformShape_c8a1e0::getTransform: SYMBOLS(tesv-2013-map)
 // contactMgr: CRASHLOGGER_PDB(59818@2026.10.24)
 // rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// childAgent, childShape, transform, unk20, unk30, a_bodyA, a_bodyB, a_input, a_collector, a_startCollector, a_output, a_owner, a_lhs, a_rhs: GUESS(low)
+// SetMulInverseMul, childAgent, childShape, transform, unk20, unk30, a_bodyA, a_bodyB, a_input, a_collector, a_startCollector, a_output, a_owner, a_lhs, a_rhs: GUESS(low)
 // hkpCdBody, hkpShape, hkReferencedObject, hkpCollisionInput, hkpProcessCollisionInput: from the included header, labelled there
 #pragma once
 
@@ -31,6 +31,8 @@ class hkTransform
 public:
     // Becomes a_rhs followed by a_lhs.
     void setMul(const hkTransform& a_lhs, const hkTransform& a_rhs);  // callee at 0xaa43a0
+
+    void SetMulInverseMul(const hkTransform& a_lhs, const hkTransform& a_rhs);  // callee at 0xaa4460
 
     __m128 rotation[3];  // 00
     __m128 translation;  // 30

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11955e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of statements and declarations, accessors, a helper for the copy and free"
+      ],
+      "still_differs": "13 bytes too short; ours reads the size of the data once before the first flag test, the image in each branch",
+      "suspected_cause": "a helper for the copy and free that the compiler expands",
+      "best_similarity": 20.09,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

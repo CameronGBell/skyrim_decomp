@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function12ef440, ScopedValA_12ef440, ScopedValB_12ef440, Result_12ef440, Request_12ef440, Service_12ef440, Manager_12ef440, Build_12eee00, Check_12fce70, MakeError_12da290, GetManager_12fc5f0, Dispatch_12ee6b0: GUESS(low)
+// Operation_1423a40: from FreeFunction_1423a40.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,9 +24,11 @@ static_assert(sizeof(ScopedValA_12ef440) == 0x10, "ScopedValA_12ef440 size misma
 static_assert(offsetof(ScopedValA_12ef440, data) == 0x00, "ScopedValA_12ef440::data offset mismatch");
 static_assert(offsetof(ScopedValA_12ef440, cleanup) == 0x08, "ScopedValA_12ef440::cleanup offset mismatch");
 
+class Operation_1423a40;
+
 struct ScopedValB_12ef440 {
-    void* data;
-    void (*cleanup)(void*);
+    Operation_1423a40* data;
+    void (*cleanup)(Operation_1423a40*);
 
     // Invokes cleanup on data if a cleanup callback is present.
     ~ScopedValB_12ef440()

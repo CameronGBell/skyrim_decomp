@@ -1,20 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FixedStrings, FixedStrings::camera1st, FixedStrings::cameraControl, BSFixedString, NiAVObject::GetObjectByName, NiObject::AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FixedStrings, FixedStrings::camera1st, FixedStrings::cameraControl, NiAVObject::GetObjectByName, NiObject::AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiNode, NiMatrix3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FirstPersonState, FirstPersonState::FirstPersonSkeleton_140847CA0, FirstPersonState::firstPersonCameraObj, FirstPersonState::firstPersonFOVControl: CRASHLOGGER_PDB(59818@2026.10.24)
 // FixedStrings::Instance1544f0, FixedStrings::unk00, FixedStrings::unk1F0, NiAVObject::unk00, NiAVObject::rotate, NiMatrix3::entry, gIdentityMatrix, FirstPersonState::unk00, FirstPersonState::unk68: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct NiMatrix3
 {

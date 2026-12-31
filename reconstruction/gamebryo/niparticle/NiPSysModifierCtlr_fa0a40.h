@@ -8,10 +8,8 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // NiPSysModifierCtlr::SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiObject, NiInterpolator, NiTimeController, NiInterpController, NiSingleInterpController: STANDIN EXE_RTTI; no members, only the virtuals these units name
-// NiTimeController::SaveBinary, NiTimeController::Stop, NiStream, SaveLinkID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SaveLinkID is stream slot 0C
+// NiTimeController::SaveBinary, NiTimeController::Stop, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsEqualBase: GUESS(low); address 0xf62f60, the base controller comparison the image calls first, bound by hint
-// unk01..unk0B: GUESS(low); stream slots kept only to place SaveLinkID
-// SaveFixedString: GUESS(low); the non-virtual callee that writes the interned name held in member
 #pragma once
 #include <cstdint>
 
@@ -54,26 +52,6 @@ public:
 
 class NiInterpolator : public NiObject
 {
-};
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void SaveLinkID(const NiObject* object);  // 0C
-
-    void SaveFixedString(void* const& string);
 };
 
 class NiTimeController : public NiObject

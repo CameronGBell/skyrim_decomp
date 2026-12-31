@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// WeaponAnimationGraphManagerHolder, IAnimationGraphManagerHolder, BSAnimationGraphManager: EXE_RTTI
-// IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WeaponAnimationGraphManagerHolder, BSAnimationGraphManager: EXE_RTTI
+// IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
+// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WeaponAnimationGraphManagerHolder::AdoptGraphStateFrom, BSAnimationGraphManager::ShareGraphStateWith, BSAnimationGraphManager::useCount, BSTSmartPointer::DropReference, WeaponAnimationGraphManagerHolder::unk08: GUESS(low)
 // Adapted bodies: none
 // The BSTSmartPointer destructor and release resemble CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:108 (MIT) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -10,8 +11,8 @@
 
 #include <intrin.h>
 #include <cstdint>
+#include "IAnimationGraphManagerHolder_6b6920.h"
 
-class BSFixedString;
 
 template <class T>
 class BSTSmartPointer;
@@ -47,14 +48,6 @@ public:
 
     // 00
     T* _ptr;
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraph(const BSFixedString& eventName);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& managerOut) const = 0;
 };
 
 class WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder

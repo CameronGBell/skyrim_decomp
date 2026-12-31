@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; executable RTTI; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing, after the merged 0x132b230 (unmapped/support/Function_132b230.cpp), which has the same steps for another request
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_0_o2.cpp:351 resembles BSTArray::Clear (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // bnet::Legal, bnet::Legal::ListUnacceptedLegalDocuments: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the owner of the compared function is the object it passes to ListUnacceptedLegalDocuments
 // BSTArray, BSTArrayHeapAllocator, BSPlatform::BSLegalDocument: STANDIN EXE_RTTI; from the type name of the std::function table at 0x1ad8698. The merged bscore/BSTArray.h has the array with one template argument
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,6 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: written from the pinned image listing and community declarations; the lock scope, the array view and the loop follow UI_116b270 of the open pull request 4082 (commit 94f73a4b0a, same contributor, MIT); the lock is taken by the helper of the merged unit Owner1169700_1169700
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
+// Code origin: written from the pinned image listing and community declarations; the lock scope, the array view and the loop follow UI_116b270 (merged with pull request 4082); the lock is taken by the helper of the merged unit Owner1169700_1169700
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::data, BSTArray::begin, BSTArray::end and BSTArray::operator[], after the same members in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 to 493 (MIT)
 // UI, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScaleformManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // menuStack, _data, _capacity, _size, size, begin, end, data, a_pos, BSTArray::operator[], BSScaleformManager::renderer, BSScaleformRenderer, kRendersOffscreenTargets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

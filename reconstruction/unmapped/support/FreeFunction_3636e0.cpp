@@ -12,7 +12,7 @@ bool SetNPCRadio(void* arg1, void* arg2, TESObjectREFR* arg3, void* arg4, void* 
     std::int32_t  value = 0;
     if (Helper344ca0(arg1, arg2, arg8, arg3, arg4, arg5, arg6, &value, &target)) {
         if (arg3) {
-            actor = (arg3->formType == 0x3E) ? static_cast<Actor*>(arg3) : actor;
+            actor = (arg3->formType == FormType::ActorCharacter) ? static_cast<Actor*>(arg3) : actor;
         }
         if (actor && target) {
             return true;

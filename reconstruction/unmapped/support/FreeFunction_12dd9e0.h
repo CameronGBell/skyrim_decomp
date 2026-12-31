@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function12dd9e0, Item_12dd9e0, Entry_12dd9e0, EntryVec_12dd9e0, LockObj_12dd9e0, Slot_12dd9e0, Queue_12dd9e0, Holder_12dd9e0, Release_12dd9e0, Lock_12dd9e0, Unlock_12dd9e0, EmplaceRealloc_12dd9e0, ptr00, val08, begin00, end08, cap10, lock00, vec28, idx08, slots10, queue00: GUESS(low)
+// debugInfo, lockCount, recursionCount, owner, semaphore, spinCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,7 +33,12 @@ static_assert(offsetof(EntryVec_12dd9e0, end08) == 0x08, "");
 static_assert(offsetof(EntryVec_12dd9e0, cap10) == 0x10, "");
 
 struct LockObj_12dd9e0 {
-    std::uint8_t unk00[0x28];
+    void* debugInfo;
+    std::int32_t lockCount;
+    std::int32_t recursionCount;
+    void* owner;
+    void* semaphore;
+    std::uintptr_t spinCount;
 };
 
 static_assert(sizeof(LockObj_12dd9e0) == 0x28, "");

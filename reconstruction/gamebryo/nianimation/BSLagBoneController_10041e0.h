@@ -1,22 +1,15 @@
 // Source exposure: mixed (CrashLogger PDB names; sibling symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BSLagBoneController, NiTimeController, NiObject: EXE_RTTI
+// BSLagBoneController, NiTimeController: EXE_RTTI
+// NiObject: from gamebryo/nimain/NiObject.h, labelled there
 // BSLagBoneController::IsEqual, NiTimeController::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
 // LocalRotation, LocalPosition, fLinVelocity, fRotVelocity, fMaxDistance: SYMBOLS(fo4-pdb)
-// unk08, unk10: GUESS(low)
+// unk10: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* a_object);  // the real slot is further down the table; only this one is declared
-
-    std::uint64_t unk08;  // 08
-};
+#include "../nimain/NiObject.h"
 
 class NiTimeController : public NiObject
 {

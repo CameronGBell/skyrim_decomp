@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5508b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms: orders of the locals, an element destructor that clears its pointer"
+      ],
+      "still_differs": "the elements are not set to null after their release; stack slots and first registers; about 36% of the instructions",
+      "suspected_cause": "element type of the array and order of the locals",
+      "best_similarity": 64.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

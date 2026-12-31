@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing). See BGSProcedureDialogueActivateExecState_4632c0.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the bodies follow the merged units skyrim/ai/BGSProcedureAcquireExecState_45e700 and skyrim/ai/BGSProcedureFlightGrabExecState_46e340 (same class family, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x46fc90 BGSProcedureFollowExecState::SaveGame

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x146ad30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 24 forms of the span over the receive buffer and of the event fields"
+      ],
+      "still_differs": "how the ends of the receive buffer are computed, and the order of the loads of the event; about 23% of the instructions",
+      "suspected_cause": "form of the span",
+      "best_similarity": 77.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

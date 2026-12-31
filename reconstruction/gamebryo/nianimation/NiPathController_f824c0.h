@@ -1,21 +1,23 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the f3_decomp sibling named only by a similarity report, not opened; a function name from the CrashLogger PDB; member names from the sibling symbol file fo4-pdb).
+// Source exposure: mixed (community declarations; the pinned image listing; the f3_decomp sibling named only by a similarity report, not opened; a function name from the CrashLogger PDB; member names from the sibling symbol file fo4-pdb; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; the smart pointer follows the form of reconstruction/contrib_nifloatinterpolator/NiFloatInterpolator_f61340.h and the unit for 0xf649d0 (reconstruction/gamebryo/nianimation/NiPathInterpolator_f649d0.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPathController, NiTimeController, NiObject, NiRefObject: EXE_RTTI
 // NiPathController::LinkObject, NiStream::GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiObject, NiPointer, _refCount, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiPointer, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // lastPathIdx, lastPctIdx, partialLength, totalLength, maxBankAngle, smoothing, followAxis, maxCurvature, flags: SYMBOLS(fo4-pdb)
 // NiPosData, NiFloatData, keyCount, keys, keyType, g_posKeyCurvatureTable331df50, TestBit, Functionf841c0, unk10, unk14, unk4A, unk054, unk7E, unk84, unk0C: GUESS(low)
 // _InterlockedIncrement, _InterlockedDecrement: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_f4.cpp:232 resembles NiRefObject::DecRefCount (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7b020.cpp:972 resembles TestBit (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: atomic reference count increment
-extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: atomic reference count decrement
+#include "NiPointer_f61340.h"
+#include "../nimain/NiStream_f06bd0.h"
 
 class NiRefObject
 {
@@ -39,36 +41,6 @@ public:
 
 class NiObject : public NiRefObject
 {
-};
-
-// Smart pointer that counts references on assignment.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_ptr)
-    {
-        if (_ptr != a_ptr) {
-            T* old = _ptr;
-            if (a_ptr) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&a_ptr->_refCount));  // atomic reference count increment
-            }
-            _ptr = a_ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
-
-class NiStream
-{
-public:
-    // Returns the object the next link id in the stream names.
-    NiObject* GetObjectFromLinkID();
 };
 
 // One routine per key type, each computing a curvature value from a key array and its key count.

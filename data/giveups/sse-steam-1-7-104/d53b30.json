@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd53b30",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two forms; the stack cookie setting and a corrected virtual slot gained most"
+      ],
+      "still_differs": "the frame, and how a missing root is handled; about 51% of the instructions",
+      "suspected_cause": "types of the locals",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

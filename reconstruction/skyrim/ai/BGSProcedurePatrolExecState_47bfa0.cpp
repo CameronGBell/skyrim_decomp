@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and sibling source names through the included headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and sibling source names through the included headers; the image's run-time type information; the pinned image listing). See PatrolActorPackageData_7bc590.h for F4 sibling comparisons of included definitions.
 // Code origin: written from the pinned image listing; the body follows the merged unit skyrim/ai/BGSProcedureFlightGrabExecState_46e340 and skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 of the open pull request 4603 (commit b1d25081d4, same contributor, MIT); the member names are those of skyrim/ai/BGSProcedurePatrolExecState_47c120.h of the open pull request 4634 (commit 25741b858b, same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x47bfa0 BGSProcedurePatrolExecState::SaveGame

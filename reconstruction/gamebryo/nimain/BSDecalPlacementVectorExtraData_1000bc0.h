@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDecalPlacementVectorExtraData: EXE_RTTI
-// g_zeroPoint331c458, DecalVectorBlock, numPoints, i, j, positions, normals, a_size, a_stream, numBlocks, blocks, operator new: GUESS(low)
+// CreateDefault, CreateObject, unk68, unk70, unk78, g_fixedString331d820, g_zeroPoint331c458, DecalVectorBlock, numPoints, i, j, positions, normals, a_size, a_stream, numBlocks, blocks, operator new: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,9 +43,32 @@ static_assert(sizeof(DecalVectorBlock) == 0xC4, "the allocation size the loader 
 class BSDecalPlacementVectorExtraData : public NiIntegerExtraData
 {
 public:
+    BSDecalPlacementVectorExtraData() :
+        NiIntegerExtraData(0),
+        numBlocks(0)
+    {
+        unk78 = 0;
+        unk68 = nullptr;
+        unk70 = nullptr;
+        for (std::uint32_t i = 0; i < 8; ++i) {
+            blocks[i] = nullptr;
+        }
+    }
+
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    static BSDecalPlacementVectorExtraData* CreateDefault();  // compared: 0x1000fb0
+    static BSDecalPlacementVectorExtraData* CreateObject();   // compared: 0x1001200
+
     void LoadBinary(NiStream& a_stream) override;
 
     std::uint16_t     numBlocks;  // 20
     DecalVectorBlock* blocks[8];  // 28
+    void*             unk68;      // 68
+    void*             unk70;      // 70
+    std::uint32_t     unk78;      // 78
 };
 static_assert(offsetof(BSDecalPlacementVectorExtraData, numBlocks) == 0x20, "BSDecalPlacementVectorExtraData::numBlocks offset");

@@ -5,6 +5,7 @@
 // hkbVariableValueSet::FinishLoadedObject: GUESS(low); named for what the body does
 // wordVariableValues, quadVariableValues, variantVariableValues, hkbVariableValue, hkRefVariant: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbVariableValueSet::Copy, a_other, hkbVariableValue::SetReal, value, a_value: GUESS(low)
+// AddVariant, a_object: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -36,6 +37,8 @@ public:
     hkbVariableValueSet(hkFinishLoadedObjectFlag a_flag) : hkReferencedObject(a_flag) {}
 
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);
+
+    int AddVariant(hkReferencedObject* a_object);
 
     // Takes over the values of another set.
     void Copy(const hkbVariableValueSet* a_other);  // callee at 0xadc1a0, declared only

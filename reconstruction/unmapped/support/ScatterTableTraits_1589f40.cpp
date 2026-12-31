@@ -5,6 +5,6 @@
 // CI hash: 0x1589f40 ??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UScatterTableTraits_1589f40@@@@QEAA_NAEBIAEB_KAEAUNoOpPreviousValueFunctor@@@Z
 #include "ScatterTableTraits_1589f40.h"
 
-// Stores the value under the key, over a value that is already there. Its Rehash is 0x158a210, which is not compared:
-// this template does not reproduce it exactly.
+// Stores the value under the key, over a value that is already there. Its Rehash is 0x158a210, which is reconstructed
+// with the one of 0x63dc90 in a unit of its own.
 template bool BSTScatterTable<ScatterTableTraits_1589f40>::SetAtImpl<NoOpPreviousValueFunctor>(const KeyType&, const ValueType&, NoOpPreviousValueFunctor&);

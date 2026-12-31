@@ -2,13 +2,23 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function1347e80, Item_1347e80, Owner_1347e80, InitItem_1347e80, g_alloc_1347e80, field55A8, field55B0, field55B8, field55C0: GUESS(low)
+// field8448, flag8450, context8458, flag8460, field8468, field8470, flag8478: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 struct Item_1347e80 {
-    std::uint8_t unk00[0x8698];
+    std::uint8_t unk00[0x8448];
+    std::uint32_t field8448;
+    std::uint32_t unk844C;
+    std::uint8_t flag8450;
+    void* context8458;
+    std::uint8_t flag8460;
+    std::uint64_t field8468;
+    std::uint64_t field8470;
+    std::uint8_t flag8478;
+    std::uint8_t unk8479[0x21F];
 };
 
 static_assert(sizeof(Item_1347e80) == 0x8698, "");

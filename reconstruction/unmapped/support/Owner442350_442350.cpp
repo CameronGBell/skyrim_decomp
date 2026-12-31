@@ -15,10 +15,10 @@ void Owner442350::LoadGame(BGSLoadGameBuffer* a_buffer)
 
     std::uint32_t formID = 0;
     a_buffer->LoadFormID_637ab0(&formID);
-    Actor* const actor = dynamic_cast<Actor*>(TESForm::LookupByID(formID));
+    Actor* const actor = dynamic_cast<Actor*>(TESForm::LookupFormById(formID));
 
     ObjectRefHandle loaded;
-    if (actor && (actor->refCount & BSHandleRefObject::kCountMask) == 0) {
+    if (actor && (actor->refCount & BSHandleRefObject::kRefCountMask) == 0) {
         loaded.native = g_emptyHandle219e55c;
     } else {
         CreateHandle17e4b0(loaded, actor);

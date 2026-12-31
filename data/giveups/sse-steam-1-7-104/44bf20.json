@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x44bf20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the increment in other places",
+        "other loop bounds",
+        "the cursor used again and a helper that picks the ID"
+      ],
+      "still_differs": "the first ID and the exits of the collision loop",
+      "suspected_cause": "not known",
+      "best_similarity": 77.9,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

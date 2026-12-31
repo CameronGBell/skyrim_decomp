@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c4f70",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a rectangle, a picture record and an own record as the result; about 35 forms of the assignments, by value, by reference and with setters"
+      ],
+      "still_differs": "one store of zero",
+      "suspected_cause": "the constructor of the returned type, which would leave the height unset",
+      "best_similarity": 67.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

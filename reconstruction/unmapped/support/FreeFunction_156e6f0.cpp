@@ -1,18 +1,16 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and sibling-build symbol names through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0x156e6f0 Function156e6f0
-// Adapted bodies: none.
+// SPDX-License-Identifier: CC0-1.0
+// 0x156e6f0 GetTextCapacity156e6f0
+// Adapted bodies: none
 #include "FreeFunction_156e6f0.h"
 
-// Returns the pointer stored at (ptr00 - 0x18) offset by -0x18 when ptr00 is non-null, otherwise nullptr.
-const std::uint8_t* Function156e6f0(const Obj156e6f0* a_obj)
+// Returns space for text after deducting the buffer header.
+std::size_t GetTextCapacity156e6f0(const NiString& a_string)
 {
-    // NOTE: original function does not check a_obj for null before reading ptr00.
-    const std::uint8_t* ptr = a_obj->ptr00;
-    if (ptr == nullptr) {
-        return nullptr;
+    if (a_string.m_kHandle == nullptr) {
+        return 0;
     }
-    const std::uint8_t* prev = *reinterpret_cast<const std::uint8_t* const*>(ptr - 0x18);
-    return prev - 0x18;
+    const StringHeader_156e570* const header = reinterpret_cast<const StringHeader_156e570*>(a_string.m_kHandle) - 1;
+    return header->capacity - sizeof(StringHeader_156e570);
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f88c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 36 forms: other orders of the declarations, a reference to the returned list, an inline comparison, both ways of writing the inequality"
+      ],
+      "still_differs": "the stack slots of the two lists are swapped, or their construction order is; about 11% of the instructions",
+      "suspected_cause": "which of the two lists is the outer variable",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

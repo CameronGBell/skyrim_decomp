@@ -1,10 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementHandlerAgentDirectControl, MovementHandlerAgent, MovementAgent, IMovementHandlerAgent, BSIntrusiveRefCounted: STANDIN EXE_RTTI; partial views, the interface declares only its destructor and leaves out its own base
-// refCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, _writerThread, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger gives the callee at 0xce3230 as its constructor
+// MovementHandlerAgentDirectControl, MovementHandlerAgent, MovementAgent, IMovementHandlerAgent: STANDIN EXE_RTTI; partial views, the interface declares only its destructor and leaves out its own base
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // g_pointOrigin331c458: GUESS(low); the name merged units give this zero point
 // unk10, unk20, unk2C, unk30, unk3C, unk40, unk44, unk48, unk50, unk58, unk64, unk68, a_size: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -16,35 +16,15 @@
 
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSTDerivedCreator.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
+#include "../../../bscore/BSReadWriteLock.h"
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    // Copies one coordinate after the other.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 g_pointOrigin331c458;
 
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();  // callee at 0xce3230
-
-    std::uint32_t _writerThread;  // 0
-    std::uint32_t _lock;     // 4
-};
 static_assert(sizeof(BSReadWriteLock) == 0x08, "BSReadWriteLock size");
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
-};
 
 class MovementAgent : public BSIntrusiveRefCounted
 {

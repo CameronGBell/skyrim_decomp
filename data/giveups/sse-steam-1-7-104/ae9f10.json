@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xae9f10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form with that branch, which compares equal; four forms without it, about 80% each"
+      ],
+      "still_differs": "without the branch about 20% of the instructions; with it nothing",
+      "suspected_cause": "an inline helper of the engine with other users",
+      "best_similarity": 100.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

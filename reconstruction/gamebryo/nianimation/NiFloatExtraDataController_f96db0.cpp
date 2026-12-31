@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xf96db0 NiFloatExtraDataController::CopyMembers
 // CI hash: 0xf96db0 ?CopyMembers@NiFloatExtraDataController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z

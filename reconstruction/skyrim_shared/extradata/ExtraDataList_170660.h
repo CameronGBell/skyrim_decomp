@@ -1,44 +1,29 @@
-// Source exposure: mixed (the pinned image listing; community declarations; generated CrashLogger names).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; public Fallout 4 sibling helpers through the shared header; the pinned image listing; community declarations; generated CrashLogger names, executable RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraStartingPosition, BGSLocation: EXE_RTTI
+// ExtraDataList, ExtraStartingPosition, BGSLocation: EXE_RTTI
 // ExtraDataList::SetStartingPosition, ExtraStartingPosition::startPosition, ExtraStartingPosition::location, FILE_POS_ROT, FILE_POS_ROT::pos, FILE_POS_ROT::rot: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, next, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the member-wise copy resembles that body, which was not opened
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3 operator=, a member-wise copy)
-// ExtraDataList::AddStartingPosition15f5a0, recordKind, list, writerOwner, readerCount, held, owner, kind, source, position, angle, place, extra: GUESS(low)
+// ExtraDataList::GetByType, ExtraDataType, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (the former NiPoint3 operator=, a member-wise copy)
+// ExtraDataList::AddStartingPosition15f5a0, recordKind, list, owner, kind, position, angle, place, extra: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); credit for the former assignment. The current body comes from gamebryo/nimain/NiPoint3_f23b90.h.
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
+#include "BSExtraData.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
 {
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
 };
 
 struct FILE_POS_ROT
@@ -61,38 +46,6 @@ public:
     BGSLocation* location;
 };
 static_assert(0x28 == offsetof(ExtraStartingPosition, location), "location after the two points");
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& owner) :
-        held(&owner)
-    {
-        held->LockForWrite();
-    }
-
-    ~BSWriteLockGuard()
-    {
-        if (held) {
-            held->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
 
 class ExtraDataList
 {

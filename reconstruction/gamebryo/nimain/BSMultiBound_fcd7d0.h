@@ -1,19 +1,15 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
-// NiRefObject, NiObject, BSMultiBoundShape, BSMultiBound: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiObject, BSMultiBoundShape, BSMultiBound: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::IsEqual, BSMultiBound::IsEqual, BSMultiBound::unk10, BSMultiBound::data: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::unk00, BSMultiBound::unk14: GUESS(low)
+// BSMultiBound::unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/NiRefObject.h"
 
-class NiRefObject
-{
-public:
-    std::uint8_t unk00[0x10];
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiObject : public NiRefObject

@@ -9,25 +9,7 @@
 
 #include <cstdint>
 #include <cstddef>
-
-class TextureArray
-{
-public:
-    void Function150b8f0(std::uint32_t a_capacity);  // callee at 0x150b8f0, not compared
-    std::uint8_t unk00[0x18];
-};
-
-class ImageSpaceEffect
-{
-public:
-    ImageSpaceEffect();  // callee at 0x1553950, not compared here
-    virtual ~ImageSpaceEffect();
-
-    std::uint8_t unk08[0x38];
-    TextureArray textures;  // 40
-    std::uint8_t unk58[0x38];
-};
-static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
+#include "ImageSpaceEffect_1582a10.h"
 
 class ImageSpaceEffectBlur : public ImageSpaceEffect
 {

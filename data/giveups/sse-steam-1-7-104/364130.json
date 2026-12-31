@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x364130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "refs/TESObjectREFR.h GetCalcLevel with conditions/Script.h and the console log; default, 19.00 and fpfast recipes",
+        "inline console singleton getter; permuter 159 s"
+      ],
+      "still_differs": "calls, branches and float work line up; the registers that read the thread-local console flag differ, 2 bytes short",
+      "suspected_cause": "thread-local flag read shape; the parse callee has no includable shared declaration",
+      "best_similarity": 82.77,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/364130/1"
+      }
+    }
+  ]
+}

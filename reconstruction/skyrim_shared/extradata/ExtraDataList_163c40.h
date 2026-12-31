@@ -1,25 +1,19 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraInfoGeneralTopic: EXE_RTTI
+// ExtraDataList, ExtraInfoGeneralTopic: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraDataList::GetByType, ExtraDataType, next, unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::TopicData163c40, TopicData, TopicData::Refresh5edcd0, TopicItemNode, TopicItemNode::Head, CountItems, recordKind, item, gap08, items, unk28, unk30, gap38, unk50, kind, context, topic, data, node, filled: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "BSExtraData.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
 {
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
 };
 
 // One node of a singly linked list whose first node lives in its owner.

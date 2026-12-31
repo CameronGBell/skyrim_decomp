@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc4e4a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Computed packed spline weights with both precise and fast floating point."
+      ],
+      "still_differs": "Compiled output differs in the evaluation order of the packed weights.",
+      "suspected_cause": "The optimizer may share or reorder the intermediate broadcasts.",
+      "best_similarity": 14.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

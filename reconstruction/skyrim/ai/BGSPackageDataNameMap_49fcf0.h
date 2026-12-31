@@ -1,14 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSIntrusiveRefCounted, BSTArray, BSTArrayBase, BSTArrayBase::BSTArrayBase, BSFixedString, BSFixedString::data, procedureTree, templateParent, version, alwaysRecheckConditions, pad3B, pad3C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayBase, BSTArrayBase::BSTArrayBase, BSFixedString, BSFixedString::data, procedureTree, templateParent, version, alwaysRecheckConditions, pad3B, pad3C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_73cb60.h
 // BGSPackageDataNameMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// NameMapData, nameMap, pad04, _refCount, _size, _data, _capacity, name, uid, isPublic, pad0A, pad0B, pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NameMapData, nameMap, pad04, _size, _data, _capacity, name, uid, isPublic, pad0A, pad0B, pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // padding0C, pad14: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 
 class BSFixedString
 {
@@ -39,14 +41,6 @@ public:
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
-    volatile std::uint32_t _refCount;  // 00
 };
 
 struct BGSPackageDataNameMap : public BSIntrusiveRefCounted

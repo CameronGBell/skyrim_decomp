@@ -1,17 +1,15 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatInventoryItemShout, GetMagic, MagicItem: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatInventoryItemShout, GetMagic: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ActiveEffect_5bd8f0.h
 // TESShout, Variation, TESWordOfPower, SpellItem, variations, word, spell, recoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function387e20, shout, unk00, unk08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class MagicItem
-{
-};
+#include "../../magic/ActiveEffect_5bd8f0.h"
 
 class TESWordOfPower;
 
