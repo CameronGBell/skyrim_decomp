@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFixedString, BSFixedString::~BSFixedString, BSFixedString::length, BSFixedString::c_str, BSFixedString::operator==, _data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged bscore/BSFixedString.h gives this name to the function at 0x20d100
-// RE::FixedStrings, FixedStrings::GetSingleton, dvpg, weapon, backpack, endAnim, InterfaceStrings, faderMenu, giftMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// RE::FixedStrings, FixedStrings::GetSingleton, npcRoot, dvpg, weapon, backpack, endAnim, InterfaceStrings, faderMenu, giftMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings: GUESS(low); as in the merged skyrim/magic/NonActorMagicCaster_5d91e0.h
 // g_interfaceStrings21a05c8, a_other, unk* fields: GUESS(low)
 #pragma once
@@ -38,7 +38,8 @@ public:
     // The shared table, built on first use.
     static FixedStrings* GetSingleton();  // callee at 0x1544f0
 
-    std::uint8_t  unk000[0xA0];   // 000
+    BSFixedString npcRoot;        // 000
+    std::uint8_t  unk008[0x98];   // 008
     BSFixedString dvpg;           // 0A0
     std::uint64_t unk0A8;         // 0A8
     BSFixedString weapon;         // 0B0

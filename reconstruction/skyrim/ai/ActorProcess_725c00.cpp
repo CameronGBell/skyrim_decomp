@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; sibling sources, for resemblances only; the sources of the included headers, labelled there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the sources of the included headers, labelled there).
 // Code origin: written from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the sums of products match only under the fast floating-point recipe.
 // 0x725c00 ActorProcess::Function725c00
 // CI hash: 0x725c00 ?Function725c00@ActorProcess@@QEAAXPEAVActor@@MMM@Z
-// Adapted bodies: operator* of a matrix and a point, in the header, from NiMatrix3::operator* of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiMatrix3.cpp:187 (MIT)
+// Adapted bodies: none
 #include "ActorProcess_725c00.h"
 
 // Works out the place an actor has on its mount and keeps it: the mount's own offset plus the given numbers, turned the way the mount stands.
