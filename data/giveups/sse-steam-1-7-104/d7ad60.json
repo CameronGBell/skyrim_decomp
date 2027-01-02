@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the movie frame label table, a separate chain helper, masking after hashing, and equality on strings or a copied label key."
+      ],
+      "still_differs": "Masking after the hash call aligned 244 of 250 bytes. Only the temporary used to read the key's text differs.",
+      "suspected_cause": "The comparison may convert the key through a different string interface. Copying the small label key into that helper made no difference.",
+      "best_similarity": 97.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

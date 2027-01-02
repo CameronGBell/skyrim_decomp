@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a derived pooled name, a range search, an iterator search and a separate search and lookup."
+      ],
+      "still_differs": "The closest range walk duplicates its end check below the comparison and pads the start of the loop.",
+      "suspected_cause": "The iterator abstraction may influence whether the compiler keeps a single test at the top of the search.",
+      "best_similarity": 87.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

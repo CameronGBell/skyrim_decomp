@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a union for inline storage, an explicit release and separate snapshots of the old length and storage."
+      ],
+      "still_differs": "The two stores that preserve the former list in a local snapshot occur in the opposite order.",
+      "suspected_cause": "The original array may use a storage transfer operation that captures the size before publishing the old pointer.",
+      "best_similarity": 97.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

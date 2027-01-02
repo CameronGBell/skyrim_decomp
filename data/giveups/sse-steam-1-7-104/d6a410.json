@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the existing sliced sort with a counted function object, checked partition walks, slot access and a pair for the insertion step."
+      ],
+      "still_differs": "The exact length came with exchanged temporaries for the comparison object and the offset into the array in insertion sort.",
+      "suspected_cause": "Changing from a member function to an explicit array reference did not help. Starting the inner walk from each new item kept one less temporary.",
+      "best_similarity": 88.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

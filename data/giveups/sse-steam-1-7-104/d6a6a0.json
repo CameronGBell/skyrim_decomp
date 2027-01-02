@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a comparison object with an owned field array, direct signed comparisons and standard swaps. Also tried a stack of pairs."
+      ],
+      "still_differs": "With standard swaps the size agrees. The comparison object and the offset for the insertion step use opposite registers.",
+      "suspected_cause": "Direct comparisons changed argument evaluation elsewhere. Pairing the bounds grew the stack without changing the order of those temporaries.",
+      "best_similarity": 88.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

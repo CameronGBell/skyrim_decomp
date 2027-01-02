@@ -33,6 +33,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared combat controller, attacker lock and vector operators with the measured distance and fast floating point."
+      ],
+      "still_differs": "The thread lookup uses two different registers and the exception map has a different entry count.",
+      "suspected_cause": "The thread accessor and temporary actor reference lifetimes may differ despite the matching in-place vector scale.",
+      "best_similarity": 93.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

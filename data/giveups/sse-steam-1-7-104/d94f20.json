@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared character and matrix base, an indexed nullable mouse state and a point copy with the guarded stack recipe."
+      ],
+      "still_differs": "The branch shape and total size agreed after testing the out of range index first. Only the order of the two coordinate reads remained different.",
+      "suspected_cause": "The original point may come from an inline copy across different point types. A value accessor kept the two reads further apart.",
+      "best_similarity": 95.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

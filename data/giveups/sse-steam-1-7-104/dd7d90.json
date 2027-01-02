@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared button record bounds, a direct empty accumulator test, and both individual min and max assignments and the rectangle union."
+      ],
+      "still_differs": "The length agrees. At best 313 of 352 bytes align, with different temporaries for the left and bottom edges.",
+      "suspected_cause": "The second call of the empty rectangle predicate was not inlined. Testing the accumulator directly fixed the frame and left the union order.",
+      "best_similarity": 88.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

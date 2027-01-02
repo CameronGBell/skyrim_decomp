@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the listener override, shared translator descriptor, separate twip conversion and a descriptor factory returning by value."
+      ],
+      "still_differs": "The function has the right size. Only the register for the scale factor used by both the fixed and variable widths differs.",
+      "suspected_cause": "The listener base fixed the adjustment to the text field. Both conversion helpers still assign the shared scale to the same register.",
+      "best_similarity": 94.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
