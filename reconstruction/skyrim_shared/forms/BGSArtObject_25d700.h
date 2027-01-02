@@ -7,7 +7,7 @@
 // Adapted bodies: none
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the types are simplified
 // TESForm::unk1C: GUESS(low)
-// TESBoundObject::boundMinX, TESBoundObject::boundMinY, TESBoundObject::boundMinZ, TESBoundObject::boundMaxX, TESBoundObject::boundMaxY, TESBoundObject::boundMaxZ: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there two records boundMin and boundMax
+// TESBoundObject::boundMinX, TESBoundObject::boundMinY, TESBoundObject::boundMinZ, TESBoundObject::boundMaxX, TESBoundObject::boundMaxY, TESBoundObject::boundMaxZ: GUESS(low); flattened form of CommonLibSSE-NG's boundData (boundMin/boundMax)
 // TESBoundObject::unk2C: GUESS(low)
 // TESModelTextureSwap::modelName, TESModelTextureSwap::textures, TESModelTextureSwap::addons, TESModelTextureSwap::numTextures, TESModelTextureSwap::numAddons, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures: CRASHLOGGER_PDB(59818@2026.10.24); the types are simplified, and the model members of the base are listed here
 #pragma once
@@ -78,7 +78,7 @@ class BGSArtObject : public TESBoundObject, public TESModelTextureSwap
 {
 public:
     BGSArtObject();
-    ~BGSArtObject() override { ClearData(); }  // drops the data of its own level before the bases go
+    ~BGSArtObject() override;
 
     // 68
     std::uint32_t data_raw;

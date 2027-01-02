@@ -8,7 +8,7 @@
 // Adapted bodies: NiSequence_f87780::Add, from the cited sibling (CC0-1.0)
 #include "NiSequence_f87780.h"
 
-// Appends an object and a copy of the name it belongs to. Returns the index of both.
+// Appends an object and a copy of its name to the sequence arrays, returning the slot index.
 std::uint32_t NiSequence_f87780::Add(const char* a_name, SequenceObject_f87780* a_object)
 {
     const std::uint32_t index = objectNames.size;
