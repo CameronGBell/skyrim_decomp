@@ -9,9 +9,6 @@
 // Whether a magic effect with the keyword is active on the object; false for an object that magic cannot target.
 bool TESObjectREFR::HasEffectKeyword(BGSKeyword* a_keyword)
 {
-    MagicTarget* target = GetMagicTarget();
-    if (target) {
-        return target->HasMagicEffectWithKeyword(a_keyword, nullptr);
-    }
-    return false;
+    auto* const target = GetMagicTarget();
+    return target != nullptr ? target->HasMagicEffectWithKeyword(a_keyword, nullptr) : false;
 }
