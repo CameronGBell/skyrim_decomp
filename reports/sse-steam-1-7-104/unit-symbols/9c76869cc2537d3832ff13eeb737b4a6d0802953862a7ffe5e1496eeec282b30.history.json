@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c76869cc2537d3832ff13eeb737b4a6d0802953862a7ffe5e1496eeec282b30.json",
+  "versions": [
+    {
+      "sha256": "9c76869cc2537d3832ff13eeb737b4a6d0802953862a7ffe5e1496eeec282b30",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function732460@@YAXPEAVAIProcess@@PEAVActor@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_menuTopicManager31df408@@3PEAVMenuTopicManager@@EA",
+        "?Function687940@Actor@@QEBA_NXZ",
+        "?RequestRotate@Actor@@QEAA_NVNiPoint3@@M@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?GetTargetOfConversation@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetActorStartedConversation@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetPackageRadiusActorToRefTarget@TESPackage@@QEAAMPEAVActor@@_N@Z",
+        "?SetSceneActive@BGSScene@@QEAAX_N@Z",
+        "?IsPathing@Actor@@QEBA_NXZ",
+        "?GetDistanceSqFromReference@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

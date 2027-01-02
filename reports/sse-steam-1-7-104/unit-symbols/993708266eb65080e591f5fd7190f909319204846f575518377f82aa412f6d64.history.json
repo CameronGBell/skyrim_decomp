@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/993708266eb65080e591f5fd7190f909319204846f575518377f82aa412f6d64.json",
+  "versions": [
+    {
+      "sha256": "993708266eb65080e591f5fd7190f909319204846f575518377f82aa412f6d64",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5254b0@@YAXPEAUBGSWaterUpdateI@@PEAUWaterBodyWrapper5254b0@@@Z",
+        "??_7PairCollector5254b0@@6B@",
+        "?LockRead@WorldLock5254b0@@QEAAXXZ",
+        "?getPenetrations@hkpWorld@@QEAAXPEBUhkpCollidable@@PEBUhkpCollisionInput@@PEAX@Z",
+        "?UnlockRead@WorldLock5254b0@@QEAAXXZ",
+        "??0ScrapArray5254b0@@QEAA@I_N@Z",
+        "?CollectCollidables5254b0@@YAXPEAUTrackedEntry5254b0@@PEAUScrapArray5254b0@@@Z",
+        "?AddOverlappingCollidable@BGSWaterUpdateI@@QEAAXPEBUhkpCollidable@@@Z",
+        "?RemoveOverlappingCollidable@BGSWaterUpdateI@@QEAAXPEBUhkpCollidable@@@Z",
+        "?Deallocate@ScrapArrayAllocator5254b0@@QEAAXXZ",
+        "??1ArrayBase5254b0@@QEAA@XZ",
+        "?g_pairHeap5254b0@@3UPairHeap5254b0@@A",
+        "??1PairCollector5254b0@@UEAA@XZ",
+        "??1WorldLockGuard5254b0@@QEAA@XZ",
+        "??1ScrapArray5254b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}
