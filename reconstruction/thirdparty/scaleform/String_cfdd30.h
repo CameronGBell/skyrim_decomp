@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // String_cfdd30::AppendString, String_cfdd30::operator=, AppendString, AllocDataCopy2, AllocDataCopy1, AllocData, operator=, ToCStr, DataDesc, GetSize, Release, GetData, SetData, GetHeap, GetAllocHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // StringHeap_cfdd30, String_cfdd30, StringBuffer_cfdd30, g_nullData_cfdd30, GetEncodeStringSize_d05ac0, EncodeString_d05150, g_stringHeap_cfdd30, HeapKind, kGlobal, kLocal, kDynamic, kKindMask, size, refCount, data, bits, heap, a_text, a_length: GUESS(low); a string and its append
-// InsertCharAtcfee30, InsertAt, LengthIsSize, a_char, a_index: GUESS(low)
+// InsertCharAtcfee30, LengthIsSize, a_char, a_index: GUESS(low)
 // GetByteIndex_d05260: GUESS(low); as in unmapped/support/FreeFunction_cff010.h
-// InsertAt: adapted from StringBuffer_cff010::Insert of unmapped/support/FreeFunction_cff010.h (this project), for a string with a shared block
 // g_emptyText_cfdd30: GUESS(low) STANDIN; text that is not recovered here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422a0000_a_f4.cpp resembles DataDesc::GetSize (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -95,28 +94,6 @@ public:
 
     // Puts one character in front of the character at an index and returns how many bytes it takes.
     std::int64_t InsertCharAtcfee30(std::uint32_t a_char, std::int64_t a_index);  // compared: 0xcfee30
-
-    // Puts text in front of the character at an index: the string gets a new block with the three parts.
-    // Forced inline: 0xcfee30 holds all these steps itself, with a test for a negative length that only a general insert needs.
-    // guess: the original marks its insert the same way, because inserting is done by several short functions of the string.
-    __forceinline void InsertAt(const char* a_text, std::int64_t a_index, std::int64_t a_length)
-    {
-        DataDesc* const   oldData = GetData();
-        const std::size_t oldSize = oldData->GetSize();
-        // A negative length means that the text ends at its first zero.
-        const std::size_t insertSize = a_length < 0 ? std::strlen(a_text) : static_cast<std::size_t>(a_length);
-        std::size_t       position = static_cast<std::size_t>(a_index);
-        if (!oldData->LengthIsSize()) {
-            position = GetByteIndex_d05260(a_index, oldData->data, -1);
-        }
-
-        DataDesc* const newData = AllocData(GetHeap(), oldSize + insertSize);
-        std::memcpy(newData->data, oldData->data, position);
-        std::memcpy(newData->data + position, a_text, insertSize);
-        std::memcpy(newData->data + position + insertSize, oldData->data + position, oldSize - position);
-        SetData(newData);
-        oldData->Release();
-    }
 
     void operator=(const StringBuffer_cfdd30& a_source);
     void operator=(const wchar_t* a_text);
