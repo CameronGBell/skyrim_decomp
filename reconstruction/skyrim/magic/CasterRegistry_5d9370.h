@@ -41,7 +41,8 @@ static inline std::uint32_t FindCaster(CasterArray5d9370& a_casters, const RefHa
 }
 
 // The list of the references that cast without an actor. Merged NonActorMagicCaster_5d9820.h calls this class CasterRegistry5d9820 and this
-// function Forget; NonActorMagicCaster_5d8e80.h calls the class NonActorMagicCaster::Manager. The base view from NonActorMagicCaster_5d92b0.h
+// function Forget; NonActorMagicCaster_5d8e80.h calls the class NonActorMagicCaster::Manager. NonActorMagicCaster_5d9790.h
+// (ProcessCastStats) and NonActorMagicCaster_5d8e10.h (ReleaseHandle) have names of their own for the function. The base view from NonActorMagicCaster_5d92b0.h
 // speaks of targets, but the merged callers pass the casting reference.
 struct CasterRegistry_5d9370 : public NonActorMagicCaster_5d92b0
 {

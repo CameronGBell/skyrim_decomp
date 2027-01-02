@@ -8,4 +8,5 @@
 
 // Copies one float of each source element into one float of each target element; the strides are in bytes and count in whole floats.
 // With a_indices, each target takes the source element that the next index names.
+// The merged Owner1018b60_1018b60.h and Owner1018c80_1018c80.h declare it with the source first; the code here writes through the first parameter.
 void CopyFloats_10193c0(float* a_target, std::uint32_t a_targetStride, const float* a_source, std::uint32_t a_sourceStride, std::uint32_t a_count, const std::uint16_t* a_indices);  // compared: 0x10193c0
