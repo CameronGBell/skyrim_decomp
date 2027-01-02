@@ -1,0 +1,200 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "acb9361226846a5097938650d2bce305d35724597fbe5c874a52cd94de7299d0",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.cpp",
+          "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.h",
+          "reconstruction/bshavok/hkpCdBody_b3fce0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "7d2415d07e5b04e86e865a3545e1137286db7064",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "fbd744ea4e49e6a65aefb983e64f02b8c9ca193e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "cdc433459d4e0aa73ef0c0b281edb5199643eae158ffd505b08408a985c06921",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "0de5ded546ad7cd6488794b7a20649dc6c0e0bbb8f40c7bb2df20db8c1de86c5",
+    "os": "windows",
+    "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53265001255,
+    "rva": "0x1096330",
+    "schema": 2,
+    "source_sha256": "e0a5386c46f0cddcc3620903086d3a7b35c767f183ce45d1fbc4189ac6570639",
+    "status": "pass",
+    "symbols": [
+      "?AddCdPoint@hkpAllCdPointTempCollector@@UEAAXAEBUhkpCdPoint@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "cdc433459d4e0aa73ef0c0b281edb5199643eae158ffd505b08408a985c06921",
+      "normalized_sha256": "0de5ded546ad7cd6488794b7a20649dc6c0e0bbb8f40c7bb2df20db8c1de86c5",
+      "rva": 17392432,
+      "size": 197
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1096330",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json",
+    "sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "bf0e55d9757fb8f217dfb5f38e808bb865fb4898a4c30c9f91ff9790a3706f7b",
+          "code_sections": 1,
+          "object_sha256": "acb9361226846a5097938650d2bce305d35724597fbe5c874a52cd94de7299d0"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 8,
+          "code_bytes_exact": 189,
+          "code_bytes_total": 197,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17392432,
+          "size": 197,
+          "symbol": "?AddCdPoint@hkpAllCdPointTempCollector@@UEAAXAEBUhkpCdPoint@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.cpp",
+          "source_revision": "e0a5386c46f0cddcc3620903086d3a7b35c767f183ce45d1fbc4189ac6570639"
+        },
+        "symbol_map_sha256": "ff8aa87beb0137d8c4bf9c13fbaf764d5945a03de48260193caee9e4ca76a939",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1096330"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.cpp",
+    "digest": "e0a5386c46f0cddcc3620903086d3a7b35c767f183ce45d1fbc4189ac6570639",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.cpp",
+      "reconstruction/bshavok/hkpAllCdPointTempCollector_1096330.h",
+      "reconstruction/bshavok/hkpCdBody_b3fce0.h"
+    ]
+  },
+  "submitter": "maddsoap",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ff8aa87beb0137d8c4bf9c13fbaf764d5945a03de48260193caee9e4ca76a939.json",
+    "sha256": "ff8aa87beb0137d8c4bf9c13fbaf764d5945a03de48260193caee9e4ca76a939"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

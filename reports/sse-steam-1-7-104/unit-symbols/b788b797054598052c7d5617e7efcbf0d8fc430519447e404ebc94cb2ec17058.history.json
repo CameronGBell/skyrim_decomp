@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b788b797054598052c7d5617e7efcbf0d8fc430519447e404ebc94cb2ec17058.json",
+  "versions": [
+    {
+      "sha256": "b788b797054598052c7d5617e7efcbf0d8fc430519447e404ebc94cb2ec17058",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo_12eea70@3@@bnet@@@Z@detail@bnet_std@@UHandler14335c0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo_12eea70@3@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo_12eea70@3@@bnet@@@Z",
+        "??0?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAA@$$QEAV012@@Z",
+        "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "?Function1433430@LoginView14335c0@@QEAA_NXZ",
+        "?SetRecord_14250e0@@YAXPEAVAuthenticationStatus@Account@bnet@@H_KAEBVHttpResponseInfo@3@@Z",
+        "?Function1305a60@Holder1305a60@@QEBA?AV?$shared_ptr@X@std@@XZ",
+        "?Function13091c0@TextOwner13091c0@@QEAAX$$QEAV?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@@Z",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@V?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo_12eea70@3@@bnet@@QEAA@XZ",
+        "??1LockGuard_12f9b10@@QEAA@XZ",
+        "??1?$shared_ptr@X@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}
