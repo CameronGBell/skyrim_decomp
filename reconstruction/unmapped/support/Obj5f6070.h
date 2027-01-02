@@ -22,7 +22,7 @@ struct Obj5f6070 : BNETRequester_5f42a0
         void* data;
         std::_Ref_count_base* owner;
 
-        // The platform borrows the payload for the duration of the request.
+        // Return the payload without changing the reference count.
         void* Get() const { return data; }
 
         // Retain the resource before publishing the two pointers.
