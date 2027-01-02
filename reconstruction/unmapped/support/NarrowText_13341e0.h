@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB).
 // Code origin: adapted from the constructor for narrow texts of the merged unit unmapped/support/InlineText_13d8820, which its header names in turn.
 // SPDX-License-Identifier: CC0-1.0
-// NarrowText, Append, heap, length, inlineText, Room, kWarningLevel_13341e0, PlaceNarrowText13341e0, a_place, a_text, a_count: GUESS(low) STANDIN
+// NarrowText, Append, Assign, CStr, heap, length, inlineText, Room, kWarningLevel_13341e0, PlaceNarrowText13341e0, a_place, a_text, a_count: GUESS(low) STANDIN
 // HookAllocator1281c90, RecordUpdates, CountCharacters_128eb90, Function128c360, Function128c380, Function128c1a0, Owner128c340, Obj12586a0, Obj12586e0, gLogChannel_20d5024, Text_1acd380, Text_1acd328: declared and labelled in the included headers
 // Adapted bodies: reconstruction/unmapped/support/InlineText_13d8820.cpp
 #pragma once
@@ -57,6 +57,18 @@ public:
             Append(a_text, RecordUpdates::CountCharacters_128eb90(a_text));
         }
     }
+
+    // Drops the present text and takes the given one; a heap block is kept for reuse.
+    void Assign(const char* a_text, std::size_t a_count)
+    {
+        length = 0;
+        inlineText[0] = 0;
+        heap.clear();
+        Append(a_text, a_count);
+    }
+
+    // The text with its terminator, wherever it is kept.
+    const char* CStr() const { return heap.capacity() > 0 ? heap.data() : inlineText; }
 
     void Append(const char* a_text, std::size_t a_count);  // callees at 0x1270a00 (Room 0x40) and 0x1318560 (Room 0x100), declared only
 

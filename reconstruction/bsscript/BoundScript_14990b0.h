@@ -3,23 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
 // BSScript::BoundScript, BoundScript::Create, BoundScript::PropertySetting, BoundScript::DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ScriptPointer14990b0, pObject, Acquire, Release, SettingArray14990b0, kScriptContext, refCount, name, countAndDiffType, unk14, unk00, old: GUESS(low) STANDIN
+// ScriptPointer14990b0, pObject, Acquire, Release, SettingArray14990b0, kScriptContext, refCount, name, countAndDiffType, unk14, unk08, old, GetSettingCount, GetSettings, kCountShift: GUESS(low) STANDIN
 // a_result, a_type, a_diffType, a_values, a_object, a_size, a_settingCount, a_memory, a_settings: GUESS(low) STANDIN
 // BSScrapArrayAllocator, BSTArrayBase, MemoryManager, ScopedCtx_147420: declared and labelled in the included headers
 // Adapted bodies: operator new (operatornew) is treated as adapted; the source above has a body of the same shape.
 // count: GUESS(low) STANDIN; placeholder name
 // BSScrapArrayAllocator, BSTArrayBase, data, size: from bscore/BSTArray.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../bscore/BSFixedString.h"
 #include "../bscore/BSTArray.h"
 #include "../bscore/MemoryManager.h"
-
-class BSFixedString;
 
 // Holds one reference to a shared object. The merged BSTSmartPointer.h has no assignment and expects a virtual destructor.
 template <class T>
@@ -72,7 +71,8 @@ namespace BSScript
         // A property's name and its value.
         struct PropertySetting
         {
-            std::uint8_t unk00[0x20];  // 00
+            BSFixedString name;         // 00
+            std::uint8_t  unk08[0x18];  // 08
         };
         static_assert(sizeof(PropertySetting) == 0x20, "PropertySetting size");
 
@@ -87,6 +87,15 @@ namespace BSScript
             return MemoryManager::Instance().Allocate(a_size + a_settingCount * sizeof(PropertySetting), 0, false);
         }
         static void operator delete(void* a_memory, std::uint32_t a_settingCount);  // callee at 0x1499750
+
+        // How many values follow the object.
+        std::uint32_t GetSettingCount() const { return countAndDiffType >> kCountShift; }
+
+        // The first of the values that follow the object.
+        const PropertySetting* GetSettings() const { return reinterpret_cast<const PropertySetting*>(this + 1); }
+
+        // The count starts above the bits of the difference type.
+        static constexpr std::uint32_t kCountShift = 3;
 
         // volatile: changed only through the interlocked intrinsics
         volatile long refCount;          // 00
