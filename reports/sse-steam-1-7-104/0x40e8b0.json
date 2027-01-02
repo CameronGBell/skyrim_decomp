@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2d8db3d44b7209f81c3c9f72c3bf6dd68e03bcd435b05a9dc3fe3cb061d48b11",
+        "object_sha256": "818a5fc04ff694667477816ff6eca32c50eec3b86fab97d095f6b926b6d179ab",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/FixedStrings_1544f0.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8d83df478637d5708844530c7dff9ca58bfefe7e",
+    "base_sha": "09ec5aa7bfce1d74c7636cdd7e5aac1e4de2b744",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "0a4f86c8f46ecd47493d328b9e91e183f4e891db",
+    "head_sha": "5ba2fe51c6eeda5e8fd3a1f1ff9a8147447e3a9f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53194595831,
+    "run_id": 53223189878,
     "rva": "0x40e8b0",
     "schema": 2,
-    "source_sha256": "47c1338d757eb60330fba067fe6b2f6b69e9ab744394fb4a068206eb4d0a8a8b",
+    "source_sha256": "ac523be1cfda404dda1caa4d1cc4810e7ca1a75e7e448debd8fe4c18b3be5b84",
     "status": "pass",
     "symbols": [
       "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaScrapAlloc@@$0CA@@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "dba691d528078f3512a7dd74de977b6df955d4e27b4fb4133134f4e8407eae59",
           "code_sections": 1,
-          "object_sha256": "2d8db3d44b7209f81c3c9f72c3bf6dd68e03bcd435b05a9dc3fe3cb061d48b11"
+          "object_sha256": "818a5fc04ff694667477816ff6eca32c50eec3b86fab97d095f6b926b6d179ab"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Moon_40e8b0.cpp",
-          "source_revision": "47c1338d757eb60330fba067fe6b2f6b69e9ab744394fb4a068206eb4d0a8a8b"
+          "source_revision": "ac523be1cfda404dda1caa4d1cc4810e7ca1a75e7e448debd8fe4c18b3be5b84"
         },
         "symbol_map_sha256": "a10d50e9d15573c6054a8d49ea2cd668a3fd51e80f322d99c4c12a9d5b9a247b",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Moon_40e8b0.cpp",
-    "digest": "47c1338d757eb60330fba067fe6b2f6b69e9ab744394fb4a068206eb4d0a8a8b",
+    "digest": "ac523be1cfda404dda1caa4d1cc4810e7ca1a75e7e448debd8fe4c18b3be5b84",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/FixedStrings_1544f0.h",

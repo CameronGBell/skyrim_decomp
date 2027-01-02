@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; merged units of this project; the public Fallout 4 sibling, through merged units; the FNV sibling and the Fallout 3 sibling, for names and resemblances).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the two GetSmartPointer and IsCurrent, from the merged units bscore/BSPointerHandleManagerInterface_17ed00 and skyrim_shared/refs/BSPointerHandle_17ebe0; IncRefCount, DecRefCount, NiPointer, BSPointerHandle and BSPointerHandleSmartPointer, from the merged headers skyrim_shared/refs/BSHandleRefObject.h, BSPointerHandle_2676c0.h, BSPointerHandleLookup.h and skyrim/ai/BSPointerHandleManagerInterface.h; NiPoint3::operator+ and NiMatrix3::operator*, treated as adapted, have the form of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 and src/RE/N/NiMatrix3.cpp:187 (MIT), which powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:33 and src/RE/N/NiMatrix3.cpp:282 (GPL-3.0) also carry; no other body; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h. This file defines no NiPoint3 bodies.
+// Adapted bodies: the two GetSmartPointer and IsCurrent, from the merged units bscore/BSPointerHandleManagerInterface_17ed00 and skyrim_shared/refs/BSPointerHandle_17ebe0; IncRefCount, DecRefCount, NiPointer, BSPointerHandle and BSPointerHandleSmartPointer, from the merged headers skyrim_shared/refs/BSHandleRefObject.h, BSPointerHandle_2676c0.h, BSPointerHandleLookup.h and skyrim/ai/BSPointerHandleManagerInterface.h; no other body; NiPoint3 and NiMatrix3 are in the included gamebryo/nimain/NiPoint3_2dfa60.h and NiTransform_3508d0.h, labelled there. This file defines no bodies of either.
 // PlayerCharacter::ExecuteCellTransition, PlayerCharacter::MoveToPositionInWorldSpace, PlayerCharacter::ResetCombatGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // Pathing, TESWorldSpace, JobList, JobList::Submit, JobList::Finish, JobList::CallClear, GetJobListByIndex, ToggleLoadingMenu: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared
 // ProcessLists::UpdateNonHighActors, ProcessLists::UpdateMiddleLowActors, ProcessLists::UpdateMiddleHighActors, ProcessLists::UpdateLowProcessStaticGameTimeValues, ProcessLists::UpdateHighActors: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess, ActorProcess::ComputeLastTimeProcessed, Calendar::GetGameDaysPassed, Actor::GetMount, Actor::IsOnFlyingMount, Actor::IsOverEncumbered, Actor::EvaluatePackage, Actor::StopMovement, Actor::StopInteractingQuick, TESObjectREFR::IsAnOwner, TESObjectREFR::GetWorldSpace, TESObjectREFR::MoveRefToNewSpace, GetScriptEventSourceHolder, BSSoundHandle::IsValid, BGSSaveLoadManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectCELL, TESObjectREFR, Actor, PlayerCharacter, BGSLocation, ProcessLists, Calendar, TES, ScriptEventSourceHolder, bhkCharacterController, Setting, BSSoundHandle, BSTArray, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// NiMatrix3, NiMatrix3::operator*, NiMatrix3::entry, BSTEventSource, BSTEventSource::SendEvent, PositionPlayerEvent, EVENT_TYPE, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource, BSTEventSource::SendEvent, PositionPlayerEvent, EVENT_TYPE, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // GetFormDetailedString, SetParentCell, IsDead, SetPosition, StopCombat, GetCurrentLocation, GetParentCell, GetCharController, IsFlying, fastTraveling, lastRiddenMount, type, data, name, sourceFiles, formFlags, formID, inGameFormFlags, formType, sinks, pendingRegisters, pendingUnregisters, lock, notifying, capacity, size, parentCell, currentProcess, flyState, sitSleepState, lifeState, actorState2, fallTime, horseLocMarker, sleepSeconds, sleeping, runSchedules, soundID, assumeSuccess, state, FLY_STATE, kNone, kCruising, kPerching, kPreUpdatePackages, kPostUpdatePackages, GetHoursPassed, GetFloat, GetBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation, BSPathingLockData, PathingLockData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the caller sees is declared
@@ -17,26 +17,28 @@
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, IncRefCount, DecRefCount, GetRefCount, kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, value_type, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here again, as the merged headers skyrim_shared/refs/BSPointerHandleLookup.h and BSHandleRefObject.h have them
 // BSPointerHandleSmartPointer: STANDIN GUESS(low); the name the merged header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // HandleEntry, HandleEntry::IsInUse, GetAge, IsCurrent, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, refCount, unk0C, flags, unk04, ptr, handle, a_out, a_entry, a_object, a_index, a_age, index, age, old: STANDIN GUESS(low); most as in the merged units named above
-// _InterlockedIncrement, _InterlockedDecrement, strlen, offsetof: OBSERVED; compiler intrinsics and a C library function, declared here
-// ActorHandle, ObjectRefHandle, ActorRefPtr, ObjectRefPtr, g_nullHandle219e55c, a_text, a_addend: GUESS(low); as in the merged skyrim/ai/BSPointerHandleManagerInterface.h
+// _InterlockedIncrement, _InterlockedDecrement, strlen: OBSERVED; compiler intrinsics through <intrin.h>, and a C library function declared here
+// ActorHandle, ObjectRefHandle, ActorRefPtr, ObjectRefPtr, g_nullHandle219e55c, a_text: GUESS(low); as in the merged skyrim/ai/BSPointerHandleManagerInterface.h
 // MakePathingLocation, DOOR_LOCK_DISPOSITION, CheckforNewPackage, ResolveHandle75adf0, gDefaultSoundHandle, loopSound, loopSoundCounter: GUESS(low); as in merged units of this project
-// JobScope, IsSittingOrSleeping, GetHorseMarker, GetFastTravelSpeed6924f0, DetachReference2bfe20, BSsprintf, BuildFromAnglesZYX, pos: GUESS(low)
+// JobScope, IsSittingOrSleeping, GetHorseMarker, GetFastTravelSpeed6924f0, DetachReference2bfe20, BSsprintf, pos: GUESS(low)
 // positionPlayerSource, fastTravelEndSource, moveState, otherState, actorHandle, hours, kDoorLockDisposition0, kFlyNone, kFlyPerching: GUESS(low)
 // g_saveOnTravelSetting, g_fastTravelSpeedMultSetting, g_flyingMountTravelSpeedSetting, g_flyingMountArrivalHeightSetting, g_purgeUnusedOnTravelSetting: GUESS(low)
 // g_playerHandle3230774, g_pathing31df208, g_player3230778, g_processLists219e570, g_calendar21a05d0, g_saveLoadManager3223e60, g_tes32303b8, g_mountMarkerDistance20b7168, g_flyingMountDeparture3244c90, kNoPathLengthMessage192a540: GUESS(low)
+// TESObjectREFR::Get3D1, TESObjectREFR::GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SIT_SLEEP_STATE::kWaitingForSitAnim, SIT_SLEEP_STATE::kWantToStand, SIT_SLEEP_STATE::kWaitingForSleepAnim, SIT_SLEEP_STATE::kWantToWake: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in an unnamed enumeration of Actor here
+// FormType::ActorCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the constant kActorCharacter of TESForm here
+// PlayerCharacter::GetAdjustedAnimationDelta, ActorProcess::GetAnimationDelta, TESObjectREFR::AsActor, Actor::IsChangingSitState, Actor::IsChangingSleepState: GUESS(low)
 // Function<address>, Slot<number>, unk<offset>, a_*: GUESS(low); the numbers are addresses, slots and offsets
-// Resemblance (CC0-1.0; each found by the origin check after drafting, not opened while drafting, nothing adapted from it): Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount; Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator=; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator=; Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=; Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+; Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:103 resembles NiPoint3::operator+; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 resembles NiMatrix3::operator*; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 resembles NiMatrix3::operator*; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator=
+// Resemblance (CC0-1.0; each found by the origin check after drafting, not opened while drafting, nothing adapted from it): Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount; Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator=; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator=
 #pragma once
 
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include <cstddef>
+#include <intrin.h>
 
-extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: atomic change of a shared count
-extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: atomic change of a shared count
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiTransform_3508d0.h"
 extern "C" size_t strlen(const char* a_text);           // the C library function
 extern "C" int BSsprintf(char* a_buffer, size_t a_size, const char* a_format, ...);  // callee at 0x118990
-
-// intrinsic: the compiler's own form of the standard offsetof, for the layout checks below
-#define offsetof(type, member) __builtin_offsetof(type, member)
 
 // The counted base of objects that handles name. The low bits of the count are the references; the
 // handle lookup compares the bits above them with the handle's index.
@@ -220,6 +222,7 @@ public:
 };
 class Actor;
 class BGSLocation;
+class NiAVObject;
 class PlayerCharacter;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -244,23 +247,6 @@ public:
     unsigned long long unk10[4];   // 10
 };
 static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
-
-// The rotation of an object.
-class NiMatrix3
-{
-public:
-    void BuildFromAnglesZYX(float a_zTurn, float a_yTurn, float a_xTurn);  // callee at 0xede800
-
-    NiPoint3 operator*(const NiPoint3& a_point) const
-    {
-        return NiPoint3(entry[0][0] * a_point.x + entry[0][1] * a_point.y + entry[0][2] * a_point.z,
-            entry[1][0] * a_point.x + entry[1][1] * a_point.y + entry[1][2] * a_point.z,
-            entry[2][0] * a_point.x + entry[2][1] * a_point.y + entry[2][2] * a_point.z);
-    }
-
-    float entry[3][3];  // 00
-};
-static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 // What a path search remembers about the locks of the actor it works for. Only the counted base is declared.
 class BSPathingLockData
@@ -437,6 +423,9 @@ public:
     virtual void Slot39();  // 039
     virtual void Slot3A();  // 03A
 
+    // The form type of an actor in the world.
+    static constexpr unsigned char kActorCharacter = 62;
+
     void*          sourceFiles;      // 08
     unsigned int   formFlags;        // 10
     unsigned int   formID;           // 14
@@ -521,7 +510,7 @@ public:
     virtual void Slot6C();  // 06C
     virtual void Slot6D();  // 06D
     virtual void Slot6E();  // 06E
-    virtual void Slot6F();  // 06F
+    virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 06F
     virtual void Slot70();  // 070
     virtual void Slot71();  // 071
     virtual void Slot72();  // 072
@@ -571,6 +560,8 @@ public:
     virtual void Slot9E();  // 09E
     virtual void Slot9F();  // 09F
 
+    inline Actor*  AsActor();
+    float          GetScale() const;                                                             // callee at 0x2e6f30
     BGSLocation*   GetCurrentLocation() const;                                                   // callee at 0x2f3b70
     TESWorldSpace* GetWorldSpace() const;                                                        // callee at 0x2f3e00
     bool           IsAnOwner(const Actor* a_actor, bool a_checkFactions, bool a_checkBase) const;  // callee at 0x300cf0
@@ -602,6 +593,8 @@ public:
     void Function6ffbe0();                                  // callee at 0x6ffbe0
     bool CheckforNewPackage(Actor* a_actor, bool a_flag);  // callee at 0x6e8240
     void ComputeLastTimeProcessed();                        // callee at 0x6e8370
+    // How far the current animation moved the actor.
+    const NiPoint3& GetAnimationDelta() const;              // callee at 0x7023c0
 };
 
 // Moves an actor through the physics world.
@@ -710,6 +703,37 @@ public:
     // Puts the actor at a place, with a heading.
     void Function677370(const NiPoint3& a_position, float a_angleZ, float a_unk, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_unk2);  // callee at 0x677370
 
+    // The steps between standing and sitting or sleeping.
+    enum : unsigned int
+    {
+        kWaitingForSitAnim = 2,
+        kWantToStand = 4,
+        kWaitingForSleepAnim = 6,
+        kWantToWake = 8
+    };
+
+    // Whether the actor is sitting down or getting up from a seat.
+    bool IsChangingSitState() const
+    {
+        switch (sitSleepState) {
+        case kWaitingForSitAnim:
+        case kWantToStand:
+            return true;
+        default:
+            return false;
+        }
+    }
+    // Whether the actor is lying down or getting up from a bed.
+    bool IsChangingSleepState() const
+    {
+        switch (sitSleepState) {
+        case kWaitingForSleepAnim:
+        case kWantToWake:
+            return true;
+        default:
+            return false;
+        }
+    }
     bool IsSittingOrSleeping() const { return sitSleepState != 0; }
     bool IsFlying() const { return flyState != kFlyNone && flyState != kFlyPerching; }
 
@@ -727,6 +751,9 @@ public:
     ActorProcess* currentProcess;      // 0F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
+
+// The reference as an actor, or null when it is something else.
+inline Actor* TESObjectREFR::AsActor() { return formType == kActorCharacter ? static_cast<Actor*>(this) : nullptr; }
 
 // A sound that was started.
 class BSSoundHandle
@@ -756,6 +783,8 @@ class PlayerCharacter : public Actor
 public:
     // Takes the player to a marker on the map and lets the time of the journey pass.
     void ExecuteCellTransition(TESObjectREFR* a_marker, bool a_autoSave);  // compared: 0x744600
+
+    bool GetAdjustedAnimationDelta(NiPoint3& a_movement, TESObjectREFR* a_target, bool a_turnWithRoot, bool a_ignoreHeight);  // compared: 0x757ef0
 
     Actor* ResolveHandle75adf0();  // callee at 0x75adf0
     void   MoveToPositionInWorldSpace(NiPoint3 a_position, NiPoint3 a_angle, TESWorldSpace* a_worldSpace, bool a_unk);  // callee at 0x75f510

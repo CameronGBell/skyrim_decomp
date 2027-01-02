@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2aad690f07c4a669da352c46c4a966bb183f196d0c87f06909b643ae91b5a9d.json",
+  "versions": [
+    {
+      "sha256": "b2aad690f07c4a669da352c46c4a966bb183f196d0c87f06909b643ae91b5a9d",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?GetAdjustedAnimationDelta@PlayerCharacter@@QEAA_NAEAUNiPoint3@@PEAVTESObjectREFR@@_N2@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?GetAnimationDelta@ActorProcess@@QEBAAEBUNiPoint3@@XZ",
+        "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?TransformPoints_eded80@@YAXAEBUNiMatrix3@@AEBUNiPoint3@@IPEBU2@PEAU2@@Z"
+      ]
+    }
+  ]
+}

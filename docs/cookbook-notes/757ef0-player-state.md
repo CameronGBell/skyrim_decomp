@@ -1,13 +1,13 @@
-# 0x757ef0 PlayerCharacter::Function757ef0
+# 0x757ef0 PlayerCharacter::GetAdjustedAnimationDelta
 
-<!-- tags: wall/inlining -->
+<!-- tags: wall/flag-fold -->
 
-- Function: 0x757ef0 PlayerCharacter::Function757ef0
+- Function: 0x757ef0 PlayerCharacter::GetAdjustedAnimationDelta
 - Label: GUESS(low)
-- Outcome: unsolved
-- Cause: other
-- Best score: 336/445 (aligned_matching_bytes)
-- Attempts: 5
+- Outcome: fixed
+- Cause: constant-folding
+- Best score: 445/445
+- Attempts: 5 in this note's first session, 10 in the later session that matched
 
 ## What differed
 
@@ -19,4 +19,9 @@ Tried coordinate-wise copy, posture flags, a four-bit bitfield and helper predic
 
 ## Spelling that fixed it
 
-Unsolved. The compiler folds the four even-valued cases into a compact range and parity check.
+Two inline member functions, one for the sitting pair of states and one for the sleeping pair, each
+with its own `switch` that returns true for its two cases and false by default. The caller joins
+them with `||`. The compiler then keeps the four tests apart.
+
+Measured on the finished body: one `switch` with all four cases gives 425 matching bytes, and the
+same two functions written with `==` and `||` give 372.

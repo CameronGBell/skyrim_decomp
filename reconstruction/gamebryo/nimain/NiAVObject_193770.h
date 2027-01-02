@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources named below but not opened; CrashLogger PDB names; names of the 2013 symbol map in included headers).
+// Source exposure: mixed (community headers; one name of the Address Library; sibling sources named below but not opened; CrashLogger PDB names; names of the 2013 symbol map in included headers).
 // Code origin: declarations, with short members that follow the community class; one declaration for the units that share these classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)
@@ -13,8 +13,9 @@
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it Update
 // NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_eeae90.h
+// NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged gamebryo/nimain/NiAVObject.h
 // NiExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
-// a_out: GUESS(low)
+// a_out, a_root: GUESS(low); so is a_flag as a parameter of GetBoneFromName
 // NiAVObject::UpdateCollisionObject, a_update: GUESS(low); the name the merged units give this callee
 // flags02Bit0to1, flags02Bit2, flags02Bit3, flags02Bit5, flags02Bit4, flags02High: GUESS(low); the flags02 byte of the CrashLogger type, split into its bits
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only, the units bring the definition
@@ -236,6 +237,7 @@ public:
         kHidden = 1 << 0
     };
 
+    static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // callee at 0xfddac0
     void UpdateCollisionObject(bool a_update);  // callee at 0x106b550
     void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
     static bool SetMotionType(NiAVObject* top, MotionType motionType, bool includeChildren, bool force, bool activate);  // callee at 0x104cb90
