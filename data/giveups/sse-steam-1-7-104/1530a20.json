@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1530a20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "signed 32-bit indexed float accumulation loop over 12 elements",
+        "unsigned index, pointer-increment, 64-bit index, and not-equal loop bounds"
+      ],
+      "still_differs": "exact size, vectorization check, vector loop, unrolled scalar fallback, and scalar tail match, with only a two-register swap in the unrolled scalar fallback loop",
+      "suspected_cause": "register allocation tie in the auto-vectorized scalar fallback path",
+      "best_similarity": 65.4,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

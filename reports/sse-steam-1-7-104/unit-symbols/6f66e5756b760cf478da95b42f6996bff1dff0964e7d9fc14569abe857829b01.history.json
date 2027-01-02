@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f66e5756b760cf478da95b42f6996bff1dff0964e7d9fc14569abe857829b01.json",
+  "versions": [
+    {
+      "sha256": "6f66e5756b760cf478da95b42f6996bff1dff0964e7d9fc14569abe857829b01",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1IngredientItem@@UEAA@XZ",
+        "??_7IngredientItem@@6BTESBoundObject@@@",
+        "??_7IngredientItem@@6BTESFullName@@@",
+        "??_7IngredientItem@@6BBGSKeywordForm@@@",
+        "??_7IngredientItem@@6BTESModelTextureSwap@@@",
+        "??_7IngredientItem@@6BTESTexture@@@",
+        "??_7IngredientItem@@6BTESWeightForm@@@",
+        "??_7IngredientItem@@6BBGSEquipType@@@",
+        "??_7IngredientItem@@6BBGSDestructibleObjectForm@@@",
+        "??_7IngredientItem@@6BBGSPickupPutdownSounds@@@",
+        "??_7IngredientItem@@6BTESValueForm@@@",
+        "?sub_1401019B0@MagicItem@@QEAAXXZ",
+        "?ClearData@TESForm@@QEAAXXZ",
+        "??1TESValueForm@@UEAA@XZ",
+        "??1BGSPickupPutdownSounds@@UEAA@XZ",
+        "??1BGSDestructibleObjectForm@@UEAA@XZ",
+        "??_7BaseFormComponent@@6B@",
+        "??1TESWeightForm@@UEAA@XZ",
+        "??1TESTexture@@UEAA@XZ",
+        "??1TESModelTextureSwap@@UEAA@XZ",
+        "??1MagicItem@@UEAA@XZ"
+      ]
+    }
+  ]
+}
