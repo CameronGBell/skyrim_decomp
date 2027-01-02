@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1405,
-      "matched_bytes": 259551
+      "verified_matches": 1407,
+      "matched_bytes": 261223
     },
     "cbwpoet7": {
       "handle": "cbwpoet7",
@@ -531,6 +531,15 @@
       "label": null,
       "verified_matches": 13,
       "matched_bytes": 4300
+    },
+    "tiber-octum": {
+      "handle": "tiber-octum",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 220
     },
     "tobincavanaugh": {
       "handle": "tobincavanaugh",
