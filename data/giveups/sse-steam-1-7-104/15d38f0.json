@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15d38f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inlined quad setup with temporary color and smart-pointer getter",
+        "named local color variable before getter call",
+        "helper taking color by const reference and picture pointer"
+      ],
+      "still_differs": "every instruction matches in shape and unwind layout except the smart-pointer guard occupies the next home slot instead of reusing the earlier color temporary slot",
+      "suspected_cause": "different local lifetime or parameter home-slot coloring in the original translation unit prevents slot reuse",
+      "best_similarity": 96.8,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

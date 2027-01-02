@@ -9,14 +9,13 @@
 // Closes each file in the data handler's file list, running additional cleanup when forced.
 void TESDataHandler::CloseAllTES(bool a_force)
 {
-    for (BSSimpleList<TESFile*>::Node* node = files.GetHead(); node; node = node->next) {
-        TESFile* file = node->item;
-        if (!file) {
-            break;
-        }
-        file->CloseTES(a_force);
+    auto* entry = files.GetHead();
+    while (entry != nullptr && entry->item != nullptr) {
+        TESFile* const plugin = entry->item;
+        plugin->CloseTES(a_force);
         if (a_force) {
-            file->Function1ce980();
+            plugin->Function1ce980();
         }
+        entry = entry->next;
     }
 }

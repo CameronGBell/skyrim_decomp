@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f55f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "aspect-ratio center-crop computation matching the sibling CropToFill layout with null guard and corner updates",
+        "reordering local declarations, store order, area factor order, and packing bounds into a rect struct"
+      ],
+      "still_differs": "exact size, instruction count, branches, and store order match, leaving a three-way floating-point register cycle among the crop locals",
+      "suspected_cause": "floating-point register allocation order under fast-math across the four crop bounds",
+      "best_similarity": 59.7,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

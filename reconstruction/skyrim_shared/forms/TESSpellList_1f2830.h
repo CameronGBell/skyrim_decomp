@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; the merged unit skyrim_shared/forms/TESSpellList_1f0a90.h, which cites fo4-private; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESSpellList: EXE_RTTI
 // TESSpellList::~TESSpellList, TESSpellList::InitializeDataComponent, TESSpellList::ClearDataComponent, TESSpellList::CopyComponent, SpellData, actorEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESSpellList::FreeSpellList: SIBLING(fo4-private@1b765c70, author-permission); taken from the merged TESSpellList_1f0a90.h
+// TESSpellList::ReleaseSpellData: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,13 +21,13 @@ public:
     struct SpellData;
 
     TESSpellList();
-    ~TESSpellList() override { FreeSpellList(); }  // 00
+    ~TESSpellList() override { TESSpellList::ReleaseSpellData(); }  // 00
 
     void InitializeDataComponent() override;               // 01
     void ClearDataComponent() override;                    // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    void FreeSpellList();  // callee at 0x1f1440, declared only
+    void ReleaseSpellData();  // callee at 0x1f1440, declared only
 
     SpellData* actorEffects;  // 08
 };

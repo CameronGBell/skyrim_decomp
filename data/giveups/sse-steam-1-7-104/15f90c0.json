@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f90c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "allocating and constructing the dialog message, calling the setup helper, and appending to the manager vector"
+      ],
+      "still_differs": "the setup helper call omits setting its first argument on both paths and the trailing vector append shares a single epilogue",
+      "suspected_cause": "cross-module link-time dead-parameter elimination in the Bethesda.net UI module, which no non-LTCG recipe enables",
+      "best_similarity": 79.7,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

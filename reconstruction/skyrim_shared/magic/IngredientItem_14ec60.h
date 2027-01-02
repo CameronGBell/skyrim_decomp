@@ -4,7 +4,7 @@
 // TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, TESTexture, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESValueForm, IngredientItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // IngredientItem::unk130, TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
 // TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem::sub_1401019B0: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicItem::ReleaseMagicEffects: GUESS(low); CrashLogger names this callee sub_1401019B0
 #pragma once
 
 #include <cstddef>
@@ -55,7 +55,7 @@ class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordFo
 {
 public:
     virtual ~MagicItem();  // callee at 0x1500c0
-    void sub_1401019B0();  // callee at 0x151700
+    void ReleaseMagicEffects();  // callee at 0x151700
 
     std::uint8_t unk58[0x38];  // 58
 };
