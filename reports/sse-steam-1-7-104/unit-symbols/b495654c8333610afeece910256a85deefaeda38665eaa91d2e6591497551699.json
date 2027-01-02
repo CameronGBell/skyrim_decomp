@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CloseAllTES@TESDataHandler@@QEAAX_N@Z": {
+      "rva": 1838096,
+      "size": 90
+    },
+    "?CloseTES@TESFile@@QEAA_N_N@Z": {
+      "rva": 1879104,
+      "size": null
+    },
+    "?Function1ce980@TESFile@@QEAAXXZ": {
+      "rva": 1894784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CloseAllTES@TESDataHandler@@QEAAX_N@Z",
+        "rva": "0x1c0c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloseTES@TESFile@@QEAA_N_N@Z",
+        "rva": "0x1cac40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1ce980@TESFile@@QEAAXXZ",
+        "rva": "0x1ce980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

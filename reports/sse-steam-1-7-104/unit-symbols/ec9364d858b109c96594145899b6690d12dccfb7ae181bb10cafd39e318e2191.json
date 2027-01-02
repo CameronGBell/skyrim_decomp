@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__real@3e2aa8eb": {
+      "rva": 27809456,
+      "size": null
+    },
+    "__real@3eaaa64c": {
+      "rva": 27809460,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?TestGridCell@hkAvoidBox@@QEAA_NPEBUhkpCdBody@@III@Z": {
+      "rva": 17361072,
+      "size": 456
+    },
+    "?g_avoidBoxCellOrder@@3QAY122$$CBEA": {
+      "rva": 34415456,
+      "size": null
+    },
+    "?g_avoidBoxRowOffsets@@3QBMB": {
+      "rva": 34415528,
+      "size": null
+    },
+    "?LockForRead@bhkWorld@@QEAAXXZ": {
+      "rva": 17104032,
+      "size": null
+    },
+    "?UnlockForRead@bhkWorld@@QEAAXXZ": {
+      "rva": 17104064,
+      "size": null
+    },
+    "??_7hkpFirstCdBodyPairCollector@@6B@": {
+      "rva": 26387704,
+      "size": null
+    },
+    "??1hkpFirstCdBodyPairCollector@@UEAA@XZ": {
+      "rva": 7768320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3e2aa8eb",
+        "rva": "0x1a856b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3eaaa64c",
+        "rva": "0x1a856b4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestGridCell@hkAvoidBox@@QEAA_NPEBUhkpCdBody@@III@Z",
+        "rva": "0x108e8b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_avoidBoxCellOrder@@3QAY122$$CBEA",
+        "rva": "0x20d2360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_avoidBoxRowOffsets@@3QBMB",
+        "rva": "0x20d23a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fcc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpFirstCdBodyPairCollector@@6B@",
+        "rva": "0x192a4f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpFirstCdBodyPairCollector@@UEAA@XZ",
+        "rva": "0x768900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

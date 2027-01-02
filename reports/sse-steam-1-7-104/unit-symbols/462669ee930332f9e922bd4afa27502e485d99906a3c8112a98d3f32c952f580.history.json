@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/462669ee930332f9e922bd4afa27502e485d99906a3c8112a98d3f32c952f580.json",
+  "versions": [
+    {
+      "sha256": "462669ee930332f9e922bd4afa27502e485d99906a3c8112a98d3f32c952f580",
+      "base": null,
+      "added": [
+        "?HasEffectKeyword@TESObjectREFR@@QEAA_NPEAVBGSKeyword@@@Z",
+        "?HasMagicEffectWithKeyword@MagicTarget@@QEAA_NPEBVBGSKeyword@@PEAPEAVMagicItem@@@Z"
+      ]
+    }
+  ]
+}

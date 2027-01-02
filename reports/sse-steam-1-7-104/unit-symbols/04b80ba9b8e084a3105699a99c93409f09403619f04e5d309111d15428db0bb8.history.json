@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04b80ba9b8e084a3105699a99c93409f09403619f04e5d309111d15428db0bb8.json",
+  "versions": [
+    {
+      "sha256": "04b80ba9b8e084a3105699a99c93409f09403619f04e5d309111d15428db0bb8",
+      "base": null,
+      "added": [
+        "?RemapInterruptData@BGSPackageDataList@@QEAAXIIUInterruptHandle@@@Z"
+      ]
+    }
+  ]
+}
