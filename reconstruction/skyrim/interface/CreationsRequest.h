@@ -111,10 +111,10 @@ public:
     // Takes the request with the number 6 back to unfinished and asks for it again, passing zero.
     static void AskAgain6();  // compared: 0x15ceab0
 
-    // Asks for the part that is still missing.
-    void AskForMore()
+    // Asks for the part that is still missing. a_count is used while the request has no limit.
+    void AskForMore(std::uint32_t a_count = kDefaultCount)
     {
-        std::uint32_t count = kDefaultCount;
+        std::uint32_t count = a_count;
         if (!isComplete) {
             if (limit) {
                 const std::size_t present = contents.size();

@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "HostValue.h"
+#include "UIAnimation.h"
 #include "UI_Text.h"
 #include "UI_page.h"
 
@@ -65,8 +66,9 @@ public:
     bool                       unk70;     // 70
     bool                       unk71;     // 71
     CreationsRequest*          request;   // 78
-    std::vector<CreationInfo*> contents;  // 80
-    std::uint64_t              unk98[2];  // 98
+    UIAnimation                scroll;    // 80
+    float                      unk9C;     // 9C
+    std::uint64_t              unkA0;     // A0
     UI_Text*                   query;     // A8
     std::uint64_t              unkB0[3];  // B0
     int                        mode;      // C8

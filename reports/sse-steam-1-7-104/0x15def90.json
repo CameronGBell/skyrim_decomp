@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e77402dc6dc7dbd5b48de4ac5c986fb5357ba8dd3885ef5d38ab39b7c5092442",
+        "object_sha256": "7260c0e33b329692ff9c6c0d406c71b54d028993c71f8c611a34d6ff388e0aac",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -39,33 +39,38 @@
           "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.cpp",
           "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.h",
           "reconstruction/skyrim/interface/SizerItem.h",
+          "reconstruction/skyrim/interface/StorageMeter.h",
           "reconstruction/skyrim/interface/UIAnimation.h",
+          "reconstruction/skyrim/interface/UIPicture.h",
           "reconstruction/skyrim/interface/UIPictureRef.h",
           "reconstruction/skyrim/interface/UI_Button3.h",
+          "reconstruction/skyrim/interface/UI_DialogYesNo.h",
           "reconstruction/skyrim/interface/UI_Text.h",
           "reconstruction/skyrim/interface/UI_bar.h",
           "reconstruction/skyrim/interface/UI_bottomBar.h",
           "reconstruction/skyrim/interface/UI_element.h",
+          "reconstruction/skyrim/interface/UI_element2.h",
           "reconstruction/skyrim/interface/UI_image.h",
           "reconstruction/skyrim/interface/UI_page.h",
-          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/unmapped/support/FreeFunction_15d3110.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "d56a514bddbd850c00c2688dd765b74c12a61e70",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +83,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53274923358,
     "rva": "0x15def90",
     "schema": 2,
-    "source_sha256": "d45ba3aa9bfededc45d059fe252ad11f9ac3685357b3b1d37649db1e8cce415d",
+    "source_sha256": "fba5be0903ab686a16fa0bc890329216e74557d33644fba424693abde43b1843",
     "status": "pass",
     "symbols": [
       "?HitTest@OfflineLoadOrder@@UEAA_NAEBUUIPoint@@PEAUUIHit@@@Z"
@@ -110,14 +115,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3461ac8ee0bbb2103a996748135c78b8371afbd2804d3a2e8da9c73af7d5b6e1",
           "code_sections": 1,
-          "object_sha256": "e77402dc6dc7dbd5b48de4ac5c986fb5357ba8dd3885ef5d38ab39b7c5092442"
+          "object_sha256": "7260c0e33b329692ff9c6c0d406c71b54d028993c71f8c611a34d6ff388e0aac"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.cpp",
-          "source_revision": "d45ba3aa9bfededc45d059fe252ad11f9ac3685357b3b1d37649db1e8cce415d"
+          "source_revision": "fba5be0903ab686a16fa0bc890329216e74557d33644fba424693abde43b1843"
         },
         "symbol_map_sha256": "9a4b13ed1d1561d963c7bf67bc41b07605f12b2a6b0e72d5f7105dcb7f0233e8",
         "target": {
@@ -193,7 +198,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.cpp",
-    "digest": "d45ba3aa9bfededc45d059fe252ad11f9ac3685357b3b1d37649db1e8cce415d",
+    "digest": "fba5be0903ab686a16fa0bc890329216e74557d33644fba424693abde43b1843",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -206,16 +211,21 @@
       "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.cpp",
       "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.h",
       "reconstruction/skyrim/interface/SizerItem.h",
+      "reconstruction/skyrim/interface/StorageMeter.h",
       "reconstruction/skyrim/interface/UIAnimation.h",
+      "reconstruction/skyrim/interface/UIPicture.h",
       "reconstruction/skyrim/interface/UIPictureRef.h",
       "reconstruction/skyrim/interface/UI_Button3.h",
+      "reconstruction/skyrim/interface/UI_DialogYesNo.h",
       "reconstruction/skyrim/interface/UI_Text.h",
       "reconstruction/skyrim/interface/UI_bar.h",
       "reconstruction/skyrim/interface/UI_bottomBar.h",
       "reconstruction/skyrim/interface/UI_element.h",
+      "reconstruction/skyrim/interface/UI_element2.h",
       "reconstruction/skyrim/interface/UI_image.h",
       "reconstruction/skyrim/interface/UI_page.h",
-      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/unmapped/support/FreeFunction_15d3110.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -1,0 +1,214 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "2b16c3a2fc8962d65d1442bd7540fb7dd283be18fb455ceb671a48b827f5c52c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/interface/HostValue.h",
+          "reconstruction/skyrim/interface/UIPicture.h",
+          "reconstruction/skyrim/interface/UI_Button3.h",
+          "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
+          "reconstruction/skyrim/interface/UI_Button3_15f1da0.h",
+          "reconstruction/skyrim/interface/UI_Text.h",
+          "reconstruction/skyrim/interface/UI_element.h",
+          "reconstruction/skyrim/interface/UI_image.h",
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/unmapped/support/FreeFunction_15d3110.h",
+          "reconstruction/unmapped/support/FreeFunction_1609bc0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "d56a514bddbd850c00c2688dd765b74c12a61e70",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "93d7c360317e50417cd95cb954a5d7141a6111c275c1d38a92cfc8f11eb8a2e6",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d5a8482e3743869da83de7d5871149e740a87439c67fab41c0dbf402f2fde0e6",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53274923358,
+    "rva": "0x15f1da0",
+    "schema": 2,
+    "source_sha256": "289d4946b04e8dace34518e39d9d2c8943a2b45185636da81a2f58f05fb3d86a",
+    "status": "pass",
+    "symbols": [
+      "?Press@UI_Button3@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "93d7c360317e50417cd95cb954a5d7141a6111c275c1d38a92cfc8f11eb8a2e6",
+      "normalized_sha256": "d5a8482e3743869da83de7d5871149e740a87439c67fab41c0dbf402f2fde0e6",
+      "rva": 23010720,
+      "size": 197
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and gpt-6.3-astra",
+  "function_id": "sse-steam-1-7-104-0x15f1da0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "8eef1f82b09226aae45d1496f73b1d3a2e804ff065613e52bc0c374d4c8eaa96",
+          "code_sections": 1,
+          "object_sha256": "2b16c3a2fc8962d65d1442bd7540fb7dd283be18fb455ceb671a48b827f5c52c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 177,
+          "code_bytes_total": 197,
+          "eh": {
+            "bytes": 104,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 15,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 44,
+          "unwind_chained_entries": 5,
+          "unwind_entries": 6
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 23010720,
+          "size": 197,
+          "symbol": "?Press@UI_Button3@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
+          "source_revision": "289d4946b04e8dace34518e39d9d2c8943a2b45185636da81a2f58f05fb3d86a"
+        },
+        "symbol_map_sha256": "3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x15f1da0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
+    "digest": "289d4946b04e8dace34518e39d9d2c8943a2b45185636da81a2f58f05fb3d86a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/interface/HostValue.h",
+      "reconstruction/skyrim/interface/UIPicture.h",
+      "reconstruction/skyrim/interface/UI_Button3.h",
+      "reconstruction/skyrim/interface/UI_Button3_15f1da0.cpp",
+      "reconstruction/skyrim/interface/UI_Button3_15f1da0.h",
+      "reconstruction/skyrim/interface/UI_Text.h",
+      "reconstruction/skyrim/interface/UI_element.h",
+      "reconstruction/skyrim/interface/UI_image.h",
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/unmapped/support/FreeFunction_15d3110.h",
+      "reconstruction/unmapped/support/FreeFunction_1609bc0.h"
+    ]
+  },
+  "submitter": "smilingpumkin",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978.json",
+    "sha256": "3eeef087f17d9bb26445aa805937b5beec6561aa43c5b63586139899f3bee978"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

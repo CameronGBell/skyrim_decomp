@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1615e40",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the joined text as one expression, in steps and with append"
+      ],
+      "still_differs": "two temporary strings are destroyed through other code and the flag for them is stored at another place",
+      "suspected_cause": "which of the string joins is a function of its own",
+      "best_similarity": 81.63,
+      "similarity_basis": "instruction similarity of a local check, not an official compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

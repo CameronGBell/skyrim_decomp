@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c0520",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the text walked by index and by iterator",
+        "find and replace calls of the library's string"
+      ],
+      "still_differs": "the original calls the library's character search out of line and keeps the string's size and capacity in registers",
+      "suspected_cause": "the library's own find and replace, inlined once more than here",
+      "best_similarity": 58.35,
+      "similarity_basis": "instruction similarity of a local check, not an official compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

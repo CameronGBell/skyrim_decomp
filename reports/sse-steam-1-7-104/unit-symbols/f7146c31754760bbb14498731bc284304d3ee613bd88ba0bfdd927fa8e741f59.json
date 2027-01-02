@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Press@SearchResultsPage@@UEAAXPEAUUIHit@@@Z": {
+      "rva": 23150256,
+      "size": 210
+    },
+    "?Selected@InfiniteList@@QEAAPEAVCreationInfo@@XZ": {
+      "rva": 23144848,
+      "size": null
+    },
+    "?ShowPage@UI_Manager@@QEAAXHPEAX_N@Z": {
+      "rva": 22996000,
+      "size": null
+    },
+    "?kAcceptSound@@3QBDB": {
+      "rva": 28675984,
+      "size": null
+    },
+    "?SendHostEvent@@YAXIUHostValue@@@Z": {
+      "rva": 22813888,
+      "size": null
+    },
+    "?SelectNextColumn@SearchResultsPage@@QEAAXXZ": {
+      "rva": 23149472,
+      "size": null
+    },
+    "?Press@UI_Button3@@QEAAXXZ": {
+      "rva": 23010720,
+      "size": null
+    },
+    "?MoveTo@InfiniteList@@QEAAXAEAUUIAnimation@@H@Z": {
+      "rva": 23146752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Press@SearchResultsPage@@UEAAXPEAUUIHit@@@Z",
+        "rva": "0x1613eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Selected@InfiniteList@@QEAAPEAVCreationInfo@@XZ",
+        "rva": "0x1612990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowPage@UI_Manager@@QEAAXHPEAX_N@Z",
+        "rva": "0x15ee420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAcceptSound@@3QBDB",
+        "rva": "0x1b58f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendHostEvent@@YAXIUHostValue@@@Z",
+        "rva": "0x15c1cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SelectNextColumn@SearchResultsPage@@QEAAXXZ",
+        "rva": "0x1613ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Press@UI_Button3@@QEAAXXZ",
+        "rva": "0x15f1da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveTo@InfiniteList@@QEAAXAEAUUIAnimation@@H@Z",
+        "rva": "0x1613100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

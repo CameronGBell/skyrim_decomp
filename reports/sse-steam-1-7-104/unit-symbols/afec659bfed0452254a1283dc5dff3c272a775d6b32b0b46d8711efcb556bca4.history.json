@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afec659bfed0452254a1283dc5dff3c272a775d6b32b0b46d8711efcb556bca4.json",
+  "versions": [
+    {
+      "sha256": "afec659bfed0452254a1283dc5dff3c272a775d6b32b0b46d8711efcb556bca4",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3e800000",
+        "__real@3e19999a",
+        "?Hover@UI_detailsPage@@UEAAXPEAUUIHit@@@Z",
+        "?SetFocus@ImageScroller@@QEAAX_N@Z",
+        "?SetSelected@UI_Button3@@QEAAX_N@Z",
+        "?MoveTo@ImageScroller@@QEAAXH@Z",
+        "?kFocusSound@@3QBDB",
+        "?SendHostEvent@@YAXIUHostValue@@@Z",
+        "?SetColor@UI_Text@@QEAAXI@Z",
+        "?SetIconColor@UI_Button3@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

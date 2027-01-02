@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81edbf26a30acb987cd0d99ec324426e62256067c691a41547a362e02960f63a.json",
+  "versions": [
+    {
+      "sha256": "81edbf26a30acb987cd0d99ec324426e62256067c691a41547a362e02960f63a",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__xmm@44bf4000451d8000441d800044a50000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?AskDelete@OfflineLoadOrder@@QEAAXXZ",
+        "?AskDelete@LoadOrder@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0UI_DialogYesNo@@QEAA@XZ",
+        "?g_surePromptDelete@@3QBDB",
+        "?Localize@@YAPEBDPEBD@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?g_questionMark@@3QBDB",
+        "??_7?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8Obj1606cb0@@EAAXXZAEAPEAV3@@std@@X$$V@std@@6B@",
+        "?Function1606cb0@Obj1606cb0@@QEAAXXZ",
+        "??_7?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8OfflineLoadOrder@@EAAXXZPEAV3@@std@@X$$V@std@@6B@",
+        "?DeleteSelected@OfflineLoadOrder@@QEAAXXZ",
+        "?Show@UI_DialogYesNo@@QEAAXAEBUUIRect@@PEBDV?$function@$$A6AXXZ@std@@2@Z",
+        "?g_creationsManager@@3PEAVUI_Manager@@EA",
+        "??$_Emplace_reallocate@AEBQEAVUI_element@@@?$vector@PEAVUI_element@@V?$allocator@PEAVUI_element@@@std@@@std@@QEAAPEAPEAVUI_element@@QEAPEAV2@AEBQEAV2@@Z",
+        "?kAcceptSound@@3QBDB",
+        "?SendHostEvent@@YAXIUHostValue@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ",
+        "??_7?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8LoadOrder@@EAAXXZPEAV3@@std@@X$$V@std@@6B@",
+        "?DeleteSelected@LoadOrder@@QEAAXXZ"
+      ]
+    }
+  ]
+}

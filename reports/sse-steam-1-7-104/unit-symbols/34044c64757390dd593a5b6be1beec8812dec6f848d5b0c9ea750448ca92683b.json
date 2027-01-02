@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@45070000": {
+      "rva": 28688464,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Rebuild@LoadOrder@@QEAAXXZ": {
+      "rva": 23038480,
+      "size": 635
+    },
+    "?g_unk20db8b8@@3MA": {
+      "rva": 34453688,
+      "size": null
+    },
+    "?CollectShownContents@@YAXAEAV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@@Z": {
+      "rva": 22942720,
+      "size": null
+    },
+    "??0?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 1188128,
+      "size": null
+    },
+    "?Fill@LoadOrderBox@@QEAAXV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@PEAI@Z": {
+      "rva": 23082080,
+      "size": null
+    },
+    "??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@AEBV01@@Z": {
+      "rva": 1154016,
+      "size": null
+    },
+    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z": {
+      "rva": 1102256,
+      "size": null
+    },
+    "?Show@SidePanel_15f6f10@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@_NE@Z": {
+      "rva": 22981152,
+      "size": null
+    },
+    "?g_noContentFound@@3QBDB": {
+      "rva": 28675536,
+      "size": null
+    },
+    "?Localize@@YAPEBDPEBD@Z": {
+      "rva": 22810512,
+      "size": null
+    },
+    "??1?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@XZ": {
+      "rva": 1167616,
+      "size": null
+    },
+    "??1ShownContents@@QEAA@XZ": {
+      "rva": 1166304,
+      "size": null
+    },
+    "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@XZ": {
+      "rva": 1100352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@45070000",
+        "rva": "0x1b5c050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Rebuild@LoadOrder@@QEAAXXZ",
+        "rva": "0x15f8a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20db8b8@@3MA",
+        "rva": "0x20db8b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectShownContents@@YAXAEAV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@@Z",
+        "rva": "0x15e1400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x122120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Fill@LoadOrderBox@@QEAAXV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@PEAI@Z",
+        "rva": "0x1603460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x119be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "rva": "0x10d1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Show@SidePanel_15f6f10@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@_NE@Z",
+        "rva": "0x15eaa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noContentFound@@3QBDB",
+        "rva": "0x1b58dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Localize@@YAPEBDPEBD@Z",
+        "rva": "0x15c0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@XZ",
+        "rva": "0x11d100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ShownContents@@QEAA@XZ",
+        "rva": "0x11cbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@XZ",
+        "rva": "0x10ca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

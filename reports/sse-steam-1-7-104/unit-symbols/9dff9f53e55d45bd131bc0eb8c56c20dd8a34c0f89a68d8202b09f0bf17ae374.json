@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@45070000": {
+      "rva": 28688464,
+      "size": null
+    },
+    "?Show@SearchResultsPage@@QEAAXPEAVCreationsRequest@@HH@Z": {
+      "rva": 23159184,
+      "size": 619
+    },
+    "?g_unk20db8b8@@3MA": {
+      "rva": 34453688,
+      "size": null
+    },
+    "?all@CreationsRequest@@2V?$BSTArray@PEAVCreationsRequest@@VBSTArrayHeapAllocator@@@@A": {
+      "rva": 57257392,
+      "size": null
+    },
+    "?AskForContent@@YAXHPEBDHI@Z": {
+      "rva": 22872016,
+      "size": null
+    },
+    "?Function15e4c80@@YAXHHAEAV?$vector@PEAVCreationInfo@@V?$allocator@PEAVCreationInfo@@@std@@@std@@@Z": {
+      "rva": 22957184,
+      "size": null
+    },
+    "?Function1615970@SearchResultsPage@@QEAAXPEBDAEBV?$vector@PEAVCreationInfo@@V?$allocator@PEAVCreationInfo@@@std@@@std@@@Z": {
+      "rva": 23157104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@45070000",
+        "rva": "0x1b5c050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Show@SearchResultsPage@@QEAAXPEAVCreationsRequest@@HH@Z",
+        "rva": "0x1616190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20db8b8@@3MA",
+        "rva": "0x20db8b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?all@CreationsRequest@@2V?$BSTArray@PEAVCreationsRequest@@VBSTArrayHeapAllocator@@@@A",
+        "rva": "0x369adb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AskForContent@@YAXHPEBDHI@Z",
+        "rva": "0x15cffd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15e4c80@@YAXHHAEAV?$vector@PEAVCreationInfo@@V?$allocator@PEAVCreationInfo@@@std@@@std@@@Z",
+        "rva": "0x15e4c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1615970@SearchResultsPage@@QEAAXPEBDAEBV?$vector@PEAVCreationInfo@@V?$allocator@PEAVCreationInfo@@@std@@@std@@@Z",
+        "rva": "0x1615970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

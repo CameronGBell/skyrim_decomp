@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e909fec339f9e2f958a906d7f554113bd78e365037d705c470822d31fd2e4a71.json",
+  "versions": [
+    {
+      "sha256": "e909fec339f9e2f958a906d7f554113bd78e365037d705c470822d31fd2e4a71",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__xmm@44bf4000451d8000441d800044a50000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?AskBuy@UI_detailsPage@@QEAAXXZ",
+        "?g_credits@@3_KA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0UI_Dialog@@QEAA@XZ",
+        "??_7UI_DialogYesNo@@6B@",
+        "?g_surePromptBuy@@3QBDB",
+        "?Localize@@YAPEBDPEBD@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??_C@_01CLKCMJKC@?5@",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??_7?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8UI_detailsPage@@EAAXXZPEAV3@@std@@X$$V@std@@6B@",
+        "?CancelQuestion@UI_detailsPage@@QEAAXXZ",
+        "?Buy@UI_detailsPage@@QEAAXXZ",
+        "?Show@UI_DialogYesNo@@QEAAXAEBUUIRect@@PEBDV?$function@$$A6AXXZ@std@@2@Z",
+        "?g_creationsManager@@3PEAVUI_Manager@@EA",
+        "??$_Emplace_reallocate@AEBQEAVUI_element@@@?$vector@PEAVUI_element@@V?$allocator@PEAVUI_element@@@std@@@std@@QEAAPEAPEAVUI_element@@QEAPEAV2@AEBQEAV2@@Z",
+        "?g_notEnoughCredits@@3QBDB",
+        "?g_shownDialog@@3PEAVUI_DialogMessage@@EA",
+        "?ShowMessage@@YAXAEBUUIRect@@PEBD@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

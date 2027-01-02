@@ -1,0 +1,227 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "66c6bab8962f15c515f1dc5f0f51c0abf0737f9314639cd5dcbac38c681a1f2e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/interface/FreeFunction_15c34c0.h",
+          "reconstruction/skyrim/interface/HostValue.h",
+          "reconstruction/skyrim/interface/PictureList.h",
+          "reconstruction/skyrim/interface/SaleTag_1622a50.cpp",
+          "reconstruction/skyrim/interface/SaleTag_1622a50.h",
+          "reconstruction/skyrim/interface/UIPicture.h",
+          "reconstruction/skyrim/interface/UI_Text.h",
+          "reconstruction/skyrim/interface/UI_element.h",
+          "reconstruction/skyrim/interface/UI_image.h",
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/unmapped/support/FreeFunction_15d3110.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "d56a514bddbd850c00c2688dd765b74c12a61e70",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "9bc1601d6278360cbc8fe8efd6f4de20e76e09f3bdfe208c8c6cfad4f3f56acb",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "6a53b301ca4db695af49cfa193d0c48cd1a97ad4a015c867163369b25bda609a",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53274923358,
+    "rva": "0x1622a50",
+    "schema": 2,
+    "source_sha256": "8cd94e0fe8346cf7a1a27d442036a093d64726d0a97591de71b22a5077dc3f02",
+    "status": "pass",
+    "symbols": [
+      "?SetUp@SaleTag@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "9bc1601d6278360cbc8fe8efd6f4de20e76e09f3bdfe208c8c6cfad4f3f56acb",
+      "normalized_sha256": "6a53b301ca4db695af49cfa193d0c48cd1a97ad4a015c867163369b25bda609a",
+      "rva": 23210576,
+      "size": 757
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/SaleTag_1622a50.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1622a50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "9d8ff29b34ba7729b3d40476747da40896a981edab0d7263dffdc74708ea503e",
+          "code_sections": 2,
+          "object_sha256": "66c6bab8962f15c515f1dc5f0f51c0abf0737f9314639cd5dcbac38c681a1f2e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 88,
+          "code_bytes_exact": 669,
+          "code_bytes_total": 757,
+          "eh": {
+            "bytes": 124,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 5,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              24360576,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 23
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 23210576,
+          "size": 757,
+          "symbol": "?SetUp@SaleTag@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/SaleTag_1622a50.cpp",
+          "source_revision": "8cd94e0fe8346cf7a1a27d442036a093d64726d0a97591de71b22a5077dc3f02"
+        },
+        "symbol_map_sha256": "4da348db174015597c1894aa2b0da2d2ae54c6c462b903e90ec1783c7a8c262e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1622a50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/SaleTag_1622a50.cpp",
+    "digest": "8cd94e0fe8346cf7a1a27d442036a093d64726d0a97591de71b22a5077dc3f02",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/interface/FreeFunction_15c34c0.h",
+      "reconstruction/skyrim/interface/HostValue.h",
+      "reconstruction/skyrim/interface/PictureList.h",
+      "reconstruction/skyrim/interface/SaleTag_1622a50.cpp",
+      "reconstruction/skyrim/interface/SaleTag_1622a50.h",
+      "reconstruction/skyrim/interface/UIPicture.h",
+      "reconstruction/skyrim/interface/UI_Text.h",
+      "reconstruction/skyrim/interface/UI_element.h",
+      "reconstruction/skyrim/interface/UI_image.h",
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/unmapped/support/FreeFunction_15d3110.h"
+    ]
+  },
+  "submitter": "maddsoap",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4da348db174015597c1894aa2b0da2d2ae54c6c462b903e90ec1783c7a8c262e.json",
+    "sha256": "4da348db174015597c1894aa2b0da2d2ae54c6c462b903e90ec1783c7a8c262e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34044c64757390dd593a5b6be1beec8812dec6f848d5b0c9ea750448ca92683b.json",
+  "versions": [
+    {
+      "sha256": "34044c64757390dd593a5b6be1beec8812dec6f848d5b0c9ea750448ca92683b",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@45070000",
+        "__CxxFrameHandler3",
+        "?Rebuild@LoadOrder@@QEAAXXZ",
+        "?g_unk20db8b8@@3MA",
+        "?CollectShownContents@@YAXAEAV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@@Z",
+        "??0?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@AEBV01@@Z",
+        "?Fill@LoadOrderBox@@QEAAXV?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@PEAI@Z",
+        "??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@AEBV01@@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?Show@SidePanel_15f6f10@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@_NE@Z",
+        "?g_noContentFound@@3QBDB",
+        "?Localize@@YAPEBDPEBD@Z",
+        "??1?$vector@VCreationInfo@@V?$allocator@VCreationInfo@@@std@@@std@@QEAA@XZ",
+        "??1ShownContents@@QEAA@XZ",
+        "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

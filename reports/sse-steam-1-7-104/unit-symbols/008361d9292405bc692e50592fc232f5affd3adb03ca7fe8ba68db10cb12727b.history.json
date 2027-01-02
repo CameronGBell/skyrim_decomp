@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/008361d9292405bc692e50592fc232f5affd3adb03ca7fe8ba68db10cb12727b.json",
+  "versions": [
+    {
+      "sha256": "008361d9292405bc692e50592fc232f5affd3adb03ca7fe8ba68db10cb12727b",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f8000000000000000000000",
+        "__CxxFrameHandler3",
+        "?Draw@PictureList@@SAXAEBUUIRect@@PEAUUIPicture@@@Z",
+        "?g_drawState369acb0@@3W4DrawState15d3110@@A",
+        "?PrepareRenderer15d3460@@YAXXZ",
+        "?g_renderer369ae18@@3PEAVRenderer15d3110@@EA",
+        "?g_identity20cce50@@3UMatrix15d3110@@B",
+        "??1UITextureRef@@QEAA@XZ"
+      ]
+    }
+  ]
+}

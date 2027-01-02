@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UI_Text: EXE_RTTI
-// UIColor, red, green, blue, alpha, UIShapeRef, a_shape, shape, Reset, Draw, MoveCentre, SetBounds, BuildShape, SetFontSize, fontSize, SetStyle, a_style, style, SetUnkA4, a_value, unkA4, SetText, a_text, ResetFont, SetAlpha, a_alpha, AppendText, label, altLabel, color, unkA0, unkAC, font, unkB8, unkD0, useAltLabel, FormatSize, a_kilobytes, a_megabytes, a_gigabytes, a_terabytes, a_bytes, kilobytes, megabytes, gigabytes, terabytes, LocalizeText, a_shown: GUESS(low)
+// UIColor, red, green, blue, alpha, UIShapeRef, a_shape, shape, Reset, Draw, MoveCentre, SetBounds, BuildShape, SetFontSize, fontSize, SetStyle, a_style, style, SetUnkA4, a_value, unkA4, SetText, a_text, SetColor, a_color, ResetFont, SetAlpha, a_alpha, AppendText, label, altLabel, color, unkA0, unkAC, font, unkB8, unkD0, useAltLabel, FormatSize, a_kilobytes, a_megabytes, a_gigabytes, a_terabytes, a_bytes, kilobytes, megabytes, gigabytes, terabytes, LocalizeText, a_shown: GUESS(low)
 // Adapted bodies: UIShapeRef::operator=, treated as adapted: shaped like GPtr::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110, MIT)
 #pragma once
 
@@ -76,6 +76,7 @@ public:
     }
 
     void SetText(const std::string& a_text);  // callee at 0x15f5400
+    void SetColor(std::uint32_t a_color);     // callee at 0x15f51f0
     void ResetFont();  // callee at 0x15f5330
     void SetFontSize(int a_size);
     void SetAlpha(float a_alpha);

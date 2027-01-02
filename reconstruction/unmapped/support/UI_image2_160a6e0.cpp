@@ -10,21 +10,21 @@
 UI_image2::UI_image2()
 {
     kind = kImageKind;
-    texture = nullptr;
-    drawn = true;
-    unk59 = false;
+    picture = nullptr;
+    evenEdges = true;
+    sliced = false;
     unk5C.Set(0.0f, 0.0f, 1.0f, 1.0f);
-    corners[1].y = 0.1f;
-    corners[1].x = 100.0f;
-    corners[0].y = 0.1f;
-    corners[0].x = 100.0f;
-    corners[3].y = 0.1f;
-    corners[3].x = 100.0f;
-    corners[2].y = 0.1f;
-    corners[2].x = 100.0f;
+    edges[1].y = 0.1f;
+    edges[1].x = 100.0f;
+    edges[0].y = 0.1f;
+    edges[0].x = 100.0f;
+    edges[3].y = 0.1f;
+    edges[3].x = 100.0f;
+    edges[2].y = 0.1f;
+    edges[2].x = 100.0f;
+    colour.alpha = 1.0f;
     colour.red = 1.0f;
     colour.green = 1.0f;
     colour.blue = 1.0f;
-    colour.alpha = 1.0f;
     textureBounds.Set(0.0f, 0.0f, 1.0f, 1.0f);
 }

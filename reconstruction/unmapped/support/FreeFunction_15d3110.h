@@ -1,17 +1,27 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function15d3110, Renderer15d3110, BitmapQuad15d3110, Rect15d3110, Color15d3110, Texture15d3110, Matrix15d3110, Picture15d3110, PrepareRenderer15d3460, DrawBitmaps, DrawState15d3110, kDrawState_Pictures, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, g_drawState369acb0, g_renderer369ae18, g_identity20cce50, left, top, right, bottom, blue, green, red, alpha, value, coords, textureCoords, color, texture, unk00, a_bounds, a_picture, a_quads, a_quadCount, a_first, a_count, a_texture, a_matrix, a_cache, a_left, a_top, a_right, a_bottom, a_red, a_green, a_blue, a_alpha, a_other: GUESS(low) STANDIN
+// Function15d3110, Renderer15d3110, BitmapQuad15d3110, Rect15d3110, Color15d3110, Texture15d3110, Matrix15d3110, Picture15d3110, PrepareRenderer15d3460, DrawBitmaps, DrawState15d3110, kDrawState_Pictures, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, SetColorTransform, a_transform, Set, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, g_drawState369acb0, g_renderer369ae18, g_identity20cce50, left, top, right, bottom, blue, green, red, alpha, value, coords, textureCoords, color, texture, unk00, a_bounds, a_picture, a_quads, a_quadCount, a_first, a_count, a_texture, a_matrix, a_cache, a_left, a_top, a_right, a_bottom, a_red, a_green, a_blue, a_alpha, a_other: GUESS(low) STANDIN
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
+struct Cxformd6dcf0;
+
 struct Rect15d3110
 {
-    Rect15d3110() = default;
+    Rect15d3110() : left(0.0f), top(0.0f), right(0.0f), bottom(0.0f) {}
     Rect15d3110(float a_left, float a_top, float a_right, float a_bottom) :
         left(a_left), top(a_top), right(a_right), bottom(a_bottom)
     {
+    }
+
+    void Set(float a_left, float a_top, float a_right, float a_bottom)
+    {
+        left = a_left;
+        top = a_top;
+        right = a_right;
+        bottom = a_bottom;
     }
 
     Rect15d3110& operator=(const Rect15d3110& a_other)
@@ -81,7 +91,7 @@ struct Picture15d3110
     Texture15d3110* texture;  // 00
 };
 
-// Only the slot that is used has a known meaning.
+// Only the slots that are used have a known meaning.
 class Renderer15d3110
 {
 public:
@@ -101,7 +111,7 @@ public:
     virtual void Unk_0D();  // 0D
     virtual void Unk_0E();  // 0E
     virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
+    virtual void SetColorTransform(const Cxformd6dcf0& a_transform);  // 10; guess from what 0x160a0f0 hands over
     virtual void Unk_11();  // 11
     virtual void Unk_12();  // 12
     virtual void Unk_13();  // 13

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/71dcb4ba4564c159196edddffe191ef77df99d762abcb42d406f881052e130c8.json",
+  "versions": [
+    {
+      "sha256": "71dcb4ba4564c159196edddffe191ef77df99d762abcb42d406f881052e130c8",
+      "base": null,
+      "added": [
+        "__real@3e800000",
+        "__real@3f800000",
+        "__real@c3960000",
+        "__xmm@80000000800000008000000080000000",
+        "__real@454b2000",
+        "__real@3ee66666",
+        "__real@c3be0000",
+        "__real@455de000",
+        "?SetFocus@ImageScroller@@QEAAX_N@Z",
+        "?MoveTo@ImageScroller@@QEAAXH@Z",
+        "?kFocusSound@@3QBDB",
+        "?SendHostEvent@@YAXIUHostValue@@@Z"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SearchResultsPage: EXE_RTTI
-// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, contents, RefreshResults, Refresh, text, Function1615970, a_text, a_items, a_mode, a_index, unk98, query, unkB0, mode, index: GUESS(low)
+// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, scroll, RefreshResults, Refresh, text, Function1615970, a_text, a_items, a_mode, a_index, unk9C, unkA0, query, unkB0, mode, index: GUESS(low)
 // BSString: from bscore/BSString_60b4f0.h, labelled there
 #pragma once
 
@@ -47,8 +47,9 @@ public:
     bool                       unk70;     // 70
     bool                       unk71;     // 71
     CreationsRequest*          request;   // 78
-    std::vector<CreationInfo*> contents;  // 80
-    std::uint64_t              unk98[2];  // 98
+    UIAnimation                scroll;    // 80
+    float                      unk9C;     // 9C
+    std::uint64_t              unkA0;     // A0
     UI_Text*                   query;     // A8
     std::uint64_t              unkB0;     // B0
     BSString                   text;      // B8
@@ -56,6 +57,6 @@ public:
     int                        index;     // CC
 };
 static_assert(offsetof(SearchResultsPage, list) == 0x68, "SearchResultsPage::list");
-static_assert(offsetof(SearchResultsPage, contents) == 0x80, "SearchResultsPage::contents");
+static_assert(offsetof(SearchResultsPage, scroll) == 0x80, "SearchResultsPage::scroll");
 static_assert(offsetof(SearchResultsPage, query) == 0xA8, "SearchResultsPage::query");
 static_assert(offsetof(SearchResultsPage, mode) == 0xC8, "SearchResultsPage::mode");

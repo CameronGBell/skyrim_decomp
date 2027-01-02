@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PictureList, Picture, kPicture_7, kPicture_8, Find, FindSecond, FindIn, a_first, entry, first, second, next, id, picture, Draw, unk04: GUESS(low)
+// PictureList, Picture, kPicture_7, kPicture_8, kPicture_20, kPicture_23, Find, FindSecond, FindIn, a_first, entry, first, second, next, id, picture, Draw, unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,9 @@ public:
     enum Picture : std::int32_t
     {
         kPicture_7 = 7,
-        kPicture_8 = 8
+        kPicture_8 = 8,
+        kPicture_20 = 0x20,
+        kPicture_23 = 0x23
     };
 
     // The picture with the number in the first chain.
@@ -44,7 +46,7 @@ public:
     }
 
     // Draws a picture in a rectangle.
-    static void Draw(const UIRect& a_bounds, UIPicture* a_picture);  // callee at 0x15d38f0
+    static void Draw(const UIRect& a_bounds, UIPicture* a_picture);  // compared: 0x15d38f0
 
     static PictureList* first;   // 0x369aea8
     static PictureList* second;  // 0x369aff8; the second chain, searched by the merged Function15e37f0

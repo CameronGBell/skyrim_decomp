@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4da348db174015597c1894aa2b0da2d2ae54c6c462b903e90ec1783c7a8c262e.json",
+  "versions": [
+    {
+      "sha256": "4da348db174015597c1894aa2b0da2d2ae54c6c462b903e90ec1783c7a8c262e",
+      "base": null,
+      "added": [
+        "__real@42480000",
+        "__real@3f800000",
+        "__real@42c80000",
+        "__xmm@000000000000000f0000000000000000",
+        "__xmm@42ae000043e1000041880000c3e10000",
+        "__real@42640000",
+        "__xmm@42b4000043de800041700000c3de8000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?SetUp@SaleTag@@QEAAXXZ",
+        "?first@PictureList@@2PEAV1@EA",
+        "?g_numberFormat@@3QBDB",
+        "?BSsprintf@@YAHPEAD_KPEBDZZ",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??_C@_02KLLMIGEE@?$CF?5@",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?g_saleText@@3QBDB",
+        "?Localize@@YAPEBDPEBD@Z",
+        "?SetText@UI_Text@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

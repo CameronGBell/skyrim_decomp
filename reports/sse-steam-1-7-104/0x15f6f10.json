@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "41970711c663b538cd0e107c6a57ee27e2de7c246d0a6c4f45a829771c52a83a",
+        "object_sha256": "08e84dabd6b5d0c554316940e829944ad791ed9ac0ee788bf31c4f028ebe3b9d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -43,33 +43,38 @@
           "reconstruction/skyrim/interface/LoadOrder_15f6f10.h",
           "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.h",
           "reconstruction/skyrim/interface/SizerItem.h",
+          "reconstruction/skyrim/interface/StorageMeter.h",
           "reconstruction/skyrim/interface/UIAnimation.h",
+          "reconstruction/skyrim/interface/UIPicture.h",
           "reconstruction/skyrim/interface/UIPictureRef.h",
           "reconstruction/skyrim/interface/UI_Button3.h",
+          "reconstruction/skyrim/interface/UI_DialogYesNo.h",
           "reconstruction/skyrim/interface/UI_Text.h",
           "reconstruction/skyrim/interface/UI_bar.h",
           "reconstruction/skyrim/interface/UI_bottomBar.h",
           "reconstruction/skyrim/interface/UI_element.h",
+          "reconstruction/skyrim/interface/UI_element2.h",
           "reconstruction/skyrim/interface/UI_image.h",
           "reconstruction/skyrim/interface/UI_page.h",
-          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/unmapped/support/FreeFunction_15d3110.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "d56a514bddbd850c00c2688dd765b74c12a61e70",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -82,10 +87,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53274923358,
     "rva": "0x15f6f10",
     "schema": 2,
-    "source_sha256": "8ecaf8c144581a7fbcf6c8d3abbd46b4ddf54f06ab466010da62b8fb95b5a694",
+    "source_sha256": "686c0dd8fbe39d59b5d81eee3906e9853dda9f5343bf023e0edb7bb980d1036b",
     "status": "pass",
     "symbols": [
       "?UpdateHints@LoadOrder@@QEAAXXZ"
@@ -114,14 +119,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8dd6b93e2ad7d1e4c688c63a34dbe93de0f33bd294634ffebbf575d3d94594f8",
           "code_sections": 2,
-          "object_sha256": "41970711c663b538cd0e107c6a57ee27e2de7c246d0a6c4f45a829771c52a83a"
+          "object_sha256": "08e84dabd6b5d0c554316940e829944ad791ed9ac0ee788bf31c4f028ebe3b9d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/LoadOrder_15f6f10.cpp",
-          "source_revision": "8ecaf8c144581a7fbcf6c8d3abbd46b4ddf54f06ab466010da62b8fb95b5a694"
+          "source_revision": "686c0dd8fbe39d59b5d81eee3906e9853dda9f5343bf023e0edb7bb980d1036b"
         },
         "symbol_map_sha256": "d6167c69a8eb7f9bd81b5a6a51828b5eab931eb937b8fa6545f9978975e97c27",
         "target": {
@@ -212,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/LoadOrder_15f6f10.cpp",
-    "digest": "8ecaf8c144581a7fbcf6c8d3abbd46b4ddf54f06ab466010da62b8fb95b5a694",
+    "digest": "686c0dd8fbe39d59b5d81eee3906e9853dda9f5343bf023e0edb7bb980d1036b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -227,16 +232,21 @@
       "reconstruction/skyrim/interface/LoadOrder_15f6f10.h",
       "reconstruction/skyrim/interface/OfflineLoadOrder_15def90.h",
       "reconstruction/skyrim/interface/SizerItem.h",
+      "reconstruction/skyrim/interface/StorageMeter.h",
       "reconstruction/skyrim/interface/UIAnimation.h",
+      "reconstruction/skyrim/interface/UIPicture.h",
       "reconstruction/skyrim/interface/UIPictureRef.h",
       "reconstruction/skyrim/interface/UI_Button3.h",
+      "reconstruction/skyrim/interface/UI_DialogYesNo.h",
       "reconstruction/skyrim/interface/UI_Text.h",
       "reconstruction/skyrim/interface/UI_bar.h",
       "reconstruction/skyrim/interface/UI_bottomBar.h",
       "reconstruction/skyrim/interface/UI_element.h",
+      "reconstruction/skyrim/interface/UI_element2.h",
       "reconstruction/skyrim/interface/UI_image.h",
       "reconstruction/skyrim/interface/UI_page.h",
-      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/unmapped/support/FreeFunction_15d3110.h"
     ]
   },
   "submitter": "dunwich",

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "83104deacbe14d622217da0381c1b2f0543d99d6ee55be8de1d6404353525b28",
+        "object_sha256": "864b9cb627eee774fe485175aa4ffa75d1035504adf62d870b3624064117d2a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -34,30 +34,32 @@
           "reconstruction/skyrim/interface/Options_16053c0.cpp",
           "reconstruction/skyrim/interface/Options_16053c0.h",
           "reconstruction/skyrim/interface/SizerItem.h",
+          "reconstruction/skyrim/interface/UIPicture.h",
           "reconstruction/skyrim/interface/UI_Button3.h",
           "reconstruction/skyrim/interface/UI_Text.h",
           "reconstruction/skyrim/interface/UI_bar.h",
           "reconstruction/skyrim/interface/UI_bottomBar.h",
           "reconstruction/skyrim/interface/UI_element.h",
           "reconstruction/skyrim/interface/UI_image.h",
-          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/unmapped/support/FreeFunction_15d3110.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "d56a514bddbd850c00c2688dd765b74c12a61e70",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +72,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53274923358,
     "rva": "0x16053c0",
     "schema": 2,
-    "source_sha256": "c01aa06731c0f79dfb8ec719f934f2328cbbd96881c7ff5d58d01e52c4f7e759",
+    "source_sha256": "6b2dbb2229396daaa2fcb4008660b1f001490573a95f89cafd3d8125d4f6a57a",
     "status": "pass",
     "symbols": [
       "??1Options@@UEAA@XZ"
@@ -102,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e41015d3987f79abf82fcb1c32f466d582a4171d4eaafe9846a83a466dc0b762",
           "code_sections": 1,
-          "object_sha256": "83104deacbe14d622217da0381c1b2f0543d99d6ee55be8de1d6404353525b28"
+          "object_sha256": "864b9cb627eee774fe485175aa4ffa75d1035504adf62d870b3624064117d2a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/Options_16053c0.cpp",
-          "source_revision": "c01aa06731c0f79dfb8ec719f934f2328cbbd96881c7ff5d58d01e52c4f7e759"
+          "source_revision": "6b2dbb2229396daaa2fcb4008660b1f001490573a95f89cafd3d8125d4f6a57a"
         },
         "symbol_map_sha256": "8a86d732fdb4c3d03f35c6cf300b6526c7d8db80f4b86fe63eebbc97a5417d00",
         "target": {
@@ -190,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/Options_16053c0.cpp",
-    "digest": "c01aa06731c0f79dfb8ec719f934f2328cbbd96881c7ff5d58d01e52c4f7e759",
+    "digest": "6b2dbb2229396daaa2fcb4008660b1f001490573a95f89cafd3d8125d4f6a57a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -198,13 +200,15 @@
       "reconstruction/skyrim/interface/Options_16053c0.cpp",
       "reconstruction/skyrim/interface/Options_16053c0.h",
       "reconstruction/skyrim/interface/SizerItem.h",
+      "reconstruction/skyrim/interface/UIPicture.h",
       "reconstruction/skyrim/interface/UI_Button3.h",
       "reconstruction/skyrim/interface/UI_Text.h",
       "reconstruction/skyrim/interface/UI_bar.h",
       "reconstruction/skyrim/interface/UI_bottomBar.h",
       "reconstruction/skyrim/interface/UI_element.h",
       "reconstruction/skyrim/interface/UI_image.h",
-      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/unmapped/support/FreeFunction_15d3110.h"
     ]
   },
   "submitter": "computergiraffics",
