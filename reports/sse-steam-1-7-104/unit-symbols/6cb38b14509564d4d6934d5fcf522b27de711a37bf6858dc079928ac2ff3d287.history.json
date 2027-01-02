@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6cb38b14509564d4d6934d5fcf522b27de711a37bf6858dc079928ac2ff3d287.json",
+  "versions": [
+    {
+      "sha256": "6cb38b14509564d4d6934d5fcf522b27de711a37bf6858dc079928ac2ff3d287",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReleasePassNode@@YAXPEAVSimpleList2166e0@@PEAUPassListPool@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?RemoveAll@SimpleList2166e0@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z",
+        "??0PassIndexNodePoolGuard@@QEAA@AEAVBSSpinLock@@@Z"
+      ]
+    }
+  ]
+}

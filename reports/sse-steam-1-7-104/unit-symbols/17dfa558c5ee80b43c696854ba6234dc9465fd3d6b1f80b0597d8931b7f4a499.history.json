@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17dfa558c5ee80b43c696854ba6234dc9465fd3d6b1f80b0597d8931b7f4a499.json",
+  "versions": [
+    {
+      "sha256": "17dfa558c5ee80b43c696854ba6234dc9465fd3d6b1f80b0597d8931b7f4a499",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Revert@BGSLocation@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Revert@TESForm@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Reset3DForLoadedActors@TESActorBase@@QEAAXE@Z": {
+      "rva": 3868336,
+      "size": 149
+    },
+    "??_7Reset3DMobIterator@@6B@": {
+      "rva": 25535800,
+      "size": null
+    },
+    "?g_processLists219e570@@3PEAVProcessLists@@EA": {
+      "rva": 35251568,
+      "size": null
+    },
+    "?VisitActors@ProcessLists@@QEAAXPEAVMobIterOperator@@@Z": {
+      "rva": 7859424,
+      "size": null
+    },
+    "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?Set3DUpdateFlag@ActorProcess@@QEAAXW4RESET_3D_FLAGS@@@Z": {
+      "rva": 7489024,
+      "size": null
+    },
+    "??1Reset3DMobIterator@@UEAA@XZ": {
+      "rva": 3868496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset3DForLoadedActors@TESActorBase@@QEAAXE@Z",
+        "rva": "0x3b06b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Reset3DMobIterator@@6B@",
+        "rva": "0x185a538",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "rva": "0x219e570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitActors@ProcessLists@@QEAAXPEAVMobIterOperator@@@Z",
+        "rva": "0x77ece0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set3DUpdateFlag@ActorProcess@@QEAAXW4RESET_3D_FLAGS@@@Z",
+        "rva": "0x724600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Reset3DMobIterator@@UEAA@XZ",
+        "rva": "0x3b0750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

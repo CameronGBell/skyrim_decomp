@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2a0be540a4d0692928de1d7631af594f81971d1bab14699435a12e3838eff12.json",
+  "versions": [
+    {
+      "sha256": "a2a0be540a4d0692928de1d7631af594f81971d1bab14699435a12e3838eff12",
+      "base": null,
+      "added": [
+        "__imp__time64",
+        "__imp_srand",
+        "__imp_rand",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateConversation@TESTopic@@SAIPEAVTESObjectREFR@@0PEAV?$BSSimpleList@PEAVDialogueItem@@@@PEAV1@@Z",
+        "?IsEmpty@?$BSSimpleList@PEAVDialogueItem@@@@QEBA_NXZ",
+        "??1DialogueItem@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??$CountItems@PEAVDialogueItem@@@@YAIPEBV?$BSSimpleList@PEAVDialogueItem@@@@@Z",
+        "?CreateDialogueItem@TESTopic@@QEAAPEAVDialogueItem@@PEAVTESObjectREFR@@0PEAVTESTopicInfo@@PEAV1@PEAV?$BSSimpleList@PEAVDialogueItem@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "memset",
+        "?HashKeyce25f0@@YAXAEAIPEBX@Z",
+        "?g_infoLists209df38@@3V?$BSTHashMap@PEBVTESTopicInfo@@PEAV?$BSSimpleList@PEAVTESTopic@@@@@@A"
+      ]
+    }
+  ]
+}

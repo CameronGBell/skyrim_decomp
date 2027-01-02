@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8fec21c27fcd7b66902024641acc5b095cb786ac730666079759cf31cd076983.json",
+  "versions": [
+    {
+      "sha256": "8fec21c27fcd7b66902024641acc5b095cb786ac730666079759cf31cd076983",
+      "base": null,
+      "added": [
+        "?RemoveSpell@TESSpellList@@QEAAXPEAVTESForm@@_N@Z",
+        "??_R0?AVTESShout@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESLevSpell@@@8",
+        "??_R0?AVSpellItem@@@8"
+      ]
+    }
+  ]
+}

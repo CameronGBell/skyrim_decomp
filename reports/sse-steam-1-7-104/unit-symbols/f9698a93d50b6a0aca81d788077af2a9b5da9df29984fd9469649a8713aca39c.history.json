@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9698a93d50b6a0aca81d788077af2a9b5da9df29984fd9469649a8713aca39c.json",
+  "versions": [
+    {
+      "sha256": "f9698a93d50b6a0aca81d788077af2a9b5da9df29984fd9469649a8713aca39c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ModifyActorValue@ValueModifierEffect@@UEAAXPEAVActor@@MW4ActorValue@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ",
+        "?RestoreActorValue@Actor@@QEAAXW4ActorValue@@M@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?IsHostile@Effect@@QEBA_NXZ",
+        "?g_nullHandle219e55c@@3IB",
+        "?DamageHealth@Actor@@QEAA_NMPEAV1@_N@Z",
+        "?GetEquippedRightHand@AIProcess@@QEBAPEAVTESForm@@XZ",
+        "?GetEquippedLeftHand@AIProcess@@QEBAPEAVTESForm@@XZ",
+        "?Function6d9c70@Actor@@QEAAXPEAV1@PEAVTESBoundObject@@PEAVMagicItem@@W4CastingSource@MagicSystem@@@Z",
+        "?ModActorValue@Actor@@QEAAXW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@MPEAV1@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

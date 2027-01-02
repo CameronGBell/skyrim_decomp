@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a3d6e72c93dece4e602a24dc5dd5a140a6351ca1c09c73d98a74441531e8940.json",
+  "versions": [
+    {
+      "sha256": "1a3d6e72c93dece4e602a24dc5dd5a140a6351ca1c09c73d98a74441531e8940",
+      "base": null,
+      "added": [
+        "?SaveGame@PlayerCamera@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "?PopParentCameraState@PlayerCamera@@QEAAPEAVTESCameraState@@XZ",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?Add@?$BSTArray@V?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmallArrayHeapAllocator@$0GI@@@@@QEAAIAEBV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
+      ]
+    }
+  ]
+}

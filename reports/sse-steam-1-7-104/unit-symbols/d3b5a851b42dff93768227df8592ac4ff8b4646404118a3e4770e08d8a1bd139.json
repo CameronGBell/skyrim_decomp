@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CheckSaveGame@TESObjectREFR@@UEAA_NPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 3017280,
+      "size": 190
+    },
+    "?CheckSaveGame@TESForm@@UEAA_NPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 1988336,
+      "size": null
+    },
+    "?GetSavedAnimation16fe90@ExtraDataList@@QEAAAEAVBGSLoadGameSubBuffer@@XZ": {
+      "rva": 1506960,
+      "size": null
+    },
+    "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA": {
+      "rva": 52575768,
+      "size": null
+    },
+    "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CheckSaveGame@TESObjectREFR@@UEAA_NPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x2e0a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckSaveGame@TESForm@@UEAA_NPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x1e56f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSavedAnimation16fe90@ExtraDataList@@QEAAAEAVBGSLoadGameSubBuffer@@XZ",
+        "rva": "0x16fe90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "rva": "0x3223e18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

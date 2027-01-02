@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3b808081": {
+      "rva": 28687816,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Function26bb70@TESEffectShader@@QEAAXPEAVBSParticleShaderProperty@@PEAVNiAlphaProperty@@PEAVNiSourceTexture@@2@Z": {
+      "rva": 2538352,
+      "size": 1208
+    },
+    "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA": {
+      "rva": 53699656,
+      "size": null
+    },
+    "?Function1532f60@BSParticleShaderProperty@@QEAAX_N@Z": {
+      "rva": 22228832,
+      "size": null
+    },
+    "?g_blendModes207ac08@@3PAW4AlphaFunction@NiAlphaProperty@@A": {
+      "rva": 34057224,
+      "size": null
+    },
+    "?g_depthModes207ac38@@3PAW4DepthStencilDepthMode@BSGraphics@@A": {
+      "rva": 34057272,
+      "size": null
+    },
+    "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z": {
+      "rva": 21921520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3b808081",
+        "rva": "0x1b5bdc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function26bb70@TESEffectShader@@QEAAXPEAVBSParticleShaderProperty@@PEAVNiAlphaProperty@@PEAVNiSourceTexture@@2@Z",
+        "rva": "0x26bb70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "rva": "0x3336448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1532f60@BSParticleShaderProperty@@QEAAX_N@Z",
+        "rva": "0x1532f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blendModes207ac08@@3PAW4AlphaFunction@NiAlphaProperty@@A",
+        "rva": "0x207ac08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_depthModes207ac38@@3PAW4DepthStencilDepthMode@BSGraphics@@A",
+        "rva": "0x207ac38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z",
+        "rva": "0x14e7ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

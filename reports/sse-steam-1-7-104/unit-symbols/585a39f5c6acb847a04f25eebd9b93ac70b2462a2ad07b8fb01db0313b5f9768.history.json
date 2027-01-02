@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/585a39f5c6acb847a04f25eebd9b93ac70b2462a2ad07b8fb01db0313b5f9768.json",
+  "versions": [
+    {
+      "sha256": "585a39f5c6acb847a04f25eebd9b93ac70b2462a2ad07b8fb01db0313b5f9768",
+      "base": null,
+      "added": [
+        "__imp_GetTickCount",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateSaveLoadListLoading@UISaveLoadManager@@QEAAXAEBV?$GPtr@VGFxMovieView@@@@_N@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?GetSaveFileEntries@BGSSaveLoadManager@@QEAAPEAV?$BSTArray@PEAVBGSSaveLoadFileEntry@@VBSTArrayHeapAllocator@@@@XZ",
+        "?g_string1985198@@3QBDB",
+        "?GetElement@ObjectInterface@GFxValue@@QEBA_NPEAXIPEAV2@@Z",
+        "?Function6148c0@BGSSaveLoadFileEntry@@QEAA_NXZ",
+        "?g_textSetting20ae520@@3VSetting@@A",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?Function614880@BGSSaveLoadFileEntry@@QEAA_NXZ",
+        "?g_textSetting20ae538@@3VSetting@@A",
+        "?PopulateFileEntryData@BGSSaveLoadFileEntry@@QEAAXXZ",
+        "?g_string1985190@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?IsEmptyeb1270@@YA_NAEBVBSFixedString@@@Z",
+        "?g_textSetting20ac348@@3VSetting@@A",
+        "??_C@_00CNPNBAHC@@",
+        "?g_string17f6b9c@@3QBDB",
+        "?Format@?$BSStaticStringT@$0BAE@@@QEAAXPEBDZZ",
+        "?g_string18eecd4@@3QBDB",
+        "?g_string19851a0@@3QBDB",
+        "?g_string19851e0@@3QBDB",
+        "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "?Function991670@@YAXAEBV?$GPtr@VGFxMovieView@@@@_NII@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

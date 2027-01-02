@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6159acf43505e55318f563098d5b1d39c944eab812f78cf1193ce0d6fb001410.json",
+  "versions": [
+    {
+      "sha256": "6159acf43505e55318f563098d5b1d39c944eab812f78cf1193ce0d6fb001410",
+      "base": null,
+      "added": [
+        "?UpdateDownwardPass@BSParticleShaderGeometry@@UEAAXAEAVNiUpdateData@@I@Z",
+        "?UpdateDownwardPass@BSGeometry@@UEAAXAEAVNiUpdateData@@I@Z",
+        "?Function15336e0@BSParticleShaderProperty@@QEAAIXZ",
+        "?ResizeDynamicData@BSParticleShaderGeometry@@QEAAXI@Z",
+        "?LockDynamicData@BSParticleShaderGeometry@@QEAAPEAXXZ",
+        "?Function1533870@BSParticleShaderProperty@@QEAAXPEAUParticleData@@I@Z",
+        "?UnlockGeometry@BSParticleShaderGeometry@@QEAAXXZ"
+      ]
+    }
+  ]
+}

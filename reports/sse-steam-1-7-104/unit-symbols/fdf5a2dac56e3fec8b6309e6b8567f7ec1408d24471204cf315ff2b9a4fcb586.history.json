@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdf5a2dac56e3fec8b6309e6b8567f7ec1408d24471204cf315ff2b9a4fcb586.json",
+  "versions": [
+    {
+      "sha256": "fdf5a2dac56e3fec8b6309e6b8567f7ec1408d24471204cf315ff2b9a4fcb586",
+      "base": null,
+      "added": [
+        "?RemoveExpiredEntries@TESObjectREFR@@QEAAXXZ",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?RemoveElements@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

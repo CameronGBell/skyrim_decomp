@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSResourceNiBinaryStream@@QEAA@PEBD_NPEAVLocation@BSResource@@@Z": {
+      "rva": 15733216,
+      "size": 259
+    },
+    "??0NiBinaryStream@@QEAA@XZ": {
+      "rva": 15393072,
+      "size": null
+    },
+    "??_7BSResourceNiBinaryStream@@6B@": {
+      "rva": 27569360,
+      "size": null
+    },
+    "?Functionf01910@@YAIPEAVNiBinaryStream@@PEAXIPEAII@Z": {
+      "rva": 15735056,
+      "size": null
+    },
+    "?Functionf01980@@YAIPEAVNiBinaryStream@@PEBXIPEAII@Z": {
+      "rva": 15735168,
+      "size": null
+    },
+    "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z": {
+      "rva": 15526592,
+      "size": null
+    },
+    "??1NiBinaryStream@@UEAA@XZ": {
+      "rva": 15393120,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ": {
+      "rva": 1208496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSResourceNiBinaryStream@@QEAA@PEBD_NPEAVLocation@BSResource@@@Z",
+        "rva": "0xf011e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiBinaryStream@@QEAA@XZ",
+        "rva": "0xeae130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSResourceNiBinaryStream@@6B@",
+        "rva": "0x1a4acd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf01910@@YAIPEAVNiBinaryStream@@PEAXIPEAII@Z",
+        "rva": "0xf01910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf01980@@YAIPEAVNiBinaryStream@@PEBXIPEAII@Z",
+        "rva": "0xf01980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "rva": "0xeceac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiBinaryStream@@UEAA@XZ",
+        "rva": "0xeae160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "rva": "0x1270b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

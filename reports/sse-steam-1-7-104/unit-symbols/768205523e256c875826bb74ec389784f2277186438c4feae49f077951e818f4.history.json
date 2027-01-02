@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/768205523e256c875826bb74ec389784f2277186438c4feae49f077951e818f4.json",
+  "versions": [
+    {
+      "sha256": "768205523e256c875826bb74ec389784f2277186438c4feae49f077951e818f4",
+      "base": null,
+      "added": [
+        "?RunGeometryEnum@TESObjectLAND@@QEAAXAEBVNiPoint3@@MP6AXPEAVBSGeometry@@PEAX@Z2@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?TestIntersect@NiBound@@SA_NMAEBU1@AEBVNiPoint3@@01@Z"
+      ]
+    }
+  ]
+}

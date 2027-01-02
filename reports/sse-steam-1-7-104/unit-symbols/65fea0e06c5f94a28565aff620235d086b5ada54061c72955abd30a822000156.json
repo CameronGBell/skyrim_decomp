@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6a98a0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessage@@@Z": {
+      "rva": 6985888,
+      "size": 165
+    },
+    "?s_singleton@?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@2PEAVActorMovementMessageHandlers@@EA": {
+      "rva": 52704040,
+      "size": null
+    },
+    "?SizeOf32@CRC32Calculator@@SAXAEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6a98a0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessage@@@Z",
+        "rva": "0x6a98a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_singleton@?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@2PEAVActorMovementMessageHandlers@@EA",
+        "rva": "0x3243328",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

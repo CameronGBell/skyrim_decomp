@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/65fea0e06c5f94a28565aff620235d086b5ada54061c72955abd30a822000156.json",
+  "versions": [
+    {
+      "sha256": "65fea0e06c5f94a28565aff620235d086b5ada54061c72955abd30a822000156",
+      "base": null,
+      "added": [
+        "?Function6a98a0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessage@@@Z",
+        "?s_singleton@?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@2PEAVActorMovementMessageHandlers@@EA",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cd0c337908e55468f60040d18a6062ca0c44c2972c4913dc8ad4b0449cf7ffe.json",
+  "versions": [
+    {
+      "sha256": "1cd0c337908e55468f60040d18a6062ca0c44c2972c4913dc8ad4b0449cf7ffe",
+      "base": null,
+      "added": [
+        "__imp_WaitForSingleObject",
+        "__imp_ReleaseSemaphore",
+        "__imp_CreateSemaphoreA",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?$TSS0@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4HA",
+        "?kLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4VCountingSemaphore@@A",
+        "?FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ",
+        "?RemoveAt@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVNiAVObject@@UQUEUED_ATTACH@@@@@@PEAVNiAVObject@@UQUEUED_ATTACH@@@@QEAA_NPEAVNiAVObject@@@Z",
+        "??1QUEUED_ATTACH@@QEAA@XZ",
+        "??4QUEUED_ATTACH@@QEAAAEAU0@AEBU0@@Z",
+        "_Init_thread_header",
+        "??__FkLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

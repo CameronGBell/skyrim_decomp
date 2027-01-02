@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f3a5983a1c12086b3549a93b5c0dd6280ffe36eb0868a68d5c9b298e042b069.json",
+  "versions": [
+    {
+      "sha256": "7f3a5983a1c12086b3549a93b5c0dd6280ffe36eb0868a68d5c9b298e042b069",
+      "base": null,
+      "added": [
+        "?SetQuestFlag@BGSStoryManagerQuestNode@@QEAAXPEAVTESQuest@@I_N@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$PointerMapTraits@PEAVTESQuest@@I@@@@QEAA_NAEBQEAVTESQuest@@AEBIAEAUNoOpPreviousValueFunctor@@@Z"
+      ]
+    }
+  ]
+}

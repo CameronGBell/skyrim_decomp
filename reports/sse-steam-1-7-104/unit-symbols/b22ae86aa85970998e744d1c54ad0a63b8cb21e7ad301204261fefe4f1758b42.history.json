@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b22ae86aa85970998e744d1c54ad0a63b8cb21e7ad301204261fefe4f1758b42.json",
+  "versions": [
+    {
+      "sha256": "b22ae86aa85970998e744d1c54ad0a63b8cb21e7ad301204261fefe4f1758b42",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "?ApplyTransformToMeshShapes@TESObjectREFR@@QEAAXPEAVNiAVObject@@@Z",
+        "?GetCollisionObject@NiAVObject@@QEAAPEAVbhkCollisionObject@@XZ",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "?NiRTTI_bhkNiTriStripsShape@@3UNiRTTILink@@B",
+        "?NiRTTI_bhkPackedNiTriStripsShape@@3UNiRTTILink@@B",
+        "?NiRTTI_bhkBvTreeShape@@3UNiRTTILink@@B",
+        "?GetChildShape2fa220@bhkBvTreeShape@@QEBAPEAVbhkShape@@XZ",
+        "?ApplyTransform1084250@hkNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z",
+        "?ApplyTransform1086bf0@hkPackedNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z"
+      ]
+    }
+  ]
+}

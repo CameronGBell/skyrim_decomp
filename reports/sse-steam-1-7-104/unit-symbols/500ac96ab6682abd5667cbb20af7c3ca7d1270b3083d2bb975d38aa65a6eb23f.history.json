@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/500ac96ab6682abd5667cbb20af7c3ca7d1270b3083d2bb975d38aa65a6eb23f.json",
+  "versions": [
+    {
+      "sha256": "500ac96ab6682abd5667cbb20af7c3ca7d1270b3083d2bb975d38aa65a6eb23f",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__real@2f800000",
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateAimSolution@CombatProjectileAimController@@QEAAXPEAVActor@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetClampedTurnHeadingTowardLookAtTarget@Character@@QEAAMMAEAVNiPoint3@@@Z",
+        "?GetOffsetAimPosition@CombatProjectileAimController@@QEAAXAEBVNiPoint3@@MAEAV2@@Z",
+        "?g_fCombatAimProjectileGroundMinRadius20a3128@@3VSetting@@A",
+        "?Function866d90@CombatUtilities@@SA?AVNiPoint3@@PEBVTESObjectREFR@@W4ACTOR_LOS_LOCATION@@@Z",
+        "?g_worldGravity3254bc0@@3MA",
+        "?g_iCombatAimMaxIterations20a3080@@3VSetting@@A",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?ComputeProjectileArcAngle@CombatUtilities@@SAMMMMM_N@Z",
+        "?ComputeProjectileTime@CombatUtilities@@SAMMMM@Z",
+        "?g_fCombatAimDeltaThreshold20a3098@@3VSetting@@A",
+        "?CalculateAnticipatedLocation@CombatUtilities@@SAXPEAVTESObjectREFR@@MAEAVNiPoint3@@@Z",
+        "tanf",
+        "?g_clock324430c@@3MA",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?g_fCombatAimProjectileRandomOffset20a3140@@3VSetting@@A",
+        "?GetSingleton@BSRandom@@SAPEAV1@XZ",
+        "?GetRandomNumber@BSRandom@@QEAAII@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

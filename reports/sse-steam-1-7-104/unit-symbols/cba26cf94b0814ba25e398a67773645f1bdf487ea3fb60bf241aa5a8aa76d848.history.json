@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cba26cf94b0814ba25e398a67773645f1bdf487ea3fb60bf241aa5a8aa76d848.json",
+  "versions": [
+    {
+      "sha256": "cba26cf94b0814ba25e398a67773645f1bdf487ea3fb60bf241aa5a8aa76d848",
+      "base": null,
+      "added": [
+        "__real@41200000",
+        "__real@bf800000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetNewPath@MovementAgentPathFollowerStandard@@UEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_instance324ea28@@3PEAVIMovementFormIDManager@@EA",
+        "?Function11d9020@BSPathingSolution@@QEBAXAEBUNiPoint3@@MAEAMAEAU2@@Z",
+        "?FlushStoredIdle@MovementAgentPathFollowerStandard@@QEAAXXZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1MovementCorrection@@QEAA@XZ",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?FindPointOnPathOnCylinder@BSPathingSolution@@QEBA_NAEBUNiPoint3@@MMM_NAEAMAEAU2@M@Z",
+        "?SqrLengthFromVerticalSegment@BSNavmeshMath@@YAMAEBUNiPoint3@@0M@Z",
+        "?SetNextActionParameter@MovementAgentPathFollowerStandard@@QEAAXXZ",
+        "?DenormalizeSpeed@IMovementState@@QEBAMM@Z",
+        "?GetCurrentSpeedAtGoal@MovementAgentPathFollowerStandard@@QEBAMXZ",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

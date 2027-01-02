@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClipPolygonAgainstPlane@BSTempEffectSimpleDecal@@SAHAEBUNiPlane@@HPEBHPEBT__m128@@2PEAHPEAT3@4@Z": {
+      "rva": 4929568,
+      "size": 827
+    },
+    "?g_XMOne@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658880,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClipPolygonAgainstPlane@BSTempEffectSimpleDecal@@SAHAEBUNiPlane@@HPEBHPEBT__m128@@2PEAHPEAT3@4@Z",
+        "rva": "0x4b3820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

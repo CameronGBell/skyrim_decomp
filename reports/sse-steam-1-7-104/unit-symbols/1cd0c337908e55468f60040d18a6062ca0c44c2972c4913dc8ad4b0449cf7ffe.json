@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_WaitForSingleObject": {
+      "rva": 24937512,
+      "size": null
+    },
+    "__imp_ReleaseSemaphore": {
+      "rva": 24937520,
+      "size": null
+    },
+    "__imp_CreateSemaphoreA": {
+      "rva": 24937064,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z": {
+      "rva": 2984192,
+      "size": 785
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ": {
+      "rva": 3063008,
+      "size": null
+    },
+    "?$TSS0@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4HA": {
+      "rva": 52294192,
+      "size": null
+    },
+    "?kLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4VCountingSemaphore@@A": {
+      "rva": 52294184,
+      "size": null
+    },
+    "?FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ": {
+      "rva": 3001328,
+      "size": null
+    },
+    "?RemoveAt@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVNiAVObject@@UQUEUED_ATTACH@@@@@@PEAVNiAVObject@@UQUEUED_ATTACH@@@@QEAA_NPEAVNiAVObject@@@Z": {
+      "rva": 3002320,
+      "size": null
+    },
+    "??1QUEUED_ATTACH@@QEAA@XZ": {
+      "rva": 2999456,
+      "size": null
+    },
+    "??4QUEUED_ATTACH@@QEAAAEAU0@AEBU0@@Z": {
+      "rva": 2999600,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "??__FkLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@YAXXZ": {
+      "rva": 24416768,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_WaitForSingleObject",
+        "rva": "0x17c8428",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ReleaseSemaphore",
+        "rva": "0x17c8430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_CreateSemaphoreA",
+        "rva": "0x17c8268",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z",
+        "rva": "0x2d8900",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "rva": "0x2ebce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4HA",
+        "rva": "0x31df230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@4VCountingSemaphore@@A",
+        "rva": "0x31df228",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ",
+        "rva": "0x2dcbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAt@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVNiAVObject@@UQUEUED_ATTACH@@@@@@PEAVNiAVObject@@UQUEUED_ATTACH@@@@QEAA_NPEAVNiAVObject@@@Z",
+        "rva": "0x2dcfd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1QUEUED_ATTACH@@QEAA@XZ",
+        "rva": "0x2dc4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4QUEUED_ATTACH@@QEAAAEAU0@AEBU0@@Z",
+        "rva": "0x2dc530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FkLock@?1??QueueAttachChild@TESObjectCELL@@SAXPEAVTESObjectREFR@@PEAVNiNode@@@Z@YAXXZ",
+        "rva": "0x1749200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

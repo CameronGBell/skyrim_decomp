@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/925c829d01c6cc72c52480e24eaacf9e9dc6fcc09872ee90e14086db371a03a7.json",
+  "versions": [
+    {
+      "sha256": "925c829d01c6cc72c52480e24eaacf9e9dc6fcc09872ee90e14086db371a03a7",
+      "base": null,
+      "added": [
+        "__real@3d086595",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?ProcessImpacts@ConeProjectile@@UEAA_NXZ",
+        "?Function7fbfa0@Projectile@@QEAAMXZ",
+        "?ProcessImpacts@Projectile@@UEAA_NXZ"
+      ]
+    }
+  ]
+}

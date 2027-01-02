@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e8e5eee1db44d859c58066e273a4dec74faafa68b89dc1eda07e95363b7c107.json",
+  "versions": [
+    {
+      "sha256": "9e8e5eee1db44d859c58066e273a4dec74faafa68b89dc1eda07e95363b7c107",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Reset3DForLoadedActors@TESActorBase@@QEAAXE@Z",
+        "??_7Reset3DMobIterator@@6B@",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?VisitActors@ProcessLists@@QEAAXPEAVMobIterOperator@@@Z",
+        "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "?Set3DUpdateFlag@ActorProcess@@QEAAXW4RESET_3D_FLAGS@@@Z",
+        "??1Reset3DMobIterator@@UEAA@XZ"
+      ]
+    }
+  ]
+}

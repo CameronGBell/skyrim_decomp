@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b0e7b2c8524463f50089e0658d188523c0130fe0d44aa1ce57fdde66e1dc475.json",
+  "versions": [
+    {
+      "sha256": "9b0e7b2c8524463f50089e0658d188523c0130fe0d44aa1ce57fdde66e1dc475",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f666666",
+        "__real@3c23d70a",
+        "__real@3de38e39",
+        "__real@437f0000",
+        "?GatherGrassParams@TESObjectLAND@@QEBAIHHPEAUGrassParam@@I@Z",
+        "?g_texturePctThreshold207b8a8@@3VSetting@@A",
+        "?g_maxGrassTypesPerTexture207b890@@3VSetting@@A",
+        "?Function2b6f90@TESLandTexture@@QEAAPEAULandGrassList@@XZ",
+        "memset",
+        "?g_waveOffsetRange207ac80@@3VSetting@@A",
+        "?GetDefaultTexturePercent@TESObjectLAND@@QEBAMHH@Z"
+      ]
+    }
+  ]
+}

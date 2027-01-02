@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ce7c6ed5b98f5f9267ccf8a0113339f01eca9d2a39b27c556beafdcdcf14f49.json",
+  "versions": [
+    {
+      "sha256": "6ce7c6ed5b98f5f9267ccf8a0113339f01eca9d2a39b27c556beafdcdcf14f49",
+      "base": null,
+      "added": [
+        "__xmm@00010001000000000000000000000000",
+        "__xmm@01000100000000000000000000000000",
+        "__real@7f7fffff",
+        "?Function1533870@BSParticleShaderProperty@@QEAAXPEAUParticleData@@I@Z"
+      ]
+    }
+  ]
+}

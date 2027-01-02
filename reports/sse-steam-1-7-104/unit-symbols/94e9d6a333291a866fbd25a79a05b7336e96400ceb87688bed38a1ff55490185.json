@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetShaderFadeStart@BGSGrassManager@@QEAAXXZ": {
+      "rva": 2133856,
+      "size": 175
+    },
+    "?fGrassStartFadeDistance_20793e0@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34051040,
+      "size": null
+    },
+    "?g_grassFadeScale2079390@@3MA": {
+      "rva": 34050960,
+      "size": null
+    },
+    "?SetGrassFade@@YAXMMMM@Z": {
+      "rva": 22142112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetShaderFadeStart@BGSGrassManager@@QEAAXXZ",
+        "rva": "0x208f60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fGrassStartFadeDistance_20793e0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x20793e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_grassFadeScale2079390@@3MA",
+        "rva": "0x2079390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGrassFade@@YAXMMMM@Z",
+        "rva": "0x151dca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

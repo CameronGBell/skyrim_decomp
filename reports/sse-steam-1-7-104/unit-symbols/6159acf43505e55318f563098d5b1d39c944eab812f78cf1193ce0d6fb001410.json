@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateDownwardPass@BSParticleShaderGeometry@@UEAAXAEAVNiUpdateData@@I@Z": {
+      "rva": 22232048,
+      "size": 188
+    },
+    "?UpdateDownwardPass@BSGeometry@@UEAAXAEAVNiUpdateData@@I@Z": {
+      "rva": 15714016,
+      "size": null
+    },
+    "?Function15336e0@BSParticleShaderProperty@@QEAAIXZ": {
+      "rva": 22230752,
+      "size": null
+    },
+    "?ResizeDynamicData@BSParticleShaderGeometry@@QEAAXI@Z": {
+      "rva": 15718256,
+      "size": null
+    },
+    "?LockDynamicData@BSParticleShaderGeometry@@QEAAPEAXXZ": {
+      "rva": 15718064,
+      "size": null
+    },
+    "?Function1533870@BSParticleShaderProperty@@QEAAXPEAUParticleData@@I@Z": {
+      "rva": 22231152,
+      "size": null
+    },
+    "?UnlockGeometry@BSParticleShaderGeometry@@QEAAXXZ": {
+      "rva": 15718160,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateDownwardPass@BSParticleShaderGeometry@@UEAAXAEAVNiUpdateData@@I@Z",
+        "rva": "0x1533bf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateDownwardPass@BSGeometry@@UEAAXAEAVNiUpdateData@@I@Z",
+        "rva": "0xefc6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15336e0@BSParticleShaderProperty@@QEAAIXZ",
+        "rva": "0x15336e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResizeDynamicData@BSParticleShaderGeometry@@QEAAXI@Z",
+        "rva": "0xefd770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockDynamicData@BSParticleShaderGeometry@@QEAAPEAXXZ",
+        "rva": "0xefd6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1533870@BSParticleShaderProperty@@QEAAXPEAUParticleData@@I@Z",
+        "rva": "0x1533870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockGeometry@BSParticleShaderGeometry@@QEAAXXZ",
+        "rva": "0xefd710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

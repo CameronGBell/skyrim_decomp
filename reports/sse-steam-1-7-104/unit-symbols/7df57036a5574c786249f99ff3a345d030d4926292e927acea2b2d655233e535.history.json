@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7df57036a5574c786249f99ff3a345d030d4926292e927acea2b2d655233e535.json",
+  "versions": [
+    {
+      "sha256": "7df57036a5574c786249f99ff3a345d030d4926292e927acea2b2d655233e535",
+      "base": null,
+      "added": [
+        "__real@44000000",
+        "__CxxFrameHandler3",
+        "?BuildBackwardRequest@MovementPlannerAgentWarp@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@@@AEBVBSPathingRequest@@V?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "?ResolveToClosestNavmeshAndTriangle@BSPathingLocation@@QEAA_NXZ",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "?ResolveNavmeshAndTriangle@BSPathingLocation@@QEAA_NXZ",
+        "?HasNavMeshData@BSPathingLocation@@QEBA_NXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0PathingRequest@@QEAA@XZ",
+        "??1AvoidanceData@IMovementAvoidanceManager@@QEAA@XZ",
+        "??0AvoidanceData@IMovementAvoidanceManager@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_avoidanceManager324f0a8@@3PEAVIMovementAvoidanceManager@@EA",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BSPathingAvoidNodeArray@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function673b20@Actor@@QEBA_NXZ",
+        "?Function673b00@Actor@@QEBA_NXZ",
+        "?Function11cbe20@BSPathingRequest@@QEAAXAEBV?$BSTSmartPointer@VBSPathingLockData@@@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingSolution@@@@QEAA@XZ",
+        "??1?$NiPointer@VBSPathingAvoidNodeArray@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

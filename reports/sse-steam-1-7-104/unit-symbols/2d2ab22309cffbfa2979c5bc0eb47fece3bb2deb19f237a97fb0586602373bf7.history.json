@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d2ab22309cffbfa2979c5bc0eb47fece3bb2deb19f237a97fb0586602373bf7.json",
+  "versions": [
+    {
+      "sha256": "2d2ab22309cffbfa2979c5bc0eb47fece3bb2deb19f237a97fb0586602373bf7",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@358637bd",
+        "__real@42480000",
+        "__real@3f000000",
+        "__real@3dcccccd",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function658270@Main@@QEAAXPEAVBSTempEffectSimpleDecal@@AEAV?$NiPointer@VNiCamera@@@@AEAV?$NiPointer@VBSShaderAccumulator@@@@@Z",
+        "__xmm@80000000800000008000000080000000",
+        "??0NiFrustum@@QEAA@_N@Z",
+        "?SetViewFrustum@NiCamera@@QEAAXAEBUNiFrustum@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?g_renderTargetManager3335600@@3VRenderTargetManager@BSGraphics@@A",
+        "?SetRenderTarget@RenderTargetManager@BSGraphics@@QEAAXIHI_N@Z",
+        "?SetDepthStencilRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHII_N@Z",
+        "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "?Function1010670@Renderer@BSGraphics@@QEAAPEAUOcclusionQuery@@XZ",
+        "?Function10106b0@Renderer@BSGraphics@@QEAAXPEAUOcclusionQuery@@@Z",
+        "?g_state33363a0@@3VState@BSGraphics@@A",
+        "?Function101ce50@State@BSGraphics@@QEAAXAEBU?$NiRect@M@@@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "??0CullDescriptor@@QEAA@XZ",
+        "?DispatchCullAndAccumulate@CullDescriptor@@QEAAXII@Z",
+        "?SubmitAccumulator@Renderer@BSGraphics@@SAXPEAVNiCamera@@PEAVBSShaderAccumulator@@I@Z",
+        "?SetRenderMode@BSShaderManager@@SAXI@Z",
+        "?Function10106d0@Renderer@BSGraphics@@QEAAXPEAUOcclusionQuery@@@Z",
+        "??1CullDescriptor@@QEAA@XZ"
+      ]
+    }
+  ]
+}

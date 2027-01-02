@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f6110638f68e0638a16403357360dc246817ac3a61325d0f589d19096d6cdf0.json",
+  "versions": [
+    {
+      "sha256": "5f6110638f68e0638a16403357360dc246817ac3a61325d0f589d19096d6cdf0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Setup@BSPathingLOSGridMap@@QEAA_NAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??_7BSPathingLOSGrid@@6B@",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?Setup@BSPathingLOSGrid@@QEAAXAEBV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$ScatterTableMapTraits@IPEAVBSPathingLOSGrid@@@@@@QEAA_NAEBIAEBQEAVBSPathingLOSGrid@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArray@PEAVBSPathingLOSGridCell@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

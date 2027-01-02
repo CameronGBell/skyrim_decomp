@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ba8ef53e823bdf7ebc8c9522c9c8ed0720b42358838fbb7942f94c9768a97ac.json",
+  "versions": [
+    {
+      "sha256": "5ba8ef53e823bdf7ebc8c9522c9c8ed0720b42358838fbb7942f94c9768a97ac",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__real@40000000",
+        "__real@37800080",
+        "__CxxFrameHandler3",
+        "?Functioncd7630@BSXAudio2Audio@@QEAAPEAVIXAudio2SourceVoice@@PEBUtWAVEFORMATEX@@AEBV?$BSTSmallArray@VRequest@BSAudioMonitor@@$01@@PEAUIXAudio2VoiceCallback@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_monitorLock3273af8@@3VBSSpinLock@@A",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "memset",
+        "?g_reverbVoice3273ae0@@3PEAVIXAudio2SubmixVoice@@EA",
+        "?g_monitorSlots20cc7e0@@3V?$BSTSmallArray@UXAudio2Monitor@@$07@@A",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

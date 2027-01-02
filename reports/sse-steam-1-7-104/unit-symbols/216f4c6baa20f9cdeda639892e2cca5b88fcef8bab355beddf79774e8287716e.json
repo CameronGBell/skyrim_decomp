@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3fc90fdb": {
+      "rva": 28687920,
+      "size": null
+    },
+    "__real@40c90fdb": {
+      "rva": 25089696,
+      "size": null
+    },
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "?UpdateDelayedParameters@ThirdPersonState@@QEAAXXZ": {
+      "rva": 9431088,
+      "size": 699
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?g_fMouseWheelZoomSpeed20ba5c8@@3VSetting@@A": {
+      "rva": 34317768,
+      "size": null
+    },
+    "?g_secondsSinceLastFrame3275608@@3MA": {
+      "rva": 52909576,
+      "size": null
+    },
+    "?g_fChaseCameraSpeed20ba6d0@@3VSetting@@A": {
+      "rva": 34318032,
+      "size": null
+    },
+    "?g_fChaseCameraMaxAngle20ba6e8@@3VSetting@@A": {
+      "rva": 34318056,
+      "size": null
+    },
+    "fmodf": {
+      "rva": 22714510,
+      "size": null
+    },
+    "?g_fShoulderDollySpeed20ba670@@3VSetting@@A": {
+      "rva": 34317936,
+      "size": null
+    },
+    "?g_fMinCurrentZoom20ba568@@3VSetting@@A": {
+      "rva": 34317672,
+      "size": null
+    },
+    "?ForceFirstPerson@PlayerCamera@@QEAAXXZ": {
+      "rva": 9407968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3fc90fdb",
+        "rva": "0x1b5be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c90fdb",
+        "rva": "0x17ed6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateDelayedParameters@ThirdPersonState@@QEAAXXZ",
+        "rva": "0x8fe830",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fMouseWheelZoomSpeed20ba5c8@@3VSetting@@A",
+        "rva": "0x20ba5c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_secondsSinceLastFrame3275608@@3MA",
+        "rva": "0x3275608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fChaseCameraSpeed20ba6d0@@3VSetting@@A",
+        "rva": "0x20ba6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fChaseCameraMaxAngle20ba6e8@@3VSetting@@A",
+        "rva": "0x20ba6e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "fmodf",
+        "rva": "0x15a988e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fShoulderDollySpeed20ba670@@3VSetting@@A",
+        "rva": "0x20ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fMinCurrentZoom20ba568@@3VSetting@@A",
+        "rva": "0x20ba568",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForceFirstPerson@PlayerCamera@@QEAAXXZ",
+        "rva": "0x8f8de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

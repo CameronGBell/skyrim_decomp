@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/caf414089b0366f4dcce63f8aee4550f17fad1ba079b4b2385158eaf113445a0.json",
+  "versions": [
+    {
+      "sha256": "caf414089b0366f4dcce63f8aee4550f17fad1ba079b4b2385158eaf113445a0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetWaitingForLatent@VirtualMachine_14b9ee0@Internal@BSScript@@QEAAXI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "__chkstk",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?Lookup@?$BSTHashMap@IV?$BSTSmartPointer@VStack@BSScript@@@@@@QEBA_NAEBIAEAV?$BSTSmartPointer@VStack@BSScript@@@@@Z",
+        "?kText_1b2a910@@3QBDB",
+        "?WriteTrace@Stack@BSScript@@QEAAXPEBDW4Severity@ErrorLogger@2@PEADI@Z",
+        "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "?SetAtImpl@?$BSTScatterTable@IV?$BSTSmartPointer@VStack@BSScript@@@@@@QEAA_NAEBIAEBV?$BSTSmartPointer@VStack@BSScript@@@@AEAU?$NoOpPreviousValueFunctor@V?$BSTSmartPointer@VStack@BSScript@@@@@@@Z",
+        "?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "?IncRef@Object@BSScript@@QEAAXXZ",
+        "?UnlockForRunning@BSScript@@YAXPEAVObject@1@PEBVStack@1@@Z",
+        "?DecRef@Object@BSScript@@QEAAIXZ",
+        "??1Object@BSScript@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1Stack@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?kText_1b2a970@@3QBDB",
+        "?FormatString@@YAHPEAD_KPEBDZZ",
+        "?kText_1b2a9d0@@3QBDB",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VStack@BSScript@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

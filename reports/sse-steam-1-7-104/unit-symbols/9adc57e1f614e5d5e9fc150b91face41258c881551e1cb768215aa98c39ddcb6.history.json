@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9adc57e1f614e5d5e9fc150b91face41258c881551e1cb768215aa98c39ddcb6.json",
+  "versions": [
+    {
+      "sha256": "9adc57e1f614e5d5e9fc150b91face41258c881551e1cb768215aa98c39ddcb6",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__xmm@80000000800000008000000080000000",
+        "__CxxFrameHandler3",
+        "??0LocalMapCamera@@QEAA@XZ",
+        "??0TESCamera@@QEAA@XZ",
+        "??_7LocalMapCamera@@6B@",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiCamera@@QEAA@XZ",
+        "??0NiNode@@QEAA@I@Z",
+        "__libm_sse2_sincosf_",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "??_7DefaultState@LocalMapCamera@@6B@",
+        "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z",
+        "??1TESCamera@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VDefaultState@LocalMapCamera@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiCamera@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

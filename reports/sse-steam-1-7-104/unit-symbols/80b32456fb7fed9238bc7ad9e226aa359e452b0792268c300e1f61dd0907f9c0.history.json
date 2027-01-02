@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80b32456fb7fed9238bc7ad9e226aa359e452b0792268c300e1f61dd0907f9c0.json",
+  "versions": [
+    {
+      "sha256": "80b32456fb7fed9238bc7ad9e226aa359e452b0792268c300e1f61dd0907f9c0",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__ImageBase",
+        "?Function26bb70@TESEffectShader@@QEAAXPEAVBSParticleShaderProperty@@PEAVNiAlphaProperty@@PEAVNiSourceTexture@@2@Z",
+        "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "?Function1532f60@BSParticleShaderProperty@@QEAAX_N@Z",
+        "?g_blendModes207ac08@@3PAW4AlphaFunction@NiAlphaProperty@@A",
+        "?g_depthModes207ac38@@3PAW4DepthStencilDepthMode@BSGraphics@@A",
+        "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z"
+      ]
+    }
+  ]
+}

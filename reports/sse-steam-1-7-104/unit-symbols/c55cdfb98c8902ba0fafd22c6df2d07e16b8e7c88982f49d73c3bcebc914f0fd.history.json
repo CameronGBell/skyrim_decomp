@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c55cdfb98c8902ba0fafd22c6df2d07e16b8e7c88982f49d73c3bcebc914f0fd.json",
+  "versions": [
+    {
+      "sha256": "c55cdfb98c8902ba0fafd22c6df2d07e16b8e7c88982f49d73c3bcebc914f0fd",
+      "base": null,
+      "added": [
+        "?ComputeCurrentPathDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBUPathFollowerStateUpdateData@@AEAVNiPoint3@@@Z",
+        "?ComputeCurrentPathDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBVBSPathingSolution@@AEBVNiPoint3@@M1AEAV3@@Z"
+      ]
+    }
+  ]
+}

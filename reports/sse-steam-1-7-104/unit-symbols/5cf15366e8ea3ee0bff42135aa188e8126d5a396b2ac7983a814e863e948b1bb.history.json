@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cf15366e8ea3ee0bff42135aa188e8126d5a396b2ac7983a814e863e948b1bb.json",
+  "versions": [
+    {
+      "sha256": "5cf15366e8ea3ee0bff42135aa188e8126d5a396b2ac7983a814e863e948b1bb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSResourceNiBinaryStream@@QEAA@PEBD_NPEAVLocation@BSResource@@@Z",
+        "??0NiBinaryStream@@QEAA@XZ",
+        "??_7BSResourceNiBinaryStream@@6B@",
+        "?Functionf01910@@YAIPEAVNiBinaryStream@@PEAXIPEAII@Z",
+        "?Functionf01980@@YAIPEAVNiBinaryStream@@PEBXIPEAII@Z",
+        "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "??1NiBinaryStream@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

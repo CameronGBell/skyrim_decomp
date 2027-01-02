@@ -1,0 +1,254 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "aacb82be4c7a5d3cdef44f4645c9401d19f66f36e1c31f80f939cca680422b2b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSString_10d710.h",
+          "reconstruction/bscore/BSTArray_ce0980.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsmain/Setting_116fda0.h",
+          "reconstruction/bsscaleform/GFxValue.h",
+          "reconstruction/bsscaleform/GPtr_cf3250.h",
+          "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.cpp",
+          "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.h",
+          "reconstruction/skyrim_shared/forms/TESDataHandler_1c3380.h",
+          "reconstruction/skyrim_shared/forms/TESFile_1c9b20.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "bded959bfbf72cf907492496095462ca4947056c",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "3755b09df9667213d3499852d701e2bf11914fcb",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e5e6622b2b1b786430ecbc65fb819d3a22be49a1467c5b2d523d93733f03ef25",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "39f5132846c7835f3c7359ea71320cf4ae83f6c346db67786a203f3341c68b9e",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53223770618,
+    "rva": "0x98fcc0",
+    "schema": 2,
+    "source_sha256": "7ef2990872cf1cfa3ba84445341b17199532160075a96927a36ff90df0146338",
+    "status": "pass",
+    "symbols": [
+      "?UpdateSaveLoadListLoading@UISaveLoadManager@@QEAAXAEBV?$GPtr@VGFxMovieView@@@@_N@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e5e6622b2b1b786430ecbc65fb819d3a22be49a1467c5b2d523d93733f03ef25",
+      "normalized_sha256": "39f5132846c7835f3c7359ea71320cf4ae83f6c346db67786a203f3341c68b9e",
+      "rva": 10026176,
+      "size": 1185
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x98fcc0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "0c36dbf80e7af3cca205cdcc465b612ddfb6cabdd65ba05fdc97897a39d77ec7",
+          "code_sections": 6,
+          "object_sha256": "aacb82be4c7a5d3cdef44f4645c9401d19f66f36e1c31f80f939cca680422b2b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 200,
+          "code_bytes_exact": 985,
+          "code_bytes_total": 1185,
+          "eh": {
+            "bytes": 256,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 28,
+            "ref_fields": 28,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 14,
+              "unwind_map_entry": 8
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 20,
+          "funclet_bytes_exact": 40,
+          "funclet_bytes_total": 60,
+          "funclet_end_evidence": {
+            "compared-code": 4,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23878446,
+              12
+            ],
+            [
+              23878458,
+              12
+            ],
+            [
+              23878470,
+              12
+            ],
+            [
+              23878482,
+              12
+            ],
+            [
+              23878494,
+              12
+            ]
+          ],
+          "funclet_sections": 5,
+          "relocations_by_type": {
+            "REL32": 55
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10026176,
+          "size": 1185,
+          "symbol": "?UpdateSaveLoadListLoading@UISaveLoadManager@@QEAAXAEBV?$GPtr@VGFxMovieView@@@@_N@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.cpp",
+          "source_revision": "7ef2990872cf1cfa3ba84445341b17199532160075a96927a36ff90df0146338"
+        },
+        "symbol_map_sha256": "585a39f5c6acb847a04f25eebd9b93ac70b2462a2ad07b8fb01db0313b5f9768",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x98fcc0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.cpp",
+    "digest": "7ef2990872cf1cfa3ba84445341b17199532160075a96927a36ff90df0146338",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSString_10d710.h",
+      "reconstruction/bscore/BSTArray_ce0980.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsmain/Setting_116fda0.h",
+      "reconstruction/bsscaleform/GFxValue.h",
+      "reconstruction/bsscaleform/GPtr_cf3250.h",
+      "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.cpp",
+      "reconstruction/skyrim/interface/UISaveLoadManager_98fcc0.h",
+      "reconstruction/skyrim_shared/forms/TESDataHandler_1c3380.h",
+      "reconstruction/skyrim_shared/forms/TESFile_1c9b20.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/585a39f5c6acb847a04f25eebd9b93ac70b2462a2ad07b8fb01db0313b5f9768.json",
+    "sha256": "585a39f5c6acb847a04f25eebd9b93ac70b2462a2ad07b8fb01db0313b5f9768"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

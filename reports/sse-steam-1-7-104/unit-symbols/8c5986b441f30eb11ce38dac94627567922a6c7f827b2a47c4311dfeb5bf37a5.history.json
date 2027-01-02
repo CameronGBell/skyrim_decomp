@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c5986b441f30eb11ce38dac94627567922a6c7f827b2a47c4311dfeb5bf37a5.json",
+  "versions": [
+    {
+      "sha256": "8c5986b441f30eb11ce38dac94627567922a6c7f827b2a47c4311dfeb5bf37a5",
+      "base": null,
+      "added": [
+        "__real@442b983c",
+        "__real@c0000000",
+        "__real@bf800000",
+        "__real@3f800000",
+        "__real@40490fdb",
+        "?ApplyGravity@Projectile@@QEAA_NAEBVNiPoint3@@M@Z",
+        "acosf",
+        "?g_angleMin192afdc@@3MB",
+        "?g_angleMax192afd0@@3MB",
+        "?SetRotationX@TESObjectREFR@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

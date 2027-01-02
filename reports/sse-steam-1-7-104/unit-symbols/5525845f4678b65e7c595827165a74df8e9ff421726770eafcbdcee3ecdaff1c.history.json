@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5525845f4678b65e7c595827165a74df8e9ff421726770eafcbdcee3ecdaff1c.json",
+  "versions": [
+    {
+      "sha256": "5525845f4678b65e7c595827165a74df8e9ff421726770eafcbdcee3ecdaff1c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f000000",
+        "__real@3c6a161e",
+        "?RunExplosionLOSPick@MagicCaster@@SA_NAEBVNiPoint3@@PEAVActor@@@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?g_collisionFilter21a3e00@@3PEAVbhkCollisionFilter@@EA",
+        "?SetLayerBitfield@bhkCollisionFilter@@QEAAXH_K@Z",
+        "?GetHeight@Actor@@QEBAMXZ",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ"
+      ]
+    }
+  ]
+}

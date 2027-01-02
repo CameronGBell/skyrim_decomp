@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/769b6ce5f616f86dfe4bfbd3e8c2b2b216869efd82dfb30e6a3fc2e1cedb6b24.json",
+  "versions": [
+    {
+      "sha256": "769b6ce5f616f86dfe4bfbd3e8c2b2b216869efd82dfb30e6a3fc2e1cedb6b24",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitSDM@TESTopic@@SAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_dialogueSubtypeTable209ce50@@3PAUDialogueSubtypeInfo@@A",
+        "?g_dialogueTypeTable209cdd0@@3PAUDialogueTypeInfo@@A",
+        "??_7?$SettingT@VGameSettingCollection@@@@6B@",
+        "?g_topicSubtypeTextFormat18631f0@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_emptyText1b58020@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?GetSingleton@GameSettingCollection@@SAPEAV1@XZ",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1Setting@@UEAA@XZ"
+      ]
+    }
+  ]
+}

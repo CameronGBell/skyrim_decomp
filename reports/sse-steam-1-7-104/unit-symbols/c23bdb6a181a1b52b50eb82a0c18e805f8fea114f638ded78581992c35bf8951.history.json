@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c23bdb6a181a1b52b50eb82a0c18e805f8fea114f638ded78581992c35bf8951.json",
+  "versions": [
+    {
+      "sha256": "c23bdb6a181a1b52b50eb82a0c18e805f8fea114f638ded78581992c35bf8951",
+      "base": null,
+      "added": [
+        "?ProcessButton@FavoritesMenu@@UEAA_NPEAVButtonEvent@@@Z",
+        "?g_fHotKeyDelay20babf8@@3VSetting@@A",
+        "?Function92cef0@@YACAEBVBSFixedString@@@Z",
+        "?Function92e110@FavoritesMenu@@QEAAXC@Z"
+      ]
+    }
+  ]
+}

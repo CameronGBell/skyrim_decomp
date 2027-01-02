@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c16b0ddf93834f66bfee402551e41433f3acb09e76bb65e78598a867f2ac190a.json",
+  "versions": [
+    {
+      "sha256": "c16b0ddf93834f66bfee402551e41433f3acb09e76bb65e78598a867f2ac190a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckIsLocAlreadyAliased@TESQuest@@QEBA_NPEAVBGSLocation@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ"
+      ]
+    }
+  ]
+}

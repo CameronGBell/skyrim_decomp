@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/216f4c6baa20f9cdeda639892e2cca5b88fcef8bab355beddf79774e8287716e.json",
+  "versions": [
+    {
+      "sha256": "216f4c6baa20f9cdeda639892e2cca5b88fcef8bab355beddf79774e8287716e",
+      "base": null,
+      "added": [
+        "__real@3fc90fdb",
+        "__real@40c90fdb",
+        "__real@3c8efa35",
+        "?UpdateDelayedParameters@ThirdPersonState@@QEAAXXZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?g_fMouseWheelZoomSpeed20ba5c8@@3VSetting@@A",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?g_fChaseCameraSpeed20ba6d0@@3VSetting@@A",
+        "?g_fChaseCameraMaxAngle20ba6e8@@3VSetting@@A",
+        "fmodf",
+        "?g_fShoulderDollySpeed20ba670@@3VSetting@@A",
+        "?g_fMinCurrentZoom20ba568@@3VSetting@@A",
+        "?ForceFirstPerson@PlayerCamera@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a31e196e71bc67a5fb70558317494d8db1177e8f1b89a9bc3e5c40e8c1a2415.json",
+  "versions": [
+    {
+      "sha256": "4a31e196e71bc67a5fb70558317494d8db1177e8f1b89a9bc3e5c40e8c1a2415",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__real@3b808081",
+        "__real@3f800000",
+        "?GetMainTexture@TESObjectLAND@@QEBAPEAVTESLandTexture@@EG@Z"
+      ]
+    }
+  ]
+}

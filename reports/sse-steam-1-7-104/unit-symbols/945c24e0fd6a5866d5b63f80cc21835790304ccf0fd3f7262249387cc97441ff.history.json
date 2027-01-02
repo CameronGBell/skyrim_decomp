@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/945c24e0fd6a5866d5b63f80cc21835790304ccf0fd3f7262249387cc97441ff.json",
+  "versions": [
+    {
+      "sha256": "945c24e0fd6a5866d5b63f80cc21835790304ccf0fd3f7262249387cc97441ff",
+      "base": null,
+      "added": [
+        "?ClipPolygonAgainstPlane@BSTempEffectSimpleDecal@@SAHAEBUNiPlane@@HPEBHPEBT__m128@@2PEAHPEAT3@4@Z",
+        "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3f666666": {
+      "rva": 25300516,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__real@3de38e39": {
+      "rva": 25288680,
+      "size": null
+    },
+    "__real@437f0000": {
+      "rva": 28688236,
+      "size": null
+    },
+    "?GatherGrassParams@TESObjectLAND@@QEBAIHHPEAUGrassParam@@I@Z": {
+      "rva": 2816800,
+      "size": 2131
+    },
+    "?g_texturePctThreshold207b8a8@@3VSetting@@A": {
+      "rva": 34060456,
+      "size": null
+    },
+    "?g_maxGrassTypesPerTexture207b890@@3VSetting@@A": {
+      "rva": 34060432,
+      "size": null
+    },
+    "?Function2b6f90@TESLandTexture@@QEAAPEAULandGrassList@@XZ": {
+      "rva": 2846608,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?g_waveOffsetRange207ac80@@3VSetting@@A": {
+      "rva": 34057344,
+      "size": null
+    },
+    "?GetDefaultTexturePercent@TESObjectLAND@@QEBAMHH@Z": {
+      "rva": 2797120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f666666",
+        "rva": "0x1820e24",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3de38e39",
+        "rva": "0x181dfe8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@437f0000",
+        "rva": "0x1b5bf6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GatherGrassParams@TESObjectLAND@@QEBAIHHPEAUGrassParam@@I@Z",
+        "rva": "0x2afb20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texturePctThreshold207b8a8@@3VSetting@@A",
+        "rva": "0x207b8a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_maxGrassTypesPerTexture207b890@@3VSetting@@A",
+        "rva": "0x207b890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2b6f90@TESLandTexture@@QEAAPEAULandGrassList@@XZ",
+        "rva": "0x2b6f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_waveOffsetRange207ac80@@3VSetting@@A",
+        "rva": "0x207ac80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultTexturePercent@TESObjectLAND@@QEBAMHH@Z",
+        "rva": "0x2aae40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

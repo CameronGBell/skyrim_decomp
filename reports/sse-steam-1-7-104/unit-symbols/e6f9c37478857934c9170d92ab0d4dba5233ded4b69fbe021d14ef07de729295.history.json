@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e6f9c37478857934c9170d92ab0d4dba5233ded4b69fbe021d14ef07de729295.json",
+  "versions": [
+    {
+      "sha256": "e6f9c37478857934c9170d92ab0d4dba5233ded4b69fbe021d14ef07de729295",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@4151999a",
+        "__real@3f8ccccd",
+        "__real@41533333",
+        "__real@3f99999a",
+        "__real@419a6666",
+        "__real@3fa66666",
+        "__real@40c90fdb",
+        "__real@c0c90fdb",
+        "__real@42a2f983",
+        "__ImageBase",
+        "__real@3f000000",
+        "__real@3fd9999a",
+        "__real@3e99999a",
+        "__real@42d3ddf7",
+        "__real@42b345aa",
+        "__real@4253ddf7",
+        "__real@4318619e",
+        "__real@43747644",
+        "__real@4292ad5d",
+        "__real@3daaaaaa",
+        "__real@3e4ccccd",
+        "__real@bf800000",
+        "?Update@TESObjectLIGH@@QEAAXAEBV?$NiPointer@VNiLight@@@@PEAVTESObjectREFR@@M@Z",
+        "?g_lightOffLimit1b3d4d8@@3MB",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?TryQueueLightRemove@ShadowSceneNode@@QEAAXPEAVNiLight@@@Z",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?RandomFloat1d6e40@@YAMMM@Z",
+        "?g_sineTable331c6f0@@3PAMA",
+        "?GetFade@TESObjectREFR@@QEAAMM@Z",
+        "?g_cosineTable331cef0@@3PAMA",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueUpdateNiObject@TaskQueueInterface@@QEAAXPEAVNiAVObject@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z"
+      ]
+    }
+  ]
+}

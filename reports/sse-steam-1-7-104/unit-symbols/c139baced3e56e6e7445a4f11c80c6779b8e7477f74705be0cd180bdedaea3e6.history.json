@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c139baced3e56e6e7445a4f11c80c6779b8e7477f74705be0cd180bdedaea3e6.json",
+  "versions": [
+    {
+      "sha256": "c139baced3e56e6e7445a4f11c80c6779b8e7477f74705be0cd180bdedaea3e6",
+      "base": null,
+      "added": [
+        "?ReadWString@BSFile@@UEAAIAEAV?$BSStringT@_W$0?0VDynamicMemoryManagementPol@@@@I@Z",
+        "?Set@?$BSStringT@_W$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEB_WI@Z",
+        "?Function10c1d0@@YAHPEAX_KPEBX1@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z"
+      ]
+    }
+  ]
+}

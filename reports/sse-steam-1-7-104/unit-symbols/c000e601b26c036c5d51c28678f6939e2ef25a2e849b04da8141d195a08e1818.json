@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveStacks@VirtualMachine_14c1160@Internal@BSScript@@QEAA_NAEAVBSStorage@@@Z": {
+      "rva": 21762400,
+      "size": 115
+    },
+    "?Function14c43f0@Internal@BSScript@@YAXAEAV?$BSTScatterTable@IV?$BSTSmartPointer@VStack@BSScript@@@@@@PEAUWriteStacksFunctor@12@@Z": {
+      "rva": 21775344,
+      "size": null
+    },
+    "?kText_1b2b468@@3QBDB": {
+      "rva": 28488808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveStacks@VirtualMachine_14c1160@Internal@BSScript@@QEAA_NAEAVBSStorage@@@Z",
+        "rva": "0x14c1160",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function14c43f0@Internal@BSScript@@YAXAEAV?$BSTScatterTable@IV?$BSTSmartPointer@VStack@BSScript@@@@@@PEAUWriteStacksFunctor@12@@Z",
+        "rva": "0x14c43f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1b2b468@@3QBDB",
+        "rva": "0x1b2b468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94e9d6a333291a866fbd25a79a05b7336e96400ceb87688bed38a1ff55490185.json",
+  "versions": [
+    {
+      "sha256": "94e9d6a333291a866fbd25a79a05b7336e96400ceb87688bed38a1ff55490185",
+      "base": null,
+      "added": [
+        "?SetShaderFadeStart@BGSGrassManager@@QEAAXXZ",
+        "?fGrassStartFadeDistance_20793e0@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "?g_grassFadeScale2079390@@3MA",
+        "?SetGrassFade@@YAXMMMM@Z"
+      ]
+    }
+  ]
+}

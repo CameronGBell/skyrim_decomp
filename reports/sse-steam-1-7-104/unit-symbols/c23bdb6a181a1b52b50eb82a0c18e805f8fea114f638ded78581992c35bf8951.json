@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessButton@FavoritesMenu@@UEAA_NPEAVButtonEvent@@@Z": {
+      "rva": 9620896,
+      "size": 136
+    },
+    "?g_fHotKeyDelay20babf8@@3VSetting@@A": {
+      "rva": 34319352,
+      "size": null
+    },
+    "?Function92cef0@@YACAEBVBSFixedString@@@Z": {
+      "rva": 9621232,
+      "size": null
+    },
+    "?Function92e110@FavoritesMenu@@QEAAXC@Z": {
+      "rva": 9625872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessButton@FavoritesMenu@@UEAA_NPEAVButtonEvent@@@Z",
+        "rva": "0x92cda0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fHotKeyDelay20babf8@@3VSetting@@A",
+        "rva": "0x20babf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function92cef0@@YACAEBVBSFixedString@@@Z",
+        "rva": "0x92cef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function92e110@FavoritesMenu@@QEAAXC@Z",
+        "rva": "0x92e110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

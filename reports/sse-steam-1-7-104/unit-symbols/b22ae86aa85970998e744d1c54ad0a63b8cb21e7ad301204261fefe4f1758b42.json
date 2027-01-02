@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c6a161e": {
+      "rva": 25157212,
+      "size": null
+    },
+    "?ApplyTransformToMeshShapes@TESObjectREFR@@QEAAXPEAVNiAVObject@@@Z": {
+      "rva": 3054368,
+      "size": 745
+    },
+    "?GetCollisionObject@NiAVObject@@QEAAPEAVbhkCollisionObject@@XZ": {
+      "rva": 1638560,
+      "size": null
+    },
+    "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ": {
+      "rva": 3121552,
+      "size": null
+    },
+    "?NiRTTI_bhkNiTriStripsShape@@3UNiRTTILink@@B": {
+      "rva": 53705136,
+      "size": null
+    },
+    "?NiRTTI_bhkPackedNiTriStripsShape@@3UNiRTTILink@@B": {
+      "rva": 53705176,
+      "size": null
+    },
+    "?NiRTTI_bhkBvTreeShape@@3UNiRTTILink@@B": {
+      "rva": 53705112,
+      "size": null
+    },
+    "?GetChildShape2fa220@bhkBvTreeShape@@QEBAPEAVbhkShape@@XZ": {
+      "rva": 3121696,
+      "size": null
+    },
+    "?ApplyTransform1084250@hkNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z": {
+      "rva": 17318480,
+      "size": null
+    },
+    "?ApplyTransform1086bf0@hkPackedNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z": {
+      "rva": 17329136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c6a161e",
+        "rva": "0x17fde5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTransformToMeshShapes@TESObjectREFR@@QEAAXPEAVNiAVObject@@@Z",
+        "rva": "0x2e9b20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCollisionObject@NiAVObject@@QEAAPEAVbhkCollisionObject@@XZ",
+        "rva": "0x1900a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "rva": "0x2fa190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_bhkNiTriStripsShape@@3UNiRTTILink@@B",
+        "rva": "0x33379b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_bhkPackedNiTriStripsShape@@3UNiRTTILink@@B",
+        "rva": "0x33379d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_bhkBvTreeShape@@3UNiRTTILink@@B",
+        "rva": "0x3337998",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetChildShape2fa220@bhkBvTreeShape@@QEBAPEAVbhkShape@@XZ",
+        "rva": "0x2fa220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTransform1084250@hkNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z",
+        "rva": "0x1084250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTransform1086bf0@hkPackedNiTriStripsShape@@QEAAXAEBUhkTransform@@@Z",
+        "rva": "0x1086bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

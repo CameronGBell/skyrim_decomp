@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4a55a8a540537af3a64e31272874529d1172aa7b452ab6ad409757f6b97abba.json",
+  "versions": [
+    {
+      "sha256": "c4a55a8a540537af3a64e31272874529d1172aa7b452ab6ad409757f6b97abba",
+      "base": null,
+      "added": [
+        "__real@3a83126f",
+        "?GetLevel@TESActorBaseData@@QEBAGXZ",
+        "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A"
+      ]
+    }
+  ]
+}

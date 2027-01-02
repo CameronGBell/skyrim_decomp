@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df7eea8d74b74ffd202484b4fd4169fc132db50ebee401a3dee36e60c508f773.json",
+  "versions": [
+    {
+      "sha256": "df7eea8d74b74ffd202484b4fd4169fc132db50ebee401a3dee36e60c508f773",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "?UpdateRainOcclusionData@Precipitation@@QEAAXPEBVBGSShaderParticleGeometryData@@@Z",
+        "?GetSingleton@Sky@@SAPEAV1@XZ",
+        "?fPrecipWindMult_209e558@@3VSetting@@A",
+        "?GetWindVector@@YAXMMAEAVNiPoint3@@@Z",
+        "?g_precipDirection31e0d68@@3VNiPoint3@@A"
+      ]
+    }
+  ]
+}

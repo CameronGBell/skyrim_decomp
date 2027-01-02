@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e68b002187ae4c1340a8bc651e99b1b645699171f486ca6785c3ab185f2d53c.json",
+  "versions": [
+    {
+      "sha256": "8e68b002187ae4c1340a8bc651e99b1b645699171f486ca6785c3ab185f2d53c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearAliases@TESQuest@@QEAAXXZ",
+        "??0ReferenceListLock2057e0@@QEAA@XZ",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?ReserveAliasedForms@TESQuest@@QEAAX_N@Z",
+        "?g_ioManager331f570@@3PEAVIOManager@@EA",
+        "?CancelTask@IOManager@@QEAAXPEAVQueuedPromoteQuestTask@@PEAX@Z",
+        "?g_nullHandle219e55c@@3IB",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?g_refAliasTypeName31e0290@@3VBSFixedString@@B",
+        "?RemoveFromRef@BGSRefAlias@@QEBAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?g_persistence219e5b8@@3PEAVBGSDynamicPersistenceManager@@EA",
+        "?DemoteAll@BGSDynamicPersistenceManager@@QEAAXAEBV?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@@@VBSTArrayHeapAllocator@@@@PEAVTESForm@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??$IgnoreEntry@IPEAVBGSLocation@@@@YAXAEBIAEBQEAVBGSLocation@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??3@YAXPEAX_K@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1ReferenceListLock2057e0@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

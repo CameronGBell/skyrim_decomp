@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf39218a947f3e1aa4dc14cde1e85eac15a63e4c077eedb3f023c6264520c889.json",
+  "versions": [
+    {
+      "sha256": "cf39218a947f3e1aa4dc14cde1e85eac15a63e4c077eedb3f023c6264520c889",
+      "base": null,
+      "added": [
+        "__real@3c0efa35",
+        "__xmm@80000000800000008000000080000000",
+        "?Function516f50@BGSTerrainManager@@QEAAXPEAVNiCamera@@@Z",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "tanf"
+      ]
+    }
+  ]
+}
