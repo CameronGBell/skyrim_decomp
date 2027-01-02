@@ -89504,6 +89504,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj1094480` | `Function1094480` (GUESS) | `sse-steam-1-7-104` / `0x1094480` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1094480.json` | matched | full | - |
 | `unmapped/leaves/StaticDataReaders` | `Function1094490` (GUESS) | `sse-steam-1-7-104` / `0x1094490` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1094490.json` | matched | full | - |
 | `unmapped/support/FreeFunction_10944a0` | `Function10944a0` (GUESS) | `sse-steam-1-7-104` / `0x10944a0` / 206 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10944a0.json` | matched | full | - |
+| `bssystem/BSStream_1094960` | `BSStream::Function1094960` (GUESS) | `sse-steam-1-7-104` / `0x1094960` / 127 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1094960.json` | matched | full | - |
 | `bshavok/hkpMoppCode_10949f0` | `BSStream::Function10949f0` (GUESS) | `sse-steam-1-7-104` / `0x10949f0` / 272 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x10949f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1094d30` | `Function1094d30` (GUESS) | `sse-steam-1-7-104` / `0x1094d30` / 503 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1094d30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1095180` | `Function1095180` (GUESS) | `sse-steam-1-7-104` / `0x1095180` / 162 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1095180.json` | matched | full | - |

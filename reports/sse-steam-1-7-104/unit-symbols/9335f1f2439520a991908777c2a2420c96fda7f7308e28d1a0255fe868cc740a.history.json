@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9335f1f2439520a991908777c2a2420c96fda7f7308e28d1a0255fe868cc740a.json",
+  "versions": [
+    {
+      "sha256": "9335f1f2439520a991908777c2a2420c96fda7f7308e28d1a0255fe868cc740a",
+      "base": null,
+      "added": [
+        "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "?Function1094960@BSStream@@SA_NAEBUVectorArray@@0@Z",
+        "?g_absolute17f3db0@@3T__m128@@B"
+      ]
+    }
+  ]
+}
