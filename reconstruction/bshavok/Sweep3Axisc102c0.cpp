@@ -6,6 +6,7 @@
 // CI hash: 0xc102c0 ?CompareBoxLists@Sweep3Axisc102c0@@QEBAXPEBVhkpBpNode@hkp3AxisSweep@@H0HW4MarkerMode@1@AEAU?$hkArray@VhkpBroadPhaseHandlePair@@@@@Z
 // AreDisjointInYZ, ReserveOne, ConstructElements, ExpandOne, PushBack, IndexOf, CopyItems, RemoveAt, HandleValue, GetMarker, kSignBits, kMarkerBit, kCapacityMask: GUESS(low)
 // a_first, a_second, a_array, a_elements, a_count, a_value, a_to, a_from, a_index, a_node, a_markers, i, offset, firstMarker, other, maxX, nodeIndex, marker, pair: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp:1412 (CC0-1.0); the merged hkpBroadPhase_c0cfe0.cpp, which AreDisjointInYZ comes from through Sweep3Axisc10610, credits it
 // Adapted bodies: AreDisjointInYZ, ConstructElements and ExpandOne, from the merged bshavok/Sweep3Axisc10610
 #include "Sweep3Axisc102c0.h"
 

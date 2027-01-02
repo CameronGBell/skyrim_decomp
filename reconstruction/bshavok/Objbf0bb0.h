@@ -4,8 +4,8 @@
 // hkaKeyFrameHierarchyUtilityControlData, hierarchyGain, velocityDamping, accelerationGain, velocityGain, positionGain, positionMaxLinearVelocity, positionMaxAngularVelocity, snapGain, snapMaxLinearVelocity, snapMaxAngularVelocity, snapMaxLinearDistance, snapMaxAngularDistance: OBSERVED; names and offsets from the image's reflection data
 // hkaKeyFrameHierarchyUtilityControlData is declared again here: the merged header with it brings another hkArray than hkaRagdollInstance_bf34e0.h.
 // Objbf0bb0: GUESS(low) STANDIN; the class whose destructor is the merged bshavok/ArrayOwner_bf0ed0, with typed members
-// KeyframedBodies, numBodies, bodies, parentIndices, unk18, unk20, BodyStatebf0bb0, unk00, settings, settingsOfBody, keyframed, states, ragdoll, parentBodies, RecordStates, a_ragdoll, a_bodies, a_states: GUESS(low)
-// hkaRagdollInstance, hkaSkeleton, hkArray, hkReferencedObject: from hkaRagdollInstance_bf34e0.h, labelled there
+// KeyframedBodies, numBodies, bodies, parentIndices, unk18, unk20, BodyStatebf0bb0, position, rotation, linearVelocity, angularVelocity, settings, settingsOfBody, keyframed, states, ragdoll, parentBodies, RecordStates, a_ragdoll, a_bodies, a_states: GUESS(low)
+// hkaRagdollInstance, hkaSkeleton, hkArray, hkReferencedObject: from hkaRagdollInstance_bf34e0.h, labelled there; hkVector4: from hkReferencedObject_af3a50.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -65,10 +65,13 @@ struct KeyframedBodies
 };
 static_assert(sizeof(KeyframedBodies) == 0x28, "KeyframedBodies size");
 
-// guess: where a body is and how it moves.
+// Where a body is and how it moves; the members are the ones that the merged unmapped/support/Ownerc45260_c45260 fills in.
 struct BodyStatebf0bb0
 {
-    std::uint64_t unk00[8];  // 00
+    hkVector4 position;         // 00
+    hkVector4 rotation;         // 10, a quaternion
+    hkVector4 linearVelocity;   // 20
+    hkVector4 angularVelocity;  // 30
 };
 static_assert(sizeof(BodyStatebf0bb0) == 0x40, "BodyStatebf0bb0 size");
 
