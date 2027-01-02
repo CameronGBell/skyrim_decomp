@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5257f0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "RAII holder, unique_ptr, volatile state, and constructor-body source shapes",
+        "register/stack schedule probes and EH cleanup funclets"
+      ],
+      "still_differs": "Candidate function length is 765 bytes; task range is 781 bytes.",
+      "suspected_cause": "EH cleanup shape and stack/register schedule still differ from the target; the local comparator has no gain across attempts.",
+      "best_similarity": 10.76,
+      "similarity_basis": "aligned matching bytes reported by local compare: 84 of 781",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

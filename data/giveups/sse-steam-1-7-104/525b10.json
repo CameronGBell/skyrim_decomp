@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x525b10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "structured reconstruction with direct member access and actor pointer cleanup",
+        "moving null actor target across overlap loop"
+      ],
+      "still_differs": "Candidate function length is 777 bytes; task range is 782 bytes.",
+      "suspected_cause": "Target home-saves this and assigns registers differently; source shape still differs.",
+      "best_similarity": 33.5,
+      "similarity_basis": "aligned matching bytes reported by local compare: 262 of 782",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
