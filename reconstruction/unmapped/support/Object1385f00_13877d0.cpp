@@ -12,8 +12,8 @@
 
 namespace
 {
-// Starts a child that has not been started, and updates it unless it is done.
-void UpdateChild(Job130a960* a_child)
+// Starts a child that has not been started, and updates it unless it is done. Returns whether it is done then.
+inline bool UpdateChild(Job130a960* a_child)
 {
     if (!a_child->Slot06()) {
         if (!a_child->started) {
@@ -22,8 +22,7 @@ void UpdateChild(Job130a960* a_child)
         }
         a_child->Slot03();
     }
-    // NOTE: original quirk: asks again whether the child is done and ignores the answer.
-    a_child->Slot06();
+    return a_child->Slot06();
 }
 }  // namespace
 
