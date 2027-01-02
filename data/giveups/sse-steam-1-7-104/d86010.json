@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the movie loader, stack and counted string. Tried a referenced progress pair with distinct insert and update helpers."
+      ],
+      "still_differs": "528 of 545 bytes agree. Setting up the references overlaps hashing the key and storing the two counts in a different order.",
+      "suspected_cause": "Passing a temporary through the full update method changes the frame. The construction of the new entry seems more important.",
+      "best_similarity": 96.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

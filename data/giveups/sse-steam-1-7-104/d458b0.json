@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared load states, an adopted resource reference and counted loader and player pointers with placement allocation."
+      ],
+      "still_differs": "The counted loader fixed the first constructor. The movie arguments and the saved heap lifetime around the resource key still differ.",
+      "suspected_cause": "The heap may be kept by the key scope rather than the resource. Counting the last context as well changed both constructors.",
+      "best_similarity": 89.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

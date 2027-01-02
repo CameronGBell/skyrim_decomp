@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function5e85e0@Obj5e85e0@@QEAAXXZ": {
+      "rva": 6194656,
+      "size": 302
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_playerCellSource32119e8@@3PEAV?$BSTEventSource@UBGSActorCellEvent@@@@EA": {
+      "rva": 52500968,
+      "size": null
+    },
+    "?g_cellAcousticSpaceListener20b4be0@@3V?$BSTEventSink@UBGSActorCellEvent@@@@A": {
+      "rva": 34294752,
+      "size": null
+    },
+    "?Add@?$BSTEventSource@UBGSActorCellEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSActorCellEvent@@@@@Z": {
+      "rva": 6206208,
+      "size": null
+    },
+    "?g_ui219e5c0@@3PEAVUI@@EA": {
+      "rva": 35251648,
+      "size": null
+    },
+    "?g_menuModeChangeListener20b4be8@@3V?$BSTEventSink@VMenuModeChangeEvent@@@@A": {
+      "rva": 34294760,
+      "size": null
+    },
+    "?Add@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z": {
+      "rva": 6206592,
+      "size": null
+    },
+    "?g_loadMenuOpenCloseListener20b4bf8@@3V?$BSTEventSink@VMenuOpenCloseEvent@@@@A": {
+      "rva": 34294776,
+      "size": null
+    },
+    "?Add@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z": {
+      "rva": 3984864,
+      "size": null
+    },
+    "?settings@Obj5e85e0@@2USettings@1@A": {
+      "rva": 34294816,
+      "size": null
+    },
+    "?Load@Settings@Obj5e85e0@@QEAAXXZ": {
+      "rva": 3258320,
+      "size": null
+    },
+    "?first@Obj5e85e0@@2FA": {
+      "rva": 34294792,
+      "size": null
+    },
+    "?second@Obj5e85e0@@2FA": {
+      "rva": 34294808,
+      "size": null
+    },
+    "?mode@Obj5e85e0@@2IA": {
+      "rva": 34294704,
+      "size": null
+    },
+    "?Functioncca610@BSAudioManager@@SAPEAU1@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?SetMode@Obj5e85e0@@SAXPEAUBSAudioManager@@I@Z": {
+      "rva": 13414560,
+      "size": null
+    },
+    "?volume@Obj5e85e0@@2MA": {
+      "rva": 34294832,
+      "size": null
+    },
+    "?NotifyVolumeChanged@Obj5e85e0@@SAXPEAUBSAudioManager@@@Z": {
+      "rva": 13438384,
+      "size": null
+    },
+    "?g_scriptedMusicState31dfd80@@3PEAVScriptedMusicState@TESAudio@@EA": {
+      "rva": 52297088,
+      "size": null
+    },
+    "?storage@?4??Function5e85e0@Obj5e85e0@@QEAAXXZ@4PAEA": {
+      "rva": 52501152,
+      "size": null
+    },
+    "??_7ScriptedMusicState@TESAudio@@6B@": {
+      "rva": 26206384,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1Registration@TESAudio@@QEAA@XZ": {
+      "rva": 6204608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5e85e0@Obj5e85e0@@QEAAXXZ",
+        "rva": "0x5e85e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerCellSource32119e8@@3PEAV?$BSTEventSource@UBGSActorCellEvent@@@@EA",
+        "rva": "0x32119e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cellAcousticSpaceListener20b4be0@@3V?$BSTEventSink@UBGSActorCellEvent@@@@A",
+        "rva": "0x20b4be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$BSTEventSource@UBGSActorCellEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSActorCellEvent@@@@@Z",
+        "rva": "0x5eb300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ui219e5c0@@3PEAVUI@@EA",
+        "rva": "0x219e5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_menuModeChangeListener20b4be8@@3V?$BSTEventSink@VMenuModeChangeEvent@@@@A",
+        "rva": "0x20b4be8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "rva": "0x5eb480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_loadMenuOpenCloseListener20b4bf8@@3V?$BSTEventSink@VMenuOpenCloseEvent@@@@A",
+        "rva": "0x20b4bf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "rva": "0x3ccde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?settings@Obj5e85e0@@2USettings@1@A",
+        "rva": "0x20b4c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@Settings@Obj5e85e0@@QEAAXXZ",
+        "rva": "0x31b7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?first@Obj5e85e0@@2FA",
+        "rva": "0x20b4c08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?second@Obj5e85e0@@2FA",
+        "rva": "0x20b4c18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?mode@Obj5e85e0@@2IA",
+        "rva": "0x20b4bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncca610@BSAudioManager@@SAPEAU1@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMode@Obj5e85e0@@SAXPEAUBSAudioManager@@I@Z",
+        "rva": "0xccb0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?volume@Obj5e85e0@@2MA",
+        "rva": "0x20b4c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyVolumeChanged@Obj5e85e0@@SAXPEAUBSAudioManager@@@Z",
+        "rva": "0xcd0db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scriptedMusicState31dfd80@@3PEAVScriptedMusicState@TESAudio@@EA",
+        "rva": "0x31dfd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?storage@?4??Function5e85e0@Obj5e85e0@@QEAAXXZ@4PAEA",
+        "rva": "0x3211aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ScriptedMusicState@TESAudio@@6B@",
+        "rva": "0x18fe0b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Registration@TESAudio@@QEAA@XZ",
+        "rva": "0x5eacc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

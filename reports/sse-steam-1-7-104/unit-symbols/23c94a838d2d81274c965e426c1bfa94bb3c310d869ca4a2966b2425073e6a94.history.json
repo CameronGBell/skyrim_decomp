@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23c94a838d2d81274c965e426c1bfa94bb3c310d869ca4a2966b2425073e6a94.json",
+  "versions": [
+    {
+      "sha256": "23c94a838d2d81274c965e426c1bfa94bb3c310d869ca4a2966b2425073e6a94",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5f6070@Obj5f6070@@QEAA_KIPEBD00UContext@1@I@Z",
+        "?Fn1598ef0@@YAPEAUState1598ef0@@XZ",
+        "?Function5f6f50@BNETRequester_5f4c40@@QEAAXIPEBDI@Z",
+        "??_7?$_Func_impl_no_alloc@P6AXW4BNetResult@BSPlatform@@_K@ZXW412@_K@std@@6B@",
+        "?Function5f9ea0@BNETRequester_5f42a0@@SAXW4BNetResult@BSPlatform@@_K@Z",
+        "?g_platform31e0138@@3PEAVBSBethesdaPlatform@BSPlatform@@EA",
+        "?Function1257a40@Obj5f6070@@SA_KPEAVBSBethesdaPlatform@BSPlatform@@PEBDPEAX_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "?Function5f72e0@PendingRequests@BNETRequester_5f72e0@@QEAAXIPEBD_K0@Z",
+        "?Function5f74e0@Obj5f6070@@SAXPEAVPendingRequests@BNETRequester_5f72e0@@_KUContext@1@@Z",
+        "??1Context@Obj5f6070@@QEAA@XZ"
+      ]
+    }
+  ]
+}

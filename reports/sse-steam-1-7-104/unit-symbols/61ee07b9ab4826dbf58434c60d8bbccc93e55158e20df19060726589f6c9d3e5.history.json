@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61ee07b9ab4826dbf58434c60d8bbccc93e55158e20df19060726589f6c9d3e5.json",
+  "versions": [
+    {
+      "sha256": "61ee07b9ab4826dbf58434c60d8bbccc93e55158e20df19060726589f6c9d3e5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5e85e0@Obj5e85e0@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_playerCellSource32119e8@@3PEAV?$BSTEventSource@UBGSActorCellEvent@@@@EA",
+        "?g_cellAcousticSpaceListener20b4be0@@3V?$BSTEventSink@UBGSActorCellEvent@@@@A",
+        "?Add@?$BSTEventSource@UBGSActorCellEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSActorCellEvent@@@@@Z",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?g_menuModeChangeListener20b4be8@@3V?$BSTEventSink@VMenuModeChangeEvent@@@@A",
+        "?Add@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "?g_loadMenuOpenCloseListener20b4bf8@@3V?$BSTEventSink@VMenuOpenCloseEvent@@@@A",
+        "?Add@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "?settings@Obj5e85e0@@2USettings@1@A",
+        "?Load@Settings@Obj5e85e0@@QEAAXXZ",
+        "?first@Obj5e85e0@@2FA",
+        "?second@Obj5e85e0@@2FA",
+        "?mode@Obj5e85e0@@2IA",
+        "?Functioncca610@BSAudioManager@@SAPEAU1@XZ",
+        "?SetMode@Obj5e85e0@@SAXPEAUBSAudioManager@@I@Z",
+        "?volume@Obj5e85e0@@2MA",
+        "?NotifyVolumeChanged@Obj5e85e0@@SAXPEAUBSAudioManager@@@Z",
+        "?g_scriptedMusicState31dfd80@@3PEAVScriptedMusicState@TESAudio@@EA",
+        "?storage@?4??Function5e85e0@Obj5e85e0@@QEAAXXZ@4PAEA",
+        "??_7ScriptedMusicState@TESAudio@@6B@",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1Registration@TESAudio@@QEAA@XZ"
+      ]
+    }
+  ]
+}
