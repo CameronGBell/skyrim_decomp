@@ -3,8 +3,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x504230 Function504230
+// 0x504140 AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::Slot01
+// CI hash: 0x504140 ?Slot01@?$AutoRegisterPathBuilderFactory@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@UEAA_NAEBV?$PathingPointer@VBSPathingRequest@@@@V?$PathingPointer@VBSPathingSolution@@@@@Z
 // CI hash: 0x504230 ?Function504230@@YA_NAEBV?$BSTSmartPointer@VPathingRequestSafeStraightLine@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z
-// Adapted bodies: the NiPoint3 default constructor and operator= (after skyrim_shared/pathfinding/BSPathingLocation.h) and the PathStepArray constructor, destructor and back (after bscore/BSScrapArray.h), through Pathing_4d7ec0.h; the BSScrapArray constructor, destructor and clear (after BSTArray::clear in bscore/BSTArray_78be20.h), the BSTSmartPointer constructors, destructor, get and operator-> and BSIntrusiveRefCounted::DecRef (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), BSTArray::data, through bscore/BSScrapArray.h
+// Adapted bodies: AutoRegisterPathBuilderFactory::Slot01 and the PathingPointer constructors, from the merged AutoRegisterPathBuilderFactory_4fa260.h (this project); the PathingPointer destructor, after the one of BSTSmartPointer in bscore/BSTSmartPointer.h, which calls DecRef where this one lowers the count itself; the NiPoint3 default constructor and operator= (after skyrim_shared/pathfinding/BSPathingLocation.h) and the PathStepArray constructor, destructor and back (after bscore/BSScrapArray.h), through Pathing_4d7ec0.h; the BSScrapArray constructor, destructor and clear (after BSTArray::clear in bscore/BSTArray_78be20.h), the BSTSmartPointer constructors, destructor, get and operator-> and BSIntrusiveRefCounted::DecRef (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), BSTArray::data, through bscore/BSScrapArray.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:1190 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp:937 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410b4a90.cpp:54 resembles Add (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
@@ -66,3 +68,6 @@ bool Function504230(const BSTSmartPointer<PathingRequestSafeStraightLine>& a_req
     }
     return built;
 }
+
+// The factory that hands a request for a safe straight line to the function above.
+template bool AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::Slot01(const PathingPointer<BSPathingRequest>&, PathingPointer<BSPathingSolution>);

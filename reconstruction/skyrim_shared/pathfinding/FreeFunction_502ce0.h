@@ -17,11 +17,15 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/niboxcapsuleintersector.cpp:108 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23545 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c030d0.cpp:87 resembles Scale (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// PathBuilderHide, PathBuilderHide::PathBuilderHidePath: EXE_RTTI STANDIN; the merged AutoRegisterPathBuilderFactory.h derives them from the factory base and gives its slot 01 no parameters, while the image's records make the builder a second base of the factory
+// PathingRequestHide::StaticType, Build: GUESS(low); named after those of the other requests and builders in the merged AutoRegisterPathBuilderFactory_4fa260.h
+// PathingPointer, AutoRegisterPathBuilderFactory, BSPathingSolution: from AutoRegisterPathBuilderFactory_502bf0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_502bf0.h"
 #include "skyrim_shared/pathfinding/FreeFunction_4f9830.h"
 #include "skyrim_shared/pathfinding/PathSmootherRayCastUseTrianglePath_120de10.h"
 #include "skyrim_shared/pathfinding/Pathing_4d7ec0.h"
@@ -31,6 +35,10 @@ class PathingRequestHide : public PathingRequest
 {
 public:
     ~PathingRequestHide() override;  // 00
+
+    // The number of this kind of request. The merged PathingRequestHide_4f7d30.h compares it as the const member Function4f7d30;
+    // it uses no object, and the factory has none to ask.
+    static std::uint32_t StaticType();  // callee at 0x4f7d30
 };
 
 // The options of a request that the ray cast reads.
@@ -95,3 +103,18 @@ inline void Scale(NiPoint3& a_point, float a_factor)
 
 // Builds a path from the start of a hide request to a place hidden from the threat.
 bool Function502ce0(const BSTSmartPointer<PathingRequestHide>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution);  // compared: 0x502ce0
+
+class PathBuilderHide
+{
+public:
+    // The builder that the factory for such requests uses.
+    class PathBuilderHidePath
+    {
+    public:
+        // Builds the path of a hide request.
+        static bool Build(const PathingPointer<PathingRequestHide>& a_request, const PathingPointer<BSPathingSolution>& a_solution)
+        {
+            return Function502ce0(a_request.AsShared(), a_solution.AsShared());
+        }
+    };
+};

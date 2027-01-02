@@ -18,7 +18,7 @@ class TESQuest;
 // too, each beside partial views of the form classes; this header has nothing else, so that it can stand beside any of them.
 struct ConditionCheckParams
 {
-    ConditionCheckParams(TESObjectREFR* a_subject, TESObjectREFR* a_target, TESForm* a_owner);  // external: 0x4a6660
+    ConditionCheckParams(TESObjectREFR* a_subject, TESObjectREFR* a_target, TESForm* a_owner);  // compared: 0x4a6660
 
     TESObjectREFR*       actionRef;        // 00
     TESObjectREFR*       targetRef;        // 08
