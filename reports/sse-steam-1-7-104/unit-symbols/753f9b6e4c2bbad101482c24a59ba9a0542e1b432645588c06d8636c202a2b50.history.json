@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/753f9b6e4c2bbad101482c24a59ba9a0542e1b432645588c06d8636c202a2b50.json",
+  "versions": [
+    {
+      "sha256": "753f9b6e4c2bbad101482c24a59ba9a0542e1b432645588c06d8636c202a2b50",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3dc4e0@@YAXPEAVTESDataHandler@@EAEAVGetAllGoodLocationsFunctor@@@Z",
+        "?IsFormReserved@@YA_NI@Z",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetHoursPassed@Calendar@@QEAAIXZ",
+        "?Function29a9c0@BGSLocation@@QEAA_NI_N@Z",
+        "?SetLocation@ExtraDataList@@QEAAXPEAVBGSLocation@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??0ConditionCheckParams@@QEAA@PEAVTESObjectREFR@@0PEAVTESForm@@@Z",
+        "?IsTrue@TESCondition@@QEBA_NAEAUConditionCheckParams@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function406d80@@YA_NPEAVTriggerEntry406d80@@PEBUhkpCollidable@@AEBV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 4222336,
+      "size": 546
+    },
+    "?FindCollidableRef@TESHavokUtilities@@SAPEAVTESObjectREFR@@PEBUhkpCollidable@@@Z": {
+      "rva": 4212544,
+      "size": null
+    },
+    "?GetBGSKeyword@TESObjectACTI@@QEBAPEAVBGSKeyword@@XZ": {
+      "rva": 2596768,
+      "size": null
+    },
+    "?IsKnockedDown@Actor@@QEBA_NXZ": {
+      "rva": 6847008,
+      "size": null
+    },
+    "?Function407110@TriggerList406d80@@QEAA_NPEAVTESObjectREFR@@@Z": {
+      "rva": 4223248,
+      "size": null
+    },
+    "?g_triggerCooldown209e480@@3MA": {
+      "rva": 34202752,
+      "size": null
+    },
+    "?GetElapsedSeconds@TriggerTimer406d80@@QEBAMXZ": {
+      "rva": 4231040,
+      "size": null
+    },
+    "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ": {
+      "rva": 3104960,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1568000,
+      "size": null
+    },
+    "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ": {
+      "rva": 1943792,
+      "size": null
+    },
+    "?SendEvent@?$BSTEventSource@UTESTriggerEnterEvent@@@@QEAAXPEBUTESTriggerEnterEvent@@@Z": {
+      "rva": 4232320,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1TESTriggerEnterEvent@@QEAA@XZ": {
+      "rva": 4228608,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function406d80@@YA_NPEAVTriggerEntry406d80@@PEBUhkpCollidable@@AEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x406d80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindCollidableRef@TESHavokUtilities@@SAPEAVTESObjectREFR@@PEBUhkpCollidable@@@Z",
+        "rva": "0x404740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBGSKeyword@TESObjectACTI@@QEBAPEAVBGSKeyword@@XZ",
+        "rva": "0x279fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsKnockedDown@Actor@@QEBA_NXZ",
+        "rva": "0x687a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function407110@TriggerList406d80@@QEAA_NPEAVTESObjectREFR@@@Z",
+        "rva": "0x407110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_triggerCooldown209e480@@3MA",
+        "rva": "0x209e480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetElapsedSeconds@TriggerTimer406d80@@QEBAMXZ",
+        "rva": "0x408f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ed00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "rva": "0x1da8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@?$BSTEventSource@UTESTriggerEnterEvent@@@@QEAAXPEBUTESTriggerEnterEvent@@@Z",
+        "rva": "0x409480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESTriggerEnterEvent@@QEAA@XZ",
+        "rva": "0x408600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

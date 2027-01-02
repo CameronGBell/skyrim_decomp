@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61b349fe7a51e610977f686274a7a838094ec15b42e134149f49d2c0088f0db9.json",
+  "versions": [
+    {
+      "sha256": "61b349fe7a51e610977f686274a7a838094ec15b42e134149f49d2c0088f0db9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function405eb0@@YAXPEAVTrapEntry405eb0@@PEAUTrapHitInfo405eb0@@PEA_N@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function4062b0@TrapEntry405eb0@@QEAAXPEAUTrapHitInfo405eb0@@PEAUhkVector4@@1@Z",
+        "?g_millisecondsPerTick20ccad8@@3MA",
+        "?QueryPerformanceCounterTicks@@YA_JXZ",
+        "?g_trapHitCooldown209e468@@3MA",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESTrapHitEvent@@@@QEAAXPEBUTESTrapHitEvent@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1TESTrapHitEvent@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

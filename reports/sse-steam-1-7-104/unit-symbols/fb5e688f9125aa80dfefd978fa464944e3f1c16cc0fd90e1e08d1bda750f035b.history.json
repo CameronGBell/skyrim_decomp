@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb5e688f9125aa80dfefd978fa464944e3f1c16cc0fd90e1e08d1bda750f035b.json",
+  "versions": [
+    {
+      "sha256": "fb5e688f9125aa80dfefd978fa464944e3f1c16cc0fd90e1e08d1bda750f035b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function406d80@@YA_NPEAVTriggerEntry406d80@@PEBUhkpCollidable@@AEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?FindCollidableRef@TESHavokUtilities@@SAPEAVTESObjectREFR@@PEBUhkpCollidable@@@Z",
+        "?GetBGSKeyword@TESObjectACTI@@QEBAPEAVBGSKeyword@@XZ",
+        "?IsKnockedDown@Actor@@QEBA_NXZ",
+        "?Function407110@TriggerList406d80@@QEAA_NPEAVTESObjectREFR@@@Z",
+        "?g_triggerCooldown209e480@@3MA",
+        "?GetElapsedSeconds@TriggerTimer406d80@@QEBAMXZ",
+        "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESTriggerEnterEvent@@@@QEAAXPEBUTESTriggerEnterEvent@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1TESTriggerEnterEvent@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
