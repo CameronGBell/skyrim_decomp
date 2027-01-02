@@ -4,6 +4,8 @@
 // Adapted bodies: none
 // Renderer1186bd0, RendererBase1186bd0: GUESS(low); the object behind the renderer that 0x1189a50 makes, the classes have no run-time type information
 // ResourcePtr1186bd0, object, IdentityMatrix2D1186bd0, IdentityMatrix4_1186bd0, ViewState1186bd0, Array1186bd0, data, size, capacity: GUESS(low)
+// PointerArray760_1186bd0, PointerArray778_1186bd0, Unk_1189430: GUESS(low)
+// g_globalHeap: from bsscaleform/GMemoryHeap.h, labelled there
 // Ring1186bd0, prev, next, TargetState1186bd0, Counters1186bd0, CacheEntry1186bd0, first, second: GUESS(low)
 // unkC0, unkC4, unkC8, unkD0, unkD8, unkE0, unkE8, unk148, unk1A8, unk1B8, unk1C0, unk200, unk240, unk2D8, unk3B0, unk3B8, unk3D8, unk418, unk458, unk468, unk470, unk478, unk480, unk488, unk490, unk4A0, unk4A4, unk4A8, unk4B8, unk4D0, unk4E8, unk51C, unk534, unk554, unk558, unk598, unk5D8, unk618, unk620, unk630, unk640, unk668, unk670, unk678, unk680, unk688, unk718, unk71C, unk720, unk728, unk740, unk748, unk760, unk778, unk790, unk798, unk7B0, unk7D8, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk48, unk50, unk58, unk34, unk38, unk60, unk61, unk64, unk68, unk6C, unk70, unk74, unk88, unk78, unkB8: GUESS(low)
 #pragma once
@@ -11,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bsscaleform/GMemoryHeap.h"
 #include "../../thirdparty/scaleform/GMatrix2D.h"
 #include "Cxformd6dcf0.h"
 #include "FreeFunction_d02350.h"
@@ -83,11 +86,40 @@ struct ViewState1186bd0
 };
 static_assert(sizeof(ViewState1186bd0) == 0x34, "ViewState1186bd0 size");
 
-// The three words of a growable array.
+// The three words of a growable array, whose elements need no destructor.
 struct Array1186bd0
 {
     // Starts out empty.
     Array1186bd0() : data(nullptr), size(0), capacity(0) {}
+
+    // Frees the memory of the elements.
+    ~Array1186bd0() { g_globalHeap->Free(data); }
+
+    void*         data;      // 00
+    std::uint64_t size;      // 08
+    std::uint64_t capacity;  // 10
+};
+
+// A growable array of counted pointers, which its destructor releases.
+struct PointerArray760_1186bd0
+{
+    // Starts out empty.
+    PointerArray760_1186bd0() : data(nullptr), size(0), capacity(0) {}
+
+    ~PointerArray760_1186bd0();  // callee at 0x11873f0
+
+    void*         data;      // 00
+    std::uint64_t size;      // 08
+    std::uint64_t capacity;  // 10
+};
+
+// Another growable array of counted pointers; the image holds a second copy of the same destructor for it.
+struct PointerArray778_1186bd0
+{
+    // Starts out empty.
+    PointerArray778_1186bd0() : data(nullptr), size(0), capacity(0) {}
+
+    ~PointerArray778_1186bd0();  // callee at 0x11874f0
 
     void*         data;      // 00
     std::uint64_t size;      // 08
@@ -139,6 +171,8 @@ struct TargetState1186bd0
         unk68 = 0;
         unk6C = 0;
     }
+
+    ~TargetState1186bd0();  // callee at 0x11875d0
 
     std::uint64_t      unk00;   // 00
     std::uint64_t      unk08;   // 08
@@ -206,12 +240,14 @@ public:
 };
 static_assert(sizeof(RendererBase1186bd0) == 0xC0, "RendererBase1186bd0 size");
 
-// guess: the renderer on top of the graphics device. 0x1187710 is its destructor.
+// guess: the renderer on top of the graphics device.
 class Renderer1186bd0 : public RendererBase1186bd0
 {
 public:
     Renderer1186bd0();  // compared: 0x1186bd0
-    ~Renderer1186bd0() override;  // callee at 0x1187710
+    ~Renderer1186bd0() override;  // compared: 0x1187710
+
+    void Unk_1189430();  // callee at 0x1189430
 
     bool                    unkC0;  // 0C0
     std::uint32_t           unkC4;  // 0C4
@@ -265,8 +301,8 @@ public:
     Array1186bd0            unk728;  // 728
     std::uint64_t           unk740;  // 740
     Array1186bd0            unk748;  // 748
-    Array1186bd0            unk760;  // 760
-    Array1186bd0            unk778;  // 778
+    PointerArray760_1186bd0 unk760;  // 760
+    PointerArray778_1186bd0 unk778;  // 778
     std::uint64_t           unk790;  // 790
     Array1186bd0            unk798;  // 798
     Lockd6eb10              unk7B0;  // 7B0

@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0x1186bd0 Renderer1186bd0::Renderer1186bd0
 // CI hash: 0x1186bd0 ??0Renderer1186bd0@@QEAA@XZ
+// 0x1187710 Renderer1186bd0::~Renderer1186bd0
+// CI hash: 0x1187710 ??1Renderer1186bd0@@UEAA@XZ
 // Adapted bodies: none
 #include "Renderer1186bd0_1186bd0.h"
 
@@ -31,4 +33,10 @@ Renderer1186bd0::Renderer1186bd0() :
         unk1C0[i] = nullptr;
         unk200[i] = nullptr;
     }
+}
+
+// Calls the function at 0x1189430, then destroys the members, which release their device resources and free their arrays.
+Renderer1186bd0::~Renderer1186bd0()
+{
+    Unk_1189430();
 }
