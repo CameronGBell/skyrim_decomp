@@ -16,6 +16,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "complete draft on merged types: make the socket, install it, load it again, send",
+        "equal in a local checker only; never put through the official compare"
+      ],
+      "still_differs": "nothing locally, but only with an atomic flag that is loaded and never used",
+      "suspected_cause": "the load is left from a check that the release build dropped; a read without a use is not offered as source",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

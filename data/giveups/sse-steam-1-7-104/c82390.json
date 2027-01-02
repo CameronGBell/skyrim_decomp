@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point, 2015 compiler, merged sphere and capsule types",
+        "transform copied to locals; radius sum after the difference of the points"
+      ],
+      "still_differs": "the loop over the two end points walks another pointer and orders two lane steps the other way",
+      "suspected_cause": "the original walks the input points and counts them with a wide counter",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
