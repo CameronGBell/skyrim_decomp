@@ -4,7 +4,7 @@
 // HeapSegmentOwner, NewSegment, HeapBacking, HeapLimitListener, OnExcess, SegmentBook: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Reserve, Return, Allocate, Release, heap, backing, book: GUESS(low)
 // unk018, segments, unk668, footprint, unk720, limit, listener, segment, type, size, alignment: GUESS(low)
-// bookkeeping, retry, bytes, pageAlignment, memory, lock, releaseMetadata, failed: GUESS(low)
+// bookkeeping, retry, bytes, pageAlignment, memory, lock, releaseMetadata, failed, AutoUnlock, a_cs, cs: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_e_o2.cpp:694 (via merged Bookkeeper_1192db0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_o2.cpp:1066 (via merged Granulator_11a53f0.h)
 // UpperBit, HeapPT::HeapSegment, HeapSegment::SelfSize, HeapSegment::SegType, HeapSegment::Alignment, HeapSegment::UseCount, HeapSegment::pHeap, HeapSegment::DataSize, HeapSegment::pData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); via merged headers
@@ -13,6 +13,22 @@
 #include "FreeFunction_1194a80.h"
 #include "bsscaleform/Granulator_11a53f0.h"
 #include "thirdparty/scaleform/Bookkeeper_1192db0.h"
+
+// Temporarily releases the manager critical section around a user callback and re-acquires it on scope exit.
+struct AutoUnlock
+{
+    explicit AutoUnlock(CriticalSection_1194a80* a_cs) : cs(a_cs)
+    {
+        LeaveCriticalSection(cs);
+    }
+
+    ~AutoUnlock()
+    {
+        EnterCriticalSection(cs);
+    }
+
+    CriticalSection_1194a80* cs;  // 00
+};
 
 struct HeapLimitListener
 {

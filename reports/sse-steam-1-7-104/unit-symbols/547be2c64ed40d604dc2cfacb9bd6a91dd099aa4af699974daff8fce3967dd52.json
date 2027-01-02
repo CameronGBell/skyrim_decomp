@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function418ae0@Sky@@QEAAXAEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z": {
+      "rva": 4295392,
+      "size": 602
+    },
+    "?HasValue@BSFixedString@@QEBAIXZ": {
+      "rva": 15405952,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "??4BSFixedString@@QEAAAEAV0@PEBD@Z": {
+      "rva": 15405344,
+      "size": null
+    },
+    "?AllocateEntry@?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@QEAAPEAVBSFixedString@@XZ": {
+      "rva": 4300560,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@AEBV0@@Z": {
+      "rva": 15405200,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?kMoonShadowPath@@3QBDB": {
+      "rva": 25593976,
+      "size": null
+    },
+    "?QueueTextures@Clouds@@QEAAXPEAVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z": {
+      "rva": 4247600,
+      "size": null
+    },
+    "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z": {
+      "rva": 4253872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function418ae0@Sky@@QEAAXAEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
+        "rva": "0x418ae0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasValue@BSFixedString@@QEBAIXZ",
+        "rva": "0xeb1380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4BSFixedString@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xeb1120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateEntry@?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@QEAAPEAVBSFixedString@@XZ",
+        "rva": "0x419f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "rva": "0xeb1090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMoonShadowPath@@3QBDB",
+        "rva": "0x1868878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueTextures@Clouds@@QEAAXPEAVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
+        "rva": "0x40d030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
+        "rva": "0x40e8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

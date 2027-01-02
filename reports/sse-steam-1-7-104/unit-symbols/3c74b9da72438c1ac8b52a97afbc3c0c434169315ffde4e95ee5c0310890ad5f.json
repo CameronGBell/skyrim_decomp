@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_InitializeCriticalSection": {
+      "rva": 24937056,
+      "size": null
+    },
+    "__imp_VirtualAlloc": {
+      "rva": 24937728,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSSmallBlockAllocator@@QEAA@II@Z": {
+      "rva": 13539696,
+      "size": 1186
+    },
+    "??0IMemoryStore@@QEAA@XZ": {
+      "rva": 13548896,
+      "size": null
+    },
+    "??_7BSSmallBlockAllocator@@6B@": {
+      "rva": 27404560,
+      "size": null
+    },
+    "??1Pool@BSSmallBlockAllocator@@QEAA@XZ": {
+      "rva": 13545648,
+      "size": null
+    },
+    "??0Pool@BSSmallBlockAllocator@@QEAA@XZ": {
+      "rva": 13544304,
+      "size": null
+    },
+    "??_L@YAXPEAX_K1P6AX0@Z2@Z": {
+      "rva": 22708164,
+      "size": null
+    },
+    "??1IMemoryStore@@UEAA@XZ": {
+      "rva": 13548928,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_InitializeCriticalSection",
+        "rva": "0x17c8260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_VirtualAlloc",
+        "rva": "0x17c8500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSSmallBlockAllocator@@QEAA@II@Z",
+        "rva": "0xce9970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0IMemoryStore@@QEAA@XZ",
+        "rva": "0xcebd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSSmallBlockAllocator@@6B@",
+        "rva": "0x1a22910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Pool@BSSmallBlockAllocator@@QEAA@XZ",
+        "rva": "0xceb0b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Pool@BSSmallBlockAllocator@@QEAA@XZ",
+        "rva": "0xceab70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "rva": "0x15a7fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IMemoryStore@@UEAA@XZ",
+        "rva": "0xcebd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

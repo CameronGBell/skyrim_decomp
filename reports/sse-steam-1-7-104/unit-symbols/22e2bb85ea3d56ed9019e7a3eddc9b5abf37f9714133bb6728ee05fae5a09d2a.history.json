@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22e2bb85ea3d56ed9019e7a3eddc9b5abf37f9714133bb6728ee05fae5a09d2a.json",
+  "versions": [
+    {
+      "sha256": "22e2bb85ea3d56ed9019e7a3eddc9b5abf37f9714133bb6728ee05fae5a09d2a",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "?Functionc44d70@@YA_NPEAXPEAUArg2c44d70@@PEAUArg3c44d70@@PEAUArg4c44d70@@AEAV?$BSTArray@UEntryc44d70@@VBSScrapArrayAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "?GetClassbafcf0@@YAPEBXXZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??_7Itemc44d70@@6B@",
+        "?AddItem@Entityc44d70@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?SetRef58@Entityc44d70@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

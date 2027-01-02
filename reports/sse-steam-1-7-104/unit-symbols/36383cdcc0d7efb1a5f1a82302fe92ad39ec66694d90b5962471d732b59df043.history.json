@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36383cdcc0d7efb1a5f1a82302fe92ad39ec66694d90b5962471d732b59df043.json",
+  "versions": [
+    {
+      "sha256": "36383cdcc0d7efb1a5f1a82302fe92ad39ec66694d90b5962471d732b59df043",
+      "base": null,
+      "added": [
+        "__imp_LeaveCriticalSection",
+        "__imp_EnterCriticalSection",
+        "?NewSegment@HeapSegmentOwner@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@I_K00PEA_N@Z",
+        "?g_mgr333fdf0@@3PEAUManager_1194a80@@EA",
+        "?Reserve@SegmentBook@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@_K@Z",
+        "?g_upperBits1ab7ad0@Scaleform@@3QBEB",
+        "?g_pageTable33408b0@@3PEAVPageTable@HeapPT@Scaleform@@EA",
+        "?MapRange@PageTable@HeapPT@Scaleform@@QEAA_NPEAX_K@Z",
+        "?Return@SegmentBook@@QEAAXPEAUHeapSegment@HeapPT@Scaleform@@_K@Z",
+        "?SetSegmentInRange@PageTable@HeapPT@Scaleform@@QEAAX_K0PEAUHeapSegment@23@@Z"
+      ]
+    }
+  ]
+}

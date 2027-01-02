@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2879464fcdae842741263ca50e6fdf91fe7412632949c9d872631c16e381108.json",
+  "versions": [
+    {
+      "sha256": "e2879464fcdae842741263ca50e6fdf91fe7412632949c9d872631c16e381108",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadEntry@?$EntryDBBase@UTraits50e830@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits50e830@@@2@PEBDAEBU?$LoadArgs@UTraits50e830@@@2@J@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?OpenStream@?$EntryDBBase@UTraits50e830@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits50e830@@@2@PEBDPEAVLocation@2@AEAV?$BSTSmartPointer@VStream@BSResource@@@@@Z",
+        "??$TryExchange@VStream@BSResource@@@BSResource@@YA_NAEAV?$BSTSmartPointer@VStream@BSResource@@@@AEBV1@0@Z",
+        "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@@@_N1@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_sentinel20b3358@@3IA",
+        "?g_sentinel20b3354@@3IA",
+        "?g_treeLevel31f4de0@@3IA",
+        "?Load@BGSDistantTreeBlock@@QEAAXAEAVNiBinaryStream@@@Z",
+        "?RefreshTreesAt@BGSTerrainManager@@QEAAXAEBH0@Z",
+        "??1BSResourceNiBinaryStream@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

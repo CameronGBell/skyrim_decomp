@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/547be2c64ed40d604dc2cfacb9bd6a91dd099aa4af699974daff8fce3967dd52.json",
+  "versions": [
+    {
+      "sha256": "547be2c64ed40d604dc2cfacb9bd6a91dd099aa4af699974daff8fce3967dd52",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function418ae0@Sky@@QEAAXAEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
+        "?HasValue@BSFixedString@@QEBAIXZ",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??4BSFixedString@@QEAAAEAV0@PEBD@Z",
+        "?AllocateEntry@?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@QEAAPEAVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?kMoonShadowPath@@3QBDB",
+        "?QueueTextures@Clouds@@QEAAXPEAVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
+        "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaHeapAlloc@@$0CA@@@@Z"
+      ]
+    }
+  ]
+}

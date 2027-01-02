@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b33dbf5931ffaf91459db7842ded8a5afb73ad1f2198c711bb62f9507c84652.json",
+  "versions": [
+    {
+      "sha256": "7b33dbf5931ffaf91459db7842ded8a5afb73ad1f2198c711bb62f9507c84652",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functionf9dfd0@BSPSysHavokUpdateModifier@@QEAAXPEBV1@@Z",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@PEAV1@@@2EB",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@_N@@2EB",
+        "?kDefaultCopyType@@3IB",
+        "?kDefaultAppendChar@@3DB",
+        "?SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",
+        "?SetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXI@Z",
+        "??1?$PointerMapTable@PEAVNiObject@@_N@@QEAA@XZ",
+        "??1?$PointerMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ",
+        "??1NiCloningProcess@@QEAA@XZ",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

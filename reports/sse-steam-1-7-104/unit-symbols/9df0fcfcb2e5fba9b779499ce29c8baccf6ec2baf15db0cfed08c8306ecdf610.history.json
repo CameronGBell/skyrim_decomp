@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9df0fcfcb2e5fba9b779499ce29c8baccf6ec2baf15db0cfed08c8306ecdf610.json",
+  "versions": [
+    {
+      "sha256": "9df0fcfcb2e5fba9b779499ce29c8baccf6ec2baf15db0cfed08c8306ecdf610",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functionfc4bd0@Objfc4bd0@@QEAA_NIAEBV?$NiPointer@VBSTask@@@@@Z",
+        "?ScanForDeletedNodes@MapInterface@?$SynchronizedMap@_JV?$NiPointer@VBSTask@@@@@@QEAAXXZ",
+        "??1?$NiPointer@VBSTask@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

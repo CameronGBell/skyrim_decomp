@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04b91f307f44da0a173c7c35729cfde023ab67de768fdab64f7215e9a6036924.json",
+  "versions": [
+    {
+      "sha256": "04b91f307f44da0a173c7c35729cfde023ab67de768fdab64f7215e9a6036924",
+      "base": null,
+      "added": [
+        "?SetVariableArraySize@GFxMovieRoot@@QEAA_NPEBDIW4SetVarType@@@Z",
+        "?CreateString@StringManager@@QEAAPEAUStringNode@@PEBD@Z",
+        "?GetVariable@Env@@QEAA_NPEBUStringHandle@@PEAUScriptValue@@IPEAX2I@Z",
+        "?ToObject@ScriptValue@@QEAAPEAVGASObject@@PEAUEnv@@@Z",
+        "?Resize@GASArrayObject@@QEAAXI@Z",
+        "??0GASArrayObject@@QEAA@PEAUEnv@@@Z",
+        "?SetAsObject@ScriptValue@@QEAAXPEAVGASObject@@@Z",
+        "?SetVariable@Env@@QEAA_NPEBUStringHandle@@PEBUScriptValue@@PEAX_N@Z",
+        "?QueueSetVariable@GFxMovieRoot@@QEAAXPEBUStringHandle@@PEBUScriptValue@@W4SetVarType@@@Z",
+        "??1ScriptValue@@QEAA@XZ",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?ReleaseNode@StringNode@@QEAAXXZ"
+      ]
+    }
+  ]
+}

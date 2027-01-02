@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c74b9da72438c1ac8b52a97afbc3c0c434169315ffde4e95ee5c0310890ad5f.json",
+  "versions": [
+    {
+      "sha256": "3c74b9da72438c1ac8b52a97afbc3c0c434169315ffde4e95ee5c0310890ad5f",
+      "base": null,
+      "added": [
+        "__imp_InitializeCriticalSection",
+        "__imp_VirtualAlloc",
+        "__CxxFrameHandler3",
+        "??0BSSmallBlockAllocator@@QEAA@II@Z",
+        "??0IMemoryStore@@QEAA@XZ",
+        "??_7BSSmallBlockAllocator@@6B@",
+        "??1Pool@BSSmallBlockAllocator@@QEAA@XZ",
+        "??0Pool@BSSmallBlockAllocator@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??1IMemoryStore@@UEAA@XZ"
+      ]
+    }
+  ]
+}

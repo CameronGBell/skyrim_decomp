@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0b0ca9bb65eb8a42ec2de2475528c5873d746796629faeba706d423ec7a19836.json",
+  "versions": [
+    {
+      "sha256": "0b0ca9bb65eb8a42ec2de2475528c5873d746796629faeba706d423ec7a19836",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@42c80000",
+        "__real@3f800000",
+        "__real@3c23d70a",
+        "?Function1d4dd0@@YAXPEAUBGSDestructibleObjectForm1d4dd0@@PEAVDestructibleRef1d4dd0@@@Z",
+        "?GetObjectHealth@ExtraDataList1d4dd0@@QEAAMXZ",
+        "?SetObjectHealth@ExtraDataList1d4dd0@@QEAAXM@Z",
+        "?Set3D@DestructibleRef1d4dd0@@QEAAXPEAUNiAVObject1d4dd0@@_N@Z",
+        "?SetModelSwap@ExtraDataList1d4dd0@@QEAAXPEAUTESModel1d4dd0@@PEAUTESForm1d4dd0@@@Z",
+        "?ProcessDamageStages@NiAVObject1d4dd0@@SAXPEAU1@I@Z"
+      ]
+    }
+  ]
+}

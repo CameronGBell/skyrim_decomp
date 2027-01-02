@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; sibling locations reported by the origin check, not opened while drafting).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and sibling sources through bscore/BSCriticalSection_1d250.h; the pinned image listing).
 // Code origin: original; the body is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

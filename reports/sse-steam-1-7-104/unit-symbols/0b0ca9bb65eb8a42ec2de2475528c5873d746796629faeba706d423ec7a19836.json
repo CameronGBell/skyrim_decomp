@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__real@42c80000": {
+      "rva": 28688148,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?Function1d4dd0@@YAXPEAUBGSDestructibleObjectForm1d4dd0@@PEAVDestructibleRef1d4dd0@@@Z": {
+      "rva": 1920464,
+      "size": 511
+    },
+    "?GetObjectHealth@ExtraDataList1d4dd0@@QEAAMXZ": {
+      "rva": 1510848,
+      "size": null
+    },
+    "?SetObjectHealth@ExtraDataList1d4dd0@@QEAAXM@Z": {
+      "rva": 1510896,
+      "size": null
+    },
+    "?Set3D@DestructibleRef1d4dd0@@QEAAXPEAUNiAVObject1d4dd0@@_N@Z": {
+      "rva": 1572048,
+      "size": null
+    },
+    "?SetModelSwap@ExtraDataList1d4dd0@@QEAAXPEAUTESModel1d4dd0@@PEAUTESForm1d4dd0@@@Z": {
+      "rva": 1505968,
+      "size": null
+    },
+    "?ProcessDamageStages@NiAVObject1d4dd0@@SAXPEAU1@I@Z": {
+      "rva": 1919712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42c80000",
+        "rva": "0x1b5bf14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1d4dd0@@YAXPEAUBGSDestructibleObjectForm1d4dd0@@PEAVDestructibleRef1d4dd0@@@Z",
+        "rva": "0x1d4dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetObjectHealth@ExtraDataList1d4dd0@@QEAAMXZ",
+        "rva": "0x170dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetObjectHealth@ExtraDataList1d4dd0@@QEAAXM@Z",
+        "rva": "0x170df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set3D@DestructibleRef1d4dd0@@QEAAXPEAUNiAVObject1d4dd0@@_N@Z",
+        "rva": "0x17fcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetModelSwap@ExtraDataList1d4dd0@@QEAAXPEAUTESModel1d4dd0@@PEAUTESForm1d4dd0@@@Z",
+        "rva": "0x16fab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessDamageStages@NiAVObject1d4dd0@@SAXPEAU1@I@Z",
+        "rva": "0x1d4ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

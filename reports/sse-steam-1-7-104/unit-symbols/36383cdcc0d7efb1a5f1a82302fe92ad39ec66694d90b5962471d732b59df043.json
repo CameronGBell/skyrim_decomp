@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "?NewSegment@HeapSegmentOwner@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@I_K00PEA_N@Z": {
+      "rva": 18434144,
+      "size": 543
+    },
+    "?g_mgr333fdf0@@3PEAUManager_1194a80@@EA": {
+      "rva": 53738992,
+      "size": null
+    },
+    "?Reserve@SegmentBook@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@_K@Z": {
+      "rva": 18426224,
+      "size": null
+    },
+    "?g_upperBits1ab7ad0@Scaleform@@3QBEB": {
+      "rva": 28015312,
+      "size": null
+    },
+    "?g_pageTable33408b0@@3PEAVPageTable@HeapPT@Scaleform@@EA": {
+      "rva": 53741744,
+      "size": null
+    },
+    "?MapRange@PageTable@HeapPT@Scaleform@@QEAA_NPEAX_K@Z": {
+      "rva": 18416960,
+      "size": null
+    },
+    "?Return@SegmentBook@@QEAAXPEAUHeapSegment@HeapPT@Scaleform@@_K@Z": {
+      "rva": 18426720,
+      "size": null
+    },
+    "?SetSegmentInRange@PageTable@HeapPT@Scaleform@@QEAAX_K0PEAUHeapSegment@23@@Z": {
+      "rva": 18418224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewSegment@HeapSegmentOwner@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@I_K00PEA_N@Z",
+        "rva": "0x1194860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mgr333fdf0@@3PEAUManager_1194a80@@EA",
+        "rva": "0x333fdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@SegmentBook@@QEAAPEAUHeapSegment@HeapPT@Scaleform@@_K@Z",
+        "rva": "0x1192970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_upperBits1ab7ad0@Scaleform@@3QBEB",
+        "rva": "0x1ab7ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pageTable33408b0@@3PEAVPageTable@HeapPT@Scaleform@@EA",
+        "rva": "0x33408b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapRange@PageTable@HeapPT@Scaleform@@QEAA_NPEAX_K@Z",
+        "rva": "0x1190540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Return@SegmentBook@@QEAAXPEAUHeapSegment@HeapPT@Scaleform@@_K@Z",
+        "rva": "0x1192b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSegmentInRange@PageTable@HeapPT@Scaleform@@QEAAX_K0PEAUHeapSegment@23@@Z",
+        "rva": "0x1190a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
