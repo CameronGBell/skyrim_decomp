@@ -1,9 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the merged unit skyrim_shared/forms/TESContainer_1e0000.h, which cites fo4-private; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESContainer: EXE_RTTI
 // TESContainer::~TESContainer, TESContainer::InitializeDataComponent, TESContainer::ClearDataComponent, TESContainer::CopyComponent, containerObjects, numContainerObjects, allowStolenItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESContainer::ClearContainerEntries, TESContainer::unk15: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tescontainer.cpp:105 resembles TESContainer::~TESContainer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:23535 resembles TESContainer::~TESContainer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

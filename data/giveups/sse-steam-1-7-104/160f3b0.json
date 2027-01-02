@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x160f3b0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "ElementRow subclass destructor with std::vector and std::string under the noeh recipe",
+        "extern template declaration of std::_Destroy_range for the vector element type"
+      ],
+      "still_differs": "the vector element range cleanup call omits passing the empty allocator third argument and saves one fewer callee-saved register",
+      "suspected_cause": "link-time dead-parameter elimination on std::_Destroy_range in the Bethesda.net UI module, which no non-LTCG recipe enables",
+      "best_similarity": 94.7,
+      "similarity_basis": "size_ratio",
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
