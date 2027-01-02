@@ -41,6 +41,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the sibling comparison with three-word entries, const views and separate ordering and difference results."
+      ],
+      "still_differs": "192 of 218 bytes align. The name comparison loop ends with an extra result conversion.",
+      "suspected_cause": "The relationship between the final name comparison and the returned flag may differ.",
+      "best_similarity": 88.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

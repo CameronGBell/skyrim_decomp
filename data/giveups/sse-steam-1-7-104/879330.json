@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared offset table with a stack allocator, timer slot lookup by output reference, and a frame destructor."
+      ],
+      "still_differs": "The existing timer path keeps its offset in a register and omits the stack write. Two local slots also differ.",
+      "suspected_cause": "The offset passed to insertion may also be the lookup output and need a separate saved copy for the timer assignment.",
+      "best_similarity": 83.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

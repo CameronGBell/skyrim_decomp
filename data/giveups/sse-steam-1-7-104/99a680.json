@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the existing JobRunner999120 constructor inline with the shared heap array and tried passing the handle directly or through its value."
+      ],
+      "still_differs": "250 of 386 bytes align at best. Passing the handle value separately gives the same length but a different stack layout and unwind data.",
+      "suspected_cause": "The point where the handle value is captured and the lifetime of the allocator functor may differ.",
+      "best_similarity": 64.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

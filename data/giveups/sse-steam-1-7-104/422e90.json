@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined a keyframe timer and blend interface with shared BSTArray iterators, starting the second pass before reading the restored timer."
+      ],
+      "still_differs": "296 of 369 bytes align. Saved values use different slots and the final blend dispatch uses another temporary.",
+      "suspected_cause": "The second iterator and keyframe copy lifetimes may differ.",
+      "best_similarity": 80.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
