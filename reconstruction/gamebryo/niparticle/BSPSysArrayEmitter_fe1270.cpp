@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_1_o2.cpp:903 BSPSysArrayEmitter::Add (read after drafting, for names)
 #include "BSPSysArrayEmitter_fe1270.h"
 
-// Lists an object as a source of particles, if it is one. Returns it when it is a node other than the emitter's own object.
+// Adds a qualifying object to the emitter's particle-source list; returns it as an NiNode unless it is the emitter's own object.
 NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject)
 {
     NiNode* node = nullptr;

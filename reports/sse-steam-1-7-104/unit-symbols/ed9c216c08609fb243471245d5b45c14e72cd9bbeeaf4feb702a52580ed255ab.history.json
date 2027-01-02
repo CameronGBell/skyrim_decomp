@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed9c216c08609fb243471245d5b45c14e72cd9bbeeaf4feb702a52580ed255ab.json",
+  "versions": [
+    {
+      "sha256": "ed9c216c08609fb243471245d5b45c14e72cd9bbeeaf4feb702a52580ed255ab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Add@BSPSysArrayEmitter@@QEAAPEAVNiNode@@PEAVNiAVObject@@@Z",
+        "?g_arrayPointName332e1d0@@3VBSFixedString@@A",
+        "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?SetSize@?$NiTArrayfa3e90@VNiAVObject@@@@QEAAXI@Z",
+        "?SetAt@EmitterObjectArray@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

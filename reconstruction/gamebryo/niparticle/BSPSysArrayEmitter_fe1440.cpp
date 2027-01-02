@@ -8,8 +8,7 @@
 // node, children, i: GUESS(low)
 #include "BSPSysArrayEmitter_fe1440.h"
 
-// Lists an object and everything below it as sources of particles, where they are sources. The emitter's own object is left out, with
-// what is below it.
+// Adds a qualifying object and its subtree to the emitter's particle-source list, skipping the emitter's own object and its descendants.
 void BSPSysArrayEmitter::AddTree(NiAVObject* a_object)
 {
     if (!a_object) {

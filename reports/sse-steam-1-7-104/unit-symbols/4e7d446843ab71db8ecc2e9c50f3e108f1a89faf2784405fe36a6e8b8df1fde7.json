@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strcpy_s": {
+      "rva": 24941040,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Add@NiSequence_f87780@@QEAAIPEBDPEAVSequenceObject_f87780@@@Z": {
+      "rva": 16283520,
+      "size": 316
+    },
+    "?NiAlloc_eac790@@YAPEAX_K@Z": {
+      "rva": 15386512,
+      "size": null
+    },
+    "?SetSize@ObjectNameArray@@QEAAXI@Z": {
+      "rva": 16285376,
+      "size": null
+    },
+    "?SetSize@?$NiTArrayfa3e90@VSequenceObject_f87780@@@@QEAAXI@Z": {
+      "rva": 16285632,
+      "size": null
+    },
+    "?SetAt@ControllerArray@@QEAAXIAEBV?$NiPointer@VSequenceObject_f87780@@@@@Z": {
+      "rva": 16285088,
+      "size": null
+    },
+    "??1?$NiPointer@VSequenceObject_f87780@@@@QEAA@XZ": {
+      "rva": 16197776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strcpy_s",
+        "rva": "0x17c91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@NiSequence_f87780@@QEAAIPEBDPEAVSequenceObject_f87780@@@Z",
+        "rva": "0xf87780",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiAlloc_eac790@@YAPEAX_K@Z",
+        "rva": "0xeac790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSize@ObjectNameArray@@QEAAXI@Z",
+        "rva": "0xf87ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSize@?$NiTArrayfa3e90@VSequenceObject_f87780@@@@QEAAXI@Z",
+        "rva": "0xf87fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAt@ControllerArray@@QEAAXIAEBV?$NiPointer@VSequenceObject_f87780@@@@@Z",
+        "rva": "0xf87da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VSequenceObject_f87780@@@@QEAA@XZ",
+        "rva": "0xf72890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

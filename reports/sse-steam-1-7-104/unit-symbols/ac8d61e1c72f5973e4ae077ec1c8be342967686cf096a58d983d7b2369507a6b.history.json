@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac8d61e1c72f5973e4ae077ec1c8be342967686cf096a58d983d7b2369507a6b.json",
+  "versions": [
+    {
+      "sha256": "ac8d61e1c72f5973e4ae077ec1c8be342967686cf096a58d983d7b2369507a6b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Slot03@Object13877d0@@UEAAXXZ",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13052c0@@@Z",
+        "?Slot03@CompositeBase13877d0@@UEAAXXZ",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13052c0@@@Z",
+        "?EndChildren@CompositeBase13877d0@@QEAAPEAV?$UniquePtr@VJob130a960@@@bnet@@XZ",
+        "?LockWeak_1387dd0@WeakHolder_1387dd0@@QEAA?AV?$shared_ptr@UTarget_1387dd0@@@std@@XZ",
+        "_Query_perf_frequency",
+        "_Query_perf_counter",
+        "?Function1388310@@YAXPEAUState1385f00@@V?$shared_ptr@UTarget_1387dd0@@@std@@_J@Z",
+        "?Function13880c0@@YAXPEC_NV?$shared_ptr@UTarget_1387dd0@@@std@@_J@Z",
+        "??1ExclusiveGuard1421720@@QEAA@XZ",
+        "??1?$shared_ptr@UTarget_1387dd0@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

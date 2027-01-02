@@ -1,0 +1,229 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "025e58f92ee0d2133f18f19c011942b6347f564be392f8ec69dfda4e71098a3b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiTArrayfa3e90.h",
+          "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1270.h",
+          "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.cpp",
+          "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c6cfe3f67fd085cab6503cc0e2d4b705e0c55edd",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "0acf86624ee7e6a79d5fd34c49150dd8cf6fcd91",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "fd86e474aac0f4766baa9e670a98ceabd4e8b236d5cdd8f26948a30252d3c8ec",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "882736ebbade0aab6082b338e32fff98bf9b33869424bbf222085ca97301487a",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53247112411,
+    "rva": "0xfe1440",
+    "schema": 2,
+    "source_sha256": "ca7f6eda28ec3912c637a5032e893d43884c20c7eb6fbad9d080cbb312174c4e",
+    "status": "pass",
+    "symbols": [
+      "?AddTree@BSPSysArrayEmitter@@QEAAXPEAVNiAVObject@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "fd86e474aac0f4766baa9e670a98ceabd4e8b236d5cdd8f26948a30252d3c8ec",
+      "normalized_sha256": "882736ebbade0aab6082b338e32fff98bf9b33869424bbf222085ca97301487a",
+      "rva": 16651328,
+      "size": 319
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon",
+  "function_id": "sse-steam-1-7-104-0xfe1440",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "71a03e91433ea4c2de959d8bd17d33e928e53acd3a1c7f9e4ca6227f61f68e3d",
+          "code_sections": 2,
+          "object_sha256": "025e58f92ee0d2133f18f19c011942b6347f564be392f8ec69dfda4e71098a3b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 299,
+          "code_bytes_total": 319,
+          "eh": {
+            "bytes": 116,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              24051498,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16651328,
+          "size": 319,
+          "symbol": "?AddTree@BSPSysArrayEmitter@@QEAAXPEAVNiAVObject@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.cpp",
+          "source_revision": "ca7f6eda28ec3912c637a5032e893d43884c20c7eb6fbad9d080cbb312174c4e"
+        },
+        "symbol_map_sha256": "d86fd4eebbd68ff417dc2d2565d10beb4d5fd8f92f5a046226c44d954be3d47f",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xfe1440"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.cpp",
+    "digest": "ca7f6eda28ec3912c637a5032e893d43884c20c7eb6fbad9d080cbb312174c4e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiTArrayfa3e90.h",
+      "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1270.h",
+      "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.cpp",
+      "reconstruction/gamebryo/niparticle/BSPSysArrayEmitter_fe1440.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d86fd4eebbd68ff417dc2d2565d10beb4d5fd8f92f5a046226c44d954be3d47f.json",
+    "sha256": "d86fd4eebbd68ff417dc2d2565d10beb4d5fd8f92f5a046226c44d954be3d47f"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
