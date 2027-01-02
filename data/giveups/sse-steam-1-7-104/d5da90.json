@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd5da90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a shared display state, mask helper, cached and live filter paths and an automatic holder for the active render target."
+      ],
+      "still_differs": "The parent state occupies a different stack slot and the context and mask remain in different registers.",
+      "suspected_cause": "The cached rectangle may be a temporary made by another helper before the filter call.",
+      "best_similarity": 49.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

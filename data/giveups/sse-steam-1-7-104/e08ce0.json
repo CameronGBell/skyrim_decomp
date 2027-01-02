@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe08ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used typed viewport and filter data, the shared matrix copy, and a local highlight cache pointer during initialization."
+      ],
+      "still_differs": "Viewport comparisons address the root directly and the compiler reads the shadow flags earlier.",
+      "suspected_cause": "The viewport may be returned through a different kind of rectangle accessor.",
+      "best_similarity": 89.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

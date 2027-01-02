@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe48d20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried separate text and shadow parameters, then used the merged filter state to initialize both in a constructor."
+      ],
+      "still_differs": "The closest length was three bytes over. The parameter defaults are written before reading the blur fields, and the saved arguments differ.",
+      "suspected_cause": "The font parameter constructor or the representation of the display flags may differ.",
+      "best_similarity": 55.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

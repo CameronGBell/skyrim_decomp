@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd60840",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the character matrix and enclosing transform, then tried copying child rectangles by coordinates and a helper to expand the bounds."
+      ],
+      "still_differs": "The frame stays larger. Copying all coordinates together results in a vector transfer and the empty rectangle check branches directly.",
+      "suspected_cause": "The assignment and union operations of the original rectangle may be implemented differently.",
+      "best_similarity": 30.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

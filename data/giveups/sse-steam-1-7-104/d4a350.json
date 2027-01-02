@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd4a350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used separate level bounds and inverse helpers, a normalized screen point, and the world transform of the picked character."
+      ],
+      "still_differs": "641 of 780 bytes align. The level walk is close but the normalization and final three-dimensional transform order their products differently.",
+      "suspected_cause": "The screen projection and world point helpers may use different scalar and point arguments.",
+      "best_similarity": 82.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

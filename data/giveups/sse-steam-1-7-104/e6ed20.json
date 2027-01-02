@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6ed20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used typed mesh arrays, a paged node pool, a shared lock, and explicit handling of cached, new and foreign nodes."
+      ],
+      "still_differs": "Mesh allocation clears the set after the arrays and the foreign mesh release passes a narrower argument.",
+      "suspected_cause": "The mesh constructor likely initializes all three containers through their own default constructors.",
+      "best_similarity": 84.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

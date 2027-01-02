@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared glyph length and bit helpers, conditional flag assignment, direct branches and a method resetting the blink interval."
+      ],
+      "still_differs": "The flag update branches in the best draft. The other forms schedule the timer store too early.",
+      "suspected_cause": "The cursor visibility and read-only flags may be accessed through distinct types.",
+      "best_similarity": 68.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

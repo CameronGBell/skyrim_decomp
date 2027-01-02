@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Read the token from the shared iterator, with a named span, separate length expressions and a delimiter test in the loop condition."
+      ],
+      "still_differs": "MSVC hoists the character length computation ahead of the buffer test, sharing it between append and count.",
+      "suspected_cause": "The original iterator may distinguish a copied span from the unbuffered length update.",
+      "best_similarity": 77.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
