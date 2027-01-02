@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; public Fallout 4 sibling NiPointer copy constructor; the pinned image listing; declarations of the included project header, labelled there).
-// Code origin: original reconstruction from the pinned image listing; NiPointer copy constructor and Acquire/Release adapted from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); Havok collidable layout after bshavok/bhkCharProxyController_10976a0.h; handle lookup pattern after skyrim_shared/refs/BSPointerHandleLookup.h.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; public Fallout 4 sibling NiPointer helpers; F3/F4 sibling bodies the origin check flagged as similar, not opened; the pinned image listing; declarations of the included project header BSHandleRefObject.h and referenced project headers bhkCharProxyController_10976a0.h and BSPointerHandleLookup.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; NiPointer methods adapted from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); Havok collidable layout after bshavok/bhkCharProxyController_10976a0.h; BSPointerHandleLookup::Lookup adapted from skyrim_shared/refs/BSPointerHandleLookup.h (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (NiPointer copy constructor, Acquire, Release, ~NiPointer, operator=; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,12 +10,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: NiPointer::NiPointer(const NiPointer&), NiPointer::Acquire, NiPointer::Release, NiPointer::~NiPointer, NiPointer::operator= from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); BSPointerHandleLookup::Lookup from skyrim_shared/refs/BSPointerHandleLookup.h (MIT).
-// TESForm, TESBoundObject, TESObjectACTI, TESObjectREFR, Actor, BGSKeyword, OBJ_REFR, ScriptEventSourceHolder, BSTEventSource, SendEvent, TESTriggerEnterEvent, TESHavokUtilities, hkpWorldObject, hkpRigidBody, hkpTypedBroadPhaseHandle, hkpCollidable, GetOwner, ownerOffset, broadPhaseHandle, type, collisionFilterInfo, id, objectQualityType, shape, shapeKey, motion, parent, forceCollideOntoPpu, shapeSizeOnSpu, formType, objectReference, data, GetHandle, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, reset, get, a_handle, value_type, a_event, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESBoundObject, TESObjectACTI, TESObjectREFR, Actor, BGSKeyword, OBJ_REFR, ScriptEventSourceHolder, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying, pad51, SendEvent, TESTriggerEnterEvent, TESHavokUtilities, hkpWorldObject, hkpRigidBody, hkpTypedBroadPhaseHandle, hkpCollidable, GetOwner, ownerOffset, broadPhaseHandle, type, collisionFilterInfo, id, objectQualityType, shape, shapeKey, motion, parent, forceCollideOntoPpu, shapeSizeOnSpu, formType, objectReference, data, GetHandle, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, reset, get, a_handle, value_type, a_event, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsKnockedDown: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESHavokUtilities::FindCollidableRef, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_pObject, Acquire, Release, apObject, arPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::refCount: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
-// Function406d80, TriggerEntry406d80, TriggerList406d80, TriggerTimer406d80, CollisionFilterInfo, GetLayer, filter, ObjectRefHandle, ObjectRefHandlePtr, BSPointerHandleSmartPointer, HandleEntry, g_handleTable, BSPointerHandleLookup, Lookup, GetBGSKeyword, HasKeyword, IsDead, target, actionRef, a_keyword, a_notEssential, Function407110, GetElapsedSeconds, AddByteOffset, GetRigidBody, triggerEnterSource, g_triggerCooldown209e480, kRigidBody, kActivatorType, kActorCharacterType, kCharControllerLayer, kIndexMask, kAgeMask, kInUseBit, kIndexShift, flags, ptr, handle, list28, timer58, a_self, a_collidable, a_triggerRef, a_object, a_distance, a_ref, a_out, unk00, unk04, unk08, unk1B, unk30, unk000, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, old, index, age, entry, result, filterInfo, ref, keywordOk, baseObj, keyword, actor, isBodyCollision, isDeadOrDown, threshold, enteredRef, events, event: GUESS(low)
+// Function406d80, TriggerEntry406d80, TriggerList406d80, TriggerTimer406d80, EventSinkArray406d80, EventSpinLock406d80, CollisionFilterInfo, GetLayer, filter, ObjectRefHandle, ObjectRefHandlePtr, BSPointerHandleSmartPointer, HandleEntry, g_handleTable, BSPointerHandleLookup, Lookup, GetBGSKeyword, HasKeyword, IsDead, target, actionRef, a_keyword, a_notEssential, Function407110, GetElapsedSeconds, AddByteOffset, GetRigidBody, triggerEnterSource, g_triggerCooldown209e480, kRigidBody, kActivatorType, kActorCharacterType, kCharControllerLayer, kIndexMask, kAgeMask, kInUseBit, kIndexShift, flags, ptr, handle, capacity, size, owningThread, lockCount, pad0C, pad14, list28, timer58, a_self, a_collidable, a_triggerRef, a_object, a_distance, a_ref, a_out, unk00, unk04, unk08, unk1B, unk30, unk000, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, old, index, age, entry, result, filterInfo, ref, keywordOk, baseObj, keyword, actor, isBodyCollision, isDeadOrDown, threshold, enteredRef, events, event: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -451,6 +451,25 @@ struct TESTriggerEnterEvent
     NiPointer<TESObjectREFR> actionRef;  // 08
 };
 
+// Partial view of an event sink array (BSTArray layout).
+struct EventSinkArray406d80
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t pad0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t pad14;     // 14
+};
+static_assert(sizeof(EventSinkArray406d80) == 0x18, "EventSinkArray406d80 size");
+
+// Partial view of BSSpinLock embedded in BSTEventSource.
+struct EventSpinLock406d80
+{
+    std::uint32_t owningThread;  // 00
+    std::uint32_t lockCount;     // 04
+};
+static_assert(sizeof(EventSpinLock406d80) == 0x08, "EventSpinLock406d80 size");
+
 // Partial view of an event dispatcher for a single event type.
 template <class Event>
 class BSTEventSource
@@ -458,7 +477,12 @@ class BSTEventSource
 public:
     void SendEvent(const Event* a_event);  // callee at 0x409480 for TESTriggerEnterEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    EventSinkArray406d80 sinks;               // 00
+    EventSinkArray406d80 pendingRegisters;    // 18
+    EventSinkArray406d80 pendingUnregisters;  // 30
+    EventSpinLock406d80  lock;                // 48
+    bool                 notifying;           // 50
+    std::uint8_t         pad51[0x07];         // 51
 };
 static_assert(sizeof(BSTEventSource<TESTriggerEnterEvent>) == 0x58, "BSTEventSource size");
 
@@ -475,15 +499,14 @@ ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
 extern float g_triggerCooldown209e480;  // data at 0x209e480
 
-// Active trigger occupant tracker at offset 0x28.
+// Active trigger occupant tracker at offset 0x28 (partial view).
 class TriggerList406d80
 {
 public:
     bool Function407110(TESObjectREFR* a_ref);  // callee at 0x407110
 
-    std::uint8_t unk00[0x30];  // 00
+    void* unk00;  // 00
 };
-static_assert(sizeof(TriggerList406d80) == 0x30, "TriggerList406d80 size");
 
 // Elapsed-time tracker at offset 0x58.
 class TriggerTimer406d80
@@ -501,6 +524,7 @@ class TriggerEntry406d80
 public:
     std::uint8_t      unk00[0x28];  // 00
     TriggerList406d80 list28;       // 28
+    std::uint8_t      unk30[0x28];  // 30
     TriggerTimer406d80 timer58;      // 58
 };
 static_assert(offsetof(TriggerEntry406d80, list28) == 0x28, "list28 offset");

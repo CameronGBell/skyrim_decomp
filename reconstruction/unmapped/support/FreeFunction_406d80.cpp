@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; public Fallout 4 sibling NiPointer copy constructor; the pinned image listing; declarations of the included project header, labelled there).
-// Code origin: original reconstruction from the pinned image listing; NiPointer copy constructor and Acquire/Release adapted from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); Havok collidable layout after bshavok/bhkCharProxyController_10976a0.h; handle lookup pattern after skyrim_shared/refs/BSPointerHandleLookup.h.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; public Fallout 4 sibling NiPointer helpers; F3/F4 sibling bodies the origin check flagged as similar, not opened; the pinned image listing; declarations of the included project header BSHandleRefObject.h and referenced project headers bhkCharProxyController_10976a0.h and BSPointerHandleLookup.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; NiPointer methods adapted from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); Havok collidable layout after bshavok/bhkCharProxyController_10976a0.h; BSPointerHandleLookup::Lookup adapted from skyrim_shared/refs/BSPointerHandleLookup.h (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x406d80 Function406d80
 // CI hash: 0x406d80 ?Function406d80@@YA_NPEAVTriggerEntry406d80@@PEBUhkpCollidable@@AEBV?$NiPointer@VTESObjectREFR@@@@@Z
