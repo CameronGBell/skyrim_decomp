@@ -71,7 +71,7 @@ public:
         count = 0;
     }
 
-    // Gives the tree an empty root if it has none, which is so after its nodes were cleared.
+    // Gives the tree an empty root if it has none. ClearNode leaves it without one; guess: other code clears a tree and then fills it again.
     void EnsureRoot()
     {
         if (!root) {

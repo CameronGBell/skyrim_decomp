@@ -105,6 +105,7 @@ namespace BSScript
         using FunctionTable14db7c0 = ScrapTable14db7c0<PointerEntry14db7c0<Function>>;
         static_assert(sizeof(FunctionTable14db7c0) == 0x30, "FunctionTable14db7c0 size");
 
+        // noinline: the target calls this instantiation out of line at 0x14a72b0, its own function; its body is the general one above.
         template <>
         void FunctionTable14db7c0::Clear(bool a_freeEntries);  // callee at 0x14a72b0
 
