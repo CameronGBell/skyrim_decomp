@@ -273,11 +273,7 @@ public:
     }
 
     // Whether the actor has a controller and that controller falls fast.
-    bool IsFallingFast() const
-    {
-        const bhkCharacterController* const controller = GetCharacterController();
-        return controller && controller->IsFallingFast();
-    }
+    bool IsFallingFast() const;  // compared: 0x674890
 
     std::uint64_t unk0D0[5];       // 0D0
     ActorProcess* currentProcess;  // 0F8

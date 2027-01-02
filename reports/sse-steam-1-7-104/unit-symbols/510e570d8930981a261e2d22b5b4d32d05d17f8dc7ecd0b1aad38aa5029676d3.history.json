@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/510e570d8930981a261e2d22b5b4d32d05d17f8dc7ecd0b1aad38aa5029676d3.json",
+  "versions": [
+    {
+      "sha256": "510e570d8930981a261e2d22b5b4d32d05d17f8dc7ecd0b1aad38aa5029676d3",
+      "base": null,
+      "added": [
+        "?RotateVectorForRagdoll@Actor@@QEAA_NAEAUNiPoint3@@@Z",
+        "?IsInRagdollState@Actor@@QEBA_NXZ",
+        "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "?Function15a8050@@YA?AT__m128@@M@Z"
+      ]
+    }
+  ]
+}

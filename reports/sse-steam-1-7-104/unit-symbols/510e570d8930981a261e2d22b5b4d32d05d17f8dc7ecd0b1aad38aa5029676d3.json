@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RotateVectorForRagdoll@Actor@@QEAA_NAEAUNiPoint3@@@Z": {
+      "rva": 6976912,
+      "size": 199
+    },
+    "?IsInRagdollState@Actor@@QEBA_NXZ": {
+      "rva": 6847520,
+      "size": null
+    },
+    "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ": {
+      "rva": 7479568,
+      "size": null
+    },
+    "?Function15a8050@@YA?AT__m128@@M@Z": {
+      "rva": 22708304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RotateVectorForRagdoll@Actor@@QEAA_NAEAUNiPoint3@@@Z",
+        "rva": "0x6a7590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInRagdollState@Actor@@QEBA_NXZ",
+        "rva": "0x687c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "rva": "0x722110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15a8050@@YA?AT__m128@@M@Z",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

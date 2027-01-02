@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5f386353ebe0321f67403205cde77846bcf7766e3d0beefe0482391e9dc4bf7.json",
+  "versions": [
+    {
+      "sha256": "f5f386353ebe0321f67403205cde77846bcf7766e3d0beefe0482391e9dc4bf7",
+      "base": null,
+      "added": [
+        "?SetPlayerStartSpells@PlayerCharacter@@QEAAXXZ",
+        "?ClearKnownEffects@EffectSettingCollection@@SAXXZ",
+        "?RemoveSpell@TESSpellList@@QEAAXPEAVSpellItem@@_N@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?AddPlayerStartSpell@SpellItem@@QEAA?AW4ForEachResult@BSContainer@@XZ"
+      ]
+    }
+  ]
+}
