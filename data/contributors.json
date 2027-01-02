@@ -280,6 +280,15 @@
       "verified_matches": 482,
       "matched_bytes": 83250
     },
+    "liz-hardworker": {
+      "handle": "liz-hardworker",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 91
+    },
     "maddsoap": {
       "handle": "maddsoap",
       "false_claims": 0,
