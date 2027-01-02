@@ -1,14 +1,13 @@
 // Source exposure: mixed (Fallout 4 sibling source; CrashLogger PDB names; community headers; merged units; compared function from the pinned image).
 // Code origin: unwit1's declarations and adaptations at 5456e3ebe3 (#6457), checked against the public Fallout 4 source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSCurrent::Velocities::Velocities and BSCurrent::Action::Action from the inline constructors beside ActionArray::Add in momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_9_o2.cpp:555 (Velocities::Velocities)
+// Adapted bodies: BSCurrent::Action::Action from the inline constructor beside ActionArray::Add in momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_9_o2.cpp:566 (Action::Action)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_8_o2.cpp:1579 (similar out-of-line Action::Action, consulted for this provenance correction only)
 // ActionArray, ActionArray::bufferSize, ActionArray::effectiveSize, ActionArray::count: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSCurrent, BSCurrent::Velocities, BSCurrent::Action, BSCurrent::Action::TYPE, kDefault, kSphere, kCapsule, kPlane, ActionArray::Add, linear, angular: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSCurrent, BSCurrent::Action, BSCurrent::Action::TYPE, kDefault, kSphere, kCapsule, kPlane, ActionArray::Add, Action::PlaneVsPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActionArray::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Action::paramA, a_linear, a_angular, a_value0, a_value1, a_type, a_velocities: GUESS(low)
+// Action::paramA, a_linear, a_angular, a_value0, a_value1, a_type, a_velocities, a_point, a_result: GUESS(low)
 // Merged units with the same entries under provisional names: Objfcb910_fcb910.h (Objfcb910), Objfcc5a0_fcc8a0.h (Objfcc5a0).
 #pragma once
 
@@ -16,21 +15,10 @@
 #include <new>
 
 #include "Objfcc5a0_fcc8a0.h"
+#include "Point_fcb870.h"
 
 namespace BSCurrent
 {
-// The linear and the angular velocity of a current.
-struct Velocities
-{
-    Velocities(const __m128& a_linear, const __m128& a_angular) :
-        linear(a_linear), angular(a_angular)
-    {
-    }
-
-    __m128 linear;   // 00
-    __m128 angular;  // 10
-};
-
 // One current. Its type is kept in the last lane of the first parameter vector and decides how many follow.
 struct Action : Velocities
 {
@@ -64,6 +52,10 @@ struct Action : Velocities
         paramA[0] = SetVectorW(paramA[0], LoadInt(a_type));
     }
 
+    // Tells whether a plane action reaches the point, and how strongly and in which direction it acts there.
+    bool PlaneVsPoint(const Point& a_point, __m128& a_result) const;  // compared: 0xfcc110
+
+    // A plane keeps its origin in the first vector, and its normal (x, y, z) and range (w) in the second.
     // The entry of a default action or a sphere ends after the first vector; the second one is not touched there.
     __m128 paramA[2];  // 20
 };
