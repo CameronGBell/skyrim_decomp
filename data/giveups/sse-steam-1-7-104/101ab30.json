@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x101ab30",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read the pack, skeleton header and decomp; checked required skinning and scrap-heap declarations"
+      ],
+      "still_differs": "no draft produced; the skinning path needs shared skin partition layouts absent from the skeleton unit",
+      "suspected_cause": "unrecovered layout and missing declarations",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "POD list item allocation via MemoryManager and bounded target access",
+        "NiBound zero copy, SetCenterAndRadius and local-center forms"
+      ],
+      "still_differs": "the empty-bound radius is kept on the stack in the target, and the prologue pushes rbp/rsi instead of saving them in home slots",
+      "suspected_cause": "the empty NiBound local is not scalarized in the original, which also fixes the frame size and register-save split",
+      "best_similarity": 77.78,
+      "similarity_basis": "public draft aligned matching bytes 448 of 576 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f98d00.cpp"
+      }
     }
   ]
 }

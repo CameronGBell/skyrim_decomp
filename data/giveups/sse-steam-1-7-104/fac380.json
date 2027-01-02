@@ -38,6 +38,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "proof that the target transform copy splits rotate 16+16+4 and translate+scale 16 bytes (cheap NiPoint3 assignment, user copy constructor)",
+        "reusing the first system-world slot for the multiply result",
+        "shared base layout extension"
+      ],
+      "still_differs": "the translate copy still compiles as four scalar moves instead of one sixteen-byte move, the callee-saved registers and zero constant differ, and the inverse translate zero-initialisation is missing",
+      "suspected_cause": "the original NiPoint3 copy constructor is produced under a different inlining context that vectorises the translate and scale copy; register allocation follows from it",
+      "best_similarity": 45.29,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

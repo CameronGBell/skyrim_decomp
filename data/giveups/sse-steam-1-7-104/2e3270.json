@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an earlier give-up reaches 78 percent"
+      ],
+      "still_differs": "the candidate was not redrafted inside this worker's time box",
+      "suspected_cause": "the extra-data reference form recorded in the earlier give-up",
+      "best_similarity": 0.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

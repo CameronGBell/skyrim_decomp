@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an earlier give-up reaches 47 percent"
+      ],
+      "still_differs": "the candidate was not redrafted inside this worker's time box",
+      "suspected_cause": "the Unitize shape on a shared NiPoint3 recorded earlier",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

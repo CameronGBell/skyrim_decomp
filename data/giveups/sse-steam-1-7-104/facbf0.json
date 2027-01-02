@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "not attempted"
+      ],
+      "still_differs": "no draft produced",
+      "suspected_cause": "the transform inverse is inlined and heavily vectorized",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

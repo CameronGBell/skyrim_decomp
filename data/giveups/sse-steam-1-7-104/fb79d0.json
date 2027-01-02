@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed both branches (no-attenuation radial push, attenuated powf falloff), shared base layout named",
+        "field world from linkedObject world transformed by inverse target world"
+      ],
+      "still_differs": "transform copies compile as scalar moves, frame base/callee-saved registers differ, and the second-branch order differs",
+      "suspected_cause": "same transform copy inlining and register allocation wall as 0xfac380",
+      "best_similarity": 29.04,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

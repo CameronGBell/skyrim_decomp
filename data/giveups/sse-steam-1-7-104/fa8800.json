@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfa8800",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "reused the Fallout 4 sibling body and the matched class layout",
+        "matched the point assignment operators, unsigned clear-loop indices and inner countdown loop"
+      ],
+      "still_differs": "the out-of-use bounds clearing loop is not unrolled and the candidate is shorter than the target",
+      "suspected_cause": "the clearing loop is not unrolled by the compiler from this spelling",
+      "best_similarity": 65.16,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

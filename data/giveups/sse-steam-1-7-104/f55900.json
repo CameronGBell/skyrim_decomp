@@ -19,6 +19,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "rebuilt the sequence extraction with the matched array, smart pointer and free-function declarations",
+        "varied the parameter type and the compiler float recipe"
+      ],
+      "still_differs": "the candidate is one byte short and callee-saved register assignment and stack slots differ throughout",
+      "suspected_cause": "the original's array-add helper was inlined from a different declaration order, changing register allocation",
+      "best_similarity": 23.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

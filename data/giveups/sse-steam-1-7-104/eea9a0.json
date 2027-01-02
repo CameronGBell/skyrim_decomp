@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two local index arrays with a constructor that zeroes the counts and sets growBy 1",
+        "a call to the out-of-line set-at-grow helper and the inline CountChain loop"
+      ],
+      "still_differs": "the candidate uses fewer callee-saved registers, stores the loop counters in the frame below the frame pointer and emits word stores for the two count fields where the target emits dword stores and keeps the array pointers and counts in registers",
+      "suspected_cause": "register allocation and stack-slot assignment around the two local index arrays",
+      "best_similarity": 49.81,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

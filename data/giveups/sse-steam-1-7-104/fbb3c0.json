@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbb3c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "FNV structure with fpfast, SymmetricRandom inline, translation locals",
+        "explicit translation locals and NiPoint3 zeroing default constructor"
+      ],
+      "still_differs": "the target uses an RBP frame and lower XMM registers for the transform translation; candidate uses a larger frame and different XMM assignment",
+      "suspected_cause": "local variable declaration order and NiPoint3 default constructor lifetime decide frame pointer and register assignment",
+      "best_similarity": 20.32,
+      "similarity_basis": "public draft aligned matching bytes 278 of 1368 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/fbb3c0.cpp"
+      }
+    }
+  ]
+}

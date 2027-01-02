@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "field-wise NiPoint3 operator=, direct member access, uint32 count, fpfast root-includes"
+      ],
+      "still_differs": "register allocation: transformData rax vs rdx; keySize edx vs r10d; early true epilogue not tail-merged; 550 vs 552 bytes, 325/552 aligned",
+      "suspected_cause": "register-schedule",
+      "best_similarity": 58.88,
+      "similarity_basis": "public draft aligned matching bytes 325 of 552 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f63840.cpp"
+      }
     }
   ]
 }

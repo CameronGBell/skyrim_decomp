@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "read the decompile (FindIntersections-like, allocates 0x28-byte records, calls 0xf25230, 0x156aca0, 0xf230c0, 0xf4a610)"
+      ],
+      "still_differs": "no source drafted; earlier attempts reached 70.58 percent",
+      "suspected_cause": "allocation and inline set of the pick record",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
