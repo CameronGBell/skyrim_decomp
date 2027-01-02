@@ -83,8 +83,7 @@ namespace BSScript
         {
             void DestroyValue(VariableData* a_value) { DestroyValue_14a8760(a_value); }
 
-            // noexcept: the callee is an empty function (unmapped/leaves/Leaf14a8760), so it cannot throw.
-            void DestroyValue_14a8760(VariableData* a_value) noexcept;  // callee at 0x14a8760
+            void DestroyValue_14a8760(VariableData* a_value);  // callee at 0x14a8760; an empty function
 
             BSFixedString         key;    // 00
             VariableData          value;  // 08
@@ -131,8 +130,7 @@ namespace BSScript
         {
             void DestroyValue(ScriptValue* a_value) { DestroyValue_14dcc50(a_value); }
 
-            // noexcept: the callee is an empty function (unmapped/leaves/Leaf14dcc50), so it cannot throw.
-            void DestroyValue_14dcc50(ScriptValue* a_value) noexcept;  // callee at 0x14dcc50
+            void DestroyValue_14dcc50(ScriptValue* a_value);  // callee at 0x14dcc50; an empty function
 
             BSFixedString             key;    // 00
             ScriptValue               value;  // 08
@@ -145,7 +143,7 @@ namespace BSScript
         {
         public:
             // Empties the names of the script, its parent and its first state, the description, the user flags, and the tables of
-            // variables, properties, functions, states and first values. What is known about the file and the debug information stays.
+            // variables, properties, functions, states and first values. What is known about the file, the debug information, the table of user flags and the number of functions stay.
             void Reset();  // compared: 0x14db7c0
 
             BSFixedString                                    fileName;               // 000

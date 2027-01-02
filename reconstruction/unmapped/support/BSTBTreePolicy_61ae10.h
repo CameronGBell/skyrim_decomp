@@ -1,12 +1,12 @@
 // Source exposure: mixed (2013 map symbol names; the pinned image listing; the public Fallout 4 sibling decompilation through the origin check).
-// Code origin: the destructor is written from the pinned image listing; the node layout and ClearNode are adapted from the matched 0x61a820 (reconstruction/unmapped/support/PageTree61a820.cpp).
+// Code origin: the constructor, TakeNode, EnsureRoot and the destructor are written from the pinned image listing; the node layout and ClearNode are adapted from the matched 0x61a820 (reconstruction/unmapped/support/PageTree61a820.cpp).
 // Adapted bodies: BSTBTreePolicy::ClearNode from PageTree61a820::FreePage (reconstruction/unmapped/support/PageTree61a820.cpp, the matched 0x61a820)
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_7_f4_mbsscraparray-bstarray.cpp:145 resembles BSTBTreePolicy::BSTBTreePolicy (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // BSTBTreePolicy, BSTBTreePolicy::~BSTBTreePolicy, BSTBTreePolicy::ClearNode, Node, NoOpFunctor, BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAlloc::~BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAlloc::Deallocate: SYMBOLS(tesv-2013-map); that these functions are the ones at these addresses is a guess
 // BSTObjectArenaScrapAlloc::Allocate, a_size: GUESS(low)
 // ScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
-// Entry61ae10, Key, Value, Entry, Allocator, NodeBytes, Unk, kMaxEntries, entries, children, entryCount, heap, count, nodeCapacity, root, freeNodes, TakeNode, functor, node, next, child, left, unk00, unk08, a_node, a_functor, a_free, a_block, a_slot: GUESS(low)
+// Entry61ae10, Key, Value, Entry, Allocator, NodeBytes, Unk, kMaxEntries, entries, children, entryCount, heap, count, nodeCapacity, root, freeNodes, TakeNode, EnsureRoot, functor, node, next, child, left, unk00, unk08, a_node, a_functor, a_free, a_block, a_slot: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -69,6 +69,17 @@ public:
             Allocator::Deallocate(node);
         }
         count = 0;
+    }
+
+    // Gives the tree an empty root if it has none, which is so after its nodes were cleared.
+    void EnsureRoot()
+    {
+        if (!root) {
+            Node* const node = TakeNode();
+            node->entryCount = 0;
+            root = node;
+            node->children[0] = nullptr;
+        }
     }
 
     // Takes a node from the ones not in use, or makes one. The caller fills in its entry count and its children.

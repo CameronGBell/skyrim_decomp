@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function13851e0, Slice_13851e0, Endpoint_13851e0, MemCmp_128ec60, ParseScheme_13dc180, ParseHost_13dbd60, g_httpScheme_20d6018, g_httpsPrefix_20d6020, g_wsScheme_20d6028, g_wssPrefix_20d6030: GUESS(low) STANDIN
