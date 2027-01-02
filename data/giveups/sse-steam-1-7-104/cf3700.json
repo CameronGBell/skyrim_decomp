@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcf3700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Mapped the two type switches, held the original string node during wide conversion and shared retention of object and display values."
+      ],
+      "still_differs": "The object cases share a shorter tail in the target. An explicit common retention step shortened the result too far. The score stops at the switch.",
+      "suspected_cause": "Keeping the handle alive until the value is stored may change how the compiler shares the final add reference call between cases.",
+      "best_similarity": 9.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

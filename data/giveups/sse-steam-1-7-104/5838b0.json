@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5838b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried keyed batch filtering, direct result construction, range compaction and local references to the queue and output array."
+      ],
+      "still_differs": "The draft performs one membership scan before inserting results. A second scan appears in the target before the first merge.",
+      "suspected_cause": "The original may validate each batch again in another method. An unconditional repeated check has no independent purpose here.",
+      "best_similarity": 43.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75c770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a recursive lock guard, packed timestamp extraction, fast float math and separate increment and erase paths."
+      ],
+      "still_differs": "The occupied-slot scans improve alignment but the date checks, saved registers and iterator state still diverge.",
+      "suspected_cause": "A map iterator or optional record wrapper may store the current key and stamp differently from the direct entry access.",
+      "best_similarity": 34.44,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x557ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a shared contact array, shape subobjects, a scoped scene lock, fast float math and a paired endpoint representation."
+      ],
+      "still_differs": "The compiler keeps the contact array destructor out of line and allocates different storage for the two endpoints.",
+      "suspected_cause": "The probe may use a segment object and a specialized collector whose lifetime changes the cleanup and saved registers.",
+      "best_similarity": 33.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

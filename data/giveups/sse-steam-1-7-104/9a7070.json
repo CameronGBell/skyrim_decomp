@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9a7070",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared managed argument copies, a length helper for saturated string lengths and direct in-place carriage return replacement."
+      ],
+      "still_differs": "The direct indexed loop has a shorter read and replacement path. Managed argument acquisition aligns before that loop.",
+      "suspected_cause": "Separate engine string read and write accessors appear to perform bounds checks that a direct indexed loop omits.",
+      "best_similarity": 83.85,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

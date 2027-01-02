@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdd71a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the three shared transform types, a filter texture lifetime and button state masks. Tried both a predicate and explicit state branches."
+      ],
+      "still_differs": "The parent state copy and child selection differ. Selection moved into the main loop, shifting the cleanup. Adding exception handling changed the frame.",
+      "suspected_cause": "The state and drawing helpers may have been inlined with different branch placement. An aggregate copy also combines the parent transforms.",
+      "best_similarity": 53.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

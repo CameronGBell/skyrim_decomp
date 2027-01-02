@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdda3c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared stream and filters, selected the embedded stream on a null override and tested blend normalization in a separate setter."
+      ],
+      "still_differs": "The button record matches through the filter copy. The final byte read and blend mode check use different temporaries, with 806 of 833 bytes aligned.",
+      "suspected_cause": "The width of the flags affected both byte reads. A separate blend mode setter did not keep the original byte apart from its normalized value.",
+      "best_similarity": 96.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

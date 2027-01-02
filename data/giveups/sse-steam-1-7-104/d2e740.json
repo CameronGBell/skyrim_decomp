@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2e740",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used typed object and character scopes, named flag tests for the path cache, and a common success return after setting a member."
+      ],
+      "still_differs": "The size matched and 742 of 821 bytes aligned. The path query fields are initialized in a different order and saved state spans both branches.",
+      "suspected_cause": "A common return separates the two cleanup paths. The original query constructor or order of setting the parameters remains unclear.",
+      "best_similarity": 90.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
