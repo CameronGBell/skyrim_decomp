@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of the merged bsshader/BSLightingShader_1549550.h, with the sources listed there).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling, through the merged helper; declarations of the merged bsshader/BSLightingShader_1549550.h, with the sources listed there).
 // Code origin: the body follows the inline helper of the same name in the merged bsshader/BSLightingShader_1549550.cpp.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
