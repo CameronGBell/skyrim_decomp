@@ -42,6 +42,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "box of cells, 25 variants",
+        "four direct assignments in several orders; constructor and assignment; setter; edges as locals; far edges late",
+        "shift, then margin in place; plus one in its own statement; half as signed or unsigned",
+        "box class that grows, scales and shrinks, in two field orders; pair of points with operators",
+        "helper with reference outputs; helper that converts world coordinates"
+      ],
+      "still_differs": "the image works out the far edges first and keeps four values in registers, ours uses another order",
+      "suspected_cause": "not known",
+      "best_similarity": 31.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

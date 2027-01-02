@@ -52,6 +52,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "test whether an actor flees, 114 of 116 bytes, 35 of 38 instructions, 31 variants",
+        "null test joined with the type test; conditional package; separate ifs; package started from null; switch",
+        "type helper by value, member test, accessor with a none value, null-tolerant accessor; signed, unsigned, enum",
+        "flee helpers on pointer, process, const pointer; actor accessor with returns; result variable in three forms",
+        "package data by reference, by pointer, by null-tolerant pointer; two package tests; process local"
+      ],
+      "still_differs": "the package type stands in another register",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -19,6 +19,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "function of a sound data source, full match exists, not offered: 614 of 614 bytes",
+        "matched at the third compare; other forms are not listed in our report"
+      ],
+      "still_differs": "nothing in the bytes; held back: the function compares with the four-letter mark of a file format, which counts as copied game text",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

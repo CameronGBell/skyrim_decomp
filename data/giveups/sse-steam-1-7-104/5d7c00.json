@@ -21,6 +21,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "function with a clone task for a model, 288 of 293 instructions, 37 variants, counterpart in the Fallout 4 sibling",
+        "counted pointer plain, intrusive, with reset, set to null; named decremented count (best); release helper",
+        "explicit null compares; false then if; conditional; if/else; nested ifs; negated or; early-out ending",
+        "predicates for both tests, one or two places; named flags; art getter and local; early-return getter; two steps",
+        "scale setter; absolute value; text temporary; template declaration made wider (worse)",
+        "manager and sequence at function scope; manager after a type test (277, worse); sequence in one branch"
+      ],
+      "still_differs": "ours sets the zero register before the first readiness test, the image after it; small differences follow",
+      "suspected_cause": "suspected: how the second test of the clone task is joined with the first",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

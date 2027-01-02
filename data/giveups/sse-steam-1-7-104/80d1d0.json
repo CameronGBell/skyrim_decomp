@@ -22,6 +22,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "clamped aim position of a projectile, 131 of 153 instructions, about 29 variants, no counterpart found",
+        "nested if with the true return inside, stored time in a local, heading in a local, two-number vector class (right)",
+        "precise math, alone and with vector helpers: divisions right, extra jump in the comparison",
+        "scalar locals; operators; division in place; length taken twice; loop; ratio of the lengths first; division helper",
+        "sine, cosine and coordinates in locals; both product orders"
+      ],
+      "still_differs": "the image divides twice by the length, ours multiplies with one reciprocal; the image keeps sine and cosine in their own registers",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

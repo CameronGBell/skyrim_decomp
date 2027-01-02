@@ -36,6 +36,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "object added to a container reference, same size, 142 of 159 instructions, about 38 variants",
+        "container helper expanded; plain local for the changes; container getter in three shapes; if/else; negated conditional",
+        "base read twice with a named target test: registers right, extra code",
+        "accessor for the package target; const pointers; named owner; types of the actor count; handle forms and headers",
+        "loop as a function; order of the declarations; fast math"
+      ],
+      "still_differs": "two registers are exchanged in the whole function",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

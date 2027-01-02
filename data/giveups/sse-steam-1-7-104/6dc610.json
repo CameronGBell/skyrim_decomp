@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "function of the equip manager, full match exists, not offered",
+        "36 variants in more than one list; the form with the late null test matches",
+        "no form without the late test was compiled"
+      ],
+      "still_differs": "nothing in the bytes; held back: in the loop the form is read through first and tested for null only afterwards",
+      "suspected_cause": "not known; merged helpers explain two of the tests, not the one before the weapon check",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

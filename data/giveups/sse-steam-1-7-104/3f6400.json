@@ -19,6 +19,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "removal of a physics entity, 58 of 85 instructions, about 77 variants, counterpart in the New Vegas sibling",
+        "merged map as it is; link as a reference; functor that copies the value out",
+        "keys typed and plain, compared by value and by reference; entry with base, member or flat key and value",
+        "next link read once before the test or in each branch"
+      ],
+      "still_differs": "the layout of the early return and the saved registers",
+      "suspected_cause": "not known; not tried: one result variable, removal and deactivation in one block without early return",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

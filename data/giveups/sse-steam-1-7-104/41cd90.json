@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "detection formula, same size of 1178 bytes, 233 of 235 instructions, 39 variants, fast math",
+        "skill helper by reference, maximum by conditional, running before moving, base value read first (right)",
+        "movement value: all orders of the three terms, brackets round either pair, setting or flag first",
+        "movement value: flags as numbers, moving or running or both as float locals in several places, two named parts",
+        "movement value: running total from one, moving or running; sum written back; helper with number, float and mixed parameters"
+      ],
+      "still_differs": "the image adds one to the moving part first and that sum to the running part, ours adds the one last",
+      "suspected_cause": "suspected: one more helper of the original that hands over the moving part plus one as a finished value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

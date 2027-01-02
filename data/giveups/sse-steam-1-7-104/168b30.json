@@ -45,6 +45,26 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/168b30-child-link-cleanup.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "261 of 270 instructions, 32 variants, started from the public draft",
+        "record by a get-or-make method, early return, named decremented count in three forms: no change of the stack",
+        "handle: copy constructor, assignment and comparison by value and by reference, setter by value, const reference: no change",
+        "list removal by value, adding by reference and with a callback; smart pointer with copy constructor or not-operator: no change",
+        "link and advance helpers, delay by reference: no change",
+        "search loop as a method of the record (stays a call); loop with continue; live link first; lock through its parameter: worse",
+        "handle declared first and assigned; smart pointer returned by value; raw pointer from a temporary: worse"
+      ],
+      "still_differs": "three stack places are exchanged in a ring: thread data, lock guard, and the smart pointer with the allocation temporary; one filler instruction follows",
+      "suspected_cause": "suspected: a local that reserves a stack place and is then optimised away",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

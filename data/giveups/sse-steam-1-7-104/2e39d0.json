@@ -59,6 +59,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "saved form type of a reference, 20 variants",
+        "one preset result with a nested switch: unsigned, enum, int; form type as byte or enum; getter repeated or one local",
+        "early return for null; masked flags in a local; default cases that assign again; result without preset",
+        "projectile helper with result variable or direct returns; whole function as a static helper",
+        "direct returns outside, helper with a preset result inside (closest)"
+      ],
+      "still_differs": "the default constant is loaded in three places instead of once at the start",
+      "suspected_cause": "suspected: how the inner choice for projectiles was inlined",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

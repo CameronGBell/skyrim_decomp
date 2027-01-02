@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "same size, 275 of 278 lines, 28 variants",
+        "key helper by if/else and by conditional clamp; result by variable, direct return, reference and value",
+        "colour operators by constructor and by copy; division inside the constructor; scalar helper; factor order; in place",
+        "colours assigned one by one; two other compiler settings",
+        "setting by accessor, member, plain float, reference, free helper, wrappers, default argument, defined in the file"
+      ],
+      "still_differs": "one setting value is read earlier than in the image, in both calls of a helper",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

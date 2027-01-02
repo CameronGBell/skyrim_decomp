@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "function of the sky, 214 of 214 instructions, 155 equal, 26 variants, counterpart in the Fallout 4 sibling",
+        "free helper known not to throw, function statics with a constructor (right); heap before block (best)",
+        "frees written out; release clears the size, or sits in the grow function; three places of the size reset, none",
+        "early return in the grow function; inverted test; assignment from a default object; give-back helper by reference",
+        "old mode, size or held pointer at function scope; scrap buffer through a pointer; fast math with a null target"
+      ],
+      "still_differs": "in the order of the image two null stores become one wide store in ours; the image keeps two, from a register that already holds zero",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

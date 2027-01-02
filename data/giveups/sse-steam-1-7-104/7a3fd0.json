@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7a3fd0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "function that takes a movement sample, full match exists, not offered: found by a long automated search beyond the project's budget",
+        "at least 196 variants for 2324 of 2324 bytes, many from scripts",
+        "movement sample named before the result, with a visible callee body that is not exact itself: matches",
+        "sample in an inner block, as aggregate, by value, by constructor or helper of the result, by reference, by assignment: no match",
+        "player pointer local or by getter; other if forms; order of the flags; switch or if chain: no match"
+      ],
+      "still_differs": "nothing in the bytes; held back because the match was found by a long automated search beyond the project's budget",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

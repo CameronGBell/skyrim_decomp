@@ -21,6 +21,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "same bytes while the body of the array append is visible; that body gives 140 of its own 141 bytes"
+      ],
+      "still_differs": "nothing in the bytes; held back: a helper with a visible body that is not exact itself",
+      "suspected_cause": "match the append helper first, then offer this function again",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

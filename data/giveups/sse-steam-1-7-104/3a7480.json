@@ -25,6 +25,24 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/3a7480/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "flag of a scene actor, right size of 141 bytes, 41 of 42 lines, about 98 variants",
+        "if/else with bitwise or and bitwise and; flag setters by reference, by value, conditional; mask local signed and unsigned",
+        "element by reference; value in a local; old value kept; data pointer in a local; setter for the item",
+        "loop or index helper, signed and unsigned, with a start index; store in each branch; switch; explicit return",
+        "enum wrapper or flag class as element; five other compiler settings"
+      ],
+      "still_differs": "in ours the final store stands after the restores of the saved registers, in the image before them",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

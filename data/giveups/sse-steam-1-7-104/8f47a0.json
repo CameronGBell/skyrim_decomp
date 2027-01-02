@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f47a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first person camera update, 2555 of 2557 bytes, 568 of 569 instructions, about 1,000 variants, fast math",
+        "player as counted pointer, attack state in a local, handle index and age as two locals, division by reciprocal (helped)",
+        "vector operators in three forms, scalar first and last, sums in both orders, formulas by component",
+        "clamps by minimum and maximum or by ifs; weight local or member; root and squared length; position by copy or reference",
+        "handle test in four shapes; order of the locals; matrix by rows, columns, in the node, returned; order of the globals"
+      ],
+      "still_differs": "the first two squares in the length of the distance moved are exchanged; for the sideways spring offset the image multiplies the weight by a separate sum, ours builds the sum in place",
+      "suspected_cause": "suspected: how the compiler numbers its temporaries",
+      "best_similarity": 96.9,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

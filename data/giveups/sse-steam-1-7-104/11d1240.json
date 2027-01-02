@@ -21,6 +21,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "same bytes only when the interface holder is tested for null after it was used"
+      ],
+      "still_differs": "nothing in the bytes; held back: the late null test can never fail; the angle is wrapped by subtracting a negative limit",
+      "suspected_cause": "perhaps an inline getter with its own test, and a general helper that wraps a number between two limits",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

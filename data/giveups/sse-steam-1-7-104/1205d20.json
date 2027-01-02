@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1205d20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "path building over virtual nodes, 2617 of 2597 bytes, 533 of 675 lines, 27 variants",
+        "array class in two levels, switch order failed, incomplete, success, mover size by accessor (right)",
+        "location as temporary, named local, in a static helper, by value; adding written out or with a construct helper",
+        "array destructor by clear, direct loop, destroy helper, as one class, as two levels, with its own derived class",
+        "table constructor whole or split; node lookups as free helper or member; second ray search as inline member (stays a call)",
+        "distance factors as sums in both orders; order of the distance locals; size test in four forms; flag setter on the location or direct",
+        "test only: ray arrays made 16 bytes larger: exception states and the place of the location become right, 2584 bytes"
+      ],
+      "still_differs": "the location of the last edge shares the stack place of the two ray arrays in the image, ours puts it at the end of the frame; one destructor is expanded too often; four saved registers follow",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

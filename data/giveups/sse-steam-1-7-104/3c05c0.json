@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3c05c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "activation of a character, 639 of 647 instructions with registers left out, 539 with them, about 60 variants",
+        "merged handle class with a visible lookup, speaker handle read before the call, signed sit state (all right)",
+        "no final return, return in every branch, early returns, result variable, else chain",
+        "inline wrapper for one or all calls; other argument types; bool result; pointer in a local",
+        "condition or fight test in a helper or flag; package variable used again; declarations moved; constant pointers",
+        "player by getter or test helper; compare turned round; null test in the cast helper; fast math"
+      ],
+      "still_differs": "ours joins two equal branch ends that the image keeps apart; the shared return stands after the first fight test in the image, at the end in ours; activator and package locals swap registers",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

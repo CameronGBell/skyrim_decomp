@@ -39,6 +39,24 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/757090.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "same size, 152 of 157 lines, 37 variants",
+        "final blend in place, as one expression, by helpers by value, reference and out parameter",
+        "operand orders, reversed difference, weighted sum; remap helper; blend struct; float wrapper class",
+        "clamp by value, reference, early return, min-max templates, library minimum, vector minimum and maximum",
+        "store to the global step by step"
+      ],
+      "still_differs": "only the final blend: in the image the product stays in the register of the range",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

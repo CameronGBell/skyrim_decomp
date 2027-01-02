@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x959f90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "message handler of the main menu, about 63 variants",
+        "text key of the message box as an outside array: 2428 of 2380 bytes",
+        "test only: neutral text of the same length: right size, equal up to the content of that text, the rest not confirmed",
+        "cases in the open or as helpers; event sink by conversion, cast, local, accessor; message box with and without callback",
+        "text assignment with three releases; counter volatile or plain; seven loops; two array destructors; two value assignments"
+      ],
+      "still_differs": "the image holds the length of the text key as a constant, ours with an outside array does not have it; the text itself is not offered, it would be copied game text",
+      "suspected_cause": "supported by that test: the compiler saw the text itself",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

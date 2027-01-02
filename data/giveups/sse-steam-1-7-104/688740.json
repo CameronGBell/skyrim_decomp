@@ -21,6 +21,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "49 variants; best form 3 bytes too long, second best at 94.1",
+        "all early returns; else nest with one end; one result variable; inverted exits; switch joined with the inner test",
+        "level tested again, lowered flag, leave test called twice, body in both cases, upper cases or default returning",
+        "lock in five forms; level through a null test and as int; target test in a bool; flag test in two forms; package helper",
+        "release body in three forms; summoned result local or helper; out parameter as reference; pointer members known not to throw",
+        "cell in a local (right register, other code); four cell helpers; lookup by value; player on the left"
+      ],
+      "still_differs": "the out pointer and the flag of the temporary sit in the register of each other",
+      "suspected_cause": "not known",
+      "best_similarity": 95.7,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

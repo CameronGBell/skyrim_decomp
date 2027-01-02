@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e9ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loading of the 3D of a reference, same size, 702 instructions, 667 equal, about 115 variants, fast math needed",
+        "flag tests plain, named, inline, by helper; flag helper; branches turned round; add-on flag in other scopes, as integer",
+        "3D lookup by early returns, conditional, null first, negated, static function, accessor (right size)",
+        "extra data by accessor on reference and list, by reference, by pointer; base object by accessor, local, reversed",
+        "rotation and scale written out; no cull helper; random number in four forms; dead-at-start test in three forms",
+        "thread data set by a function and in another order; precise math",
+        "one call written out in both branches of a test: 693 equal; not offered as source, it serves only the bytes"
+      ],
+      "still_differs": "two registers are exchanged: base of the thread data against the address of the extra data list",
+      "suspected_cause": "supported by a test: the two candidates are one use apart, one more use of the extra data list flips them",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

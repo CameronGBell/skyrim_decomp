@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "cell data looked up by editor name, right size of 953 bytes, 31 variants, counterpart in the Fallout 4 sibling",
+        "memory guard from two merged headers, filled in the body, with a second member (much worse), in an inner block",
+        "world space before the guard; lookup in the body (worse); other parameter order; nested helper; result in a local",
+        "flag functor as struct, as lambda, with the flag inside (worse); cell functor named, temporary, by value",
+        "while and for; stored end; begin and end in four forms (getters are right); iterator with its own copy constructor; fast math"
+      ],
+      "still_differs": "only stack places: the frame is 16 bytes too small because the saved memory context gets its place before the kept copy of the editor name, in the image after it",
+      "suspected_cause": "suspected: the order in which the compiler creates or weighs these two locals; not proven",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

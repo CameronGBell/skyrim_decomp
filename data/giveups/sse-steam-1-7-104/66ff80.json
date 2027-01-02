@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x66ff80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "set-up of the character controller, right size of 2292 bytes, 496 of 561 lines, 51 variants, no counterpart found",
+        "level as int, world conditional, ragdoll helper on the actor, pointer destructor with a local (helped)",
+        "filter as a small struct, switch for the stage (helped)",
+        "three group getters; twelve level tests; four stage tests; four collidable getters; four ragdoll steps; race flag in six forms"
+      ],
+      "still_differs": "zero and the loop counter share a register in the image; null test of the collidable; argument order of one call; one flag test; other registers",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

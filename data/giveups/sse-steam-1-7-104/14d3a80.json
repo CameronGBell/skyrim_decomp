@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "the guard BSAutoLock<Array> of the merged bscore/BSCriticalSection_5eec80.h fits",
+        "GetArrayElement at 0x14d5b60 only declared: 7 forms, none the same",
+        "GetArrayElement with a visible body and an early return: this function has the same bytes, but 0x14d5b60 itself differs in the choice of saved registers"
+      ],
+      "still_differs": "nothing in the bytes; held back: the visible helper body is not exact itself",
+      "suspected_cause": "match 0x14d5b60 first, then offer this function again",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

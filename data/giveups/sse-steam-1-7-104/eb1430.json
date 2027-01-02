@@ -20,6 +20,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lookup or insertion of a text in a hashed table, 1308 of 1299 bytes, 23 variants",
+        "step of the text pointer at the start or end of the loop; wide flag by helper or direct; volatile flag read",
+        "lock looked up once or per branch; lock and first-entry helpers; merged lock; guard known not to throw",
+        "similar entry by nested if, conditional, else-if; joined condition or break; find helper by reference, forced in place",
+        "hash helpers; hash step in three statements (84.1), operands swapped; insert helper by value; one entry for each branch",
+        "flag loop in both searches (78.8, text pointer right), in the first only (79.9), in the second only (79.6)"
+      ],
+      "still_differs": "two register pairs are exchanged: text pointer and exact hash, and entry and guard pointer in the branch for unequal hashes",
+      "suspected_cause": "suspected: how often the source names each value",
+      "best_similarity": 86.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

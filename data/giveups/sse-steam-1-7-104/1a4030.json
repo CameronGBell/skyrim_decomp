@@ -38,6 +38,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "test run over cells, 78 of 80 instructions, 55 variants",
+        "functor takes the time by value, by reference, as 32 bits, in the body, in a base class, by a wrapper type, with a destructor",
+        "functor by aggregate, brace and copy initialisation, set before and after, passed by value, by reference, as a temporary",
+        "time in 32 and 64 bit locals; small time helpers with three return types; out parameter; union; bit field; explicit mask",
+        "handler read earlier; casts in two steps",
+        "double cast with a mask: matches, contrived and not offered as source"
+      ],
+      "still_differs": "the second tick count is widened into another scratch register",
+      "suspected_cause": "suspected: another type or helper around the time value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

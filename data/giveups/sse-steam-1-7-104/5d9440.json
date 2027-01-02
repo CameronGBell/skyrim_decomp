@@ -37,6 +37,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "removal of all entries of an array, at least 67 variants",
+        "guard direct, by get and set, by reference, in the constructor, aggregate, on/off flag, swap helper",
+        "thread variable defined in the file, as enum, as array element, by address, other storage keyword",
+        "loop as while, for, do-while, lambda, by index, with an inner test, with the guard inside",
+        "five minimum forms; several compiler settings"
+      ],
+      "still_differs": "only the address of the thread variable is formed in another way; all other differences follow from it",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

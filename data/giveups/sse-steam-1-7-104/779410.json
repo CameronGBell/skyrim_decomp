@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "same bytes with the test that the overriding sound is another one than the sound at hand, which the Fallout 4 sibling has too",
+        "without it: 1214 of 1230 bytes",
+        "the append of the sounds as a loop of Add after Reserve, as in the sibling, in a helper of its own"
+      ],
+      "still_differs": "nothing in the bytes; held back: the test stands next to a strict comparison of two priorities that settles it",
+      "suspected_cause": "the test was written for clearness in the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

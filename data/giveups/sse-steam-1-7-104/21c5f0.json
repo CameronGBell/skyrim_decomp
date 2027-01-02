@@ -21,6 +21,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "loading of an armor part model, right size of 1086 bytes, 275 of 283 lines, 49 variants",
+        "memory context in its own scope, slots through a member, empty smart pointer never assigned (right)",
+        "early returns, nested conditions, one exit, result inside and outside the scope, save and restore by hand",
+        "body in an inline helper (stays a call); handle scope ended early; own root local and cast; slot pointer first",
+        "copy started from null, from the result, from the empty pointer, in one expression; result as base type; pointer declared later",
+        "test only: an uninitialised local; not offered as source",
+        "second draft: every line of the image, plus one more null start of the copied model"
+      ],
+      "still_differs": "scratch registers at two calls and the last restore; in the image the missing root falls out of the scope while the four earlier failures jump out of it",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

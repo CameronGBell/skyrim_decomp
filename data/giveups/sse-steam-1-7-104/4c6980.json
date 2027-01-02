@@ -23,6 +23,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "check of all navmesh bounding boxes, 247 bytes, 65 of 75 lines, about 47 variants",
+        "counted loop (267 bytes), endless loop with break, size in the condition, conditional count, count helper, stop flag",
+        "walk with functor or lambda that returns go on (242 bytes), by reference, early return, bool result",
+        "functor that adds a bool or a conditional (250 bytes, best); count kept; while with post-increment",
+        "sibling form without the skip flag (251), with break (267), with a plain if (250)",
+        "sibling form with a predicate that is always false: 75 of 75 lines, not offered as source"
+      ],
+      "still_differs": "the shape of the loop; the full line match needs a test that can never be true",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

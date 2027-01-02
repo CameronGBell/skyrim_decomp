@@ -38,6 +38,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bounce of a grenade, new against our earlier record: 108 of 110 instructions, same size, about 39 more variants",
+        "negation by reference, by value, on itself, with a result local, as free function with out parameter, times minus one",
+        "each part negated one by one (best), y first, three locals, setter, loop, named column, named rotation",
+        "point class without copy members or without assignment; precise and fast math"
+      ],
+      "still_differs": "one load and one store of the y part of the negated axis change places",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

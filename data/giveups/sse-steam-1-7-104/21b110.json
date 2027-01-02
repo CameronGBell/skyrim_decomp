@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "torch attached to a body part, right size of 1154 bytes, 242 of 284 instructions, 55 variants",
+        "extra list through a pointer to its head, process of the player in its own local, set again for the second hand (right)",
+        "hand accessor; list, item and time locals; nested or combined tests; loop; null-tolerant getters; time early or by reference",
+        "slot conditional, by if, default plus if, enum, helper by pointer and by smart pointer",
+        "reference as raw local in five places; lookup without smart pointer; other destructor form; non-const holders",
+        "player as one or two locals, read each time, as an object; light through the player; item local; handle as temporary",
+        "setter nested, outside the class, other signature; cast written out; process without a local; fast math"
+      ],
+      "still_differs": "one pair of saved registers is exchanged, the looked-up reference against slot, player and actor; one store follows from it",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

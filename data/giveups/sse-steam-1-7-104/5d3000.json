@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "the plain loop of the Fallout 4 sibling: differs",
+        "a loop steered by a flag: same bytes"
+      ],
+      "still_differs": "nothing in the bytes; held back: the flag that steers the loop has no reason a reader could see",
+      "suspected_cause": "the loop has a form of its own that we did not find",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

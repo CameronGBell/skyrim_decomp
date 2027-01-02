@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "short pathing function, twin of a merged one, right size of 92 bytes, 19 of 20 lines, about 53 variants",
+        "last node by end accessor, by its index, by count or size minus one, through the member, by local reference",
+        "several orders of the assignments; three decrement forms; one value assigned from the other",
+        "flag in a local; method that skips the last node; signed counts; accessors for last node and node",
+        "temporary functor; call on a temporary; radius by const reference; mask written directly; fast math"
+      ],
+      "still_differs": "ours stores the last node before the flag test, the image after it",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -70,6 +70,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "right size of 503 bytes, 125 of 138 lines, 33 variants",
+        "search by plain if, step before compare, copy then step, conditional both ways, stepwise helper, break, start parameter",
+        "found value by reference and signed; functors; copy of the previous value; typed pointer; key by value and by reference",
+        "one template for both arrays"
+      ],
+      "still_differs": "only the search for the counted perk",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "root topic of the dialogue menu, 160 of 166 instructions, 26 variants",
+        "append direct, from a local, by value helper, by reference helper with a copy, by getter, by an adding method with a test",
+        "array of const or base pointers; wrapper element in three forms; helper with the null test inside in three forms",
+        "talking test by if/else, conditional and helper"
+      ],
+      "still_differs": "the image stores the topic on the stack before the append and tests the dialogue again",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

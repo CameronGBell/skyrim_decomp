@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ec7b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "508 of 523 instructions with registers left out, about 880 variants, most from two automated searches",
+        "box corners in several orders and shapes; point by constructor, negation, addition, assignment",
+        "vector conversion by value and by reference; one or two constructors for the sphere shape; forced inlining of bases",
+        "type and extents read early; order of context, primitive and world; null tests of the shape; split filter"
+      ],
+      "still_differs": "only the choice of registers: the image keeps the pointer to the primitive on the stack",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

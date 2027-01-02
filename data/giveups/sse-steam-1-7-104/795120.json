@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "same bytes only with a hand copy of the array clean-up that walks with an iterator",
+        "the clean-up of the merged array headers: right length, other registers",
+        "7 forms in all"
+      ],
+      "still_differs": "nothing in the bytes; held back: a copy of the array clean-up that only this function uses",
+      "suspected_cause": "another general array member that clears through an iterator",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

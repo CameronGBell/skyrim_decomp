@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x92ed20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "full match exists, not offered",
+        "2370 of 2370 bytes with a script value in the constructor of the item list that nothing uses"
+      ],
+      "still_differs": "nothing in the bytes; held back: the unused script value",
+      "suspected_cause": "perhaps the value was the result slot of a call that is gone in the shipped build",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d30d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "check before an effect is added, 584 to 592 against 580 instructions, about 90 rows differ, 38 variants",
+        "visitors in their own scope, argument order, keyword bit on the base effect, direct return of true (right)",
+        "flag: early return, goto, cleared under the result test or in the usage branch, as not-result, none, off and on again",
+        "flag: taken from the check, from the addiction test, cleared with the result, declared outside; duration declared earlier",
+        "held-spell helper with two out parameters or a found result; usage helper in five forms; worn test in two forms"
+      ],
+      "still_differs": "the wanted flag has its own register in the image and is set to true twice, the result flag lives in memory; ours folds the constant; the address of the keyword part is computed once in the image",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

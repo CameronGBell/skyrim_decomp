@@ -45,6 +45,24 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/4b3210-decal-index-order.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "geometry of a simple decal, 246 of 271 lines, 17 variants, started from the shared draft at 245",
+        "16-bit indices and widened copies, signed indices, 64-bit indices and copies, 64-bit stride and offsets",
+        "offsets in place; positions by index and stride; stride view class; positions stored at once (228)",
+        "index locals at function scope; references to the array elements (best); corner object; read helper with three results",
+        "signed counters with direct index (200); counter raised by three (241)"
+      ],
+      "still_differs": "the image copies every vertex index next to the register it was loaded into and keeps the product in a third, ours never does; the stack places of normal flag and normal base are exchanged",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

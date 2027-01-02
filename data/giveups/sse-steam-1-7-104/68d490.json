@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x68d490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "speech of an actor, 512 of 566 instructions with registers left out, 477 with them, about 48 variants",
+        "count atomic and interlocked; one or two handle classes; compare in both orders; address test first, last, nested",
+        "conditional result into the constructor, by function, by if/else, by moved reference; assignment orders",
+        "exchange helper; template assignment; assign member; free helper; release by swap; accessor; no null test when counting up",
+        "release that may throw; early returns and single exit"
+      ],
+      "still_differs": "the hand-over of the handle in the inlined part that starts the dialogue",
+      "suspected_cause": "suspected: two assignment forms, the first with an address test, the second reading the other value into a local first",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

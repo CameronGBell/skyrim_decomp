@@ -66,6 +66,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/167b80-handle-lifetime.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "right size of 147 bytes, 40 of 43 lines, 6 variants",
+        "walk as range loop, by functor, by lambda, as a method of the record",
+        "handle by value; inline helper"
+      ],
+      "still_differs": "the stack place of a temporary handle and the place of one saved register",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

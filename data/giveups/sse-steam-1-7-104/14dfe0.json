@@ -53,6 +53,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "test of a magic effect, twin of a merged enchantment function, 23 of 24 instructions, 8 variants",
+        "call of the inlined twin; associated type by value through an accessor; single result variable, directly and in the twin",
+        "one negated return expression; accessor by reference to the table row; one chain of or-tests",
+        "untyped parameters with local casts, a table class and a flag method; hostile flag in a bool first"
+      ],
+      "still_differs": "always one instruction short: the image copies the effect pointer before it looks up the archetype",
+      "suspected_cause": "suspected: another accessor for the archetype",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

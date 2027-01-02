@@ -39,6 +39,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "position of the player camera, new against our earlier record: 597 bytes, about 200 more variants",
+        "copies by part and plain; scaling in both orders, as member, free, in place; running and swapped sums; loops",
+        "up vector as reference, pointer, class member, array; height by reference; helpers by value and by reference",
+        "handle test as function, method, with early return, copied flags, shifted bit, split; one helper for all; state pointer local",
+        "vector of three equal heights multiplied by part: fixes the sum, not offered as source; both math settings"
+      ],
+      "still_differs": "two scratch registers in the handle test are exchanged; the sum of position and up vector times eye height copies the height first",
+      "suspected_cause": "not known",
+      "best_similarity": 93.8,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

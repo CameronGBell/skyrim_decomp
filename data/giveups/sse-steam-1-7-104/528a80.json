@@ -60,6 +60,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "39 of 41 instructions, 5 variants, counterpart in the Fallout 4 sibling",
+        "shared draft; cast helper; height through a point of three floats by value; the last two also with fast math",
+        "multiplying by one: not used, it would serve only the bytes"
+      ],
+      "still_differs": "the last height is copied as a float in the image and as an integer in ours",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

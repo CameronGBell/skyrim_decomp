@@ -21,6 +21,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "set-up of one script item when a file is loaded, 867 of 868 bytes, about 1,000 variants, automated searches among them",
+        "counter global or local, raised before, after, by addition, in place; mask by and or by conversion",
+        "delay loop as while, do, for; index or pointer into the table; loop index outside or inside",
+        "parent quest by if/else, conditional (best), named local; count signed, unsigned, at four places; order of the entry locals",
+        "valid flag by comparison, if, conditional; list loop for or while; removal by local or item; early return or one enclosing if",
+        "data size tests in both orders, nested; clearing by helper; header by pointer; visible list clean-up; own memory context class",
+        "float constant for the zero delay; precise and fast math"
+      ],
+      "still_differs": "the image keeps the thread offset of the memory context in a saved register and writes zeros as constants, ours keeps a zero there; three registers follow; the image raises the counter in place",
+      "suspected_cause": "not known; perhaps the number of zeros that the compiler sees as one shared value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
