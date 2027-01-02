@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c0ba0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft only"
+      ],
+      "still_differs": "the order of the blocks and the string temporaries",
+      "suspected_cause": "not known",
+      "best_similarity": 58.3,
+      "similarity_basis": "instruction similarity of a local check, not an official compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

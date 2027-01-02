@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x160e190",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only, no draft: the call shape rules a match out"
+      ],
+      "still_differs": "the original calls a helper without setting one of its arguments",
+      "suspected_cause": "arguments that the callee does not use were removed when the original was linked; no recipe of this project does that",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
