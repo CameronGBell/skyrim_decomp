@@ -2,17 +2,19 @@
 // Code origin: adapted Fallout 4 body and target-checked declarations.
 // Adapted bodies: BGSTerrainNode::GetChunkForPoint and handle predicates from the cited CC0 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_6_o2.cpp:6
+// BGSTerrainNode::GetRangeSq, BGSTerrainNode::GetOrigin2D, BGSTerrainNode::GetCenter2D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared here, the bodies are in skyrim_shared/world/BGSTerrainNode_51a6e0.h and .cpp
 // BGSTerrainNode, BGSTerrainChunk, GetChunkForPoint, GetPointIsInNode, GetStateBit, GetChild, ChunkHandle, MapChunkHandle, pChildren, uiNodeState, BlockHandle, TreeHandle, MapBlockHandle, fFade, BSResource, BSResource::Entry, BSResource::RHandleType, STATE_MASK, STATE_LOADED, STATE_READY, uiFlags, pData, pEntry, IsLoaded, Get: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSTerrainNode::manager, BGSTerrainNode::parent, BGSTerrainNode::nodeNumber, BGSTerrainNode::baseCellX, BGSTerrainNode::baseCellY: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:977 (RHandleType::operator->, from ResourceHandle there)
 // BGSTerrainNode::UnloadData, BGSTerrainNode::CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.h
 // BGSDistantObjectBlock, BGSDistantTreeBlock: EXE_RTTI; the resources of the block and tree databases, as in the merged bssystem/EntryDB_246390.h
-// BGSTerrainNode::NodeState, BGSTerrainNode::kObjects, kTerrain, kTrees, kMap, kTerrainUnloaded, kTerrainStateMask, kObjectsUnloaded, kObjectStateMask, kTreesUnloaded, kTreeStateMask, BGSTerrainNode::SetNodeState, BGSTerrainNode::GetLevel, a_type, a_mask, a_state: GUESS(low)
+// BGSTerrainNode::NodeState, BGSTerrainNode::kObjects, kTerrain, kTrees, kMap, kTerrainUnloaded, kTerrainStateMask, kObjectsUnloaded, kObjectStateMask, kTreesUnloaded, kTreeStateMask, BGSTerrainNode::SetNodeState, BGSTerrainNode::GetLevel, a_type, a_mask, a_state, a_viewPosition: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:437 resembles GetStateBit and GetChild (not opened; adapted accessors came from the cited GetChunkForPoint file).
 #pragma once
 #include <cstddef>
 #include <cstdint>
+struct NiPoint2;
 struct NiPoint3;
 class BGSTerrainChunk;
 class BGSDistantObjectBlock;
@@ -85,6 +87,10 @@ public:
     // The side of the node, in cells.
     unsigned GetLevel() const { return ((uiNodeState >> 23) & 0xFF) << 2; }
     bool GetPointIsInNode(const NiPoint3& point);
+    float GetRangeSq(const NiPoint3& a_viewPosition);  // compared: 0x51a6e0
+    // The lowest corner and the middle of the square that the node covers; the bodies are in skyrim_shared/world/BGSTerrainNode_51a6e0.h.
+    inline NiPoint2 GetOrigin2D() const;
+    inline NiPoint2 GetCenter2D() const;
     BGSTerrainChunk* GetChunkForPoint(const NiPoint3& point, bool mapChunk);
     // Reads one bit of the node state.
     bool GetStateBit(unsigned bit) const { return ((uiNodeState >> bit) & 1) != 0; }
