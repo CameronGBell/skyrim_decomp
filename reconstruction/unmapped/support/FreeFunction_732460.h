@@ -5,7 +5,7 @@
 // NiPoint3, x, y, z, TESForm, TESObjectREFR, Actor, TESPackage, DialoguePackage, BGSScene, AIProcess, MenuTopicManager, currentProcess, currentPackage, GetCurrentScene, EndDialogue, a_actor, a_arg1, a_arg2, a_arg3, a_location, unkB1, unkB3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
 // RequestRotate, GetPackageRadiusActorToRefTarget, SetSceneActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function732460, Function687940, GetPackageThatIsRunning, GetTargetOfConversation, GetActorStartedConversation, GetDistanceSqFromReference, Slot41, Slot01 to Slot3A, Slot3B to Slot40, Slot42 to Slot49, Slot4B to SlotD9, kDialoguePackageType, kDefaultAngleTolerance, g_playerHandle3230774, g_menuTopicManager31df408, position, packType, showAllText, targetHandle, a_process, a_other, a_flag, a_ref, a_angleTolerance, a_secondTarget, a_disabled, a_sameSpace, target, package, targetTalker, starterActor, radius, scene, otherPackage, unk00, unk08, unk20, unk30, unk60, unkB5, unk000, unk028, unk118: GUESS(low) STANDIN
+// Function732460, Function687940, GetPackageThatIsRunning, GetTargetOfConversation, GetActorStartedConversation, GetDistanceSqFromReference, Slot41, Slot01 to Slot3A, Slot3B to Slot40, Slot42 to Slot49, Slot4B to SlotD9, kDialoguePackageType, kDefaultAngleTolerance, g_playerHandle3230774, g_menuTopicManager31df408, position, packType, showAllText, targetHandle, a_process, a_other, a_flag, a_ref, a_angleTolerance, a_secondTarget, a_disabled, a_sameSpace, target, package, targetTalker, starterActor, radius, scene, otherPackage, unk00, unk08, unk20, unk30, unk60, unkB5, unk000, unk028: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 

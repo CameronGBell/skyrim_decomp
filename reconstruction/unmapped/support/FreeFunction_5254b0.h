@@ -158,7 +158,7 @@ struct PairArray5254b0
     }
 
     // Frees heap storage when the array grew beyond its inline buffer; matches the out-of-line twin at 0x4086e0.
-    ~PairArray5254b0() noexcept
+    ~PairArray5254b0()
     {
         size = 0;
         ReleasePairBuffer5254b0(data, capacityAndFlags);
