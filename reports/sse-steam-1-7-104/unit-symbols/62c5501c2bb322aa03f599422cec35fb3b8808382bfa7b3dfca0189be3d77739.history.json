@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62c5501c2bb322aa03f599422cec35fb3b8808382bfa7b3dfca0189be3d77739.json",
+  "versions": [
+    {
+      "sha256": "62c5501c2bb322aa03f599422cec35fb3b8808382bfa7b3dfca0189be3d77739",
+      "base": null,
+      "added": [
+        "?PlaneVsPoint@Action@BSCurrent@@QEBA_NAEBVPoint@2@AEAT__m128@@@Z",
+        "?gVectorZero@@3T__m128@@B",
+        "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
+        "?g_XMQNaN@DirectX@@3UXMVECTORI32@1@B",
+        "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
+      ]
+    }
+  ]
+}

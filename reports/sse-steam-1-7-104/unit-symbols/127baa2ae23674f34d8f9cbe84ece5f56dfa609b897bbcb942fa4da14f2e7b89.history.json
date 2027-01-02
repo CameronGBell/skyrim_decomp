@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/127baa2ae23674f34d8f9cbe84ece5f56dfa609b897bbcb942fa4da14f2e7b89.json",
+  "versions": [
+    {
+      "sha256": "127baa2ae23674f34d8f9cbe84ece5f56dfa609b897bbcb942fa4da14f2e7b89",
+      "base": null,
+      "added": [
+        "__real@40000000",
+        "__real@c0400000",
+        "__real@40400000",
+        "__real@3a83126f",
+        "__real@3f800000",
+        "__real@7f7fffff",
+        "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000@Z"
+      ]
+    }
+  ]
+}
