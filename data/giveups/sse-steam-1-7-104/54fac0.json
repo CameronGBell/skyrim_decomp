@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54fac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared typed by-value handles, session references, scoped paired lookups and a retained iterator element."
+      ],
+      "still_differs": "The handle checks use extra loads, and the session search assigns saved registers differently from the first lookup.",
+      "suspected_cause": "The shared reference count is volatile, and the original session pointer and action event may have different ownership wrappers.",
+      "best_similarity": 23.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

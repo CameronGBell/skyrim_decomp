@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1c3690",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared typed list boundaries, a separate virtual component base and direct loop-end expressions."
+      ],
+      "still_differs": "The direct loop tests inline, but the opening saves and the branch layout around list traversal differ.",
+      "suspected_cause": "An end accessor remained out of line in some loops. The original arrays likely have distinct element types.",
+      "best_similarity": 57.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

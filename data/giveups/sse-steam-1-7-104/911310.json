@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x911310",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared two argument slots, managed UI values, optional reference resolution, a typed actor check and direct appending."
+      ],
+      "still_differs": "The boolean constructor and the actor score path use different temporaries, changing the register saves and message lifetime.",
+      "suspected_cause": "The original boolean setter may be a shared value helper. The local constructor initializes the flag directly.",
+      "best_similarity": 25.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

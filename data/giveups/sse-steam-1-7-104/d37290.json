@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd37290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared filter array and blur defaults, initialized prepass storage and appended an identity color matrix for supported blur filters."
+      ],
+      "still_differs": "The setup and identity matrix agree closely. The last filter is fetched again in the fallback even when the renderer has not been queried.",
+      "suspected_cause": "The original array access may keep both the data pointer and size alive until the support query. A reference to the last filter kept only its address.",
+      "best_similarity": 78.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
