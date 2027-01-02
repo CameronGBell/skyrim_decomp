@@ -93349,6 +93349,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/forms/Owner11b4590` | `Function11b4590` (GUESS) | `sse-steam-1-7-104` / `0x11b4590` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b4590.json` | matched | full | - |
 | `skyrim_shared/forms/Owner11b45a0` | `Function11b45a0` (GUESS) | `sse-steam-1-7-104` / `0x11b45a0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b45a0.json` | matched | full | - |
 | `unmapped/support/Owner11b45b0_11b45b0` | `Function11b45b0` (GUESS) | `sse-steam-1-7-104` / `0x11b45b0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b45b0.json` | matched | full | - |
+| `bsaudio/BSMusicManager_11b45f0` | `BSMusicManager::Function11b45f0` (GUESS) | `sse-steam-1-7-104` / `0x11b45f0` / 220 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b45f0.json` | matched | full | - |
 | `bsaudio/BSMusicManager_11b46e0` | `BSMusicManager::Function11b46e0` (GUESS) | `sse-steam-1-7-104` / `0x11b46e0` / 141 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b46e0.json` | matched | full | - |
 | `bsaudio/BSMusicManager_11b4780` | `BSMusicManager::Function11b4780` (GUESS) | `sse-steam-1-7-104` / `0x11b4780` / 297 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b4780.json` | matched | full | - |
 | - | `BSMusicManager::Handle` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x11b4a80` / 656 | - | - | mapped | - | - |

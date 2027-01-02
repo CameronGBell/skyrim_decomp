@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b77209c50d2a9e6739c1b178bb9018b1ed2104f517f1ba2b49b8557bf7103ee8.json",
+  "versions": [
+    {
+      "sha256": "b77209c50d2a9e6739c1b178bb9018b1ed2104f517f1ba2b49b8557bf7103ee8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSMusicManager@@QEAA@XZ",
+        "?liveInstance@?$BSTSingletonSDM@VBSMusicManager@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVBSMusicManager@@EA",
+        "??_7BSMusicManager@@6B@",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_930d0@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@",
+        "?InitialReserve@BSTArrayBase_930d0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@II@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "?g_defaultMusicType20d3cb0@@3VBSIMusicType@@A",
+        "?Push@MusicTypeQueue_11b45f0@@QEAA_NAEBQEAVBSIMusicType@@@Z",
+        "??1?$BSTSingletonSDM@VBSMusicManager@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ",
+        "??1?$BSTEventSink@UBSMusicEvent@@@@UEAA@XZ",
+        "??1MusicTypeQueue_11b45f0@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??1BSTArrayBase_930d0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ"
+      ]
+    }
+  ]
+}
