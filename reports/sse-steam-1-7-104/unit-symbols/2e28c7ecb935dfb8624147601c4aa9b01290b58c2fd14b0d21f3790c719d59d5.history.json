@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e28c7ecb935dfb8624147601c4aa9b01290b58c2fd14b0d21f3790c719d59d5.json",
+  "versions": [
+    {
+      "sha256": "2e28c7ecb935dfb8624147601c4aa9b01290b58c2fd14b0d21f3790c719d59d5",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__xmm@80000000800000008000000080000000",
+        "?BSWindModifier_SetWind@@YAXMM@Z",
+        "__libm_sse2_sincosf_",
+        "?g_windVelocity332de10@@3VNiPoint3@@A"
+      ]
+    }
+  ]
+}
