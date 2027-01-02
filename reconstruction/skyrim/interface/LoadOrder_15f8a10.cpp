@@ -15,12 +15,12 @@ void LoadOrder::Rebuild()
     sidePanel->SetFocus(false);
     bounds.Set(0.0f, 0.0f, 3840.0f, (g_unk20db8b8 + 1.0f) * 2160.0f);
 
-    std::vector<CreationInfo> contents;
-    CollectShownContents(contents);
-    lineCount = static_cast<std::int32_t>(contents.size());
+    ShownContents contents;
+    CollectShownContents(contents.items);
+    lineCount = static_cast<std::int32_t>(contents.items.size());
     {
         std::uint32_t enabled = 0;
-        list->Fill(contents, &enabled);
+        list->Fill(contents.items, &enabled);
         enabledCount = enabled;
     }
 

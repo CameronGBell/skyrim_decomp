@@ -15,15 +15,18 @@ at 0x11d100, and the exception clean-up calls a five-byte function at 0x11cbe0 t
 destructor on both paths, and one name cannot have two addresses.
 
 ## Spellings tried that did not help
-- Leaving the destructor to the compiler: it inlines the library's `_Tidy` into the destructor and calls that on both paths.
-- `extern template void std::vector<T>::_Tidy();`: both callees are right, but the compiler thinks the call may throw and adds one `nop` after it.
-- The same with `noexcept`: refused, the library declares the function without it.
+- The array as a plain local: the compiler puts the library's `_Tidy` into the destructor and calls that on both paths.
+- `extern template void std::vector<T>::_Tidy();`: both callees are right, but the compiler adds one `nop` after the call.
+- The same declared as not throwing matches, but nothing in the exception data supports it, so it would only steer the compiler.
 
 ## Spelling that fixed it
-Declare the teardown as an instance that exists elsewhere and that cannot throw, which is true of it:
+A class whose one member is the array. Its destructor is the small function that goes on to the array's destructor:
 
 ```cpp
-extern template __declspec(nothrow) void std::vector<CreationInfo>::_Tidy();
+struct ShownContents
+{
+    std::vector<CreationInfo> items;
+};
 ```
 
-The destructor is then inlined on the normal path and stays a function of its own in the clean-up.
+The normal path calls the array's destructor itself and the clean-up calls the one of the class. 0x14a7560 showed the same for a string.

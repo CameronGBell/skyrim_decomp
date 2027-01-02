@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // LoadOrder: EXE_RTTI; declared in OfflineLoadOrder_15def90.h, labelled there
 // g_unk20db8b8: GUESS(low)
-// g_noContentFound: GUESS(low)
+// g_noContentFound, ShownContents, items: GUESS(low)
 #pragma once
 
 #include <string>
@@ -21,7 +21,11 @@ extern template std::string& std::string::assign(const char*, std::size_t);
 // noinline: own body at 0x122120; the image calls it out of line.
 extern template std::vector<CreationInfo>::vector(const std::vector<CreationInfo>&);
 
-// noinline: own body at 0x11d100; the image calls it out of line. It only destroys elements and frees their memory, so it cannot throw.
-extern template __declspec(nothrow) void std::vector<CreationInfo>::_Tidy();
+// The content the page shows. That a class holds the array is a guess: the clean-up after an exception calls 0x11cbe0, which only
+// goes on to the array's destructor at 0x11d100, as the destructor of a class with that one member does.
+struct ShownContents
+{
+    std::vector<CreationInfo> items;  // 00
+};
 
 extern float g_unk20db8b8;  // data at 0x20db8b8, declared as in SearchPage.h
