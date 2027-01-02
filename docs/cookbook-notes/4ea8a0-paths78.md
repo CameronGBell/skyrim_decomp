@@ -1,17 +1,17 @@
 # 0x4ea8a0 NavMeshSearchFitSphere::NavMeshSearchFitSphere
 
-<!-- tags: wall/register-schedule -->
+<!-- tags: abi/exception -->
 
 - Function: 0x4ea8a0 NavMeshSearchFitSphere::NavMeshSearchFitSphere
 - Label: GUESS(low)
 - Outcome: fixed
-- Cause: register-allocation
+- Cause: other (exception cleanup)
 - Best score: 306/306 (aligned_matching_bytes)
 - Attempts: 6
 
 ## What differed
 
-The instructions agreed, but two base members needed their own cleanup states before the first array was initialized.
+The generated code matched in length and content. Two base members lacked cleanup states before initialization of the first array.
 
 ## Spellings tried that did not help
 
