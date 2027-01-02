@@ -10,11 +10,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: NiPointer::NiPointer(const NiPointer&), NiPointer::Acquire, NiPointer::Release, NiPointer::~NiPointer, NiPointer::operator= from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); BSPointerHandleLookup::Lookup from skyrim_shared/refs/BSPointerHandleLookup.h (MIT).
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, TESObjectREFR, ScriptEventSourceHolder, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying, pad51, SendEvent, TESTrapHitEvent, hkVector4, hkpWorldObject, hkpMotion, hkpRigidBody, hkpTypedBroadPhaseHandle, hkpCollidable, GetOwner, ownerOffset, broadPhaseHandle, type, motion, quad, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, reset, get, a_handle, value_type, a_event, a_rhs, id, objectQualityType, collisionFilterInfo, shape, shapeKey, parent, forceCollideOntoPpu, shapeSizeOnSpu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, ScriptEventSourceHolder, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying, SendEvent, TESTrapHitEvent, hkVector4, hkpWorldObject, hkpMotion, hkpRigidBody, hkpTypedBroadPhaseHandle, hkpCollidable, GetOwner, ownerOffset, broadPhaseHandle, type, motion, quad, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, reset, get, a_handle, value_type, a_event, a_rhs, id, objectQualityType, collisionFilterInfo, shape, shapeKey, parent, forceCollideOntoPpu, shapeSizeOnSpu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder, QueryPerformanceCounterTicks: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_pObject, Acquire, Release, apObject, arPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::refCount: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
-// Function405eb0, TrapEntry405eb0, TrapHitInfo405eb0, EventSinkArray405eb0, EventSpinLock405eb0, ObjectRefHandle, ObjectRefHandlePtr, BSPointerHandleSmartPointer, HandleEntry, g_handleTable, BSPointerHandleLookup, Lookup, Function4062b0, AddByteOffset, GetRigidBody, trapHitSource, g_millisecondsPerTick20ccad8, g_trapHitCooldown209e468, kRigidBody, kIndexMask, kAgeMask, kInUseBit, kIndexShift, flags08, trapHandle, unk50, lastHitTime, collidable, targetHandle, target, caster, eventType, vec1, vec2, unk40, motionType, unk48, flags, ptr, handle, data, capacity, size, owningThread, lockCount, pad0C, pad14, a_self, a_info, a_outFlag, a_object, a_distance, a_outVec1, a_outVec2, a_out, a_trap, unk00, unk04, unk08, unk09, unk10, unk24, unk54, unk000, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, old, index, age, entry, trapRef, body, hitVec1, hitVec2, invFreq, elapsedTicks, targetRef, flag, value50, events, event: GUESS(low)
+// Function405eb0, TrapEntry405eb0, TrapHitInfo405eb0, EventSinkAlloc405eb0, EventSinkArray405eb0, EventSpinLock405eb0, ObjectRefHandle, ObjectRefHandlePtr, BSPointerHandleSmartPointer, HandleEntry, g_handleTable, BSPointerHandleLookup, Lookup, Function4062b0, AddByteOffset, GetRigidBody, trapHitSource, g_millisecondsPerTick20ccad8, g_trapHitCooldown209e468, kRigidBody, kIndexMask, kAgeMask, kInUseBit, kIndexShift, flags08, trapHandle, unk50, lastHitTime, collidable, targetHandle, target, caster, eventType, vec1, vec2, unk40, motionType, unk48, flags, ptr, handle, data, capacity, size, owningThread, lockCount, a_self, a_info, a_outFlag, a_object, a_distance, a_outVec1, a_outVec2, a_out, a_trap, unk00, unk04, unk08, unk09, unk10, unk24, unk54, unk000, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, old, index, age, entry, trapRef, body, hitVec1, hitVec2, invFreq, elapsedTicks, targetRef, flag, value50, events, event: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -339,8 +339,6 @@ public:
     std::uint32_t formID;           // 14
     std::uint16_t inGameFormFlags;  // 18
     std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B;            // 1B
-    std::uint32_t pad1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -369,14 +367,18 @@ struct TESTrapHitEvent
 static_assert(offsetof(TESTrapHitEvent, vec1) == 0x20, "TESTrapHitEvent::vec1 offset");
 static_assert(offsetof(TESTrapHitEvent, unk48) == 0x48, "TESTrapHitEvent::unk48 offset");
 
-// Partial view of an event sink array (BSTArray layout).
-struct EventSinkArray405eb0
+// Partial view of BSTArrayHeapAllocator embedded in BSTEventSource sink arrays.
+struct EventSinkAlloc405eb0
 {
     void*         data;      // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
+};
+static_assert(sizeof(EventSinkAlloc405eb0) == 0x10, "EventSinkAlloc405eb0 size");
+
+// Partial view of an event sink array (BSTArray layout).
+struct EventSinkArray405eb0 : EventSinkAlloc405eb0
+{
+    std::uint32_t size;  // 10
 };
 static_assert(sizeof(EventSinkArray405eb0) == 0x18, "EventSinkArray405eb0 size");
 
@@ -400,7 +402,6 @@ public:
     EventSinkArray405eb0 pendingUnregisters;  // 30
     EventSpinLock405eb0  lock;                // 48
     bool                 notifying;           // 50
-    std::uint8_t         pad51[0x07];         // 51
 };
 static_assert(sizeof(BSTEventSource<TESTrapHitEvent>) == 0x58, "BSTEventSource size");
 
