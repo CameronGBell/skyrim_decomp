@@ -6,8 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_c_f2.cpp:184 (RoundUpToWholeFloat)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_c_f2.cpp:193 (BGSDestructibleObjectForm::ApplyTerminalDamage)
 // BGSDestructibleObjectForm1d4dd0, DestructibleObjectData1d4dd0, DestructibleObjectStage1d4dd0, DestructibleRef1d4dd0, ExtraDataList1d4dd0, TESModel1d4dd0, TESForm1d4dd0, NiAVObject1d4dd0: STANDIN GUESS(low); stand-in views with layouts matching CommonLibSSE-NG and the pinned image listing
-// modelDamageStage, healthPercentage, flags, selfDamagePerSecond, replacementModel, health, numStages, stages, data, Get3D, Set3D, baseObject, extraList: GUESS(low); member names follow CommonLibSSE-NG declarations for the unsuffixed classes
-// GetObjectHealth, SetObjectHealth, SetModelSwap, GetStage: GUESS(low); member names follow the cited Fallout 4 and FNV sibling decompilations
+// modelDamageStage, healthPercentage, flags, selfDamagePerSecond, replacementModel, health, numStages, stages, data, Get3D, Set3D, baseObject, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); member names on the stand-in views for the unsuffixed classes
+// GetObjectHealth, SetObjectHealth, SetModelSwap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetStage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ProcessDamageStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function1d4dd0, Slot00 to Slot6F, unk00, unk03, unk06, unk08, unk48, a_form, a_ref, a_index, a_health, a_model, a_baseObject, a_object, a_queueTasks, a_stage: GUESS(low)
 #pragma once

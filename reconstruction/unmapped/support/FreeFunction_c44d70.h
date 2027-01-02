@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: community declarations, CrashLogger PDB names, sibling names and bodies).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functionc44d70, TypedObjectc44d70, Nodec44d70, Itemc44d70, Entityc44d70, Arg2c44d70, Arg3c44d70, Arg4c44d70, Entryc44d70, GetClassType, GetClassbafcf0, AddItem, SetRef58, items, ref58, entities, unk00, unk08, unk0A, unk10, unk14, unk30, unk40, unk50, unk58, unk5C, a_arg1, a_arg2, a_arg3, a_arg4, a_out, a_item, a_object, a_unk10, a_unk14: GUESS(low) STANDIN
+// Functionc44d70, TypedObjectc44d70, Nodec44d70, Itemc44d70, Entityc44d70, Arg2c44d70, Arg3c44d70, Arg4c44d70, Entryc44d70, GetClassType, GetClassbafcf0, AddItem, SetRef58, items, ref58, entities, unk00, unk08, unk0A, unk10, unk14, unk30, unk40, unk50, unk58, unk5C, a_arg1, a_arg2, a_arg3, a_arg4, a_out, a_item, a_object, a_unk00, a_unk08, a_unk10, a_unk14, a_rhs, context, count, i, entity, node, result, shouldAdd, j, item, created: GUESS(low) STANDIN
 // BSTArray, BSTArrayBase, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, hkReferencedObject, hkArray: from included headers, labelled there
 #pragma once
 
@@ -32,6 +32,7 @@ static_assert(offsetof(Nodec44d70, unk5C) == 0x5C, "unk5C offset");
 class Itemc44d70 : public hkReferencedObject
 {
 public:
+    // Initializes an item with the two values copied from the matched node.
     Itemc44d70(std::uint32_t a_unk10, std::uint32_t a_unk14) :
         unk10(a_unk10),
         unk14(a_unk14)
@@ -78,12 +79,14 @@ static_assert(offsetof(Arg4c44d70, unk0A) == 0x0A, "unk0A offset");
 
 struct Entryc44d70
 {
+    // Constructs an output entry from the referenced object, context pointer, and tag.
     Entryc44d70(hkReferencedObject* a_unk00, void* a_unk08, std::uint16_t a_unk10) :
         unk00(a_unk00),
         unk08(a_unk08),
         unk10(a_unk10)
     {}
 
+    // Copies the three fields of an output entry.
     Entryc44d70(const Entryc44d70& a_rhs) :
         unk00(a_rhs.unk00),
         unk08(a_rhs.unk08),

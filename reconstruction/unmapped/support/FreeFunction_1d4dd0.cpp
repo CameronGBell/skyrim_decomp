@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_c_f2.cpp:184 (RoundUpToWholeFloat)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_c_f2.cpp:193 (BGSDestructibleObjectForm::ApplyTerminalDamage)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00460000_od.cpp:1265 (BGSDestructibleObjectForm_GetStage)
-// RoundUpToWholeFloat, UpdateCurrentDamageStage1d4dd0, a_value, whole, health, maxHealth, healthPercent, terminalPercent, selfDamage, replacementModel, stage, newHealth, newPercent, damageStage, modelStage: GUESS(low)
+// RoundUpToWholeFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// UpdateCurrentDamageStage1d4dd0, a_value, whole, health, healthPercent, terminalPercent, selfDamage, replacementModel, stage, newHealth, newPercent, damageStage, i: GUESS(low)
 #include "FreeFunction_1d4dd0.h"
 
 namespace

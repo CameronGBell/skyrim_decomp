@@ -27,11 +27,7 @@ bool Functionc44d70(void*, Arg2c44d70* a_arg2, Arg3c44d70* a_arg3, Arg4c44d70* a
             for (std::int32_t j = 0; j < entity->items._size && shouldAdd; ++j) {
                 // BUG: original indexes items with outer loop index i instead of inner loop index j
                 TypedObjectc44d70* const item = entity->items[i];
-                if (item && item->GetClassType() == GetClassbafcf0()) {
-                    shouldAdd = false;
-                } else {
-                    shouldAdd = true;
-                }
+                shouldAdd = !(item && item->GetClassType() == GetClassbafcf0());
             }
             if (shouldAdd) {
                 Itemc44d70* const created = new Itemc44d70(node->unk58, node->unk5C);
