@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec9364d858b109c96594145899b6690d12dccfb7ae181bb10cafd39e318e2191.json",
+  "versions": [
+    {
+      "sha256": "ec9364d858b109c96594145899b6690d12dccfb7ae181bb10cafd39e318e2191",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@3e2aa8eb",
+        "__real@3eaaa64c",
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?TestGridCell@hkAvoidBox@@QEAA_NPEBUhkpCdBody@@III@Z",
+        "?g_avoidBoxCellOrder@@3QAY122$$CBEA",
+        "?g_avoidBoxRowOffsets@@3QBMB",
+        "?LockForRead@bhkWorld@@QEAAXXZ",
+        "?UnlockForRead@bhkWorld@@QEAAXXZ",
+        "??_7hkpFirstCdBodyPairCollector@@6B@",
+        "??1hkpFirstCdBodyPairCollector@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,16 +1,15 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
-// Code origin: BGSLocation::Function29a380 follows the merged unmapped/support/Owner29a380_29a380.cpp, written with the real classes; the classes follow the merged skyrim_shared/world/BGSLocation_29a0d0.h and bssystem/QueuedPromoteQuestTask_3e0a50.h; checked against the pinned image listing
+// Code origin: written from the pinned image listing; the classes follow the merged skyrim_shared/world/BGSLocation_29a0d0.h and bssystem/QueuedPromoteQuestTask_3e0a50.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_f_f4.cpp:198
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405d9b50.cpp:528
-// Adapted bodies: BGSLocation::Function29a380 from Owner29a380::Function29a380 of reconstruction/unmapped/support/Owner29a380_29a380.cpp (CC0-1.0); QueuedPromoteLocationReferencesTask::IncRefCount and DecRefCount from reconstruction/skyrim_shared/world/BGSLocation_29a0d0.h (CC0-1.0 sibling bodies, see the Sibling source lines)
+// Adapted bodies: QueuedPromoteLocationReferencesTask::IncRefCount and DecRefCount from reconstruction/skyrim_shared/world/BGSLocation_29a0d0.h (CC0-1.0 sibling bodies, see the Sibling source lines)
 // QueuedPromoteLocationReferencesTask, QueuedPromoteReferencesTask, IOTask, BSTask: STANDIN EXE_RTTI; partial views, declared again because the merged BGSLocation_29a0d0.h and QueuedPromoteQuestTask_3e0a50.h bring array classes of their own, which cannot stand beside the array whose copy is called here
 // QueuedPromoteReferencesTask::Finish, QueuedPromoteLocationReferencesTask::Finish: GUESS(low); slot 2 of both class tables, named as in the merged QueuedPromoteReferencesTask.h
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RefDataArray, PromotedRefsArray, pOwner, UnloadedRefData, iRefID, iParentSpaceID, uiCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged QueuedPromoteQuestTask_3e0a50.h
 // SlotNN: GUESS(low); virtual slots whose names are not needed here
-// BGSLocation::Function29a380: GUESS(low); the image also has this function on its own at 0x29a380, which the merged Owner29a380_29a380.cpp compares on a stand-in owner
-// refCount, unk0C, taskData, count, context, location, unk20, unk50, kLocationMemoryContext: GUESS(low)
+// refCount, unk0C, taskData, count, context, location, loc, unk20, unk50, kLocationMemoryContext: GUESS(low)
 // BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BGSLocation_29a0d0.h keeps the promoted references as unnamed bytes and BGSLocation_33a2c0.h holds the task by a plain pointer; the members after the last one used here are left out
 // parentLoc, promoteRefsTask, promotedRefs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm: from skyrim_shared/forms/TESForm_1e6ab0.h; BSTArray_29bd10, Handle29bd10, CopyTo: from bscore/BSTArray_29bd10.h; AutoMemContext, NiPointer: from their headers; all labelled there
@@ -115,16 +114,6 @@ static_assert(sizeof(QueuedPromoteLocationReferencesTask) == 0x58, "QueuedPromot
 class BGSLocation : public TESForm
 {
 public:
-    // Takes over the references that the location's task promoted, and lets go of the task.
-    void Function29a380()
-    {
-        if (promoteRefsTask) {
-            AutoMemContext context(kLocationMemoryContext);
-            promoteRefsTask->PromotedRefsArray.CopyTo(promotedRefs);
-            promoteRefsTask = nullptr;
-        }
-    }
-
     std::uint8_t                                         unk20[0x28];      // 20
     BGSLocation*                                         parentLoc;        // 48
     std::uint8_t                                         unk50[0x58];      // 50
