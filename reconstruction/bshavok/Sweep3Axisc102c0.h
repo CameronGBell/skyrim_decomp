@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the pair and the class follow the merged bshavok/Sweep3Axisc10610.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sweep3Axisc102c0: GUESS(low) STANDIN; the class with a function that the merged views lack; CrashLogger lists the function under hkp3AxisSweep without a real name
-// hkpBroadPhaseHandlePair: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there; CommonLibSSE-NG only names it
+// hkpBroadPhaseHandlePair: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named there, its members are declared here as in the merged bshavok/Sweep3Axisc10610.h
 // hkpBroadPhaseHandlePair::a, hkpBroadPhaseHandlePair::b: GUESS(low); as in the merged bshavok/Sweep3Axisc10610.h
 // MarkerMode, kAddToMarkers, kIgnoreMarkers, kRemoveFromMarkers, CompareBoxLists, ReserveOneMore: GUESS(low)
 // a_nodesA, a_numA, a_nodesB, a_numB, a_mode, a_pairsOut, a_allocator, a_array, a_elementSize: GUESS(low)

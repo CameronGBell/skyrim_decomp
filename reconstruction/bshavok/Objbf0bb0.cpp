@@ -25,7 +25,7 @@ inline void Construct(T* a_elements, std::int32_t a_count)
 
 // Makes an array longer; the new elements get their starting values.
 template <class T>
-// __forceinline: Havok declares the filling resize of its arrays so, as in the merged bshavok/hkReferencedObject_af3a50.h
+// __forceinline: guess: like the filling resize below, which Havok declares so in the merged bshavok/hkReferencedObject_af3a50.h
 __forceinline void SetSizeConstructed(hkArray<T>& a_array, std::int32_t a_size)
 {
     a_array.reserve(a_size);

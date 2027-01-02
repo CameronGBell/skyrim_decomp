@@ -82,6 +82,7 @@ inline void CopyItems(T* a_to, const T* a_from, std::int32_t a_count)
 }
 
 // Takes one entry out and puts the last one in its place.
+// NOTE: original does not test the index, although the search before it gives -1 when there is no such entry.
 inline void RemoveAt(hkArray<std::uint16_t>& a_array, std::int32_t a_index)
 {
     --a_array._size;
@@ -105,7 +106,8 @@ inline hkpBpMarker& GetMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node)
 
 }
 
-// Lists the pairs of overlapping boxes with one box from each list. A box that overlaps a marker is put into the list of that marker or taken out of it instead.
+// Lists the pairs of overlapping boxes with one box from each list. Only the second list may hold markers:
+// a box that overlaps one is put into the list of that marker or taken out of it instead, or nothing happens if markers are to be ignored.
 // Both lists are sorted by the smallest x of their boxes; guess: each ends with a box that stops the scans.
 void Sweep3Axisc102c0::CompareBoxLists(const hkpBpNode* a_nodesA, std::int32_t a_numA, const hkpBpNode* a_nodesB, std::int32_t a_numB, MarkerMode a_mode, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) const
 {

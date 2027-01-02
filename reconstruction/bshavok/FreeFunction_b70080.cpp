@@ -10,6 +10,8 @@
 // Adds up what the solver needs for a list of atoms: bytes of solver schemas, results and temporary elements.
 // The largest schema size is set for a contact atom only and is zero for any other list.
 // A contact atom stands alone; any other list is read atom by atom, each one starting where the one before it ends.
+// A bridge atom or a modifier atom ends the reading, with the sums so far.
+// NOTE: original does not move on from an atom of a type that is not listed, so such an atom would keep the loop running.
 void CollectInfob70080(const hkpConstraintAtom* a_atom, std::int32_t a_atomsSize, AtomListInfob70950& a_out)
 {
     ClearInfo(a_out);
@@ -40,7 +42,7 @@ void CollectInfob70080(const hkpConstraintAtom* a_atom, std::int32_t a_atomsSize
     readAtom:
         switch (a_atom->type) {
         case hkpConstraintAtom::kInvalid:
-            // Filler: the next atom starts at the next multiple of sixteen, and it is read without looking for the end again.
+            // Filler: the address is rounded up to a multiple of sixteen, and the atom there is read without looking for the end again.
             a_atom = reinterpret_cast<const hkpConstraintAtom*>((reinterpret_cast<std::uintptr_t>(a_atom) + 15) & ~std::uintptr_t(15));
             goto readAtom;
         case hkpConstraintAtom::kBallSocket:

@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, CrashLogger PDB names, 2013 map names and sibling source similarities through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG and powerof3/CommonLibSSE declarations, CrashLogger PDB names, 2013 map names and sibling source similarities through the included header).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc3b990 hkpConvexVerticesShape::setVertices
 // CI hash: 0xc3b990 ?setVertices@hkpConvexVerticesShape@@QEAAXPEBMHH@Z
