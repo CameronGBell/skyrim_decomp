@@ -7,7 +7,8 @@
 // Message, MESSAGE_REPORT, MESSAGE_WARNING, MESSAGE_ASSERT, MESSAGE_ERROR, message, disableReport, enableReport, assertMessage, errorMessage, warningMessage, programFlowMessage, isReportEnabled, hkFileLine, m_file, m_line, m_disabledReports: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkReferencedObject::GetClassType, hkReferencedObject::CalcContentStatistics, hkClass, hkStatisticsCollector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots of hkReferencedObject, which the included partial view leaves out
 // setEnabled, isEnabled, enableAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// m_disabledAssertIds, Functionaa5930, Free_aa3a70, a_block, Unk_07, Unk_08, unk30, a_path, a_line, a_id, a_label, a_what, a_enabled, a_description, a_file, a_message, a_collector, a_class, a_first, a_second, a_allocator, a_ptr, a_size, memSize, size, name, extension, entry: GUESS(low)
+// m_disabledAssertIds, Functionaa5930, Free_aa3a70, a_block, Unk_07, Unk_08, unk30, a_path, a_line, a_id, a_label, a_what, a_enabled, a_description, a_file, a_message, a_collector, a_class, a_first, a_second, a_allocator, a_ptr, a_size, a_place, memSize, size, name, extension, entry: GUESS(low)
+// HavokError::hkFileLine::operator new: GUESS(low); not in the sibling, whose entry holds a number instead of the name
 // _splitpath_s, strcat_s: OBSERVED; the C runtime
 #pragma once
 
@@ -55,6 +56,9 @@ public:
     // A place in the source, by the name of the file alone.
     struct hkFileLine
     {
+        // Constructs an entry in memory that an array already owns.
+        static void* operator new(std::size_t, void* a_place) { return a_place; }
+
         const char* m_file;  // 00
         int         m_line;  // 08
     };
@@ -75,7 +79,7 @@ public:
     hkBool isEnabled(int a_id) override;                                                                             // 05
     void   enableAll() override;                                                                                     // 06
 
-    virtual void disableReport(const char* a_file, int a_line);                                                               // 09
+    virtual void disableReport(const char* a_file, int a_line);                                                               // 09, compared: 0x3fecb0
     virtual void enableReport(const char* a_file, int a_line);                                                                // 0A
     virtual void assertMessage(const char* a_what, int a_id, const char* a_description, const char* a_file, int a_line);       // 0B
     virtual void errorMessage(const char* a_what, int a_id, const char* a_description, const char* a_file, int a_line);        // 0C

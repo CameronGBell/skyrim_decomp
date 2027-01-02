@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d63b10b22ccd378cab016a7665d24505dd533f3831a0ceeb268a1cd32752a597.json",
+  "versions": [
+    {
+      "sha256": "d63b10b22ccd378cab016a7665d24505dd533f3831a0ceeb268a1cd32752a597",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?GetRangeSq@BGSTerrainNode@@QEAAMAEBUNiPoint3@@@Z",
+        "?g_cellLength@@3MB"
+      ]
+    }
+  ]
+}

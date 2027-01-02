@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc0b0ce655caabbc528e5de72a40aa248d477bf43479ca991faf61a2dcf15771.json",
+  "versions": [
+    {
+      "sha256": "cc0b0ce655caabbc528e5de72a40aa248d477bf43479ca991faf61a2dcf15771",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearTempBlendSequences@NiControllerManager@@QEAAXXZ",
+        "?RemoveSequence@NiControllerManager@@QEAAXPEAVNiControllerSequence@@AEAVControllerSequencePtr@@@Z",
+        "??1ControllerSequencePtr@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f949e038d212d7922fe0cf1116eedbe6b1ff10f387fda8556238c116f7dbd76f.json",
+  "versions": [
+    {
+      "sha256": "f949e038d212d7922fe0cf1116eedbe6b1ff10f387fda8556238c116f7dbd76f",
+      "base": null,
+      "added": [
+        "?ReadMovementType@@YAXAEAUTypeData@Movement@@AEAVBSPathingStreamRead@@@Z"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "10be5ec6407075007d225371cbb6bc17005f88869c0057dff38637515c6ff429",
+        "object_sha256": "7a08134ee6e9ed897fd4104ccd3b5cb2ace31738412a91ff04b5573e7c6ba044",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",
@@ -39,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3cc1c885f39aea2a20666522891f1997773544ce",
+    "base_sha": "a45b824704cbdd9bbc3507025025551ee6dd512e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "ed0eb3867bf83f25d58dc10b72e7d34508de5427",
+    "head_sha": "40c04c8639b09c3f4665e87819ffd0e6b59a23e0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53140657100,
+    "run_id": 53269993352,
     "rva": "0x1222c40",
     "schema": 2,
-    "source_sha256": "37ca2f5cda662b1b6e2ca6bbb0ca94bc202bac3cd6230709484968e0fac4d548",
+    "source_sha256": "c75d846c92181d38e7a43d3fb26de933765fefb231a764ad2550ff3b0a8fd545",
     "status": "pass",
     "symbols": [
       "?LoadGame@MovementTweenerAgentFixedDelta_1222c40@@UEAAXAEAVBSPathingStreamRead@@@Z"
@@ -95,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d7026618ddb86d4c079986116f65fea10d36b2d3f03c3a21be5688136b2b8c05",
           "code_sections": 1,
-          "object_sha256": "10be5ec6407075007d225371cbb6bc17005f88869c0057dff38637515c6ff429"
+          "object_sha256": "7a08134ee6e9ed897fd4104ccd3b5cb2ace31738412a91ff04b5573e7c6ba044"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementTweenerAgentFixedDelta_1222c40.cpp",
-          "source_revision": "37ca2f5cda662b1b6e2ca6bbb0ca94bc202bac3cd6230709484968e0fac4d548"
+          "source_revision": "c75d846c92181d38e7a43d3fb26de933765fefb231a764ad2550ff3b0a8fd545"
         },
         "symbol_map_sha256": "f1d43a9607e48a64781e5de362b978d621f978d5b2659d57eef0d39d73f6a2a7",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementTweenerAgentFixedDelta_1222c40.cpp",
-    "digest": "37ca2f5cda662b1b6e2ca6bbb0ca94bc202bac3cd6230709484968e0fac4d548",
+    "digest": "c75d846c92181d38e7a43d3fb26de933765fefb231a764ad2550ff3b0a8fd545",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",

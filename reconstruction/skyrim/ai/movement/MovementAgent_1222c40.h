@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // MovementAgent, IMovementState, IMovementInterface, BSPathingStreamRead, BSPathingStreamWrite: EXE_RTTI
 // refCount, movementState, SaveGame, LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReadFloat, SlotNN, unk0C, a_*: GUESS(low)
+// ReadString, ReadFloat, SlotNN, unk0C, a_*: GUESS(low)
 #pragma once
 
 #include "IMovementInterface.h"
@@ -12,6 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
+class BSFixedString;
 class BSPathingStreamWrite;
 class IMovementState;
 
@@ -19,8 +20,8 @@ class IMovementState;
 class BSPathingStreamRead
 {
 public:
-    virtual void Slot00();                   // 00
-    virtual bool ReadFloat(float& a_value);  // 01
+    virtual bool ReadString(BSFixedString& a_value);  // 00
+    virtual bool ReadFloat(float& a_value);           // 01
 };
 
 // The movement agent base exposes the save and load slots.
