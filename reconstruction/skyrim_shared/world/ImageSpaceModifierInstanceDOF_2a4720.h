@@ -8,10 +8,9 @@
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceModifierInstanceTemp::strength, ImageSpaceModifierInstanceTemp::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the base ImageSpaceModifierInstance there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:130
-// Adapted bodies: ImageSpaceModifierInstanceTemp::SetPermanent, from the New Vegas sibling above (CC0-1.0)
-// ImageSpaceModifierInstanceTemp::SetPermanent: GUESS(low); the sibling above calls it ImageSpaceModifierInstance_SetPermanent and has it in ImageSpaceModifierInstanceDOF
+// Adapted bodies: ImageSpaceModifierInstanceTemp::SetKeepOnClear, from the New Vegas sibling above (CC0-1.0)
 // ImageSpaceModifierInstanceDOF::CreateAndRegister: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a48a0.cpp calls it Function2a48a0
-// ImageSpaceModifierInstanceTemp::kPermanent, a_permanent, a_distance, a_range, a_mode, a_strength, a_duration: GUESS(low)
+// ImageSpaceModifierInstanceTemp::SetKeepOnClear, ImageSpaceModifierInstanceTemp::kKeepOnClear, a_keep, a_distance, a_range, a_mode, a_strength, a_duration: GUESS(low)
 // NiBound::Function14eed40, Vec2, x, y, unk00, unk08, unk18, unk28: GUESS(low)
 #pragma once
 
@@ -47,16 +46,16 @@ public:
 
     enum : std::uint32_t
     {
-        kPermanent = 1 << 0
+        kKeepOnClear = 1 << 0
     };
 
     // Sets whether clearing the active instances, in the merged 0x61e5d0, only zeroes the strength of this one instead of removing it.
-    void SetPermanent(bool a_permanent)
+    void SetKeepOnClear(bool a_keep)
     {
-        if (a_permanent) {
-            flags |= kPermanent;
+        if (a_keep) {
+            flags |= kKeepOnClear;
         } else {
-            flags &= ~kPermanent;
+            flags &= ~kKeepOnClear;
         }
     }
 

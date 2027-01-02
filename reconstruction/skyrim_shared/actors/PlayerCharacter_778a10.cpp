@@ -19,7 +19,7 @@ void PlayerCharacter::UpdateVATSDepthOfField()
         vatsDOFInstance = ImageSpaceModifierInstanceDOF::CreateAndRegister(
             0.0f, fVATSDOFRange.data.f, ImageSpaceModifierInstanceDOF::DepthOfFieldMode::kFrontBack, 0.0f, 0.0f);
         if (vatsDOFInstance) {
-            vatsDOFInstance->SetPermanent(true);
+            vatsDOFInstance->SetKeepOnClear(true);
         }
     }
 
@@ -27,7 +27,7 @@ void PlayerCharacter::UpdateVATSDepthOfField()
     float strength = vatsDOFInstance->strength;
     float wantedStrength = 0.0f;
     if (g_vats31a5720->IsInTargetFocusMode()) {
-        if (const Actor* const target = g_vats31a5720->target) {
+        if (const Actor* const target = g_vats31a5720->target.get()) {
             wantedStrength = fVATSDOFStrengthCap.data.f;
             distance = target->DistanceTo(this);
         }

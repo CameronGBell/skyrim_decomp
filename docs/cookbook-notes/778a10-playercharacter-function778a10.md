@@ -24,7 +24,7 @@ new pointer in a local for the rest of the function, and the store moved.
 ## Spelling that fixed it
 
 Assign the result of the creator straight to the member, test the member, and set the flag with an inline
-`SetPermanent(true)` on the member. Nothing takes the member by reference, and every later access goes through
+`SetKeepOnClear(true)` on the member. Nothing takes the member by reference, and every later access goes through
 the member again. The Fallout 3 sibling has the same function in this shape
 (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:59987), so look for a sibling body before
 searching spellings.

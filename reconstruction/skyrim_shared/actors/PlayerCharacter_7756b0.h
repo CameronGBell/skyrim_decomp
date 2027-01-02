@@ -576,7 +576,7 @@ public:
     BSTArray<VATSCommand*, BSTArrayHeapAllocator> commandList;  // 08
     VATS_MODE                                     mode;         // 20
     std::uint8_t                                  unk24[0x74];  // 24
-    Actor*                                        target;       // 98
+    NiPointer<Actor>                              target;       // 98
 };
 static_assert(offsetof(VATS, mode) == 0x20, "VATS::mode offset");
 static_assert(offsetof(VATS, target) == 0x98, "VATS::target offset");
