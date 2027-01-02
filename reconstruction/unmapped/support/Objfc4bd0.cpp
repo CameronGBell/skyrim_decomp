@@ -10,7 +10,7 @@
 // Search one bucket by task identity, unlinking marked nodes encountered on the way.
 bool Objfc4bd0::Functionfc4bd0(unsigned bucket, const NiPointer<BSTask>& key)
 {
-    MapLink* start = &reinterpret_cast<MapLink*>(map->unk18)[bucket];
+    MapLink* start = &map->unk18[bucket];
     for (;;) {
         previous = start;
         current = *previous;

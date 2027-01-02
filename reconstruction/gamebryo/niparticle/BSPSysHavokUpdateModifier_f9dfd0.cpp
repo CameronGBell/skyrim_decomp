@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_3_f4.cpp:190 resembles NiTArray::SetAtGrow (found by the origin check; nothing was adapted from it; CC0-1.0)
 #include "BSPSysHavokUpdateModifier_f9dfd0.h"
 
-// Fills this modifier with copies of the other one's meshes, all made in one pass of copying.
+// Clones each mesh from a_source using a single cloning context and stores the clones into this modifier.
 void BSPSysHavokUpdateModifier::Functionf9dfd0(const BSPSysHavokUpdateModifier* a_source)
 {
     NiCloningProcess    cloning;

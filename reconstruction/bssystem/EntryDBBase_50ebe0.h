@@ -125,12 +125,12 @@ public:
 
     BGSDistantTreeBlock(BGSTerrainNode* a_owner, std::uint32_t a_level) :
         instanceMap(&g_sentinel20b3358),
-        nextGroup(&g_sentinel20b3354),
-        node(a_owner),
-        doneLoading(false),
-        attached(false),
-        allVisible(true)
+        nextGroup(&g_sentinel20b3354)
     {
+        node = a_owner;
+        doneLoading = false;
+        attached = false;
+        allVisible = true;
         g_treeLevel31f4de0 = a_level;
     }
 

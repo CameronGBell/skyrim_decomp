@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; Fallout 4 sibling named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; follows GFxMovieRoot_d529f0.h layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieRoot, GFxMovieRoot::SetVariableArraySize, GASObject, GASObjectInterface, GASRefCountBase, GMemoryHeap, GMemoryHeap::Alloc, SetVarType, kNormal, kSticky, kPermanent, unk08, unk18, refCount, a_pathToVar, a_count, a_setType, a_value, a_size, a_align: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASArrayObject, kObjectType, kCountMask, kKeptBits, AddRef, Release, GASPtr, StringNode, StringManager, StringHandle, ScriptValue, StringContext, Env, MovieClip, GASRefCountBase::ReleaseInternal_cf6c80, GetObjectType, GetVariable, SetVariable, QueueSetVariable, ToObject, SetAsObject, Resize, GetEnv, CreateString, ReleaseNode, kObject, unk00, unk01, unk10, unk20, unk38, unk40, unk58, unkF0, unk4F8, type, node, ptr, strMgr4F8, strCtxF0, movie58, heap38, size, a_str, a_mgr, a_name, a_arg3, a_arg4, a_arg5, a_arg6, a_setNow, a_env, a_obj, a_path, a_newSize, env, name, val, obj, arr, arrVal, ok, cur, mem: GUESS(low)
 // Adapted bodies: none

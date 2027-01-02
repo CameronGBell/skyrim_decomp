@@ -1,16 +1,17 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the merged units skyrim_shared/sky/Moon_40e8b0.h and Clouds_40d030, which name a Fallout 4 sibling source).
-// Code origin: original reconstruction from the pinned image listing; the texture lines follow the merged skyrim_shared/sky/Clouds_40d030.cpp.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the merged units skyrim_shared/sky/Moon_40e8b0.h, Clouds_40d030 and Sky_4173f0.h, which name Fallout 4 and New Vegas sibling sources).
+// Code origin: original reconstruction from the pinned image listing; HasFile and TESClimate::GetTexture follow the merged skyrim_shared/sky/Sky_4173f0.h, and the texture lines follow Clouds_40d030.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/sky/sky.cpp:941 (TESClimate::GetTexture, via merged Sky_4173f0.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_3_f4.cpp:494 resembles BSTObjectArena::Add (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sky, TESClimate, Clouds, Moon, SkyObject, Sun: STANDIN EXE_RTTI; partial views
 // BSFixedString, TESTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTObjectArena, AllocateEntry, Add: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, the names of the merged skyrim_shared/sky/Moon_40e8b0.h
-// BSTObjectArenaHeapAlloc: GUESS(low); as in the merged skyrim_shared/sky/Clouds_40d030.h
+// BSTObjectArena, Add: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, the names of the merged skyrim_shared/sky/Moon_40e8b0.h
+// BSTObjectArenaHeapAlloc, AllocateEntry: GUESS(low); as in the merged skyrim_shared/sky/Clouds_40d030.h and Moon_40e8b0.h
 // currentClimate, sun, clouds, masser, mode, flags, Mode, kNone, kInterior, kSkyDomeOnly, kFull, kTotal, skyObjects, SkyObjects, kSun, kSunGlare, textureName, c_str, a_rhs, a_out, a_sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasValue, GetDefaultPath, GetMaxAllowedSize, GetAsNormalFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // Clouds::QueueTextures: GUESS(low); as in the merged skyrim_shared/sky/Clouds_40d030.h
 // Moon::Function40e8b0: GUESS(low); as in the merged skyrim_shared/sky/Moon_40e8b0.h
-// Sky::Function418ae0, QueueTexturePath, a_texture, a_textures, a_text, a_source, TextureQueue, kMoonShadowPath, kUnkFlag6, unk2A8, path, the other unk members: GUESS(low)
+// Sky::Function418ae0, HasFile, GetTexture, a_index, a_texture, a_textures, a_text, a_source, TextureQueue, kMoonShadowPath, kUnkFlag6, unk2A8, path, texture, the other unk members: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -67,6 +68,12 @@ public:
 };
 static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 
+// Whether there is a texture and it names a file; matches the helper in merged Sky_4173f0.h.
+inline bool HasFile(const TESTexture* a_texture)
+{
+    return a_texture && a_texture->textureName.HasValue();
+}
+
 // Partial view: its table is part of unk00.
 class TESClimate
 {
@@ -81,6 +88,12 @@ public:
             kTotal
         };
     };
+
+    // The texture of the sun or of its glare, or null for any other number; matches merged Sky_4173f0.h.
+    const TESTexture* GetTexture(std::int32_t a_index) const
+    {
+        return a_index < SkyObjects::kTotal ? &skyObjects[a_index] : nullptr;
+    }
 
     std::uint8_t unk00[0x58];                     // 00
     TESTexture   skyObjects[SkyObjects::kTotal];  // 58
