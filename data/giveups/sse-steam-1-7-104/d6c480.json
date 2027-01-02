@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Modeled the logger as a base reference and moved conversion to the complete array with the result held by its second base."
+      ],
+      "still_differs": "The compiler saves a register only on the formatting path and keeps the environment in a different register.",
+      "suspected_cause": "An inlined conversion may use a separate buffer or string subobject.",
+      "best_similarity": 67.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

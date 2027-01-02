@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the paired selection writer, the shared value and context, and a template to decode each option by its shift."
+      ],
+      "still_differs": "767 of 780 bytes align. The length agrees and only the temporary used to read the name through its node differs.",
+      "suspected_cause": "The way the property comparator accepts a name may differ. The standard library comparison expands inline here.",
+      "best_similarity": 98.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

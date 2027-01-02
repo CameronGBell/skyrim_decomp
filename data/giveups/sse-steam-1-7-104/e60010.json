@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed padding buffer, a formatter sink temporary and separate ownership of the last allocation returned by the prefix helper."
+      ],
+      "still_differs": "The candidate reloads the padding pointer and retains distinct stack storage for the vector and formatted sink.",
+      "suspected_cause": "The original padding helper may end the vector lifetime before formatting and transfer its data to another owner.",
+      "best_similarity": 43.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
