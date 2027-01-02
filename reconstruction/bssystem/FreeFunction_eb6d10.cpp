@@ -15,7 +15,7 @@ void LoadInvalidatedNames_eb6d10(const char* a_path)
     constexpr unsigned      kReadMode = 0;
     constexpr unsigned      kBufferSize = 0x2800;
     constexpr std::uint32_t kMaxLine = 260;
-    constexpr char          kBackslash = 92;
+    constexpr char          kBackslash = '\\';
 
     if (!a_path) {
         return;

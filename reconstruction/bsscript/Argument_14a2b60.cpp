@@ -9,36 +9,6 @@
 
 namespace
 {
-    using BSScript::ByteCode::Argument;
-
-    // Copies the text of an operand of the wanted type; an operand of another type gives the empty text.
-    inline void CopyText(const Argument& a_argument, Argument::Type a_type, BSFixedString& a_out)
-    {
-        if (a_argument.type != a_type) {
-            a_out = EmptyText545380();
-        } else {
-            a_out = *reinterpret_cast<const BSFixedString*>(a_argument.cValBuffer);
-        }
-    }
-
-    // The whole number of an operand, or zero when the operand has another type.
-    inline std::int32_t IntOrZero(const Argument& a_argument)
-    {
-        return a_argument.type == Argument::kInt ? a_argument.value : 0;
-    }
-
-    // The fraction of an operand, or zero when the operand has another type.
-    inline float FloatOrZero(const Argument& a_argument)
-    {
-        return a_argument.type == Argument::kFloat ? *reinterpret_cast<const float*>(a_argument.cValBuffer) : 0.0f;
-    }
-
-    // The truth value of an operand, or false when the operand has another type.
-    inline bool BoolOrFalse(const Argument& a_argument)
-    {
-        return a_argument.type == Argument::kBool && a_argument.value != 0;
-    }
-
     // Writes the type of an operand in one byte.
     inline BSStorageDefs::ErrorCode WriteType(BSStorage& a_output, std::int32_t a_type)
     {
@@ -46,7 +16,7 @@ namespace
     }
 }
 
-// Writes the type of the operand in one byte and then its value. Operands that stand for variables are refused after their type.
+// Writes the type of the operand in one byte and then its value. For an operand of any other type, such as a variable, only the type is written and the result is false.
 bool BSScript::ByteCode::Argument::Write(const Internal::WritableStringTable* a_table, BSStorage* a_output) const
 {
     bool written = WriteType(*a_output, type) == BSStorageDefs::ErrorCode::kNone;
@@ -56,32 +26,32 @@ bool BSScript::ByteCode::Argument::Write(const Internal::WritableStringTable* a_
     case kIdentifier:
         {
             BSFixedStringCS identifier;
-            CopyText(*this, kIdentifier, identifier);
+            CopyText(kIdentifier, identifier);
             written = written && a_table->WriteText14ab680(*a_output, identifier);
         }
         break;
     case kString:
         {
             BSFixedStringCS text;
-            CopyText(*this, kString, text);
+            CopyText(kString, text);
             written = written && a_table->WriteText14ab620(*a_output, text);
         }
         break;
     case kInt:
         {
-            const std::int32_t number = IntOrZero(*this);
+            const std::int32_t number = IntOrZero();
             written = written && a_output->WriteValue(number) == BSStorageDefs::ErrorCode::kNone;
         }
         break;
     case kFloat:
         {
-            const float real = FloatOrZero(*this);
+            const float real = FloatOrZero();
             written = written && a_output->WriteValue(real) == BSStorageDefs::ErrorCode::kNone;
         }
         break;
     case kBool:
         {
-            const bool flag = BoolOrFalse(*this);
+            const bool flag = BoolOrFalse();
             written = written && a_output->WriteValue(flag) == BSStorageDefs::ErrorCode::kNone;
         }
         break;

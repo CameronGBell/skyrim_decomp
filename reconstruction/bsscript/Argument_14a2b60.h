@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215 (BSFixedStringCS; name only, through the merged header named next)
 // BSFixedStringCS: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QClassType: STANDIN GUESS(low); both as in bscore/BSFixedStringCS_14dd760.h, whose BSFixedString cannot stand beside the one of Argument_14a29f0.h
-// EmptyText545380, CopyText, IntOrZero, FloatOrZero, BoolOrFalse, WriteType, a_argument, a_type, a_out, a_value, a_output, status, to: GUESS(low)
-// Argument, BSFixedString: from Argument_14a29f0.h; BSStorage, BSStorageDefs, WriteBuffer, WriteValue, Reserve: from bscore/BSStorage.h; labelled there
+// WriteType, a_type, a_out, a_value, a_output, status, to: GUESS(low)
+// Argument, BSFixedString, EmptyText545380, CopyText, IntOrZero, FloatOrZero, BoolOrFalse: from Argument_14a29f0.h; BSStorage, BSStorageDefs, WriteBuffer, WriteValue, Reserve: from bscore/BSStorage.h; labelled there
 #pragma once
 
 #include "../bscore/BSStorage.h"
@@ -21,9 +21,6 @@ public:
     // Starts empty.
     BSFixedStringCS() : BSFixedString(QClassType()) {}
 };
-
-// Gives an empty text as well.
-const BSFixedString& EmptyText545380();  // callee at 0x545380
 
 namespace BSScript
 {
@@ -42,7 +39,7 @@ namespace BSScript
 template <>
 BSStorageDefs::ErrorCode BSStorage::WriteValue<bool>(bool a_value);  // callee at 0x9ebe00
 
-// Writes a number with a fraction in the byte order of the storage, through the buffer when there is one.
+// Writes a number with a fraction in the byte order of the storage, through the buffer when there is one and it is to be used.
 template <>
 inline BSStorageDefs::ErrorCode BSStorage::WriteValue<float>(float a_value)
 {
