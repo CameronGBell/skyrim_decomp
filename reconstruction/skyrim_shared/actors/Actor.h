@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image and community declarations.
 // Adapted bodies: ActorState::IsUnconscious, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/A/ActorState.h.
 // Consulted (private, not in repo): decompiler control-flow hints.
@@ -44,7 +44,8 @@
 // AIProcess::GetMoveDirectionRelativeToFacing: GUESS; callee at RVA 0x7233d0
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
-// Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
+// SPDX-License-Identifier: GPL-3.0-only
+// The three member names from powerof3/CommonLibSSE below carry that licence, so it applies to this file.
 #pragma once
 
 #include <cstddef>
@@ -64,7 +65,8 @@ class NiAVObject;
 
 enum class hkpCharacterStateType : std::uint32_t { kSwimming = 5 };
 
-enum class CHARACTER_FLAGS : std::uint32_t { kHitDamage = 1u << 7 };
+// CHARACTER_FLAGS::kFollowRagdoll: CRASHLOGGER_PDB(59818@2026.10.24)
+enum class CHARACTER_FLAGS : std::uint32_t { kHitDamage = 1u << 7, kFollowRagdoll = 1u << 12 };
 
 struct hkVector4 {
     float x;
@@ -139,6 +141,12 @@ public:
 
     float GetFallDistance() const;
     void  SetJumpHeight(float a_height);
+
+    // SetFlag, a_flag: GUESS(low)
+    void SetFlag(CHARACTER_FLAGS a_flag)
+    {
+        flags = static_cast<CHARACTER_FLAGS>(static_cast<std::uint32_t>(flags) | static_cast<std::uint32_t>(a_flag));
+    }
 
     std::uint64_t unknown008;  // 008
     std::uint64_t unknown010;  // 010
@@ -300,9 +308,11 @@ public:
     std::uint8_t           processLevel;  // 137
 };
 
+// OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct OBJ_REFR {
     TESBoundObject* objectReference;  // 0x00
-    std::uint8_t    unk08[0x18];
+    NiPoint3        angle;            // 0x08
+    NiPoint3        location;         // 0x14
 };
 
 class TESObjectREFR {
@@ -575,6 +585,8 @@ public:
     void HandleMoveFinish(const bhkCharacterMoveFinishEvent* a_event);
     void ApplyFallDamage(float a_damage, Actor* a_attacker, bool a_falling);
     void SetFallDamageState(bool a_falling, bool a_notify);
+    // RotateVectorForRagdoll, a_vector: GUESS(low)
+    bool RotateVectorForRagdoll(NiPoint3& a_vector);  // compared: 0x6a7590
 
     // GetCharController, IsOnMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bhkCharacterController* GetCharController() const;

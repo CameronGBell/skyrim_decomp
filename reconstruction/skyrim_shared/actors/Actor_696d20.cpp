@@ -7,6 +7,17 @@
 // Adapted bodies: none known. The origin check reports NiPoint3::operator[] (src/RE/N/NiPoint3.cpp:6), NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator*= (src/RE/N/NiPoint3.cpp:90), NiPoint3::Length (src/RE/N/NiPoint3.cpp:129) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 #include "Actor_696d20.h"
 
+// The compiler puts this small function into its caller; the copy of its own is compared in Actor_674890.cpp.
+inline bool Actor::IsFallingFast() const
+{
+    bool fallingFast = false;
+    const bhkCharacterController* const controller = GetCharacterController();
+    if (controller && controller->IsFallingFast()) {
+        fallingFast = true;
+    }
+    return fallingFast;
+}
+
 // Hands a velocity to the actor's character controller and tells whether it did. Slow velocities only count for an
 // actor that swims, is in midair or falls fast, and they never take it past its own highest speed on the ground plane.
 // A race that can swim but neither walk nor fly is left alone.

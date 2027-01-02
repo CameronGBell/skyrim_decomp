@@ -16,6 +16,8 @@
 // Single_1ea850, StaticSingleton, Op1ea850, a_generator, a_limit: GUESS(low) STANDIN; as in the merged skyrim/ai/combat/CombatPath.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 resembles Actor::GetActorBase (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // HighProcessData, high: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicItem::GetData1, MagicItem::Data, MagicItem::Data::costOverride, MagicItem::Data::flags, SpellItem::kPCStartSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged Character_6d61e0.h
+// TESSpellList::RemoveSpell, a_keepOrder: from skyrim_shared/forms/TESSpellList_1f1dc0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -75,11 +77,48 @@ public:
     virtual void Unk55();  // 55
     virtual void Unk56();  // 56
     virtual MagicSystem::Delivery GetDelivery() const = 0;  // 57
+    virtual void Unk58();  // 58
+    virtual void Unk59();  // 59
+    virtual void Unk5A();  // 5A
+    virtual void Unk5B();  // 5B
+    virtual void Unk5C();  // 5C
+    virtual void Unk5D();  // 5D
+    virtual void Unk5E();  // 5E
+    virtual void Unk5F();  // 5F
+    virtual void Unk60();  // 60
+    virtual void Unk61();  // 61
+    virtual void Unk62();  // 62
+    virtual void Unk63();  // 63
+    virtual void Unk64();  // 64
+    virtual void Unk65();  // 65
+    virtual void Unk66();  // 66
+    virtual void Unk67();  // 67
+    virtual void Unk68();  // 68
+    virtual void Unk69();  // 69
+    virtual void Unk6A();  // 6A
+    virtual void Unk6B();  // 6B
+
+    // The data that every kind of magic item has.
+    struct Data
+    {
+        std::int32_t  costOverride;  // 00
+        std::uint32_t flags;         // 04
+    };
+
+    virtual const Data* GetData1() const;  // 6C
 };
 
 // A spell of the magic menu.
 class SpellItem : public MagicItem
 {
+public:
+    // The flag of a spell the player starts with.
+    static constexpr std::uint32_t kPCStartSpell = 1u << 17;
+
+    // AddPlayerStartSpell: GUESS(low)
+    // A guess, after the Fallout 4 function called in the same place: gives the player this spell if it is a start
+    // spell and the player's skill suffices, and always lets the walk go on.
+    BSContainer::ForEachResult AddPlayerStartSpell();  // callee at 0x764a30
 };
 
 // The spells and shouts that come with a base actor or a race.
@@ -110,6 +149,9 @@ public:
     {
         return actorEffects && a_index < actorEffects->numSpells ? actorEffects->spells[a_index] : nullptr;
     }
+
+    // Takes a spell out of the list. Without the wish to keep the order, the last one fills the gap.
+    void RemoveSpell(SpellItem* a_spell, bool a_keepOrder);  // callee at 0x1f1bb0
 
     SpellData* actorEffects;  // 08
 };
