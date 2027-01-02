@@ -4,15 +4,13 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, Begin, End: from bscore/BSTArray_ce0a20.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// NiObject, NiObject::DeleteThis, NiObject::AsNode, NiObject::IncRefCount, NiObject::DecRefCount, NiAVObject, NiAVObject::parent, NiNode, NiNode::AttachChild, NiNode::children, BSFadeNode, NiPointer, NiExtraData, NiIntegerExtraData, NiIntegerExtraData::value, a_name, a_child, a_firstAvail, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::Acquire: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiAVObject::GetExtraDataByName, NiNode::AsBSFadeNode, NiNode::AttachBSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// AttachList_1f8320, AttachContext_1f8320, Function1f8320, g_extraDataName21a3d78, Function1f8090, targetNode, attachedArt, childrenSize, childrenEffectiveSize, refCount, count, ptr, artNode, valid, child, list, it, fadeNode, i, a_unused, a_outList, a_context, a_fadeNode, a_size, a_other, a_list, Slot02, Slot04 to Slot34, unk00, unk0C, unk10, unk38, unk110, unk120: GUESS(low) STANDIN
-// Adapted bodies: NiPointer copy constructor follows NiPointer in bsshader/ShadowSceneNode.h (MIT).
+// NiObject, NiObject::DeleteThis, NiObject::AsNode, NiObject::IncRefCount, NiObject::DecRefCount, NiAVObject, NiAVObject::parent, NiNode, NiNode::AttachChild, NiNode::children, BSFadeNode, NiPointer, NiIntegerExtraData, NiIntegerExtraData::value, a_name, a_child, a_firstAvail, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::GetExtraDataByName, NiNode::AsBSFadeNode, AttachBSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger qualifies AttachBSFadeNode on NiNode, declared on NiAVObject here because the loop dispatches it on NiAVObject*
+// AttachList_1f8320, AttachContext_1f8320, Function1f8320, g_extraDataName21a3d78, Function1f8090, AddRefPointer, targetNode, attachedArt, childrenSize, childrenEffectiveSize, refCount, count, ptr, artNode, valid, child, list, it, fadeNode, i, a_unused, a_outList, a_context, a_fadeNode, a_size, a_other, a_list, Slot02, Slot04 to Slot34, unk00, unk0C, unk10, unk38, unk110, unk120: GUESS(low) STANDIN
+// Adapted bodies: none.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp:538 resembles NiObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_7_f4.cpp:22 resembles NiObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_e_o2.cpp:306 resembles NiObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -77,7 +75,7 @@ class NiPointer
 {
 public:
     // Increments the reference count of a_ptr if non-null and returns it.
-    static T* Acquire(T* a_ptr)
+    static T* AddRefPointer(T* a_ptr)
     {
         if (a_ptr) {
             a_ptr->IncRefCount();
@@ -86,9 +84,8 @@ public:
     }
 
     // Shares ownership of the object held by a_other.
-    NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
+    NiPointer(const NiPointer& a_other) : ptr(AddRefPointer(a_other.ptr))
     {
-        ptr = Acquire(a_other.ptr);
     }
 
     // Releases ownership of the held object.

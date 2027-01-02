@@ -27,12 +27,10 @@ void GFxMovieRoot::ProcessKeyEvent(void* a_event, const GFxKeyEventDesc_d4dc80* 
             levels.data[i - 1].sprite->OnKeyEvent(eventId, &keyIndex);
         }
 
-        GFxKeyboardState_d4dc80* ks = key.keyboardIndex < kMaxKeyboards ? &keyboardStates[key.keyboardIndex] : nullptr;
+        GFxKeyboardState* ks = key.keyboardIndex < kMaxKeyboards ? &keyboardStates[key.keyboardIndex] : nullptr;
         ks->UpdateKey(a_event, key.keyCode, key.asciiCode, key.wcharCode, keyType);
 
-        const std::uint32_t focusBits = flags >> 30;
-        const std::int32_t focusMode = (focusBits == 3U) ? -1 : static_cast<std::int32_t>(focusBits);
-        if (focusMode != 1) {
+        if (GetFocusMode() != 1) {
             ProcessFocusKey(keyType, &key, a_focusInfo);
         }
     } else if (key.wcharCode != 0) {

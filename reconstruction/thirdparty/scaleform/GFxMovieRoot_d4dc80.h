@@ -1,11 +1,12 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; CommonLibSSE-NG declarations through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; weak-reference locking follows the merged thirdparty/scaleform/GFxMovieRoot_d50680.h (MIT). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot, GFxMovieRoot::ProcessKeyEvent, GFxKeyboardState, GFxFocusGroupDescr, lastFocused, focusGroups, controllerGroups: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
+// GFxMovieRoot, GFxMovieRoot::ProcessKeyEvent, GFxFocusGroupDescr, lastFocused, focusGroups, controllerGroups: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // GFxMovieRoot::flags, GFxMovieRoot::unk25E4, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxKeyboardState, KeyQueue, KeyRecord, kKeyQueueSize, buffer, putIdx, getIdx, count, keyQueue, keyboardIndex, keymap, toggled, charCode, code, ascii: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // GMemoryHeap, g_globalHeap: from bsscaleform/GMemoryHeap.h; GRefCountNTSImpl, GRefCountImplCore, _refCount: from GRefCountNTSImpl.h; labelled there
-// GFxEventId_d4dc80, GFxKeyEvent_d4dc80, GFxKeyEventDesc_d4dc80, GFxFocusKeyInfo_d4dc80, GFxKeyTarget_d4dc80, GFxMovieLevel_d4dc80, GFxMovieLevelArray_d4dc80, GFxOwnedCharRef_d4dc80, GFxWeakCharProxy_d4dc80, GFxWeakCharPtr_d4dc80, GFxKeyboardState_d4dc80: GUESS(low) STANDIN
-// id, wcharCode, keyCode, asciiCode, controllerIndex, rollOverCount, specialKeysState, specialKeys, keyboardIndex, isDown, keyEvent, sprite, data, size, held, proxy, refCount, object, levels, keyboardStates, UpdateKey, ProcessFocusKey, OnCharEvent, OnKeyEvent, AddRef, Lock, Release, Slot00 to Slot28, unk00, unk04, unk08, unk30, unk50, unk24A0, kEventKeyDown, kEventKeyUp, kKeyDown, kKeyUp, kMaxKeyboards, kMaxControllers, a_keyData, a_focusInfo, a_keyCode, a_asciiCode, a_wcharCode, a_keyType, a_eventId, a_keyIndex, a_keyboardIndex, a_object: GUESS(low)
+// GFxEventId_d4dc80, GFxKeyEvent_d4dc80, GFxKeyEventDesc_d4dc80, GFxFocusKeyInfo_d4dc80, GFxKeyTarget_d4dc80, GFxMovieLevel_d4dc80, GFxMovieLevelArray_d4dc80, GFxOwnedCharRef_d4dc80, GFxWeakCharProxy_d4dc80, GFxWeakCharPtr_d4dc80: GUESS(low) STANDIN
+// id, wcharCode, keyCode, asciiCode, controllerIndex, rollOverCount, specialKeysState, specialKeys, isDown, keyEvent, sprite, data, size, held, proxy, refCount, object, levels, keyboardStates, focusGroupCount, eventType, UpdateKey, ProcessFocusKey, GetFocusMode, OnCharEvent, OnKeyEvent, AddRef, Lock, Release, Slot00 to Slot28, unk00, unk000, unk04, unk08, unk0A, unk0E, unk30, unk50, unk24A0, kEventKeyDown, kEventKeyUp, kKeyDown, kKeyUp, kMaxKeyboards, kMaxControllers, focusBits, a_keyData, a_keyEvent, a_focusInfo, a_keyCode, a_asciiCode, a_wcharCode, a_keyType, a_eventId, a_keyIndex, a_keyboardIndex, a_object: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -174,15 +175,39 @@ struct GFxMovieLevelArray_d4dc80
     std::uint64_t         size;  // 08
 };
 
-class GFxKeyboardState_d4dc80
+class GFxKeyboardState
 {
 public:
+    struct KeyRecord
+    {
+        std::uint32_t charCode;     // 00
+        std::uint16_t code;         // 04
+        std::uint32_t eventType;    // 08
+        std::uint8_t  ascii;        // 0C
+        std::uint8_t  specialKeys;  // 0D
+    };
+
+    struct KeyQueue
+    {
+        static constexpr std::size_t kKeyQueueSize = 100;
+
+        KeyRecord     buffer[kKeyQueueSize];  // 000
+        std::uint32_t putIdx;                 // 640
+        std::uint32_t getIdx;                 // 644
+        std::uint32_t count;                  // 648
+    };
+
     void UpdateKey(void* a_event, std::uint16_t a_keyCode, std::uint8_t a_asciiCode, std::uint32_t a_wcharCode,
         std::int32_t a_keyType);  // callee at 0xded490
 
-    std::uint64_t unk00[0x688 / 8];  // 000
+    std::uint64_t unk000[3];      // 000
+    KeyQueue      keyQueue;       // 018
+    std::uint8_t  keyboardIndex;  // 664
+    std::uint8_t  keymap[0x1D];   // 665
+    bool          toggled[3];     // 682
 };
-static_assert(sizeof(GFxKeyboardState_d4dc80) == 0x688, "GFxKeyboardState_d4dc80 size");
+static_assert(offsetof(GFxKeyboardState, keymap) == 0x665, "GFxKeyboardState::keymap offset");
+static_assert(sizeof(GFxKeyboardState) == 0x688, "GFxKeyboardState size");
 
 struct GFxFocusGroupDescr
 {
@@ -201,6 +226,13 @@ public:
     static constexpr std::int32_t  kKeyDown = 5;
     static constexpr std::int32_t  kKeyUp = 6;
 
+    // Decodes the 2-bit packed focus-mode enum stored in bits 30..31 of flags (3 denotes -1 / unset).
+    std::int32_t GetFocusMode() const
+    {
+        const std::uint32_t focusBits = flags >> 30;
+        return (focusBits == 3U) ? -1 : static_cast<std::int32_t>(focusBits);
+    }
+
     void ProcessFocusKey(std::int32_t a_keyType, const GFxKeyEvent_d4dc80* a_keyEvent,
         GFxFocusKeyInfo_d4dc80* a_focusInfo);  // callee at 0xd4cae0
 
@@ -210,7 +242,7 @@ public:
     std::uint8_t              unk00[0x40];                        // 0000
     GFxMovieLevelArray_d4dc80 levels;                             // 0040
     std::uint8_t              unk50[0xA30];                       // 0050
-    GFxKeyboardState_d4dc80   keyboardStates[kMaxKeyboards];      // 0A80
+    GFxKeyboardState          keyboardStates[kMaxKeyboards];      // 0A80
     std::uint8_t              unk24A0[0x140];                     // 24A0
     std::uint32_t             flags;                              // 25E0
     std::uint8_t              unk25E4[0x64];                      // 25E4

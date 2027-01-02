@@ -56,6 +56,8 @@ void hkbVariableBindingSetUtils::updateBindingReal(VariableBindingState& a_state
     switch (a_binding.memberType) {
     case kBool:
         if (a_toVariable) {
+            // NOTE: original converts the hkBool to float and then tests != 0.0f before writing 1.0f/0.0f
+            // (the target emits both float conversions and the comparison against 0.0f).
             const float boolReal = static_cast<float>(static_cast<bool>(*static_cast<const hkBool*>(a_member)));
             a_variable->SetReal(static_cast<float>(boolReal != 0.0f));
         } else {
@@ -67,6 +69,7 @@ void hkbVariableBindingSetUtils::updateBindingReal(VariableBindingState& a_state
             }
         }
         return;
+    // NOTE: original shares the signed integer casts across kUint8, kUint16, and kUint32.
     case kInt8:
     case kUint8:
         if (a_toVariable) {

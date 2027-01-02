@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the included bscore/BSTArray_ce0a20.h, bscore/BSTHashMap_3dad50.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, ReleaseStorage: from bscore/BSTArray_ce0a20.h, labelled there
+// BSTArrayBase, BSTArrayHeapAllocator, pBuffer, Free, iSize: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTHashMap, BSTScatterTable, begin, end, GetAt: from bscore/BSTHashMap_3dad50.h, labelled there
 // MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 // FreeMemory55a9a0, InnerItem_55a9a0, MapValue_55a9a0, RefObj_55a9a0, RefPtr_55a9a0, Array_55a9a0, Owner_55a9a0, DeleteThis, DecRefCount, data, items, count, refCount, ptr, map, array30, array48, ptr60, ptr68, unk08, unk0C, a_ptr, value, it, i: GUESS(low) STANDIN
@@ -17,9 +17,11 @@
 #include "bscore/MemoryManager.h"
 
 // Releases a block allocated from the engine memory manager.
+// noexcept: target exception data has an EH boundary covering this call (omitting noexcept causes FuncInfo.n_ip_map mismatch).
 inline void FreeMemory55a9a0(void* a_ptr) noexcept;
 
 // Releases a block allocated from the engine memory manager.
+// noexcept: target exception data has an EH boundary covering this call (omitting noexcept causes FuncInfo.n_ip_map mismatch).
 inline void FreeMemory55a9a0(void* a_ptr) noexcept
 {
     MemoryManager::Instance().Deallocate(a_ptr, false);
@@ -42,7 +44,7 @@ struct MapValue_55a9a0
 };
 static_assert(sizeof(MapValue_55a9a0) == 0x10, "MapValue_55a9a0 size");
 
-// Out-of-line scatter table destructor matching 0x55c1c0.
+// noinline: target calls out-of-line ~BSTScatterTable at 0x55c1c0; MSVC 19.16 still inlines inline-defined template destructors under extern template.
 template <>
 BSTScatterTable<std::uint64_t, MapValue_55a9a0>::~BSTScatterTable();
 
