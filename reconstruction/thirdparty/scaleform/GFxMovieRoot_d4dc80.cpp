@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; CommonLibSSE-NG declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; CommonLibSSE-NG declarations directly and through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; weak-reference locking follows the merged thirdparty/scaleform/GFxMovieRoot_d50680.h (MIT). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; CommonLibSSE-NG declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; CommonLibSSE-NG declarations directly and through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; weak-reference locking follows the merged thirdparty/scaleform/GFxMovieRoot_d50680.h (MIT). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot, GFxMovieRoot::ProcessKeyEvent, GFxFocusGroupDescr, lastFocused, focusGroups, controllerGroups: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
