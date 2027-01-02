@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original; written from the listing
 // SPDX-License-Identifier: CC0-1.0
-// CriticalSectiond6eb10, InitSpinCountFn_d6eb10, Lockd6eb10, g_spinInitResolved_d6eb10, g_initSpinCountFn_d6eb10, cs, storage, spinCount, LoadLibraryW, GetProcAddress, InitializeCriticalSection: GUESS(low)
+// CriticalSectiond6eb10, InitSpinCountFn_d6eb10, Lockd6eb10, ~Lockd6eb10, g_spinInitResolved_d6eb10, g_initSpinCountFn_d6eb10, cs, storage, spinCount, LoadLibraryW, GetProcAddress, InitializeCriticalSection: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,4 +28,5 @@ struct Lockd6eb10
     CriticalSectiond6eb10 cs;  // 0x00
 
     explicit Lockd6eb10(std::uint32_t spinCount);
+    ~Lockd6eb10();  // callee at 0xd6eb90
 };
