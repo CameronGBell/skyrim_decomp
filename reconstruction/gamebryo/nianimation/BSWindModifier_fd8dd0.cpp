@@ -11,7 +11,7 @@ void BSWindModifier_SetWind(float a_speed, float a_angle)
 {
     const float windF = a_speed * 100.0f;
     WindDirVector dir;
-    // Build the angle vector that the target's helper receives.
+    // The helper takes the angle as the first lane of a vector.
     dir.m = BSWindModifier_WindDir(_mm_set_ss(a_angle));
     const float dirX = -dir.x();
     g_windVelocity332de10.x = dirX * windF;

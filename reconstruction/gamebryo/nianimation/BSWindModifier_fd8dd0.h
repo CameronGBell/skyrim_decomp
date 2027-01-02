@@ -22,10 +22,10 @@ struct WindDirVector
 {
     __m128 m;  // x, y, z, w
 
-    // The lane accessors must inline so the compared function sees the target's shuffle.
-    __forceinline float x() const { return m.m128_f32[0]; }  // direct lane access
-    // The second lane is extracted with the target's shuffle; the accessor must inline.
-    __forceinline float y() const { return _mm_cvtss_f32(_mm_shuffle_ps(m, m, 1)); }  // lane one via shuffle
+    // The first lane is the direction's sine.
+    float x() const { return m.m128_f32[0]; }
+    // The second lane is the direction's cosine; the helper stores it there.
+    float y() const { return _mm_cvtss_f32(_mm_shuffle_ps(m, m, 1)); }
 };
 
 // Returns the wind direction vector for an angle vector. The body is not reconstructed here; the callee is at 0x15a8050.
