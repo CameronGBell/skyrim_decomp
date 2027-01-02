@@ -9,7 +9,7 @@
 // CI hash: 0x5f6070 ?Function5f6070@Obj5f6070@@QEAA_KIPEBD00UContext@1@I@Z
 #include "Obj5f6070.h"
 
-// Keep the request context alive until the platform answers.
+// On success, pass a retained copy of the context to the pending request list.
 std::uint64_t Obj5f6070::Function5f6070(unsigned kind, const char* name, const char* text, const char* resource, Context context, unsigned flags)
 {
     if (!Fn1598ef0()->flag11F) {
