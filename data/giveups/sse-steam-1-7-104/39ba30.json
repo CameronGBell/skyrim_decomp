@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared scrap array, unordered removal, and handle manager, querying the path flag after reading the player pointer."
+      ],
+      "still_differs": "523 of 550 bytes align. The array append and the path update through an existing reference use different temporaries.",
+      "suspected_cause": "The player pointer lifetime and access to the supplied reference around the flag query may differ.",
+      "best_similarity": 95.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

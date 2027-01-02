@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Used the shared hash map and array removal, then tried the allocator declarations of the paired insertion and a separate list destructor."
+      ],
+      "still_differs": "391 of 540 bytes align. The destructor and deallocation remain separate calls even with the class allocation operators.",
+      "suspected_cause": "The array specialization may have a different destructor definition where it is deleted.",
+      "best_similarity": 72.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared character map and empty insertion functor, passed both comparison arguments and tested the filter by bit index."
+      ],
+      "still_differs": "Only the saved registers for the metadata entry and the loaded file are exchanged in the best draft.",
+      "suspected_cause": "The lifetime of the metadata pointer may differ from that of the temporary returned during file creation.",
+      "best_similarity": 94.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

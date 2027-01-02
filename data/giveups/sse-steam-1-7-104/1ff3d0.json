@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the existing intrusive NiPointer copy and the array append, then separated the search for a skinned decal node under a fade node."
+      ],
+      "still_differs": "401 of 514 bytes align. The draft exits directly if the shape or shader is missing and gives a shorter allocator cleanup.",
+      "suspected_cause": "The lifetime of the parent lookup and the array functor may account for the differences.",
+      "best_similarity": 78.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

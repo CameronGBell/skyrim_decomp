@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared reference caller and process functor, then set the iterator limit before seeking the first occupied slot."
+      ],
+      "still_differs": "397 of 486 bytes align. The first occupied slot scan still has a separate flag test and the result is two bytes short.",
+      "suspected_cause": "The first scan likely uses a different iterator constructor or an inlined search with a shared end iterator.",
+      "best_similarity": 81.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

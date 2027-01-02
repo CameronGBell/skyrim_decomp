@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Used the journal statistic fields, shared pooled strings and heap array, a named allocator scope, and a constructor taking both numbers."
+      ],
+      "still_differs": "514 of 579 bytes align. The index is stored later and the insertion path lacks a functor cleanup store.",
+      "suspected_cause": "The constructor argument order and how the insertion passes its allocator to the array may differ.",
+      "best_similarity": 88.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

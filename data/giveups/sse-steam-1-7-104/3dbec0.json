@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a separate column counter, the shared visitor, a per-cell walk over smart pointers and both Find and Lookup on shared maps."
+      ],
+      "still_differs": "531 of 585 bytes align at the right length. The row origin, column limit and current chain entry use different registers.",
+      "suspected_cause": "The way the lower bounds are saved for resumption and the return type of the map lookup may differ.",
+      "best_similarity": 90.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

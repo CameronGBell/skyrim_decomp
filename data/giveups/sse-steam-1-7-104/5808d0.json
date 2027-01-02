@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Tried a vector event payload with direct string insertion, explicit assignment and an input array of pooled strings."
+      ],
+      "still_differs": "The highest score inlines the string length scan and clears fields before moving the new string into its vector.",
+      "suspected_cause": "The library assignment and string move constructors may have different inlining boundaries in the original build.",
+      "best_similarity": 84.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

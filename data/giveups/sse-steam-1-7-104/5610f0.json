@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined shared actor and reference locks with a member returning a handle by value, then isolated the dialogue choice."
+      ],
+      "still_differs": "The target actor and the reference decrement constant use exchanged registers and shorten the release paths.",
+      "suspected_cause": "The duration of the target and the temporary reference handles may change register allocation across the event dispatch.",
+      "best_similarity": 80.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

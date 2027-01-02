@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the neighboring query and callback, then split allocation, copying and scoped release using shared string helpers."
+      ],
+      "still_differs": "486 of 553 bytes align. The closest length is one byte short, with different placement of the capacity update after allocation.",
+      "suspected_cause": "The allocator may return the granted length through a different helper than either of the shared string variants.",
+      "best_similarity": 87.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

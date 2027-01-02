@@ -33,6 +33,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Wrapped the flight state check, used a movement reference, named the timestamp, and grouped the actor tests."
+      ],
+      "still_differs": "The compiler merges the actor stores in the two lock paths and omits one saved register.",
+      "suspected_cause": "The first use of the locked actor may be through a different accessor.",
+      "best_similarity": 56.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

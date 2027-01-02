@@ -22,6 +22,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/1b35b0/1"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Filtered by base form before appending with the shared scrap array and tried a separate visitor taking a temporary smart pointer."
+      ],
+      "still_differs": "The allocator destructor loses its final table reset and the new reference is written once.",
+      "suspected_cause": "The compiler may eliminate the table reset when the temporary cannot escape the insertion call.",
+      "best_similarity": 88.17,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

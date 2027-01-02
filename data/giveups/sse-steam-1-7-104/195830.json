@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Used the merged queued-file constructor, a typed request subclass, shared allocation context and a holder of the base task."
+      ],
+      "still_differs": "The base constructor receives fewer arguments, and the compiler retains a separate pointer to the reference count.",
+      "suspected_cause": "The merged priority width and parent signature do not explain the extra stack argument at the call site.",
+      "best_similarity": 36.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
