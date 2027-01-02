@@ -23,7 +23,7 @@
         "the constructor of the merged SocketSend147b8a0 on its merged bases; a helper that clones the progress callback through a reference added the missing store",
         "owner as a reference, owner and socket in one record, other member types, a level between the bases and the class: no change"
       ],
-      "still_differs": "the owner pointer is kept in another saved register; everything else is equal",
+      "still_differs": "the owner pointer is kept in another saved register; everything else is equal; this is a new draft, not the one of the earlier record",
       "suspected_cause": "unknown; one of the parameters may be passed in another way",
       "best_similarity": 96.3,
       "similarity_basis": "share of equal instructions in a local variant checker",

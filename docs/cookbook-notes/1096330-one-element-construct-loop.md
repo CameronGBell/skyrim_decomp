@@ -18,7 +18,8 @@ Everything else was equal.
 - A single placement construction of the new element.
 
 ## Spelling that fixed it
-Construct the new element through the library's helper for a block of elements, with a count of one. The loop
+Construct the new element through a helper for a block of elements, with a count of one. That the library has such
+a helper is a guess. The loop
 goes away, but its aligned start stays:
 
 ```cpp

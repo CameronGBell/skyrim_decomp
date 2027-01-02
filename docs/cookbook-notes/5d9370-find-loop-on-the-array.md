@@ -18,5 +18,5 @@ find loop as a member of the owner, the saved registers of the owner and the ind
 - Reading the count of the array before the search instead of after it.
 
 ## Spelling that fixed it
-Make the find loop a free inline function that takes the array by reference, as the engine's array search does,
-and read the count after it returns. The loop runs while nothing is found, so the index is also the result.
+Make the find loop a free inline function that takes the array by reference, which is a guess at
+how the original searches its arrays, and read the count after it returns. The loop runs while nothing is found, so the index is also the result.

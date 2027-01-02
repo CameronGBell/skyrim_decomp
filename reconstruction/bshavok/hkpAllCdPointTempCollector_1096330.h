@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing; the form follows the merged hkpAllCdBodyPairTempCollector_1096250.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpAllCdPointTempCollector, hkpAllCdPointTempCollector::AddCdPoint: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpAllCdPointTempCollector, hkpAllCdPointTempCollector::AddCdPoint: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // hits, ConstructElements, ExpandConstructed, a_first, a_count, a_allocator, a_array, i: GUESS(low); offsets and sizes are from the listing
 // hkpCdPointCollector, hkpCdPoint, hkpRootCdPoint, hkArray, hkMemoryAllocator, ReserveOneMore: from hkpCdBody_b3fce0.h, labelled there
 #pragma once
@@ -32,7 +32,8 @@ inline T& ExpandConstructed(hkMemoryAllocator& a_allocator, hkArray<T>& a_array)
     return a_array._data[a_array._size++];
 }
 
-// Collects every contact point that a query finds.
+// Collects every contact point that a query finds. A partial view: the merged bhkCharacterController_1063e80.h declares the whole
+// class, whose array starts in storage for eight points, and a Reset in slot 02.
 class hkpAllCdPointTempCollector : public hkpCdPointCollector
 {
 public:
