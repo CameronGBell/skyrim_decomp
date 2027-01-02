@@ -28,7 +28,7 @@ void SearchResultsPage::Press(UIHit* a_hit)
         }
     } else if (a_hit->kind == kKind_Arrow) {
         if (a_hit->direction == ArrowScroller::kDirection_Back) {
-            list->SelectPreviousColumn(contents);
+            list->SelectPreviousColumn(scroll);
         } else {
             SelectNextColumn();
         }

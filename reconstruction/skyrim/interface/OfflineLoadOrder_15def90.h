@@ -2,10 +2,10 @@
 // Code origin: written from the pinned image listing; OfflineLoadOrder has the members of the merged skyrim/interface/OfflineLoadOrder.h
 // SPDX-License-Identifier: CC0-1.0
 // OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4. Declared again: the merged OfflineLoadOrder.h ends before the panel at 0x90 and has a plain number at 0x74; the merged headers of LoadOrder, LoadOrder_1330c0.h and LoadOrder_15f7a00.h, have no slot 0x4 and leave the members read here untyped
-// OfflineLoadOrder::HitTest, list, focus, unk78, description: GUESS(low); as in the merged OfflineLoadOrder.h
-// LoadOrder::HitTest, LoadOrder::focus, LoadOrder::unk74, LoadOrder::unk78, usesOtherPanel, unk75, unk88, otherPanel, unk89, sidePanel, unkA0, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
+// OfflineLoadOrder::HitTest, list, focus, dialog, AskDelete, DeleteSelected, description: GUESS(low); as in the merged OfflineLoadOrder.h
+// LoadOrder::HitTest, LoadOrder::focus, LoadOrder::unk74, LoadOrder::unk78, lineCount, enabledCount, LoadOrder::dialog, Rebuild, usesOtherPanel, unk75, unk88, otherPanel, unk89, sidePanel, meter, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
 // Function1602a20, a_list, a_point, a_hit: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either
-// UI_page, bar, manager, UI_element, UIPoint, UIHit, LoadOrderBox, DescriptionBox: from the headers included below, labelled there
+// UI_page, bar, manager, UI_element, UIPoint, UIHit, LoadOrderBox, DescriptionBox, StorageMeter, UI_DialogYesNo: from the headers included below, labelled there
 // LoadOrder::UpdateHints, SidePanel_15f6f10, Show, a_name, a_items, a_unk1, a_unk2: GUESS(low); the first as OfflineLoadOrder::UpdateHints of the merged OfflineLoadOrder.h
 #pragma once
 
@@ -16,6 +16,8 @@
 
 #include "DescriptionBox.h"
 #include "LoadOrderBox.h"
+#include "StorageMeter.h"
+#include "UI_DialogYesNo.h"
 #include "UI_page.h"
 
 // What a page writes into UIHit::unk10 for a hit on its bar or on the panel at its side.
@@ -30,12 +32,14 @@ class OfflineLoadOrder : public UI_page
 {
 public:
     bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15def90
+    void AskDelete();                                             // compared: 0x15deba0
+    void DeleteSelected();                                        // callee at 0x15dee10; guess from the question before it
 
     LoadOrderBox*   list;            // 68
     std::int32_t    focus;           // 70
     bool            usesOtherPanel;  // 74
     std::uint8_t    unk75[0x3];      // 75
-    std::uint64_t   unk78;           // 78
+    UI_DialogYesNo* dialog;          // 78
     DescriptionBox* description;     // 80
     std::uint64_t   unk88;           // 88
     UI_element*     otherPanel;      // 90
@@ -46,7 +50,7 @@ static_assert(offsetof(OfflineLoadOrder, description) == 0x80, "OfflineLoadOrder
 static_assert(offsetof(OfflineLoadOrder, otherPanel) == 0x90, "OfflineLoadOrder::otherPanel offset");
 
 // The panel at the side of the load order page, as far as the page uses it.
-class SidePanel_15f6f10 : public UI_element
+class SidePanel_15f6f10 : public DescriptionBox
 {
 public:
     // guess: shows a piece of content by its name, with a list of texts.
@@ -60,15 +64,21 @@ public:
     void UpdateHints();                                           // compared: 0x15f6f10
     void Function15f7c00();                                       // compared: 0x15f7c00
     bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15f6600
+    void AskDelete();                                             // compared: 0x15f61f0
+    void DeleteSelected();                                        // callee at 0x15f6460; compared as Function15f6460
+    void Rebuild();                                               // compared: 0x15f8a10
 
     LoadOrderBox* list;            // 68
     std::uint32_t focus;           // 70
     std::uint32_t unk74;           // 74
-    std::uint64_t unk78[0x2];      // 78
+    std::uint64_t unk78;           // 78
+    std::int32_t  lineCount;       // 80
+    std::uint32_t enabledCount;    // 84
     bool          usesOtherPanel;  // 88
-    std::uint8_t  unk89[0xF];      // 89
+    std::uint8_t  unk89[0x7];      // 89
+    UI_DialogYesNo* dialog;        // 90
     SidePanel_15f6f10* sidePanel;  // 98
-    std::uint64_t unkA0;           // A0
+    StorageMeter* meter;           // A0
     UI_element*   otherPanel;      // A8
 };
 static_assert(offsetof(LoadOrder, list) == 0x68, "LoadOrder::list offset");

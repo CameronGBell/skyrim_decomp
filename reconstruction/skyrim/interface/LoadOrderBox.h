@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadOrderBox: EXE_RTTI
-// Reset, Draw, Tick, HitTest, Select, a_index, Entry, entries, selected, unk5C: GUESS(low)
+// Reset, Draw, Tick, HitTest, Select, a_index, Fill, a_contents, a_enabled, Entry, entries, selected, unk5C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <vector>
 
 #include "../../bscore/BSTArray.h"
 #include "LoadOrderEntry.h"
@@ -22,6 +23,8 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
 
     LoadOrderEntry* Select(std::uint32_t a_index);
+    // guess: makes a line for each piece of content and counts the ones that are switched on.
+    void Fill(std::vector<CreationInfo> a_contents, std::uint32_t* a_enabled);  // callee at 0x1603460
 
     LoadOrderEntry* Entry(std::uint32_t a_index) const
     {

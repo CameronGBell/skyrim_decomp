@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_Manager: EXE_RTTI
-// Page, kPage_Home, kPage_Details, ShowPage, a_subjects, a_back, a_subject, Press, GoBack, history, unk18, page, unk78, dialogs: GUESS(low)
+// Page, kPage_Home, kPage_Details, ShowPage, a_subjects, a_back, a_subject, Press, GoBack, TopDialog, history, unk18, unk60, unk68, page, unk78, dialogs, g_menuManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,6 +10,8 @@
 #include <vector>
 
 #include "UI_page.h"
+
+class Obj1606cb0;
 
 // Shows one page at a time and keeps the way back. That the pages' owner is the manager class is a guess.
 class UI_Manager
@@ -35,11 +37,24 @@ public:
         }
     }
 
+    // The dialog on top of the others, or null.
+    UI_element* TopDialog() const
+    {
+        if (dialogs.size() > 0) {
+            return dialogs.back();
+        }
+        return nullptr;
+    }
+
     std::vector<std::int32_t> history;      // 00
-    std::uint8_t              unk18[0x58];  // 18
+    std::uint8_t              unk18[0x48];  // 18
+    Obj1606cb0*               unk60;        // 60
+    std::uint8_t              unk68[0x08];  // 68
     UI_page*                  page;         // 70
     std::uint8_t              unk78[0x18];  // 78
     std::vector<UI_element*>  dialogs;      // 90
 };
 static_assert(offsetof(UI_Manager, page) == 0x70, "UI_Manager::page");
 static_assert(offsetof(UI_Manager, dialogs) == 0x90, "UI_Manager::dialogs");
+
+extern UI_Manager* g_menuManager;  // data at 0x369acb8

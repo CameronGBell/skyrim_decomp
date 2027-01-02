@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SearchPage: EXE_RTTI
-// UITextInput, Insert, Clear, cursor, text, unk20, Draw, Tick, HitTest, Cancel, Open, input, isOpen, unkA1, g_unk20db8b8: GUESS(low)
+// UITextInput, Insert, Clear, cursor, text, bounds, KeyResult, kKey_Cancel, kKey_Edit, kKey_Accept, HandleKey, a_key, TextWidth, Draw, Tick, HitTest, Cancel, Open, input, isOpen, unkA1, g_unk20db8b8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,17 @@
 class UITextInput
 {
 public:
+    // What is to be done after a key.
+    enum KeyResult : std::int32_t
+    {
+        kKey_Cancel = 0,
+        kKey_Edit = 1,
+        kKey_Accept = 2
+    };
+
     void Insert(std::string a_text);
+    KeyResult HandleKey(char a_key);  // compared: 0x1610ca0
+    int TextWidth();                  // callee at 0x1610fb0; guess: the width the text takes up
 
     void Clear()
     {
@@ -23,9 +33,9 @@ public:
         text.clear();
     }
 
-    std::string  text;         // 00
-    std::uint8_t unk20[0x10];  // 20
-    std::int32_t cursor;       // 30
+    std::string  text;    // 00
+    UIRect       bounds;  // 20
+    std::int32_t cursor;  // 30
 };
 static_assert(offsetof(UITextInput, cursor) == 0x30, "UITextInput::cursor");
 

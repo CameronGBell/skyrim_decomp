@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadOrderEntry: EXE_RTTI
-// Draw, Tick, HitTest, SetActive, MoveCentre, Unknown0E, Unknown0F, AddSize, SetUpText, a_unk, unk58, sizeText, unk68, selected, content, ownsContent, picture: GUESS(low)
+// Draw, Tick, HitTest, SetActive, MoveCentre, Unknown0E, Unknown0F, AddSize, SetUpText, a_unk, title, sizeText, unk68, selected, content, ownsContent, picture: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,7 @@ public:
 
     void SetUpText(UI_Text* a_text, std::uint32_t a_unk, std::int32_t a_size);
 
-    std::uint64_t unk58;         // 58
+    UI_Text*      title;         // 58
     UI_Text*      sizeText;      // 60
     std::uint8_t  unk68[0x30];   // 68
     bool          selected;      // 98

@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // InfiniteList: EXE_RTTI
-// kColumns, Draw, Tick, HitTest, SetContent, AddContent, Select, a_column, a_row, Remove, a_first, a_last, Selected, MoveTo, a_contents, SelectPreviousColumn, previous, column, row, SetFocus, entries, selected: GUESS(low)
+// kColumns, Draw, Tick, HitTest, SetContent, AddContent, Select, a_column, a_row, Remove, a_first, a_last, Selected, MoveTo, a_scroll, SelectPreviousColumn, previous, column, row, SetFocus, entries, selected: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
+#include "UIAnimation.h"
 #include "UI_ScrollingList.h"
 
 // A page of tiles, four in a row, that loads more of them while the player scrolls.
@@ -29,10 +30,10 @@ public:
     void Remove(std::size_t a_first, std::size_t a_last);
     CreationInfo* Selected();                                 // callee at 0x1612990
     void Select(std::int32_t a_index);                        // callee at 0x1612f70
-    void MoveTo(std::vector<CreationInfo*>& a_contents, std::int32_t a_index);  // callee at 0x1613100
+    void MoveTo(UIAnimation& a_scroll, std::int32_t a_index);  // callee at 0x1613100; starts a_scroll when the tile is out of view
 
     // Moves the focus one tile back in its row.
-    void SelectPreviousColumn(std::vector<CreationInfo*>& a_contents)
+    void SelectPreviousColumn(UIAnimation& a_scroll)
     {
         std::int32_t previous = column - 1;
         if (previous < 0) {
@@ -40,7 +41,7 @@ public:
         }
         if (previous != column) {
             column = previous;
-            MoveTo(a_contents, previous + row * kColumns);
+            MoveTo(a_scroll, previous + row * kColumns);
         }
     }
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_Button3: EXE_RTTI
-// kButtonKind, HitTest, SetActive, MoveCentre, SetBounds, Width, Height, LabelText, label, Press, OnPress, a_action, SetState, SetSelected, a_selected, SetLabelText, SetIcon, a_icon, Scroll, a_across, a_down, labelTop, labelLeft, enabled, unk61, state, icon, actions, sound, textColor, dimColor, focusColor, greyColor: GUESS(low)
+// kButtonKind, HitTest, SetActive, MoveCentre, SetBounds, Width, Height, LabelText, label, Press, OnPress, a_action, SetState, SetIconColor, a_color, ShowFocused, kState_Focused, SetSelected, a_selected, SetLabelText, SetIcon, a_icon, Scroll, a_across, a_down, labelTop, labelLeft, enabled, unk61, state, icon, actions, sound, textColor, dimColor, focusColor, greyColor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +19,8 @@ class UI_Button3 : public UI_element
 public:
     // The kind this class gives its elements.
     static constexpr std::int32_t kButtonKind = 1;
+    // The state of a button that has the focus, as in the merged UI_Button15f1f60.
+    static constexpr std::int32_t kState_Focused = 1;
 
     UI_Button3(UI_element* a_parent, std::uint32_t a_id, UIRect a_bounds);
     virtual ~UI_Button3();                                        // 00
@@ -34,6 +36,20 @@ public:
     void Press();                                     // callee at 0x15f1da0
     void OnPress(std::function<void()> a_action);     // callee at 0x15f1e80
     void SetState(std::int32_t a_state);              // callee at 0x15f1f60
+    void SetIconColor(std::uint32_t a_color);         // callee at 0x15f1470
+
+    // Puts the button into the state for the focus; the same as that part of SetState.
+    void ShowFocused()
+    {
+        state = kState_Focused;
+        if (label) {
+            label->SetColor(textColor);
+        }
+        if (icon) {
+            SetIconColor(focusColor);
+        }
+    }
+
     void SetSelected(bool a_selected);                // callee at 0x15f2070
     void SetLabelText(const char* a_text);            // callee at 0x15f2210
     void SetIcon(UI_image* a_icon);
