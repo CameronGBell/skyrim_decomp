@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90107f7c6eb24569b3281a8645ab536209287ee3bc884c73980ffd594f55bd4c.json",
+  "versions": [
+    {
+      "sha256": "90107f7c6eb24569b3281a8645ab536209287ee3bc884c73980ffd594f55bd4c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function50bfa0@Obj50bfa0@@SAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_treeTypes31f4e10@@3V?$BSTArray@UTreeType@BGSDistantTreeBlock@@@@A",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?g_treeLODAlphaProperty31f4e08@@3V?$NiPointer@VNiAlphaProperty@@@@A",
+        "?g_treeTexture31f4e00@@3V?$NiPointer@VNiTexture@@@@A",
+        "?g_distantTreeTexture@@3PEAVNiTexture@@EA",
+        "?g_staticDataLoaded31f4de8@@3_NA",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

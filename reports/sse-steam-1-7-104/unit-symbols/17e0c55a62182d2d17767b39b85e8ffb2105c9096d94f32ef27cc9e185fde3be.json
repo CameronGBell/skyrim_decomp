@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0NavMeshSearchFitSphere@@QEAA@XZ": {
+      "rva": 5154976,
+      "size": 306
+    },
+    "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@": {
+      "rva": 26076656,
+      "size": null
+    },
+    "?g_sentinel20b32e0@@3U?$ScatterTableEntry@_KPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@@@A": {
+      "rva": 34288352,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7NavMeshSearchFitSphere@@6B@": {
+      "rva": 26076688,
+      "size": null
+    },
+    "?defaultCenter@@3UNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "??0BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??1?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@UEAA@XZ": {
+      "rva": 5159584,
+      "size": null
+    },
+    "??1NodeHeap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ": {
+      "rva": 5159552,
+      "size": null
+    },
+    "??1NodeMap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ": {
+      "rva": 5160080,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NavMeshSearchFitSphere@@QEAA@XZ",
+        "rva": "0x4ea8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@",
+        "rva": "0x18de5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinel20b32e0@@3U?$ScatterTableEntry@_KPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@@@A",
+        "rva": "0x20b32e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NavMeshSearchFitSphere@@6B@",
+        "rva": "0x18de610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?defaultCenter@@3UNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@UEAA@XZ",
+        "rva": "0x4ebaa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NodeHeap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "rva": "0x4eba80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NodeMap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "rva": "0x4ebc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a counted job snapshot, an explicit pin copy, a scoped dispatch lock, and pointer-sized cleanup iteration."
+      ],
+      "still_differs": "The frame saves differ and the second loop keeps its held job in a different stack slot at the correct length.",
+      "suspected_cause": "The live queue copy and lock lifetime may affect which home slots hold the pointer and saved registers.",
+      "best_similarity": 79.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17e0c55a62182d2d17767b39b85e8ffb2105c9096d94f32ef27cc9e185fde3be.json",
+  "versions": [
+    {
+      "sha256": "17e0c55a62182d2d17767b39b85e8ffb2105c9096d94f32ef27cc9e185fde3be",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0NavMeshSearchFitSphere@@QEAA@XZ",
+        "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@",
+        "?g_sentinel20b32e0@@3U?$ScatterTableEntry@_KPEAV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@@@A",
+        "memset",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7NavMeshSearchFitSphere@@6B@",
+        "?defaultCenter@@3UNiPoint3@@B",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@UEAA@XZ",
+        "??1NodeHeap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "??1NodeMap@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

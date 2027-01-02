@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared lock and memory scope, a small array of entries and pair assignment through a lookup output."
+      ],
+      "still_differs": "The allocation context stays in a register through the loop, and the handle lookup lacks a separate initial value.",
+      "suspected_cause": "The allocation context lifetime and the default construction of a handle may control the saved registers.",
+      "best_similarity": 62.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

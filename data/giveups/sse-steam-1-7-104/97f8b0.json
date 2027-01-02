@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared perk search, a finder with owned cleanup, and a single pass counting ranks while holding the first unavailable perk."
+      ],
+      "still_differs": "The skill index needs an extra move and the first exception state begins at a different call boundary.",
+      "suspected_cause": "Widening the index before reading the skill list moves the first call, which also shifts the exception map.",
+      "best_similarity": 88.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

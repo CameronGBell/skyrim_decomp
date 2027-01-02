@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared spin guard, a scoped task reference with direct release, and a queue method for popping under lock."
+      ],
+      "still_differs": "259 of 308 bytes align. The first guard and the task use different slots and deleting the last task includes another pointer test.",
+      "suspected_cause": "The task reference wrapper and the lifetime of the first guard may differ.",
+      "best_similarity": 84.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

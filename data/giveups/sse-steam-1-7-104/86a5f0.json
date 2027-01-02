@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared position predictor and point subtraction with a conditional height, scalar vector maximum and library maximum."
+      ],
+      "still_differs": "The second height stays in the return register through the maximum, leaving the candidate three bytes short.",
+      "suspected_cause": "The two uses of the second height may come from separate expressions in an inlined distance helper.",
+      "best_similarity": 79.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
