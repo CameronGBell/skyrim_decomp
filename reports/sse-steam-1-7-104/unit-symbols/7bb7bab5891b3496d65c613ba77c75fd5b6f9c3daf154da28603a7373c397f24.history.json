@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7bb7bab5891b3496d65c613ba77c75fd5b6f9c3daf154da28603a7373c397f24.json",
+  "versions": [
+    {
+      "sha256": "7bb7bab5891b3496d65c613ba77c75fd5b6f9c3daf154da28603a7373c397f24",
+      "base": null,
+      "added": [
+        "?SetStyle@GASStyleSheetProto@@SAXAEBVGASFnCall@@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d5a0@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "??0StyleString@@QEAA@XZ",
+        "?AppendString_cfdd30@StyleString@@QEAAXPEBD_K@Z",
+        "?AppendChar_cfdb70@StyleString@@QEAAXI@Z",
+        "??_7StyleSerializer@@6B@",
+        "?ParseCss_e36d80@StyleManager@@QEAA_NPEBD_K@Z",
+        "??_7MemberVisitor@@6B@",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?RemoveStyle_e34c50@StyleManager@@QEAAXHPEBD_K@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ"
+      ]
+    }
+  ]
+}

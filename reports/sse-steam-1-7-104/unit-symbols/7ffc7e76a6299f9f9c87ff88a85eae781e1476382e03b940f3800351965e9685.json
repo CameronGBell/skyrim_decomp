@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0GASTextFieldCtorFunction@@QEAA@PEAVGASStringContext@@@Z": {
+      "rva": 14206640,
+      "size": 84
+    },
+    "?Functiond94540@@YAXXZ": {
+      "rva": 14239040,
+      "size": null
+    },
+    "??0GASCFunctionObject@@QEAA@PEAVGASStringContext@@P6AXXZ@Z": {
+      "rva": 13721728,
+      "size": null
+    },
+    "??_7GASTextFieldCtorFunction@@6BHead20@@@": {
+      "rva": 27458064,
+      "size": null
+    },
+    "??_7GASTextFieldCtorFunction@@6BGASObjectInterface@@@": {
+      "rva": 27458200,
+      "size": null
+    },
+    "?g_functions1a2efc0@@3QBUNameFunction@@B": {
+      "rva": 27455424,
+      "size": null
+    },
+    "?AddConstMembers@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUNameFunction@@E@Z": {
+      "rva": 13752608,
+      "size": null
+    },
+    "?GetFontList@GASTextFieldCtorFunction@@SAXAEBVGASFnCall@@@Z": {
+      "rva": 14192208,
+      "size": 591
+    },
+    "?GetMovieRoot@GASEnvironment@@QEBAPEAVGFxMovieRootImpl@@XZ": {
+      "rva": 13794672,
+      "size": null
+    },
+    "??_7FontVisitor@@6B@": {
+      "rva": 27461128,
+      "size": null
+    },
+    "?Release@GFxState@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?LoadFontNames_e2f070@GFxFontLib@@QEBAXPEAVFontSet@@@Z": {
+      "rva": 14872688,
+      "size": null
+    },
+    "??0GASArrayObject@@QEAA@PEAVGASEnvironment@@@Z": {
+      "rva": 14068464,
+      "size": null
+    },
+    "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z": {
+      "rva": 13672752,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "?PushBack_d6cd40@GASArrayObject@@QEAAXAEBVGASValue@@@Z": {
+      "rva": 14077248,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASRefCountBase@@@Z": {
+      "rva": 13686480,
+      "size": null
+    },
+    "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    },
+    "??_7ResourceVisitor@@6B@": {
+      "rva": 27450456,
+      "size": null
+    },
+    "?Clear_d8dff0@FontSet@@QEAAXXZ": {
+      "rva": 14213104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0GASTextFieldCtorFunction@@QEAA@PEAVGASStringContext@@@Z",
+        "rva": "0xd8c6b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond94540@@YAXXZ",
+        "rva": "0xd94540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASCFunctionObject@@QEAA@PEAVGASStringContext@@P6AXXZ@Z",
+        "rva": "0xd16080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASTextFieldCtorFunction@@6BHead20@@@",
+        "rva": "0x1a2fa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASTextFieldCtorFunction@@6BGASObjectInterface@@@",
+        "rva": "0x1a2fa98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_functions1a2efc0@@3QBUNameFunction@@B",
+        "rva": "0x1a2efc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstMembers@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUNameFunction@@E@Z",
+        "rva": "0xd1d920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFontList@GASTextFieldCtorFunction@@SAXAEBVGASFnCall@@@Z",
+        "rva": "0xd88e50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMovieRoot@GASEnvironment@@QEBAPEAVGFxMovieRootImpl@@XZ",
+        "rva": "0xd27d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7FontVisitor@@6B@",
+        "rva": "0x1a30608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GFxState@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadFontNames_e2f070@GFxFontLib@@QEBAXPEAVFontSet@@@Z",
+        "rva": "0xe2f070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASArrayObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "rva": "0xd6aaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "rva": "0xd0a130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushBack_d6cd40@GASArrayObject@@QEAAXAEBVGASValue@@@Z",
+        "rva": "0xd6cd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASRefCountBase@@@Z",
+        "rva": "0xd0d6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ResourceVisitor@@6B@",
+        "rva": "0x1a2dc58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear_d8dff0@FontSet@@QEAAXXZ",
+        "rva": "0xd8dff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

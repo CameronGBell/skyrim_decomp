@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ffc7e76a6299f9f9c87ff88a85eae781e1476382e03b940f3800351965e9685.json",
+  "versions": [
+    {
+      "sha256": "7ffc7e76a6299f9f9c87ff88a85eae781e1476382e03b940f3800351965e9685",
+      "base": null,
+      "added": [
+        "??0GASTextFieldCtorFunction@@QEAA@PEAVGASStringContext@@@Z",
+        "?Functiond94540@@YAXXZ",
+        "??0GASCFunctionObject@@QEAA@PEAVGASStringContext@@P6AXXZ@Z",
+        "??_7GASTextFieldCtorFunction@@6BHead20@@@",
+        "??_7GASTextFieldCtorFunction@@6BGASObjectInterface@@@",
+        "?g_functions1a2efc0@@3QBUNameFunction@@B",
+        "?AddConstMembers@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUNameFunction@@E@Z",
+        "?GetFontList@GASTextFieldCtorFunction@@SAXAEBVGASFnCall@@@Z",
+        "?GetMovieRoot@GASEnvironment@@QEBAPEAVGFxMovieRootImpl@@XZ",
+        "??_7FontVisitor@@6B@",
+        "?Release@GFxState@@QEAAXXZ",
+        "?LoadFontNames_e2f070@GFxFontLib@@QEBAXPEAVFontSet@@@Z",
+        "??0GASArrayObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?PushBack_d6cd40@GASArrayObject@@QEAAXAEBVGASValue@@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASRefCountBase@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "??_7ResourceVisitor@@6B@",
+        "?Clear_d8dff0@FontSet@@QEAAXXZ"
+      ]
+    }
+  ]
+}
