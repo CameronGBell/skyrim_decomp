@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
 // Code origin: declarations only; one declaration for the units that share this class. The merged BGSLoadGameBuffer.h declares LoadDataEndian with two arguments; the calls here pass three.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_0_f4.cpp:499
@@ -9,13 +9,9 @@
 // LoadStringA, apBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReadElementCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk10, unk18, unk1C, unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); its name for the twin at 0x637c30; that it fits here too is a guess
-// a_string: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class BSFixedStringCI;
 
 // A save game being read.
 class BGSLoadGameBuffer
@@ -28,7 +24,6 @@ public:
     void          LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize);  // callee at 0x637e70
     char*         LoadStringA(char* apBuffer);                                                   // callee at 0x637b30
     bool          ReadFormID(std::uint32_t& a_formID);                                           // callee at 0x637ab0
-    void          ReadBSFixedString(BSFixedStringCI& a_string);                                  // compared: 0x637d20
 
     void*         buffer;          // 08
     std::uint64_t unk10;           // 10
