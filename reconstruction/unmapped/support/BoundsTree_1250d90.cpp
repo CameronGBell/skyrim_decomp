@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1250d90 BoundsTree::Start
+// 0x1251690 BoundsNodeArray::ConstructItems
 // CI hash: 0x1250d90 ?Start@BoundsTree@@QEAAXAEBUNiPoint3@@M@Z
+// CI hash: 0x1251690 ?ConstructItems@BoundsNodeArray@@QEAAXIIAEBUNiPoint3@@00M@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
 #include "BoundsTree_1250d90.h"

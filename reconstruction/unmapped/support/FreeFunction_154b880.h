@@ -1,0 +1,10 @@
+// Source exposure: mixed (the pinned image listing; declarations of the merged bsshader/BSLightingShader_1549550.h, with the sources listed there).
+// Code origin: the body follows the inline helper of the same name in the merged bsshader/BSLightingShader_1549550.cpp.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SetupDirectionalAmbient, a_group, a_modelToWorld, a_space: GUESS(low); the names of the inline helper with the same body in the merged bsshader/BSLightingShader_1549550.cpp
+#pragma once
+
+#include "bsshader/BSLightingShader_1549550.h"
+
+void SetupDirectionalAmbient(ConstantGroup* a_group, const NiMatrix3& a_modelToWorld, BSLightingShader::Space a_space);  // compared: 0x154b880

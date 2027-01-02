@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424d0000_6_f2.cpp:7
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2_mnipoint3copy.cpp:11 (names only; CC0-1.0)
-// Adapted bodies: none.
-// SetKeys, FindPointOnSpline, ApproxLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424d0000_6_f2.cpp:161
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_9_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:30 resembles BSPathingSpline::Evaluate (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSPathingSpline::Evaluate follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// SetKeys, FindPointOnSpline, ApproxLength, ApproxXYLength, Interpolate, Evaluate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_start, a_startTangent, a_end, a_endTangent, a_distance, a_forward, a_newParameter, a_point, a_tolerance, a_from, a_to, a_steps: GUESS(low)
 // BSPathingSpline, FindTangentAndAccelerationOnSpline, SplineDelta, fOneOverDeltaSqrXYLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // c0, c1, c2, c3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -34,6 +36,23 @@ public:
 
     // The length between two parameters, measured in a number of straight steps.
     float ApproxLength(float a_from, float a_to, unsigned int a_steps) const;  // callee at 0x11b5560; another merged unit declares it as ComputeArcLength
+
+    // The horizontal length between two parameters, measured in a number of straight steps.
+    float ApproxXYLength(float a_from, float a_to, unsigned int a_steps) const;  // compared: 0x11b5ba0
+
+    // Finds the point of the segment at a parameter; the image's own copy of Evaluate.
+    void Interpolate(float a_parameter, NiPoint3& a_point) const;  // callee at 0x11b6510
+
+    // Finds the point of the segment at a parameter. When the segment has a horizontal length the height follows the straight
+    // slope from its start to its end.
+    void Evaluate(float a_parameter, NiPoint3& a_point) const
+    {
+        a_point = ((c3 * a_parameter + c2) * a_parameter + c1) * a_parameter;
+        if (fOneOverDeltaSqrXYLength != FLT_MAX) {
+            a_point.z = (a_point.x * SplineDelta.x + a_point.y * SplineDelta.y) * SplineDelta.z * fOneOverDeltaSqrXYLength;
+        }
+        a_point += c0;
+    }
 
     void FindTangentAndAccelerationOnSpline(float a_parameter, NiPoint3& a_tangent, NiPoint3& a_acceleration) const;
 

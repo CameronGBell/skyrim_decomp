@@ -57,7 +57,7 @@ public:
         }
     }
 
-    // Builds nodes in place from the box, the origin and a distance. The image has its own copy at 0x1251690, not compared here.
+    // Builds nodes in place from the box, the origin and a distance. Compared: 0x1251690
     void ConstructItems(std::uint32_t a_index, std::uint32_t a_count, const NiPoint3& a_min, const NiPoint3& a_max, const NiPoint3& a_origin, float a_distance)
     {
         BoundsNode* node = static_cast<BoundsNode*>(QBuffer()) + a_index;
