@@ -1,14 +1,5 @@
 {
  "facts": {
-  "0xc3b5c0": {
-   "crashlogger": {
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "hkpConvexVerticesShape::CastRayImpl",
-    "prototype": "bool (hkpBoxShape*, hkpShapeRayCastInput*, hkpShapeRayCastOutput*)",
-    "size": 807
-   }
-  },
   "0xc3b990": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9400,6 +9391,12 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 608
+   }
+  },
+  "0xecb6c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 365
    }
   }
  }

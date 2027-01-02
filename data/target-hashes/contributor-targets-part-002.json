@@ -1,12 +1,6 @@
 {
   "functions": [
     {
-      "rva": 15022368,
-      "size": 252,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 15023232,
       "size": 3461,
       "extent_source": "local-function-table",
@@ -18299,6 +18293,13 @@
       "rva": 22518544,
       "size": 2695,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22534032,
+      "size": 913,
+      "extent_source": "local-function-table",
+      "class": "BSPSysSimpleColorModifier",
       "window": true
     }
   ]

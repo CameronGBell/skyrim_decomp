@@ -1,11 +1,5 @@
 {
  "facts": {
-  "0x15fd450": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 695
-   }
-  },
   "0x15fd710": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",

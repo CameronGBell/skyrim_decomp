@@ -7512,12 +7512,6 @@
     "size": 659
    }
   },
-  "0x3e7d10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 973
-   }
-  },
   "0x3e8bf0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9638,6 +9632,12 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 523
+   }
+  },
+  "0x4b9da0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1698
    }
   },
   "0x5080": {

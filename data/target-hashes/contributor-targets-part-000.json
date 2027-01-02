@@ -7827,13 +7827,6 @@
       "window": true
     },
     {
-      "rva": 4095248,
-      "size": 973,
-      "extent_source": "local-function-table",
-      "class": "TESRace",
-      "window": true
-    },
-    {
       "rva": 4099056,
       "size": 1106,
       "extent_source": "local-function-table",
@@ -18951,6 +18944,12 @@
     {
       "rva": 8903536,
       "size": 310,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8903856,
+      "size": 2553,
       "extent_source": "local-function-table",
       "window": true
     }
