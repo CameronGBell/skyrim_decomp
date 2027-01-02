@@ -16,6 +16,41 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "F4 BlendValues structure, NiColorA operators and vectorised division",
+        "local item reference, pointer and weight temporaries, expression order variants"
+      ],
+      "still_differs": "the reloaded array pointer is index and the hoisted index is base in the normalized-weight load; the target keeps the pointer as base",
+      "suspected_cause": "operand-order wall: the reloaded array pointer and the hoisted index exchange base and index",
+      "best_similarity": 98.64,
+      "similarity_basis": "public draft aligned matching bytes 435 of 441 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f736e0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local item reference changed code size and score",
+        "direct items[i] access with fpfast recipe reproduces 435/441"
+      ],
+      "still_differs": "one post-call normalizedWeight address encoding swaps base and index registers",
+      "suspected_cause": "compiler addressing-mode tie-break; source variants tried did not flip it",
+      "best_similarity": 98.64,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

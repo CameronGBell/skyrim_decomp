@@ -16,6 +16,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "void* const& value parameter with a plain conversion",
+        "NiControllerSequence* const& parameter",
+        "NiPointer temporary versus a counted raw pointer local",
+        "bool HasValue and local BSFixedString declarations"
+      ],
+      "still_differs": "the candidate keeps the sequence in a register and tests the temporary pointer; the target spills the sequence to its home slot, passes the home slot as the reference, and releases the count without a null test",
+      "suspected_cause": "the original reused the sequence parameter as the address-taken value rather than making a separate local",
+      "best_similarity": 53.8,
+      "similarity_basis": "aligned matching bytes (147 of 273) of the local compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f501f0.cpp"
+      }
     }
   ]
 }

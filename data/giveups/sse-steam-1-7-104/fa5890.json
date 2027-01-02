@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inlined transform copy and direction branch from the Fallout 4 sibling",
+        "zero-initialized the point type and reordered the last-position stores"
+      ],
+      "still_differs": "the inverse and product call setup, transform copies and register choices differ",
+      "suspected_cause": "the transform type copy shape and local lifetime order differ from the original",
+      "best_similarity": 31.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

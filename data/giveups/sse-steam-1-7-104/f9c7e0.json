@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf9c7e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "not attempted"
+      ],
+      "still_differs": "no draft produced",
+      "suspected_cause": "the large update has four decay and turbulence loops and many data references",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

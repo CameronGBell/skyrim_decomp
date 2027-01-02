@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfa71b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "adapted the Fallout 4 sibling Update with inline transform inverse and the pinned field layout"
+      ],
+      "still_differs": "the candidate is a little shorter and the inlined inverse, symmetry branches and loop scheduling differ",
+      "suspected_cause": "the inlined transform inverse and branch layout produce different vector schedule",
+      "best_similarity": 15.45,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

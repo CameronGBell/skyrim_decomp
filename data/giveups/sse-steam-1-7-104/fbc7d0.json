@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read the helper signature only"
+      ],
+      "still_differs": "no source drafted; earlier attempts reached 34.09 percent",
+      "suspected_cause": "field layout and transform prologue",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

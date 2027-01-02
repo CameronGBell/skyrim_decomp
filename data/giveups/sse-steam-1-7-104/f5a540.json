@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf5a540",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the decompile head (ResolveTransformInterpolators, 2185 bytes, many callees)"
+      ],
+      "still_differs": "no source drafted",
+      "suspected_cause": "large function, many callee boundaries",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

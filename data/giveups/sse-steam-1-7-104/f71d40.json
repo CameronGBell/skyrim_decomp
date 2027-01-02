@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf71d40",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read the pack and existing unit; checked class layout and callee declarations"
+      ],
+      "still_differs": "no draft produced; large update body requires unrecovered controller layout",
+      "suspected_cause": "unrecovered layout and missing declarations",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

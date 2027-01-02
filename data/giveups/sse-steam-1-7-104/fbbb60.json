@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "FNV structure with fpfast, SymmetricRandom inline, FNV random offset order",
+        "explicit translation locals and NiPoint3 zeroing default constructor"
+      ],
+      "still_differs": "the target uses an RBP frame with reusing the psys slot for the operator* result and lower XMM registers for the translation; candidate keeps a larger frame and different XMM assignment",
+      "suspected_cause": "local variable declaration order and NiPoint3 default constructor lifetime decide frame pointer and register assignment",
+      "best_similarity": 19.34,
+      "similarity_basis": "public draft aligned matching bytes 124 of 641 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/fbbb60.cpp"
+      }
     }
   ]
 }

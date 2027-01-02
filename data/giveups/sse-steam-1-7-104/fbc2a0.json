@@ -22,6 +22,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read the vortex Update decompile (calls the two field helpers at 0xfbc7d0 and 0xfbcb20)"
+      ],
+      "still_differs": "no source drafted; earlier attempts reached 23.84 percent",
+      "suspected_cause": "vortex rotation and powf falloff with the shared transform prologue wall",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

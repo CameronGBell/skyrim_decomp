@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfabb20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read the Update body (three branches over magnitude, attenuation, direction, max distance)"
+      ],
+      "still_differs": "no source drafted; the sibling helper 0xfac380 already differs on the shared transform copy and register schedule",
+      "suspected_cause": "the same transform copy and register schedule wall as 0xfac380",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

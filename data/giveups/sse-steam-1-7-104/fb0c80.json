@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read the gravity helper decompile (direction normalised from the axis, added to velocity scaled by magnitude and elapsed)"
+      ],
+      "still_differs": "no source drafted; earlier attempts reached 23.76 percent. The target zero-initialises twelve bytes at the inverse translate slot and copies transforms in a 16+16+4+16 split",
+      "suspected_cause": "shared transform copy and default NiPoint3 zero-init shape",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

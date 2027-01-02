@@ -22,6 +22,41 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "F4 BlendValues structure, bool cast and tail branches",
+        "local item reference, pointer and weight temporaries, expression order variants"
+      ],
+      "still_differs": "the two post-call loads use the offset register as base and the items pointer as index; the target keeps the pointer as base",
+      "suspected_cause": "operand-order wall: the reloaded array pointer and the hoisted index exchange base and index",
+      "best_similarity": 96.92,
+      "similarity_basis": "public draft aligned matching bytes 377 of 389 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f72ec0.cpp"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local item reference changed code size and score",
+        "direct items[i] access with fpfast recipe reproduces 377/389"
+      ],
+      "still_differs": "two post-call normalizedWeight address encodings swap base and index registers",
+      "suspected_cause": "compiler addressing-mode tie-break; source variants tried did not flip it",
+      "best_similarity": 96.92,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

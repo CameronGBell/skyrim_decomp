@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x152eeb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "no draft was written inside this worker's time box"
+      ],
+      "still_differs": "nothing was compared",
+      "suspected_cause": "not identified yet",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
