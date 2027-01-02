@@ -35,7 +35,8 @@ void AmbientOwner_14ec2f0::SetUniformAmbient(const NiColor& a_color)
 }
 
 // Sets the ambient light from six colours, two for each axis, and turns them into one transform that gives the light for a
-// direction: the slopes of the axes are its rotation and the average of the colours is its translation.
+// direction: the slopes of the axes are its rotation and the average of the colours is its translation. Also stores the specular
+// colour with its power, which is at least 1, and whether the sum of its three parts is above zero.
 void AmbientOwner_14ec2f0::SetAmbient(const AmbientColors_14ec2f0* a_colors, const NiColor& a_specular, float a_specularPower)
 {
     constexpr float kHalf = 0.5f;

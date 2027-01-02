@@ -5,6 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154b880 SetupDirectionalAmbient
 // CI hash: 0x154b880 ?SetupDirectionalAmbient@@YAXPEAUConstantGroup@@AEBUNiMatrix3@@W4Space@BSLightingShader@@@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_f_o2.cpp:58 (CC0-1.0); the merged bsshader/BSLightingShader_1549550.cpp, whose SetupDirectionalAmbient this body follows, cites it as read; not opened for this unit
 // Adapted bodies: SetupDirectionalAmbient, from the merged bsshader/BSLightingShader_1549550.cpp of this repository.
 #include "FreeFunction_154b880.h"
 

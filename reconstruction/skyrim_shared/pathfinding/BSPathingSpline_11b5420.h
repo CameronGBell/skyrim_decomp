@@ -40,7 +40,8 @@ public:
     // The horizontal length between two parameters, measured in a number of straight steps.
     float ApproxXYLength(float a_from, float a_to, unsigned int a_steps) const;  // compared: 0x11b5ba0
 
-    // Finds the point of the segment at a parameter; the image's own copy of Evaluate.
+    // Finds the point of the segment at a parameter. The cited sibling has it beside Evaluate too; there ApproxXYLength calls it
+    // for the first point and Evaluate for the others.
     void Interpolate(float a_parameter, NiPoint3& a_point) const;  // callee at 0x11b6510
 
     // Finds the point of the segment at a parameter. When the segment has a horizontal length the height follows the straight
