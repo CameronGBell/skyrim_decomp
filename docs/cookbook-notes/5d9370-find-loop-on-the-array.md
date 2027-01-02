@@ -1,8 +1,8 @@
-# 0x5d9370 NonActorMagicCaster::RemoveTarget
+# 0x5d9370 CasterRegistry_5d9370::Forget
 
 <!-- tags: construct/loop, wall/register-schedule -->
 
-- Function: 0x5d9370 NonActorMagicCaster::RemoveTarget
+- Function: 0x5d9370 CasterRegistry_5d9370::Forget
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: register-allocation
