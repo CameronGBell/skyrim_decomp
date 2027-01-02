@@ -34,6 +34,9 @@
 // PlayerCharacter::bowShots: GUESS(low); the name of the merged unit skyrim_shared/actors/PlayerCharacter_7513d0.h
 // PlayerCharacter::autoAimActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there too it follows the skills pointer
 // PlayerCharacter::GetAutoAimTarget: GUESS(low); the body is read from the pinned image listing
+// PlayerCharacter::vatsDOFInstance, VATS::target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first as in the merged skyrim_shared/actors/PlayerCharacter_741580.h
+// ImageSpaceModifierInstanceDOF: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// PlayerCharacter::UpdateVATSDepthOfField, VATS::IsInTargetFocusMode, VATS_MODE::kUnk2, VATS_MODE::kUnk3: GUESS(low)
 // PlayerCharacter::StartRangedKillCam7756b0, PlayerCharacter::Function6cc490, Actor::Function6cc970, Actor::WouldSpellKill6d7160, Actor::GetWeapon, Actor::DistanceTo, MagicItem::HasAreaEffect1515a0, EffectSetting::GetProjectile, TESAmmo::GetProjectile: GUESS(low)
 // bhkCharacterController::IsOnGround, ActorHandleList, ActorHandleList::Free, CombatManager::GetCombatTargets852300, VATS::Function8063a0, VATS::Function8061c0, VATS::AddCommand806840: GUESS(low)
 // GetSpellKind, SpellKind, kOther, kArea, kStream, ClampRange, kSpellAction, kMaxAreaDistance, kMaxRange, kStreamHealthFactor, kFullDrawPower: GUESS(low)
@@ -56,6 +59,7 @@
 #include "unmapped/wrappers/FreeFunction_762090.h"
 #include "../forms/TESForm.h"
 
+class ImageSpaceModifierInstanceDOF;
 class NiAVObject;
 class TESBoundObject;
 class TESObjectCELL;
@@ -473,11 +477,16 @@ public:
     TESObjectREFR* LaunchProjectile(TESObjectREFR* a_target, MagicItem* a_spell, bool a_dualCast);  // callee at 0x6cf490
     Actor*         Function6cc490();                                                                // callee at 0x6cc490
 
-    std::uint8_t unk2B8[0x710];  // 2B8
-    ActorHandle  autoAimActor;   // 9C8
-    std::uint8_t unk9CC[0x1E4];  // 9CC
-    Host762090   bowShots;       // BB0; the last bow draws, the newest first
+    void UpdateVATSDepthOfField();  // compared: 0x778a10
+
+    std::uint8_t                   unk2B8[0x440];    // 2B8
+    ImageSpaceModifierInstanceDOF* vatsDOFInstance;  // 6F8
+    std::uint8_t                   unk700[0x2C8];    // 700
+    ActorHandle                    autoAimActor;     // 9C8
+    std::uint8_t                   unk9CC[0x1E4];    // 9CC
+    Host762090                     bowShots;         // BB0; the last bow draws, the newest first
 };
+static_assert(offsetof(PlayerCharacter, vatsDOFInstance) == 0x6F8, "PlayerCharacter::vatsDOFInstance offset");
 static_assert(offsetof(PlayerCharacter, autoAimActor) == 0x9C8, "PlayerCharacter::autoAimActor offset");
 static_assert(offsetof(PlayerCharacter, bowShots) == 0xBB0, "PlayerCharacter::bowShots offset");
 
@@ -545,6 +554,8 @@ static_assert(sizeof(VATSCommand) == 0xB8, "VATSCommand size");
 enum class VATS_MODE : std::uint32_t
 {
     kNone = 0,
+    kUnk2 = 2,
+    kUnk3 = 3,
     kKillCam = 4
 };
 
@@ -558,11 +569,17 @@ public:
     void ClearCommandQueue();                                                          // callee at 0x808760
     void SetMode(VATS_MODE a_mode);                                                    // callee at 0x805d50
 
+    // Whether VATS is in one of the two modes in which the player's depth of field follows its target.
+    bool IsInTargetFocusMode() const { return mode == VATS_MODE::kUnk2 || mode == VATS_MODE::kUnk3; }
+
     std::uint64_t                                 unk00;        // 00
     BSTArray<VATSCommand*, BSTArrayHeapAllocator> commandList;  // 08
     VATS_MODE                                     mode;         // 20
+    std::uint8_t                                  unk24[0x74];  // 24
+    NiPointer<Actor>                              target;       // 98
 };
 static_assert(offsetof(VATS, mode) == 0x20, "VATS::mode offset");
+static_assert(offsetof(VATS, target) == 0x98, "VATS::target offset");
 
 // A list of actors that gives its storage back when it goes away.
 class ActorHandleList : public BSTArray<ActorHandle, BSTArrayHeapAllocator>

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/74903e520957f99f87706003af64e745a107b6ca4d99ef484df317b8a2132269.json",
+  "versions": [
+    {
+      "sha256": "74903e520957f99f87706003af64e745a107b6ca4d99ef484df317b8a2132269",
+      "base": null,
+      "added": [
+        "?UpdateVATSDepthOfField@PlayerCharacter@@QEAAXXZ",
+        "?fVATSDOFRange@@3VSetting@@A",
+        "?CreateAndRegister@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?fVATSDOFStrengthCap@@3VSetting@@A",
+        "?g_frameTime3275608@@3MA",
+        "?fVATSDOFSwitchSeconds@@3VSetting@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateVATSDepthOfField@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7834128,
+      "size": 275
+    },
+    "?fVATSDOFRange@@3VSetting@@A": {
+      "rva": 34231296,
+      "size": null
+    },
+    "?CreateAndRegister@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z": {
+      "rva": 2771104,
+      "size": null
+    },
+    "?g_vats31a5720@@3PEAVVATS@@EA": {
+      "rva": 52057888,
+      "size": null
+    },
+    "?fVATSDOFStrengthCap@@3VSetting@@A": {
+      "rva": 34231272,
+      "size": null
+    },
+    "?g_frameTime3275608@@3MA": {
+      "rva": 52909576,
+      "size": null
+    },
+    "?fVATSDOFSwitchSeconds@@3VSetting@@A": {
+      "rva": 34231248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateVATSDepthOfField@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x778a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fVATSDOFRange@@3VSetting@@A",
+        "rva": "0x20a5400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateAndRegister@ImageSpaceModifierInstanceDOF@@SAPEAV1@MMW4DepthOfFieldMode@1@MM@Z",
+        "rva": "0x2a48a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vats31a5720@@3PEAVVATS@@EA",
+        "rva": "0x31a5720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fVATSDOFStrengthCap@@3VSetting@@A",
+        "rva": "0x20a53e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameTime3275608@@3MA",
+        "rva": "0x3275608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fVATSDOFSwitchSeconds@@3VSetting@@A",
+        "rva": "0x20a53d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
