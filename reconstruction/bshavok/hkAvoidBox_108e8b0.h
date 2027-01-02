@@ -1,12 +1,14 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; 2013 symbol map names; community declarations through the included header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the collector and penetration-dispatch shape follow bshavok/FreeFunction_c7ad00.h and the read-lock guard follows bshavok/BhkContactCollector_105dd10.h.
+// Code origin: original reconstruction from the pinned image listing; the collector and penetration-dispatch shape follow bshavok/FreeFunction_c7ad00.h, and WorldLock and bhkRigidBody::GetCollidable follow the merged bshavok/bhkRigidBody.h and bshavok/bhkWorld_bd3a00.h.
+// Adapted bodies: WorldLock, bhkRigidBody::GetHavokBody and bhkRigidBody::GetCollidable from the merged bshavok/bhkWorld_bd3a00.h and bshavok/bhkRigidBody.h (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkAvoidBox, hkpAabbPhantom, hkpPhantom, hkpWorldObject, bhkWorld, ahkpWorld, hkpCdBodyPairCollector, hkpFirstCdBodyPairCollector: STANDIN EXE_RTTI
-// LockForRead, UnlockForRead: SYMBOLS(tesv-2013-map)
+// hkAvoidBox, hkpAabbPhantom, hkpPhantom, hkpWorldObject, bhkWorld, ahkpWorld, bhkRigidBody, hkpCdBodyPairCollector, hkpFirstCdBodyPairCollector: STANDIN EXE_RTTI
+// LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
 // ahkpWorld::userData, hkpAabbPhantom::aabb: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpWorldObject::collidable, hkpWorldObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorldObject::collidable, hkpWorldObject::world, bhkRigidBody::SetPosition, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld, hkpCollisionDispatcher, hkpCollisionInput, hkpProcessCollisionInput, hkpCdBody, hkpCollidable, hkpShape, hkReferencedObject, hkBool: from bshavok/hkpWorld_b5a190.h, labelled there
-// g_avoidBoxCellOrder, g_avoidBoxRowOffsets, AvoidBoxVector4, AvoidBoxAabb, WorldReadLock, AvoidBoxPhantom, hkpRootCdBodyPair, TestGridCell, ComputeCellPosition, GetPenetrationsFunc, orientationIndex, probePhantom, referencedObject, SetPosition, earlyOut, hit, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, GetCollidable, min, max, quad, a_aabb, a_orientation, a_body, a_unused, a_row, a_col, a_world, a_position, a_rhs, a_bodyA, a_bodyB, a_input, a_collector, Slot01-Slot34, unk08, unk18, unk40, unkD0, unkD8, unk110, unk130: GUESS(low)
+// WorldLock, WorldLockMode, kRead, kWrite, GetHavokBody, GetCollidable, world, mode, owner, a_mode: GUESS(low); as in the merged bshavok/bhkWorld_bd3a00.h and bshavok/bhkRigidBody.h
+// g_avoidBoxCellOrder, g_avoidBoxRowOffsets, AvoidBoxVector4, AvoidBoxAabb, hkpRootCdBodyPair, TestGridCell, ComputeCellPosition, GetPenetrationsFunc, orientationIndex, probeBody, earlyOut, hit, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, min, max, quad, a_aabb, a_orientation, a_body, a_unused, a_row, a_col, a_world, a_position, a_rhs, a_bodyA, a_bodyB, a_input, a_collector, Slot01-Slot34, unk08, unk18, unk40, unkD0, unkD8, unk110, unk130: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,11 +22,15 @@ extern const std::uint8_t g_avoidBoxCellOrder[8][3][3];  // data at 0x20d2360
 // Horizontal offset along the box X axis for each cell group (cell / 3).
 extern const float g_avoidBoxRowOffsets[3];  // data at 0x20d23a8
 
+// Partial view of the engine's Havok world wrapper.
+// Declared again here: the merged bshavok/bhkRigidBody.h and bshavok/bhkWorld_bd3a00.h declare ahkpWorld without the hkpWorld::collisionInput base member from hkpWorld_b5a190.h.
 class bhkWorld
 {
 public:
-    void LockForRead();    // callee at 0x104fca0
-    void UnlockForRead();  // callee at 0x104fcc0
+    void LockForRead();     // callee at 0x104fca0
+    void UnlockForRead();   // callee at 0x104fcc0
+    void LockForWrite();    // callee at 0x104fce0
+    void UnlockForWrite();  // callee at 0x104fd00
 };
 
 class ahkpWorld : public hkpWorld
@@ -36,26 +42,54 @@ public:
 static_assert(offsetof(ahkpWorld, collisionInput) == 0xC8, "ahkpWorld::collisionInput offset");
 static_assert(offsetof(ahkpWorld, userData) == 0x430, "ahkpWorld::userData offset");
 
-// Holds the Havok world locked for reading across a scope.
-class WorldReadLock
+enum class WorldLockMode : std::uint32_t
+{
+    kRead = 0,
+    kWrite = 1
+};
+
+// Holds a world's lock for the length of a scope; a null world is not locked. Its out-of-line destructor is the matched function at 0x1b3060 (unmapped/support/Obj1b3060.cpp).
+class WorldLock
 {
 public:
-    explicit WorldReadLock(ahkpWorld* a_world) : world(a_world)
+    // Acquires the world's read or write lock when both world and owner are present.
+    WorldLock(ahkpWorld* a_world, WorldLockMode a_mode) : world(a_world), mode(a_mode)
     {
-        if (world && world->userData) {
-            world->userData->LockForRead();
+        if (world) {
+            bhkWorld* const owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->LockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->LockForWrite();
+                }
+            }
         }
     }
 
-    ~WorldReadLock()
+    // Releases the held lock on scope exit.
+    ~WorldLock()
     {
-        if (world && world->userData) {
-            world->userData->UnlockForRead();
+        if (world) {
+            bhkWorld* const owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->UnlockForWrite();
+                }
+            }
         }
     }
 
-    ahkpWorld* world;  // 00
+    ahkpWorld*    world;  // 00
+    WorldLockMode mode;   // 08
 };
+static_assert(sizeof(WorldLock) == 0x10, "WorldLock size");
 
 struct hkpRootCdBodyPair
 {
@@ -69,6 +103,7 @@ static_assert(sizeof(hkpRootCdBodyPair) == 0x20, "hkpRootCdBodyPair size");
 class hkpCdBodyPairCollector
 {
 public:
+    // Base collector holds no owned resources.
     virtual ~hkpCdBodyPairCollector() {}
     virtual void Slot01(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB) = 0;  // 01
     virtual void Slot02();                                                        // 02
@@ -80,6 +115,7 @@ static_assert(offsetof(hkpCdBodyPairCollector, earlyOut) == 0x8, "hkpCdBodyPairC
 class hkpFirstCdBodyPairCollector : public hkpCdBodyPairCollector
 {
 public:
+    // Starts with earlyOut cleared so the first hit will be recorded.
     hkpFirstCdBodyPairCollector() { earlyOut = false; }
     void Slot01(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB) override;  // 01
 
@@ -89,20 +125,26 @@ static_assert(sizeof(hkpFirstCdBodyPairCollector) == 0x30, "hkpFirstCdBodyPairCo
 
 struct AvoidBoxVector4
 {
+    // Leaves lanes uninitialized for subsequent vector assignment.
     AvoidBoxVector4() {}
+    // Copies all four float lanes.
     AvoidBoxVector4(const AvoidBoxVector4& a_rhs) : quad(a_rhs.quad) {}
+    // Wraps a four-float SSE register value.
     explicit AvoidBoxVector4(__m128 a_quad) : quad(a_quad) {}
+    // Assigns all four float lanes.
     AvoidBoxVector4& operator=(const AvoidBoxVector4& a_rhs)
     {
         quad = a_rhs.quad;
         return *this;
     }
 
+    // Subtracts four float lanes component-wise.
     AvoidBoxVector4 operator-(const AvoidBoxVector4& a_rhs) const
     {
         return AvoidBoxVector4(_mm_sub_ps(quad, a_rhs.quad));  // Havok vectors are four-float SSE values
     }
 
+    // Adds four float lanes component-wise.
     AvoidBoxVector4 operator+(const AvoidBoxVector4& a_rhs) const
     {
         return AvoidBoxVector4(_mm_add_ps(quad, a_rhs.quad));  // Havok vectors are four-float SSE values
@@ -122,10 +164,10 @@ static_assert(sizeof(AvoidBoxAabb) == 0x20, "AvoidBoxAabb size");
 class hkpWorldObject : public hkReferencedObject
 {
 public:
-    ahkpWorld*    world;       // 10
-    std::uint64_t unk18;       // 18
-    hkpCollidable collidable;  // 20
-    std::uint8_t  unk40[0x90]; // 40
+    ahkpWorld*    world;        // 10
+    std::uint64_t unk18;        // 18
+    hkpCollidable collidable;   // 20
+    std::uint8_t  unk40[0x90];  // 40
 };
 static_assert(offsetof(hkpWorldObject, world) == 0x10, "hkpWorldObject::world offset");
 static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::collidable offset");
@@ -147,11 +189,12 @@ public:
 static_assert(offsetof(hkpAabbPhantom, aabb) == 0xF0, "hkpAabbPhantom::aabb offset");
 static_assert(sizeof(hkpAabbPhantom) == 0x130, "hkpAabbPhantom size");
 
-// Wrapper holding the probe rigid body moved into each grid cell.
-class AvoidBoxPhantom
+// Partial view of the engine's rigid-body wrapper holding the probe body moved into each grid cell.
+// Declared again here: the merged bshavok/bhkRigidBody.h declares its own hkpCollidable and ahkpWorld that conflict with hkpWorld_b5a190.h.
+class bhkRigidBody
 {
 public:
-    virtual ~AvoidBoxPhantom();
+    virtual ~bhkRigidBody();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -206,12 +249,20 @@ public:
     virtual void Slot34();
     virtual void SetPosition(const AvoidBoxVector4& a_position);  // 35
 
-    const hkpCollidable* GetCollidable() const { return referencedObject ? &referencedObject->collidable : nullptr; }
+    // The Havok object this wrapper holds, or null.
+    hkpWorldObject* GetHavokBody() const { return referencedObject; }
+
+    // The object's collision data, or null without a referenced Havok object.
+    const hkpCollidable* GetCollidable() const
+    {
+        const hkpWorldObject* const havokBody = GetHavokBody();
+        return havokBody ? &havokBody->collidable : nullptr;
+    }
 
     std::uint64_t   unk08;             // 08
     hkpWorldObject* referencedObject;  // 10
 };
-static_assert(offsetof(AvoidBoxPhantom, referencedObject) == 0x10, "AvoidBoxPhantom::referencedObject offset");
+static_assert(offsetof(bhkRigidBody, referencedObject) == 0x10, "bhkRigidBody::referencedObject offset");
 
 using GetPenetrationsFunc = void (*)(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpCdBodyPairCollector& a_collector);
 
@@ -233,9 +284,9 @@ class hkAvoidBox : public hkpAabbPhantom
 public:
     bool TestGridCell(const hkpCdBody* a_body, std::uint32_t a_unused, std::uint32_t a_row, std::uint32_t a_col);  // compared: 0x108e8b0
 
-    std::uint8_t     unk130[0x10];      // 130
-    std::uint32_t    orientationIndex;  // 140
-    AvoidBoxPhantom* probePhantom;      // 148
+    std::uint8_t  unk130[0x10];      // 130
+    std::uint32_t orientationIndex;  // 140
+    bhkRigidBody* probeBody;         // 148
 };
 static_assert(offsetof(hkAvoidBox, orientationIndex) == 0x140, "hkAvoidBox::orientationIndex offset");
-static_assert(offsetof(hkAvoidBox, probePhantom) == 0x148, "hkAvoidBox::probePhantom offset");
+static_assert(offsetof(hkAvoidBox, probeBody) == 0x148, "hkAvoidBox::probeBody offset");

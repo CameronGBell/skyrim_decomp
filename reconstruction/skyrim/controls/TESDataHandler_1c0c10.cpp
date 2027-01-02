@@ -4,6 +4,7 @@
 // 0x1c0c10 TESDataHandler::CloseAllTES
 // CI hash: 0x1c0c10 ?CloseAllTES@TESDataHandler@@QEAAX_N@Z
 // Adapted bodies: none
+// CloseFileEntry, a_file: GUESS(low)
 #include "TESDataHandler_1c0c10.h"
 
 namespace
