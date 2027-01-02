@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies as credited below; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
+// Code origin: original reconstruction from the pinned image listing; see Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1622a50 SaleTag::SetUp
 // CI hash: 0x1622a50 ?SetUp@SaleTag@@QEAAXXZ
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none
+// Adapted bodies: UIShapeRef::operator=, through UI_Text.h, treated as adapted: shaped like GPtr::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110, MIT)
 // digits, line: GUESS(low)
 #include "SaleTag_1622a50.h"
 

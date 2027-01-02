@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_Manager: EXE_RTTI
-// Page, kPage_Home, kPage_Details, ShowPage, a_subjects, a_back, a_subject, Press, GoBack, TopDialog, history, unk18, unk60, unk68, page, unk78, dialogs, g_menuManager: GUESS(low)
+// Page, kPage_Home, kPage_Details, ShowPage, a_subjects, a_back, a_subject, Press, GoBack, TopDialog, history, unk18, unk60, unk68, page, unk78, dialogs, g_creationsManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -57,4 +57,4 @@ public:
 static_assert(offsetof(UI_Manager, page) == 0x70, "UI_Manager::page");
 static_assert(offsetof(UI_Manager, dialogs) == 0x90, "UI_Manager::dialogs");
 
-extern UI_Manager* g_menuManager;  // data at 0x369acb8
+extern UI_Manager* g_creationsManager;  // data at 0x369acb8

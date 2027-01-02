@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; OfflineLoadOrder has the members of the merged skyrim/interface/OfflineLoadOrder.h
 // SPDX-License-Identifier: CC0-1.0
 // OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4. Declared again: the merged OfflineLoadOrder.h ends before the panel at 0x90 and has a plain number at 0x74; the merged headers of LoadOrder, LoadOrder_1330c0.h and LoadOrder_15f7a00.h, have no slot 0x4 and leave the members read here untyped
-// OfflineLoadOrder::HitTest, list, focus, dialog, AskDelete, DeleteSelected, description: GUESS(low); as in the merged OfflineLoadOrder.h
+// OfflineLoadOrder::HitTest, list, focus, description: GUESS(low); as in the merged OfflineLoadOrder.h
+// dialog, AskDelete, DeleteSelected: GUESS(low)
 // LoadOrder::HitTest, LoadOrder::focus, LoadOrder::unk74, LoadOrder::unk78, lineCount, enabledCount, LoadOrder::dialog, Rebuild, usesOtherPanel, unk75, unk88, otherPanel, unk89, sidePanel, meter, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
 // Function1602a20, a_list, a_point, a_hit: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either
 // UI_page, bar, manager, UI_element, UIPoint, UIHit, LoadOrderBox, DescriptionBox, StorageMeter, UI_DialogYesNo: from the headers included below, labelled there

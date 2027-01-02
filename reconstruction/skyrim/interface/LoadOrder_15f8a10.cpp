@@ -19,6 +19,7 @@ void LoadOrder::Rebuild()
     CollectShownContents(contents.items);
     lineCount = static_cast<std::int32_t>(contents.items.size());
     {
+        // Filling the list also counts the lines that are switched on.
         std::uint32_t enabled = 0;
         list->Fill(contents.items, &enabled);
         enabledCount = enabled;

@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG bodies as credited below; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
+// Code origin: original reconstruction from the pinned image listing; see Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Texture15d3110: GUESS(low); declared without members in unmapped/support/FreeFunction_15d3110.h
 // references, AddRef, Release, UITextureRef, a_other, UIPicture, texture, width, height, bounds, DrawSliced, a_bounds, a_edgePart, a_edgeWidth, a_edgeTopPart, a_edgeHeight, a_leftPart, a_leftWidth, a_topPart, a_topHeight, a_rightPart, a_rightWidth, a_bottomPart, a_bottomHeight: GUESS(low)
+// Adapted bodies: UITextureRef::~UITextureRef, UITextureRef::UITextureRef, Texture15d3110::AddRef and Texture15d3110::Release, treated as adapted: shaped like NiPointer::~NiPointer, NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:75, src/RE/N/NiRefObject.cpp:28, MIT)
 #pragma once
 
 #include <cstddef>

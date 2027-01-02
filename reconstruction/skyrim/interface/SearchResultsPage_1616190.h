@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // SearchResultsPage: STANDIN EXE_RTTI; declared again because CreationsRequest.h and the UI_Manager.h that SearchResultsPage.h includes have incompatible arrays; the members are those of SearchResultsPage.h
 // bar, manager, list, unk70, unk71, request, scroll, unk9C, unkA0, mode, index, Function1615970, Show, a_request, a_mode, a_index, a_items, a_text: GUESS(low)
+// UI_Manager, UI_bottomBar: EXE_RTTI; only named here
+// InfiniteList: GUESS(low); only named here
 // Function15e4c80: GUESS(low); as in unmapped/support/SearchResultsPage_1614ee0.h
 #pragma once
 
@@ -13,6 +15,10 @@
 #include "CreationsRequest.h"
 #include "UIAnimation.h"
 #include "UI_element.h"
+
+class InfiniteList;
+class UI_Manager;
+class UI_bottomBar;
 
 void Function15e4c80(int a_mode, int a_index, std::vector<CreationInfo*>& a_items);  // callee at 0x15e4c80
 
@@ -25,9 +31,9 @@ public:
     void Show(CreationsRequest* a_request, int a_mode, int a_index);  // compared: 0x1616190
     void Function1615970(const char* a_text, const std::vector<CreationInfo*>& a_items);  // callee at 0x1615970
 
-    void*             bar;        // 58
-    void*             manager;    // 60
-    void*             list;       // 68
+    UI_bottomBar*     bar;        // 58
+    UI_Manager*       manager;    // 60
+    InfiniteList*     list;       // 68
     bool              unk70;      // 70
     bool              unk71;      // 71
     CreationsRequest* request;    // 78

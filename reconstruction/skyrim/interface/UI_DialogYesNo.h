@@ -29,7 +29,7 @@ public:
     // The kind this class gives its elements.
     static constexpr std::int32_t kQuestionKind = 7;
 
-    UI_DialogYesNo();           // callee at 0x15e85a0; its body is in UI_detailsPage_15c6260.h
+    UI_DialogYesNo();           // callee at 0x15e85a0; also compiled into the details page, whose UI_detailsPage_15c6260.h has the body
     virtual ~UI_DialogYesNo();  // 00
 
     // Sets up the box with a text and what each button does.

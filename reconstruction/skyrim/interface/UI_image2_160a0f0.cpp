@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies as credited below; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
+// Code origin: original reconstruction from the pinned image listing; see Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x160a0f0 UI_image2::DrawTinted
 // CI hash: 0x160a0f0 ?DrawTinted@UI_image2@@QEAAXPEAX@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none
+// Adapted bodies: UITextureRef::~UITextureRef, UITextureRef::UITextureRef, Texture15d3110::AddRef and Texture15d3110::Release, through UIPicture.h, treated as adapted: shaped like NiPointer::~NiPointer, NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:75, src/RE/N/NiRefObject.cpp:28, MIT)
 // tint, quad, white, texture: GUESS(low)
 #include "UI_image2_160a0f0.h"
 

@@ -24,7 +24,7 @@ void LoadOrder::AskDelete()
     const UIRect area(1320.0f, 630.0f, 2520.0f, 1530.0f);
     // The second button does nothing: the body at 0x1606cb0 is empty.
     dialog->Show(area, text.c_str(), std::bind(&LoadOrder::DeleteSelected, this), std::bind(&Obj1606cb0::Function1606cb0, manager->unk60));
-    g_menuManager->dialogs.push_back(dialog);
+    g_creationsManager->dialogs.push_back(dialog);
     SendHostEvent(kHostEvent_PlaySound, kAcceptSound);
 }
 
@@ -42,6 +42,6 @@ void OfflineLoadOrder::AskDelete()
     const UIRect area(1320.0f, 630.0f, 2520.0f, 1530.0f);
     // The second button does nothing: the body at 0x1606cb0 is empty.
     dialog->Show(area, text.c_str(), std::bind(&OfflineLoadOrder::DeleteSelected, this), std::bind(&Obj1606cb0::Function1606cb0, manager->unk60));
-    g_menuManager->dialogs.push_back(dialog);
+    g_creationsManager->dialogs.push_back(dialog);
     SendHostEvent(kHostEvent_PlaySound, kAcceptSound);
 }

@@ -61,7 +61,7 @@ void UI_detailsPage::Hover(UIHit* a_hit)
             selected = buttonCount;
         }
         description->SetFocus(false);
-    } else if (a_hit->kind == UI_Button3::kButtonKind || a_hit->kind == kDescriptionKind || a_hit->unk10 == kHitDescription) {
+    } else if (a_hit->kind == kDescriptionKind || a_hit->unk10 == kHitDescription) {
         if (focus != kFocus_Description) {
             pictures->SetFocus(false);
             focus = kFocus_Description;

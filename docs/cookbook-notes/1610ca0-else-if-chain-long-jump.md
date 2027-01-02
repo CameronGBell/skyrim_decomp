@@ -10,8 +10,8 @@
 - Attempts: 2
 
 ## What differed
-The instruction text was equal, but the draft was four bytes shorter. One early jump was a short one to the nearest copy of
-"return 1", and the original uses a long one to the last copy. A diff of instruction text without addresses does not show it.
+The instruction text was equal, but the draft was four bytes shorter. One early way out went to the nearest copy of
+"return 1", and the original goes to the last copy. A diff that leaves out the addresses does not show it.
 
 ## Spellings tried that did not help
 - A `return` at the end of the block for the first key.

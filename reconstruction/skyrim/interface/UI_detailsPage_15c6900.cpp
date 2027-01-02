@@ -27,7 +27,7 @@ void UI_detailsPage::AskBuy()
         const UIRect area(1320.0f, 630.0f, 2520.0f, 1530.0f);
         dialog->Show(area, text.c_str(), std::bind(&UI_detailsPage::Buy, this),
             std::bind(&UI_detailsPage::CancelQuestion, this));
-        g_menuManager->dialogs.push_back(dialog);
+        g_creationsManager->dialogs.push_back(dialog);
     } else {
         std::string       text(Localize(g_notEnoughCredits));
         const UIRect      area(1320.0f, 630.0f, 2520.0f, 1530.0f);
