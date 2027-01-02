@@ -10,7 +10,7 @@
 
 #include "NonActorMagicCaster_5d92b0.h"
 
-// Returns the handle of a reference, or the empty handle when it has none.
+// Returns the handle of a reference, or the empty handle when its reference count is zero.
 static inline RefHandle_5d92b0 GetTargetHandle(TargetRef_5d92b0* a_ref)
 {
     RefHandle_5d92b0 handle;

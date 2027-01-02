@@ -25,7 +25,7 @@ static_assert(offsetof(Params14335c0, result) == 0x50, "Params14335c0::result of
 static_assert(offsetof(Params14335c0, info) == 0x58, "Params14335c0::info offset");
 static_assert(offsetof(Params14335c0, service) == 0x480, "Params14335c0::service offset");
 
-// Keeps the outcome of every step.
+// Keeps the outcome of every step; its members are not known.
 struct StepRecords14335c0
 {
     void SetRecord(std::int32_t a_step, std::uint64_t a_result, const bnet::HttpResponseInfo_12eea70& a_record);  // callee at 0x14250e0
@@ -38,13 +38,16 @@ struct FlowOwner14335c0
 };
 static_assert(offsetof(FlowOwner14335c0, steps) == 0x98, "FlowOwner14335c0::steps offset");
 
-// Hands out the object it holds. The merged Holder1305a60.h has the same function on an untyped holder.
+// Hands out the object it holds. The merged Holder1305a60.h has the same function and members without the type.
 struct ListenerSource14335c0
 {
     std::shared_ptr<TextOwner13091c0> Function1305a60() const;  // callee at 0x1305a60
 
-    std::uint64_t unk000[5];  // 00
+    std::uint64_t                     unk000[3];  // 00
+    std::shared_ptr<TextOwner13091c0> listener;   // 18
 };
+static_assert(offsetof(ListenerSource14335c0, listener) == 0x18, "ListenerSource14335c0::listener offset");
+static_assert(sizeof(ListenerSource14335c0) == 0x28, "ListenerSource14335c0 size");
 
 // The object that the merged FreeFunction_14347f0.h calls Flow_14347f0. That view types the record and the text only in part.
 struct Flow14335c0

@@ -12,6 +12,7 @@
 #include "GASValue.h"
 
 // A function with the local frame it was made in. Each is counted unless its flag says that it is not owned.
+// The merged GASObjectFunctionReference in GASValue.h has the same members and steps, with a plain destructor.
 struct GASFunctionRef_d0c220
 {
     static constexpr std::uint8_t kWeakLocalFrame = 1;
