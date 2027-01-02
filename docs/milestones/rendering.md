@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 174 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 176 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 886 | 857 | 96.7% | 9 | 0 | 20 | 0 | 31057 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
 | **Total A-E** | 2488 | 2392 | 96.1% | 38 | 0 | 58 | 0 | 62807 |
-| Adjacent, not assigned | 1408 | 1353 | 96.1% | 29 | 0 | 26 | 0 | 42911 |
+| Adjacent, not assigned | 1408 | 1353 | 96.1% | 29 | 0 | 26 | 0 | 42483 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -301,8 +301,8 @@ Scope: listed for context, owned by the general rounds.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 840 | 826 | 11 | 0 | 3 | 0 | give-up record, layout-unknown (1) | gamebryo |
-| X2 Scaleform UI renderer | 49 | 43 | 3 | 0 | 3 | 0 | absent from the ready queue (3) | thirdparty |
-| X3 Game cameras and camera states | 194 | 181 | 4 | 0 | 9 | 0 | absent from the ready queue (5) | skyrim |
+| X2 Scaleform UI renderer | 49 | 43 | 2 | 0 | 4 | 0 | absent from the ready queue (4) | thirdparty |
+| X3 Game cameras and camera states | 194 | 181 | 5 | 0 | 8 | 0 | absent from the ready queue (4) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 325 | 303 | 11 | 0 | 11 | 0 | absent from the ready queue (9) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
@@ -318,7 +318,7 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysPlanarCollider | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | NiParticleMeshesData | X1 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | BGSShaderParticleGeometryData | X1 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
-| Scaleform::Render::Text::DocView | X2 | 15 | 12 | 3 | 0 | 0 | 0 | 0 |
+| Scaleform::Render::Text::DocView | X2 | 15 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Scaleform::Render::Text | X2 | 6 | 4 | 0 | 0 | 2 | 0 | 0 |
 | Scaleform::Render::Text::LineBuffer | X2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | PlayerCamera | X3 | 74 | 69 | 1 | 0 | 4 | 0 | 144 |
@@ -326,7 +326,7 @@ Scope: listed for context, owned by the general rounds.
 | HorseCameraState | X3 | 14 | 12 | 1 | 0 | 1 | 0 | 6 |
 | LocalMapCamera | X3 | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
 | VATSCameraState | X3 | 9 | 8 | 1 | 0 | 0 | 0 | 0 |
-| PlayerCameraTransitionState | X3 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
+| PlayerCameraTransitionState | X3 | 7 | 5 | 2 | 0 | 0 | 0 | 0 |
 | BSTerrainEffect | X4 | 25 | 20 | 3 | 0 | 2 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 25 | 24 | 1 | 0 | 0 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 19 | 18 | 0 | 0 | 1 | 0 | 36 |
