@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d4125068c7c1ffa8438fc6345ff036a4e7294596d318433b163716050aeed53.json",
+  "versions": [
+    {
+      "sha256": "8d4125068c7c1ffa8438fc6345ff036a4e7294596d318433b163716050aeed53",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?CollectInfob70080@@YAXPEBUhkpConstraintAtom@@HAEAUAtomListInfob70950@@@Z"
+      ]
+    }
+  ]
+}
