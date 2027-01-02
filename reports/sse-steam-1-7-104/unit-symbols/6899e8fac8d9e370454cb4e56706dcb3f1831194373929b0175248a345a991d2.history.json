@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6899e8fac8d9e370454cb4e56706dcb3f1831194373929b0175248a345a991d2.json",
+  "versions": [
+    {
+      "sha256": "6899e8fac8d9e370454cb4e56706dcb3f1831194373929b0175248a345a991d2",
+      "base": null,
+      "added": [
+        "?Slot06@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "?Slot05@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "?Slot04@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "?Slot03@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "?Slot02@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "?g_pathingCells@@3PEAVPathingCells@@EA",
+        "?GetNavigation@NavigationCell@@QEAAPEAVCellNavigation@@XZ",
+        "?Update06@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "?GetLoadedCellCount@PathingCells@@QEAAIXZ",
+        "?Update05@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "?Update02@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "?Update04@CellNavigation@@QEAAXAEBQEAV?$BSTArray@PEAVBSNavmeshInfo@@@@@Z",
+        "?Update03@CellNavigation@@QEAAXAEBQEAV?$BSScrapArray@PEAVBSNavmeshInfo@@@@@Z"
+      ]
+    }
+  ]
+}

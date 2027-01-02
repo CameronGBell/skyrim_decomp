@@ -5,8 +5,8 @@
 // NavigationCell, PathingCells, CellNavigation, PathingEvent, g_pathingCells: GUESS(low) STANDIN; the loaded world, its cells and what a cell keeps for pathing
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Update02, Update03, Update04, Update05, Update06, GetNavigation, GetLoadedCellCount: GUESS(low)
 // CellNavigation::meshes, ForEachNavigation: GUESS(low)
-// NavMesh: CRASHLOGGER_PDB(59818@2026.10.24)
-// interiorCell, loadedCells, unk00, unkC8, a_item: GUESS(low)
+// NavMesh, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// interiorCell, loadedCells, unk00, unkC8, a_item, a_infos: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSScrapArray.h"
@@ -14,17 +14,18 @@
 #include <cstddef>
 #include <cstdint>
 
-// What the pathing functions are told about; here it is only handed on. CellNavigation_4de010.h has its members.
+// What most of the pathing functions are told about; here it is only handed on. CellNavigation_4de010.h has its members.
 class PathingEvent;
 
+class BSNavmeshInfo;
 class NavMesh;
 
 class CellNavigation
 {
 public:
     void Update02(PathingEvent* const& a_item);  // compared: 0x4de010
-    void Update03(PathingEvent* const& a_item);  // callee at 0x4ddb10
-    void Update04(PathingEvent* const& a_item);  // callee at 0x4ddc50
+    void Update03(BSScrapArray<BSNavmeshInfo*>* const& a_infos);  // compared: 0x4ddb10
+    void Update04(BSTArray<BSNavmeshInfo*>* const& a_infos);  // compared: 0x4ddc50
     void Update05(PathingEvent* const& a_item);  // callee at 0x4ddd90
     void Update06(PathingEvent* const& a_item);  // callee at 0x4dded0
 
@@ -81,8 +82,8 @@ public:
     virtual ~Pathing();     // 00
     virtual void Slot01();  // 01
     virtual bool Slot02(PathingEvent* a_item);  // 02
-    virtual bool Slot03(PathingEvent* a_item);  // 03
-    virtual bool Slot04(PathingEvent* a_item);  // 04
+    virtual bool Slot03(PathingEvent* a_item);  // 03; here the item is a BSScrapArray<BSNavmeshInfo*>, like the list of GetAllLoadedNavmeshes2 in Pathing_4d7ec0.h, whose pointers are to const
+    virtual bool Slot04(PathingEvent* a_item);  // 04; here the item is a BSTArray<BSNavmeshInfo*>
     virtual bool Slot05(PathingEvent* a_item);  // 05
     virtual bool Slot06(PathingEvent* a_item);  // 06
 };

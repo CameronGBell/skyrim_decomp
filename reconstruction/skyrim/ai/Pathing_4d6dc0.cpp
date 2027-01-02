@@ -22,17 +22,21 @@ bool Pathing::Slot02(PathingEvent* a_item)
     return true;
 }
 
-// Passes the item to the navigation of every loaded cell.
+// Passes the list to the navigation of every loaded cell.
+// This view gives all slots one parameter type. For this slot the object is a list, hence the cast; the function called takes the
+// pointer by reference.
 bool Pathing::Slot03(PathingEvent* a_item)
 {
-    ForEachNavigation([a_item](CellNavigation* a_navigation) { a_navigation->Update03(a_item); });
+    ForEachNavigation([a_item](CellNavigation* a_navigation) { a_navigation->Update03(reinterpret_cast<BSScrapArray<BSNavmeshInfo*>* const&>(a_item)); });
     return true;
 }
 
-// Passes the item to the navigation of every loaded cell.
+// Passes the list to the navigation of every loaded cell.
+// This view gives all slots one parameter type. For this slot the object is a list, hence the cast; the function called takes the
+// pointer by reference.
 bool Pathing::Slot04(PathingEvent* a_item)
 {
-    ForEachNavigation([a_item](CellNavigation* a_navigation) { a_navigation->Update04(a_item); });
+    ForEachNavigation([a_item](CellNavigation* a_navigation) { a_navigation->Update04(reinterpret_cast<BSTArray<BSNavmeshInfo*>* const&>(a_item)); });
     return true;
 }
 

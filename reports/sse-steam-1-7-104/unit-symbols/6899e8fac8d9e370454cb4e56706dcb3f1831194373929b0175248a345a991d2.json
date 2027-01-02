@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Slot06@Pathing@@UEAA_NPEAVPathingEvent@@@Z": {
+      "rva": 5074368,
+      "size": 169
+    },
+    "?Slot05@Pathing@@UEAA_NPEAVPathingEvent@@@Z": {
+      "rva": 5074544,
+      "size": 169
+    },
+    "?Slot04@Pathing@@UEAA_NPEAVPathingEvent@@@Z": {
+      "rva": 5074720,
+      "size": 169
+    },
+    "?Slot03@Pathing@@UEAA_NPEAVPathingEvent@@@Z": {
+      "rva": 5074896,
+      "size": 169
+    },
+    "?Slot02@Pathing@@UEAA_NPEAVPathingEvent@@@Z": {
+      "rva": 5075072,
+      "size": 169
+    },
+    "?g_pathingCells@@3PEAVPathingCells@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetNavigation@NavigationCell@@QEAAPEAVCellNavigation@@XZ": {
+      "rva": 2870624,
+      "size": null
+    },
+    "?Update06@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z": {
+      "rva": 5103312,
+      "size": null
+    },
+    "?GetLoadedCellCount@PathingCells@@QEAAIXZ": {
+      "rva": 1736592,
+      "size": null
+    },
+    "?Update05@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z": {
+      "rva": 5102992,
+      "size": null
+    },
+    "?Update02@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z": {
+      "rva": 5103632,
+      "size": null
+    },
+    "?Update04@CellNavigation@@QEAAXAEBQEAV?$BSTArray@PEAVBSNavmeshInfo@@@@@Z": {
+      "rva": 5102672,
+      "size": null
+    },
+    "?Update03@CellNavigation@@QEAAXAEBQEAV?$BSScrapArray@PEAVBSNavmeshInfo@@@@@Z": {
+      "rva": 5102352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Slot06@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "rva": "0x4d6dc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot05@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "rva": "0x4d6e70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot04@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "rva": "0x4d6f20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "rva": "0x4d6fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot02@Pathing@@UEAA_NPEAVPathingEvent@@@Z",
+        "rva": "0x4d7080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathingCells@@3PEAVPathingCells@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavigation@NavigationCell@@QEAAPEAVCellNavigation@@XZ",
+        "rva": "0x2bcd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update06@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "rva": "0x4dded0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLoadedCellCount@PathingCells@@QEAAIXZ",
+        "rva": "0x1a7f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update05@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "rva": "0x4ddd90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update02@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "rva": "0x4de010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update04@CellNavigation@@QEAAXAEBQEAV?$BSTArray@PEAVBSNavmeshInfo@@@@@Z",
+        "rva": "0x4ddc50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update03@CellNavigation@@QEAAXAEBQEAV?$BSScrapArray@PEAVBSNavmeshInfo@@@@@Z",
+        "rva": "0x4ddb10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

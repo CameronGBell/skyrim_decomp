@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9c6cb811b30506edf8eac18cc141e619d030a840ff9078f2d3da64e6ed62cfc.json",
+  "versions": [
+    {
+      "sha256": "f9c6cb811b30506edf8eac18cc141e619d030a840ff9078f2d3da64e6ed62cfc",
+      "base": null,
+      "added": [
+        "??0ConditionCheckParams@@QEAA@PEAVTESObjectREFR@@0PEAVTESForm@@@Z",
+        "?GetCustomPackageData@TESPackage@@QEBAPEAVTESCustomPackageData@@XZ"
+      ]
+    }
+  ]
+}

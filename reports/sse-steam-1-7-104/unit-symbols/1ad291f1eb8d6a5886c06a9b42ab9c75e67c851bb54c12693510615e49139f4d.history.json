@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ad291f1eb8d6a5886c06a9b42ab9c75e67c851bb54c12693510615e49139f4d.json",
+  "versions": [
+    {
+      "sha256": "1ad291f1eb8d6a5886c06a9b42ab9c75e67c851bb54c12693510615e49139f4d",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "??0UploadJob_1343350@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "??0RequestJob13dcf70@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "??_7UploadJob_1343350@@6BPrimaryBase130a390@@@",
+        "??_7UploadJob_1343350@@6BSecondaryBase130a390@@@",
+        "??_7UploadJob_1343350@@6BNode130a390@@@",
+        "??_7UploadJob_1343350@@6BResponseSink137af60@@@"
+      ]
+    }
+  ]
+}

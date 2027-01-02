@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??0UploadJob_1343350@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z": {
+      "rva": 20198224,
+      "size": 178
+    },
+    "??0RequestJob13dcf70@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z": {
+      "rva": 20825488,
+      "size": null
+    },
+    "??_7UploadJob_1343350@@6BPrimaryBase130a390@@@": {
+      "rva": 28250616,
+      "size": null
+    },
+    "??_7UploadJob_1343350@@6BSecondaryBase130a390@@@": {
+      "rva": 28250736,
+      "size": null
+    },
+    "??_7UploadJob_1343350@@6BNode130a390@@@": {
+      "rva": 28250752,
+      "size": null
+    },
+    "??_7UploadJob_1343350@@6BResponseSink137af60@@@": {
+      "rva": 28250792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0UploadJob_1343350@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "rva": "0x1343350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0RequestJob13dcf70@@QEAA@$$QEAV?$UniquePtr@VRequest137af60@@@bnet@@PEBX_KAEBVCallbackQueues@@@Z",
+        "rva": "0x13dc590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UploadJob_1343350@@6BPrimaryBase130a390@@@",
+        "rva": "0x1af11f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UploadJob_1343350@@6BSecondaryBase130a390@@@",
+        "rva": "0x1af1270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UploadJob_1343350@@6BNode130a390@@@",
+        "rva": "0x1af1280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UploadJob_1343350@@6BResponseSink137af60@@@",
+        "rva": "0x1af12a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

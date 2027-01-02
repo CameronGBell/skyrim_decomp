@@ -7,6 +7,7 @@
 // NavMeshTable, NavMeshTable::KeyType, NavMeshTable::ValueType, NavMeshTable::EntryType, NavMeshTable::HashPolicy, NavMeshTable::StorageType: GUESS(low)
 // BSIntrusiveRefCounted: from reconstruction/bscore/BSScrapArray.h, labelled there
 // g_lock31ecc68: from reconstruction/bscore/BSReadWriteLock_ef20.h, labelled there
+// GetNavmeshInfo, a_infos: GUESS(low)
 // CellNavigation, PathingEvent: declared in reconstruction/skyrim/ai/Pathing_4d6dc0.h
 // PathingEvent::unk00, PathingEvent::meshes, CellNavigation::meshes, a_item, a_mesh, mesh, guard, previous: GUESS(low)
 #pragma once
@@ -25,6 +26,10 @@ class BSNavmesh : public BSIntrusiveRefCounted
 public:
     virtual ~BSNavmesh();           // 00
     virtual std::uint32_t GetID();  // 01
+
+    // guess: the entry of this mesh in the list of all meshes. The merged BSNavmesh.h compares it as Function11deea0 with an untyped result;
+    // NavMesh_4b91d0.h has this name and type.
+    BSNavmeshInfo* GetNavmeshInfo() const;  // callee at 0x11deea0
 };
 
 // The part of a navigation mesh that every form has, and what follows it.

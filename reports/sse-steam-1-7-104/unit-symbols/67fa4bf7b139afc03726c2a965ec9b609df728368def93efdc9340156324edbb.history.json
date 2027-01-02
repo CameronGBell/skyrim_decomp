@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67fa4bf7b139afc03726c2a965ec9b609df728368def93efdc9340156324edbb.json",
+  "versions": [
+    {
+      "sha256": "67fa4bf7b139afc03726c2a965ec9b609df728368def93efdc9340156324edbb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function14c9aa0@@YA?AVVariable@BSScript@@AEBV?$BSTSmartPointer@VObject@BSScript@@@@PEAX@Z",
+        "?SetObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@@@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

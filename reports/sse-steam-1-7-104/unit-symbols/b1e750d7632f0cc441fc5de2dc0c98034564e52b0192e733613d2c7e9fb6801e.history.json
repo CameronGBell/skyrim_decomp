@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b1e750d7632f0cc441fc5de2dc0c98034564e52b0192e733613d2c7e9fb6801e.json",
+  "versions": [
+    {
+      "sha256": "b1e750d7632f0cc441fc5de2dc0c98034564e52b0192e733613d2c7e9fb6801e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__real@3eaaaa9f",
+        "__std_terminate",
+        "?Function502ce0@@YA_NAEBV?$BSTSmartPointer@VPathingRequestHide@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "?Function11b70b0@BSPathingLocation@@QEAA_NXZ",
+        "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@@@AEAG@Z",
+        "??0ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_instance31ec8d8@@3PEAVPathing@@EA",
+        "??0NavMeshSearchHide@@QEAA@AEBVPathingRequestHide@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Function4eded0@NavMeshSearchHide@@QEAA_NAEBUBSFastNavmeshTriLocation@@AEAV?$PathStepArray@UBSFastNavmeshTriLocation@@@@AEAV?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "?Function11deea0@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+        "?Function4fae40@@YAIPEAVBSPathingSolution@@AEBUNiPoint3@@PEAVBSNavmeshInfo@@@Z",
+        "?SetLoadedVirtualNodeIndices_11d7bc0@@YAXPEAVBSPathingSolution@@II@Z",
+        "?ReadSettings@PathingRequest@@QEBAXAEAUPathRequestSettings@@@Z",
+        "??0PathSmootherRayCastUseTrianglePath@@QEAA@AEBV?$PathStepArray@UBSFastNavmeshTriLocation@@@@AEBUPathRequestSettings@@@Z",
+        "?Function11bee50@Pathing@@QEAA_NAEBVBSPathingRequest@@AEAVBSPathingSolution@@AEAUIPathSmootherRayCast@@AEBUNiPoint3@@3AEBV?$PathStepArray@UBSFastNavmeshTriLocation@@@@AEBV?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+        "??1PathSmootherRayCastUseTrianglePath@@UEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1NavMeshSearchHide@@UEAA@XZ",
+        "??1ExpiredNavmeshesAutoReadLock@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "??1?$BSScrapArray@PEBVBSNavmeshInfo@@@@QEAA@XZ",
+        "??1?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@QEAA@XZ",
+        "??1?$PathStepArray@UBSFastNavmeshTriLocation@@@@QEAA@XZ",
+        "??1?$PathStepArray@UBSFastNavmeshEdgeHandle@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "?Slot01@?$AutoRegisterPathBuilderFactory@VPathingRequestHide@@VPathBuilderHidePath@PathBuilderHide@@@@UEAA_NAEBV?$PathingPointer@VBSPathingRequest@@@@V?$PathingPointer@VBSPathingSolution@@@@@Z",
+        "?StaticType@PathingRequestHide@@SAIXZ",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$PathingPointer@VBSPathingSolution@@@@QEAA@XZ",
+        "??1?$PathingPointer@VPathingRequestHide@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

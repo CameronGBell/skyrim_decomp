@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc4dd854542a32585b3008359c85375781f1191876312ba2787f6b0528b77a5a.json",
+  "versions": [
+    {
+      "sha256": "dc4dd854542a32585b3008359c85375781f1191876312ba2787f6b0528b77a5a",
+      "base": null,
+      "added": [
+        "?WriteHandle@BaseHandleReaderWriter@SkyrimScript@@UEBA_NAEAVBSStorage@@_K@Z",
+        "??$WriteValue@G@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@G@Z"
+      ]
+    }
+  ]
+}

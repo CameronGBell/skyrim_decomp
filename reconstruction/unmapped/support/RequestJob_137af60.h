@@ -2,6 +2,7 @@
 // Code origin: written from the pinned image listing; the declaration of Function1326980 is the one in unmapped/support/CallableBase_13aab60.h of the open pull request 4184 (commit 8d3b9660eb, same contributor, CC0-1.0); the base classes are from Object130a390.h in unmapped/support.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
+// RequestJob13dcf70::RequestJob13dcf70, data, unk188, unk190, unk198, timer, unk200, a_request, a_data, a_unk188, a_queues, CallbackQueues: GUESS(low); CallbackQueues as in the merged FreeFunction_1321020.h; Timer140bae0 from FreeFunction_140bae0.h, labelled there
 // RequestJob, RequestJob137af60, RequestJob13dcf70, ResponseSink137af60, Request137af60: GUESS(low) STANDIN; the original classes are unknown
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Function13d67d0, unk008, unk3B0, owner, flag160, flag161, request, unk178, a_unk, a_response, response, failure, entry, child: GUESS(low)
 // ChildArray137af60, heap, count, storage, Local, begin, end: GUESS(low) STANDIN; the children of a composite as one container
@@ -18,9 +19,13 @@
 
 #include "../wrappers/NullCheckedLogForwarders.h"
 #include "FreeFunction_1258680.h"
+#include "FreeFunction_140bae0.h"
 #include "Obj12f8170.h"
 #include "Obj12f81e0.h"
 #include "Object130a390.h"
+
+// The queues that take the callbacks of a job; only passed on here.
+class CallbackQueues;
 
 // The children of a composite, in place or on the heap. The merged CompositeBase130a390 declares the same three members one by
 // one, as children, childCount and inlineChildren, and has no functions for them.
@@ -176,8 +181,19 @@ public:
 class RequestJob13dcf70 : public RequestJob
 {
 public:
+    // Takes over the request.
+    RequestJob13dcf70(bnet::UniquePtr<Request137af60>&& a_request, const void* a_data, std::uint64_t a_unk188, const CallbackQueues& a_queues);  // callee at 0x13dc590
+
     void Slot03() override;  // 03, compared: 0x13dcf70
+
+    const void*   data;            // 180
+    std::uint64_t unk188;          // 188
+    std::uint64_t unk190;          // 190
+    std::uint64_t unk198;          // 198
+    Timer140bae0  timer;           // 1A0
+    bool          unk200;          // 200
 };
+static_assert(sizeof(RequestJob13dcf70) == 0x208, "RequestJob13dcf70 size");
 
 // The text that belongs to the request's unk3B0.
 inline const wchar_t* MethodName137af60(const Request137af60& a_request)

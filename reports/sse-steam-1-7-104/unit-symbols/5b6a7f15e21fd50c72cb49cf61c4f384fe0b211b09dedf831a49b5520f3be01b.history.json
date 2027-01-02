@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b6a7f15e21fd50c72cb49cf61c4f384fe0b211b09dedf831a49b5520f3be01b.json",
+  "versions": [
+    {
+      "sha256": "5b6a7f15e21fd50c72cb49cf61c4f384fe0b211b09dedf831a49b5520f3be01b",
+      "base": null,
+      "added": [
+        "?InsertAt@HighlightArray_e77430@@QEAAX_KAEBUHighlightRun_e77430@@@Z",
+        "?Resize@HighlightArray_e77430@@QEAAX_K@Z",
+        "memmove"
+      ]
+    }
+  ]
+}

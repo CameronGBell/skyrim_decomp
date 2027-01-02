@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0df9e7ab8c262695e4ae5d9e9217e9802a9e582b9d336ee62b24601d82d17b3.json",
+  "versions": [
+    {
+      "sha256": "a0df9e7ab8c262695e4ae5d9e9217e9802a9e582b9d336ee62b24601d82d17b3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update02@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "?g_lock31ecc68@@3VBSReadWriteLock@@A",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UNavMeshTable@@@@QEAA_NAEBIAEBV?$BSTSmartPointer@VBSNavmesh@@@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "?Update03@CellNavigation@@QEAAXAEBQEAV?$BSScrapArray@PEAVBSNavmeshInfo@@@@@Z",
+        "?Update04@CellNavigation@@QEAAXAEBQEAV?$BSTArray@PEAVBSNavmeshInfo@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

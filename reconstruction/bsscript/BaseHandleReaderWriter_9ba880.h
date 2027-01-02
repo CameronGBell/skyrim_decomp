@@ -14,7 +14,7 @@ namespace SkyrimScript
     {
     public:
         std::uint16_t GetHandleVersion() const override;
-        bool WriteHandle(BSStorage& a_storage, VMHandle a_handle) const override;
+        bool WriteHandle(BSStorage& a_storage, VMHandle a_handle) const override;  // compared: 0x9ba880
         bool ReadHandle(const BSStorage& a_storage, VMHandle& a_handle) const override;
 
     protected:
