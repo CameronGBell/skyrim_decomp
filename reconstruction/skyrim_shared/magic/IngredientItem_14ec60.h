@@ -1,9 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layouts; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, TESTexture, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESValueForm, IngredientItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// IngredientItem::unk130, TESForm::unk1C, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk64, MagicItem::unk6C, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); unknown fields preserving class layout sizes
-// MagicItem::effectsData, MagicItem::effectsCapacity, MagicItem::effectsSize: GUESS(low); flat fields modelling the BSTArray effect list from the CrashLogger PDB layout
+// IngredientItem::unk130, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk64, MagicItem::unk6C, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); unknown fields preserving class layout sizes
+// MagicItem::effectsData, MagicItem::effectsCapacity, MagicItem::effectsSize: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); flat fields modelling the BSTArray effect list from the CrashLogger PDB layout
 // TESForm::ClearData, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, Effect, EffectSetting, QueuedFile, MagicItem::hostileCount, MagicItem::avEffectSetting, MagicItem::preloadCount, MagicItem::preloadedItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::sub_1401019B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -28,7 +28,6 @@ public:
     std::uint32_t formID;           // 14
     std::uint16_t inGameFormFlags;  // 18
     std::uint8_t  formType;         // 1A
-    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
