@@ -10,6 +10,7 @@
 // g_player3230778, g_prefSetting20d8fa8, g_setting20bc8d8, g_setting20bc8f0: GUESS(low); as in bsmain/Main_65ca50.h
 // QueueHUDSetCrosshairEnabled, QueueHUDSetDisplayInfo: GUESS(low); the names of the merged units 0x935c20 and 0x936150, whose headers declare a second GFxValue and cannot be included here
 // kMasterVolume, kDefaultObject148, GetNumber, Interpolate, a_value, a_fraction, a_min, a_max, a_level, a_volume, a_category, a_enabled, a_params, option, item, range, volume, form, handle: GUESS(low)
+// The option numbers, the other settings, FxDelegateArgs, GFxValue, Helper_623d90, Item9924d0 and Function154440: from unmapped/support/FreeFunction_9a8f30.h and the headers it includes, labelled there
 #pragma once
 
 #include <cstddef>

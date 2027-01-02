@@ -8,8 +8,9 @@
 #include "Journal_SystemTab_9ab260.h"
 
 // Takes over an option that the player changed in the settings movie: argument 0 is the number of the option, argument 1
-// its new value, where a switch that is on comes as the number 1. Writes the setting behind the option and tells the
-// parts of the game that keep a copy. Any other number is taken as the form ID of a sound category.
+// its new value, where a switch that is on comes as the number 1. Most options are written to a setting, and some of them
+// also to the part of the game that keeps a copy; the subtitles and gameplay options 4 and 5 go only to the part that uses
+// them. Any other number is taken as the form ID of a sound category, whose volume is set.
 void Journal_SystemTab::OptionChange(const FxDelegateArgs& a_params)
 {
     const std::uint32_t option = static_cast<std::uint32_t>(GetNumber(a_params[0]));
