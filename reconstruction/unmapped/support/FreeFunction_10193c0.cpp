@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the function and parameter names through the merged FreeFunction_efd8e0.h, whose exposure is mixed).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x10193c0 CopyFloats_10193c0

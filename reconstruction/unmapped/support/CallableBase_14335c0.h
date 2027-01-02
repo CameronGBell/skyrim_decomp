@@ -15,6 +15,8 @@
 #include "HttpResponseInfo_12eea70.h"
 #include "TextOwner13091c0.h"
 
+// noinline: own body at 0x130c6e0; the image calls it out of line
+// noexcept: as the included header declares the constructor
 extern template bnet::impl::FixedString<0x28, 1, 1, bnet::impl::StdAllocator<char>>::FixedString(bnet::impl::FixedString<0x28, 1, 1, bnet::impl::StdAllocator<char>>&&) noexcept;  // callee at 0x130c6e0
 
 using Params14335c0 = bnet::CallbackParams<TextOwner13091c0::Text, bnet::HttpResponseInfo_12eea70>;
@@ -36,7 +38,7 @@ struct FlowOwner14335c0
 };
 static_assert(offsetof(FlowOwner14335c0, steps) == 0x98, "FlowOwner14335c0::steps offset");
 
-// Hands out the object it holds.
+// Hands out the object it holds. The merged Holder1305a60.h has the same function on an untyped holder.
 struct ListenerSource14335c0
 {
     std::shared_ptr<TextOwner13091c0> Function1305a60() const;  // callee at 0x1305a60
@@ -47,7 +49,7 @@ struct ListenerSource14335c0
 // The object that the merged FreeFunction_14347f0.h calls Flow_14347f0. That view types the record and the text only in part.
 struct Flow14335c0
 {
-    bool Function1433430();  // callee at 0x1433430
+    bool Function1433430();  // callee at 0x1433430; the merged FreeFunction_1433430.h has it as a free function of its own view
 
     // Records the reply under its step, hands its text over when the result is zero, and moves the progress on.
     void FinishStep(Params14335c0& a_params)
