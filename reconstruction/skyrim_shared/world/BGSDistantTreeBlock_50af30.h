@@ -6,7 +6,9 @@
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in bscore/AutoMemContext.h
 // BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in bscore/BSTArray_3aa130.h
 // NiRefObject: declared in gamebryo/nimain/NiPointer.h
-// TreeTypePointer50af30, TreeTypeList50af30, g_treeTypes31f4e10, Assign, object, Add, Last, kNoRoom, kTreeTypeContext: GUESS(low) STANDIN
+// BGSDistantTreeBlock::ReadTypes, TreeTypePointer50af30::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiBinaryStream_ee48e0: declared in bssystem/NiStreamStrings_ee48e0.h
+// TreeTypePointer50af30, TreeTypeList50af30, g_treeTypes31f4e10, Assign, object, Add, Last, Clear, DestroyItems, previous, a_stream, a_items, a_count, kNoRoom, kTreeTypeContext: GUESS(low) STANDIN
 // unkNN, a_type, a_other, a_object, a_item: GUESS(low) STANDIN; NN is the offset
 #pragma once
 #include <cstddef>
@@ -17,13 +19,25 @@
 #include "../../bscore/BSTArray_3aa130.h"
 #include "../../gamebryo/nimain/NiPointer.h"
 
+class NiBinaryStream_ee48e0;
+
 // Holds one reference to its object.
 class TreeTypePointer50af30
 {
 public:
+    TreeTypePointer50af30() : object(nullptr) {}
     // NOTE: original quirk: the pointer is stored before its reference is counted and once more after that.
     TreeTypePointer50af30(const TreeTypePointer50af30& a_other) : object(a_other.object) { Assign(a_other.object); }
 
+    ~TreeTypePointer50af30()
+    {
+        if (object)
+        {
+            object->DecRefCount();
+        }
+    }
+
+    // Takes a reference to another object. A reference that was held before is not given up.
     void Assign(NiRefObject* a_object)
     {
         if (a_object)
@@ -31,6 +45,25 @@ public:
             a_object->IncRefCount();
         }
         object = a_object;
+    }
+
+    // Takes a reference to another object and gives up the one that was held before.
+    TreeTypePointer50af30& operator=(NiRefObject* a_object)
+    {
+        if (object != a_object)
+        {
+            NiRefObject* const previous = object;
+            if (a_object)
+            {
+                a_object->IncRefCount();
+            }
+            object = a_object;
+            if (previous)
+            {
+                previous->DecRefCount();
+            }
+        }
+        return *this;
     }
 
     NiRefObject* object;  // 00
@@ -56,6 +89,9 @@ public:
 
     static void AddType(const TreeType& a_type);
 
+    // Replaces all known kinds of distant trees by those of a file.
+    static void ReadTypes(NiBinaryStream_ee48e0& a_stream);  // compared: 0x50b8b0
+
 private:
     static void AllocateStaticDataForTreeType(TreeType& a_type);  // callee at 0x50c410
 };
@@ -76,7 +112,27 @@ public:
         return index;
     }
 
+    // Destroys the items and gives their memory back.
+    void Clear()
+    {
+        if (QBuffer())
+        {
+            DestroyItems(static_cast<BGSDistantTreeBlock::TreeType*>(QBuffer()), iSize);
+            Deallocate();
+            iSize = 0;
+        }
+    }
+
     BGSDistantTreeBlock::TreeType& Last() { return static_cast<BGSDistantTreeBlock::TreeType*>(QBuffer())[iSize - 1]; }
+
+private:
+    static void DestroyItems(BGSDistantTreeBlock::TreeType* a_items, std::uint32_t a_count)
+    {
+        for (std::uint32_t i = 0; i < a_count; ++i)
+        {
+            a_items[i].~TreeType();
+        }
+    }
 };
 
 extern TreeTypeList50af30 g_treeTypes31f4e10;  // data at 0x31f4e10, all known kinds of distant trees

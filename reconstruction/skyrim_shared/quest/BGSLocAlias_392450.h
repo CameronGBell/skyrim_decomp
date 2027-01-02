@@ -4,6 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_a_f4.cpp:158
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLocAlias::~BGSLocAlias: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSBaseAlias::Load, BGSBaseAlias::InitItem, BGSBaseAlias::QType, BGSLocAlias::Load, BGSLocAlias::InitItem, BGSLocAlias::QType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
+// a_file, a_form: GUESS(low)
 // BGSLocAlias, BGSBaseAlias: EXE_RTTI
 // TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias: GUESS(low); pForcedLoc, uiForcedFromAlias, pForcedFromAliasFilter, uiForcedFromEvent, uiForcedEventData, pExternalQuest and uiExternalAlias in momusdigital/f4_decomp; fitted to the offsets of this build
@@ -20,12 +23,16 @@
 #include <cstring>
 #include "../../bscore/BSFixedString.h"
 
+class TESForm;
 class TESQuest;
 
 class BGSBaseAlias
 {
 public:
-    virtual ~BGSBaseAlias() {}  // 00
+    virtual ~BGSBaseAlias() {}                               // 00
+    virtual bool                 Load(TESFile* a_file);      // 01
+    virtual void                 InitItem(TESForm* a_form);  // 02
+    virtual const BSFixedString& QType() const;              // 03
 
     BSFixedString aliasName;    // 08
     TESQuest*     owningQuest;  // 10
@@ -39,6 +46,10 @@ class BGSLocAlias : public BGSBaseAlias
 {
 public:
     ~BGSLocAlias() override;  // 00, compared: 0x392450
+
+    bool                 Load(TESFile* a_file) override;      // 01, compared: 0x392580
+    void                 InitItem(TESForm* a_form) override;  // 02
+    const BSFixedString& QType() const override;              // 03
 
     void*         forcedLocation;     // 28
     std::uint32_t forcedFromAlias;    // 30
