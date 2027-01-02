@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe20220",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a paged cursor, the shared path reader, a floating point scale and separate quadratic extrema for both coordinates."
+      ],
+      "still_differs": "The path count and page start are reloaded across calls. Keeping the bounds local increased the frame.",
+      "suspected_cause": "The reader constructor and edge access may share less of the cursor than our external declarations suggest.",
+      "best_similarity": 10.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe95f50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the paged arrays, a vertex stack, a signed turn helper and separate appends on the two chain paths."
+      ],
+      "still_differs": "The split append is closer in length. The point lookup and stack size still use different temporaries, changing the order of the loop.",
+      "suspected_cause": "The side mask may be stripped in the array accessor. Moving the turn calculation into its own helper made no difference.",
+      "best_similarity": 49.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

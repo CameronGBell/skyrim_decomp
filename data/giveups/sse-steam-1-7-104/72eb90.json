@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x72eb90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a scoped actor reference, saved group and rank values and a typed helper for the target handle."
+      ],
+      "still_differs": "The best draft has the right size but prepares the package parameter and the actor state arguments in a different order.",
+      "suspected_cause": "The original may wrap the handle and the flag test in different accessors, changing when each argument becomes live.",
+      "best_similarity": 98.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

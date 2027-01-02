@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x89b040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a retained search object, explicit min and max assignments, separate odd indices and a named direction difference."
+      ],
+      "still_differs": "The best draft still initializes the sample in a different order and computes the two angular differences with fewer moves.",
+      "suspected_cause": "A location constructor and a separate angle wrapping helper could change the order of the loads and the lifetime of the previous angle.",
+      "best_similarity": 84.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

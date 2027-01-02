@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8dfd20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared paired path locations, counted link references and typed array appends for endpoints and intermediate cells."
+      ],
+      "still_differs": "The best draft has fewer operations around endpoint setup and node insertion, with different cleanup and argument storage.",
+      "suspected_cause": "The node constructors may receive a counted link and location by value at a different point in array growth.",
+      "best_similarity": 53.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

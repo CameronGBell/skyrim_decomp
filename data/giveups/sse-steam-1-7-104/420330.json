@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x420330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared target state checks, weapon range and spread formulas, actor value adjustments and bounded probability."
+      ],
+      "still_differs": "The saved floating point registers, temporary stack offsets and some range and spread calculations remain different.",
+      "suspected_cause": "The original may compute scale, spread and the skill bonus in separate helpers with shorter temporary lifetimes.",
+      "best_similarity": 34.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

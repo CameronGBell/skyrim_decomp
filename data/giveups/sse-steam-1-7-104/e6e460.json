@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6e460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared mesh table, the cached set and node copy, separate owned buffers and a removal based on CommonLibSSE-NG RemoveAlt."
+      ],
+      "still_differs": "The length agrees. At best only the order of the address terms when clearing the table and the order of the glyph key fields in the hash differ.",
+      "suspected_cause": "The mesh buffer destructors fixed teardown order. Key assembly still appears to change which small fields are combined first.",
+      "best_similarity": 97.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

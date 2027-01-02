@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4e6cb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared direct endpoint distances with an indexed path walk and a retained reference to each incoming point."
+      ],
+      "still_differs": "The best draft has the same instruction shapes and length but assigns different registers to the path loop.",
+      "suspected_cause": "The entry and previous exit point may come from iterator accessors with different pointer lifetimes.",
+      "best_similarity": 79.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

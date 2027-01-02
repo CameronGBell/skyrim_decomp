@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe05a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Read the fill through a tag stream, shared gradient and resource classes, a temporary handle and explicit ownership of gradient data."
+      ],
+      "still_differs": "Using the typed resource id made the lookup closer. Stream selection, the saved registers and gradient failure handling still differ.",
+      "suspected_cause": "The temporary for gradient registration should retain the gradient directly. A default resource data base cleared both fields too early.",
+      "best_similarity": 50.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

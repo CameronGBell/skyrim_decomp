@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe49170",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Dispatched the nine editing commands with ordered selection ends, a shared paragraph format copy and an erase helper."
+      ],
+      "still_differs": "Two versions reached the expected size but the unwind records and register assignments differed across cases.",
+      "suspected_cause": "The selection endpoint swap and separate returns from the formatting operations both changed the frame.",
+      "best_similarity": 3.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

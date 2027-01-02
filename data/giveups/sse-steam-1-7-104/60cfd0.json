@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x60cfd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared normalized name and path objects, extension and exclusion filters, scoped temporary strings and two destination calls."
+      ],
+      "still_differs": "The saved registers and argument setup diverge during string handling, and the best draft has additional instructions.",
+      "suspected_cause": "The path wrapper may expose the leaf through a separate accessor and destroy its temporary strings in a different scope.",
+      "best_similarity": 27.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

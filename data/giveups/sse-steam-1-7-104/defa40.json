@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdefa40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared filter offsets, a bounds output parameter, explicit width and height helpers and a counted render texture."
+      ],
+      "still_differs": "The margins and dimensions are close. At best 1087 of 1188 bytes aligned, with differences in saved registers and the texture branch.",
+      "suspected_cause": "Grouping the padding by axis fixed the height reload. A release returning the remaining count also changed the frame.",
+      "best_similarity": 91.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

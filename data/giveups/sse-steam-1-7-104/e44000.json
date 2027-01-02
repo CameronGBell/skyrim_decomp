@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe44000",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared paragraph format, a binary search for the first paragraph and either slot, array or iterator removal helpers."
+      ],
+      "still_differs": "Expanding removal at each call site gave the best alignment. The loop retains different values around the text release and join.",
+      "suspected_cause": "The compiler kept the later removal helpers out of line. The first call also expands the release of the paragraph format.",
+      "best_similarity": 33.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

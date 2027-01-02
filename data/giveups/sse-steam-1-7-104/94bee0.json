@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x94bee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a scoped screen collector, sorted choice lists, typed view parameters and removal of the selected screen."
+      ],
+      "still_differs": "The draft saves different registers and prepares the screen and camera arguments in a different order.",
+      "suspected_cause": "A view accessor or temporary rotation object may keep different values live while resolving the model and camera.",
+      "best_similarity": 49.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

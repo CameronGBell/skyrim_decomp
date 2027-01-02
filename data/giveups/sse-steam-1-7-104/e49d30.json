@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe49d30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared text format, uncached hash set, diagnostic buffer and counted font handle with explicit style arguments."
+      ],
+      "still_differs": "812 of 1263 bytes agree. The lookup stays close but the diagnostic call and temporary name cleanup differ.",
+      "suspected_cause": "Reading style flags into locals before the name lookup improved the frame. An extracted helper did not inline at both calls.",
+      "best_similarity": 64.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

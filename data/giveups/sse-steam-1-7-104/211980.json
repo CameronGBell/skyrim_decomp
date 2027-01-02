@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x211980",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared direct output writes, a retained destination, a returning reserve helper and a wide stream seek offset."
+      ],
+      "still_differs": "An equal-length draft still has a different exception boundary and schedules stream calls and output loads differently.",
+      "suspected_cause": "The source probably shares an output pointer across branches and gives the stream read helpers different argument lifetimes.",
+      "best_similarity": 84.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

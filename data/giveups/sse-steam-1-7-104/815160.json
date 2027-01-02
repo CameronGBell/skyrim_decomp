@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x815160",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a category switch, point constructors, a scoped history reference, a scratch array and an explicit gather failure path."
+      ],
+      "still_differs": "The best draft reaches the target length but diverges in vector arithmetic, temporary locations and exception metadata.",
+      "suspected_cause": "The point operators may form the midpoint and scaled normal separately, changing register pressure and the cleanup boundary.",
+      "best_similarity": 66.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
