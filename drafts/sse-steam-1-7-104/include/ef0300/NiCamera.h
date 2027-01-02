@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers; base classes, sizes and layout from the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written for this reconstruction from the listing; names and layout from community headers.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
