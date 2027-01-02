@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, TESTexture, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESValueForm, IngredientItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// IngredientItem::unk130, TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
-// TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IngredientItem::unk130, TESForm::unk1C, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::effectsData, MagicItem::effectsCapacity, MagicItem::unk64, MagicItem::effectsSize, MagicItem::unk6C, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESForm::ClearData, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, Effect, EffectSetting, QueuedFile, MagicItem::hostileCount, MagicItem::avEffectSetting, MagicItem::preloadCount, MagicItem::preloadedItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::ReleaseMagicEffects: GUESS(low); CrashLogger names this callee sub_1401019B0
 #pragma once
 
@@ -12,14 +12,24 @@
 
 #include "bscore/BSFixedString.h"
 
+struct Effect;
+struct EffectSetting;
+struct QueuedFile;
+
 class TESForm
 {
 public:
     virtual ~TESForm();  // callee at 0x1e3350
     void ClearData();  // callee at 0x1e36b0
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint32_t unk1C;            // 1C
 };
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {
@@ -57,8 +67,17 @@ public:
     virtual ~MagicItem();  // callee at 0x1500c0
     void ReleaseMagicEffects();  // callee at 0x151700
 
-    std::uint8_t unk58[0x38];  // 58
+    Effect**       effectsData;      // 58
+    std::uint32_t  effectsCapacity;  // 60
+    std::uint32_t  unk64;            // 64
+    std::uint32_t  effectsSize;      // 68
+    std::uint32_t  unk6C;            // 6C
+    std::int32_t   hostileCount;     // 70
+    EffectSetting* avEffectSetting;  // 78
+    std::int32_t   preloadCount;     // 80
+    QueuedFile*    preloadedItem;    // 88
 };
+static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
 
 class TESModel
 {
