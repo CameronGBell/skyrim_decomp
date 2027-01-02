@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc83381fd7086c40ac4ca72669e017b90ad8424f8cbbdca438cf0fdeb6b0542b.json",
+  "versions": [
+    {
+      "sha256": "cc83381fd7086c40ac4ca72669e017b90ad8424f8cbbdca438cf0fdeb6b0542b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1f8320@@YA_NPEAXAEAPEAVAttachList_1f8320@@AEAUAttachContext_1f8320@@@Z",
+        "?g_extraDataName21a3d78@@3VBSFixedString@@B",
+        "?GetExtraDataByName@NiAVObject@@QEAAPEAVNiIntegerExtraData@@AEBVBSFixedString@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Function1f8090@@YAXAEAVAttachList_1f8320@@AEAUAttachContext_1f8320@@@Z",
+        "?AsBSFadeNode@NiNode@@QEAAPEAVBSFadeNode@@XZ",
+        "?AttachBSFadeNode@NiAVObject@@QEAAXPEAVBSFadeNode@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

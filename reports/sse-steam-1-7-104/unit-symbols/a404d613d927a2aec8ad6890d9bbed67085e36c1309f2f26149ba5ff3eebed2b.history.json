@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a404d613d927a2aec8ad6890d9bbed67085e36c1309f2f26149ba5ff3eebed2b.json",
+  "versions": [
+    {
+      "sha256": "a404d613d927a2aec8ad6890d9bbed67085e36c1309f2f26149ba5ff3eebed2b",
+      "base": null,
+      "added": [
+        "?ProcessKeyEvent@GFxMovieRoot@@QEAAXPEAXPEBUGFxKeyEventDesc_d4dc80@@PEAUGFxFocusKeyInfo_d4dc80@@@Z",
+        "?UpdateKey@GFxKeyboardState@@QEAAXPEAXGEIH@Z",
+        "?ProcessFocusKey@GFxMovieRoot@@QEAAXHPEBUGFxKeyEvent_d4dc80@@PEAUGFxFocusKeyInfo_d4dc80@@@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}
